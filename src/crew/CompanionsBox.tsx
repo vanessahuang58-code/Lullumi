@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
-import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -11,6 +11,7 @@ import { Image } from '@/ui/Image';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
 
+/** The Lumiverse spiral, painted by scripts/crew/lumiverse-swirl.py. */
 import swirl from '@/assets/crew/lumiverse-swirl.webp';
 
 import { crewPictures } from './friends';
@@ -79,7 +80,7 @@ const gold = '#ffd36b';
  * (Lumi alone for a child who hasn't made one). Stories not painted yet wait
  * dimmer and don't open. Tapping a planet zooms into it and opens the book.
  */
-export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps) {
+export function Lumiverse() {
   const { read } = useSuspense(getStoriesRead);
   const router = useRouter();
   const still = useReducedMotion();
@@ -89,39 +90,29 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
   // The book opening after the zoom; called off if the galaxy leaves the screen first.
   const opening = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(opening.current), []);
+  // Back from a story, the galaxy is out of the zoom and ready to tap again.
+  useFocusEffect(
+    useCallback(() => {
+      setZoom(null);
+    }, []),
+  );
   const width = room.width;
-  // Filling a box, the swirl takes the box's shape: rounder in a tall phone
-  // box, flatter in a wide laptop one, so the planets can be as big as fits.
   // A narrow phone column gets a rounder swirl with more room for the planets.
-  const squash =
-    fill && room.height > 0
-      ? Math.min(1.1, Math.max(0.45, room.height / width - 0.12))
-      : width < 500
-        ? 1
-        : tilt;
+  const squash = width < 500 ? 1 : tilt;
   const spots = swirlSpots(galaxyStars.length, squash);
-  // The galaxy's own size: as wide as its parent, or as big as fits when it fills it.
-  const across0 = fill ? Math.min(width, room.height / (squash + 0.12)) : width;
-  const galaxyHeight = across0 * (squash + 0.12);
-  const height = fill ? room.height : galaxyHeight;
-  const offsetX = (width - across0) / 2;
-  const offsetY = (height - galaxyHeight) / 2;
+  const height = width * (squash + 0.12);
   const at = (spot: { x: number; y: number }) => ({
-    left: offsetX + spot.x * across0,
-    top: offsetY + (spot.y - 0.5) * across0 + galaxyHeight / 2,
+    left: spot.x * width,
+    top: (spot.y - 0.5) * width + height / 2,
   });
-  const swirlSize = across0 * 1.05;
+  const swirlSize = width * 1.05;
   const { done: lit, next: nextStar } = journey(read);
   const next = nextStar ? galaxyStars.indexOf(nextStar) : -1;
-  // Filling a box, planets stay big enough for a child's finger (44 px or more).
-  const unit = fill
-    ? Math.min(96, Math.max(54, across0 * 0.15))
-    : Math.min(60, Math.max(40, across0 * 0.13));
+  const unit = Math.min(60, Math.max(40, width * 0.13));
   // Nearer planets a little bigger, but none too small to tap.
   const across = (i: number) =>
     Math.round(unit * (0.7 + 0.3 * spots[i]!.size) * (i === next ? 1.45 : 1));
-  // A page that shows the next story's name itself (bare) gets names only on hover or focus.
-  const label = zoom ?? hovered ?? (bare || next < 0 ? null : next);
+  const label = zoom ?? hovered ?? (next < 0 ? null : next);
 
   function open(i: number) {
     const story = galaxyStars[i]!.story;
@@ -136,10 +127,10 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
 
   const focus = zoom === null ? null : at(spots[zoom]!);
   return (
-    <View style={[styles.galaxyColumn, fill ? styles.filling : styles.capped]}>
+    <View style={styles.galaxyColumn}>
       <View
         testID="lumiverse"
-        style={[styles.galaxyWindow, fill ? styles.filling : { height }]}
+        style={[styles.galaxyWindow, { height }]}
         onLayout={(e) =>
           setRoom({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })
         }
@@ -155,42 +146,27 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
             },
           ]}
         >
-          {galaxy ? (
-            <View
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                width: across0 * 0.6,
-                height: galaxyHeight,
-                left: offsetX + across0 * 0.2,
-                top: offsetY,
-              }}
-            >
-              {galaxy}
-            </View>
-          ) : (
-            /* The spiral, tipped back like the planets, slowly turning. */
-            <View
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                width: swirlSize,
-                height: swirlSize,
-                left: offsetX + across0 / 2 - swirlSize / 2,
-                top: offsetY + galaxyHeight / 2 - swirlSize / 2,
-                transform: [{ scaleY: squash }],
-              }}
-            >
-              <Animated.View style={[StyleSheet.absoluteFill, !still && swirlMotion.turning]}>
-                <Image
-                  source={swirl}
-                  contentFit="contain"
-                  accessible={false}
-                  style={StyleSheet.absoluteFill}
-                />
-              </Animated.View>
-            </View>
-          )}
+          {/* The spiral, tipped back like the planets, slowly turning. */}
+          <View
+            pointerEvents="none"
+            style={{
+              position: 'absolute',
+              width: swirlSize,
+              height: swirlSize,
+              left: width / 2 - swirlSize / 2,
+              top: height / 2 - swirlSize / 2,
+              transform: [{ scaleY: squash }],
+            }}
+          >
+            <Animated.View style={[StyleSheet.absoluteFill, !still && swirlMotion.turning]}>
+              <Image
+                source={swirl}
+                contentFit="contain"
+                accessible={false}
+                style={StyleSheet.absoluteFill}
+              />
+            </Animated.View>
+          </View>
           {/* A thin line of light from one story to the next, with a little star
               halfway; gold where the story before it has been read. */}
           {spots.slice(1).map((spot, i) => {
@@ -296,43 +272,26 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
           </View>
         )}
       </View>
-      {!bare && (
-        <View
-          style={styles.progress}
-          accessibilityLabel={`Story progress: ${lit} of ${galaxyStars.length}`}
-        >
-          <View style={styles.progressWords}>
-            <Text role="caption" style={styles.light}>
-              Story progress
-            </Text>
-            <Text role="caption" style={styles.light}>{`${lit} / ${galaxyStars.length}`}</Text>
-          </View>
-          <View style={styles.progressTrack}>
-            <View
-              style={[styles.progressFill, { width: `${(lit / galaxyStars.length) * 100}%` }]}
-            />
-          </View>
+      <View
+        style={styles.progress}
+        accessibilityLabel={`Story progress: ${lit} of ${galaxyStars.length}`}
+      >
+        <View style={styles.progressWords}>
+          <Text role="caption" style={styles.light}>
+            Story progress
+          </Text>
+          <Text role="caption" style={styles.light}>{`${lit} / ${galaxyStars.length}`}</Text>
         </View>
-      )}
-      {!bare && (
-        <Text role="caption" style={[styles.light, styles.center]}>
-          Tap a planet to zoom into its story.
-        </Text>
-      )}
+        <View style={styles.progressTrack}>
+          <View style={[styles.progressFill, { width: `${(lit / galaxyStars.length) * 100}%` }]} />
+        </View>
+      </View>
+      <Text role="caption" style={[styles.light, styles.center]}>
+        Tap a planet to zoom into its story.
+      </Text>
     </View>
   );
 }
-
-interface LumiverseProps {
-  /** Take both width and height from the parent, with the galaxy centred in it. */
-  readonly fill?: boolean;
-  /** Leave out the progress bar and the tap hint, for a page that shows its own. */
-  readonly bare?: boolean;
-  /** A turning galaxy to show in the middle in place of the painted spiral, given a box 60% as wide. */
-  readonly galaxy?: React.ReactNode;
-}
-
-/** The Lumiverse spiral, painted by scripts/crew/lumiverse-swirl.py. */
 
 /** One story: a glass bubble with the story's picture inside. */
 function Planet({
@@ -556,9 +515,7 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 28px 4px ${brand.lightLineGlow}`,
   },
   words: { flexGrow: 1, flexBasis: 300, maxWidth: 520, gap: 12 },
-  galaxyColumn: { flexGrow: 1, flexBasis: 300, gap: 8 },
-  capped: { maxWidth: 560 },
-  filling: { flex: 1, alignSelf: 'stretch' },
+  galaxyColumn: { flexGrow: 1, flexBasis: 300, maxWidth: 560, gap: 8 },
   galaxyWindow: { width: '100%', overflow: 'hidden', borderRadius: 20 },
 
   sparkle: {
@@ -622,8 +579,8 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 10px 2px rgba(255, 200, 80, 0.8)`,
   },
   starMark: { color: '#fff6d8', fontWeight: '800' },
-  // Stories still ahead: grey glass over a faded picture.
-  faded: { opacity: 0.75, filter: 'grayscale(0.75) brightness(0.85)' },
+  // Stories still ahead: the glass over a faded picture.
+  faded: { opacity: 0.5 },
   waiting: { opacity: 0.4 },
   line: {
     position: 'absolute',
@@ -677,7 +634,7 @@ const styles = StyleSheet.create({
 });
 
 const pictureStyles = StyleSheet.create({
-  guide: { position: 'absolute', filter: 'drop-shadow(0 3px 4px rgba(10, 6, 30, 0.5))' },
+  guide: { position: 'absolute' },
 });
 
 const swirlMotion = css.create({

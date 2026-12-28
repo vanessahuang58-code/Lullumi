@@ -11,6 +11,7 @@ const mockParams: { id?: string } = {};
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => mockParams,
+  useFocusEffect: () => {},
   // The page title needs the app's navigator, which this test leaves out.
   Stack: { Screen: () => null },
 }));
