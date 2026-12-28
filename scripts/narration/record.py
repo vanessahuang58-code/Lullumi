@@ -1,0 +1,341 @@
+"""Records Lullumi's storyteller with Kokoro (free, Apache 2.0).
+
+One voice, plain Heart (af_heart), day and night. Vanessa's rule (2026-12-26): only the words
+on the page, every word easy to understand, at a steady pace, with a pause at punctuation. So a
+sentence is always said whole, with no pitch changes, sound effects or character voices added.
+
+Usage:
+  node scripts/narration/lines.mjs lines.json
+  python3 scripts/narration/record.py lines <lines.json> <out dir> [shard/of]
+  python3 scripts/narration/record.py names <names.json> <out dir> [shard/of]
+  python3 scripts/narration/record.py pack <lines.json> <names.json> <out dir>
+Shards (0/4, 1/4 ...) share the work between processes. `pack` writes what the app reads:
+<out dir>/heart/*.mp3, <out dir>/heart/names/<n>.json and <out dir>/manifest.json.
+
+Every recording is checked by a speech recognizer; what it hears differently, after other
+tries, is listed in <out dir>/work/check-<shard>.txt for a person to look at.
+
+NARRATION_MODELS (default /tmp/voicetest) holds kokoro.onnx and voices.bin (kokoro-onnx GitHub
+release model-files-v1.0) and pk/, the recognizer (sherpa-onnx GitHub release asr-models,
+sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8). Python: kokoro-onnx, sherpa-onnx, soundfile.
+
+A sentence with the child's name is said whole with a stand-in name, then the stand-in is cut
+out. The stand-ins start and end on a stopped breath, so the cuts fall in silence. Each name is
+cut the same way out of a sentence, and once more as a sentence's last word. Names are saved
+many to a file, so the file a page asks for never tells the site the child's name.
+"""
+import base64, hashlib, json, os, re, subprocess, sys, unicodedata
+
+import numpy as np
+import sherpa_onnx
+import soundfile as sf
+from kokoro_onnx import Kokoro
+
+SR = 24000
+MODELS = os.environ.get('NARRATION_MODELS', '/tmp/voicetest')
+SPEED = 0.88
+RMS_DB = -20.0
+# Quieter than this counts as silence. Same as `silent` in src/reading/stitch.ts.
+SILENT = 0.008
+NAME = '{name}'
+STAND_INS = ('Pat', 'Kate', 'Kit')
+# How many names share a file, in the order of the list, most common first.
+NAMES_PER_FILE = 50
+
+# Words the voice gets wrong, spelled the way it should say them.
+SOUNDS_LIKE = {'zz+': 'zizz', 'diya': 'deeya', 'rangoli': 'rungohlee', 'glimmerwood': 'glimmer wood',
+               'belly-slides': 'belly slides', 'mochi': 'moh chee'}
+# Sentences to say before and after a short line, with the words next to it.
+AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
+          ('This is the book.', 'book', 'After that, we played.', 'after'))
+
+_loaded = {}
+
+
+def loaded(what, load):
+    if what not in _loaded:
+        _loaded[what] = load()
+    return _loaded[what]
+
+
+def speak(text, speed=SPEED):
+    """The words in Heart's voice, at the narration's loudness."""
+    kokoro = loaded('kokoro', lambda: Kokoro(f'{MODELS}/kokoro.onnx', f'{MODELS}/voices.bin'))
+    # Shouted words in capitals would be spelled out.
+    text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
+    for word, sound in SOUNDS_LIKE.items():
+        text = re.sub(rf'\b{word}(?=s?\b)', sound, text, flags=re.I)
+    text = text.translate(str.maketrans('’“”', '\'""'))
+    sound, _ = kokoro.create(text, voice=kokoro.get_voice_style('af_heart'), speed=speed, trim=True)
+    voiced = sound[np.abs(sound) > 1e-4]
+    gain = 10 ** (RMS_DB / 20) / np.sqrt(np.mean(voiced**2))
+    return np.clip(sound * gain, -0.97, 0.97)
+
+
+def hear(sound):
+    """What the recognizer hears, as [word, start in seconds] pairs."""
+    pk = f'{MODELS}/pk'
+    recognizer = loaded('ear', lambda: sherpa_onnx.OfflineRecognizer.from_transducer(
+        encoder=f'{pk}/encoder.int8.onnx', decoder=f'{pk}/decoder.int8.onnx',
+        joiner=f'{pk}/joiner.int8.onnx', tokens=f'{pk}/tokens.txt', num_threads=1,
+        model_type='nemo_transducer'))
+    stream = recognizer.create_stream()
+    quiet = np.zeros(SR // 4, np.float32)
+    stream.accept_waveform(SR, np.concatenate([quiet, sound, quiet]).astype(np.float32))
+    recognizer.decode_stream(stream)
+    words = []
+    for token, start in zip(stream.result.tokens, stream.result.timestamps):
+        if token.startswith(' ') or not words:
+            words.append([token.strip(), start - 0.25])
+        else:
+            words[-1][0] += token
+    return [w for w in words if re.search(r'\w', w[0])]
+
+
+# The recognizer's spelling of words that sound the same.
+SPELLINGS = {'cosy': 'cozy', 'nanny': 'nani', 'grey': 'gray'}
+
+
+def plain(text):
+    """The words alone, to compare what was heard with what was written."""
+    words = re.sub(r"[^a-z0-9 ]", '', re.sub(r'[-–—…]', ' ', text.lower())).split()
+    return [SPELLINGS.get(word, word) for word in words]
+
+
+def same(heard, text):
+    return ''.join(plain(' '.join(w for w, _ in heard))) == ''.join(plain(text))
+
+
+def say_short(text, speed, around):
+    """A short line and what the recognizer hears, or None if its ends can't be found.
+
+    On its own a short line comes out with sounds added ("Up." as "nuppy"), and the recognizer
+    mishears it too. So it is said between two other sentences, and cut out at the pauses.
+    """
+    lead_in, word_before, lead_out, word_after = around
+    stopped = text if re.search(r'[.!?…]', text) else f'{text}.'
+    sound = speak(f'{lead_in} {stopped} {lead_out}', speed)
+    heard = hear(sound)
+    words = [''.join(plain(word)) for word, _ in heard]
+    if word_before not in words or word_after not in words[words.index(word_before):]:
+        return None
+    first = words.index(word_before) + 1
+    last = len(words) - 1 - words[::-1].index(word_after)
+    pauses = [(i, j) for i, j in hushes(sound, heard[first - 1][1] + 0.15, heard[last][1] + 0.05)
+              if j - i > SR * 0.04]
+    if len(pauses) < 2:
+        return None
+    start, end = pauses[0][0], pauses[-1][1]
+    return sound[start:end], [[word, time - start / SR] for word, time in heard[first:last]]
+
+
+def best(text):
+    """The words said so that the recognizer hears exactly them, or else as usual, and what it heard."""
+    first = None
+    for around in AROUND if len(plain(text)) <= 4 else (None,):
+        for speed in (SPEED, 0.84, 0.92, 0.8):
+            if around:
+                said = say_short(text, speed, around)
+                if said is None:
+                    continue
+                sound, heard = said
+            else:
+                sound = speak(text, speed)
+                heard = hear(sound)
+            if same(heard, text):
+                return sound, heard, True
+            first = first or (sound, heard, False)
+    return first or (speak(text), [], False)
+
+
+def hushes(sound, start, end):
+    """The silences of 15 ms or more that touch the time between start and end, as sample ranges."""
+    window = SR // 200
+    loudness = np.sqrt(np.convolve(sound**2, np.ones(window) / window, 'same'))
+    quiet = np.concatenate([[False], loudness < 0.03 * loudness.max(), [False]])
+    turns = np.flatnonzero(np.diff(quiet.astype(int)))
+    found = [(i, j) for i, j in zip(turns[::2], turns[1::2])
+             if j - i >= SR * 0.015 and j > start * SR and i < end * SR]
+    if found:
+        return found
+    # No silence at all: the quietest moment has to do.
+    i, j = max(0, int(start * SR)), max(1, int(end * SR))
+    at = i + int(np.argmin(loudness[i:j])) if i < min(j, len(sound)) else min(i, len(sound))
+    return [(at, at)]
+
+
+def edges(sound):
+    loud = np.flatnonzero(np.abs(sound) > SILENT)
+    return (loud[0], loud[-1] + 1) if loud.size else (0, 0)
+
+
+def cut_out(sound, heard, at):
+    """Where the stand-in heard at `at` starts and ends, as sample numbers."""
+    begins = heard[at][1]
+    if at == 0:
+        start = 0
+    else:
+        # The silence of its first letter, or the pause before it.
+        start = hushes(sound, max(begins - 0.16, heard[at - 1][1] + 0.06), begins + 0.18)[-1][0]
+    if at + 1 == len(heard):
+        return start, len(sound)
+    # Past the click its last letter can end with.
+    return start, hushes(sound, max(begins, start / SR) + 0.14, heard[at + 1][1] + 0.02)[-1][1]
+
+
+def gap(before, after, comma):
+    """The pause between two parts of one sentence, in seconds, past the stand-in's stopped breath."""
+    silence = (len(before) - edges(before)[1] + edges(after)[0]) / SR
+    return round(max(0.15 if comma else 0.02, silence - 0.05), 2)
+
+
+def sentence_pieces(sentence):
+    """A sentence as clips, name slots and pauses in seconds, and whether it was heard right."""
+    if NAME not in sentence:
+        sound, heard, right = best(sentence)
+        return [sound], right, heard
+    slots = re.findall(r"\{name\}([’']s)?(?=([.!?…]*))", sentence)
+    for stand_in in STAND_INS:
+        sound, heard, right = best(sentence.replace(NAME, stand_in))
+        found = [i for i, (word, _) in enumerate(heard)
+                 if ''.join(plain(word)) in (stand_in.lower(), stand_in.lower() + 's')]
+        if right and len(found) == len(slots):
+            break
+    if len(found) != len(slots):
+        return None, False, heard
+    parts, slot_names, at = [], [], 0
+    for i, (possessive, stop) in zip(found, slots):
+        start, end = cut_out(sound, heard, i)
+        parts += [sound[at:start], sound[start:end]]
+        # The last word of a sentence falls in tone, so a name there has its own recording.
+        slot_names.append(NAME + ('’s' if possessive else '.' if stop else ''))
+        at = end
+    parts.append(sound[at:])
+    texts = re.split(r"\{name\}(?:[’']s)?", sentence)
+    pieces = []
+    for i, part in enumerate(parts):
+        if i % 2 == 0 and edges(part)[1] - edges(part)[0] < SR * 0.04:
+            continue
+        if pieces:
+            comma = texts[(i - 1) // 2].endswith(', ') if i % 2 else texts[i // 2].startswith(',')
+            pieces.append(gap(parts[i - 1], part, comma))
+        pieces.append(slot_names[i // 2] if i % 2 else part)
+    return pieces, True, heard
+
+
+def trimmed(sound):
+    """The sound with 20 ms of the silence around it, faded so that no cut clicks."""
+    start, end = edges(sound)
+    breath, fade = SR // 50, SR // 200
+    sound = sound[max(0, start - breath):end + breath].copy()
+    if len(sound) > 2 * fade:
+        sound[:fade] *= np.linspace(0, 1, fade)
+        sound[-fade:] *= np.linspace(1, 0, fade)
+    return sound
+
+
+def write_mp3(sound, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    sf.write(path + '.wav', trimmed(sound), SR)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', path + '.wav', '-ac', '1',
+                    '-codec:a', 'libmp3lame', '-q:a', '6', path], check=True)
+    os.remove(path + '.wav')
+
+
+def clip_id(sentence, at):
+    return hashlib.sha1(f'{sentence}|{at}'.encode()).hexdigest()[:12]
+
+
+def name_slug(name):
+    """Same rule as nameSlug in recorded.ts: accents dropped, so Zoë is zoe."""
+    return re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', name).lower())
+
+
+def record_lines(sentences, out, log):
+    for sentence in sentences:
+        path = f'{out}/work/lines/{clip_id(sentence, 0)}.json'
+        if os.path.exists(path):
+            continue
+        pieces, right, heard = sentence_pieces(sentence)
+        if not right:
+            log(f'{sentence}\t{" ".join(w for w, _ in heard)}')
+        if pieces is None:
+            continue
+        for i, piece in enumerate(pieces):
+            if isinstance(piece, np.ndarray):
+                pieces[i] = clip_id(sentence, i)
+                write_mp3(piece, f'{out}/heart/{pieces[i]}.mp3')
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump(pieces, open(path, 'w'))
+
+
+def record_names(names, out, log):
+    """Each name mid-sentence, with ’s, and as the last word."""
+    for name in names:
+        slug = name_slug(name)
+        path = f'{out}/work/names/{slug}.json'
+        if os.path.exists(path):
+            continue
+        clips = {}
+        for suffix, said in (('', f'Today, {name} took the train.'),
+                             ('-s', f'Today, {name}’s train came too.'),
+                             ('-end', f'This is for you, {name}.')):
+            sound = speak(said)
+            heard = hear(sound)
+            # Names can be spelled many ways, so the words around the name place it.
+            before = next((i for i, (w, _) in enumerate(heard)
+                           if plain(w) in (['today'], ['you'])), None)
+            after = next((i for i, (w, _) in enumerate(heard) if plain(w) in (['took'], ['train'])), None)
+            if before is None or before + 1 >= len(heard) or (after is None and suffix != '-end'):
+                log(f'{name}{suffix}\t{" ".join(w for w, _ in heard)}')
+                sound, start, end = speak(name + ('’s' if suffix == '-s' else '') + '.'), 0, None
+            else:
+                begins = heard[before + 1][1]
+                # From the pause before it, as its first letter can be a soft one.
+                start = hushes(sound, begins - 0.2, begins + 0.1)[-1][0] + SR // 50
+                # The silence of the T after it, before its click.
+                end = hushes(sound, heard[after][1] - 0.2, heard[after][1] - 0.03)[-1][0] if after else None
+            mp3 = f'{out}/work/names/{slug}{suffix}.mp3'
+            write_mp3(sound[max(0, start):end], mp3)
+            clips[slug + suffix] = base64.b64encode(open(mp3, 'rb').read()).decode()
+            os.remove(mp3)
+        json.dump(clips, open(path, 'w'))
+
+
+def pack(sentences, names, out):
+    """Writes the manifest and the names' files from what was recorded so far."""
+    recorded = {}
+    for sentence in sentences:
+        path = f'{out}/work/lines/{clip_id(sentence, 0)}.json'
+        if os.path.exists(path):
+            recorded[sentence] = json.load(open(path))
+    names = [n for n in names if os.path.exists(f'{out}/work/names/{name_slug(n)}.json')]
+    os.makedirs(f'{out}/heart/names', exist_ok=True)
+    seen = set()
+    for at in range(0, len(names), NAMES_PER_FILE):
+        clips = {}
+        for slug in map(name_slug, names[at:at + NAMES_PER_FILE]):
+            # Two spellings can share a slug (Zoe, Zoë); the app looks in the first one's file.
+            if slug not in seen:
+                clips.update(json.load(open(f'{out}/work/names/{slug}.json')))
+            seen.add(slug)
+        json.dump(clips, open(f'{out}/heart/names/{at // NAMES_PER_FILE}.json', 'w'), indent=0)
+    json.dump({'sentences': recorded, 'names': names, 'namesPerFile': NAMES_PER_FILE},
+              open(f'{out}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(len(recorded), 'of', len(sentences), 'sentences,', len(names), 'names')
+
+
+def main():
+    what, *args = sys.argv[1:]
+    if what == 'pack':
+        return pack(json.load(open(args[0])), json.load(open(args[1])), args[2])
+    items, out = json.load(open(args[0])), args[1]
+    shard, of = map(int, (args[2] if len(args) > 2 else '0/1').split('/'))
+    os.makedirs(f'{out}/work/names', exist_ok=True)
+    with open(f'{out}/work/check-{what}-{shard}.txt', 'a') as file:
+        record = record_lines if what == 'lines' else record_names
+        record(items[shard::of], out, lambda line: print(line, file=file, flush=True))
+
+
+if __name__ == '__main__':
+    main()

@@ -9,6 +9,14 @@ import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
+const signedIn = { user: { email: 'parent@example.com' } };
+let mockSession: typeof signedIn | null = signedIn;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
+
 const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
 
 /** A tiny made story, with `title` as its only text. */
@@ -83,6 +91,20 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
+  it('makes a family that is trying Lullumi one story, and more once it signs up', async () => {
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    mockSession = null;
+    try {
+      await makeStory(input);
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      mockSession = signedIn;
+      await expect(makeStory(input)).resolves.toBeTruthy();
+    } finally {
+      mockSession = signedIn;
+      make.mockRestore();
+    }
+  });
+
   it('gives the last story of the day to only one of two tabs', async () => {
     forget('story-limit');
     await setPerDay({ perDay: 1 });
@@ -104,7 +126,7 @@ describe('makeStory', () => {
       for (let i = 1; i <= 3; i++) {
         expect((await makeStory(input)).limit).toMatchObject({ perDay: 3, made: i });
       }
-      await expect(makeStory(input)).rejects.toThrow('All of today’s');
+      await expect(makeStory(input)).rejects.toThrow('No new story');
       expect(make).toHaveBeenCalledTimes(4);
 
       jest.setSystemTime(new Date(2026, 11, 25, 7));

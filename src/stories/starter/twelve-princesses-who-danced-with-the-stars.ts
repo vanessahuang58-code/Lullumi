@@ -3,96 +3,144 @@ import type { PageTexts, StarterStory } from './types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Twelve princesses. Goodnight!',
+  'Little Ivy is always last.',
   'Holes in the shoes! Why?',
   'Shh. Pretend to sleep.',
+  'Where is Ivy’s shoe?',
   'A secret stair! Sparkle!',
   'Silver trees! Crack!',
   'Gold trees! Glass trees!',
+  'Oops! Lumi’s tail shows!',
   'Twelve boats. Row, row.',
+  'Shh. Listen. Music!',
   'Dance with the stars!',
   'Run home! Shh!',
+  'Do we tell? Yes, kindly.',
   '“They love to dance,” says {name}.',
+  'Ivy goes first. “Sorry, Papa.”',
   'The king dances too!',
+  'Whoops! A flying slipper!',
+  'Come and dance, shoemaker!',
   'Dance night! Goodnight!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'King Alder has twelve princess daughters. Every night he says goodnight and locks their door.',
+  'Rosalind makes plans. Pearl counts everything. And little Ivy is always last.',
   'But every morning their dancing shoes have holes! “Please find out why,” the king asks {name} and Lumi.',
   'That night, {name} and Lumi lie in the princesses’ room and pretend to sleep. Snore, snore.',
+  '“Where’s my shoe?” whispers Ivy. Uh-oh! Lumi is lying on it.',
   'At midnight, a bed slides away. There is a secret stair, sparkling with stars! Down go the princesses.',
   '{name} and Lumi follow, under a magic cloak. They pass trees with silver leaves. Crack! goes a twig.',
   'Then come trees with gold leaves, and trees with glass leaves that ring like bells.',
+  'Whoosh! Lumi’s tail shows. “Look, a firefly!” says Ivy. Phew!',
   'At a glowing lake wait twelve little boats. {name} and Lumi hop into the last one.',
+  'The water lilies open. Listen! There is music, far away.',
   'Across the lake is a ballroom of starlight. The princesses dance with the stars all night!',
   'At dawn, everyone hurries home. {name} and Lumi get back first and pretend to sleep.',
+  '“Do we tell?” asks Lumi. “Yes,” says {name}, “but kindly.”',
   '{name} shows the king the leaves. “They aren’t being naughty. They just love to dance!”',
+  'The princesses stand in a row. Ivy goes first. “Sorry, Papa.”',
   'The king laughs. “I love dancing too!” That night, he dances with the stars as well.',
+  'Kick, kick, twirl! His slipper flies off, and a star catches it!',
+  'They bring the shoemaker, too. “So that’s where my shoes go!”',
   'Now there is a star dance every Friday, with no more secrets. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'In the Cloud Kingdom, King Alder has twelve daughters, the twelve princesses. Every night he kisses them goodnight and locks their bedroom door.',
+  'Rosalind likes to plan. Pearl counts everything twice. And little Ivy is always last. “Wait for me!” she says.',
   'But every morning, their dancing shoes are worn through with holes! “Please, {name} and Lumi, find out where they go,” asks the king. The old gardener gives them a cloak made of moth wings.',
   'That night, {name} and Lumi lie down in a corner of the princesses’ room and pretend to be asleep. Snore, snore, snore.',
+  'The princesses put on their gowns. “Where’s my shoe?” says Ivy. Uh-oh. Lumi is lying on it! Lumi rolls over, still snoring.',
   'At midnight, Rosalind, the eldest princess, taps her bed. It slides away, and there is a secret stair, sparkling with stars! The princesses tiptoe down in their gowns.',
   '{name} and Lumi wrap the moth-wing cloak around them and follow, quiet as shadows. They walk through trees with silver leaves. CRACK! goes a twig. “What was that?” asks Ivy.',
   'Next come trees with golden leaves, and then trees with glass leaves that ring like tiny bells. {name} picks one leaf from each, very gently.',
+  'They cross a bridge made of moonbeams. Whoosh! The wind lifts the cloak. Lumi’s tail pokes out! “Look, a firefly!” says Ivy. Phew!',
   'At a glowing lake, twelve little boats are waiting. {name} and Lumi hop into Ivy’s boat. “This boat feels heavy tonight,” she says.',
+  'In the middle of the lake, water lilies open. Shh. Far away, there is music. “They’ve started!” whispers Ivy.',
   'Across the lake is a ballroom made of starlight. The princesses dance and dance with the stars all night long, until their shoes wear through.',
   'At dawn, everyone hurries home. {name} and Lumi race ahead and are lying in their corner, snoring, when the tired princesses tiptoe back in.',
+  'The princesses fall asleep. “Do we have to tell?” whispers Lumi. “Yes,” says {name}. “But we’ll tell it kindly.”',
   'In the morning, {name} shows the king the silver, gold and glass leaves. “They aren’t being naughty,” says {name}. “They just love to dance.”',
+  'The king calls the princesses. They stand in a row. Ivy goes first. “It’s so beautiful, Papa,” she says. “We wanted to tell you.”',
   'The princesses look worried. But the king laughs. “I love dancing too!” That night, the whole family dances with the stars, the king in his slippers.',
+  'The king knows a very old dance. Kick, kick, twirl! His slipper flies off! A star puts it on and dances away!',
+  'The next night, they bring the shoemaker. “Oh!” he says. “So that’s where my shoes go!” And he dances too.',
   'Now there is a star dance every Friday, the shoemaker makes extra-strong shoes, and there are no more secrets. Goodnight, twelve princesses.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'In the Cloud Kingdom, King Alder has twelve daughters, the twelve princesses, from tall Rosalind down to little Ivy. Every night he kisses them goodnight and locks their bedroom door, click.',
+  'Rosalind likes to plan. Hazel likes to hum. Pearl counts everything twice. And little Ivy is always last, because her ribbon comes undone. “Wait for me!” says Ivy.',
   'But every morning, their twelve pairs of dancing shoes are worn through with holes! “Please, {name} and Lumi, find out where they go,” asks the puzzled king. The old gardener gives them a cloak made of moth wings that makes them quiet as shadows.',
   'That night, {name} and Lumi lie down on cushions in a corner of the princesses’ room and pretend to be fast asleep. Snore, snore, snore, they go, very convincingly.',
+  'The princesses whisper. They pull gowns out from under their pillows. “Where’s my shoe?” says Ivy. Uh-oh. Lumi is lying on it! Lumi rolls over, still snoring.',
   'At midnight, Rosalind, the eldest princess, taps her bed three times. It slides away, and underneath is a secret stair, sparkling with stars! The princesses tiptoe down in their silky gowns.',
   '{name} and Lumi wrap the moth-wing cloak around them and follow, quiet as shadows. They walk through a forest of trees with silver leaves. CRACK! goes a twig. “What was that?” asks little Ivy. “Just an owl,” says Rosalind.',
   'Next comes a forest of trees with golden leaves, and then a forest of trees with glass leaves that ring like tiny bells in the breeze. {name} picks one leaf from each, very gently.',
+  'They cross a bridge made of moonbeams. Whoosh! The wind lifts the cloak. Lumi’s glowing tail pokes out! “Look, a firefly!” says Ivy. Phew!',
   'At the edge of a glowing lake, twelve little boats are waiting. {name} and Lumi hop into the last boat, with little Ivy. “That’s funny,” says Ivy, rowing. “This boat feels heavy tonight.”',
+  'In the middle of the lake, water lilies open. There is a tiny star asleep in each one. Shh. Far away, there is music. “They’ve started!” whispers Ivy.',
   'Across the lake is a ballroom made of starlight, with a ceiling of real stars. The princesses dance and twirl with the stars all night long, until their shoes wear right through.',
   'At dawn, everyone hurries home. {name} and Lumi race ahead up the sparkling stair and are lying in their corner, snoring away, when the tired princesses tiptoe back in.',
+  'The princesses fall asleep. Ivy hugs her shoe. “Do we have to tell?” whispers Lumi. {name} thinks. “Yes. But we’ll tell it kindly.”',
   'In the morning, {name} shows the king the silver, gold and glass leaves and tells him everything. “They aren’t being naughty,” says {name}. “They just love to dance, and they were afraid you would say no.”',
+  'The king calls the princesses. They stand in a row, with their toes poking out. For once, Ivy goes first. “It’s so beautiful, Papa,” she says. “We wanted to tell you.”',
   'The princesses look very worried. But the king laughs a big, warm laugh. “Say no? I LOVE dancing!” That night, the whole family goes down the stair and dances with the stars, the king in his slippers.',
+  'The king knows a very old dance. Kick, kick, twirl! Whoops! His slipper flies off. A star catches it, puts it on and dances away!',
+  'The next night, they bring the shoemaker. He has made all those shoes and never knew why. “Oh!” he says. “So that’s where they go!” And he dances too.',
   'Now there is a star dance every Friday night, the shoemaker makes extra-strong shoes, and there are no more secrets in the Cloud Kingdom. Goodnight, twelve princesses. Goodnight, {name}.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'In the Cloud Kingdom, King Alder has twelve daughters, the twelve princesses, from tall Rosalind all the way down to little Ivy. Every night he kisses them each goodnight and locks their bedroom door, click.',
+  'No two princesses are the same. Rosalind makes plans. Hazel hums. Pearl counts everything twice. And little Ivy is always last, because one of her ribbons is always undone. “Wait for me!” she calls.',
   'But every morning, their twelve pairs of dancing shoes are worn through with holes! “Please, {name} and Lumi, find out where they go,” asks the puzzled king. The old gardener gives them a cloak made of soft moth wings that makes them quiet as shadows.',
   'That night, {name} and Lumi lie down on cushions in a corner of the princesses’ room and pretend to be fast asleep. Snore, snore, snore, they go, very convincingly. Lumi even adds a little whistle.',
+  'Then the whispers start, and out come twelve silky gowns. “Has anyone seen my other shoe?” asks Ivy. {name} opens one eye. It’s sticking out from under Lumi! Snore, snore, goes Lumi, and rolls over. “Found it!” whispers Ivy.',
   'At midnight, Rosalind, the eldest princess, taps her bed three times. It slides away, and underneath is a secret stair, sparkling with stars! The princesses tiptoe down, one by one, in their silky gowns.',
   '{name} and Lumi wrap the moth-wing cloak around them and follow, quiet as shadows. They walk through a forest of trees with silver leaves. CRACK! goes a twig. “What was that?” asks little Ivy. “Just an owl,” says Rosalind.',
   'Next comes a forest of trees with golden leaves, and then a forest of trees with glass leaves that ring like tiny bells in the breeze. {name} picks one leaf from each forest, very, very gently.',
+  'Beyond the trees is a bridge made of moonbeams, as thin as a ribbon. A breeze lifts the corner of the cloak, and out pokes the tip of Lumi’s glowing tail! “Oh, look,” says Ivy. “A firefly!”',
   'At the edge of a glowing lake, twelve little boats are waiting. {name} and Lumi hop into the last boat, with little Ivy. “That’s funny,” says Ivy, rowing hard. “This boat feels so heavy tonight.”',
+  'In the middle of the lake, water lilies are opening, and inside each one is a tiny star, just waking up. Then, far across the water, somebody starts to play a violin. “They’ve started,” whispers Ivy.',
   'Across the lake is a ballroom made of starlight, with a ceiling of real stars and a floor like a mirror. The princesses dance and twirl with the stars all night long, until their shoes wear right through.',
   'At dawn, everyone hurries home. {name} and Lumi race ahead up the sparkling stair and are lying in their corner, snoring away, when the twelve tired princesses tiptoe back in.',
+  'In two minutes, twelve princesses are asleep. Ivy is still holding a shoe with holes in it, and she’s smiling. “Do we have to tell the king?” whispers Lumi. {name} thinks. “We’ll tell the truth, and the dancing part most of all.”',
   'In the morning, {name} shows the king the silver, gold and glass leaves and tells him everything. “They aren’t being naughty,” says {name}. “They just love to dance, and they were afraid you would say no.”',
+  'The king sends for his daughters. They stand in a long row, with their toes poking out of their shoes. Then little Ivy, who is always last, steps out in front. “It’s beautiful there, Papa,” she says.',
   'The princesses look very worried. But the king laughs a big, warm laugh. “Say no? I LOVE dancing!” That night, the whole family goes down the stair together and dances with the stars, the king in his slippers.',
+  '“Watch this one!” says the king. “It’s very old, and so am I.” Kick, kick, twirl! His slipper flies right across the ballroom and lands on a star. The star puts it on and dances away. “Teach us!” shout the princesses.',
+  'The next night, they bring the shoemaker. He has mended hundreds of shoes, and he never knew why. He stands in the doorway with his mouth open. “They were good shoes,” Ivy tells him. “They just had a lot of dancing in them.”',
   'Now there is a star dance every Friday night, the shoemaker makes extra-strong shoes, and there are no more secrets in the Cloud Kingdom. Goodnight, twelve princesses. Goodnight, {name}.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'In the Cloud Kingdom, King Alder has twelve daughters, the twelve princesses, from tall Rosalind all the way down to little Ivy. Every night he kisses them each goodnight on the forehead and locks their bedroom door, click.',
+  'No two princesses are the same. Rosalind makes plans. Hazel hums. Pearl counts everything twice. And little Ivy is always last, because one of her ribbons is always undone. “Wait for me!” she calls, every single day, and somebody always does.',
   'But every morning, their twelve pairs of dancing shoes are worn through with holes, as if they had danced all night! “Please, {name} and Lumi, find out where they go,” asks the puzzled king. The old gardener gives them a cloak made of soft moth wings that makes them quiet as shadows.',
   'That night, {name} and Lumi lie down on cushions in a corner of the princesses’ room and pretend to be fast asleep. Snore, snore, snore, they go, very convincingly. Lumi even adds a little whistle at the end of each snore.',
+  'Then the whispers start, and out come twelve silky gowns. “Has anyone seen my other shoe?” asks Ivy. {name} opens one eye. It’s sticking out from under Lumi! Snore, snore, goes Lumi, and rolls over, ever so naturally. “Found it!” whispers Ivy.',
   'At midnight, Rosalind, the eldest princess, taps her bed three times. It slides away, and underneath is a secret stair, sparkling with stars! The princesses tiptoe down, one by one, in their silky gowns, holding their shoes.',
   '{name} and Lumi wrap the moth-wing cloak around them and follow, quiet as shadows. They walk through a forest of trees with silver leaves. CRACK! goes a twig under Lumi’s paw. “What was that?” asks little Ivy. “Just an owl,” says Rosalind.',
   'Next comes a forest of trees with golden leaves, and then a forest of trees with glass leaves that ring like tiny bells in the breeze. {name} picks one leaf from each forest, very, very gently, to show the king.',
+  'Beyond the trees is a bridge made of moonbeams, as thin as a ribbon. A breeze lifts the corner of the cloak, and out pokes the tip of Lumi’s glowing tail! “Oh, look,” says Ivy. “A firefly!” “A very fluffy one,” says Pearl.',
   'At the edge of a glowing lake, twelve little boats are waiting, each with a lantern. {name} and Lumi hop into the last boat, with little Ivy. “That’s funny,” says Ivy, rowing hard. “This boat feels so heavy tonight.”',
+  'In the middle of the lake, water lilies are opening, and inside each one is a tiny star, just waking up. Then, far across the water, somebody starts to play a violin. “They’ve started,” whispers Ivy. Her toes are dancing already.',
   'Across the lake is a ballroom made of starlight, with a ceiling of real stars and a floor like a mirror. The princesses dance and twirl with the stars all night long, until their shoes wear right through at the toes.',
   'At dawn, everyone hurries home. {name} and Lumi race ahead up the sparkling stair and are lying in their corner, snoring away, when the twelve tired princesses tiptoe back in with their shoes in their hands.',
+  'In two minutes, twelve princesses are asleep. Ivy is still holding a shoe with holes in it, and she’s smiling. “Do we have to tell the king?” whispers Lumi. {name} thinks. “We’ll tell the truth, all of it, and the dancing part most of all.”',
   'In the morning, {name} shows the king the silver, gold and glass leaves and tells him everything. “They aren’t being naughty,” says {name}. “They just love to dance, and they were afraid you would say it was too silly.”',
+  'The king sends for his daughters. They stand in a long row, with their toes poking out of their shoes. Then little Ivy, who is always last, steps out in front. “It’s beautiful there, Papa,” she says. “We’re sorry we didn’t tell you.”',
   'The princesses look very worried. But the king laughs a big, warm laugh. “Too silly? I LOVE dancing!” That night, the whole family goes down the stair together and dances with the stars, the king in his slippers and his crown.',
+  '“Watch this one!” says the king. “It’s very old, and so am I.” Kick, kick, twirl! His slipper flies right across the ballroom and lands on a star. The star puts it on and dances away, slip-slap, slip-slap. “Teach us!” shout the princesses.',
+  'The next night, they bring the shoemaker. He has mended hundreds of shoes, and he never knew why. He stands in the doorway with his mouth open. “They were good shoes,” Ivy tells him. “They just had a lot of dancing in them.” Then he dances, too.',
   'Now there is a star dance every Friday night, the shoemaker makes extra-strong shoes, and there are no more secrets in the Cloud Kingdom. Goodnight, twelve princesses. Goodnight, dancing stars. Goodnight, {name}.',
 ];
 
@@ -109,16 +157,24 @@ export default {
     'Soft painterly storybook art with a gentle galaxy glow: a cloud kingdom castle, twelve princesses in pastel silky gowns, a bed sliding aside to reveal a sparkling star staircase, forests of silver leaves, golden leaves and glass leaves, a glowing lake with twelve little lantern boats, a ballroom of starlight with a ceiling of real stars and a mirror floor, a kind king in slippers, dreamy and calm. Lumi is a small orange fox with a softly glowing tail. The child and Lumi share a cloak of soft moth wings.',
   scenes: [
     'King Alder kissing twelve princesses goodnight in a long row of beds.',
+    'The twelve princesses in their beds, each doing something different: one counting on her fingers, one humming, one reading upside down, and little Ivy at the end with one ribbon untied.',
     'Twelve pairs of worn-out dancing shoes; the king asking the child and Lumi; the gardener with a moth-wing cloak.',
     'The child and Lumi pretending to snore on cushions in the corner.',
+    'The princesses in moonlight pulling silky dance gowns from under their pillows, whispering; Ivy on hands and knees looking for a shoe, which is under the pretend-sleeping Lumi.',
     'A bed sliding aside to reveal a sparkling star staircase; princesses tiptoeing down.',
     'A silver-leaf forest; a twig cracking; little Ivy looking back.',
     'Golden-leaf and glass-leaf forests chiming; the child gently picking a leaf.',
+    'A thin bridge made of moonbeams over a dark valley; the princesses crossing in a line, and behind them the edge of the moth-wing cloak lifted by the breeze, showing just the glowing tip of Lumi’s tail.',
     'Twelve lantern boats on a glowing lake; Ivy rowing the “heavy” boat.',
+    'The middle of the still, dark lake: water lilies opening with a tiny candle-star in each one, the boats gliding between them, faint notes of music drifting over the water.',
     'A ballroom of starlight; princesses twirling with dancing stars.',
     'Everyone hurrying home up the stair at dawn; the child and Lumi “asleep”.',
+    'The bedroom at sunrise: the princesses asleep in their beds, Ivy hugging one worn shoe; the child and Lumi sitting up in the corner whispering, three leaves in the child’s hand.',
     'The child showing the king silver, gold and glass leaves.',
+    'The twelve princesses lined up before the king from tallest to smallest, toes poking out of their worn shoes; Ivy stepping forward, for once at the front.',
     'The whole family dancing with the stars, the king in slippers.',
+    'The king mid-twirl in the starlight ballroom, one slipper flying off his foot in a big arc, a dancing star reaching to catch it; the princesses, the child and Lumi laughing.',
+    'The shoemaker with a tape measure around his neck in the ballroom doorway, amazed at the starlight; Ivy tying his ribbon, the old gardener dancing with a star behind them.',
     'A Friday-night star dance; new sturdy shoes lined up; goodnight.',
   ],
   text: {
@@ -129,7 +185,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 2,
+      afterPage: 3,
       ask: 'How should {name} stay awake to watch the princesses: hold a cool moon pebble, or count stars out the window?',
       options: [
         {
@@ -145,7 +201,7 @@ export default {
       ],
     },
     {
-      afterPage: 8,
+      afterPage: 12,
       ask: 'How should {name} dance with the stars: a spinning twirl, or a bouncy moon hop?',
       options: [
         {

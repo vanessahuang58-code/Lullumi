@@ -6,7 +6,9 @@ import { readDictionary } from '@/words/dictionary';
 import words from '@/words/dictionaryData';
 import type { SchoolGrade } from '@/words/grades';
 
-import { mixStory } from './mixer';
+import { mixStory, skeletonOfCombo, skeletonsFor } from './mixer';
+import { recipes } from './recipes';
+import { quirks, shapeSuits, twists, twistSuits } from './skeletons';
 import { storyText } from './storyText';
 import {
   emptyNotebook,
@@ -248,6 +250,91 @@ describe('the Story mixer', () => {
             ),
         );
         expect(repeats).toEqual([]);
+      }
+    }
+  });
+
+  it('gives a child a new story skeleton every time, and rests its shape and twist', () => {
+    for (const kind of storyKinds) {
+      const stories = childStories(kind, 40);
+      const ids = stories.map((s) => skeletonOfCombo(s.entry.combo));
+      expect(new Set(ids).size).toBe(ids.length);
+      // A twist rests for 10 stories. A plot that only a few shapes truly fit (a calm
+      // bedtime plot most of all) may bring a shape back sooner, with a new twist, but in
+      // fewer than one story in three. (Mystery and teamwork skip out-of-this-world twists,
+      // and twists that need weather or building go only to plots that have them, so those
+      // kinds have fewer skeletons to rest between.)
+      let shapeRepeats = 0;
+      for (let i = 0; i < stories.length; i++) {
+        const recent = new Set(stories.slice(Math.max(0, i - 10), i).flatMap(resting));
+        const repeats = resting(stories[i]!).filter((key) => recent.has(key));
+        expect(repeats.filter((key) => key.startsWith('twist:'))).toEqual([]);
+        shapeRepeats += repeats.filter((key) => key.startsWith('shape:')).length;
+      }
+      expect([kind, shapeRepeats <= 12]).toEqual([kind, true]);
+    }
+  });
+
+  it('has skeletons that suit every plot, by day and at night', () => {
+    for (const recipe of Object.values(recipes)) {
+      for (const premise of recipe.premises) {
+        for (const night of [false, true]) {
+          const suiting = skeletonsFor(recipe.kind, night).filter(
+            (s) => twistSuits(s.twist, premise.troubles) && shapeSuits(s.shape, premise.troubles),
+          );
+          expect([premise.id, night, suiting.length >= 5]).toEqual([premise.id, night, true]);
+        }
+      }
+    }
+  });
+
+  it('keeps mysteries and teamwork down to earth, with no out-of-this-world twists', () => {
+    for (const kind of ['mystery', 'teamwork'] as const) {
+      for (const night of [false, true]) {
+        const cosmic = skeletonsFor(kind, night).filter((s) => s.twist.wildness === 'cosmic');
+        expect([kind, night, cosmic.length]).toEqual([kind, night, 0]);
+      }
+    }
+  });
+
+  it('settles a twist’s own muddle on page 9', () => {
+    let settled = 0;
+    for (const kind of storyKinds) {
+      for (const story of childStories(kind, 40)) {
+        const twistId = skeletonOfCombo(story.entry.combo).split('--')[1];
+        const settles = twists.find((t) => t.id === twistId)?.settles;
+        if (!settles) continue;
+        settled++;
+        expect(story.story.text['6-7'].harder[8]).toContain(settles.core);
+      }
+    }
+    expect(settled).toBeGreaterThan(0);
+  });
+
+  it('keeps a mystery’s new friend hidden until the discovery on page 7', () => {
+    for (let s = 0; s < 40; s++) {
+      const story = make({ idea: 'a dragon named Sparkle', kind: 'mystery', seed: 1600 + s });
+      for (const age of ageGroups) {
+        for (const level of readingLevels) {
+          const pages = story.story.text[age][level];
+          expect([s, pages.slice(0, 6).join(' ')]).not.toEqual([
+            s,
+            expect.stringContaining('Sparkle'),
+          ]);
+          expect(pages.slice(6).join(' ')).toContain('Sparkle');
+        }
+      }
+    }
+  });
+
+  it('tells only calm twists and quirks at bedtime', () => {
+    const calm = new Set([
+      ...twists.filter((t) => t.calm).map((t) => `twist:${t.id}`),
+      ...quirks.filter((q) => q.calm).map((q) => `quirk:${q.id}`),
+    ]);
+    for (const story of made.filter((m) => m.story.mood === 'bedtime')) {
+      for (const key of story.entry.keys.filter((k) => /^(twist|quirk):/.test(k))) {
+        expect([key, calm.has(key)]).toEqual([key, true]);
       }
     }
   });

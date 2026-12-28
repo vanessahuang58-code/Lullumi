@@ -5,6 +5,7 @@ vendor
 yarn.lock
 assets/brand
 public/fonts
+public/narration
 test-results
 playwright-report
 .agents

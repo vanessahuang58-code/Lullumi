@@ -1,0 +1,25 @@
+{
+  "head": [
+    "Goggles",
+    "Beret",
+    "Bow",
+    "Party hat",
+    "Wizard hat",
+    "Headphones",
+    "Flower crown",
+    "Crown",
+    "Sleepy cap",
+    "Beanie"
+  ],
+  "body": [
+    "Bandana",
+    "Scarf",
+    "Bow tie",
+    "Star cape",
+    "Ruffle collar",
+    "Party dress",
+    "Flower lei",
+    "Bell collar"
+  ],
+  "behind": ["Star cape"]
+}

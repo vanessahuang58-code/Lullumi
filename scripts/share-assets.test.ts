@@ -47,6 +47,66 @@ describe('share-assets', () => {
     );
   });
 
+  it('shares story scripts too, and brings back one that left the live site', () => {
+    write('_expo/static/js/web/cinderella-aa.js', 'story');
+    write(`${preview}/_expo/static/js/web/cinderella-aa.js`, 'story');
+    write(
+      `${preview}/_expo/static/js/web/index-bb.js`,
+      `"/Site/${preview}/_expo/static/js/web/cinderella-aa.js"`,
+    );
+    write(
+      `${preview}/index.html`,
+      `<script src="/Site/${preview}/_expo/static/js/web/index-bb.js"></script>`,
+    );
+    share();
+    expect(has(`${preview}/_expo/static/js/web/cinderella-aa.js`)).toBe(false);
+    expect(read(`${preview}/_expo/static/js/web/index-bb.js`)).toBe(
+      '"/Site/_expo/static/js/web/cinderella-aa.js"',
+    );
+    expect(read(`${preview}/index.html`)).toContain(`/Site/${preview}/_expo/`);
+
+    git('add', '-A');
+    git('commit', '-q', '-m', 'Publish');
+    rmSync(join(site, '_expo'), { recursive: true });
+    share();
+    expect(read('_expo/static/js/web/cinderella-aa.js')).toBe('story');
+  });
+
+  it('brings back the scripts that a script it brings back uses', () => {
+    const js = '_expo/static/js/web';
+    write(`${js}/words-aa.js`, 'words');
+    write(`${js}/mixer-bb.js`, `"/Site/${js}/words-aa.js"`);
+    write(`${preview}/${js}/words-aa.js`, 'words');
+    write(`${preview}/${js}/mixer-bb.js`, `"/Site/${preview}/${js}/words-aa.js"`);
+    // Sorts before the mixer, so it is read before the mixer matches the live one.
+    write(`${preview}/${js}/index-cc.js`, `"/Site/${preview}/${js}/mixer-bb.js"`);
+    share();
+    expect(read(`${preview}/${js}/index-cc.js`)).toBe(`"/Site/${js}/mixer-bb.js"`);
+    expect(has(`${preview}/${js}/mixer-bb.js`)).toBe(false);
+
+    git('add', '-A');
+    git('commit', '-q', '-m', 'Publish');
+    rmSync(join(site, '_expo'), { recursive: true });
+    share();
+    expect(has(`${js}/mixer-bb.js`)).toBe(true);
+    expect(has(`${js}/words-aa.js`)).toBe(true);
+  });
+
+  it("drops a preview's recordings only when all of them match the live ones", () => {
+    const recordings = (at: string, clip: string) => {
+      write(`${at}narration/manifest.json`, '{}');
+      write(`${at}narration/day/names/mia.mp3`, clip);
+    };
+    recordings('', 'mia');
+    recordings(`${preview}/`, 'mia, said anew');
+    share();
+    expect(has(`${preview}/narration/manifest.json`)).toBe(true);
+    recordings(`${preview}/`, 'mia');
+    share();
+    expect(has(`${preview}/narration`)).toBe(false);
+    expect(read('narration/day/names/mia.mp3')).toBe('mia');
+  });
+
   it('keeps a file that left the live site only while a preview uses it', () => {
     share();
     git('add', '-A');

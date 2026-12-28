@@ -375,4 +375,17 @@ export const friendsSpecs = {
     ],
     props: ['lanterns', 'fireflies', 'stars'],
   },
+  // True Stories shelf: the friend big in the middle with the namesake's
+  // thing, under a star.
+  'six-little-dots': {
+    sky: 'day',
+    ground: 'seabed',
+    subjects: [
+      friend('braille', 300, 470, 1.05, { mouth: 'smile' }),
+      S('book', 470, 330, 0.5, { r: 10 }),
+      S('star', 130, 170, 0.45),
+      kid(110, 615, 0.48, { pose: 'point' }),
+    ],
+    props: ['bubbles', 'sparkles'],
+  },
 };

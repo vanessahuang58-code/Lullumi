@@ -4,7 +4,7 @@ import type { SchoolGrade } from '@/words/grades';
 
 import type { Habitat } from './ingredients';
 
-/** The five kinds of story a family can ask for, each with its own kind of climax and ending. */
+/** The five kinds of story a family can ask for, each with its own kind of solution and ending. */
 export const storyKinds = ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'] as const;
 export type StoryKind = (typeof storyKinds)[number];
 
@@ -73,10 +73,10 @@ export interface NotebookEntry {
   /**
    * What the story used: ingredients and names ("food:pancakes", "name:Pip"),
    * its place ("place:tide-pools") and story parts ("silly/runaway-food",
-   * "silly:climax:1x9k2c", named by a fingerprint of their words).
+   * "silly:solution:1x9k2c", named by a fingerprint of their words).
    */
   readonly keys: readonly string[];
-  /** The plot, climax, solution and ending together: this never comes back. */
+  /** The plot, solution and ending together: this never comes back. */
   readonly combo: string;
 }
 
@@ -87,7 +87,7 @@ export interface NotebookEntry {
 export interface Notebook {
   /** The child's latest stories, newest first; only the last `restStories` count. */
   readonly recent: readonly NotebookEntry[];
-  /** Every story shape (plot, climax, solution, ending) made for this child. */
+  /** Every story shape (plot, solution, ending) made for this child. */
   readonly combos: readonly string[];
 }
 

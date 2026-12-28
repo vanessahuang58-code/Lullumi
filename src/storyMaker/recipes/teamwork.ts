@@ -10,11 +10,12 @@ export const teamwork: Recipe = {
   premises: [
     {
       id: 'stuck-friend',
+      troubles: ['creature', 'build'],
       titles: ['Helping {friend}', 'A Friend in a Pickle'],
       blurb: 'A new friend is stuck, and it takes everyone to get them free.',
       problem: 'the stuck friend',
       goal: 'get {friend} unstuck',
-      fixed: '{friend} was free at last',
+      fixed: '{friend} was free again',
       trigger: line(
         '{friend} was stuck!',
         '“Help! Over here!” {name} ran to look. It was {friend}, stuck fast in a muddy hole and wriggling as hard as possible.',
@@ -38,6 +39,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'build-together',
+      troubles: ['build', 'event'],
       titles: ['The Biggest {thing.kind} Ever Built', 'Build It Together'],
       blurb: 'The town needs something built by sunset, and nobody can do it alone.',
       problem: 'the big building job',
@@ -67,6 +69,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'big-race',
+      troubles: ['rival', 'event', 'journey'],
       titles: ['The Great Race', 'Ready, Set, Together!'],
       blurb: 'A big race turns into a lesson in helping friends cross the line.',
       problem: 'the tricky race',
@@ -95,6 +98,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'lost-home',
+      troubles: ['journey', 'creature', 'search'],
       titles: ['{friend} Finds the Way Home', 'The Long Way Home'],
       blurb: 'A lost friend needs help finding home, and the trip makes everyone closer.',
       problem: 'the long way home',
@@ -123,6 +127,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'heavy-load',
+      troubles: ['build', 'object', 'journey'],
       titles: ['The Very Heavy {thing.kind}', 'Too Heavy for One'],
       blurb: 'Something important is far too heavy to carry alone.',
       problem: 'the too-heavy {thing.kind}',
@@ -151,6 +156,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'band-show',
+      troubles: ['event', 'build', 'search'],
       titles: ['The Show Must Go On', 'The Little Band'],
       blurb: 'The big show is tonight, but the band is missing everything it needs.',
       problem: 'the show that might not happen',
@@ -179,6 +185,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'new-kid',
+      troubles: ['creature', 'fear', 'rival'],
       titles: ['The New Friend in Town', 'Room for One More'],
       blurb: 'A shy new friend wants to join in but doesn’t know how.',
       problem: 'the left-out feeling',
@@ -207,6 +214,7 @@ export const teamwork: Recipe = {
     },
     {
       id: 'broken-bridge',
+      troubles: ['build', 'journey'],
       titles: ['The Broken Bridge', 'How to Cross a River'],
       blurb: 'The only bridge is broken, and the other side is waiting.',
       problem: 'the broken bridge',
@@ -233,66 +241,6 @@ export const teamwork: Recipe = {
       words: ['bridge', 'river', 'cross', 'broken', 'water', 'other', 'side'],
       leansOn: ['friend'],
     },
-  ],
-  middles: [
-    line(
-      '{pal} came to help!',
-      'Then {pal} came running. “I heard there was a problem. I’m very good at problems!” Now they were a team of four.',
-    ),
-    line(
-      'They made a plan.',
-      'They sat in a circle and made a plan. {name} drew it in the dirt with a stick: a circle, an arrow, and a big smiley face.',
-    ),
-    line(
-      'Everyone said one idea.',
-      'Everyone shared one idea, even the small ones. “Every idea is a good start,” said {name}.',
-    ),
-    line(
-      '{pal} said, “Count me in!”',
-      'Along came {pal}, who had been watching from a branch. “Count me in!” And with one more friend, everything felt possible.',
-    ),
-  ],
-  tries: [
-    line(
-      'It did not work. Yet.',
-      'They tried their first plan. It didn’t work. They tried again. Still no. “Not yet,” said {name}. “That’s different from not ever.”',
-    ),
-    line(
-      'They got a bit grumpy.',
-      'Everyone was tired, and a little bit grumpy. {buddy} bumped {pal}, and {pal} said, “Hey!” Then they both said, “Sorry.”',
-    ),
-    line(
-      'One friend could not do it.',
-      '{buddy} tried to do it all alone, very fast. Whoops! It all came tumbling down.',
-    ),
-  ],
-  climaxes: [
-    line(
-      'Too big for one!',
-      'Now it was the hardest part. It was much too big for one friend. {buddy} couldn’t do it. {pal} couldn’t do it. Even {name} couldn’t do it alone.',
-    ),
-    line(
-      'It is now or never!',
-      'There was only one chance left to {goal}. Everyone looked at each other. Could they really do it?',
-    ),
-    line(
-      'They had to try together.',
-      'The wind blew. The sky grew darker. “If we’re going to {goal},” said {name}, “we have to do it together, right now.”',
-    ),
-  ],
-  aftermaths: [
-    line(
-      'Hooray! A team hug!',
-      'Everyone cheered and squeezed into one enormous team hug, paws, wings and all.',
-    ),
-    line(
-      'They had a party.',
-      'That evening there was a party {place}, with {food} for everyone and music until the stars came out.',
-    ),
-    line(
-      '{friend} said thank you.',
-      '“Thank you,” said {friend}, eyes shining. “I couldn’t have done it without you.” “And we couldn’t have done it without YOU,” said {name}.',
-    ),
   ],
   endings: [
     {

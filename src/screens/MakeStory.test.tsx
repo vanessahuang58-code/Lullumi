@@ -12,6 +12,14 @@ import { MakeStory } from './MakeStory';
 
 const mockPush = jest.fn();
 
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: {
+      getSession: async () => ({ data: { session: { user: { email: 'parent@example.com' } } } }),
+    },
+  }),
+}));
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => ({}),
