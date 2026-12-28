@@ -5,7 +5,7 @@ const step1: PageTexts = [
   'Little rice ball.',
   'Up the mountain.',
   'Kororin! Roll!',
-  'The mice sing!',
+  'The mice cheer!',
   'See the sun?',
   '{name} says, “Together!”',
   'Step, step, step.',
@@ -45,7 +45,7 @@ const step3: PageTexts = [
   'That night you rested in a wooden mountain hut. Far below, the town lights twinkled like spilled rice. You almost rolled with joy.',
   'Before dawn, the last steps were steep and cold. Step, breathe, step. “Only five more minutes,” said Grandpa. And this time, it was true.',
   'The sky turned pink, then gold. And up came the sun, round and red, just like the little plum inside you! This time you did not roll. You glowed.',
-  'Little rice ball, you are small, and you climbed a mountain. Far below, in their burrow, the mice were still singing for you.',
+  'Little rice ball, you are small, and you climbed a mountain. Far below, in their burrow, the mice were still cheering for you.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -53,15 +53,15 @@ const step4: PageTexts = [
   'Little rice ball, you were made this morning by Grandma’s warm, wet hands, pressed into a neat triangle and wrapped in a crisp jacket of dark green seaweed.',
   'Inside you, right in your middle, was a red pickled plum, sour and bright, like a tiny hidden sun. You rode up the mountain in {name}’s picnic bag, bump, bump, bump.',
   'At the picnic rock you peeked out at the view. You were so excited that you did what you always do when you are excited. You rolled. Kororin, kororin! Down the slope and into a hole.',
-  'Down below, in a cozy burrow lit by acorn lamps, tiny mice danced around you in a ring and said, “Kororin, sutton-ton! A rice ball rolled in, what fun!”',
-  '{name} knelt by the hole and listened to the happy song. “From the very top of the mountain,” squeaked the oldest mouse, “you can watch the sun come up.”',
+  'Down below, in a cozy burrow lit by acorn lamps, tiny mice danced around you in a ring and cheered, “Kororin, sutton-ton! A rice ball rolled in, what fun!”',
+  '{name} knelt by the hole and listened to the happy cheers. “From the very top of the mountain,” squeaked the oldest mouse, “you can watch the sun come up.”',
   'You had never seen the sun come up. Not once. “But I’m so small,” you whispered, “and the mountain is so big.” “Then we’ll go together,” said {name}, “one step at a time.”',
   'Up mossy stone steps you went, under cedar trees as tall as towers. Hikers passed and called “Konnichiwa!” “Only five more minutes,” said Grandpa at every single bend.',
   'At a little shrine with a bright red gate, {name} bowed twice, clapped twice and bowed once more, the way people do at shrines in Japan. A bell rang softly in the wind.',
   'That night you rested in a wooden mountain hut. Far, far below, the town lights twinkled like spilled grains of rice. You were so happy you almost rolled right off the windowsill.',
   'Before dawn, in the cold and the dark, the last steps were the steepest. Step, breathe, step. “Only five more minutes,” said Grandpa. And this time, it was true.',
   'The sky turned pink, then orange, then gold. And the sun rose, round and red, just like the little plum inside you. You were very excited. But you did not roll. You glowed.',
-  'Little rice ball, you are small, and you climbed a whole mountain. Grandpa said “Good morning” to the sun. And far below, in their burrow, the mice were still singing for you.',
+  'Little rice ball, you are small, and you climbed a whole mountain. Grandpa said “Good morning” to the sun. And far below, in their burrow, the mice were still cheering for you.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -69,15 +69,15 @@ const step5: PageTexts = [
   'Little rice ball, you were made this morning by Grandma’s warm, wet hands, pressed into a neat triangle and wrapped in a crisp jacket of dark green seaweed, called nori.',
   'Inside you, right in your middle, was a red pickled plum, sour and bright, like a tiny hidden sun. You rode up the mountain in {name}’s picnic bag, bump, bump, bump, past fields and a slow little stream.',
   'At the picnic rock you peeked out at the view. You were so excited that you did what you always do when you are excited. You rolled. Kororin, kororin! Down the grassy slope and into a hole.',
-  'Down below, in a cozy burrow lit by acorn lamps, tiny mice danced around you in a ring and said, “Kororin, sutton-ton! A rice ball rolled in, what fun!” They had never had such a round guest.',
-  '{name} knelt by the hole and listened to the happy song. “From the very top of the mountain,” squeaked the oldest mouse, wiggling her whiskers, “you can watch the sun come up.”',
+  'Down below, in a cozy burrow lit by acorn lamps, tiny mice danced around you in a ring and cheered, “Kororin, sutton-ton! A rice ball rolled in, what fun!” They had never had such a round guest.',
+  '{name} knelt by the hole and listened to the happy cheers. “From the very top of the mountain,” squeaked the oldest mouse, wiggling her whiskers, “you can watch the sun come up.”',
   'You had never seen the sun come up. Not once. “But I’m so small,” you whispered, “and the mountain is so big.” “Then we’ll go together,” said {name}, “one step at a time.”',
   'Up mossy stone steps you went, under cedar trees as tall as towers. Hikers passed and called “Konnichiwa!” which means hello. “Only five more minutes,” said Grandpa at every single bend.',
   'At a little shrine with a bright red gate, {name} bowed twice, clapped twice and bowed once more, the way people do at shrines in Japan. A bell rang softly in the wind, like a hello from the mountain.',
   'That night you rested in a wooden mountain hut. Far, far below, the town lights twinkled like spilled grains of rice. You were so happy you almost rolled right off the windowsill. Almost.',
   'Before dawn, in the cold and the dark, the last steps were the steepest of all. Step, breathe, step. Your seaweed jacket shivered. “Only five more minutes,” said Grandpa. And this time, it was true.',
   'The sky turned pink, then orange, then gold. And the sun rose, round and red, just like the little plum inside you. You were very, very excited. But you did not roll. You stayed, and you glowed.',
-  'Little rice ball, you are small, and you climbed a whole mountain. Grandpa said “Ohayō, good morning” to the sun. And far below, in their burrow, the mice were still singing for you.',
+  'Little rice ball, you are small, and you climbed a whole mountain. Grandpa said “Ohayō, good morning” to the sun. And far below, in their burrow, the mice were still cheering for you.',
 ];
 
 /** Ages 8-9 challenging. */
@@ -85,15 +85,15 @@ const step6: PageTexts = [
   'Little rice ball, you were made this morning by Grandma’s warm, wet hands, pressed into a neat triangle and wrapped in a crisp jacket of dark green seaweed, called nori. She hummed while she made you, so you began the day with a song.',
   'Inside you, right in your middle, was a red pickled plum, sour and bright, like a tiny hidden sun. You rode up the mountain in {name}’s picnic bag, bump, bump, bump, past rice fields and a slow little stream full of clouds.',
   'At the picnic rock you peeked out at the view, at all the green folds of the hills. You were so excited that you did what you always do when you are excited. You rolled. Kororin, kororin! Down the grassy slope and into a hole.',
-  'Down below, in a cozy burrow lit by acorn lamps, tiny mice danced around you in a ring and said, “Kororin, sutton-ton! A rice ball rolled in, what fun!” They had never had such a round, polite guest.',
-  '{name} knelt by the hole and listened to the happy song drifting up from the dark. “From the very top of the mountain,” squeaked the oldest mouse, wiggling her silver whiskers, “you can watch the sun come up.”',
+  'Down below, in a cozy burrow lit by acorn lamps, tiny mice danced around you in a ring and cheered, “Kororin, sutton-ton! A rice ball rolled in, what fun!” They had never had such a round, polite guest.',
+  '{name} knelt by the hole and listened to the happy cheers drifting up from the dark. “From the very top of the mountain,” squeaked the oldest mouse, wiggling her silver whiskers, “you can watch the sun come up.”',
   'You had never seen the sun come up. Not once in your whole short life. “But I’m so small,” you whispered, “and the mountain is so very big.” “Then we’ll go together,” said {name}, “one step at a time.”',
   'Up mossy stone steps you went, under cedar trees as tall as towers, older than anyone could remember. Hikers passed and called “Konnichiwa!” which means hello. “Only five more minutes,” said Grandpa at every single bend.',
   'At a little shrine with a bright red gate, {name} bowed twice, clapped twice and bowed once more, the way people do at shrines in Japan. A bell rang softly in the wind, like a hello from the mountain itself.',
   'That night you rested in a wooden mountain hut with paper lanterns and warm tea for the grown-ups. Far, far below, the town lights twinkled like spilled grains of rice. You were so happy you almost rolled right off the windowsill. Almost.',
   'Before dawn, in the cold and the dark, the last steps were the steepest of all. Step, breathe, step. Your seaweed jacket shivered, and the stars felt close enough to touch. “Only five more minutes,” said Grandpa. And this time, it was true.',
   'The sky turned pink, then orange, then gold. And the sun rose, round and red, just like the little plum hidden inside you. You were very, very excited. But you did not roll, not one bit. You stayed right where you were, and you glowed.',
-  'Little rice ball, you are small, and you climbed a whole mountain to meet the morning. Grandpa said “Ohayō, good morning” to the sun. And far below, in their burrow, the mice were still singing for you.',
+  'Little rice ball, you are small, and you climbed a whole mountain to meet the morning. Grandpa said “Ohayō, good morning” to the sun. And far below, in their burrow, the mice were still cheering for you.',
 ];
 
 export default {

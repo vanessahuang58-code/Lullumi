@@ -105,7 +105,7 @@ export default {
   touches: ['feelings-strategy', 'collect-them'],
   blurb:
     'At the Pinecone Club, today’s badge is for being brave, and Quillon the hedgehog is scared of the dark cave. {name} makes up a brave song, and together they find something wonderful.',
-  lesson: 'Being brave can mean taking small steps together, singing softly, and trying.',
+  lesson: 'Being brave can mean taking small steps together, whispering softly, and trying.',
   artStyle:
     'Bold, cheerful flat-graphic illustration with crisp geometric shapes, big blocks of color and simple dot eyes, like a lively preschool sing-along book: pine-green hillside, a round wooden clubhouse with a pinecone sign, a felt badge board with colorful round badges. Mumford is a huge, soft brown bear in a green neckerchief with an open-mouthed singing face and musical notes bursting out of him; Quillon is a small, round hedgehog with a cream face and a tidy fan of prickles, often curled into a ball or counting on tiny fingers. Inside Whispering Cave everything turns deep navy and slate, with a yellow torch beam, until the torch goes off and the ceiling fills with hundreds of tiny blue-green glowing dots. Big lettering for BRAVE! and FREEZE! as part of the art. Joyful, rhythmic, reassuring.',
   scenes: [

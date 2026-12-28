@@ -66,7 +66,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'In Wibbleton Woods, where the jibberjams grow, lives Fandango Floofington, fox of the show, with a tail like a bonfire, a duster, a cloud: a floofity-floof, and he’s terribly proud! “Floof, floof!” he says.',
+  'In Wibbleton Woods, where the jibberjams grow, lives Fandango Floofington, fox of the show, with a tail like a bonfire, a duster, a cloud: a floofity-floof, and he’s terribly proud! “Floof, floof!” he crows.',
   'Each week, Fandango starts a brand-new craze: spoon earrings, back-hopping, saying “Flumph!” on wet days. And all of the foxes copy every last one, from Ziggle and Zuff to the Flobberty-Flun. “If Fandango does it, it must be fun!”',
   'One night, he naps in the Mothling Meadow, where the fuzzy mothlings flitter and glow. They spot his tail. “Ooh! Floof for our lunch!” And all the night long: munch-a-crunch, munch-a-crunch. Fandango just snores.',
   'In the morning, he yawns and he looks at his tail. It’s a noodle! A string! A wiggly bare trail! “Oh, flibbertigoodle! Oh, wibbersnatch, NO! The floof will grow back, but it’s ever so slow!”',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'In Wibbleton Woods, where the jibberjams grow, lives Fandango Floofington, fox of the show, with a tail like a bonfire, a duster, a cloud: a floofity-floof, and he’s terribly proud! “Floof, floof!” he says, as he brushes it twice, then three times, then nine, just to make it look nice.',
+  'In Wibbleton Woods, where the jibberjams grow, lives Fandango Floofington, fox of the show, with a tail like a bonfire, a duster, a cloud: a floofity-floof, and he’s terribly proud! “Floof, floof!” he crows, as he brushes it twice, then three times, then nine, just to make it look nice.',
   'Each week, Fandango starts a brand-new craze: spoon earrings, back-hopping, saying “Flumph!” on wet days. And all of the foxes copy every last one, from Ziggle and Zuff to the Flobberty-Flun. “If Fandango does it,” they say, “it must be fun!” Even the ones who look silly in spoons.',
   'One night, he naps in the Mothling Meadow, where the fuzzy mothlings flitter and glow. (Baby moths really do love to nibble wool and fur!) They spot his tail. “Ooh! Floof for our lunch!” And all the night long: munch-a-crunch, munch-a-crunch. Fandango just snores.',
   'In the morning, he yawns and he looks at his tail. It’s a noodle! A string! A wiggly bare trail! “Oh, flibbertigoodle! Oh, wibbersnatch, NO! The floof will grow back, but it’s ever so slow!” He hides it behind a tree. Then a bucket. Then behind {name}.',
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'Fandango’s ears droop, and his whiskers go flop. “No, Granny. The mothlings munched floof till they popped. I didn’t want to be the one noodle in town, so I tried to make everyone’s floof come down.” He hangs his head so low his nose touches the grass.',
   'Down go the scissors, clink-clunk on the ground. “Good advice,” says Granny, “helps YOU all around, not just the one giving it. Always ask who it’s for.” But listen: munch, munch! The hungry mothlings are looking for more floof for lunch!',
   'Munch-a-crunch! The mothlings nibble away, as happy as mothlings can be on a day. And every fox tail, whether floofy or thin, is left all alone, with a wiggle and grin. Fandango says sorry to every fox, one by one, even the Flobberty-Flun.',
-  'Weeks later, a teeny floof sprouts on the end. Fandango starts one more craze for each friend: “Being YOU is IN!” And the foxes all spin, wiggling big tails, small tails, and one noodle with a tuft. Grin! “Floof, floof!” says Fandango. “Well, a little floof.”',
+  'Weeks later, a teeny floof sprouts on the end. Fandango starts one more craze for each friend: “Being YOU is IN!” And the foxes all spin, wiggling big tails, small tails, and one noodle with a tuft. Grin! “Floof, floof!” crows Fandango. “Well, a little floof.”',
 ];
 
 export default {

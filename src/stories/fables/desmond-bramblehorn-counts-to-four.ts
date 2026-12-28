@@ -105,7 +105,7 @@ export default {
   touches: ['grumpy-heart', 'feelings-strategy', 'shout-along'],
   source: { tale: 'The Bull and the Wild Goats', origin: 'Aesopic tradition' },
   blurb:
-    'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a song for that. Several times.',
+    'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a rhyme for that. Several times.',
   lesson: 'Never tease someone who is already having a hard day. Be their shelter instead.',
   artStyle:
     'Chunky textured gouache with visible brushstrokes and soft crayon outlines, warm meadow yellows and greens turning to stormy plum and slate, then washed bright with a rainbow at the end. Buttercrumb Meadow sits at the foot of Crumblecrag Mountain, a tall lumpy mountain with a zigzag path and a small round cave lined with straw. Desmond “Dez” Bramblehorn is an enormous, shaggy, rust-brown bull with curly fur, wide cream horns with a daisy chain looped on the left horn, big gentle eyes, and a fussy little frown when a flower is out of place; when he sings his counting song, he lifts one front hoof high and his cheeks puff out. His bouquet is wrapped in a long blue ribbon. The goat kids are small and springy: Zig is white with a black zigzag stripe, Zag is black with a white zigzag stripe, and little Zibbet is all ginger with one floppy ear and a flower petal almost always stuck to her lip. Auntie Moo is a round, cream-colored cow in a pearl necklace. Each time the song comes, show tiny musical notes and four little counting dots.',

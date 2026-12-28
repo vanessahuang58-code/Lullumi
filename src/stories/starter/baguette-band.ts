@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Now everything in the bakery wants to play! Two baguettes tap like drumsticks. A croissant toots like a horn. A jam jar shakes. It’s a band!',
   'A band needs a leader to show it when to play. {name} picks up a long, thin breadstick and waves it. {name} is the leader!',
   'The band goes out the door and marches down the hill. {name} goes first. Crumbs fall all over the street!',
-  'They come to a busy market. Everyone wants to sing too! When {name} says “Bon,” they all say “JOUR!”',
+  'They come to a busy market. Everyone wants to join in! When {name} says “Bon,” they all say “JOUR!”',
   'The band plays faster and faster, and louder and louder! Crumbs fly everywhere. A man’s hat flies off! It’s too fast!',
   '{name} is the leader, so {name} can stop them. {name} holds the breadstick up high. “FREEZE!” And everyone stops!',
   'Now {name} waves the breadstick very softly. The band plays soft and slow. Little birds come to dance and eat the crumbs.',

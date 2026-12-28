@@ -104,7 +104,7 @@ export default {
   voice: 'feelings-song',
   touches: ['feelings-strategy'],
   blurb:
-    'Dream the bunny’s tummy flips on her first day at music class. {name} teaches her a little song: when something new is near, find one thing you know right here.',
+    'Dream the bunny’s tummy flips on her first day at music class. {name} teaches her a little rhyme: when something new is near, find one thing you know right here.',
   lesson: 'When something is new, finding one thing you already know helps you feel brave.',
   artStyle:
     'Quiet, cozy watercolor and colored-pencil picture-book art with lots of soft paper texture: a music room with a wooden floor, tall windows, a stripy rug, a shiny brass horn played by a very small mole in a bow tie, a little drum with a red rim, rice shakers, jingle bells and a silver triangle. Warm honey, dusty blue and buttercup yellow. Dream is a small white bunny with long soft ears and yellow rain boots with frog faces on the toes; her flip-flop tummy is shown as a tiny pancake doing somersaults in a little dotted circle. Miss Oona is a tall, kind grey heron in round glasses and a long green scarf. Marlo is a little brown-and-white goat in matching yellow frog boots. Gentle, close-up, tender moments.',

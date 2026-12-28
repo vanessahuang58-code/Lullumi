@@ -91,7 +91,7 @@ const step6: PageTexts = [
   '“Cool,” says Leonidas, and lies down on a towel. “Easy, breezy.” But Spiff is not easy or breezy at all. “Champion of the lion! Champion of the cove! Champion of EVERYTHING!” he shouts, doing victory laps over the crabs.',
   'He polishes his trophy as he flies. He admires his own face in it. He is not looking where he is going. And between two palm trees hangs Mrs. Loopwell’s brand-new hammock, woven from silky spider thread.',
   'Splat! Spiff flies straight into it and sticks fast, trophy and all. Out pops Mrs. Gossamy Loopwell, a grumpy spider in eight striped socks. “My best hammock!” she snaps. “It stays sticky till sundown. If I pull, it rips.”',
-  'Leonidas strolls over. “No worries,” he says, and hums his song. Spiff is wriggling and squeaking. Then {name} remembers how Spiff slid off the lion’s nose with a slippery plop. “Leonidas! Your sun cream is slippery!”',
+  'Leonidas strolls over. “No worries,” he says, and says his rhyme. Spiff is wriggling and squeaking. Then {name} remembers how Spiff slid off the lion’s nose with a slippery plop. “Leonidas! Your sun cream is slippery!”',
   'Leonidas dabs a tiny blob of sun cream on each sticky thread. Spiff slides out, wheee, right into the lion’s big paw. The hammock does not rip one bit. Even Mrs. Loopwell almost smiles. “Hmph. Clever,” she says.',
   '“I beat a lion,” says Spiff quietly, “and then a hammock beat me. One win does not make me champion of everything.” Now he sits on the lion’s nose stripe as assistant lifeguard. “Easy, breezy,” they say, “that’s how it goes.”',
 ];

@@ -4121,7 +4121,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'Dream the bunny’s tummy flips on her first day at music class. {name} teaches her a little song: when something new is near, find one thing you know right here.',
+      'Dream the bunny’s tummy flips on her first day at music class. {name} teaches her a little rhyme: when something new is near, find one thing you know right here.',
     pages: 12,
     load: () => import('./starter/when-something-new-happens'),
   },
@@ -5970,7 +5970,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a song for that. Several times.',
+      'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a rhyme for that. Several times.',
     pages: 12,
     load: () => import('./fables/desmond-bramblehorn-counts-to-four'),
   },
@@ -6220,7 +6220,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesClever',
     blurb:
-      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She rhymes it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
+      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
     pages: 18,
     load: () => import('./fables/farmer-tumbleby-sings-a-snake-warm'),
   },
@@ -9080,7 +9080,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'Vincenzo the llama has the fluffiest topknot in the mountains and admires it in every spoon, teapot and trumpet. His little sister Fluffalina has scruffy wool and the calmest song in Highpuff. When a tiny goat gets lost, {name} finds a much better use for Vincenzo’s pocket mirror.',
+      'Vincenzo the llama has the fluffiest topknot in the mountains and admires it in every spoon, teapot and trumpet. His little sister Fluffalina has scruffy wool and the calmest words in Highpuff. When a tiny goat gets lost, {name} finds a much better use for Vincenzo’s pocket mirror.',
     pages: 12,
     load: () => import('./fables/vincenzo-plushwool-looks-in-every-spoon'),
   },
