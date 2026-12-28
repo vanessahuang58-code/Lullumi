@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { accounts } from '@/account/accounts';
 import { forget, loadSaved, save } from '@/storage/device';
-import { dayOf } from '@/storyMaker/dailyLimit';
+import { dayOf } from '@/family/days';
 import { storyMaker } from '@/storyMaker/endpoints';
 import type { MadeStory } from '@/storyMaker/types';
 import { stories } from '@/stories/catalog';

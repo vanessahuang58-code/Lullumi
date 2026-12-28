@@ -2,13 +2,16 @@ import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint'
 
 import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
+import { daysVisited, savedVisits } from '@/account/visits';
+import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { forget, loadSaved, save } from '@/storage/device';
 
-import { countStory, DailyLimit, storyIsLeft, today } from './dailyLimit';
+import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import { storyPlan } from './plan';
+import { extraStories } from './stars';
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
@@ -123,15 +126,15 @@ export const makeStory = new Endpoint(
     // Asked before making, so the second check below waits for nothing.
     const account = await getAccount();
     const trying = isTrying(account.signedIn);
-    const storyDay = () => {
+    const isLeft = () => {
       const on = today();
-      return { on, trying, most: storyPlan(account, on).most };
+      const extra = extraStories(daysVisited(savedVisits(), on));
+      return storyIsLeft({ on, trying, most: storyPlan(account, on).most + extra });
     };
-    if (!storyIsLeft(storyDay())) throw new NoStoryLeftError();
+    if (!isLeft()) throw new NoStoryLeftError();
     const made = await makeSafely(input);
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-    const day = storyDay();
-    if (!storyIsLeft(day)) throw new NoStoryLeftError();
+    if (!isLeft()) throw new NoStoryLeftError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
@@ -144,7 +147,7 @@ export const makeStory = new Endpoint(
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
-    const limit = countStory(day);
+    const limit = countStory(trying);
     return { made: values, limit, gone };
   },
   {

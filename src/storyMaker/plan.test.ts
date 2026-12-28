@@ -40,8 +40,6 @@ describe('planInWords', () => {
     expect(planInWords({ most: 2, welcomeThrough: 'March 4' })).toBe(
       `2 new stories a day through March 4, then ${free} a day.`,
     );
-    expect(planInWords({ most: 1 })).toBe(
-      '1 new story a day, or 2 the day after all of them are made.',
-    );
+    expect(planInWords({ most: 1 })).toBe('1 new story a day.');
   });
 });

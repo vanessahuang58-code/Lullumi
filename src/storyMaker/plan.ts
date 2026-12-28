@@ -1,6 +1,5 @@
 import type { Account } from '@/account/session';
-
-import { dayNumber, dayOf, mostWhenEarned } from './dailyLimit';
+import { dayOf } from '@/family/days';
 
 /** What a family can be on. Nothing sells the paid plan yet. */
 export type Plan = 'free' | 'paid';
@@ -19,10 +18,16 @@ const welcomeBegins = '2027-1-5';
 
 /** What a family's plan makes on one day. */
 export interface StoryPlan {
-  /** New stories, before any earned the day before: `mostOn` counts those. */
+  /** New stories, before an extra one that visits bring. */
   readonly most: number;
   /** The last day a new account makes more, such as "January 9", while that lasts. */
   readonly welcomeThrough?: string;
+}
+
+/** A day named as `dayOf` does, as a count of days, so days can be added and compared. */
+function dayNumber(day: string): number {
+  const [year = NaN, month = NaN, date = NaN] = day.split('-').map(Number);
+  return Date.UTC(year, month - 1, date) / 86_400_000;
 }
 
 const monthAndDay = new Intl.DateTimeFormat('en-US', {
@@ -55,7 +60,5 @@ export function planInWords({ most, welcomeThrough }: StoryPlan): string {
   const perDay = `${most} new ${most === 1 ? 'story' : 'stories'} a day`;
   return welcomeThrough
     ? `${perDay} through ${welcomeThrough}, then ${storiesPerDay.free} a day.`
-    : most < mostWhenEarned
-      ? `${perDay}, or ${mostWhenEarned} the day after all of them are made.`
-      : `${perDay}.`;
+    : `${perDay}.`;
 }

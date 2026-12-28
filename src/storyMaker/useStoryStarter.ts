@@ -4,22 +4,16 @@ import { useCallback, useRef, useState } from 'react';
 
 import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
+import { daysVisited, getVisits } from '@/account/visits';
+import { useToday } from '@/family/days';
 import { getReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
-import {
-  getDailyLimit,
-  madeOn,
-  mostAnyDay,
-  mostOn,
-  perDayWithin,
-  storiesLeft,
-  useToday,
-  whyNoStory,
-} from './dailyLimit';
+import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
+import { extraStories, starsInWords } from './stars';
 import type { StoryKind } from './types';
 
 /** Why no story can be started right now. */
@@ -40,7 +34,8 @@ export function useStoryStarter() {
   const account = useSuspense(getAccount);
   const trying = isTrying(account.signedIn);
   const plan = storyPlan(account, on);
-  const { most } = plan;
+  const days = daysVisited(useSuspense(getVisits), on);
+  const most = plan.most + extraStories(days);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
@@ -85,16 +80,12 @@ export function useStoryStarter() {
     }
   }
 
-  const mostToday = mostOn(limit, { on, most });
-  const canEarn = perDayWithin(limit, mostAnyDay(most));
-  let gift: string | undefined;
-  if (trying) gift = undefined;
-  else if (mostToday > most)
-    gift = `You get ${mostToday} today, because you made all your stories yesterday!`;
-  // Not when a grown-up picked fewer.
-  else if (plan.welcomeThrough && mostToday === most) gift = planInWords(plan);
-  else if (canEarn > mostToday && madeOn(limit, on) === 0)
-    gift = `Make today’s story, and you get ${canEarn} tomorrow!`;
+  const left = storiesLeft(limit, { on, most });
+  // Not when a grown-up's pick leaves no room for the extra story, or once it is made.
+  const showStars =
+    !trying &&
+    perDayWithin(limit, plan.most + 1) > plan.most &&
+    !(extraStories(days) && left === 0);
 
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
@@ -111,11 +102,13 @@ export function useStoryStarter() {
     making,
     failed: status === 'failed',
     /** New stories left today. */
-    left: storiesLeft(limit, { on, most }),
-    /** Good news about extra stories, today's or tomorrow's. */
-    gift,
-    /** New stories tomorrow makes when today's are all made. */
-    canEarn,
+    left,
+    /** A new account's extra stories and when they end, unless a grown-up picked fewer. */
+    welcome:
+      plan.welcomeThrough && perDayWithin(limit, plan.most) === plan.most
+        ? planInWords(plan)
+        : undefined,
+    stars: showStars ? starsInWords(days) : undefined,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
     /** Set when a story can't be started now; `StoryStopCard` says why. */

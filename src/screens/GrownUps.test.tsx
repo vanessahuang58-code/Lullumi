@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
-import { dayOf } from '@/storyMaker/dailyLimit';
+import { dayOf } from '@/family/days';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
@@ -69,7 +69,7 @@ describe('GrownUps', () => {
     renderPage();
     answer('36');
     expect(await screen.findByText(/a day through March 4, then/)).toBeTruthy();
-    const usual = screen.getByRole('radio', { name: '2' });
+    const usual = screen.getByRole('radio', { name: '3' });
     expect(usual.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByRole('radio', { name: '1' }));
     await waitFor(() => expect(usual.getAttribute('aria-checked')).toBe('false'));
@@ -100,16 +100,17 @@ describe('GrownUps', () => {
     }
   });
 
-  it('says how a second story is earned when the plan makes one a day', async () => {
+  it('counts the days with Lullumi, and the extra story on the fifth', async () => {
     mockPlan = { most: 1 };
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    save('story-limit', { perDay: null, day: dayOf(yesterday), made: 1, most: 1 });
-    renderPage();
-    answer('36');
-    expect(await screen.findByText(/^1 new story a day, or 2 the day after/)).toBeTruthy();
-    expect(screen.getByTestId('made-today').textContent).toBe('Made today: 0 of 2');
-    expect(screen.getByRole('radio', { name: '2' }).getAttribute('aria-checked')).toBe('true');
+    save('visits', { day: dayOf(new Date()), days: 5 });
+    try {
+      renderPage();
+      answer('36');
+      expect((await screen.findByTestId('days-visited')).textContent).toContain('Lullumi: 5');
+      expect(screen.getByTestId('made-today').textContent).toBe('Made today: 0 of 2');
+    } finally {
+      forget('visits');
+    }
   });
 
   it('lets a grown-up pick the books’ language', async () => {

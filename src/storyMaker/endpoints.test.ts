@@ -3,7 +3,7 @@ import { renderDataHook } from '@data-client/test';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 
-import { forget, loadSaved } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 
 import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
@@ -114,32 +114,21 @@ describe('makeStory', () => {
     }
   });
 
-  it('gives two the day after all were made, and one again after a story is left over', async () => {
+  it('makes one extra on the fifth day, unless a grown-up picked fewer', async () => {
     mockMost = 1;
     const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
-    jest.useFakeTimers({ now: new Date(2026, 11, 24, 20) });
-    const makeAll = async (on: number) => {
-      jest.setSystemTime(new Date(2026, 11, on, 7));
-      let count = 0;
-      while (
-        await makeStory(input).then(
-          () => true,
-          () => false,
-        )
-      )
-        count++;
-      return count;
-    };
+    jest.useFakeTimers({ now: new Date(2027, 0, 14, 7) });
+    save('visits', { day: '2027-1-13', days: 4 });
     try {
-      expect(await makeAll(24)).toBe(1);
-      expect(await makeAll(25)).toBe(2);
-      expect(await makeAll(26)).toBe(2);
-      jest.setSystemTime(new Date(2026, 11, 27, 7));
       await makeStory(input);
-      expect(await makeAll(28)).toBe(1);
-      expect(await makeAll(30)).toBe(1);
+      await setPerDay({ perDay: 1 });
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      await setPerDay({ perDay: null });
+      await expect(makeStory(input)).resolves.toBeTruthy();
+      await expect(makeStory(input)).rejects.toThrow('No new story');
     } finally {
       mockMost = 1000;
+      forget('visits');
       jest.useRealTimers();
       make.mockRestore();
     }

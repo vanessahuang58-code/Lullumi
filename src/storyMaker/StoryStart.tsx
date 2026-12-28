@@ -170,11 +170,12 @@ export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
-      {starter?.gift ? (
-        <Text role="bodySm" tone="secondary" testID="story-gift">
-          🎁 {starter.gift}
+      {starter?.welcome ? (
+        <Text role="bodySm" tone="secondary" testID="welcome">
+          🎁 {starter.welcome}
         </Text>
       ) : null}
+      {starter ? <Stars starter={starter} /> : null}
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap Make my story to try again.
@@ -182,6 +183,14 @@ export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
       ) : null}
     </>
   );
+}
+
+function Stars({ starter: { stars } }: { readonly starter: StoryStarter }) {
+  return stars ? (
+    <Text role="bodySm" tone="secondary" testID="stars">
+      {stars}
+    </Text>
+  ) : null;
 }
 
 function StoriesLeft({ starter: { free, left } }: { readonly starter: StoryStarter }) {
@@ -239,11 +248,12 @@ export function StoryStopCard({
           spoken
           level={level}
           heading="🌙 All done making stories today"
-          text={`Come back tomorrow to make ${starter.canEarn > 1 ? `${starter.canEarn} new ones` : 'a new one'} with Lumi! You can read your stories again as many times as you like.`}
+          text="Come back tomorrow to make a new one with Lumi! You can read your stories again as many times as you like."
         >
           <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
             <LibraryButton />
           </Inline>
+          <Stars starter={starter} />
         </NoticeCard>
       );
   }

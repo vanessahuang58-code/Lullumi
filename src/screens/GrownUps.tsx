@@ -16,6 +16,8 @@ import { StyleSheet } from 'react-native';
 
 import { isTrying } from '@/account/accounts';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
+import { daysVisited, getVisits } from '@/account/visits';
+import { useToday } from '@/family/days';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
@@ -37,16 +39,9 @@ import {
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
-import {
-  getDailyLimit,
-  madeOn,
-  mostAnyDay,
-  mostOn,
-  perDayWithin,
-  setPerDay,
-  useToday,
-} from '@/storyMaker/dailyLimit';
+import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
+import { extraStories, starsToLight } from '@/storyMaker/stars';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -339,8 +334,10 @@ function StoriesPerDay() {
   const on = useToday();
   const account = useSuspense(getAccount);
   const plan = storyPlan(account, on);
+  const days = daysVisited(useSuspense(getVisits), on);
+  const mostToday = plan.most + extraStories(days);
+  const highestPick = plan.most + 1;
   const trying = isTrying(account.signedIn);
-  const highestPick = mostAnyDay(plan.most);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -357,7 +354,10 @@ function StoriesPerDay() {
       {trying ? null : (
         <>
           <Text role="body" testID="made-today">
-            Made today: {madeOn(limit, on)} of {mostOn(limit, { on, most: plan.most })}
+            Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
+          </Text>
+          <Text role="body" testID="days-visited">
+            Days with Lullumi: {days}. Every {starsToLight}th day makes 1 extra story.
           </Text>
           <Choices
             label="At most in one day"

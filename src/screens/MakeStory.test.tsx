@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cleanup, act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
-import { dayOf } from '@/storyMaker/dailyLimit';
+import { dayOf } from '@/family/days';
 import { storyMaker } from '@/storyMaker/endpoints';
 import type { MadeStory } from '@/storyMaker/types';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -115,31 +115,42 @@ describe('MakeStory daily limit', () => {
     try {
       save('story-limit', { perDay: null, day: '', made: 0 });
       await renderForm();
-      expect(screen.getByTestId('story-gift').textContent).toContain('through March 4, then');
+      expect(screen.getByTestId('welcome').textContent).toContain('through March 4, then');
       cleanup();
       save('story-limit', { perDay: 1, day: '', made: 0 });
       await renderForm();
-      expect(screen.queryByTestId('story-gift')).toBeNull();
+      expect(screen.queryByTestId('welcome')).toBeNull();
     } finally {
       mockPlan = { most: 3 };
     }
   });
 
-  it('says how a second story is earned, then why there are two', async () => {
+  it('counts toward the extra story, unless a grown-up’s pick leaves no room for it', async () => {
+    save('visits', { day: dayOf(new Date()), days: 5 });
     mockPlan = { most: 1 };
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
     try {
       save('story-limit', { perDay: null, day: '', made: 0 });
       await renderForm();
-      expect(screen.getByTestId('story-gift').textContent).toContain('you get 2 tomorrow');
-      cleanup();
-      save('story-limit', { perDay: null, day: dayOf(yesterday), made: 1, most: 1 });
-      await renderForm();
-      expect(screen.getByTestId('story-gift').textContent).toContain('You get 2 today');
+      expect(screen.getByTestId('stars').textContent).toContain('extra story today');
       expect(screen.getByTestId('stories-left').textContent).toBe('2 new stories left today');
+      cleanup();
+      save('story-limit', { perDay: null, day: dayOf(new Date()), made: 2 });
+      render(
+        <DataProvider>
+          <ThemeRoot>
+            <MakeStory />
+          </ThemeRoot>
+        </DataProvider>,
+      );
+      expect(await screen.findByTestId('all-made')).toBeTruthy();
+      expect(screen.queryByTestId('stars')).toBeNull();
+      cleanup();
+      save('story-limit', { perDay: 1, day: '', made: 0 });
+      await renderForm();
+      expect(screen.queryByTestId('stars')).toBeNull();
     } finally {
       mockPlan = { most: 3 };
+      forget('visits');
     }
   });
 
