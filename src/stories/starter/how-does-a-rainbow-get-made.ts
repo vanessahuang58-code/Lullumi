@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rain stops. {name} sees a rainbow! How? Let’s find out!',
-  'Sunlight looks white, but every color is hiding inside.',
-  'A glass of water on the windowsill. A floor rainbow! Lumi pounces!',
-  'Light bends in water. Each color bends a different way.',
-  'Flashlight, mirror, water: a ceiling rainbow! Lumi leaps. Too high!',
-  'Say it with {name}: red, orange, yellow, green, blue, violet!',
-  '“Why only after rain?” asks {name}. Let’s find out!',
-  'Every raindrop bends sunlight, like a tiny glass ball.',
-  'To see a rainbow, the sun must be behind you.',
-  '{name} sprays the hose with the sun behind. A rainbow!',
-  'A rainbow is really a circle. The ground hides half.',
-  'Lumi pounces in the spray and finally wears a rainbow!',
+  'The rain stops, and the sun comes out. {name} sees a rainbow! How does a rainbow get made? Let’s find out!',
+  'The light from the sun looks white. But there are lots of colors hiding in it! We just can’t see them.',
+  '{name} puts a glass of water by a sunny window. Look! Now there’s a little rainbow on the floor! Lumi tries to catch it.',
+  'How did that happen? When light goes into water, it bends. Each color bends a little bit differently. So the colors come apart, and we can see them!',
+  'Next, {name} puts a mirror in some water and shines a flashlight on it. Now there’s a rainbow on the ceiling! Lumi jumps, but it’s too high!',
+  'Let’s say the colors of the rainbow with {name}! Red, orange, yellow, green, blue, violet!',
+  '“But why do rainbows come after it rains?” asks {name}. Let’s find out!',
+  'After it rains, there are tiny drops of water in the air. The sunlight goes into every drop. It bends, and the colors come out!',
+  'Here’s how to see one. You have to look at the rain. And the sun has to be behind you!',
+  '{name} stands with the sun behind and sprays the hose. Psssh! It makes lots of tiny drops. And there’s a rainbow! {name} made it!',
+  'Did you know that a rainbow is really a circle? We only see the top. The ground hides the rest of it!',
+  'Lumi jumps right into the spray! Now Lumi is all wet. But look! There’s a tiny rainbow on Lumi!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Pitter-patter… stop. The sun peeks out, and {name} sees a RAINBOW! How does a rainbow get made? Let’s find out!',
+  'Pitter-patter… stop. The rain is over. The sun peeks out, and {name} sees a RAINBOW! How does a rainbow get made? Let’s find out!',
   'Clue number one: sunlight. It looks white, but red, orange, yellow, green, blue and violet are all hiding inside.',
   'Experiment one! {name} sets a glass of water on the sunny windowsill. A little rainbow lands on the floor, and Lumi pounces on it. Gone? No, it’s on Lumi’s back!',
-  'Why? When light goes into water, it bends. Each color bends a different amount, so the colors fan out.',
+  'Why? When light goes into water, it bends. Each color bends a different amount, so the colors spread apart, and we can see them.',
   'Experiment two! A dark room, a dish of water, a mirror, a flashlight. Shine! A rainbow on the ceiling! Lumi leaps and leaps. Too high!',
   'Say the colors with {name}, top to bottom: red, orange, yellow, green, blue, violet! Red is always on top.',
   '“But why do rainbows come after rain?” asks {name}. One more why! Let’s find out!',
   'Every raindrop is a tiny ball of water. Sunlight goes in, bends, bounces off the back, and comes out in colors.',
   'Here’s the secret rule: you can only see a rainbow when the sun is behind you and the raindrops are in front.',
   'Experiment three! {name} stands with the sun behind and sprays the hose on mist. Psssh! A rainbow, made by {name}!',
-  'Bonus fact: a rainbow is really a whole circle. From the ground, we only see the top half.',
+  'Bonus fact: a rainbow is really a whole circle! From the ground, we only see the top half. The ground hides the rest.',
   'And Lumi? Lumi pounced right into the spray and is dripping wet, with a teeny rainbow over those orange ears. Caught one at last!',
 ];
 

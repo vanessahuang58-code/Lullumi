@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It rains all day. {name} and Indi open a restaurant: The Soggy Spoon!',
-  'Dad comes in wearing a sock for a bow tie. “Table for one, please.”',
-  'The menu: worm spaghetti, cloud soup and puddle pie. “Hmm,” says Dad.',
-  '“The spaghetti. No, wait! The soup. No, wait! The pie!” Dad can’t choose.',
-  'Chef Indi starts every dish, and sprinkles every one. Sprinkle, sprinkle!',
-  'Soon the kitchen is chaos. Pots, play-dough worms and cotton wool clouds!',
-  '{name} serves the worm spaghetti. “Hmm,” says Dad. “Wigglier, please.”',
-  'Then the cloud soup. “Hmm. Fluffier, please.” Then the pie. “Splashier!”',
-  'Oops! Indi tips the whole tub of sprinkles over everything!',
-  '{name} has an idea. If Dad can’t choose, he gets a surprise!',
-  'A banana boat with yogurt clouds and sprinkles! “Mmm!” Dad pays three kisses.',
-  'The rain stops. But Dad finds sprinkles in his ears for a week.',
+  'It rains all day. So {name} and little Indi make a pretend restaurant at home. They call it The Soggy Spoon!',
+  'Dad comes to eat. He wears a sock for a bow tie. He sits on a tiny chair. “Table for one, please!”',
+  '{name} shows him the menu. They have worm spaghetti, cloud soup and puddle pie. “Hmm,” says Dad. “I like surprises.”',
+  '“I want the spaghetti,” says Dad. “No, wait! The soup! No, wait! The pie!” Dad can’t pick just one.',
+  'Indi is the cook. Indi starts to make the spaghetti. Then the soup. Then the pie! And they all get sprinkles!',
+  'What a mess in the kitchen! There are worms made of play dough. There are clouds made of cotton balls. There are pots all over!',
+  '{name} gives Dad the worm spaghetti. “Hmm,” says Dad. “Can the worms be more wiggly, please?”',
+  'Then they give him the cloud soup. “Can it be more fluffy, please?” Then the puddle pie. “Can it be more splashy, please?”',
+  'Oops! Indi drops all the sprinkles! They go everywhere. Now you can’t tell which food is which!',
+  'Then {name} remembers what Dad said. He likes surprises! “If Dad can’t pick, let’s pick for him!” whispers {name}.',
+  '“Surprise!” It’s a real banana with yogurt and sprinkles! “Mmm!” says Dad. He eats it all. Then he pays with three kisses.',
+  'The rain stops, and The Soggy Spoon closes. But Dad still finds sprinkles in his ears for a week!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

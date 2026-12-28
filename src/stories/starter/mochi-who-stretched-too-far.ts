@@ -18,23 +18,23 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'THUMP goes the mallet! “Yoisho!” shouts Grandpa Tetsu. It’s New Year!',
-  'Up pops Puni the mochi. “What’s over THERE?” Stre-e-etch!',
-  '“Yoisho!” WOOF! goes Kuro the dog. Sproing! Puni stretches to the roof!',
-  'Stretchy-wetchy, over the gate, past the pine and bamboo!',
-  'Zibble, zabble, past the shrine bell, BONG! Over the bridge!',
-  'Puni is stretched across the whole village, like a long white string!',
-  '“Oh, floomp,” says Puni. “I’m too stretched. I can’t get back!”',
-  '{name} sees Auntie Hana’s wet hands. Mochi never sticks to wet hands!',
-  'With wet hands, {name} unsticks Puni, bit by bit.',
-  'Roll, roll, roll! Soon Puni is round and happy again.',
-  'Puni sits on top of the New Year mochi, with an orange for a hat.',
-  'Now Grandpa whispers, “…yoisho.” Kuro sleeps. Puni only peeks.',
+  '{name} is in Japan. It’s New Year’s Day! Grandpa Tetsu hits warm rice with a big hammer. THUMP! That makes it soft and stretchy. It’s called mochi. “Yoisho!” he shouts. That means “Heave ho!”',
+  'Up pops a little mochi! Her name is Puni. She wants to see everything! “What’s over THERE?” she says. Stre-e-etch!',
+  '“Yoisho!” shouts Grandpa. WOOF! says Kuro the dog. Puni jumps, and she sticks to the roof. She’s very sticky! And she stretches some more!',
+  'She stretches over the gate. She stretches across the street. She sticks to a window! Stretchy-wetchy!',
+  'She goes past a big bell. BONG! She goes over a little red bridge. She gets longer and longer and longer!',
+  'Now Puni goes across the whole village, like a long white string! She’s stuck to the roof, the gate, the bell and the bridge.',
+  '“Oh no,” says Puni. She’s very thin now. “I stretched too far. I’m stuck, and I can’t get back!”',
+  '{name} looks at Auntie Hana. She makes mochi all day, and it never sticks to her. Why? Because her hands are wet! Mochi doesn’t stick to wet hands!',
+  '{name}’s hands are wet now. {name} walks along the street and picks Puni up, bit by bit. Puni doesn’t stick!',
+  'Then {name} rolls her up into a ball. Roll, roll, roll! Puni is small and round again. She’s so happy!',
+  'Grandpa makes a New Year’s treat with two big mochi. Puni sits on the top. She has a little orange for a hat!',
+  'Now Grandpa whispers it. “…yoisho.” So Kuro can sleep. “What’s over there?” says Puni. But this time, she just looks. She doesn’t stretch!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'In a snowy village, it’s New Year’s morning. THUMP goes the big wooden mallet! “YOISHO!” shouts Grandpa Tetsu, much too loudly, every single time.',
+  'In a snowy village in Japan, it’s New Year’s morning. THUMP! Grandpa Tetsu pounds hot rice with a big wooden mallet until it’s stretchy mochi. “YOISHO!” he shouts, much too loudly, every single time.',
   'Auntie Hana turns the dough with wet hands. Up pops a soft, white mochi named Puni. “Ooh! What’s over THERE?” Stre-e-e-etch!',
   '“YOISHO!” WOOF! Kuro the dog wakes up. Sproing! Puni jumps and stretches up to the persimmons hanging under the roof.',
   'Stretchy-wetchy, slippy-sloppy, over the gate with the pine and the bamboo, across the lane, stuck to the neighbor’s window!',
@@ -45,7 +45,7 @@ const step3: PageTexts = [
   'With dripping hands, {name} walks along the stretch, gently unsticking Puni from the tree, the bridge, the bell and the gate.',
   'Then {name} rolls her between two wet palms. Roll, roll, roll! Soon Puni is round and soft and happy again. Boing!',
   'Grandpa Tetsu sets out the New Year mochi: two round cakes stacked up, with a little orange on top. Puni goes on top, the orange as her hat.',
-  'Now Grandpa whispers his “…yoisho.” Kuro snores. And Puni says, “What’s over there?” but this time, she only peeks.',
+  'Now Grandpa whispers his “…yoisho.” Kuro snores. And Puni says, “What’s over there?” But this time, she only peeks. She doesn’t stretch at all.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Then they float up to see the Moon. “Hic! I can’t stop,” she says. “Hic! I can’t sing.”',
   '“Slow breaths helped the baker,” says Dream. “Let’s all breathe slowly, together.”',
   'In… and out… In… and out… The hiccups stop!',
-  'Now the Moon can hum again. Her song is soft and low. It floats down to the town.',
+  'Now the Moon can hum her lullaby again. It’s soft and low. It floats down to the town.',
   'Last comes Big-Yawn Power! Yawns are easy to catch. {name} yawns, then everyone in Snoozeville yawns, and they all fall asleep.',
   'Dream takes Captain Cozy home and tucks {name} into bed. Superheroes need sleep too. Goodnight.',
 ];

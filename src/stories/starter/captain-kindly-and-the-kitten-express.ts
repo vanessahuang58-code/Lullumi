@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is Captain Kindly, conductor of the Kitten Express!',
-  'Four kittens are going to new homes. “All aboard, all the way home!”',
-  'Choo-choo! Pennywhistle the engine puffs along. Mew-mew, sing the kittens.',
-  'Squeeeal! Stop! The bridge over Rushwater River is broken!',
-  'Pennywhistle gets so worried, she gets the hiccups. Hic-toot! Hic-toot!',
-  'The toots echo down the river. Up pop the beavers. “Did somebody call?”',
-  'Gnaw, gnaw! The beavers bring logs and patch the bridge.',
-  'But the big beam is too heavy. Pennywhistle toots for Lofty the crane!',
-  'Lofty lifts the beam. “Up a bit. Down a bit. There!”',
-  'Captain Kindly checks it. Then slowly, slowly, the train rolls across.',
-  'Sardine, Pepper and Toffee each meet a happy new family.',
-  'And Clove? Clove climbs into the crane driver’s hat. Home at last!',
+  '{name} drives a train today! It’s called the Kitten Express. {name}’s train name is Captain Kindly.',
+  'Four kittens are on the train. They are Sardine, Pepper, Toffee and Clove. The train will take them to their new homes. “All aboard!”',
+  'Choo-choo! Off they go. The train is named Pennywhistle, and she can talk! The kittens sing, “Mew-mew!”',
+  'Squeeeal! Stop! There’s a bridge over the river. But the bridge is broken! They can’t get across.',
+  'Pennywhistle is worried. When she’s worried, she gets the hiccups! Hic-toot! Hic-toot!',
+  'The toots are so loud that the beavers hear them. Up they pop out of the river! “Did somebody call us?”',
+  'Beavers are good at making things from wood. Gnaw, gnaw! They bite the logs and fix the bridge.',
+  'But one big log is too heavy for the beavers. Who can lift it? A crane! “Pennywhistle, toot for Lofty the crane!”',
+  'Here comes Lofty with Inez, the driver. Lofty picks up the big log. Up a little. Down a little. There! It fits!',
+  '{name} checks the bridge. It’s strong now. So the train goes across, very slowly. They made it!',
+  'Sardine gets a new home. Pepper gets a new home. Toffee gets a new home. They’re all so happy!',
+  'But where’s Clove? He’s asleep in Inez’s big hat! “I think he picked me!” laughs Inez. Now Clove has a home too.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

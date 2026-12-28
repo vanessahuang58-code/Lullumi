@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On a windy island, {name} meets Pebbin, a very small puffin.',
-  'The big puffins fly home with beaks full of silver fish.',
-  'Today Pebbin will catch her first fish. Flap, flap… plop!',
-  'But here comes a wave, much too big. Over she tumbles.',
-  'Pebbin counts the fish: one, two, three… Flick! All gone!',
-  'Oh, little one. Your feathers are wet and your heart is tired.',
-  'Her brother Tam sits close. “Wait,” he says. “Watch the sea.”',
-  '{name} sees it: behind the big rock, the water is quiet.',
-  'Next morning, the sea is still. Pebbin counts her breaths. One… two…',
-  'Now! She dives and flies under the water. Snap!',
-  'One fish. One tiny, shining fish. Her very first.',
-  'Fly home, little one. And you too, {name}. Look how you grow.',
+  '{name} is on an island in the sea. {name} meets Pebbin. She’s a puffin. That’s a black and white bird with a bright beak.',
+  'The big puffins catch fish in the sea. Then they fly home with lots of fish in their beaks.',
+  'Today Pebbin wants to catch her very first fish. She flaps her little wings. Flap, flap… plop! She lands in the water.',
+  'Oh no! Here comes a big wave. It’s much too big for her! It rolls her over and over.',
+  'She goes under the water and sees some fish. One, two, three… Flick! They swim away too fast!',
+  'Pebbin sits on a rock. She’s wet and cold and tired. She didn’t catch any fish.',
+  'Her big brother, Tam, sits next to her. “Some days the sea is too rough,” he says. “Wait and watch. It will be quiet again.”',
+  '{name} looks at the sea. “Look, Pebbin! There’s quiet water behind that big rock. And there are little fish in it!”',
+  'The next morning, the sea is still. Pebbin goes behind the big rock. She waits, and she breathes slowly. One… two… three…',
+  'Now! Pebbin goes down under the water. She flaps her wings, and she swims so fast! Snap!',
+  'She did it! She caught one tiny, shiny fish. It’s her very first one!',
+  'Pebbin flies home with her fish. She’s so proud. Little by little, she learned how. You do that too, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Every morning, {name} squeezes Hooty the owl. “Hoo-hoo! Good morning!”',
-  'But today, {name} squeezes and squeezes. Nothing. Hooty is silent.',
-  '“Batteries,” says Dad. Dad always says batteries. He opens Hooty’s pocket.',
-  'The pocket is empty! Hooty’s little voice box is gone!',
-  'Big sister Juno grabs her notebook. “Detectives! Kitchen first.” No voice box.',
-  'The bath? Only the rubber duck. The garden? Only a snail.',
-  '“Owls find things by listening,” says Juno. “Let’s listen like owls.”',
-  'Everyone is very still. Then, very faint: “…hoo… hoo…”',
-  'It’s coming from {name}’s tall, wobbly tower of bedtime books!',
-  '{name} lifts the books, one by one. At the bottom: the voice box!',
-  'Dad pops it back in. Click. Zip. {name} gives Hooty a squeeze.',
-  '“Hoo-hoo! I missed you!” Juno writes: CASE CLOSED.',
+  '{name} has a toy owl. His name is Hooty. When {name} squeezes him, he talks! “Hoo-hoo! Good morning!”',
+  'But today, {name} squeezes Hooty, and he doesn’t say anything. {name} squeezes him again. Nothing! Hooty lost his voice!',
+  '“He needs new batteries,” says Dad. Dad always says that. He opens the little pocket on Hooty’s back.',
+  'The pocket is empty! There should be a little box in there. The box makes Hooty talk. But it’s gone! They need to find it.',
+  'Big sister Juno gets her notebook. “Let’s be detectives!” she says. First, they look in the kitchen. The voice box isn’t there.',
+  'They look in the bath. They only see a rubber duck. They look in the garden. They only see a snail.',
+  '“Owls find things by listening,” says {name}. “Let’s be like owls. Let’s be quiet and listen!”',
+  'Everyone is very quiet. Shh. Then they hear a tiny sound. “…hoo… hoo…” It’s Hooty’s voice!',
+  'The sound is coming from {name}’s room. It’s coming from a big pile of bedtime books!',
+  '{name} picks up the books, one by one. And there it is! The voice box was under all the books!',
+  'Dad puts the voice box back in Hooty’s pocket. Click! Now {name} gives Hooty a big squeeze.',
+  '“Hoo-hoo! I missed you!” says Hooty. He can talk again! {name} gives him a big hug. Juno writes, “We did it!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

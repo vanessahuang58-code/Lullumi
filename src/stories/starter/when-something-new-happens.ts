@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Today is Dream’s first music class. Flip-flop goes her tummy. She whispers to her boots.',
-  'Everything is new. A big shiny horn goes PARP! Dream hides.',
-  '{name} sings, “When something new is coming near, find one thing you know right here.”',
-  'Dream looks. A little round drum, just like hers at home!',
-  'Boom, boom. Her tummy flips a little slower now.',
-  'Then it’s circle time. So many new faces! Flip-flop!',
-  'Dream sings the song to her boots. Look! Marlo has the same boots!',
-  '“Mine are called Left and Right,” says Marlo. Stomp, stomp!',
-  'Dream shakes a shaker. Shh-shh. It sounds like rain at home.',
-  'Drum, boots, shakers! What a band! Dream smiles.',
-  '“Next week, something new,” says Miss Oona. Dream’s tummy flips… a tiny bit.',
-  '“I know one thing already,” says Dream. “I know {name}.”',
+  'Today Dream the bunny goes to her first music class. She feels nervous. Flip-flop goes her tummy! She has two boots named Splish and Splosh. “Be brave, boots,” she whispers.',
+  'Everything in the class is new to her. A mole blows into a big, shiny horn. PARP! It’s so loud that Dream hides.',
+  '{name} sings a little song to help her. “When something new is coming near, find one thing you know right here.”',
+  'So Dream looks for something she knows. There! It’s a little round drum. She has one just like it at home!',
+  'Dream plays the drum. Boom, boom. Now she doesn’t feel so nervous. Her tummy flips a little slower.',
+  'Then they all sit in a circle. There are so many new faces! Oh no. Flip-flop! There goes her tummy again.',
+  'Dream sings the song to her boots. Then she looks for one thing she knows. A goat named Marlo has yellow boots, just like hers!',
+  '“My boots have names too,” says Marlo. “They’re Left and Right!” Now Dream has a new friend. Stomp, stomp!',
+  'Dream shakes a shaker. Shh-shh. She knows that sound! It sounds like the rain at home.',
+  'They all play at the same time. Drums, boots and shakers! What a band! Dream has a big smile.',
+  '“Next week we will try something new,” says Miss Oona, the teacher. Dream’s tummy flips. But it’s just a tiny flip.',
+  '“That’s okay,” says Dream. “I’ll find one thing I know. And I know YOU, {name}!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This book has one rule. Never tell a goldfish a secret.',
-  'This is Gordon. Gordon is a goldfish. His bowl is by the window.',
-  '{name} whispers to Gordon: a surprise party for Grandma Winifred!',
-  'Gordon says nothing. Gordon blows a bubble. And another. And another.',
-  'Next day, everybody on Linden Street knows. The surprise is out!',
-  'Who told? Thaddeus the tortoise has pink frosting on his nose.',
-  'But Thaddeus takes all day to cross the kitchen. Not Thaddeus.',
-  'Pistachio the parrot squawks, “Party! Party!” Very suspicious.',
-  'But Pistachio says “Party!” about everything. Now look at that bubble.',
-  'The bubbles spell P-A-R-T-Y. It was Gordon. We warned you.',
-  'The surprise is ruined. {name} invites Gordon anyway.',
-  '“SURPRISE!” Grandma Winifred acts surprised. Gordon blows one more bubble.',
+  'This book has one rule. Never tell a goldfish a secret. Why? You’ll see!',
+  'This is Gordon. Gordon is a goldfish. His bowl is by the window, and the window is open.',
+  '{name} has a secret. There will be a surprise party for Grandma Winifred! {name} whispers the secret to Gordon.',
+  'Gordon doesn’t say a word. He’s a fish! He just blows bubbles. One bubble. Two bubbles. Lots of bubbles.',
+  'The next day, everyone on the street knows about the party. Even Grandma knows! Oh no! Who told the secret?',
+  'Was it Thaddeus the tortoise? He has pink frosting on his nose. Hmm!',
+  'No. Thaddeus is very slow. It takes him all day to walk across the kitchen! He couldn’t tell the whole street.',
+  'Was it Pistachio the parrot? He shouts, “Party! Party!” Hmm!',
+  'No. Pistachio says “Party!” all the time. He even says it in the bath! Now, look at Gordon’s bubble.',
+  'There are letters in the bubbles! They spell P-A-R-T-Y! The bubbles went out the window, and everyone read them. It was Gordon!',
+  'Now the party isn’t a surprise. Is Gordon sorry? He’s a fish, so we don’t know. {name} asks him to come anyway.',
+  '“SURPRISE!” everyone shouts. Grandma pretends that she didn’t know. And Gordon blows one more bubble.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

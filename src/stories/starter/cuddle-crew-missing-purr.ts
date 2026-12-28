@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Every afternoon, Mayor Marmalade purrs, and all of Muffin Lane naps.',
-  'But today, Mayor Marmalade opens her mouth and… nothing. No purr!',
-  'Jingle, jingle! The yarn-ball alarm rings at Cuddle Crew headquarters.',
-  'Captain {name} and four super kittens shout, “Soft paws, big hearts!”',
-  'Ziggy’s super-whiskers twitch. “I hear a rumble! At the bakery!”',
-  'But it’s only the big dough mixer. Rumble-umble. Not a purr.',
-  'Dottie’s night-eyes spot fluff and paw prints with tiny claw dots.',
-  'Fennel tiptoes along the prints to the park. A box is purring!',
-  'Inside is a puppy, Ruffles, hugging the purr. “I’m sorry,” he says.',
-  'The crew helps Ruffles find his own happy sound. Thump, thump, hmmm!',
-  'Ruffles gives back the purr. Mayor Marmalade purrs, and the town naps.',
-  'Now Ruffles is in the Cuddle Crew too! “Soft paws, big hearts!”',
+  'Mayor Marmalade is a big orange cat. Every afternoon, she purrs. Her purr is so soft that everyone in town takes a nap!',
+  'But today, Mayor Marmalade opens her mouth, and nothing comes out. Her purr is gone! Now nobody can nap!',
+  'Jingle, jingle! The alarm rings at the Cuddle Crew’s house. They’re a team of helpers. This is a job for them!',
+  'Captain {name} has four super kittens. They are Fennel, Ziggy, Dottie and Olive. They all shout, “Soft paws, big hearts!”',
+  'Ziggy has super whiskers. They wiggle when they feel a rumble. “I feel a rumble!” says Ziggy. “It’s coming from the bakery!”',
+  'They run to the bakery. But it’s only a big machine that mixes bread. Rumble-umble. That’s not a purr.',
+  'Dottie can see very well. She finds some fluff and some paw prints. The prints have claws. Cats hide their claws. So it was a dog!',
+  'Fennel walks very quietly. The paw prints go to the park. There’s a box there. And the box is purring!',
+  'There’s a puppy in the box! His name is Ruffles. He’s hugging the purr like a teddy bear. “I’m sorry,” he says. “Dogs can’t purr. I just wanted to feel cozy.”',
+  '“You can make your own happy sound!” says {name}. Ruffles thumps his tail. Thump, thump! Then he lets out a happy sigh. Hmmm!',
+  'Ruffles gives back the purr. Mayor Marmalade purrs again. Purrrrr! And everyone in town takes a nap.',
+  'Now Ruffles is in the Cuddle Crew too! His power is super-snuggles. “Soft paws, big hearts!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

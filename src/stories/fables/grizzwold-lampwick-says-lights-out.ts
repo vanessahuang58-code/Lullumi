@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Mr Lampwick’s hotel. It is quiet. {name} is a guest.',
-  'This is Lirabel the swan. She sings everyone to sleep.',
-  'This is Wilmetta the goose. HONK. Mr Lampwick sighs.',
-  'Wilmetta honks at moths. She honks at the NO HONKING sign.',
-  '“Tonight the goose goes to Honk Island,” says Mr Lampwick.',
-  'Eight o’clock. Lights out. All of them. It is very dark.',
-  'Mr Lampwick picks up a white bird. “Got you.” Hmm.',
-  'The bird does not honk. The bird sings. La-la-laaa.',
-  'Mr Lampwick stops. “That is not a honk,” he says.',
-  'He puts Lirabel back. He picks up another bird. HONK.',
-  'Creak. {name} hears it. A sleepy tortoise walks toward the pond. HONK!',
-  'The tortoise wakes up. Dry. “Good honk,” says Mr Lampwick.',
-  'Mr Lampwick lights one small candle. Only one.',
-  'Lirabel sings. Wilmetta watches. Goodnight, {name}. Honk.',
+  'This is a hotel by a pond. Mr Lampwick runs it. He’s a bear, and he likes it quiet. {name} is staying here. Shh.',
+  'This is Lirabel. She’s a swan. Every night, she sings everyone to sleep. Mr Lampwick likes that.',
+  'This is Wilmetta. She’s a goose. HONK! She’s so loud! Mr Lampwick doesn’t like that.',
+  'Wilmetta honks at bugs. She honks at pots. Mr Lampwick puts up a sign that says NO HONKING. She honks at the sign!',
+  '“Tonight, the goose has to go away,” says Mr Lampwick. Oh no! {name} looks at Wilmetta.',
+  'It’s eight o’clock. Mr Lampwick turns out all the lights. Now it’s so dark that you can’t see a thing.',
+  'He goes to the pond to get the goose. He picks up a big white bird. “I got you,” he says. But is it the goose?',
+  'The bird doesn’t honk. The bird sings! La-la-laaa. It’s so pretty.',
+  'Mr Lampwick listens. “That’s not a honk,” he says. It’s Lirabel! He got the wrong bird in the dark.',
+  'He puts Lirabel back in the water. He picks up the other white bird. HONK! “THAT’S a honk,” he says.',
+  'Creak! What’s that? A tortoise is walking in his sleep! He’s going to fall in the pond! HONK! HONK!',
+  'The honk wakes him up just in time. He’s safe! “That was a good honk,” says Mr Lampwick.',
+  'So Wilmetta gets to stay! Mr Lampwick puts on one little light too, so they can all see.',
+  'Lirabel sings. Wilmetta stays awake to keep everyone safe. Goodnight, {name}. Honk.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

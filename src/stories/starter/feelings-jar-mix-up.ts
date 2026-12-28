@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dream the bunny labels everything. Even her five feelings jars.',
-  'Dream sniffs her favorite dandelion. Ah… ah… ah-CHOO!',
-  'The jars fall! The feelings swirl into one muddy rainbow.',
-  '{name} sings, “Feelings, feelings, big or small, say their names and sort them all!”',
-  'A fizzy yellow one. “Happy! When I feel happy, I can share it.”',
-  'A drippy blue one. “Sad. When I feel sad, I can get a hug.”',
-  'A hot red one. “Mad! When I feel mad, I can stomp.”',
-  'A slow green one. “Calm. When I feel calm, I can rest.”',
-  'A warm pink one. “Love. When I feel love, I can say it.”',
-  'But one feeling is yellow AND blue. It won’t go in any jar!',
-  '“That’s happy and sad together,” says {name}. “That’s okay.”',
-  'Dream makes a new jar. Its label says, “Mixed. That’s okay.”',
+  'Dream the bunny has five jars. She keeps her feelings in them! They glow. Each jar has its own feeling.',
+  'Dream sniffs a fluffy flower. It tickles her nose! Ah… ah… ah-CHOO!',
+  'Her sneeze knocks down the jars! The feelings come out and get all mixed up. Now Dream feels everything at once!',
+  '{name} holds her paw and sings. “Feelings, feelings, big or small, say their names and sort them all!”',
+  'Here comes a bouncy yellow one. “That’s happy!” says {name}. “When I feel happy, I can share it.” Back in its jar it goes!',
+  'Here comes a blue one. It drips like tears. “That’s sad,” says {name}. “When I feel sad, I can ask for a hug.”',
+  'Here comes a hot red one. “That’s mad!” says {name}. “When I feel mad, I can stomp my feet.”',
+  'Here comes a slow green one. “That’s calm,” says {name}. “When I feel calm, I can rest.”',
+  'Here comes a warm pink one. “That’s love,” says {name}. “When I feel love, I can say I love you.”',
+  'There’s one more feeling. It’s yellow AND blue! It won’t go in the yellow jar. It won’t go in the blue jar.',
+  '“It’s happy and sad at the same time,” says {name}. “Like when a fun party ends. That’s okay!”',
+  'So Dream gets a new jar for it. She writes on it, “Mixed. That’s okay.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

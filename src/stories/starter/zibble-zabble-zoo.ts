@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Higgle Hill, by a gate painted blue, Keeper {name} runs a zoo!',
-  'The Flumph goes boing, the Snorkelope snorts, the Tizz counts toes.',
-  'The Tizz counts: “Five!” But there are six! Zibble, Zibble, where can you be?',
-  'A sock! A teeny striped sock. Then two, then three!',
-  'An empty jam jar, licked clean by a very small tongue.',
-  'A sound like a kazoo! “Zee-zee-zoo!” It’s close!',
-  '“Is it the Snorkelope?” No. It only hums, “Hoom.”',
-  'The socks, the jam, the zee… they all follow {name}!',
-  '{name} peeks in the shiny pond. What’s on that hat?',
-  'The Zibble! It rode on {name}’s hat all day!',
-  'Flumph, Snorkelope, Tizz, Glub, Bopple, Zibble. Six! Hooray!',
-  'When the Zibble is happy, off go its socks! Zee-zee-zoo!',
+  'On Higgle Hill, by a gate painted blue, there’s a zoo! Keeper {name} wears a big hat and takes care of the animals. They’re all very silly!',
+  'There’s a Flumph who goes boing, and a Snorkelope who snorts. There’s a Bopple in a box, and a Tizz who counts her toes!',
+  'The Tizz counts the animals too. “One, two, three, four, five!” But there should be six! The tiny Zibble is gone! Zibble, Zibble, where can you be?',
+  '{name} finds a teeny sock on the path! Then two! Then three! The Zibble wears teeny socks!',
+  'Then {name} finds a jam jar. It’s empty. Someone with a very small tongue licked it clean!',
+  'Then there’s a tiny sound. “Zee-zee-zoo!” It’s so close!',
+  '“Is it the Snorkelope?” asks {name}. No. The Snorkelope just goes “Hoom.”',
+  '{name} thinks. The socks are where {name} walked. The jam was {name}’s lunch. And the sound goes everywhere {name} goes!',
+  '{name} looks in the shiny pond, like a mirror. There’s something on top of {name}’s hat! What is it?',
+  'It’s the Zibble! It’s as small as a bean! It was riding on {name}’s hat all day!',
+  'Now the Tizz can count them all. One, two, three, four, five, six! Hooray!',
+  'Now the Zibble lives on {name}’s hat. When it’s happy, it kicks off its socks! Zee-zee-zoo!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

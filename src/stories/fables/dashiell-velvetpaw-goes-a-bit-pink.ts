@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dashiell the fox is very calm. “Easy breezy, no big deal,” Dashiell sings to {name}.',
-  'Hepzibah the goat loves signs. Her best thing is her white cotton field.',
-  'A sign says DO PICK. So Dashiell picks strawberries. “Easy breezy!”',
-  '“THIEF!” shouts Hepzibah. She will not listen. Dashiell sings, “No big deal.”',
-  'To get even, she clips a leaky tin of pink paint to his tail.',
-  'Drip, drip, drip. Dashiell strolls through the cotton field. “Easy breezy.”',
-  'Oh no! Hepzibah’s white cotton field is now PINK! The fair is tomorrow!',
-  '{name} looks in the grass and finds a word: NOT. It fell off the sign!',
-  '“The sign said DO NOT PICK,” says Hepzibah. “I should have asked.”',
-  'At the fair, Hepzibah does not win the blue ribbon. She wins a pink one.',
-  'Hepzibah makes a new sign: IF CROSS, ASK FIRST. Dashiell says sorry too.',
-  '“Easy breezy, no big deal,” they sing. {name} sings along!',
+  '{name} meets Dashiell the fox. He never gets mad about anything. He just sings, “Easy breezy, no big deal!”',
+  'Hepzibah is a grumpy goat with a farm. She puts up lots of signs. She loves her big field of white cotton.',
+  'There’s a sign by her strawberries. It says DO PICK. So Dashiell picks some and eats them. Yum! “Easy breezy!”',
+  '“THIEF!” shouts Hepzibah. She’s so mad! Dashiell tries to tell her about the sign. But she won’t listen.',
+  'Hepzibah wants to get him back. So she hangs a can of pink paint on his tail. It drips!',
+  'Drip, drip, drip! Dashiell walks home through the cotton field. Pink paint drips all over. “Easy breezy!”',
+  'Oh no! Now all of Hepzibah’s white cotton is PINK! And the fair is tomorrow! She wanted to win a prize for it.',
+  '{name} looks in the grass by the sign. There’s a word! It says NOT. It fell off the sign!',
+  'The sign used to say DO NOT PICK! “So Dashiell didn’t know,” says Hepzibah. “I didn’t ask him. I just got mad. And now my cotton is pink.”',
+  'At the fair, Hepzibah doesn’t win for the best white cotton. But she wins a new prize, for the PINKEST field ever!',
+  '“I’m sorry,” says Hepzibah. “I’m sorry I ate your strawberries,” says Dashiell. She makes a new sign. It says IF YOU’RE MAD, ASK FIRST.',
+  '“Easy breezy, no big deal!” they sing together. {name} sings along!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

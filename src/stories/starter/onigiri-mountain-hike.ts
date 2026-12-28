@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Little rice ball, Grandma’s warm hands made you this morning.',
-  'You rode up the mountain in {name}’s picnic bag.',
-  'You peeked out, so excited you rolled. Kororin! Into a hole!',
-  'Down below, tiny mice sang, “Kororin, sutton-ton!” and danced.',
-  '“Up top, you can watch the sun come up,” said the mice.',
-  '“I’m so small,” you said. “Let’s climb together,” said {name}.',
-  'Up mossy stone steps, under tall cedar trees, you went.',
-  'At the red shrine gate, {name} bowed and clapped twice.',
-  'Far below, the town lights twinkled like spilled rice.',
-  'The last steps were steep and dark. Step, breathe, step.',
-  'Then the sky turned gold. The sun rose, round and red!',
-  'Little rice ball, you are small, and you climbed so high.',
+  'Hello, little rice ball. Grandma made you this morning with her warm hands. She gave you a little green coat made of seaweed.',
+  '{name} and Grandpa are going up a mountain today. They put you in their lunch bag, so you get to go too!',
+  'You looked out of the bag. It was so pretty that you leaned out too far! Roll, roll, roll! You went right down a hole.',
+  'Little mice live in the hole. They were so happy to see you! They danced around you and sang, “A rice ball rolled in, what fun!”',
+  '“Do you know what’s at the top of the mountain?” asked the mice. “You can see the sun come up!” You had never seen that.',
+  '“But I’m so small,” you said. “And the mountain is so big.” {name} found you in the hole. “We’ll go together,” said {name}.',
+  '{name} carried you up and up, on old stone steps. The trees were so tall! “It’s only five more minutes,” said Grandpa. He says that every time!',
+  'You came to a red gate. It’s a special, quiet place. {name} bowed and clapped two times to say hello.',
+  'At night, you slept in a little wooden house on the mountain. Far, far below, you could see the lights of the town.',
+  'You all got up when it was still dark. The last steps were very hard. Take a step. Take a breath. Take a step.',
+  'Then the sky turned pink and gold. And up came the sun! It was big and round and red. You did it! You saw the sun come up!',
+  'Little rice ball, you’re very small. But you went all the way to the top of a big, big mountain.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -38,13 +38,13 @@ const step3: PageTexts = [
   'Inside you was a red pickled plum, like a tiny hidden sun. You rode up the mountain in {name}’s picnic bag.',
   'You peeked out at the view. You were so excited that you rolled. Kororin, kororin! Down the slope and into a hole.',
   'Down below, in a cozy burrow, tiny mice danced around you and sang, “Kororin, sutton-ton! A rice ball rolled in, what fun!”',
-  '{name} knelt by the hole and listened. “From the very top,” squeaked the oldest mouse, “you can watch the sun come up.”',
+  '{name} knelt by the hole and listened. “Climb all the way to the very top,” squeaked the oldest mouse. “Then you can watch the sun come up.”',
   'You had never seen the sun come up. “But I’m so small,” you said, “and the mountain is so big.” “We’ll go together,” said {name}.',
   'Up mossy stone steps you went, under cedar trees as tall as towers. “Only five more minutes,” said Grandpa at every bend.',
-  'At a little shrine with a red gate, {name} bowed twice, clapped twice and bowed once more. A bell rang softly.',
+  'You came to a little shrine with a red gate, a quiet and special place. {name} bowed twice, clapped twice and bowed once more. A bell rang softly.',
   'That night you rested in a wooden mountain hut. Far below, the town lights twinkled like spilled rice. You almost rolled with joy.',
   'Before dawn, the last steps were steep and cold. Step, breathe, step. “Only five more minutes,” said Grandpa. And this time, it was true.',
-  'The sky turned pink, then gold. The sun rose, round and red, just like the little plum inside you. You did not roll. You glowed.',
+  'The sky turned pink, then gold. And up came the sun, round and red, just like the little plum inside you! This time you did not roll. You glowed.',
   'Little rice ball, you are small, and you climbed a mountain. Far below, in their burrow, the mice were still singing for you.',
 ];
 

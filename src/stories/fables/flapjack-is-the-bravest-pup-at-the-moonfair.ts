@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and the pups find a big lion, flat on the grass.',
-  'Flapjack barks at its nose. “I’m SO brave!”',
-  'Tumbler tugs its tail. Flapjack barks at its nose.',
-  'Rascal chews its whiskers. Tumbler tugs. Flapjack barks.',
-  'Hicks bounces on its tummy. Rascal chews. Tumbler tugs. Flapjack barks.',
-  'Scruff sits on its head. “Me too!” Everyone bounces and barks.',
-  'Fennet the fox smiles. “A real lion would make you run.”',
-  'PFFFT! The lion balloon goes flat. The pups tumble in a heap.',
-  'Here comes a REAL lion! The pups hide under a cart.',
-  '{name} says, “Mr Moonsop looks sad, not cross. Say sorry!”',
-  'The pups say sorry. Then they pump and patch and puff.',
-  'The lion stands tall for the parade. The pups ride along!',
+  '{name} is at a fair with five puppies: Flapjack, Tumbler, Rascal, Hicks and Scruff. They see a big lion lying flat on the grass! It’s a balloon.',
+  '“It’s just a balloon. It can’t hurt me!” says Flapjack. He barks at its nose. “I’m SO brave!”',
+  'Then Tumbler pulls its tail, and Flapjack barks at its nose. Woof, woof!',
+  'Then Rascal chews on its whiskers, and Tumbler pulls its tail, and Flapjack barks at its nose.',
+  'Then Hicks jumps on its tummy, and Rascal chews, and Tumbler pulls, and Flapjack barks!',
+  'Then little Scruff sits on its head. “Me too!” And Hicks jumps, and Rascal chews, and Tumbler pulls, and Flapjack barks!',
+  'Fennet the fox is watching. “You’re very brave with a balloon,” she says. “But you’d run away from a real lion!”',
+  'PFFFT! Rascal chewed a hole in it! All the air comes out, and the pups fall in a heap.',
+  'Uh-oh! Here comes a REAL lion! The pups run and hide under a cart.',
+  '{name} looks at the lion’s face. “He isn’t mad. He’s sad! That’s his balloon for the parade. We should say sorry.”',
+  '“We’re sorry!” say the pups. They put tape on the hole. They pump, and the balloon gets big again!',
+  'It’s time for the parade! The pups ride on the lion balloon. “It was hard to say sorry,” says Flapjack. “That was the brave part!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In a Paris pastry shop, row on row, sits Mimi, plain as snow.',
-  '“Pink or green or blue or gold, which color will I be, I’m told?”',
-  'Out she rolls! The chef, a pigeon, {name} and Lumi too!',
-  'At the flower stalls, a petal, sweet: pink from top to feet!',
-  'Through the lavender, what do you know? A purple stripe! On we go!',
-  'A green chair says WET PAINT. Too late! A green stripe! Great!',
-  'At a café, a cup goes splash! A chocolate stripe in a flash!',
-  'By the river, a painter’s brush goes dab. Blue! How fab!',
-  'By the tower, Mimi sighs. “I’m a mess!” Tears in her eyes.',
-  '“Not a mess,” says {name}. “Look and see: a rainbow, bright as can be!”',
-  'The tower twinkles, gold and bright. The chef adds gold. Just right!',
-  'Now Mimi shines in the window. The green-footed pigeon says hello!',
+  'In a shop in Paris, all in a row, sit cookies called macarons, set out for show. Mimi is plain and as white as the snow.',
+  'Kids pick the pink ones. They pick green and gold. Nobody picks Mimi. So she sings, “Pink or green or blue or gold, which color will I be, I’m told?”',
+  'She wants some color, so out she rolls! The chef runs after her. So does a bird. And {name} and Lumi run too!',
+  'She rolls to a shop where the flowers are sweet. A pink petal sticks to her! Now she has pink from her top to her feet!',
+  'She rolls through some flowers, all purple, just so. They leave her a stripe! It’s purple! On we go!',
+  'A green chair is wet, for the paint is brand new. She bumps it! Oh no! Now she has a green stripe too!',
+  'Here is a café. A cup tips and goes SPLASH! Now she has a brown stripe, from cocoa, in a flash!',
+  'A man paints the sky by the river, so blue. She rolls by his brush. Now she has a blue stripe too!',
+  'At last Mimi stops, and she gives a big sigh. “I took every color! I’m a mess!” And she starts to cry.',
+  '“You’re not a mess,” says {name}. “Come and see! You have all the colors! You’re a rainbow, Mimi!”',
+  'The tall tower twinkles with lights, gold and bright. The chef adds gold dust to Mimi. She looks just right!',
+  'Now Mimi sits in the window all day. Everyone points at her! “Look at the rainbow one!” they say.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
