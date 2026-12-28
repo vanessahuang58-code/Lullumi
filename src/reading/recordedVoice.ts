@@ -6,6 +6,7 @@ import type { TimeOfDay } from '@/modes/time';
 import { fetchOnce } from './fetchOnce';
 import {
   lineFile,
+  listedAs,
   nameFile,
   nameSlot,
   nameSlug,
@@ -97,7 +98,7 @@ export function prepareNarration(text: string, asWritten = false): Promise<void>
 
   const needed = slottedSentences(text, narration.name);
   if (asWritten) needed.push(...slottedSentences(text, ''));
-  const waiting = [...new Set(needed.map(lineFile))]
+  const waiting = [...new Set(needed.flatMap(listedAs).map(lineFile))]
     .filter((file) => !fetched.has(file))
     .map((file) => fetchList(file, keepLines));
   if (!fetched.has(namesFile) && needed.some((sentence) => sentence.includes(nameSlot))) {
@@ -168,10 +169,13 @@ export function playClips(
     onDone,
     onError,
     onTalking,
+    speed = 1,
   }: {
     readonly onDone?: () => void;
     readonly onError?: () => void;
     readonly onTalking?: () => void;
+    /** Below 1 to play slower than recorded. */
+    readonly speed?: number;
   },
 ): void {
   stopClips();
@@ -207,8 +211,8 @@ export function playClips(
       url = URL.createObjectURL(recording);
       player.src = url;
       // Setting a source resets the rate to the default one.
-      player.defaultPlaybackRate = rate;
-      player.playbackRate = rate;
+      player.defaultPlaybackRate = rate * speed;
+      player.playbackRate = rate * speed;
       player.onended = () => finish(onDone);
       player.onerror = () => finish(onError);
       player.ontimeupdate = () => onTalking?.();

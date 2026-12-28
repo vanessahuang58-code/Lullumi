@@ -2,7 +2,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from '@jest/globals';
 
-import { lineFile, nightStep, partsFor, sentences, type Pieces, type Recorded } from './recorded';
+import {
+  lineFile,
+  listedAs,
+  nightStep,
+  partsFor,
+  sentences,
+  type Pieces,
+  type Recorded,
+} from './recorded';
 
 const linesOf = (lines: Readonly<Record<string, Pieces>>) => new Map(Object.entries(lines));
 
@@ -43,6 +51,32 @@ describe('sentences', () => {
       'Excuse me, Mr. Giant.',
       'Hi!',
     ]);
+  });
+});
+
+describe('a word said on its own', () => {
+  const words: Recorded = { ...recorded, lines: linesOf({ jars: ['j1'], 'it’s': ['i1'] }) };
+  it.each([
+    ['Jars', 'j1.mp3'],
+    ["It's", 'i1.mp3'],
+    ['Noah', 'names/0-end.json'],
+    ['Noah’s', 'names/0-s.json'],
+  ])('finds how %s was recorded', (word, file) => {
+    expect(
+      partsFor(words, word, 'Noah').map((part) => part.clips?.map((clip) => clip.file)),
+    ).toEqual([[file]]);
+  });
+
+  it('leaves words with no recording to the device', () => {
+    // Each file of the list ends with an empty entry, which is no recording.
+    const none: Recorded = { ...recorded, lines: linesOf({ '': [] }) };
+    expect(partsFor(none, 'Jars break.', '')).toEqual([{ words: 'Jars break.' }]);
+    expect(partsFor(none, 'Constructor', '')).toEqual([{ words: 'Constructor' }]);
+  });
+
+  it('looks in the files that hold it', () => {
+    expect(listedAs('Jars')).toEqual(['Jars', 'jars']);
+    expect(listedAs('Jars break.')).toEqual(['Jars break.']);
   });
 });
 

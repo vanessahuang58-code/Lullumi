@@ -5,6 +5,7 @@
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 
+import { answerAsked } from '../../src/reader/answerAsked.ts';
 import { sentences } from '../../src/reading/recorded.ts';
 
 // The app's files import each other without `.ts`.
@@ -49,7 +50,10 @@ for (const id of books) {
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])
-    lines.push(ask, ...options.map((option) => option.line));
+    lines.push(
+      ask,
+      ...options.flatMap(({ label, line }, index) => [answerAsked(label, index), line]),
+    );
   if (!echoBooks.includes(id)) continue;
   const said = Object.values(story.text).flatMap((levels) => Object.values(levels).flat());
   // An answer's line is repeated with the page it opens.

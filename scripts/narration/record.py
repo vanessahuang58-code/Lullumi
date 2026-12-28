@@ -132,6 +132,8 @@ def spoken_text(text):
     text = re.sub(r'\bI’M\b', 'I’m', text)
     # Shouted words in capitals would be spelled out.
     text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
+    # The full stop of a title would be a pause: "Mrs. … Crumb".
+    text = re.sub(r'\b(Mrs?|Ms|Dr)\.(?=\s)', r'\1', text)
     return text.translate(str.maketrans('’“”', '\'""'))
 
 

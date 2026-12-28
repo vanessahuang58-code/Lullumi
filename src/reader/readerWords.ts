@@ -10,6 +10,8 @@ import {
   type WordStretch,
 } from '@/words/grades';
 
+import { answerAsked, lowerFirst } from './answerAsked';
+
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
   readonly backToShelf: string;
@@ -70,13 +72,6 @@ export interface ReaderWords {
   readonly tuckedAway: string;
 }
 
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^[A-ZÁÉÍÓÚÑ](?=[a-záéíóúñ ])/, (first) => first.toLowerCase());
-
-/** An answer read as a question, unless it already ends in its own ! or ?. */
-const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
-
 const en: ReaderWords = {
   backToShelf: 'Back to the shelf',
   coverOf: (title) => `Cover of ${title}`,
@@ -106,7 +101,7 @@ const en: ReaderWords = {
   storySoFar: 'The story so far',
   readItToMe: 'Read it to me',
   stopReading: 'Stop reading',
-  answerAsked: (label, index) => asked(index === 0 ? label : `Or ${lowerFirst(label)}`),
+  answerAsked,
   journey: (name) => `What a journey, ${name}! Keep going, or save your place and say goodnight?`,
   keepGoing: '📖 Keep going',
   saveMyPlace: '🔖 Save my place',
