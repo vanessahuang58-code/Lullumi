@@ -192,13 +192,6 @@ describe('RepeatAfterMe', () => {
     expect(mockPrepare).not.toHaveBeenCalled();
   });
 
-  it('tells parents about the microphone the first time only', async () => {
-    mockSupport.mockResolvedValue('ready');
-    await open(true);
-    await press(/Repeat after me/);
-    expect(screen.queryByText(/Your voice stays on this device/)).toBeNull();
-  });
-
   it('gets the listener ready at the tap, without holding the child up', async () => {
     mockSupport.mockResolvedValue('needs-download');
     let ready = (_: boolean) => {};

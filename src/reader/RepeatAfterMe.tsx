@@ -101,8 +101,6 @@ export function RepeatAfterMe({
   useInFront(() => onPhase(undefined));
 
   const [hearing, setHearing] = useState<Hearing>();
-  /** The first page ever repeated, where parents are told what the microphone does. */
-  const [first] = useState(!echoExplained);
   const repeating = phase !== undefined;
   // Asked only once a page is repeated: a page just read has no use for the microphone.
   useEffect(() => {
@@ -151,8 +149,9 @@ export function RepeatAfterMe({
           style={buttonGlow.bright}
           onPress={() => {
             void wakeEars();
-            begin(echoExplained ? 'listen' : 'intro');
-            if (!echoExplained) onExplained();
+            if (echoExplained) return begin('listen');
+            onExplained();
+            begin('intro');
           }}
         >
           🗣️ Repeat after me
@@ -200,9 +199,9 @@ export function RepeatAfterMe({
   );
 
   const aboutVoice =
-    first && (hearing === 'ready' || hearing === 'needs-download') ? (
-      <Text role="bodySm" tone="secondary" style={styles.aboutVoice}>
-        {`🎤 ${voicePromise.beside}`}
+    hearing === 'ready' || hearing === 'needs-download' ? (
+      <Text role="caption" tone="secondary" style={styles.aboutVoice}>
+        {voicePromise.beside}
       </Text>
     ) : null;
 
