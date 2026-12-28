@@ -23,10 +23,16 @@ export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
 /** Paintings a day, tries included. 80 x about 110 units stays under the free 10,000. */
 export const dailyPictures = 80;
-/** Of those, the library's share (`lane: 'library'`) until the launch; stories get the rest. */
-export const libraryPictures = 60;
-/** Story paintings a day for one visitor, so one family can't use up everyone's. */
-export const visitorPictures = 10;
+/**
+ * Of those, the library's share (`lane: 'library'`). It was 60 while the library was being
+ * painted; from the launch, stories get the whole day.
+ */
+export const libraryPictures = 0;
+/**
+ * Story paintings a day for one visitor: two 16-page stories with a few retries, so one
+ * family can't use up everyone's.
+ */
+export const visitorPictures = 40;
 /** A picture that fails its check gets one more try. */
 const tries = 2;
 const maxScene = 700;
