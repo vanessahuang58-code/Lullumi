@@ -144,6 +144,7 @@ import coverFiggyWobblethorpeCanDoThat from '@/assets/covers/figgy-wobblethorpe-
 import coverFindersKeepersSaidFarmerMossbottle from '@/assets/covers/finders-keepers-said-farmer-mossbottle.webp';
 import coverFireflyAfraidOfTheDark from '@/assets/covers/firefly-afraid-of-the-dark.webp';
 import coverFireflyLanternWalk from '@/assets/covers/firefly-lantern-walk.webp';
+import coverFirstWordsFarmParade from '@/assets/covers/first-words-farm-parade.webp';
 import coverFitzgeraldFlintwhiskerNeverWashesUp from '@/assets/covers/fitzgerald-flintwhisker-never-washes-up.webp';
 import coverFitzwilliamSmirkleHasACleverIdea from '@/assets/covers/fitzwilliam-smirkle-has-a-clever-idea.webp';
 import coverFiveLittleFrogsWentToBed from '@/assets/covers/five-little-frogs-went-to-bed.webp';
@@ -743,6 +744,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'finders-keepers-said-farmer-mossbottle': coverFindersKeepersSaidFarmerMossbottle,
   'firefly-afraid-of-the-dark': coverFireflyAfraidOfTheDark,
   'firefly-lantern-walk': coverFireflyLanternWalk,
+  'first-words-farm-parade': coverFirstWordsFarmParade,
   'fitzgerald-flintwhisker-never-washes-up': coverFitzgeraldFlintwhiskerNeverWashesUp,
   'fitzwilliam-smirkle-has-a-clever-idea': coverFitzwilliamSmirkleHasACleverIdea,
   'five-little-frogs-went-to-bed': coverFiveLittleFrogsWentToBed,
