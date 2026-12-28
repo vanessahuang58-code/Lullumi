@@ -7,6 +7,7 @@ import givenNamesData from './givenNamesData';
 import { places } from './places';
 import { friendNames } from './recipes/shared';
 import { capitalize } from './template';
+import { kindFrom } from './kindHints';
 import type { StoryKind } from './types';
 
 /** A new friend the idea asked for: "a dragon named Sparkle who loves pancakes". */
@@ -41,77 +42,6 @@ export interface Idea {
   /** Words taken out because they are blocked. */
   readonly removed: readonly string[];
 }
-
-/** Words that point to a kind of story. */
-const kindWords: Readonly<Record<StoryKind, readonly string[]>> = {
-  bedtime: [
-    'sleep',
-    'sleepy',
-    'bed',
-    'bedtime',
-    'night',
-    'dream',
-    'dreams',
-    'tired',
-    'yawn',
-    'pillow',
-    'goodnight',
-    'lullaby',
-    'cozy',
-  ],
-  mystery: [
-    'mystery',
-    'missing',
-    'lost',
-    'clue',
-    'clues',
-    'secret',
-    'hidden',
-    'detective',
-    'strange',
-    'disappeared',
-    'vanished',
-  ],
-  galaxy: [
-    'space',
-    'planet',
-    'planets',
-    'rocket',
-    'star',
-    'stars',
-    'galaxy',
-    'moon',
-    'comet',
-    'alien',
-    'aliens',
-    'astronaut',
-    'universe',
-  ],
-  teamwork: [
-    'together',
-    'team',
-    'friends',
-    'help',
-    'helping',
-    'build',
-    'race',
-    'share',
-    'sharing',
-    'rescue',
-  ],
-  silly: [
-    'silly',
-    'funny',
-    'giggle',
-    'laugh',
-    'crazy',
-    'weird',
-    'wacky',
-    'goofy',
-    'joke',
-    'upside',
-  ],
-};
 
 /** People the stories don't cast as new friends yet (family comes with the premium plan). */
 const notFriends = new Set(
@@ -418,20 +348,6 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     heard: [...new Set(heard)],
     removed,
   };
-}
-
-/** The kind of story an idea's words point to most, if any. */
-function kindFrom(words: ReadonlySet<string>): StoryKind | undefined {
-  let best: StoryKind | undefined;
-  let bestCount = 0;
-  for (const [kind, hints] of Object.entries(kindWords) as [StoryKind, readonly string[]][]) {
-    const count = hints.filter((w) => words.has(w)).length;
-    if (count > bestCount) {
-      best = kind;
-      bestCount = count;
-    }
-  }
-  return best;
 }
 
 /**

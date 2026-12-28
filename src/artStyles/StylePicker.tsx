@@ -1,0 +1,291 @@
+import {
+  a11yState,
+  Button,
+  Card,
+  Dialog,
+  Heading,
+  Inline,
+  Input,
+  Stack,
+  Text,
+  Tooltip,
+} from '@reactive/silk-native';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+
+import { brand } from '@/theme/palette';
+
+import type { ArtStyle } from './catalog';
+import type { Ranked } from './recommend';
+import { stylePicture } from './samples';
+
+interface Props {
+  /** The best fits for the story, best first. */
+  readonly top: readonly Ranked<ArtStyle>[];
+  /** Every other style that may be used for it, best first. */
+  readonly more: readonly Ranked<ArtStyle>[];
+  /** The picked style's number; nothing picked means the best fit. */
+  readonly picked: number | undefined;
+  readonly onPick: (number: number | undefined) => void;
+}
+
+/** Families spell colours both ways; search treats them the same. */
+const spelling = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/colour/g, 'color')
+    .replace(/grey/g, 'gray');
+
+const aboutLooks =
+  'The styles that fit this story best, best first. Nothing picked? The story gets its best fit. Bedtime stories only get calm night styles.';
+
+/**
+ * "Pick a look": the styles that fit the story best in one row, with every other one a tap
+ * away, so nobody scrolls through the whole catalog.
+ */
+export function StylePicker({ top, more, picked, onPick }: Props) {
+  const [showMore, setShowMore] = useState(false);
+  const [search, setSearch] = useState('');
+  // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
+  const pickedMore = more.find((r) => r.style.number === picked);
+  const row = pickedMore ? [...top, pickedMore] : top;
+  const rest = pickedMore ? more.filter((r) => r !== pickedMore) : more;
+  const words = spelling(search.trim());
+  const found = words
+    ? [...top, ...more].filter(({ style }) =>
+        spelling(`${style.name} ${style.look} ${style.group}`).includes(words),
+      )
+    : rest;
+
+  const card = ({ style, why }: Ranked<ArtStyle>, rank?: number) => (
+    <StyleCard
+      key={style.number}
+      style={style}
+      why={why}
+      rank={rank}
+      picked={style.number === picked}
+      onPress={() => onPick(style.number === picked ? undefined : style.number)}
+    />
+  );
+
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutLooks} style={styles.trigger}>
+          <Text role="label" nativeID="story-look">
+            🎨 Pick a look for the pictures ⓘ
+          </Text>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutLooks}</Tooltip.Content>
+      </Tooltip.Root>
+      <ScrollView
+        horizontal
+        contentContainerStyle={styles.row}
+        accessibilityRole="radiogroup"
+        accessibilityLabelledBy="story-look"
+        testID="style-picks"
+      >
+        {row.map((r, i) => card(r, i < top.length ? i : undefined))}
+      </ScrollView>
+      {more.length ? (
+        showMore ? (
+          <Stack gap="3" testID="more-styles">
+            <Inline gap="3" align="center" justify="between" wrap="wrap">
+              <Heading level="3" size="sm">
+                All other styles that suit this story
+              </Heading>
+              <Button variant="ghost" tone="neutral" onPress={() => setShowMore(false)}>
+                Show fewer
+              </Button>
+            </Inline>
+            <Input
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Search styles, like crayon, comic or glow"
+              accessibilityLabel="Search styles"
+              autoComplete="off"
+            />
+            <View
+              style={styles.grid}
+              accessibilityRole="radiogroup"
+              accessibilityLabel="More styles"
+            >
+              {found.map((r) => card(r))}
+            </View>
+            {found.length ? null : (
+              <Text role="bodySm" tone="secondary">
+                No style matches that. Try another word.
+              </Text>
+            )}
+          </Stack>
+        ) : (
+          <Button
+            variant="soft"
+            tone="accent"
+            onPress={() => setShowMore(true)}
+            style={styles.trigger}
+          >
+            {`See more styles (${more.length})`}
+          </Button>
+        )
+      ) : null}
+    </Stack>
+  );
+}
+
+interface CardProps {
+  readonly style: ArtStyle;
+  readonly why: readonly string[];
+  /** Its place among the best fits, from 0; none under "See more". */
+  readonly rank: number | undefined;
+  readonly picked: boolean;
+  readonly onPress: () => void;
+}
+
+function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
+  const picture = stylePicture(style.number);
+  const [big, setBig] = useState(false);
+  const [a, b, c, d] = style.palette;
+  return (
+    <>
+      <Card
+        interactive="true"
+        padding="0"
+        radius="lg"
+        style={[styles.card, picked && styles.picked]}
+        accessibilityRole="radio"
+        accessibilityLabel={`${style.name}. ${style.look}`}
+        {...a11yState({ checked: picked })}
+        onPress={onPress}
+        testID={`style-${style.number}`}
+      >
+        <View style={[styles.art, { backgroundColor: b ?? brand.violet }]}>
+          {picture ? (
+            // The whole picture, never a cropped corner: a bundled picture carries its own size,
+            // so it is given the card's size outright.
+            <Image source={picture} style={styles.picture} resizeMode="contain" />
+          ) : (
+            // Until a style's sample is painted, a little splash of its own colours.
+            <>
+              <View style={[styles.blob, styles.blobA, { backgroundColor: a }]} />
+              <View style={[styles.blob, styles.blobB, { backgroundColor: c }]} />
+              <View style={[styles.blob, styles.blobC, { backgroundColor: d }]} />
+            </>
+          )}
+          {rank === undefined ? null : (
+            <Text role="bodySm" style={[styles.badge, styles.rank]}>
+              {rank === 0 ? 'Best fit' : `#${rank + 1}`}
+            </Text>
+          )}
+          {picked ? (
+            <Text role="bodySm" style={[styles.badge, styles.check]}>
+              ✓ Picked
+            </Text>
+          ) : null}
+          {picture ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`See the ${style.name} picture big`}
+              onPress={() => setBig(true)}
+              style={styles.zoom}
+              testID={`style-${style.number}-big`}
+            >
+              <Text role="bodySm" style={styles.zoomText}>
+                🔍 See it big
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
+        <Stack gap="1" style={styles.words}>
+          <Heading level="4" size="sm">
+            {style.name}
+          </Heading>
+          <Text role="bodySm" tone="secondary">
+            {style.look}
+          </Text>
+          {why.length ? (
+            <Text role="bodySm" tone="accent">
+              {because(why)}
+            </Text>
+          ) : null}
+        </Stack>
+      </Card>
+      {picture ? (
+        <Dialog.Root open={big} onOpenChange={setBig}>
+          <Dialog.Content size="lg">
+            <Stack gap="3">
+              <Dialog.Title>{style.name}</Dialog.Title>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Close the big picture"
+                onPress={() => setBig(false)}
+              >
+                <View style={styles.bigPicture}>
+                  <Image source={picture} style={styles.picture} resizeMode="contain" />
+                </View>
+              </Pressable>
+              <Text role="bodySm" tone="secondary">
+                {style.look}
+              </Text>
+              <Button variant="soft" onPress={() => setBig(false)}>
+                Close
+              </Button>
+            </Stack>
+          </Dialog.Content>
+        </Dialog.Root>
+      ) : null}
+    </>
+  );
+}
+
+/** "feels sleepy, calm · good for bedtime": why a style fits, the way a parent would say it. */
+function because(why: readonly string[]): string {
+  return why
+    .slice(0, 2)
+    .map((w) =>
+      w
+        .replace(/^feels /, 'Feels ')
+        .replace(/^suits /, 'good for ')
+        .replace('calm enough for bedtime', 'calm for bedtime'),
+    )
+    .join(' · ');
+}
+
+const styles = StyleSheet.create({
+  trigger: { alignSelf: 'flex-start' },
+  row: { gap: 12, paddingBottom: 8 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  card: { width: 240, overflow: 'hidden' },
+  picked: { borderWidth: 3, borderColor: brand.violet },
+  // Square, like the painted samples, so the whole picture fills the card.
+  art: { aspectRatio: 1, overflow: 'hidden' },
+  picture: { width: '100%', height: '100%' },
+  bigPicture: { width: '100%', maxWidth: 560, aspectRatio: 1, alignSelf: 'center' },
+  zoom: {
+    position: 'absolute',
+    right: 8,
+    bottom: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    backgroundColor: 'rgba(20, 16, 50, 0.75)',
+  },
+  zoomText: { color: '#ffffff' },
+  blob: { position: 'absolute', borderRadius: 999 },
+  blobA: { width: '45%', aspectRatio: 1, left: '5%', top: '6%' },
+  blobB: { width: '50%', aspectRatio: 1, right: '3%', top: '32%' },
+  blobC: { width: '60%', aspectRatio: 1, left: '12%', top: '62%' },
+  badge: {
+    position: 'absolute',
+    top: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+    overflow: 'hidden',
+    backgroundColor: 'rgba(20, 16, 50, 0.75)',
+    color: '#ffffff',
+  },
+  rank: { left: 8 },
+  check: { right: 8 },
+  words: { padding: 12 },
+});

@@ -17,3 +17,5 @@ src/storyMaker/ingredientsData.ts
 src/storyMaker/madePictures.ts
 src/storyMaker/givenNamesData.ts
 data/art-styles
+src/artStyles/catalog.json
+src/artStyles/sampleImages.ts
