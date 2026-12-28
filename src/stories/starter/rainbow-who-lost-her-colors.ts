@@ -99,7 +99,7 @@ const step6: PageTexts = [
 export default {
   id: 'rainbow-who-lost-her-colors',
   title: 'The Rainbow Who Lost Her Colors',
-  mood: 'bedtime',
+  mood: 'daytime',
   genre: 'magic',
   blurb:
     'After the storm, the rainbow comes out all grey. The wind shook her colors off, and they’ve splashed all over the land. So you grab buckets and giant paintbrushes and set off to scoop them up.',

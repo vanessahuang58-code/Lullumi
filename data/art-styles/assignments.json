@@ -9,7 +9,7 @@
   "audience": 10,
   "character": 5
  },
- "books": 937,
+ "books": 938,
  "styles": 210,
  "shelf_names": {
   "starter": "First books",
@@ -3975,7 +3975,7 @@
    "book_id": "rainbow-who-lost-her-colors",
    "title": "The Rainbow Who Lost Her Colors",
    "shelf": "magic",
-   "mood": "bedtime",
+   "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_094",
    "assigned_style_name": "Dreamy Airbrush",
@@ -4621,6 +4621,49 @@
    "care_note": null
   },
   {
+   "book_id": "little-kangaroos-first-day",
+   "title": "The Little Kangaroo’s First Day",
+   "shelf": "feelings",
+   "mood": "daytime",
+   "series": null,
+   "assigned_style_id": "STYLE_206",
+   "assigned_style_name": "Naive Mixed Media",
+   "compatibility_score": 93,
+   "diversity_score": 76,
+   "confidence": "High",
+   "explanation": "Picked because its atmosphere fits the story (feels tender, sad, silly; suits friendship, feelings).",
+   "factor_scores": {
+    "emotion": 70,
+    "atmosphere": 95,
+    "genre": 80,
+    "visual": 100,
+    "palette": 85,
+    "audience": 100,
+    "character": 100
+   },
+   "assignment_status": "approved",
+   "alternative_styles": [
+    {
+     "id": "STYLE_014",
+     "name": "Watercolour and Ink",
+     "score": 91,
+     "kind": "strong alternative"
+    },
+    {
+     "id": "STYLE_149",
+     "name": "Gelli Print Layers",
+     "score": 80,
+     "kind": "adventurous"
+    }
+   ],
+   "best_possible": {
+    "id": "STYLE_206",
+    "score": 93
+   },
+   "warnings": [],
+   "care_note": "Popular feel: The Day the Crayons Quit, Lost and Found (Oliver Jeffers, living): our own scenes."
+  },
+  {
    "book_id": "mouse-and-the-new-baby",
    "title": "The Mouse and the New Baby",
    "shelf": "feelings",
@@ -5097,7 +5140,7 @@
    "book_id": "earth-day-garden",
    "title": "The Earth Day Garden",
    "shelf": "seasons",
-   "mood": "bedtime",
+   "mood": "daytime",
    "series": null,
    "assigned_style_id": "STYLE_167",
    "assigned_style_name": "Japanese Washi Collage",

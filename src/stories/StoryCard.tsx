@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
-import { moodLabel, type Story } from './catalog';
+import { moodLabel, moodsOf, type Story } from './catalog';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
@@ -35,9 +35,16 @@ export function StoryCard({
             </Text>
           ) : null}
           <Inline gap="2" wrap="wrap">
-            <Badge tone={story.mood === 'bedtime' ? 'accent' : 'neutral'} variant="soft" size="sm">
-              {moodLabel(story.mood)}
-            </Badge>
+            {moodsOf(story).map((mood) => (
+              <Badge
+                key={mood}
+                tone={mood === 'bedtime' ? 'accent' : 'neutral'}
+                variant="soft"
+                size="sm"
+              >
+                {moodLabel(mood)}
+              </Badge>
+            ))}
             <Text role="caption" tone="secondary">
               {story.pages} pages
             </Text>

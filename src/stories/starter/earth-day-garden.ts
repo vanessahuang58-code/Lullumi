@@ -99,7 +99,7 @@ const step6: PageTexts = [
 export default {
   id: 'earth-day-garden',
   title: 'The Earth Day Garden',
-  mood: 'bedtime',
+  mood: 'daytime',
   genre: 'seasons',
   blurb:
     'For Earth Day. The empty lot on the corner is grey, dusty and full of litter, and a lonely bee can’t find a single flower. Then you spot one tiny dandelion growing in a crack.',

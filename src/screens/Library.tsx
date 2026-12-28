@@ -7,6 +7,7 @@ import {
   isMood,
   moodLabel,
   moodList,
+  moodsOf,
   shelfList,
   shelfNames,
   shelfOf,
@@ -35,7 +36,7 @@ export function Library() {
   const params = useLocalSearchParams<{ mood?: string }>();
   const hydrated = useHydrated();
   const shelf: Shelf = hydrated && isMood(params.mood) ? params.mood : 'all';
-  const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
+  const shown = shelf === 'all' ? stories : stories.filter((s) => moodsOf(s).includes(shelf));
 
   return (
     <Page>
