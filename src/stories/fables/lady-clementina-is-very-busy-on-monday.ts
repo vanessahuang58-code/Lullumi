@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'It’s Thursday. Now he has four things! There’s a tuba too. That’s a big, big horn. Wobble, wobble, wobble!',
   '“Can you carry something?” “On Thursday? I can’t. It will mess up my bows!” Poor Hobnob is so tired.',
   'It’s Friday. Now he has five things! There’s a big clock too. BONG! “Please help him, Clementina!” says {name}. “I can’t,” she says.',
-  'It’s Saturday. Now he has a big tub of jam too! It’s too much. FLUMP! Hobnob sits down in the road, and he falls asleep.',
+  'It’s Saturday. Now he has a bathtub of jam too! It’s too much. FLUMP! Hobnob sits down in the road, and he falls asleep.',
   'So who will carry it all? Clementina will! Granny puts everything on her back. She even puts Hobnob on top! “Oof!”',
   'It’s so heavy! And there’s jam on her nose. “I should have helped on Monday,” she says. “Then I wouldn’t have to carry it all!”',
   'It’s Sunday. They all rest. {name} makes a plan. Next week, they’ll each carry half! “Half is easy,” says Clementina.',

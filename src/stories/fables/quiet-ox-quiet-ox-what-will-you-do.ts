@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s so hot on the farm! There are two suns in the sky. The farmer has just one bucket of water left.',
+  '{name} is at the farm. It’s so hot! There are two suns in the sky. The farmer has just one bucket of water left.',
   'Tolliver is a big old ox. He digs and digs for the farmer. He doesn’t talk much. He just says, “Mm.”',
   'Some wasps fly in. “Thirsty wasps, what will you do?” “Give us the water, and we’ll take care of your grapes!”',
   'The farmer writes it down. She puts it on her Promise Pile. But the wasps just go and play!',

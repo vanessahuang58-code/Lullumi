@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mirabel is a small tortoise. She’s very good at getting knots out. But she wants to fly! She writes, “Dear Eagle, please teach me. Love, Mirabel.”',
+  '{name} has a tortoise friend, Mirabel. She’s very good at getting knots out. But she wants to fly! She writes, “Dear Eagle, please teach me. Love, Mirabel.”',
   'Ploverly the bird puts up a note. “A lady is planting seeds. They’ll grow into string, and string makes nets. Eat the seeds NOW!”',
   'A net could catch them! But the little birds write back, “Later! We’re playing in the water.” Splash, splash!',
   'The eagle writes back. “Dear Mirabel, your shell is too heavy to fly. You should stay on the ground. From Skyhook.”',

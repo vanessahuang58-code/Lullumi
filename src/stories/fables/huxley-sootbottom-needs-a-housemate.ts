@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Huxley’s a bear who makes coal all day. The coal makes him black, and he likes it that way.',
+  'Huxley’s a bear who makes coal all day. It makes him all black. “Hi, {name}! Come and play!”',
   'Lavinia the ermine lives over the lane. She washes white things, again and again.',
   '“My house is too big!” says Huxley. “Live with me, please!” He hugs her. She’s black now, right down to her knees!',
   '“You make things black, and I make things white.” “Please try it!” says Huxley. “Well… just for one night.”',
@@ -38,7 +38,7 @@ const step2: PageTexts = [
   '{name} has a plan. “Here’s what to do! Have two little houses. One each for you two!”',
   'So Lavinia moves next door, through a gate. Now each has a house, and it works great!',
   '“Rub-a-dub, scrub-a-dub, white as the moon!” She washes the hat. It’s still white at noon!',
-  '“We’re best living next door,” Lavinia can see. “And we’re still best friends!” says Huxley. “You and me!”',
+  '“We’re best next door,” says Lavinia. “You see?” “And we’re still best friends!” says Huxley. “You and me!”',
   'Lavinia scrubs him until he is fluffy and clean. “ACHOO!” He’s the blackest bear ever seen!',
   'The Moon wears her hat, so white and so bright. And Huxley’s coal keeps us warm tonight.',
   'Goodnight, dear Huxley. Goodnight, his good friend. Goodnight, {name}. Now it’s the end.',

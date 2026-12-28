@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'It starts with my friend Esmé. She’s a bat. She writes everything upside down!',
   'This is my friend Pelham. He’s a seagull. He loves shiny things. Hwonk!',
   'We all wanted to go and sell things. Esmé had lots of pennies. Pelham had his shiny things. And I knitted fifteen coats!',
-  'We put it all in one little boat. “Just one boat?” asked {name}. We didn’t listen.',
+  'We put it all in one little boat. “Just one boat?” asked {name} from the jetty. We didn’t listen.',
   'Wobble, wobble… GLUG! It was too heavy. The boat tipped over! We all got out. We were safe, but so wet.',
   'But the pennies went down in the sea. The shiny things did too. And so did my coats. They’re all gone!',
   'Esmé’s pennies came from a squirrel. Now she can’t pay them back! So she hides all day.',

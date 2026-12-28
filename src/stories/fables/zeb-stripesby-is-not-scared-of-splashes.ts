@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Zeb is a tiger with forty-two stripes. He counts them every day! “I’m the floomiest!” he says. That means the best.',
+  '{name} meets Zeb. He’s a tiger with forty-two stripes. He counts them every day! “I’m the floomiest!” he says. That means the best.',
   'Every day at three, there’s a big SPLOOSH! Water comes down from the hill, and everyone gets wet.',
   '“I’ll go and stop it!” roars Zeb. “But who’s doing it?” asks Quizzle. She’s a fox.',
   'Zeb doesn’t know. He just walks up the hill. “I’m the BIGGEST!” he says.',

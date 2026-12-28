@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Animals come to this big hall when they have a problem. A judge tells them what’s fair.',
+  '{name} is in a big hall. Animals come here with a problem. A judge tells them what’s fair.',
   'Hootworth is the judge. He’s an owl. When he picks what’s fair, he uses his stamp. THUMP.',
   'Two bugs want the same crumb. “You get half each,” he says. THUMP. That’s fair. But he never looks up!',
   'Mrs Swoopley is a bird. She makes her nest at the top of the hall. “It’s safe here,” she says.',

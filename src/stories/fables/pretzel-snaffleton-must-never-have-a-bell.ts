@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Pretzel. He’s a very, very long dog! His front comes in first. Then his back comes in!',
+  'Look, {name}! This is Pretzel. He’s a very, very long dog! His front comes in first. Then his back comes in!',
   'Rule one: Pretzel loves socks. He loves stripy ones and spotty ones. He even wears one like a scarf!',
   'Rule two: Pretzel is sneaky. He walks on his toes, very quietly. SNAFFLE! That means he took a sock!',
   'Now everyone’s socks are gone, and they’re mad. Rule three: never, ever give a sneaky dog a bell!',

@@ -23,7 +23,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I’m Lord Snoutley. I’m a very fancy pig. I don’t do things by myself. Other people do them all for me!',
-  'Wetherby does everything for me. But today he has a day off! So I’m going out in a boat all by myself.',
+  'Wetherby does everything for me. But today he has a day off! So I’m going out in a boat. {name} is here to help.',
   'I don’t row. That’s work! I lie back with my umbrella and my cream buns. {name} gives my boat a push.',
   'The wind blows my umbrella. It pulls the boat over! SPLOSH! I fall in the lake, and my buns float away.',
   'I have a rubber ring, so I don’t sink. “Help!” I shout. Up comes a giant turtle! She takes care of the lake.',

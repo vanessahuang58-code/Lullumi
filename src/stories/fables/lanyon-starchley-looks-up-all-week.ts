@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'Lanyon doesn’t see the snake. Oops! He trips right over her! “HSSSSS!” she says. She’s very mad.',
   'The pole falls on Lanyon’s head. SPLAT! It’s stuck to him! He wanted to catch a bird, but he caught himself.',
   'The pole bends him over. Now he has to look down! “Oh! Hello, Mrs Coilworth.” “I was here ALL WEEK!” she says.',
-  '{name} gets some warm water. Splish! The honey washes off, and Lanyon’s collar gets soft. “I’m sorry,” he says.',
+  '{name} gets some warm water. Splish! The honey washes off, and Lanyon’s collar gets soft. “I’m sorry,” says Lanyon.',
   '{name} looks up at the bird. “Will you please sing for Lanyon?” “Yes!” she says. “He just had to ask!”',
   'The snake goes back to sleep. So does the snail. Lanyon lies in bed, and he hears the bird sing.',
   'It’s such a soft, sweet song. Goodnight, Lanyon. Goodnight, Mrs Coilworth. Goodnight, {name}.',

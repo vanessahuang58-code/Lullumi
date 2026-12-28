@@ -28,7 +28,7 @@ const step2: PageTexts = [
   '{name} holds up the flag to start the race. “Wait!” says Zipsy. “I have to take a picture of myself first!” Click! “Now I’m ready!”',
   '“GO!” says {name}. ZOOM! Zipsy is gone! Barty takes one step. “That’s a good start,” he says. “Heave, ho, nice and slow.”',
   'Zipsy stops on a bridge. She’s so far ahead! So she takes a picture of herself. “Look at me, I’m winning!” Click! She takes one with a duck too.',
-  '“Do you want a cracker, {name}?” asks Barty. “Shouldn’t we go fast?” asks {name}. “This is as fast as I go,” says Barty. And he keeps walking.',
+  'Barty opens his little backpack. “Do you want a cracker, {name}?” he asks. “Shouldn’t we go fast?” asks {name}. “This is as fast as I go,” says Barty.',
   'Zipsy stops at some sunflowers. She takes a picture with one. Click! Then she takes one with the next one. Click!',
   'Barty comes to the bridge. “Heave, ho, nice and slow,” he sings. He gives a snail half of his cracker. Now the snail walks with him!',
   'Zipsy jumps by a fountain. SPLASH! She falls in, and her cape gets all wet. “It has to dry,” she says. “I have lots of time!” So she stops again.',

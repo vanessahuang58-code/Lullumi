@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Marguerite make a cave out of blankets. “Let’s play pretend!” says Marguerite. “Then it’s bedtime.”',
+  '{name} and Marguerite, the babysitter, make a cave out of blankets. “Let’s play pretend!” says Marguerite. “Then it’s bedtime.”',
   'They pretend it’s a wood. A deer hops by with her eyes shut! “I run faster like this!” says Leapwell.',
   'HONK! HONK! What’s that? Some geese are singing. It’s so loud that Leapwell jumps!',
   'She runs away from them with her eyes shut. “Look where you’re going!” calls Marguerite.',

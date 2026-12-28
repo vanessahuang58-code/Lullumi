@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“May I have my house back now, please?” asks Humphrey. “NO!” say six big puppies. He sits in the rain. Poor Humphrey!',
   'Then the puppies’ granny comes. She brings her rocking chair! Creak, creak. The house is so full that the walls go groan…',
   'POP! The house breaks! Everything falls out. The pool, the drum, the bath, the puppies and Granny! Splosh!',
-  'Flossamy’s hair was in her eyes. {name} moves it. Now Flossamy sees the calendar. “Oh no! Nine Tuesdays went by!”',
+  'Flossamy’s hair was in her eyes. {name} moves it. “Which Tuesday?” asks {name}. Oh no! Nine went by!',
   '“I said just till Tuesday,” says Flossamy. “I should have kept my promise. I’m sorry!” So they all build a new house.',
   'Now there are two doghouses. And every Tuesday, they all have tea with {name}. They always keep that promise!',
 ];
@@ -37,7 +37,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'On Comet Row, {name} visits Humphrey Tidyfoot, a bulldog in a bow tie. He dusts his sky-blue kennel. Dust, dust!',
-  '“Till my puppies come,” says Flossamy, a shaggy dog, “may I use your kennel? Just till Tuesday?” “Hmph. Fine,” says Humphrey. “I’ll sleep in the shed.”',
+  '“My puppies are coming!” says Flossamy, a shaggy dog. “May I use your kennel, just till Tuesday?” “Hmph. Fine,” says Humphrey. “I’ll sleep in the shed.”',
   'Six puppies arrive! In the kennel: six puppies and one shaggy mum. Tuesday comes. Knock, knock! “Just till Tuesday!”',
   'In the kennel: a paddling pool, six puppies and one shaggy mum. Knock, knock! “Just till Tuesday!”',
   'In the kennel: a drum kit, a paddling pool, six puppies and one shaggy mum. BANG! Knock, knock! “Just till Tuesday!”',

@@ -24,7 +24,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} goes to see Madame Loopington. She’s a long snake. She lives in a warm hole under the snow.',
   'She never talks. She makes words with her body! KNOCK! A big, loud badger wants to come in. NO.',
-  'Tap, tap! Now a tiny hedgehog wants to come in. The hedgehog looks so cute and quiet! The snake makes a YES.',
+  'Tap, tap! Now a tiny hedgehog wants to come in. The hedgehog looks so cute and quiet! It’s a YES.',
   'The hedgehog is Tinka. But she’s not quiet! She drums on everything. Rat-a-tat!',
   'And Tinka has sharp prickles all over! She jumps on the bed. It’s full of air. POP! Pfffft! Now it’s flat.',
   'Tinka hugs a bag of warm water. POP! SPLOOSH! Her prickles make a hole in it. Now the snake is all wet!',

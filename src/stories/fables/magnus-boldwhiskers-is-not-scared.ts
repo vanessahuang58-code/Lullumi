@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'RIBBIT! “It sounds so big,” says Magnus. “It’s bigger than a hippo! But I’m not scared.”',
   'RIBBIT! Magnus shuts the door. He puts a chair by it, and a plant too. “I’m not scared,” he says.',
   'RIBBIT! Now Magnus is under the bed. “I’m not scared,” he says. “I’m just looking for dust.”',
-  '{name} gets a lantern. “Let’s go and look,” says {name}. “Yes,” says Magnus. He’s still under the bed. “You go first.”',
+  '{name} gets a lantern. “Let’s go to the pond and look,” says {name}. “Yes,” says Magnus. He’s still under the bed. “You go first.”',
   'They walk to the pond in the dark. RIBBIT! It’s so close now! Magnus shuts his eyes. “I’m just resting them,” he says.',
   '{name} holds up the lantern. It’s just a frog! She’s tiny. She sits on a leaf, and she says, “Good evening.”',
   'How can a tiny frog be so loud? She fills up her neck with air, like a balloon! “I knew that,” says Magnus.',

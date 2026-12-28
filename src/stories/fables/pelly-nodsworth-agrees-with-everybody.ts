@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dear {name}, I live between the cold side and the hot side of our planet. Please carry my letters! Mm-hm! Love, Pelly the hamster.”',
+  '“Dear {name}, I live between the cold side and the hot side of our planet. Please ride my tricycle and carry my letters! Mm-hm! Love, Pelly the hamster.”',
   '“Dear Pelly, I live on the cold side. Cold is the best! Don’t you think so? From Ulfred the yak.” A yak is a big, furry animal.',
   '“Dear Ulfred, mm-hm! Cold is the best! I love it! Love, Pelly.” Pelly says yes to everyone. That’s how he makes them happy.',
   '“Dear Pelly, I live on the hot side. Warm is the best! From Sunniva the gecko.” “Dear Sunniva, mm-hm! Warm is the best! Love, Pelly.” Uh-oh!',

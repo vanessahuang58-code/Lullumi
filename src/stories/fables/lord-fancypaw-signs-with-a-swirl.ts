@@ -22,7 +22,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'There’s a sign on a hill. “Three bulls sleep here: Duncombe, Gusset and Braxton. We’re best friends. There’s no more room!”',
-  'Lord Fancypaw is a lion. He writes to them. “I want to sleep there. Go away!” “No, thank you!” they write back.',
+  'Lord Fancypaw is a lion. {name} brings them his note. “I want to sleep there. Go away!” “No, thank you!” they write.',
   'So he has a sneaky plan. “They won’t go if they’re friends. I’ll make them mad at each other!”',
   '{name} brings the mail. Here’s a note for Duncombe. “Gusset says you snore! From a friend.” It has a purple swirl.',
   'Here’s a note for Gusset. “Braxton says your poems are silly!” It has a purple swirl too.',

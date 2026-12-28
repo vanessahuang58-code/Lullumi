@@ -23,11 +23,11 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This book tells you how to take the Queen’s gold spoons to her. Step 1: Pick two mules. This is Dingleby. She has lots of bells!',
+  'Hi, {name}! This book tells us how to take the Queen’s gold spoons to her. Step 1: Pick two mules. This is Dingleby. She has lots of bells!',
   'And this is Dunsby. He’s plain and quiet. He talks to his bags of oats. “Good morning, bags.”',
   'Step 2: Put things on their backs. Dingleby gets the gold spoons. Dunsby gets the oats. “Just oats,” says Dingleby.',
   'Step 3: Go quietly. Jingle, jingle, jingle! Oh dear. Dingleby’s bells aren’t quiet at all.',
-  'Step 4: Take the safe road. “No, it’s too long!” says Dingleby. “Let’s go through Bramble Gulch. More people will see me!”',
+  'Step 4: Take the safe road. {name} goes first. “No, it’s too long!” says Dingleby. “Let’s go through Bramble Gulch. More people will see me!”',
   'Step 5: Stay away from robbers. Uh-oh! Three faces with masks look out. They’re raccoons!',
   'Splat! They throw a sticky net on Dingleby. They take the gold spoons! They don’t want Dunsby’s oats.',
   'Step 6: Stay calm. But nobody stays calm! “Help!” cries Dingleby. The raccoons run away.',

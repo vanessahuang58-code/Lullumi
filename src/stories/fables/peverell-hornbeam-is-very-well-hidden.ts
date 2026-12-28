@@ -20,7 +20,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Peverell. He’s a young deer. He has very big antlers on his head. He’s so proud of them!',
+  '{name} has a friend named Peverell. He’s a young deer. He has very big antlers. He’s so proud of them!',
   'It’s time for a bath. Here come the bath dogs. They’re Lather and Rinse. Peverell doesn’t like baths. So he runs away!',
   'He runs into the barn, where two big oxen live. They’re eating. “Can I hide here?” “No,” they say.',
   'He hides in the hay anyway. He covers his eyes. “If I can’t see them, they can’t see me!” But his antlers stick out.',

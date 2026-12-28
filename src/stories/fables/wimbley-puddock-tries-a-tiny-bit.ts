@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Meet Wimbley. He’s a round little guinea pig. He’s a bit scared, so he does everything just a tiny bit.',
+  '{name} is with Wimbley, a round guinea pig. He’s a bit scared, so he does everything just a tiny bit.',
   'It’s Monday. A plant grew all over his gate! It’s called fizzwort. He taps it with one tiny toe. FIZZ! Ow! One fizz.',
   'On Tuesday, he pokes it, just a tiny bit. FIZZ! Two fizzes! Something is growing behind the gate. But he can’t get in.',
   'On Wednesday, he tries to walk past it on his toes. FIZZ! Three fizzes! Now his whiskers stand straight up.',

@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'One sheep has a sign on: “HELLO. I AM A SHEEP. BAA.” But it has a long, gray tail!',
   'It eats up all the oatcakes, very fast. Jory writes, “It’s a REAL WOLF!!! Please come!!!”',
   'The village writes back, “Nice try, Jory.” They think it’s one more joke. So nobody comes.',
-  '{name} thinks about that other letter. It said it was from a sheep. But sheep can’t write! So it really IS a wolf!',
+  '{name} thinks about that letter from Wolstan. He made clothes that look like a sheep! So it really IS a wolf! {name} jumps on a bike.',
   'Now {name} is up on the hill too. One of the sheep has a bit of wool hanging down.',
   'A little lamb pulls on it. The wool comes off, more and more! And there’s a wolf! “Oh,” he says. “Hello.”',
   'He writes a note: “I’m sorry I ate the oatcakes. I was hungry and cold. From Wolstan. I’m not a sheep.”',

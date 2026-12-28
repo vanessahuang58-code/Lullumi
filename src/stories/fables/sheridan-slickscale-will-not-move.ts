@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '{name} meets Sheridan. He’s a snake. He cleans himself every morning, until he’s very shiny.',
   'He lies down across the road to dry. But Zizzet the wasp lands on him. “Zzzt! You’re in the way! Here’s a ticket!”',
   '“I have to dry,” he says. He won’t move! A snail on a scooter can’t get by. So the snail has to wait.',
-  'Here comes a goose with some turnips. She has to wait behind the snail. “Zzzt! Another ticket!”',
+  'Here comes a goose with some turnips and a shiny spoon. She has to wait behind the snail. “Zzzt! Another ticket!”',
   'Here come five baby ducks. They have to wait behind the goose. And Sheridan still won’t move! “Zzzt! Another ticket!”',
   'Here comes a hedgehog with a cart full of plums. He has to wait too. It’s a long line! “Zzzt! Another ticket!”',
   'Now there’s a big pile of tickets on Sheridan’s head. “Go away!” he yells at Zizzet.',

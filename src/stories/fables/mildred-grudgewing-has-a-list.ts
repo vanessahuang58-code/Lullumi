@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I’m Mildred. I’m a bee. I make the best honey in the whole field!',
+  'Hi, {name}! I’m Mildred the bee. I make the best honey in the field!',
   'I have a list. I write down everyone who makes me mad. It’s a very long list.',
   'The Snoozington brothers are first on it. They nap on my honey, and they say it’s theirs! I’ll tell the Cloud Keeper. She lives in the sky, and she can grant wishes!',
   'So {name} and I go up to the sky with my best honey.',

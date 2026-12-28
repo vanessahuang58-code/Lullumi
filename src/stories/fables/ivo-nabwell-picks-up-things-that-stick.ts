@@ -20,9 +20,9 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ivo’s a hedgehog. He has a farm, you know. But he never plants, so there’s nothing to grow!',
+  'Ivo’s a hedgehog. “Hi, {name}! Hello!” He has a farm, but he never plants, so there’s nothing to grow!',
   'He rolls on his neighbors’ food. It sticks to his prickles, you see! “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
-  '“Who took our food?” they say. “Not me!” Plop! Out fall seven peas. They roll until they stop.',
+  '“Who took our food?” they say. “Not me!” Plop, plop, plop! Peas, a raisin and cake crumbs! They roll till they stop.',
   'A kind silver hare has some magic to sprinkle. Ivo shrinks! Now he’s an ant, in a twinkle!',
   'Now Ivo lives with the ants. They work all day. They carry little seeds back home. They like it that way.',
   'But Ivo takes their seeds! He sings, one, two, three, “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',

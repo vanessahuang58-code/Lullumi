@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is Fluffalina, a little llama. When things go wrong, she doesn’t get mad. She sings, “Cool as a pool, soft as wool!”',
   'Vincenzo is her big brother. His hair is so fluffy! He looks at himself in anything that shines.',
-  'They’re at the market. He looks in a mirror. “I look so good!” he says. “You look messy.” That’s mean. Fluffalina just sings.',
+  'They’re at the market with {name}. Vincenzo looks in a mirror. “I look good!” he says. “You’re messy.” That’s mean. Fluffalina just sings.',
   'He looks at himself in a shiny teapot. Crash! He knocks over the apples! Fluffalina and {name} pick them up. “Cool as a pool!”',
   'He looks at himself in a trumpet. PARP! Now his hair is all flat! Fluffalina fluffs it up for him.',
   'A little goat named Bibby is crying. She can’t find her mama. “Not now,” says Vincenzo. But Fluffalina sits with her.',

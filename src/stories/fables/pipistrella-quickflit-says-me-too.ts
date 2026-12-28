@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Two teams live on a rock by the sea. They save people. The birds shout, “Wings out!” The furry animals shout, “Paws out!”',
+  '{name} is by the sea. Two teams on a rock save people. The birds shout, “Wings out!” The furry animals shout, “Paws out!”',
   'Pipistrella is a tiny bat with very big ears. She wants to be on a team so much! So she says “Me too!” to everything.',
   '“Our team is just for wings,” say the birds. “I have wings! Me too!” says Pipistrella. They give her a feather badge.',
   '“Our team is just for fur,” say the furry animals. “I have fur! Me too!” says Pipistrella. They give her a paw badge.',

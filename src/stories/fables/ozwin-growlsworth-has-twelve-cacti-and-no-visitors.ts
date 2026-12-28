@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Monday. Ozwin is a very grumpy lion. He sleeps by his twelve cactus plants. “I like them,” he says. “They don’t talk.”',
+  'It’s Monday. {name} sees Ozwin, a very grumpy lion. He sleeps by his twelve cactus plants. “I like them. They don’t talk.”',
   'Here comes Midge. She’s a mouse who brings parcels, or boxes. Hers is so big that she can’t see. She runs right over his nose!',
   'He grabs her. “Please let me go!” she says. “I’ll help you one day.” “Ha! You’re so tiny!” says Ozwin. But he lets her go. Then he slams his door.',
   'It’s Tuesday. Ozwin takes care of his plants. OW! He gets a big thorn stuck in his paw.',

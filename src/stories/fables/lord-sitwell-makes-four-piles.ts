@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'There are four of them. So Lord Sitwell makes four piles. “This pile is mine,” he says, “because I’m the lion.”',
   '“This pile is mine too, because I’m the biggest. And this one is mine, because I helped.” But he just sat!',
   '“Take the last pile,” he says. Then he sits on it! Nobody wants to push a lion off.',
-  'So he has all four! The cow, the sheep and Gobbet the goat get one little plum each. Not fair!',
+  'So he has all four! The cow, the sheep and Gobbet the goat find just three more plums. One is squashed!',
   '{name} has an idea. “Here’s a new rule! If you make the piles, you have to pick last.” The cow writes it on a sign.',
   'The next day, Lord Sitwell wants to be a team again. “Yes,” says the cow. “But look at our new rule!”',
   'So he makes four piles. He’ll get the last one. It might be too small! So he makes them all the same.',

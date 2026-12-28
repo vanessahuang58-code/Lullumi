@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Wilmot is a wolf who grows plants. He puts a big seed in the ground. Then he says, “Now I’ll be a doctor!”',
+  'Wilmot is a wolf who grows plants. He puts a big seed in the ground. Then he tells {name}, “Now I’ll be a doctor!”',
   'On Monday, a hen comes. She has the hiccups. “I’ll plant you in a pot!” says Wilmot. That’s for plants, not hens!',
   'On Tuesday, two geese come. It hurts when they talk. “Stand in the sun and grow!” says Wilmot.',
   'On Wednesday, three pigs come. Their tummies hurt. “Roll in the dirt!” says Wilmot. That doesn’t help.',

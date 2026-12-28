@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is Lupin. He’s a wolf who lives on a hill. Lupin can’t sleep. He can never sleep!',
   'Some people count sheep to help them fall asleep. So Lupin counted the sheep on the hill. They didn’t like it at all!',
-  'This is Granny Woolcott. She’s knitting something. It’s a nightgown for the Moon! The Moon gets cold at night, way up there.',
+  '{name} is with Granny Woolcott. She’s knitting something. It’s a nightgown for the Moon! The Moon gets cold at night, way up there.',
   'The Moon is very thin tonight. So the nightgown is very thin too. Granny hangs it up to dry.',
   'Lupin sees the nightgown. It looks so soft. “Maybe I could sleep in that,” he thinks.',
   'So Lupin takes it. It’s not his! Nobody sees him do it. (Look at the picture. Everybody sees him!)',
