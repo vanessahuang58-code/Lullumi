@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Shh. Look up, {name}. A bat flies over the trees. It’s catching bugs for its dinner.',
   'Hoo! That’s an owl! Prickle is scared, so Prickle curls up into a ball. Now all you can see are spikes! The owl flies away.',
   'Prickle goes home through a little hole in the fence. But there’s a big flowerpot in front of it! Prickle can’t get by.',
-  '“I can move it,” says {name}. Push, push! The pot is heavy, but it moves. Now the hole is open!',
+  '“I can move it,” says {name}. The pot is heavy. But slowly, slowly, it moves. Now the hole is open!',
   'They go through the hole. “Look up,” says Prickle. The sky is full of stars!',
   'Prickle makes a big pile of leaves. “This is my bed,” says Prickle. “Winter is coming. I will sleep in here until it’s warm again.”',
   'Prickle curls up in the leaves and starts to snore. Prickle even talks in the dream! “Ooh… worm.”',

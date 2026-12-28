@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'A big sea turtle swims by! We don’t touch sea turtles. We give them lots of room. So Kalo waves from far away.',
   'Now the wind blows. It pushes the big leaves on Kalo’s head, and Kalo spins around and around! “Hang loose, try again.”',
   '{name} watches Auntie Makana surf. She never looks down at her feet. She looks at the beach. She looks where she wants to go! But Kalo always looks down.',
-  'Here comes a little wave! Kalo stands up slowly. This time, Kalo looks at the beach and not down.',
+  'Here comes a little wave! Kalo stands up slowly. This time, Kalo looks far ahead and not down.',
   'It works! Kalo rides the wave all the way to the sand! {name} rides one too. Hooray!',
   'Auntie Makana gives Kalo a necklace made of flowers. It’s called a lei. Then everyone eats cold, sweet shaved ice.',
   'Splash! Now Lumi falls off the board. And what does Kalo say? “Hang loose, try again.” Aloha! That means hello, goodbye and love.',

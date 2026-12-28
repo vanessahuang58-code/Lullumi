@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '{name} holds it so both sides are the same. Ahh. Now it can rest. Shh, goodnight, sleep tight.',
   'The merry-go-round goes slower and slower. Creak… stop. Shh, goodnight, sleep tight.',
   'One last drop of water falls from the fountain. Plip. But where can the red mitten sleep?',
-  '{name} leaves the mitten by the gate. The lamp turns on. It will watch the mitten all night.',
+  'The lamp turns on. It will watch the red mitten all night. Shh, goodnight, sleep tight.',
   '{name} goes home. There’s time for one more whoosh, right into bed!',
   'Shh, goodnight, sleep tight, playground. Goodnight, {name}.',
 ];

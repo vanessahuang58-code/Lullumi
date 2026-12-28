@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Today there’s a parade! Hildy the hippo wants to wear a hat in it. But which one? When Hildy worries, her little ears wiggle.',
   '{name} and Hildy go to the hat shop. The shop man is a tall bird. There are hats, hats, hats!',
-  'Hildy tries one on. Bonk! It hits the door. Too tall! She tries the next one. It sits on her nose. Too small!',
+  'Hildy tries them on. Bonk! One hits the door. Too tall! One sits on her nose. Too small!',
   'The next hat has a beehive on it. Buzz, buzz! It’s too full of bees!',
   'The next one flops over her eyes. The next one has a fish in it!',
   '“I can’t pick one,” says Hildy. “So I’ll wear them ALL!” The bird puts all the hats on her head, one on top of the other. Up, up, up!',

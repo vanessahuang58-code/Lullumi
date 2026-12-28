@@ -34,7 +34,7 @@ const step2: PageTexts = [
   '“Figgy, Figgy, what do you see?” “I see a net! I can do that!” “Wait!” says {name}. But Figgy doesn’t wait.',
   'Figgy spins the net round and round, over his head. It goes round and round Figgy too! OOPS! He’s all wrapped up!',
   'Figgy can’t stop. He rolls and rolls and rolls… SPLASH! He falls into the sea, still in the net!',
-  '“Otters! Help!” shouts {name}. They all come running. They pull and pull. Heave! Figgy is safe!',
+  'Here come the otters! They pull and pull. Heave! Figgy is safe!',
   '“I copied you,” says Figgy. “But I didn’t know how to do it.” “Next time, ask us,” says Slipsy. “We’ll teach you.”',
   'So Figgy asks. The otters show him how to hold it, and he tries and tries. Then he throws it. Swish! He gets one little star!',
   '“{name}, {name}, what do you see?” “I see Slipsy! She’s wearing your sunglasses! Now the otter is a copycat too!”',

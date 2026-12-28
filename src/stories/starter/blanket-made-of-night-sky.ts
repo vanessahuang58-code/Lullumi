@@ -100,7 +100,7 @@ export default {
         'Granny Moon knits the three threads together. Click, click! They turn into a little piece of night sky.',
         'She sews it on the corner, over the hole. Tiny stars twinkle in it! “Here is your old blanket, all mended.”',
         '{name} gets back in bed. The little piece of sky glows softly. Now {name}’s toes are warm.',
-        '{name} holds the starry corner tight. Ahhh. Goodnight, {name}.',
+        'The blanket is warm. {name} snuggles up. Ahhh. Goodnight, {name}.',
       ],
       harder: [
         '{name} loves an old, soft blanket. But tonight there’s a hole in the corner, and {name}’s toes are cold.',

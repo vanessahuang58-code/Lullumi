@@ -19,8 +19,8 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Lumi visit Chloé in France. It’s the longest day of summer, and today the whole city plays music!',
-  'There are bands on every street. They play drums and trumpets and guitars. Anyone can play!',
-  'Chloé has a little band with her friends. They play a song by the bakery.',
+  'There are bands on every street. They play drums and trumpets and guitars. Anyone can play! Chloé has a little band too.',
+  'Chloé and her friends play a song by the bakery.',
   'But nobody can hear them. The other bands are much too loud!',
   'Each band plays its own song. They all want to be the loudest! Lumi covers both ears.',
   'Now it’s just noise. Nobody can hear any song at all!',

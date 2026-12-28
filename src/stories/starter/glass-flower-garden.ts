@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} finds a little door in an old wall. Lumi and Dream come to look.',
   'They go in. The flowers in here are made of glass! A mole named Grandpa Fern takes care of them.',
-  '“My flowers used to sparkle and sing,” he says. “But now they don’t.”',
+  '“My flowers used to sparkle and sing,” says Grandpa Fern. “But now they don’t.”',
   'They give the flowers water. Drip, drip. It just makes spots.',
   'They rub them with soft cloths. The flowers still don’t sparkle.',
   'Lumi sings to them. The flowers don’t sing back.',

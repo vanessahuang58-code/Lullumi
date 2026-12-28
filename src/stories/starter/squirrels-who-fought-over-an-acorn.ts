@@ -19,7 +19,7 @@ const step2: PageTexts = [
   '{name}, Lumi and Dream see two squirrels in the woods. They are Nutmeg and Hazel. They find a shiny gold acorn!',
   '“Mine! I saw it first!” says Nutmeg. “Mine! I touched it first!” says Hazel.',
   'They both pull on it. They pull and pull. POP! The acorn flies away!',
-  'It lands on a hill and rolls down, faster and faster. They run after it!',
+  'The acorn lands on a hill and rolls down, faster and faster. They all run after it!',
   'SPLASH! It falls in the stream and floats away like a little boat.',
   'The water takes it to a garden, and it sinks into the mud. The squirrels dig and dig!',
   'Now they are muddy all over. And they’re still fighting! “Mine!” “No, mine!”',

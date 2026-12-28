@@ -19,12 +19,12 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I am a bagel. I have a hole in my middle. I keep all my plans in there. I have a lot of plans!',
-  'Every Sunday, I tell everyone what to do at breakfast. We do it my way!',
+  'Every Sunday, {name} sits down for breakfast. And I tell everyone what to do. We do it my way!',
   '“Toast, sit THERE! Jam, spread out! Butter, stand up straight!”',
   'Dolly is the cream cheese. “Can we dance?” she asks. “NO!” I say. “No dancing!”',
   'They all do what I say. But it goes wrong! Jam spreads and spreads. Now there’s jam on the spoons and on the salt!',
   'Butter stands so straight that it falls over. Splash! Then the eggs roll away!',
-  'What a mess! Nobody is having fun. I’m not having fun too.',
+  'What a mess! Nobody is having fun. Not even me.',
   '“Why did it go wrong?” I ask. “You told us what to do,” whispers Toast. “Nobody got to choose.”',
   '{name} has an idea. “Let’s all choose one thing,” says {name}. “Just one.”',
   'Toast chooses to be extra crunchy. Then I do something new. I ask Dolly, “What would you like to do?”',

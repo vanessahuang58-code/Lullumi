@@ -18,8 +18,8 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} goes to get a haircut. Lumi and Dream come too.',
-  'Oops! Madame Curl uses the wrong bottle. It isn’t shampoo. It’s food that makes plants grow!',
+  '{name} goes to get a haircut from Madame Curl. She’s a poodle! Lumi and Dream come too.',
+  'Oops! Madame Curl uses the wrong bottle. It isn’t shampoo. It’s plant food! It makes plants grow!',
   'Pop! A little green plant grows out of {name}’s hair!',
   'Pop! Now there’s a daisy. Pop! Now there’s a tulip!',
   'They walk home. Now {name}’s hair is a whole garden!',

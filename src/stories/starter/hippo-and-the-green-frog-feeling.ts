@@ -19,7 +19,7 @@ const step2: PageTexts = [
   '{name}, Lumi and Dream go to a party at the pond. Hattie the hippo is there.',
   'Zara the flamingo dances on one leg. Everyone claps for her!',
   'Hattie feels jealous. “Nobody claps for me,” she thinks. Plop! A green frog hops onto her head!',
-  '“Zara is so pretty,” she thinks. Plop! Each jealous thought brings one more frog!',
+  '“Zara is so pretty,” thinks Hattie. Plop! Each jealous thought brings one more frog!',
   '“Not fair! Not fair!” say the frogs. They’re so loud!',
   'The frogs sit on top of each other. Now there’s a tall tower of frogs on Hattie’s head!',
   'The tower wobbles. It tips over. SPLASH! The frogs all fall into the pond!',

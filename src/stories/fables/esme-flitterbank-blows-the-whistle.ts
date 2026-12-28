@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is on a hill where some hares live. They’re scared of everything! Esme has a whistle. She blows it when she hears a noise.',
+  '{name} brings a picnic to a hill where some hares live. They’re scared of everything! Esme has a whistle. She blows it when she hears a noise.',
   'This is the pinecone that fell out of the tree. BONK!',
   'This is Esme. She heard the pinecone, and she got scared. So she blew her whistle! PHWEEP!',
   'This is Hobb. He heard the whistle, and he got scared. So he dropped his carrot!',

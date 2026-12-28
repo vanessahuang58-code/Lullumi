@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'This is Barnstable the hamster. He keeps things in his cheeks, so he can use them later. His cheeks are so full that he can only say, “Mmf.”',
   'This is Peekabella the meerkat. She lives next door. She always looks over the fence. She doesn’t like it when Barnstable has more than she does.',
   'Ting-ting! Here comes Pollux the mole on his bicycle. He brings the mail. {name} rides with him and holds the light.',
-  'He has a magic letter! It says, “You can each make one wish. But when one of you makes a wish, the other one gets two of it!”',
+  'Pollux has a magic letter! It says, “You can each make one wish. But when one of you makes a wish, the other one gets two of it!”',
   'Barnstable thinks about it. “If Peekabella goes first, I’ll get two!” So he doesn’t make a wish. He waits.',
   'Peekabella thinks about it too. “If I go first, Barnstable will get two. That’s not fair!” So she waits too.',
   'They wait and wait. Their cocoa gets cold. A snail goes all the way across the street. Nobody makes a wish!',

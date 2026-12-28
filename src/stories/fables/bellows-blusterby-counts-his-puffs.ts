@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'He blows even harder. Puff ninety-nine! It’s so cold! So Granny holds her cloak even tighter.',
   'PUFF one hundred! The big oak tree won’t bend, so the wind pushes him right over! Flump! “Nobody saw that,” he says.',
   'But {name} sees the reeds. The wind blows, and they bend down low. Then they pop back up! The wind can’t knock them over.',
-  'They stay down low, like the reeds. The wind goes right over their heads! Soon Bellows is too tired to blow. “Phew!” The cloak is still on.',
+  'They stay down low. The wind goes right over their heads! Soon Bellows is too tired to blow. “Phew!” The cloak is still on.',
   'Now it’s the Sun’s turn. She doesn’t push. She doesn’t shout. She just shines, and it gets warm.',
   '“Ooh, now I’m too hot,” says Granny. So she takes off her cloak! The Sun wins! Granny puts it on the grass, and they have a picnic.',
   'Bellows is sulking. He’s sad. “You don’t have to be loud to be strong,” says the Sun. “You can be strong and gentle.”',

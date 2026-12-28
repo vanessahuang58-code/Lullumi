@@ -20,8 +20,8 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'I am a pea. I’m the smallest pea on {name}’s plate. Am I brave? A little bit. When I’m scared, I count.',
   'I can see the garden out the window. It’s green and sunny. I want to go there!',
-  'First, I have to climb over the mashed potatoes. It’s like a mountain! Squish! I count my steps. One, two…',
-  'Next, I have to get across the gravy. It’s like a river! Wobble, wobble. I did it!',
+  'First, I have to climb over the mashed potatoes. It’s like a mountain! Squish! I count my steps. One, two… Next, I see the gravy. It’s like a river!',
+  'I go across the gravy. Wobble, wobble. Don’t fall in! Wobble, wobble. I did it!',
   'Next, I have to get past the fork. Oh no! The fork comes down! It wants to pick me up!',
   'I stand very, very still. I count. One, two, three… The fork picks up some potato instead. Phew!',
   'Now I’m at the edge of the plate. It’s so high up! I’m scared.',

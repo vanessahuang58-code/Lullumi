@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} and Lumi are in Ireland. It’s a holiday called Saint Patrick’s Day. There’s music and dancing!',
   'The dancers keep their arms down and still. But their feet kick and hop so fast!',
-  'Now it’s Niamh’s turn. She will do a soft, light dance, like a bird hopping on the grass.',
+  'Now it’s the turn of a girl named Niamh. She will do a soft, light dance, like a bird hopping on the grass.',
   'She starts to dance. CLICK, CLACK! Her shoes are so loud!',
   'The music man gets mixed up. He plays a different song! All the dancers bump into each other!',
   'The music stops. Everyone looks at Niamh’s feet.',

@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} and Lumi visit Aanya in India. Today is a special day for brothers and sisters.',
   'Sisters give their brothers a bracelet on this day. It’s called a rakhi. It means “I love you.” Aanya made one for her big brother, Arjun. It has a shiny gold bead.',
-  'She has a plate of round orange sweets for him too. Yum!',
+  'Aanya has a plate of round orange sweets for Arjun too. Yum!',
   'Aanya holds out the bracelet. Oops! She drops it, and it rolls away!',
   'It rolls outside. A little monkey grabs it!',
   'The monkey puts it on its head like a crown! Then it hops up a tree. Lumi goes after it!',

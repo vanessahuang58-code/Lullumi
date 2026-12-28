@@ -24,7 +24,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A nightingale is a little bird that sings very pretty songs. There are some rules about nightingales!',
+  '{name}, do you know what a nightingale is? It’s a little bird that sings very pretty songs. There are some rules about nightingales!',
   'Rule one. Nightingales love to sing! This is Arabella. She sings every night. Mi-mi-MEEE!',
   'Rule two. This is the biggest rule! A nightingale must NEVER sing in the daytime. Never!',
   'Here comes Dashel the bat. He brings the mail at night. Arabella is in a cage, and he hangs on it. “Why can’t you sing in the daytime?” he asks. Oops! His letters fall out!',

@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'Mum has a little music box. She turns the key. Plink, plonk! {name} dances.',
   'The music stops. “Freeze like a sleepy cat!” says Mum. {name} curls up. Mum yawns. Pudge the cat yawns too.',
   'Plink… plonk. The music stops. “Freeze like the moon!” says Mum. “Be round and still.” Mum yawns again.',
-  'Now the music is slower. It stops. “Freeze like a leaf,” says Mum. “Fall down, down, down onto the bed.”',
+  'Now the music is soft and slow. It stops. “Freeze like a leaf,” says Mum. “Fall down, down, down onto the bed.”',
   'The music is even slower. It stops. “Freeze like a snail,” says Mum. “Hide in your shell.” So {name} hides under the blanket.',
   'The music box is almost done. It plays very, very slowly. Plink… … plonk… …',
   '“This is the last one,” whispers Mum. “Freeze like a bear, asleep in its warm cave.”',

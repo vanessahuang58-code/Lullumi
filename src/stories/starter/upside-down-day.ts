@@ -18,14 +18,14 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} wakes up. It’s a sunny day.',
+  '{name} wakes up. It’s a sunny day. Lumi and Dream the bunny are here to play.',
   'Lumi blows on a fluffy flower and makes a wish. POP! The world turns upside down! They’re standing on the ceiling!',
   'It’s time to eat. But the pancakes fall up! They stick up high!',
   'Outside, the trees hang down from the sky!',
   'Everything is backwards. People say “goodbye” when they mean hello!',
   'At the park, the slide goes up, not down! Wheee!',
-  'Then hats and balloons fall down into the sky!',
-  'Oh no! Dream lets go, and she floats away too! {name} grabs her!',
+  'Then hats and balloons fall down into the sky! Dream holds on to a lamp.',
+  'Oh no! Dream lets go of the lamp, and she floats away too! {name} grabs her!',
   '{name} looks at Lumi’s flower. Lumi held it upside down to make the wish. That’s why the world is upside down!',
   'So they turn the flower the right way up. They blow on it and wish again.',
   'Whoosh! The world turns back the right way!',

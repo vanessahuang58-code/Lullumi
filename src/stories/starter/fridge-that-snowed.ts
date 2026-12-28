@@ -27,8 +27,8 @@ const step2: PageTexts = [
   'But it’s too cold for the flowers. They shiver. The bees can’t fly.',
   'The snow gets higher and higher. Now it’s up to the windows!',
   '{name} looks in the fridge. A little cloud is sitting in there! It’s making the snow!',
-  'The cloud is lost. It was too hot outside, so it hid in the fridge to stay cold.',
-  'The friends carry it back to its cold home on the mountain.',
+  'The cloud is lost. It lives up on the mountain, where it’s cold. But it got too hot, so it hid in the fridge!',
+  'The friends carry it all the way back home to the mountain.',
   'The snow melts. But each day, there’s one snowflake on the butter!',
 ];
 

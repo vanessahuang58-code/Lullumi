@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Nib is a tiny crab. He finds a big purple plum on the beach. He rubs it until it shines. “It’s mine!” he says.',
-  '{name} gives Nib a curly shell. When you talk in it, your voice sounds HUGE!',
+  '{name} is here for a picnic. {name} gives Nib a curly shell. When you talk in it, your voice sounds HUGE!',
   'Two birds see the shiny plum. “Give us that!” Nib talks in the shell. “NO!” It goes BOOM! “Who has that big, deep voice?” The birds are scared, and they fly away!',
   'Then a seal wants the plum. BOOM! “Who has that big, deep voice?” She hides!',
   'Then a big lobster wants the plum. BOOM! “Who has that big, deep voice?” He hides too!',

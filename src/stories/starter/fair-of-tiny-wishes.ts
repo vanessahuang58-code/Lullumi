@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'There is a special fair in Bolivia. Everything there is tiny! It all fits in your hand.',
+  '{name} and Lumi visit Wara in Bolivia. There is a special fair here. Everything is tiny! It all fits in your hand.',
   'People buy a tiny thing to make a big wish. Do you wish for a house? Buy a tiny house! Do you wish for a car? Buy a tiny car!',
   'Wara’s mamá wishes for a bigger bakery. So Wara buys her a tiny bakery. It is made of sugar.',
   'The fair is very busy. Sellers stand at little shops called stalls. Bump! Somebody bumps into Wara. Oops! She drops the tiny bakery, and it rolls away.',

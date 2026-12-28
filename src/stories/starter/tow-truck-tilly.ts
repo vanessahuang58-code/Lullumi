@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Tilly pulls them all up the big hill. It’s a very long line! “Pull, Tilly, pull!” shouts {name}.',
   'But in the middle of the hill, Tilly stops. It’s too heavy! Her wheels spin and spin. “No pro… no…”',
   '“It’s okay to ask for help, Tilly,” says {name}. Tilly takes a big breath. “I… need help,” she says.',
-  'So everybody gets off. They all go to the back of the line and push. Even the ducks! Push! Push!',
+  'So everybody gets off, and they all help to push. Even the ducks! Push! Push!',
   '“Pull, Tilly, pull! Push, everyone, push!” Up, up, up they go… to the TOP!',
   'At the fair, Tilly gets a blue ribbon. “Next time, I will ask for help sooner,” she says. Hooray, Tilly! Hooray, {name}!',
 ];

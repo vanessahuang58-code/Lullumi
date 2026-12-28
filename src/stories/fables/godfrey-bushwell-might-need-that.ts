@@ -29,7 +29,7 @@ const step2: PageTexts = [
   '“Dear Gibbon, NO! I might need all of my tail. And please stop singing so loud! From Godfrey.”',
   '“Dear Godfrey, Your tail is so big! It drags on the ground. Can I have just one little bit? Love, Clemency.”',
   '“Dear Gibbon, NO! I’d rather drag it in the mud than give you some! From Godfrey.”',
-  'And that’s what happens. Splosh! His big tail drags in a puddle. Now it’s wet and muddy.',
+  'Soon Godfrey really does drag it in the mud! Splosh! His big tail falls in a puddle. Now it’s wet and dirty.',
   'Then his tail gets full of burrs. Those are little sticky, prickly balls. Ouch!',
   '“Dear Godfrey, I heard about the burrs. I have very long arms. I can pull them out for you! Love, Clemency.”',
   '“Dear Gibbon, NO, thank you. I might need the burrs. I keep everything! From Godfrey.”',

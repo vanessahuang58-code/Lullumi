@@ -37,7 +37,7 @@ const step2: PageTexts = [
   'Now she has no egg and no milk. Cressida sits down and cries. {name} sits next to her.',
   '“What did you have this morning?” asks {name}. Cressida thinks. “I had a farm and a friend and an egg. I had a lot!”',
   'Then they look up. The milk ran right off the moon and into the sky! Now it looks like a path of stars.',
-  'They climb up to the roof. “I’m sorry, Dollikin,” says Cressida. “I wanted too much. You can sleep now.” “Tut,” says Dollikin softly.',
+  'Now they are up on the roof. “I’m sorry, Dollikin,” says Cressida. “I wanted too much. You can sleep now.” “Tut,” says Dollikin softly.',
   'Dollikin has a good, long rest. Then she lays one gold egg. It’s just one, and it’s just right.',
   'Goodnight, Dollikin. Goodnight, Cressida. Goodnight, {name}.',
 ];

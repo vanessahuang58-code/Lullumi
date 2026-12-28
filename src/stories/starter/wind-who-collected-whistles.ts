@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'It’s a windy day. {name}, Lumi and Dream fly a kite on the hill.',
   'But something is wrong. The birds can’t sing, and the kettle can’t whistle!',
   'Whoosh! The wind flies by. It has a big jar.',
-  'All the whistles are in the jar! The wind took them! The friends run after the wind.',
+  'All the whistles are in the jar! The wind took them! The friends go after the wind, as fast as they can.',
   'The wind blows very hard. Hats fly off!',
   'Then the wind stops. It puffs and puffs. But it just goes “whoosh.”',
   '“The wind wants to whistle, but it can’t!” says {name}. “That’s why it took our whistles.”',

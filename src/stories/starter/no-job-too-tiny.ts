@@ -28,7 +28,7 @@ const step2: PageTexts = [
   '{name} finds a round green pea. It rolls just like a wheel! They put it on the wagon. All fixed!',
   'Ding-a-ling! This is a big job! A big pebble rolled in front of the beetles’ door. They can’t get out!',
   'Everyone pushes the pebble. Push, push! But it won’t move. It’s much too heavy.',
-  '{name} puts a long stick over a stone, like a seesaw. They push down on one end. The other end goes up and lifts the pebble!',
+  '{name} puts something long and strong over a stone, like a seesaw. They push down on one end. The other end goes up and lifts the pebble!',
   'The pebble rolls away, and the beetles come out! “No job is too tiny!” shouts the team.',
 ];
 
