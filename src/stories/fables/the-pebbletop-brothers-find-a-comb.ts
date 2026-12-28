@@ -40,7 +40,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On Tidewhistle Sands live two old tortoise brothers. Every night they polish their smooth, bald heads. “Ninety-nine rubs,” counts Dimbleby.',
+  'On Tidewhistle Sands live two old tortoise brothers. Every night they polish their smooth, bald heads. “Ninety-nine rubs,” counts Dimbleby. “Shine!” says Pettigrew.',
   'On Monday morning, the brothers find a golden comb in the sand. It has ten shiny teeth. “I saw it first!”',
   '“Mine,” says Pettigrew, very slowly. “…Mine,” says Dimbleby, even slower. Tortoises argue slowly. By then, it’s Monday night.',
   'On Tuesday, they draw a line in the sand. The comb lies right on it. Pettigrew names it Lady Glimmerteeth.',

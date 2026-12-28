@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'Jethro digs up all his treasure to count it. He makes a tall pile. It wobbles, and wobbles…',
   'FLUMPH! The ground falls in! There’s a deep hole under it. All his treasure falls down the hole. “It’s gone!” cries Jethro.',
   '“Just hide a rock, and count that,” says Prue. “You never used your treasure. You only counted it!” Ding-a-ling! What’s that?',
-  'It’s Jethro’s bell! It’s under the ground. “Who’s ringing it?” asks {name}. They go down to see.',
+  'It’s Jethro’s bell! It’s under the ground. “Who’s ringing it?” asks {name}. Now they’ll see!',
   'Corbin the mole lives down there. The treasure fell into his house! The bell is on his door. He eats his soup with the spoon!',
   'The jewel is his night light. The marble is his toy. “It all fell from the sky!” says Corbin. “I love my presents!”',
   'Jethro looks at it all. He smiles. “You use them! That’s better. Keep them,” he says. Then he opens his umbrella at last!',

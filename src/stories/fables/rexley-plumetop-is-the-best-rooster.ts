@@ -38,7 +38,7 @@ const step3: PageTexts = [
   '“I have medals!” says Rexley. Clink, clink. “I have… a star book,” says Pennick. {name} says, “Contest! Stand on one leg!”',
   '“Easy,” says Rexley. Pennick counts stars. “One, two, three…” Wobble, wobble… FLOP. “Oh.” Rexley wins.',
   'Rexley flaps onto the barn roof. “I’M THE BEST ROOSTER IN THE WORLD!” “Shh!” says Pennick. “Everyone’s asleep!”',
-  'A huge shadow. An eagle in purple mittens swoops down. “Did somebody say BEST? I collect best things!” Scoop! “Hey!”',
+  'A huge shadow. An eagle in purple mittens swoops down from Crag Top. “Did somebody say BEST? I collect best things!” Scoop! “Hey!”',
   'Pennick climbs onto the Top Perch at last. He wiggles. He sighs. “It’s too big. And too quiet.”',
   '“I miss the clinking,” says Pennick. {name} holds up a lantern. “Then let’s go and find him.”',
   'High on Crag Top, Rexley sits on a shelf between the Best Pebble and the Best Teaspoon. “Pennick! Help!”',

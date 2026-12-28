@@ -42,7 +42,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'At bedtime, {name} climbs Crumplecrag to visit the goats. Only one goat has a beard: Lachlan Chinwhisker.',
   'Every night Lachlan combs his long white beard a hundred times, counting out loud. “Ninety-nine… ONE HUNDRED!” Jingle goes his bell.',
-  'The nanny goats shiver in the mountain wind. Their chins are chilly. They gaze at his beard. It looks so cosy.',
+  'Ishbel and the other nanny goats shiver in the mountain wind. Their chins are chilly. They gaze at his beard. It looks so cosy.',
   'On Monday night, Ishbel tiptoes up to Madame Combelle, the Night Barber, a tall heron. Snip, swish! One soft beard.',
   'On Tuesday night, two nanny goats have beards. “Hmph!” says Lachlan. “Beards are for BILLY goats. Everyone knows that.”',
   'On Wednesday night, three nanny goats have beards. Lachlan counts his combing extra loudly and rings his bell very crossly.',

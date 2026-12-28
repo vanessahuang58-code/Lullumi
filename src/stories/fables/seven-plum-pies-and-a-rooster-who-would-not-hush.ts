@@ -47,7 +47,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'On Monday, {name} comes to Lanternfield Farm for Pie Week. Mrs Trudgewell the cow bakes seven plum pies and sets them on the windowsill.',
-  'On Monday night, Ruffleby the rooster practises his crow in a whisper. “Cock-a-doodle-hush.” Then two possums creep out of the hedge.',
+  'On Monday night, Ruffleby the rooster practises his crow in a whisper. “Cock-a-doodle-hush.” Then two possums, Scrounge and Popkin, creep out of the hedge.',
   'Ruffleby gets such a fright that his whisper pops out loud. “COCK-A-DOODLE-DOO!” Lights go on. The possums flop and pretend to be asleep.',
   'Mrs Trudgewell finds them under the window. “Poor dears, worn out,” she says, and tucks them in with a tea towel. Still seven pies.',
   'On Tuesday night, Scrounge the big possum draws a plan with a ladder. Creep, creep… “COCK-A-DOODLE-DOO!” Flop! Still seven pies.',

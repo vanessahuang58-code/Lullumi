@@ -21,7 +21,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Forty mice live in an old house. They live under the stairs. A big cat lives there too.',
   'The cat likes to sit on warm things. She sits on mice! It doesn’t hurt. But they’re stuck there all night.',
-  'The mice never hear her coming. So Mayor Mouse calls a meeting. {name} comes too.',
+  'The mice never hear her coming. So Mayor Thimbleby calls a meeting. {name} comes too.',
   '“I have a very good plan!” says the Mayor. It’s on a very long paper.',
   'Here’s the plan. Put a bell on the cat! Then the mice will hear her and run. Hooray!',
   'All the mice clap. “I’m so strong!” says a mouse named Brickle. (But some mice are hiding in the teapot.)',

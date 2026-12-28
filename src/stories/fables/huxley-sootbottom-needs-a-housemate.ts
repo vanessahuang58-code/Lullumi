@@ -53,7 +53,7 @@ const step3: PageTexts = [
   'Up Cinder Hill go the baskets of white, with {name} at the front holding pegs very tight.',
   'Huxley stirs welcome stew in a pot, so happy, so happy, he sneezes a lot.',
   '“Rub-a-dub, scrub-a-dub, white as the moon!” “Huff-a-puff, smudge-a-puff, sooty by noon!”',
-  '“I’m sorry,” says Huxley, and, meaning it so, he hugs her again, from her ears to her toes. But he’s covered in soot, so the black spreads and grows!',
+  '“I’m sorry,” says Huxley, and, meaning it so, he gives her a hug, from her ears to her toes. But he’s covered in soot, so the black spreads and grows!',
   'Then down from the sky, on a silvery thread, floats the Moon’s own nightcap, for wearing to bed.',
   '“Rub-a-dub, scrub-a-dub, white as the moon!” “Let me help!” Huxley carries it… sooty by noon!',
   'Lavinia is grey now from whiskers to toes, a small rainy cloud with a sniff in her nose.',

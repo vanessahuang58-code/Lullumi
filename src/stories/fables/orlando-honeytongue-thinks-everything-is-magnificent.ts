@@ -37,7 +37,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Ursula the crow has a blackberry tart for bedtime. A fox strolls up. “Evening, Ursula.” “Hmph. It’s MY tart.”',
-  '“Magnificent moons!” says Orlando the fox. “Magnificent slug!” The slug goes pink. “You say that about everything,” says Ursula.',
+  '“Magnificent moons!” says Orlando the fox. “Magnificent slug!” Slimbert the slug goes pink. “You say that about everything,” says Ursula.',
   'GRRRUMBLE. “Thunder?” asks Ursula. “My tummy,” says Orlando. {name}, on the bench below, thinks Orlando missed supper.',
   '“Your feathers are so glossy!” “They stick up like a broom.” “A glossy broom!” Ursula fluffs. Nobody says nice things to her.',
   '“I heard you humming,” says Orlando. “Like a nightingale!” Ursula’s beak is full of tart. “Mm-mm,” she says. (It was her.)',

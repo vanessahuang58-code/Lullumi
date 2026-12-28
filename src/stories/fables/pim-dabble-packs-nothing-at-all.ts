@@ -41,7 +41,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'The ferry Soggy Crumpet was leaving for Moonpenny Island. Everyone brought luggage. {name} got on last.',
-  'The walrus brought a grandfather clock. Bong. The flamingo brought forty hats. The pig brought a piggy bank bigger than a pig.',
+  'The Admiral, a walrus, brought a grandfather clock. Bong. Madame Fifi, a flamingo, brought forty hats. The pig brought a piggy bank bigger than a pig.',
   'Pim Dabble the wombat brought nothing. “Where is your luggage?” asked {name}. Pim tapped her own head. “In here. I lose everything else.”',
   'On the way, Pim told {name} a story about a cheese that rolled to the moon. It was a good story. {name} kept it.',
   'Then the Soggy Crumpet sat on a sandbank and sank. Slowly. It took all afternoon. “Everybody off,” said the captain. It was so slow that nobody got hurt.',

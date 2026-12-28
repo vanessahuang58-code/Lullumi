@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Now Ivo lives with the ants. They work all day. They carry little seeds back home. They like it that way.',
   'But Ivo takes their seeds! He sings, one, two, three, “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
   'But ants have no prickles, so nothing sticks at all! He just took it. His pile gets tall.',
-  '“Nothing sticks to you now,” says {name}. “That’s true. So why do you take things?” Ivo wishes he knew.',
+  '“Nothing sticks to you now,” says {name}. “So why do you still take things?” Ivo wishes he knew.',
   '“It’s not my prickles,” says Ivo. “It’s me. I have to stop. That’s how it must be.”',
   'He gives it all back. “I’m sorry!” sings he. “Prickle, prickle, pick-a-pea! It’s yours, it’s not for me!”',
   'Then he plants his own seed. He waters it each day. Up comes a little bean! “Hooray!”',

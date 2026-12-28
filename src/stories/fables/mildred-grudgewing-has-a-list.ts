@@ -48,7 +48,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'I am Mildred Grudgewing, a worker bee. I make the best honey in Buttonhook Meadow. Ask anyone.',
   'I also keep a list of everyone who annoys me. It is tied to my leg. It is quite long.',
-  'Number one: the Snoozington brothers. Three drones in dressing gowns who nap on my honeycomb and say, “Ours.”',
+  'Number one: the Snoozington brothers. Three drones in dressing gowns who nap on my honeycomb and say, “Ours.” I shall ask the Cloud Keeper for help!',
   'So I fly my best honey up to the Cloud Keeper. {name} comes too, to carry the spoon.',
   'Madame Cumulina is a cloud as big as a castle. She licks the jar clean. “Yum! What do you wish for?”',
   '“A sting!” I say. “The biggest sting ever, so anyone who touches my honey goes OW!” She frowns a cloudy frown.',

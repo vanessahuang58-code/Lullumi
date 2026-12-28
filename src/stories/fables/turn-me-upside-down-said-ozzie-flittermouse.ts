@@ -47,7 +47,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '“Hello, {name}! I’m Ozzie Flittermouse, and I’m a bit upside down. Please turn the book over. Ahh, much better.”',
-  '“It’s nearly morning, so I’m flying home. I read my map upside down. Left at the oak? Or right? Oops.”',
+  '“It’s nearly morning, so I’m flying home to Shushmurmur Cave. I read my map upside down. Left at the oak? Or right? Oops.”',
   'BUMP! Ozzie lands in a very clean burrow. A sign says NO BIRDS. “A BIRD!” shouts Edwina Quickfur. “Ah-CHOO!”',
   '“Birds drop feathers on my floor! I’m posting you over the hills!” Ozzie whispers, “Help, {name}! Think fast!”',
   '“A bird? Me? Look, fur! Not one feather! I’m a mouse.” Then, quietly: “Quick, {name}, say SQUEAK!”',

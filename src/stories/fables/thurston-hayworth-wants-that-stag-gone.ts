@@ -42,7 +42,7 @@ const step3: PageTexts = [
   'Buckle and clip! Gallop and go! They chase the stag right out of the meadow. Hooray… oh no.',
   '“Giddy-up-a-diddle!” says the Grabbler. “Now fetch me some flapjacks, a kite and a zumbleberry pie!”',
   'Up hill and down hill, from morning to night. No time for clovers. This doesn’t feel right!',
-  '{name} finds the stag, tapping on a puddle so small. “The meadow’s the only flat floor here at all.”',
+  '{name} finds Prancelot, the stag, on a puddle so small. “The meadow’s the only flat floor here at all.”',
   '“Off, please!” says Thurston. {name} undoes every strap. The Grabbler stomps off, grumbling, “Well, flibbity-flap!”',
   '{name} finds a flat rock. A stage! Plinkety-plonk! Thurston sighs, “I gave away my meadow to get even. Silly me.”',
   'Now Thurston munches and names every clover, and one is called {name}. Free in his meadow, forever and over!',
