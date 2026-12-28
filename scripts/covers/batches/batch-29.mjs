@@ -1,4 +1,4 @@
-import { S, kid, luna } from '../shorthands.mjs';
+import { S, kid } from '../shorthands.mjs';
 
 export default {
   'fish-who-said-yes': {
@@ -17,8 +17,7 @@ export default {
     moon: [440, 130, 55, true],
     subjects: [
       kid(330, 540, 0.85, { hair: 'long', pose: 'hug' }),
-      luna(495, 650, 0.45),
-      kid(120, 610, 0.58, { mouth: 'smile' }),
+      kid(130, 610, 0.62, { mouth: 'smile' }),
     ],
     props: ['stars'],
   },
@@ -36,11 +35,7 @@ export default {
     sky: 'night',
     ground: 'forest',
     moon: [480, 120, 42, true],
-    subjects: [
-      S('house', 350, 440, 0.95),
-      S('fox', 495, 660, 0.45),
-      kid(115, 610, 0.58, { mouth: 'open' }),
-    ],
+    subjects: [S('house', 350, 440, 0.95), kid(115, 610, 0.58, { mouth: 'open' })],
     props: ['fireflies'],
   },
 };
