@@ -18,7 +18,7 @@ export function SkyLife({ at }: { readonly at: TimeOfDay }) {
   const still = useReducedMotion();
   const mist = at === 'night' ? vapor : vaporByDay;
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.clip]}>
+    <View testID="sky-life" pointerEvents="none" style={[StyleSheet.absoluteFill, styles.clip]}>
       {(['low', 'high'] as const).map((place) => (
         <Animated.View key={place} style={[styles.mist, styles[place], !still && floating[place]]}>
           <Animated.View style={[StyleSheet.absoluteFill, !still && breathing[place]]}>

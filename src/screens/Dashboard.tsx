@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
-import { sceneFor } from '@/dashboard/arch';
+import { meterOverCorners, sceneFor } from '@/dashboard/arch';
 import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
 import { FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
@@ -45,7 +45,6 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   const { width, height } = useWindowDimensions();
   const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
   const { nightFrom, dayFrom } = useSuspense(getModeSettings);
-  const wide = useWide();
   const [hint, showHint] = useHint();
   const other = time === 'night' ? 'day' : 'night';
   const wakes = clockHour(other === 'day' ? dayFrom : nightFrom);
@@ -79,7 +78,10 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         <Name account={account} time={time} />
         <StarCount />
       </View>
-      <View style={[styles.foot, !wide && styles.overCorners]} pointerEvents="box-none">
+      <View
+        style={[styles.foot, meterOverCorners(width) && styles.overCorners]}
+        pointerEvents="box-none"
+      >
         {hint && (
           <View style={styles.hint} pointerEvents="none" accessibilityLiveRegion="polite">
             <Text style={styles.hintWords}>{hint}</Text>
@@ -193,7 +195,6 @@ const styles = StyleSheet.create({
     paddingBottom: 18,
     paddingHorizontal: 16,
   },
-  // A phone has no room between the corners' buttons.
   overCorners: { paddingBottom: 72 },
   hint: {
     paddingVertical: 10,

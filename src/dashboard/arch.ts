@@ -17,6 +17,9 @@ export interface Scene {
   readonly child: number;
 }
 
+/** A phone has no room for the meter between the corners' buttons. */
+export const meterOverCorners = (width: number) => width < 640;
+
 /** A tall window's places, from the lowest on the left, over the top, to the lowest on the right. */
 const columns = [
   [0.21, 0.52],
@@ -32,13 +35,15 @@ const columns = [
 export function sceneFor(width: number, height: number): Scene {
   const middle = width / 2;
   if (height > width) {
+    // Above the meter, which stands over the corners' buttons on a phone.
+    const ground = Math.min(height * 0.838, height - (meterOverCorners(width) ? 136 : 90));
     const place = Math.min(width * 0.49, height * 0.24);
     return {
-      planet: { size: Math.max(width * 2.1, height * 0.8), top: height * 0.79 },
+      planet: { size: Math.max(width * 2.1, height * 0.8), top: ground - height * 0.048 },
       arch: { x: middle, y: height * 0.55, across: width * 0.37, up: height * 0.35 },
       spots: columns.map(([x, y]) => ({ x: x * width, y: y * height })),
       place,
-      feet: { x: middle, y: height * 0.838 },
+      feet: { x: middle, y: ground },
       child: Math.min(height * 0.3, width * 0.72),
     };
   }

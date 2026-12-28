@@ -29,7 +29,7 @@ async function leafBoxes(page: Page) {
       // See-through lights and vines over what's near them, the day behind it, and planets round a galaxy, by design.
       if (
         el.closest(
-          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"], [data-testid="lumiverse"]',
+          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"], [data-testid="lumiverse"], [data-testid="sky-life"]',
         )
       )
         continue;
