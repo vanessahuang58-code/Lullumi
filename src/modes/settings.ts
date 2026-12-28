@@ -84,7 +84,9 @@ const modesName = 'mode-settings';
 
 /** The hours for the child's age today, or the usual ones while no birthday is known. */
 async function hoursForChild(): Promise<DayHours> {
-  const { birthMonth, birthYear } = FamilyProfile.process(await getFamilyProfile());
+  const { birthMonth, birthYear } = FamilyProfile.process(
+    (await getFamilyProfile()) as Partial<FamilyProfile>,
+  );
   return birthMonth && birthYear
     ? usualHoursAt(ageOn(new Date(), birthMonth, birthYear))
     : usualHours;

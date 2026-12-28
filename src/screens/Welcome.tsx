@@ -465,7 +465,8 @@ function AboutChild({
           </Tooltip.Trigger>
           <Tooltip.Content>
             <Text role="bodySm">
-              Just the month and year, so stories fit their age. We never ask for the day.
+              Just the month and year, so stories and bedtime fit their age. We never ask for the
+              day.
             </Text>
           </Tooltip.Content>
         </Tooltip.Root>
