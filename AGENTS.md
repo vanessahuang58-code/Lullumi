@@ -1,7 +1,7 @@
 # Lullumi
 
-Read [GOALS.md](GOALS.md) first: what Lullumi is, who it is for, its platforms, and which changes
-need a check on a device.
+Read [GOALS.md](GOALS.md) first: what Lullumi is, who it is for, and its platforms. Which changes
+need a check on an iPhone is in [PROJECTS.md](PROJECTS.md), "Device checks".
 
 ## Stack
 
