@@ -26,8 +26,8 @@ const step2: PageTexts = [
   '{name} has a pancake party for the moon moles. {name} puts up a sign. It says NO SYRUP.',
   'Twelve moon moles slide down from the moon. They all have their pancake hats on!',
   'But then Great-Aunt Philippa comes. She didn’t see the sign! She pours syrup on all the pancakes. Glug, glug, glug!',
-  'Uh-oh. The moon moles eat the pancakes. Up they float, up to the ceiling! Hic! Hic!',
-  'How can {name} get them back? They love to sniff pancakes! So {name} ties pancakes to a long string and holds it up. The moles grab it!',
+  'Uh-oh. The moon moles eat the pancakes. Up they float, up to the ceiling! Hic! Hic! “Quick, I need a long string!” says {name}.',
+  'How can {name} get them back? They love to sniff pancakes! So {name} ties pancakes to the string and holds it up. The moles grab it!',
   'But they’re still too floaty to come down. So the party goes up to them! {name} sends up more pancakes on the string.',
   'So now you know. Pancakes? Yes! Pancake hats? Yes! Syrup? NEVER!',
 ];

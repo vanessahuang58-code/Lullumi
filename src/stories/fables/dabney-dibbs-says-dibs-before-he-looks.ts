@@ -20,7 +20,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Egg Hunt Day down at the beach by the sea. Dabney’s a dog who’s as long as can be!',
+  'It’s Egg Hunt Day, {name}, down here by the sea! And Dabney’s a dog who’s as long as can be!',
   '“DIBS” means it’s mine. He says, “DIBS! I was first! I’ll gulp it down quick, or I think I will burst!”',
   '“DIBS!” It’s a round thing! He bites it. Oh no! It’s only a beach ball. BOING! Watch it go!',
   '“DIBS!” It’s a grey thing! He bites it. It’s hard! It’s only a stone that was there in the yard.',

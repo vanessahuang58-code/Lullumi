@@ -32,7 +32,7 @@ const step2: PageTexts = [
   '“Dear Moon, LOOK AT ME!” Lionel makes his flame bigger and bigger. It starts to wobble.',
   'Whoo! The wind blows in the window. It blows out Lionel’s flame! Now it’s all dark in the room.',
   '“Dear {name}, Don’t worry. I’ll shine in your window. Everyone gets dark sometimes. I do too! Love, Moon.”',
-  'Grandad comes in and lights Lionel again. “You don’t have to tell everyone you’re bright,” he says. “Just shine. The stars do.”',
+  '{name}’s grandad comes in and lights Lionel again. “You don’t have to tell everyone you’re bright,” he says. “Just shine. The stars do.”',
   '“Dear Moon, I’m sorry. I was showing off. The stars are bright, and they never say so. Love, Lionel.”',
   '“Dear Lionel, Thank you. That was so nice! But I’m still cold. Do you know what I can do? Love, Moon.”',
   '{name} has an idea! “Dear Mother Night, Can you knit a nightgown out of a cloud? Clouds can stretch! Love, {name}.”',

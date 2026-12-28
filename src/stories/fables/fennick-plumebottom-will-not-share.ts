@@ -33,7 +33,7 @@ const step2: PageTexts = [
   '“Look at me!” he tells the other foxes. “Short tails are the best now! You should cut yours too!”',
   'It’s Friday. Five foxes stand in line at the barber. They want short tails like his! But {name} sees that Fennick looks sad.',
   '“Fennick,” asks {name}, “if you still had your big tail, would you cut it off?” Fennick’s ears turn pink.',
-  '“He just doesn’t want to be the only one!” says Granny Furbelow. So the five foxes keep their tails and go home.',
+  '“He just doesn’t want to be the only one!” says Granny Furbelow, a very old fox. So the five foxes keep their tails and go home.',
   'It’s Saturday. Fennick has a big bag of his cut-off fluff. Frostina walks by, and she’s so cold. {name} has an idea!',
   '“It’s MY fluff,” says Fennick. Then he sees Frostina shake. “Okay. She can have one bit. Oh, okay! She can have it all!”',
   'Granny makes a tail out of the fluff. And look what falls out! There’s the snail, two teacups and all the mail!',

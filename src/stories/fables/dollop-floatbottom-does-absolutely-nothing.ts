@@ -23,13 +23,13 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is visiting some otters. They live in a boat on the water. Otters, otters, who lives here?',
+  '{name} is visiting four otters and their granny. They live in a boat on the water. Otters, otters, who lives here?',
   'Wellbert, Wellbert, what do you do? “I catch the fish!” says Wellbert.',
   'Twiddle, Twiddle, what do you do? “I make the blankets!” says Twiddle. Click, click, click!',
   'Joggles, Joggles, what do you do? “I get the sticks for the fire!” says Joggles. “And I tell jokes!”',
   'Dollop, Dollop, what do you do? Dollop is little and round. “I sit by the stove,” says Dollop.',
   '“I do the most work!” says Wellbert. “No, I do!” says Twiddle. “No, I do!” says Joggles. “And Dollop does NOTHING!”',
-  'They’re all mad at Dollop. “No more fish for you! No more sticks! No more blankets!” Granny can’t hear very well. “What? A kite?” she says.',
+  'They’re all mad at Dollop. “No more fish for you! No more sticks! No more blankets!” Granny can’t hear very well. She thinks they said “kite”. “What? A kite? How nice!” she says.',
   'Now it’s time to eat. Dollop, Dollop, what’s for dinner? “Nothing,” says Dollop. “You didn’t give me any fish or sticks.”',
   'Dollop has no sticks for the stove, so the fire goes out. The boat gets cold! The otters shiver, and their tummies rumble. Brrr!',
   '{name} thinks. “Who cooks your fish? Who keeps you warm at night?” They all look at Dollop. Oh! Dollop does!',

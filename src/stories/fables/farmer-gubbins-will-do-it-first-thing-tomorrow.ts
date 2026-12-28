@@ -34,7 +34,7 @@ const step2: PageTexts = [
   '“Try pushing it first,” she says. So he pushes, and {name} pushes too. SPLOT! The cart comes out! They did it without her!',
   'That night, the farmer sits in the bath. He’s thinking. He can do things all by himself!',
   'On Thursday, he says, “I’ll cut the wheat myself tomorrow!” “NOW he’ll really do it,” says Mama. “It’s time to move!”',
-  '{name} carries the nest to a safe bush. Mama counts her chicks. One, two, three… Oh no! Where’s Pockle?',
+  '{name} carries the nest to a safe bush. Mama counts her chicks. One, two, three… Oh no! One is missing. Where’s little Pockle?',
   'There’s Pockle! He’s asleep in the farmer’s hammock! {name} carries him back. One, two, three, four.',
   'On Friday, the farmer cuts the wheat all by himself. Swish, swish! And the nest is safe.',
   'On Saturday, he makes bread out of the wheat. All the birds get some!',

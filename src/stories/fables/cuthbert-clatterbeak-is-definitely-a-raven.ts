@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Raven’s a big bird who looks at the sky. “KRONK! It will rain!” And then rain comes on by.',
+  'Raven’s a big bird who looks at the sky. “KRONK! It will rain!” Then rain comes on by.',
   '“Nobody asks ME,” says Cuthbert the Crow. His shiny caps jingle, jingle, just so.',
   'He wants to be Raven! A sock is his hat. He puts on a cape. Jingle, jingle! Like that!',
   '“KRONK!” he tries saying. But what do they hear? “Caw… HIC!” That’s no raven! That’s a crow, my dear!',
@@ -26,10 +26,10 @@ const step2: PageTexts = [
   '“Now snow’s on the way!” But it’s hot as can be. “There isn’t a snowflake!” says a mole by a tree.',
   '“A raven won’t jingle!” a goose says. “Oh, no!” They laugh. He feels sad, that poor little crow.',
   '{name} sits beside him. “Crows are great, you know!” Crow, crow, be a crow! Not a raven, no, no, no!',
-  '“I’ve lost my best key!” Granny cries. “Raven, please!” But Raven knows weather. She doesn’t find keys.',
+  '“My best key is lost!” cries a tortoise. “Raven, please!” But Raven knows weather. She doesn’t find keys.',
   '{name} looks at Cuthbert’s bottle caps, shiny and round. “You FIND shiny things, Cuthbert! That’s what you found!”',
   'Off comes the hat! Now he flies like a crow! Swoop! There’s the key, shining bright down below!',
-  '“I do the weather. You find things!” Now they know. Crow, crow, be a crow! Not a raven, no, no, no!',
+  '“I do the weather,” says Raven. “You find!” Now they know. Crow, crow, be a crow! Not a raven, no, no, no!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

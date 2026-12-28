@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'I am a lemon. I’m yellow. I’m very, very sour! If you lick me, your face goes like this: pucker!',
-  '{name} has a bowl of fruit. The strawberries are in it too. They’re sweet, and everyone loves them.',
+  'I live in the fruit bowl at {name}’s house. The strawberries live here too. They’re sweet, and everyone loves them.',
   'Nobody wants a lemon. I wish they liked me too. I feel jealous!',
   'So I try to be sweet. I put on a hat made of sugar. Plop! It falls off.',
   'I roll in something sweet and sticky. Now a bee follows me! But I’m still sour.',

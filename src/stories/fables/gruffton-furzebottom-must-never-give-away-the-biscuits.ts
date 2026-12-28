@@ -38,7 +38,7 @@ const step2: PageTexts = [
   '“Why are you going?” asks {name}. “He forgot his old friends for us,” they say. “One day, he’ll forget us too.”',
   'Gruffton looks at his old goats. They turn their backs on him. Now he feels so bad.',
   'So he puts them all by the warm stove. He sings the Biscuit Song, just for them. He sings the whole thing!',
-  'Then Tiny Neville gives Gruffton a biscuit. He saved it for him all this time! Sniff. Gruffton almost cries.',
+  'Then Tiny Neville, the smallest goat, gives Gruffton a biscuit. He saved it for him all this time! Sniff. Gruffton almost cries.',
   'Gruffton writes a new rule. OLD FRIENDS COME FIRST. Chomp! A goat eats it. Gruffton just laughs.',
 ];
 

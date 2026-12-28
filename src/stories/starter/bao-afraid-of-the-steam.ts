@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is in a teahouse in Hong Kong. People come here to drink tea and eat. Carts go by with little baskets of food on them.',
+  '{name} is in a teahouse in Hong Kong with Grandpa. People come here to drink tea and eat. Carts go by with little baskets of food on them.',
   'In the smallest basket is a little white bun. Her name is Bobo. When she’s scared, she hides under the lid. “I’m not here,” she whispers.',
   'It’s time to cook the buns in hot steam. Steam is like a warm cloud. Bobo is so scared that she shakes! Her lid goes tik, tik, tik.',
   '{name} hears the little sound. {name} lifts up the lid, just a tiny bit. There’s Bobo!',

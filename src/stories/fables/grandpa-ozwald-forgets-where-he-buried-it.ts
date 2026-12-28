@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dear {name}, I’m on a trip in space! There’s a treasure under my fruit trees. But I forget where! Love, Grandpa.”',
+  '“Dear {name} and my three little pigs, I’m on a trip in space! There’s a treasure under my fruit trees. But I forget where! Love, Grandpa.”',
   '“Dear {name}, A treasure? That’s nice! But I’m taking a nap. Wake me up when you find it. From Lumbert.”',
   '“Here’s my plan. One, dig. Two, wake up Lumbert. Three, eat snacks. From Hortense.”',
   '“DEAR {name}! I FOUND A SHOVEL! NOW WE CAN DIG! From Dibble.”',

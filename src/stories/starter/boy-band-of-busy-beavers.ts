@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'These are four busy beavers. They work all day. They bite the wood and make a dam in the pond. Chomp, chomp, pat, pat!',
-  'At night, they’re a band! Timber slaps his flat tail like a drum. Two of them play guitars made of sticks. Nibs, the littlest one, sings!',
+  'At night, they’re a band! Timber slaps his flat tail like a drum. Chip and Birch play guitars made of sticks. Nibs, the littlest one, sings!',
   'They play and play. SLAP! TWANG! But everyone in the pond is asleep! They all wake up. The frogs and the ducks shout, “TOO LOUD!”',
   'The next night, the beavers try to be quiet. But they get too excited. SLAP! “TOO LOUD!” shouts the pond.',
   'In the morning, {name} sees that the beavers are sad. Chip is worried. When he’s worried, he chews! He chews his guitar until it’s tiny.',

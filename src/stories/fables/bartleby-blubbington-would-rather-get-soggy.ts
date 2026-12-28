@@ -23,11 +23,11 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} works on a little ferry. That’s a boat that takes people across the water. {name} knows all the rules about walruses!',
-  'Rule one. Walruses LOVE fish pie. Yum, yum, yum!',
+  'Rule one. Walruses LOVE fish pie. Yum!',
   'Rule two. Walruses LOVE their big moustaches. Bartleby combs his all day. Henrietta curls hers with a teaspoon.',
   'Rule three. Bartleby and Henrietta are mad at each other. Somebody threw a snowball thirty years ago, and they’re STILL mad!',
   'Rule four. This is a big one! NEVER put Bartleby and Henrietta in the same boat!',
-  'But today is the Pie Fair, and it’s on an island. They both want to go. And there’s only one boat. Uh-oh!',
+  'But today is the Pie Fair, and it’s on an island. They both want to go. And Captain Squibb the puffin has only one boat. Uh-oh!',
   'Bartleby sits at the back. Henrietta sits at the front. They won’t look at each other. The boat goes up and down. Creak, creak!',
   'Henrietta sings a very high note. “MEEEE!” It’s so high that the plug pops out of the boat! POP! Now there’s a hole in it!',
   'Water comes in at the front. That’s where Henrietta sits. “Good!” says Bartleby. “She’ll get wet, and I won’t!”',
@@ -47,7 +47,7 @@ const step3: PageTexts = [
   'Rule Two: walruses LOVE their moustaches. Bartleby counts his whiskers every hour. Henrietta Whiskerwide curls hers with a teaspoon.',
   'Rule Three: Bartleby and Henrietta are cross with each other. They have been cross for thirty years, since the Great Snowball. Nobody remembers who threw it.',
   'Rule Four, the most important rule of all: NEVER, EVER put Bartleby and Henrietta in the same boat.',
-  'So, of course, Saturday is the Pie Fair on Custard Isle. And there is only one ferry: the Wobbly Dumpling.',
+  'So, of course, Saturday is the Pie Fair on Custard Isle. And there is only one ferry: Captain Squibb’s little boat, the Wobbly Dumpling.',
   'Bartleby stomps to the back. Henrietta stomps to the front. The boat see-saws. Creak! Creak! “Don’t rock the boat!” cries Captain Squibb.',
   'Bartleby counts whiskers, loudly. Henrietta sings, louder: “MEE-MEE-MEEEE!” Her top note is so high that it pops the plug right out of the boat. POP! Now there’s a hole!',
   'Water bubbles in at the front. “Captain, which end sinks first?” asks Bartleby. “The front.” “Splendid! She gets soggy first!”',

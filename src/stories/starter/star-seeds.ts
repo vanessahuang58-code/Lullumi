@@ -91,7 +91,7 @@ export default {
     },
     '4-5': {
       simple: [
-        'Something falls out of the sky! It’s a tiny bag from a shooting star. It’s full of seeds, and they glow.',
+        'Something falls out of the sky, into {name}’s garden! {name}, Lumi and Dream run to see. It’s a tiny bag from a shooting star. It’s full of seeds, and they glow.',
         'There’s a note in it. “Please plant us. The sky has a hole.” They look up. One part of the sky is all dark. The stars are missing!',
         '“These are star seeds,” says Old Mole. “New stars will grow from them! They need moonlight and a little humming.”',
         'Lumi digs little holes. {name} puts in the seeds, and Dream pats the soil on top.',
@@ -103,7 +103,7 @@ export default {
         'One little star stays on the tree to be a night-light. Goodnight, {name}.',
       ],
       harder: [
-        'One night, a shooting star drops a tiny velvet pouch in {name}’s garden. It’s full of glowing seeds!',
+        'One night, a shooting star drops a tiny velvet pouch in {name}’s garden. {name}, Lumi and Dream run to look. It’s full of glowing seeds!',
         'A note says, “Please plant us. The sky has a hole.” The friends look up and see a dark, empty patch where some stars are missing.',
         'Old Mole the gardener squints at the seeds. “Star seeds! New stars will grow from them. They need moonlight, and a little humming.”',
         'They plant the seeds in a row. Lumi digs, {name} places each seed, and Dream pats the soil.',

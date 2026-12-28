@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '“Lottie, how do you really feel?” asks {name}. “I’m sad,” says Lottie. “My log is gone. But my face always smiles, so nobody asks me.”',
   'An axolotl can do something amazing. If it loses a leg, it can grow a new one! “But I can’t grow a new log,” says Lottie.',
   '“Your face can keep smiling,” says {name}. “Just use words too. You can say, ‘I’m smiling AND I’m sad.’”',
-  'So Lottie tells her friends how she feels. Beto stops his joke. “Oh, Lottie. I’m sorry. We’ll help you!”',
+  'So Lottie tells her friends how she feels. Beto starts to tell a joke, but then he stops. “Oh, Lottie. I’m sorry. We’ll help you!”',
   'First, Lottie swims up to get some air. Gulp! An axolotl can breathe in the water and out of the water!',
   'Then they all look for a new place to hide. They find one under a garden that floats on the water. It’s cozy!',
   '“Now I’m smiling AND I’m happy!” says Lottie. Then Florence the snail gets there. She’s late, as always! “What did I miss?”',

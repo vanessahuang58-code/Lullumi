@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '“I won’t be the only one!” That’s what he thinks. “Cut off your floof! Floof is OUT!” And he winks.',
   'The foxes believe him. They get in a line. They all have their scissors. “This new style is fine!”',
   'But {name} sees three mothlings, and they’re starting to burp. There’s orange floof on them! Slurp, slurp, slurp, slurp!',
-  '“If you had your floof,” Granny asks him, “would you still say we should cut ours? Now, tell us what’s true.”',
+  '“If you had your floof,” an old fox asks him, “would you still say we should cut ours? Now, tell us what’s true.”',
   '“No,” says Fandango. “The mothlings ate it all. I felt so alone, and I felt very small.”',
   'The foxes all put down their scissors. “Oh, phew!” But the mothlings are still hungry. Now what will they do?',
   'They get an old wool thing to eat. Munch, munch, munch! Now no one’s tail has to be anyone’s lunch.',

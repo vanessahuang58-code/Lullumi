@@ -21,7 +21,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'This is Dunstan. He’s a donkey. He thinks he has very nice hair. {name} is with him today.',
-  'This pie is very special. It glows! Granny puts it on Dunstan’s back. “Take it to the Star Fair,” she says. “Don’t stop.”',
+  'Granny made a very special pie. It glows! She puts it on Dunstan’s back. “Take it to the Star Fair,” she says. “Don’t stop.”',
   'Dunstan walks into town with the pie. Everyone looks. Everyone bows. “Ooooh!”',
   'They’re bowing to the pie. But Dunstan thinks they’re bowing to him! So he bows back.',
   'Up on a roof is a little goat named Gawkley. “I’m the BIGGEST!” he shouts at a dog. He only feels big because he’s up there.',
