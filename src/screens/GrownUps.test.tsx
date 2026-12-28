@@ -63,6 +63,17 @@ describe('GrownUps', () => {
     expect(loadSaved('story-limit')).toMatchObject({ perDay: null });
   });
 
+  it('lets a grown-up pick how books look, starting from the grade', async () => {
+    save('reader-settings', { name: 'Mia', grade: '4' });
+    renderPage();
+    answer('36');
+    const open = await screen.findByRole('radio', { name: /^Open book/ });
+    expect(open.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByRole('radio', { name: /^Chapter book/ }));
+    await waitFor(() => expect(open.getAttribute('aria-checked')).toBe('false'));
+    expect(loadSaved('reader-settings')).toMatchObject({ grade: '4', bookLook: 'chapter' });
+  });
+
   it('lets a grown-up pick the books’ language', async () => {
     renderPage();
     answer('36');

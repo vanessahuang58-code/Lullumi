@@ -10,6 +10,7 @@ import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
+import clouds from '@/stories/starter/collected-clouds';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
@@ -230,6 +231,28 @@ describe('Reader', () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
     expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('shows two pages with both pictures from 3rd grade, and reads both aloud', async () => {
+    save('reader-settings', { name: 'Mia', grade: '3', words: 'right' });
+    renderReader('collected-clouds');
+    await openAs('Mia');
+    expect(await screen.findByLabelText('Page 1 of 8')).toBeTruthy();
+    expect(screen.getByLabelText('Page 2 of 8')).toBeTruthy();
+    fireEvent.click(screen.getByLabelText('Read this page to me'));
+    const { text } = clouds;
+    const both = text['6-7'].challenging.slice(0, 2).join(' ').replaceAll('{name}', 'Mia');
+    await waitFor(() => expect(lastSaid()).toBe(both));
+  });
+
+  it('shows the words of two pages with one picture in a chapter book', async () => {
+    save('reader-settings', { name: 'Mia', grade: '4', bookLook: 'chapter' });
+    renderReader('collected-clouds');
+    await openAs('Mia');
+    expect(await screen.findByLabelText('Page 1 of 8')).toBeTruthy();
+    expect(screen.queryByLabelText('Page 2 of 8')).toBeNull();
+    const second = clouds.text['8-9'].harder[1]!.replaceAll('{name}', 'Mia');
+    expect(screen.getByText(words(second))).toBeTruthy();
   });
 
   it('says when a book could not open, and opens it on try again', async () => {

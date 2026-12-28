@@ -39,7 +39,7 @@ import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
-import { spokenWord, tokens } from '@/reading/words';
+import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
@@ -60,18 +60,19 @@ import { tapSize } from '@/ui/tapSize';
 import { schoolGrades, wordStretches } from '@/words/grades';
 
 import { BookHero } from './BookHero';
-import type { Book, Picture } from './books';
+import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
+import type { Book } from './books';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
 import { keepUnscrolled } from './keepUnscrolled';
-import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
 import { ReadAloudTurn } from './ReadAloudTurn';
 import { ReadingHelpSettings } from './ReadingHelpSettings';
-import { echoGlow, RepeatAfterMe, type EchoGlow, type EchoPhase } from './RepeatAfterMe';
+import { echoGlow, RepeatAfterMe, type EchoPhase } from './RepeatAfterMe';
 import { Question } from './Question';
 import {
   asksReadingHelp,
+  bookLookOf,
   countBookStarted,
   getBookmark,
   getReaderSettings,
@@ -87,6 +88,7 @@ import {
 } from './settings';
 import {
   bookSteps,
+  pagesBefore,
   pagesBeforeRest,
   pickedLine,
   reachableSteps,
@@ -94,7 +96,7 @@ import {
   type Progress,
   type Step,
 } from './steps';
-import { PageWords, WordCard } from './WordHelp';
+import { WordCard } from './WordHelp';
 
 /**
  * A book from cover to ending, read the way the time of day asks. Night mode
@@ -249,13 +251,15 @@ function BookFlow({
   const [readingAlong, setReadingAlong] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
-  const steps = bookSteps(story, { rest: night, questions });
+  const version = storyVersion(hero.grade, hero.words);
+  const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
+  const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
   const asleep = limited && tonight.finished >= modes.storiesPerNight;
   // A bookmark is only ever saved at the rest moment, and Day and Night lay a
   // book out in different steps, so it reopens on the first page after the rest
   // (the saved step only says that there is a bookmark).
   const afterRest = steps.findIndex(
-    (step) => step.kind === 'page' && step.page === pagesBeforeRest,
+    (step) => step.kind === 'page' && step.pages.includes(pagesBeforeRest),
   );
   const resumeAt = bookmark.step > 0 && afterRest > 0 ? afterRest : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
@@ -385,8 +389,6 @@ function BookFlow({
     );
   }
 
-  const version = storyVersion(hero.grade, hero.words);
-
   if (place.at === 'print') {
     return (
       <PrintSetup
@@ -430,6 +432,23 @@ function BookFlow({
   }
 
   const pages = storyPages(story, version, name);
+
+  /** What a page says: the line an answer before it added, if any, and its own words. */
+  function wordsOn(page: number): WordsOnPage {
+    const line = pickedLine(story, page, progress.picks);
+    return { line: line === undefined ? undefined : withName(line, name), text: pages[page]! };
+  }
+
+  /** The words of the pages shown together, as read aloud. */
+  function pageWords(shownPages: readonly number[]): string {
+    return shownPages
+      .flatMap((page) => {
+        const { line, text } = wordsOn(page);
+        return line === undefined ? [text] : [line, text];
+      })
+      .join(' ');
+  }
+
   // Word cards, word games and listening to the child read know English words only.
   const english = language === 'en';
   const shown = steps.slice(0, reachableSteps(steps, progress));
@@ -444,7 +463,9 @@ function BookFlow({
   function waitsForReading(at: number): boolean {
     const step = shown[at];
     if (step?.kind !== 'page' || !readAloudHere || readSteps.has(at)) return false;
-    return pageWaits(hero.readAloud, step.page);
+    // Counted in page turns, so two pages shown together wait as often as one.
+    const turns = steps.slice(0, at).filter((earlier) => earlier.kind === 'page').length;
+    return pageWaits(hero.readAloud, turns);
   }
 
   /**
@@ -479,7 +500,7 @@ function BookFlow({
     const step = shown[at];
     if (!english || step?.kind !== 'page' || metSteps.has(at)) return;
     setMetSteps(new Set(metSteps).add(at));
-    const text = pageWords(step.page);
+    const text = pageWords(step.pages);
     if (bank.words.length > 0) void ctrl.fetch(meetSavedWords, text);
     void ctrl.fetch(countWordsMet, text);
   }
@@ -509,7 +530,7 @@ function BookFlow({
 
   const locked = next !== undefined && waitsForReading(current);
   const currentStep = shown[current];
-  const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.page) : undefined;
+  const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.pages) : undefined;
   // Repeat after me is playful, so it is by day only; turning the page ends it.
   const echoPhase = !night && echo?.step === current ? echo.phase : undefined;
   const echoing = echoPhase !== undefined && echoPhase.at !== 'ask';
@@ -532,33 +553,29 @@ function BookFlow({
     .slice(current, current + 2)
     .map((step) => {
       if (step.kind !== 'page') return '';
-      const line = pickedLine(story, step.page, progress.picks) ?? '';
-      return `${line} ${story.text[version.age][version.level][step.page]!}`;
+      const written = story.text[version.age][version.level];
+      return step.pages
+        .map((page) => `${pickedLine(story, page, progress.picks) ?? ''} ${written[page]!}`)
+        .join('\n');
     })
     .join('\n');
-
-  /** The words of a page as read aloud: an answer's line, then the page's own words. */
-  function pageWords(page: number): string {
-    const line = pickedLine(story, page, progress.picks);
-    const text = pages[page]!;
-    return line === undefined ? text : `${withName(line, name)} ${text}`;
-  }
 
   function renderStep(step: Step, at: number) {
     switch (step.kind) {
       case 'page': {
-        const line = pickedLine(story, step.page, progress.picks);
         return (
-          <BookPage
-            picture={book.pictures[step.page]!}
-            details={book.moving?.get(step.page + 1)}
+          <BookPages
+            pages={step.pages.map((page) => ({
+              picture: book.pictures[page]!,
+              details: book.moving?.get(page + 1),
+              label: copy.pageOf(page + 1, pages.length),
+              ...wordsOn(page),
+            }))}
+            onePicture={bookLook === 'chapter'}
             night={night}
-            pageLabel={copy.pageOf(step.page + 1, pages.length)}
-            line={line === undefined ? undefined : withName(line, name)}
-            text={pages[step.page]!}
             onWord={hero.wordHelp && !(at === current && echoing) ? openWord : undefined}
             glow={
-              at === current ? echoGlow(echoPhase, pageWords(step.page), hero.echoSize) : undefined
+              at === current ? echoGlow(echoPhase, pageWords(step.pages), hero.echoSize) : undefined
             }
             markNewWords={hero.markNewWords && english}
             saved={savedWords}
@@ -689,7 +706,12 @@ function BookFlow({
       >
         {shown.map((step, at) => (
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
-            <Page pictureFirst={step.kind === 'page'}>{renderStep(step, at)}</Page>
+            <Page
+              pictureFirst={step.kind === 'page'}
+              wide={step.kind === 'page' && step.pages.length > 1}
+            >
+              {renderStep(step, at)}
+            </Page>
           </Pager.Page>
         ))}
       </Pager.Root>
@@ -808,7 +830,7 @@ function BookFlow({
         time={night ? 'night' : 'day'}
         name={name}
         nameSound={nameSound}
-        page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
+        page={pagesBefore(steps, current)}
         pages={pages.length}
         text={showing ? narration : undefined}
         soon={showing && english ? soon : ''}
@@ -820,7 +842,7 @@ function BookFlow({
       />
       {inTheDark && lastPage?.kind === 'page' ? (
         <LightsOff
-          text={pageWords(lastPage.page)}
+          text={pageWords(lastPage.pages)}
           language={language}
           name={name}
           onHeard={() => {
@@ -1163,72 +1185,6 @@ function Cover({
         {buttons}
       </Stack>
     </Page>
-  );
-}
-
-/** One page: its painting, then the words, big enough to read together. */
-function BookPage({
-  picture,
-  details,
-  night,
-  pageLabel,
-  line,
-  text,
-  onWord,
-  glow,
-  markNewWords,
-  saved,
-}: {
-  readonly picture: Picture;
-  readonly details: MovingDetails | undefined;
-  readonly night: boolean;
-  readonly pageLabel: string;
-  /** A line the child's last answer added, read before the page's own words. */
-  readonly line: string | undefined;
-  readonly text: string;
-  /** Opens a tapped word's card; leave out when word help is off. */
-  readonly onWord: ((word: string, printed: string) => void) | undefined;
-  /** The words being repeated, counted over the line and the page's own words. */
-  readonly glow: EchoGlow | undefined;
-  readonly markNewWords: boolean;
-  readonly saved: ReadonlySet<string>;
-}) {
-  const inLine = line === undefined ? 0 : tokens(line).length;
-  /** Which words glow, for a part that starts at a word of the whole. */
-  const glowing = (part: string, start: number) =>
-    glow && tokens(part).map((_, at) => at + start >= glow.from && at + start < glow.to);
-  return (
-    <Stack gap="4">
-      <MovingPicture
-        picture={picture}
-        details={details}
-        label={pageLabel}
-        night={night}
-        // A tap makes it wiggle: Day mode's playful touch.
-        playful={!night}
-      />
-      {line === undefined ? null : (
-        <PageWords
-          text={line}
-          onWord={onWord}
-          markNewWords={markNewWords}
-          saved={saved}
-          glowing={glowing(line, 0)}
-          turn={glow?.turn}
-          follow
-          secondary
-        />
-      )}
-      <PageWords
-        text={text}
-        onWord={onWord}
-        markNewWords={markNewWords}
-        saved={saved}
-        glowing={glowing(text, inLine)}
-        turn={glow?.turn}
-        follow
-      />
-    </Stack>
   );
 }
 

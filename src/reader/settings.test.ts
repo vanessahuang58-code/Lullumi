@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, nameSoundOf, pageWaits, ReaderSettings } from './settings';
+import { Bookmark, bookLookOf, nameSoundOf, pageWaits, ReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -42,6 +42,20 @@ describe('how to say the name', () => {
       expect(ReaderSettings.process({ nameSound: saved } as never)).not.toHaveProperty('nameSound');
     },
   );
+});
+
+describe('how books look', () => {
+  it('goes by the grade until a grown-up picks', () => {
+    expect(bookLookOf({ bookLook: null, grade: '2' })).toBe('picture');
+    expect(bookLookOf({ bookLook: null, grade: '3' })).toBe('open');
+    expect(bookLookOf({ bookLook: 'picture', grade: '5' })).toBe('picture');
+    expect(bookLookOf({ bookLook: 'chapter', grade: 'K' })).toBe('chapter');
+  });
+
+  it('drops a saved look this version doesn’t know', () => {
+    expect(ReaderSettings.process({ bookLook: 'scroll' } as never)).not.toHaveProperty('bookLook');
+    expect(ReaderSettings.process({ bookLook: 'open' }).bookLook).toBe('open');
+  });
 });
 
 describe('ReaderSettings', () => {

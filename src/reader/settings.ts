@@ -27,6 +27,24 @@ export function pageWaits(often: ReadAloudOften, page: number): boolean {
   return often === 'every' || (often === 'some' && page % 3 === 1);
 }
 
+/**
+ * How a grown-up wants books to look: one page at a time, two side by side with
+ * both pictures, or the words of two pages with one picture.
+ */
+export const bookLooks = ['picture', 'open', 'chapter'] as const;
+export type BookLook = (typeof bookLooks)[number];
+
+/** The look a grown-up picked, or the one that fits the child's grade until they do. */
+export function bookLookOf({
+  bookLook,
+  grade,
+}: Pick<ReaderSettings, 'bookLook' | 'grade'>): BookLook {
+  return bookLook ?? (schoolGrades.indexOf(grade) >= openFrom ? 'open' : 'picture');
+}
+
+/** Books open to two pages from 3rd grade on. */
+const openFrom = schoolGrades.indexOf('3');
+
 /** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
@@ -63,6 +81,8 @@ export class ReaderSettings extends Entity {
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
   readonly words: WordStretch = 'right';
+  /** How books look, once a grown-up picks; until then it goes by the grade. */
+  readonly bookLook: BookLook | null = null;
   /** A tap on a word says it, sounds it out and tells what it means. */
   readonly wordHelp: boolean = true;
   /** A soft dotted line under words that may be new. */
@@ -101,6 +121,7 @@ export class ReaderSettings extends Entity {
       ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
+      ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
       ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
       ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
@@ -139,6 +160,7 @@ export type ReaderSettingsValues = Pick<
   | 'nameSound'
   | 'grade'
   | 'words'
+  | 'bookLook'
   | 'wordHelp'
   | 'markNewWords'
   | 'readAloud'
@@ -159,7 +181,7 @@ export function asksReadingHelp({ sameHelp }: Pick<ReaderSettings, 'sameHelp'>):
 }
 
 /** The choices in the reading help box. */
-export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings>;
+export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings | 'bookLook'>;
 
 /** With the count that only `saveReadingHelp` and `countBookStarted` write. */
 type SavedSettings = ReaderSettingsValues & Pick<ReaderSettings, 'sameHelp'>;
