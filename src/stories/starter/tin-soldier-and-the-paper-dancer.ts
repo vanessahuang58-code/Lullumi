@@ -135,7 +135,7 @@ const step6: PageTexts = [
 export default {
   id: 'tin-soldier-and-the-paper-dancer',
   title: 'The Tin Soldier and the Paper Dancer',
-  mood: 'bedtime',
+  mood: 'daytime',
   genre: 'fairytales',
   source: { tale: 'The Steadfast Tin Soldier', origin: 'Hans Christian Andersen, Denmark, 1838' },
   voice: 'deadpan',

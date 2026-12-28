@@ -2188,7 +2188,7 @@ export const library: readonly LibraryEntry[] = [
   {
     id: 'tin-soldier-and-the-paper-dancer',
     title: 'The Tin Soldier and the Paper Dancer',
-    mood: 'bedtime',
+    mood: 'daytime',
     genre: 'fairytales',
     blurb:
       'Private Spoon is a tin soldier with one leg who stands very well, thank you. Then the wind blows him out of the window, and he must sail home past a bossy rat, a waterfall and a hungry fish, back to the paper dancer who needs him.',
