@@ -38,6 +38,7 @@ import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
+import { markStoryRead } from '@/crew/storyGalaxy';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord, tokens } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
@@ -309,6 +310,8 @@ function BookFlow({
     setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
+    // A companion story lights its star in the story galaxy on the companions page.
+    void ctrl.fetch(markStoryRead, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
   }
 
