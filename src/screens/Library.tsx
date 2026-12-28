@@ -2,7 +2,9 @@ import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 
-import { useTimeOfDay } from '@/modes/useMode';
+import type { TimeOfDay } from '@/modes/time';
+import { useModeOf, useTimeOfDay } from '@/modes/useMode';
+import { useSignedIn } from '@/account/useSignedIn';
 import {
   isMood,
   moodLabel,
@@ -25,6 +27,9 @@ import { useWide } from '@/ui/wide';
 
 type Shelf = Mood | 'all';
 
+/** The books that are awake at each time of day. */
+const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
+
 const shelves: readonly { value: Shelf; text: string }[] = [
   { value: 'all', text: '📚 All' },
   ...moodList.map((mood) => ({ value: mood, text: moodLabel(mood) })),
@@ -32,18 +37,22 @@ const shelves: readonly { value: Shelf; text: string }[] = [
 
 /**
  * Every story, one row per genre shelf that scrolls sideways, filtered by kind;
- * the filter lives in the address (`?mood=`).
+ * the filter lives in the address (`?mood=`). A signed-in family gets the books
+ * of the time of day it is.
  */
 export function Library() {
   const router = useRouter();
   const params = useLocalSearchParams<{ mood?: string }>();
   const hydrated = useHydrated();
   const wide = useWide();
-  const { mode } = useTimeOfDay();
+  const { mode, settings } = useTimeOfDay();
+  const now = useModeOf()(settings?.choice ?? 'auto');
+  const signedIn = useSignedIn() ?? false;
   // At night the shelf opens on bedtime stories; any other shelf is a tap away.
   const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
   const asked = params.mood === 'all' || isMood(params.mood) ? params.mood : undefined;
-  const shelf: Shelf = hydrated && asked ? asked : fallback;
+  // A family's own hours decide (Vanessa, 12-28: "strictly"); a visitor may look at everything.
+  const shelf: Shelf = signedIn ? moodAt[now] : hydrated && asked ? asked : fallback;
   const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
 
   return (
@@ -65,13 +74,17 @@ export function Library() {
             </Link>
           </Inline>
 
-          <ChoiceChips
-            label="Kind of story"
-            options={shelves}
-            value={shelf}
-            size={wide ? 'lg' : 'sm'}
-            onChange={(value) => router.setParams({ mood: value === fallback ? undefined : value })}
-          />
+          {!signedIn && (
+            <ChoiceChips
+              label="Kind of story"
+              options={shelves}
+              value={shelf}
+              size={wide ? 'lg' : 'sm'}
+              onChange={(value) =>
+                router.setParams({ mood: value === fallback ? undefined : value })
+              }
+            />
+          )}
 
           {/* Saved stories are only known once the page is running. */}
           {hydrated ? (

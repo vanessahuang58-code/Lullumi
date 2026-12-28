@@ -1,3 +1,4 @@
+import { HeartButton } from '@/stories/HeartButton';
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link, useIsFocused } from 'expo-router';
@@ -1024,6 +1025,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
     </Inline>
   );
   const reading = (

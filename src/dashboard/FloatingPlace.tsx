@@ -14,6 +14,9 @@ import type { Floating } from './places';
 /** How flat a galaxy lies, seen from the child's planet. */
 const flat = 0.64;
 
+/** A cloud's picture, for a place one wide, and how far down it the middle of the puff is. */
+const cloud = { width: 1.28, height: 0.92, middle: 0.47 };
+
 /**
  * One place to go: a turning galaxy at night and a cloud by day, with its name
  * glowing in the middle. A sleeping one is pale and says when it wakes.
@@ -40,9 +43,8 @@ export function FloatingPlace({
   const still = useReducedMotion();
   const asleep = wakes !== undefined;
   const night = time === 'night';
-  const letters = Math.max(19, width * 0.142);
-  // A phone's rows are close together.
-  const symbol = letters * (width > 220 ? 2.1 : 1.75);
+  const letters = Math.max(17, width * 0.12);
+  const symbol = letters * 1.75;
   const small = Math.max(13, letters * 0.56);
   const height = width * 0.72;
   const tilt = -14 + (index - 3) * 5;
@@ -76,27 +78,44 @@ export function FloatingPlace({
                 },
               ]}
             >
-              <Animated.View style={[StyleSheet.absoluteFill, !still && turning[index % 3]]}>
-                <Image source={place.shape.night} accessible={false} style={styles.fill} />
-              </Animated.View>
+              {/* The middle turns faster than the arms, so the whole galaxy swirls. */}
+              {(['arms', 'middle'] as const).map((part) => (
+                <Animated.View
+                  key={part}
+                  style={[
+                    StyleSheet.absoluteFill,
+                    !still && swirling[part],
+                    { animationDelay: `${-5 * index}s` },
+                  ]}
+                >
+                  <Image source={place.shape.night} accessible={false} style={styles[part]} />
+                </Animated.View>
+              ))}
             </View>
           ) : (
             <Image
               source={place.shape.day}
               accessible={false}
-              contentFit="contain"
+              contentFit="fill"
               style={[
                 styles.spot,
-                { width: width * 1.24, height: width * 0.86, top: -width * 0.09 },
+                {
+                  width: width * cloud.width,
+                  height: width * cloud.height,
+                  top: height / 2 - width * cloud.height * cloud.middle,
+                },
                 asleep && styles.pale,
               ]}
             />
           )}
-          <View pointerEvents="none" style={[styles.words, !night && { paddingTop: width * 0.04 }]}>
+          <View pointerEvents="none" style={styles.words}>
             <Image
               source={place.icon[time]}
               accessible={false}
-              style={[{ width: symbol, height: symbol }, asleep && styles.dim]}
+              style={[
+                { width: symbol, height: symbol, marginBottom: letters * -0.22 },
+                asleep && styles.dim,
+              ]}
             />
             <Text
               style={[
@@ -158,7 +177,8 @@ export function lettering(time: TimeOfDay, size: number, light: string) {
 
 const styles = StyleSheet.create({
   spot: { position: 'absolute' },
-  fill: { flex: 1 },
+  arms: { flex: 1 },
+  middle: { flex: 1, transform: [{ scale: 0.6 }], opacity: 0.75 },
   button: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   // Room for the light round the letters.
   words: { alignItems: 'center', width: '130%' },
@@ -171,18 +191,16 @@ const turn = css.keyframes({
   '0%': { transform: [{ rotate: '0deg' }] },
   '100%': { transform: [{ rotate: '-360deg' }] },
 });
-const turning = [58, 71, 64].map(
-  (seconds, i) =>
-    css.create({
-      turning: {
-        animationName: turn,
-        animationDuration: `${seconds}s`,
-        animationDelay: `${-17 * i}s`,
-        animationIterationCount: 'infinite',
-        animationTimingFunction: 'linear',
-      },
-    }).turning,
-);
+const swirl = (seconds: number) =>
+  css.create({
+    swirl: {
+      animationName: turn,
+      animationDuration: `${seconds}s`,
+      animationIterationCount: 'infinite',
+      animationTimingFunction: 'linear',
+    },
+  }).swirl;
+const swirling = { arms: swirl(30), middle: swirl(17) };
 
 const upName = css.keyframes({
   '0%': { transform: [{ translateY: 8 }] },

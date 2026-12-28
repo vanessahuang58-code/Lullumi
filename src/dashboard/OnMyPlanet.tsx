@@ -46,7 +46,7 @@ export function OnMyPlanet({ scene, time }: { readonly scene: Scene; readonly ti
   const look = useSuspense(getAvatarLook);
   const { planet, feet, child } = scene;
   const light = lights[time];
-  const pet = child * 0.56;
+  const pet = child * 0.42;
   const scale = pet / stage.tall;
   const round = {
     position: 'absolute',
@@ -102,10 +102,13 @@ export function OnMyPlanet({ scene, time }: { readonly scene: Scene; readonly ti
           accessibilityLabel="Dress up my companion"
           style={{
             position: 'absolute',
-            left: feet.x + child * 0.14,
+            left: feet.x + child * 0.17,
             top: feet.y - pet,
             width: pet,
             height: pet,
+            // Every friend is painted looking right and a little up; turned round,
+            // it looks at its owner (Vanessa, 12-28).
+            transform: [{ scaleX: -1 }],
           }}
         >
           <View
