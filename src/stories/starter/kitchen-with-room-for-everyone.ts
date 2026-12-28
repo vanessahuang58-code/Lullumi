@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Vaisakhi, the harvest festival in Punjab!',
-  'Simran’s family helps in a big free kitchen.',
-  '{name} rolls a flatbread. It’s a star!',
-  'Then a duck. Then a dinosaur!',
-  'More and more hungry people come in.',
-  '{name} tries to make them round. So slow!',
+  '{name} and Lumi visit Simran in India. The wheat is ready to pick, so there’s a big party! It’s called Vaisakhi.',
+  'Simran’s family helps in a big kitchen. Anyone can come in and eat for free!',
+  'Grandma shows {name} how to make roti. That’s bread that’s flat and round. But {name}’s roti looks like a star!',
+  'The next one looks like a duck. The next one looks like a dinosaur!',
+  'More and more hungry people come in and sit down. They all need bread!',
+  '{name} tries to make each one nice and round. But that takes too long!',
   '“We need lots more!” says Simran.',
-  '{name} sees a guest rolling up his sleeves.',
-  'Everyone helps! The pile grows tall!',
-  'A little boy asks for a dinosaur one!',
-  'Outside, everyone dances to the big drum!',
-  'Lumi makes a fox bread and eats the ears!',
+  '{name} looks at the people. One man stands up to help! Then a grandma stands up too!',
+  'Now everyone helps! They roll and flip and stack. Soon there’s a tall pile of bread!',
+  'It doesn’t have to be round. A little boy asks, “Can I have a dinosaur one, please?”',
+  'Then they all go outside and dance to a big drum. Boom, boom!',
+  'Lumi makes a bread that looks like a fox. Then Lumi eats the ears! Happy Vaisakhi, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

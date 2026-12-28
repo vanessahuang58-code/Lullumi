@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Old Taro cuts bamboo with {name} and Lumi. One bamboo stalk glows like the moon!',
-  'Inside is a tiny glowing girl. Taro and his wife Yuki name her Kaguya, “shining light.”',
-  'Kaguya grows fast. Soon she is as tall as {name}. The house glows wherever she goes.',
-  'Princes bring shiny gifts. But the jewel is glass, and the robe is pretend. Kaguya shakes her head.',
-  '{name} gives her a drawing of the whole family. “This is real,” says Kaguya. “I love it best.”',
-  'Every night, Kaguya looks up at the moon and sighs.',
-  'One night she cries. “I come from the moon. At the full moon, I must go home.”',
-  'On the night of the full moon, a glowing cloud floats down with soft music.',
-  'Kaguya hugs everyone. She gives Taro and Yuki a little jar of moonlight. “Open it when you miss me.”',
-  'She steps onto the cloud and floats up, up, waving, until she is a tiny spark.',
-  'Taro and Yuki open the jar. Their house fills with soft silver light, like a hug.',
-  'Now every full moon shines extra bright. That is Kaguya saying goodnight. Goodnight, {name}.',
+  'Old Taro cuts bamboo in the woods. {name} and Lumi help him. Bamboo is tall and green. But one bamboo is glowing like the moon!',
+  'Taro opens it. There’s a tiny girl inside, and she glows! Taro and his wife Yuki take her home. They name her Kaguya. It means “shining light.”',
+  'Kaguya grows very fast. Soon she is as tall as {name}. When she walks into a room, the room glows.',
+  'Princes come to meet her. They bring gifts and say the gifts are magic. But it isn’t true! Kaguya shakes her head.',
+  '{name} gives her a picture of the whole family. “You made this with love,” says Kaguya. “I like it best.”',
+  'But every night, Kaguya looks up at the moon and is sad.',
+  'One night she cries. “I came here from the moon,” she says. “When the moon is full, I have to go home.”',
+  'Now the moon is full. A glowing cloud floats down, with soft music. Kaguya’s moon family is on it. They have come to take her home.',
+  'Kaguya hugs everyone. She gives Taro and Yuki a little jar. It’s full of moonlight. “Open it when you miss me,” she says.',
+  'Then she steps onto the cloud. It floats up, up, up. She waves and waves, until she is too far away to see.',
+  'Taro and Yuki miss her. So they open the jar. Soft moonlight fills their house. It feels like a hug from Kaguya.',
+  'Now, when the moon is full and bright, it’s Kaguya saying goodnight. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

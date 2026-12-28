@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} visits the bathtub pond. Fidgetta the toad taps her toes. Tappa-tap!',
-  '“Nothing happens here,” says Fidgetta. “We want a KING!”',
-  'The knitting cloud calls, “Little toads, what do you want?” “A king!”',
-  'Down falls a big wooden clog. SPLOSH! The toads hide.',
-  'King Clog just floats. He does not say a thing.',
-  'The toads hop on him and dive off him. “Boring!”',
-  '“Little toads, what do you want?” “A LOUD king, please!”',
-  'Down flaps a big goose with a torch. HONK!',
-  '“I am King Honkalot! Lights on! Nobody sleeps! Laps!”',
-  'The toads swim laps all night. Yawn. Yawn. Yawn.',
-  '{name} sees the torch wobble. The goose is scared of the dark!',
-  '“Little toads, what do you want?” “Our quiet clog back!”',
-  '{name} points to the lighthouse. Its light never goes out. HONK!',
-  'King Clog floats back. “Boring is lovely,” says Fidgetta.',
-  'The toads snuggle on the clog. The moon shines softly.',
-  '“Little toads, what do you want?” “Just sleep.” Goodnight, {name}.',
+  '{name} visits some toads. They live in an old bathtub full of water! Fidgetta the toad taps her toes. Tappa-tap!',
+  '“Nothing ever happens here,” says Fidgetta. “It’s so boring! We want a KING!”',
+  'A magic cloud is up in the sky. “Little toads, little toads, what do you want?” asks the cloud. “A king!”',
+  'So the cloud drops a big wooden shoe in the water. It’s called a clog. SPLOSH! That’s their new king! The toads all hide.',
+  'King Clog just floats there. He doesn’t talk. He doesn’t move. He’s only a shoe!',
+  'The toads hop on him. They jump off him. They nap on him. “This king is boring!” says Fidgetta.',
+  '“Little toads, little toads, what do you want?” asks the cloud. “We want a LOUD king!”',
+  'So the cloud sends a big white goose with a bright light. HONK! HONK! He’s very loud!',
+  '“I’m King Honkalot!” he shouts. “Turn on the lights! Nobody can sleep! Swim, swim, swim!”',
+  'The toads have to swim all night long. They’re so, so tired. Yawn. Yawn. Yawn.',
+  'An owl hoots, and the goose shakes. {name} sees it! The goose is scared of the dark. That’s why he wants the lights on!',
+  '“Little toads, little toads, what do you want?” asks the cloud. “We want our quiet shoe back!”',
+  'But where can the goose go? {name} sees a lighthouse. Its big light is on all night! HONK! The goose loves it. He goes to live there.',
+  'King Clog comes back. Fidgetta climbs up on him. “Boring is nice,” she says.',
+  'The toads all snuggle on the shoe. It rocks like a little boat. The moon shines on them.',
+  '“Little toads, little toads, what do you want?” asks the cloud. “Just sleep.” Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

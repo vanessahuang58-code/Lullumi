@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Kind witch Wenna has a red nose. “I’m FINE,” she says.',
-  'A-a-a-CHOO! Her cat turns purple! Oh, what will she do?',
-  'A-a-a-CHOO! Her broom turns into a floppy noodle!',
-  'A-a-a-CHOO! The pond turns into wobbly pudding!',
-  'The kettle is a tuba! The hat is a hen! CHOO!',
-  '“I’m FINE!” says Wenna. A-a-a-CHOO! Marshmallows fall from the sky!',
-  '{name} sees her wand, tucked right behind her ear.',
-  '{name} gives Wenna a hanky and puts the wand away.',
-  '{name} makes Wenna a cup of hot honey tea.',
-  'Wenna has a snug, warm rest. Shh.',
-  'One tiny sneeze, a-tchoo, and everything turns back!',
-  'Everything but the cat. He likes being purple!',
+  'Wenna is a kind witch. Her nose is red, because she has a cold. But she says, “I’m FINE.”',
+  'A-a-a-CHOO! Wenna sneezes, and it does magic! Her cat turns purple! Oh, what will she do?',
+  'A-a-a-CHOO! Her broom turns into a long, floppy noodle!',
+  'A-a-a-CHOO! The pond turns into pudding! Oh, what will she do?',
+  'CHOO! Now the teapot is a tuba! CHOO! Now her hat is a hen!',
+  '“I’m FINE! I’ll fix it!” says Wenna. A-a-a-CHOO! Now marshmallows fall from the sky like snow!',
+  '{name} looks at Wenna. Her magic wand is behind her ear, right by her nose! She sneezes on it, and that makes the magic!',
+  'So {name} takes the wand and puts it away. “You’re not fine, Wenna,” says {name}. “You have a cold.”',
+  '{name} makes her a cup of hot tea with honey. “Maybe I’m a little bit not fine,” says Wenna.',
+  'Now Wenna is warm and cozy. She takes a long nap. Shh.',
+  'When she wakes up, {name} holds up the wand. Wenna does one tiny sneeze. A-tchoo! And everything turns back!',
+  'But the cat is still purple. He likes it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets the eleven Quiverwhisk hares. They are scared of everything!',
-  'A leaf goes CRINKLE. The hares run, run, RUN!',
-  'CRINKLE went the leaf. PLONK went the acorn. Run, run, RUN!',
-  'CRINKLE, PLONK, and HONK-hic went the goose. Run, run, RUN!',
-  'CRINKLE, PLONK, HONK-hic, and RUSTLE went… Flinders’ own long list!',
-  '“We are the most scared hares in the world. Let’s move away!”',
-  'They meet a very tall deer who knits as she walks.',
-  'Little Fernella asks, “Mama, you are so big. Why do you run?”',
-  'YIP! A tiny puppy pops out, and Mama runs away!',
-  '“I know he is tiny,” says Mama. “But my legs just go.”',
-  'So everyone walks to Big Pond together: hares, deer and puppy.',
-  'The frogs see them coming. PLOP, PLOP, PLOP into the water!',
-  'An old frog holds up a list. At the top it says: HARES.',
-  '{name} whispers, “Let’s sit very still and wait.”',
-  'One by one, the frogs peek out. Their list is just like Flinders’ list!',
-  'CRINKLE, PLONK, HONK-hic, RUSTLE, YIP, PLOP! Everyone jumps together, then laughs.',
+  '{name} meets eleven hares. They look like rabbits with long legs. They’re scared of everything!',
+  'Flinders has a long, long list of scary things. A leaf goes CRINKLE! He writes it down. Then they run, run, RUN!',
+  'A nut falls. PLONK! He writes it down. CRINKLE went the leaf, and PLONK went the nut. Run, run, RUN!',
+  'A goose has the hiccups. HONK-hic! He writes it down. CRINKLE, PLONK, HONK-hic! Run, run, RUN!',
+  'Then something goes RUSTLE behind them! What is it? {name} looks back. It’s just Flinders’s own long list, dragging on the grass!',
+  '“Nobody is as scared as we are,” says Flinders. “Let’s go and live at Big Pond. It’s quiet there.”',
+  'They meet a very tall deer. She’s making a scarf out of yarn as she walks. “You don’t have to be so scared, dears,” she says.',
+  'The deer has a little girl named Fernella. “Mama,” she asks, “you’re so big. Why do YOU run away from dogs?”',
+  'YIP! Out jumps a tiny puppy. And Mama runs up the hill! Her yarn goes all over the place.',
+  '“I know he’s tiny,” says Mama. “But when I hear a dog, my legs just run.” So big animals get scared too!',
+  'Now they all walk to the pond together. There are eleven hares, two deer and one puppy.',
+  'Some frogs are sitting on a log. They see everyone coming. PLOP, PLOP, PLOP! They jump in the water to hide!',
+  '“They’re scared of US?” says Flinders. An old frog looks out. He has a list of scary things too! The first one is HARES.',
+  '“Let’s sit very still,” whispers {name}. “Then they’ll see that we’re nice.” So they all sit and wait.',
+  'One by one, the frogs come out. They read their list. It’s just like Flinders’s list! They’re scared of the same things!',
+  'CRINKLE! PLONK! HONK-hic! RUSTLE! YIP! PLOP! They all jump at the same time. They land in a big heap, and they laugh and laugh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Big round pumpkins get picked, one by one.',
-  'Little lumpy Lumpkin is left behind.',
-  '{name} hears a tiny sigh in the patch.',
-  '“This one is perfect,” says {name}.',
-  'They scoop out all the seeds.',
-  '{name} gives Lumpkin a kind, smiley face.',
-  'Lumi is a bat. Dream is a little ghost!',
-  'With a light inside, Lumpkin glows warm.',
-  'The little ones are scared of the dark.',
-  'They see Lumpkin’s smile and feel brave.',
-  'Everyone shares treats. Yum!',
-  'Lumpkin glows proudly all night long.',
+  'It’s almost Halloween. People come to pick the big, round pumpkins.',
+  'But Lumpkin is little and lumpy. Nobody picks him. “I just want to glow,” he says.',
+  '{name}, Lumi and Dream walk by. {name} hears a tiny, sad sigh.',
+  'It’s Lumpkin! {name} picks him up. “This one is perfect!” says {name}.',
+  'At home, they scoop all the seeds out of him. Squish!',
+  'A grown-up helps {name} cut a kind, smiley face. Lumpkin loves it!',
+  'Now it’s Halloween night. Lumi is dressed as a bat. Dream is dressed as a little ghost!',
+  'They put a light inside Lumpkin. Look! Now he glows!',
+  'Some little kids come down the street. But the path is dark, and they are scared.',
+  'Then they see Lumpkin’s glowing smile. It lights up the path. Now they feel brave!',
+  'Everyone shares treats. “What a friendly pumpkin!” they say.',
+  'Lumpkin glows all night long. Little and lumpy is just right!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'At home, with a grown-up’s help, they scoop out all the seeds. Squish! Squelch!',
   '{name} gives Lumpkin a kind, smiley face, with one wonky tooth. Lumpkin loves it.',
   'On Halloween night, Lumi dresses as a bat, and Dream is a little ghost with ear holes!',
-  'A little light goes inside Lumpkin. He glows a warm, golden orange.',
+  'A little light goes inside Lumpkin. Now he can glow! He shines a warm, golden orange.',
   'Down the street, some little trick-or-treaters stop. The path is dark. They feel scared.',
   'Then they see Lumpkin’s friendly smile, glowing. They feel brave and follow his light.',
   'Everyone shares treats on the doorstep. “That’s the friendliest pumpkin!” they say.',

@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Detective {name} and Wavella the otter have a brand-new case!',
-  'Mordecai the wolf is cross. “That lamb muddied my water! Rule 12!”',
-  'Clue one: Mordecai drinks up the stream. Snowdrop drinks down.',
-  'Wavella floats on her back. Water only flows downhill. Not up!',
-  'Mordecai writes a new rule. “Then she was rude last year!”',
-  '“I’m nine weeks old,” says Snowdrop. Last year, she wasn’t born!',
-  '“Then her brother! Her mother!” Mordecai writes more and more rules.',
-  'Wrong guess: Wavella blames the ducks. But they are downstream too.',
-  '{name} spots a clue. Mordecai’s paws are covered in mud!',
-  '{name} asks, “Mr Scowlby, what do you REALLY want?”',
-  'Mordecai sighs. “Her sunny spot. My toes are always cold.”',
-  '“You could just ask,” says Snowdrop. “Let’s share it.”',
-  'Wolf, lamb and otter warm their toes in the sun together.',
-  'Mordecai has one rule now: ask nicely. Case closed, {name}!',
+  '{name} and Wavella are detectives. They find out who did it! Wavella is an otter. She floats on her back when she thinks.',
+  'Mordecai the wolf is mad. He has a book of rules. “That lamb put mud in my water!” he says. “That’s against Rule 12!”',
+  'The lamb is Snowdrop. She’s so little. Clue one! Mordecai drinks at the top of the stream. Snowdrop drinks at the bottom.',
+  'Wavella floats down the stream. Down, down, down! Water only goes down. So Snowdrop’s mud can’t go up to Mordecai!',
+  'So Mordecai writes a new rule. “Rule 13! She said something mean to me last year!” he says.',
+  '“I’m only nine weeks old,” says Snowdrop. That’s clue two! Last year, she wasn’t even born!',
+  '“Then it was her brother! Or her mother!” says Mordecai. He just makes up more and more rules.',
+  '“Maybe the ducks did it,” says Wavella. But the ducks are down at the bottom too! So it wasn’t them.',
+  '{name} looks at the top of the stream. Clue three! Look at Mordecai’s paws. They’re all muddy! HE put the mud in the water!',
+  'So why is he so mad at Snowdrop? “Mordecai, what do you REALLY want?” {name} asks the wolf.',
+  'Mordecai sighs. “I want to sit in her sunny spot,” he says. “My toes are always so cold.”',
+  '“You could just ask me!” says Snowdrop. “We can both sit there.” So Mordecai crosses out all of his rules.',
+  'Now they all sit in the sun, and they warm up their toes. Mordecai is so happy!',
+  'Now Mordecai has just one rule. If you want something, ask nicely! Case closed, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

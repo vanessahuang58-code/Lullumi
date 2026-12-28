@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps at the bakery. Clovella the donkey pulls the flour cart.',
-  '“Frufroo, what do you do?” “I sit on laps. I get cupcakes!”',
-  '“Clovella, what do you do?” “I pull the cart. I get… hay.”',
-  '“I’ll be a lapdog too!” says Clovella. She gets excited. KA-CHOO!',
-  'Clovella licks the baker’s nose. What does she get? A soggy baker!',
-  'Clovella dances on two legs. KA-CHOO! What does she get? A flour storm!',
-  'Clovella jumps on the baker’s lap. CRUNCH! What does she get? A baker in the dough!',
-  '“Frufroo, what do you want?” “To pull the cart! Laps are boring.”',
-  'The Mayor’s giant cake must go up the hill! Frufroo can’t pull it.',
-  'Clovella pulls the cart. Clip-clop, clip-clop. Frufroo rides on top.',
-  'At the top, Clovella nearly sneezes on the cake! {name} has a hanky.',
-  '“Best cart-puller ever,” says the baker. Clovella gets a hay cupcake!',
-  '“Clovella, what do you do?” “I’m Clovella! I pull the cart!”',
+  '{name} is helping at a bakery on a hill. Clovella the donkey works here too. She pulls the cart full of flour.',
+  '“Frufroo, what do you do?” asks Clovella. Frufroo is a little dog. “I sit on the baker’s lap. And I get cupcakes!”',
+  '“I pull a heavy cart all day,” says Clovella. “And what do I get? Hay. Just hay.”',
+  '“I’ll be a lapdog too!” says Clovella. When she’s excited, she sneezes. KA-CHOO! Flour flies all over!',
+  'Dogs lick people. So Clovella licks the baker’s nose. Slurp! What does she get? A cupcake? No! Just a very wet baker!',
+  'Dogs dance on two legs. So Clovella tries it. KA-CHOO! What does she get? A cupcake? No! A big cloud of flour!',
+  'Dogs sit on laps. So Clovella jumps on the baker’s lap. But she’s so big! CRUNCH! The baker falls in the dough!',
+  'Clovella is sad. Then Frufroo comes to see her. “I wish I could pull the cart,” he says. “Laps are so boring!”',
+  'The baker made a giant cake for the Mayor. It has to go up the hill! Frufroo tries to pull the cart. But he’s too small.',
+  'Clovella can do it! Clip-clop, clip-clop. She pulls the cart up the hill. Frufroo rides on top and looks out for bumps.',
+  'They’re almost there. “Ka… ka…” Oh no! She’s going to sneeze on the cake! {name} holds up a hanky just in time. Phew!',
+  '“You’re the best cart-puller in the world!” says the baker. He gives her a big cupcake. It’s made of carrots and hay!',
+  '“Clovella, what do you do?” asks Frufroo. “I’m Clovella! I pull the cart!” she says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

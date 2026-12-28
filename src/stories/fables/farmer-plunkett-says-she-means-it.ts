@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps Farmer Plunkett plant starpeas. Down glide the cranes!',
-  '“Shoo, or I’ll SPLASH you!” “Will she?” “She won’t!” Empty can.',
-  '“Shoo, or my scarecrow will chase you!” “She won’t!” It just waves.',
-  '“Shoo, or I’ll ring my loud bell!” Ting. “She won’t!”',
-  'The cranes eat and eat. The field is nearly bare.',
-  '{name} says, “Your words are empty, like your can. Mean it!”',
-  'Farmer Plunkett fills her big can to the top. Slosh!',
-  '“Shoo, or I’ll splash you!” “She won’t!” SPLOOSH! She did!',
-  'The soggy cranes flap off. “She means it now!” says Corabella.',
-  '{name} has an idea. “Promise them their own corner!”',
-  'Farmer Plunkett promises. And she really does it! Dig, dig.',
-  'The starpeas grow. The cranes dance in their corner. Hooray!',
+  '{name} is helping Farmer Plunkett plant peas. Here come some big birds called cranes! They want to eat all the peas.',
+  '“Go away, or I’ll SPLASH you!” she says. “Will she?” ask the cranes. “No, she won’t!” There’s no water in her can.',
+  'The next day, she says, “Go away, or my scarecrow will chase you!” “It won’t!” say the cranes. It’s just made of straw.',
+  'The next day, she says, “Go away, or I’ll ring my loud bell!” But she rings it very softly. Ting.',
+  'Farmer Plunkett doesn’t want to be mean. So the cranes eat and eat. Now almost all the peas are gone!',
+  '“You say things, but you don’t do them,” says {name}. “The cranes know that. You have to mean it!”',
+  'So Farmer Plunkett fills up her big can with water. Slosh! This time, it’s full to the top.',
+  '“Go away, or I’ll splash you!” “She won’t!” say the cranes. SPLOOSH! She did! They’re all wet!',
+  '“She means it now!” says Corabella the crane. They all fly away.',
+  'But the cranes are still hungry. “Promise them a corner of their own,” says {name}. “Then they won’t eat yours.”',
+  '“I promise,” says Farmer Plunkett. And she really does it! She digs a little garden with seeds for the cranes.',
+  'The peas grow tall. The cranes dance in their own corner. “Did she do it?” “Yes, she DID!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

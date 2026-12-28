@@ -18,17 +18,17 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A new bunny moves into the burrow.',
-  'Clover has one floppy ear.',
-  'The other bunnies whisper. Nobody plays.',
-  'Clover sits alone by her door.',
-  '“I was new once too,” says Dream.',
-  '{name} asks how it feels to be new.',
-  '{name} and Dream say hello to Clover.',
-  'Clover shows them leaf-boat racing!',
-  'Everyone joins in. Splash! What fun!',
-  'Clover teaches them words from her home.',
-  'They make Clover a daisy chain.',
+  'A new bunny comes to live on the hill. Her name is Clover.',
+  'Clover comes from far away. She has one floppy ear, and she says some words in a new way.',
+  'The other bunnies whisper about her. Nobody asks her to play.',
+  'Clover sits all alone by her door. She is sad.',
+  '{name} and Dream see her. “I was new once too,” says Dream. “I felt just like that.”',
+  '{name} asks the bunnies, “How would you feel if you were new?” They think. “We would feel sad and scared,” they say.',
+  '{name} and Dream go to see Clover. “Hello!” they say. Clover smiles.',
+  'Clover shows them a game. You put a leaf in the water, and it’s a boat! Then you race!',
+  'Now all the bunnies want to play. Splash! What fun!',
+  'Clover teaches them some words from her old home. Hop, hop!',
+  'They make Clover a chain of flowers to wear. They love her floppy ear!',
   'Now everyone plays together. Welcome, Clover!',
 ];
 

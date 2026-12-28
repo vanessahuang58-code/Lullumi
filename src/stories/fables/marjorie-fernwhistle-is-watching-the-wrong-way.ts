@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sleeps over with Marjorie the doe, up on the cliff.',
-  'Marjorie has one eye. She watches the meadow, not the sea.',
-  '“Marjorie, what do you see?” “A snail. No trouble for me!”',
-  '“Marjorie, what do you see?” “A bunny. No trouble for me!”',
-  '“Marjorie, what do you see?” “A porcupine! TROUBLE for me!”',
-  'Gorsewick the porcupine grumbles. “Hmph! Something out there is singing!”',
-  '{name} looks at the sea. “A whale, as big as can be!”',
-  'PFOOSH! The whale sneezes. The clover bed is all soggy!',
-  'Grumpy Gorsewick gives them his quilt. “Hmph. Take it.”',
-  '“I watched the wrong way,” says Marjorie. “Let’s watch together!”',
-  '“Friends, what do you see?” “The meadow, the sea, and us!”',
-  'The whale sings softly. The lighthouse blinks. Shhh.',
-  'Goodnight, Marjorie. Goodnight, Gorsewick. Goodnight, whale. Goodnight, {name}.',
+  '{name} is sleeping over with Marjorie. She’s a deer who worries a lot. They’re up high, by the sea.',
+  'Marjorie can see with only one eye. She keeps it on the grass. “If something bad comes, it will come from there,” she says.',
+  '“Marjorie, what do you see?” “A snail on a stone. No trouble for me!” But behind her, something is in the sea!',
+  '“Marjorie, what do you see?” “A bunny in pajamas. No trouble for me!” The thing in the sea comes closer.',
+  '“Marjorie, what do you see?” “A porcupine! He’s stomping! TROUBLE for me!” She hides.',
+  'It’s Gorsewick. He’s just grumpy. “Hmph! Something is singing out there. It’s so loud that I can’t sleep!”',
+  '{name} turns around and looks at the sea. “It’s a whale, as big as can be!”',
+  'PFOOSH! The whale sneezes. Water goes everywhere! Now their bed is all wet. “Sorry, dears!” says the whale.',
+  'They have no dry bed. So Gorsewick gives them his own warm quilt. “Hmph! Take it.” He’s nice after all!',
+  '“I only looked at the grass,” says Marjorie. “So I didn’t see the whale.” “Let’s look both ways, together!” says {name}.',
+  '“Friends, what do you see?” “The grass,” says Marjorie. “The sea,” says Gorsewick. “And all of us!” says {name}.',
+  'They make a new bed in a dry spot. The whale sings softly now. Marjorie isn’t worried anymore.',
+  '“Friends, what do you see?” Nobody says a thing. They’re all asleep! Goodnight, whale. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rain on Fiddlewick Lane. Plink, plink! {name} stays cozy inside.',
-  'Knock, knock! A wet duck. “Room for me?” “Come in!”',
-  'Knock, knock! A honking goose. Now a duck and a goose!',
-  'Knock, knock! A munching goat. A duck, a goose, a goat!',
-  'Knock, knock! Granny Goat, knitting. Click, click. Squeeze in!',
-  'Knock, knock! Seven mice with seven tiny drums. Ratta-tat!',
-  'Knock, knock! A soggy sheep. Duck, goose, goat, Granny, mice, sheep!',
-  'The walls bulge. The windows puff. The little house creaks!',
-  'Tap, tap. A tiny ladybug at the window. “Room for me?”',
-  '{name} says, “Always room for one more!” She lands. POP!',
-  'The door flies open! Everyone tumbles out. The rain has stopped!',
-  'A rainbow! The little house sighs, “Ahhh.” Room again.',
+  'It’s raining. Plink, plink! {name} is in a little red house, warm and dry, with a cup of cocoa.',
+  'Knock, knock! It’s a wet duck. “Is there room for me?” “Yes! Come in!” says {name}.',
+  'Knock, knock! It’s a goose. “Is there room for me?” “Come in!” Now there’s a duck and a goose!',
+  'Knock, knock! It’s a goat. “Come in!” Now there’s a duck, a goose and a goat!',
+  'Knock, knock! It’s Granny Goat. She’s knitting a long scarf. “Come in!” They all move over to make room.',
+  'Knock, knock! It’s seven mice with seven little drums. Ratta-tat! “Come in!”',
+  'Knock, knock! It’s a big, wet sheep. “Come in!” Duck, goose, goat, Granny, mice and sheep! Squish!',
+  'Now the little house is full, full, FULL! The walls push out. The house goes creak!',
+  'Tap, tap. There’s a tiny ladybug at the window. “Is there room for me?” Hmm. Is there?',
+  '“There’s always room for one more!” says {name}. The ladybug comes in and sits on the sheep. Now it’s TOO full! POP!',
+  'The door flies open, and everyone falls out! But look! The rain has stopped!',
+  'There’s a rainbow! The little house says, “Ahhh.” Now it has room again. And the ladybug stays for cocoa.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

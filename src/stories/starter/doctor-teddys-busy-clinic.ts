@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} opens Doctor Teddy’s Clinic. Doctor Teddy wears a paper mask.',
-  'Toys wait on the stairs. “Next, please!” calls {name}. “Next, pease!” copies Arlo.',
-  'Floppy the bunny has a ripped ear. “Where does it hurt?”',
-  '“Squeeze my finger,” says {name}, and fixes the ear. All better!',
-  'Next is Mr. Smudge the dragon. HIC! Every hiccup puffs smoke!',
-  '“Breathe in slow. Out slow. Now a tiny sip.” The hiccups stop!',
-  'Last is Bleep the robot. Bleep’s light is blue and droopy.',
-  '{name} listens. Bleep was lonely. A hug, and the light glows yellow!',
-  '{name} jumps off the back step. Arlo copies. Bump! His knee is scraped!',
-  '“Squeeze my hand,” says {name}. “Breathe slow. Tell me what happened.”',
-  'Dad washes the knee. {name} puts on a plaster with stars.',
-  '“The gentlest doctor of all,” says Dad. Arlo copies: a plaster for Teddy!',
+  '{name} plays doctor with Teddy. They make a place for sick toys to come. Doctor Teddy wears a paper mask.',
+  'The toys wait in a line. “Next, please!” says {name}. “Next, pease!” says little Arlo. He copies everything that {name} does.',
+  'First is Floppy the bunny. Her ear is ripped! “Where does it hurt?” asks {name}.',
+  '“You can squeeze my finger while I fix it,” says {name}. Floppy squeezes. {name} fixes the ear. All better!',
+  'Next is Mr. Smudge the dragon. HIC! He has the hiccups! When a dragon hiccups, smoke comes out!',
+  '“Breathe in slowly,” says {name}. “Now breathe out slowly. Now have a tiny sip of water.” It works! No more hiccups!',
+  'Last is Bleep the robot. The light on his tummy is blue. That means he’s sad.',
+  '{name} sits and listens to Bleep. “I’m lonely in the toy box,” says Bleep. {name} gives him a hug. Now his light is yellow! He’s happy!',
+  'Now it’s time to go play. {name} jumps off the step. Arlo copies and jumps too. Bump! Oh no! He hurt his knee!',
+  '{name} knows what to do. “Squeeze my hand. Breathe slowly. Now tell me where it hurts.” It’s just what {name} did for the toys!',
+  'Dad washes Arlo’s knee. {name} puts a bandage on it. It has stars all over it! Now Arlo feels better.',
+  '“You’re a very kind doctor,” says Dad. Then Arlo copies {name} one more time. He puts a bandage on Doctor Teddy!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

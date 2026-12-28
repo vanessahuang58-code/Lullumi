@@ -11,7 +11,7 @@ const step1: PageTexts = [
   'Hic! Poor Moon.',
   'Slow breaths together.',
   'In… out… no more hic!',
-  'La la la. A lullaby.',
+  'Soft and low. A lullaby.',
   'Yawn. Everyone sleeps.',
   'Goodnight, Captain Cozy.',
 ];
@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Then they float up to see the Moon. “Hic! I can’t stop,” she says. “Hic! I can’t sing.”',
   '“Slow breaths helped the baker,” says Dream. “Let’s all breathe slowly, together.”',
   'In… and out… In… and out… The hiccups stop!',
-  'Now the Moon can hum again. Her song is soft and low. It floats down to the town.',
+  'Now the Moon can hum her lullaby again. It’s soft and low. It floats down to the town.',
   'Last comes Big-Yawn Power! Yawns are easy to catch. {name} yawns, then everyone in Snoozeville yawns, and they all fall asleep.',
   'Dream takes Captain Cozy home and tucks {name} into bed. Superheroes need sleep too. Goodnight.',
 ];
@@ -145,17 +145,17 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'How should {name} hum along with the Moon’s lullaby: a soft “la la la”, or a sleepy “mmm mmm”?',
+      ask: 'How should {name} join in with the Moon’s lullaby: sing along, or hum along?',
       options: [
         {
           icon: '🎶',
-          label: '“La la la”',
-          line: '{name} sings along very softly, “La la la, la la la.”',
+          label: 'Sing along',
+          line: '{name} sings along, very softly.',
         },
         {
           icon: '😌',
-          label: '“Mmm mmm”',
-          line: '{name} hums along very softly, “Mmm mmm, mmm mmm.”',
+          label: 'Hum along',
+          line: '{name} hums along, slow and sleepy.',
         },
       ],
     },

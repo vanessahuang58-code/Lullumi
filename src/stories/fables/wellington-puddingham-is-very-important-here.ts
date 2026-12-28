@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dear Scruffton, come to supper! I’m VERY important here. —Wellington”',
-  '“Kitchen rules: guests by invitation only. Hello, {name}! —Mrs. M”',
-  '“Dear Wellington, yes please! What’s for pudding? —Scruffton”',
-  '“Star pie! Moon gravy! A custard as big as a pond!”',
-  '“Wellington, I’m at the back door. I smell gravy!”',
-  '“HONK! A dog in my custard! Who invited him?”',
-  'Plop! Out the window and into the parsley.',
-  '“Dear Pals, best supper ever! I can’t remember a thing!”',
-  '“Dear Scruffton, sorry. It wasn’t my supper to share.”',
-  '“Dear Wellington, sorry too. I just sat in the parsley.”',
-  '{name} helps write: “Dear Mrs. Marrowfat, may my friend come?”',
-  '“Yes! That’s how you invite a friend. Front door!”',
-  '“Two full dogs, fast asleep. Goodnight, {name}. —Mrs. M”',
+  '“Dear Scruffton, come and have supper where I live! I’m VERY important here. From your friend, Wellington.” (They’re both dogs.)',
+  'A sign in the kitchen: “You can’t come in here if I didn’t ask you! Hello, {name}! Please stir the custard. From Mrs. Marrowfat, the cook.”',
+  '“Dear Wellington, yes, please! I’m so hungry! What will we have to eat? From Scruffton.”',
+  '“Dear Scruffton, we’ll have pie, and gravy! And there’s a custard as big as a pond! From Wellington.”',
+  '“Wellington, I’m at the back door! I can smell the gravy! I’m coming in now! From Scruffton.”',
+  '“Dear {name}, HONK! There’s a dog IN my custard! Who asked him to come? I didn’t! From Mrs. Marrowfat.”',
+  'She’s a goose, and she’s so mad! Plop! She throws Scruffton out of the window. He lands in the garden, in the parsley.',
+  '“Dear friends, I had the best supper ever! I ate so much! From Scruffton.” (That’s a fib. He didn’t get any!)',
+  '“Dear Scruffton, I’m so sorry. I’m not important here. It wasn’t my supper, so I shouldn’t have asked you. From Wellington.”',
+  '“Dear Wellington, I’m sorry too. I told our friends a fib. I didn’t have any supper. I just sat in the garden. From Scruffton.”',
+  '{name} helps Wellington write this: “Dear Mrs. Marrowfat, may my friend come to supper, please? He’s sorry about the custard.”',
+  '“Dear Wellington, yes, he can! Thank you for asking me first. He can use the front door. From Mrs. Marrowfat.”',
+  '“Dear {name}, the dogs ate so much supper! Now they’re both asleep on the mat. Goodnight! From Mrs. Marrowfat.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

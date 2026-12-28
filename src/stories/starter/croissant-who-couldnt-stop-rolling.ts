@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Bonjour!” says {name}, stepping into a little bakery at the top of a hill in Paris.',
-  'Bijou the croissant is very fussy and very flaky. Bump! She rolls out the door!',
-  'Down the steps she rolls, and on goes a beret. A croissant in a beret!',
-  'Through the painters’ square, and on hops a paintbrush. Beret, paintbrush, croissant!',
-  'Now a poodle jumps on. “Carry me!” Poodle, paintbrush, beret, croissant!',
-  'Then a yellow balloon string wraps around. Balloon, poodle, paintbrush, beret, croissant!',
-  'A pigeon flaps on, pecking flakes. Pigeon, balloon, poodle, paintbrush, beret, croissant!',
-  'Here comes a long baguette! Baguette, pigeon, balloon, poodle, paintbrush, beret, croissant!',
-  'Faster and faster, all the way to the Eiffel Tower!',
-  'BUMP! Down they topple in a heap. “Oh dear,” sighs Bijou.',
-  '{name} sees a trail of flakes. Everyone followed it here!',
-  'So everyone has breakfast in the park, and Bijou is the guest of honor.',
+  '“Bonjour!” says {name}. That means hello in French. {name} is in a little bakery in Paris. It’s at the very top of a hill.',
+  'Bijou is a croissant. That’s a curly roll that drops crumbs all over. She’s in the window. Bump! She falls and rolls right out the door!',
+  'Down the steps she rolls! She rolls under a hat, and it lands on her head. It’s called a beret. A croissant in a beret!',
+  'She rolls past a painter who is painting a picture. A paintbrush sticks to her! Paintbrush, beret, croissant! Down, down the hill they go!',
+  'Here’s a poodle named Pompom. He doesn’t like to walk. “Carry me!” he says, and he jumps on. Poodle, paintbrush, beret, croissant!',
+  'A yellow balloon gets stuck on them too. Its string wraps around and around. Balloon, poodle, paintbrush, beret, croissant!',
+  'A pigeon wants to eat Bijou’s crumbs, so it hops on! Pigeon, balloon, poodle, paintbrush, beret, croissant!',
+  'A long loaf of bread falls out of a basket. It’s called a baguette. Baguette, pigeon, balloon, poodle, paintbrush, beret, croissant!',
+  'They roll faster and faster! They can’t stop! They roll all the way to the Eiffel Tower. It’s the tallest tower in Paris!',
+  'BUMP! They hit the bottom of the tower and fall down in a big pile. “Oh dear,” says Bijou. “Look at my mess. I drop crumbs everywhere I go.”',
+  'But {name} looks back. Bijou’s crumbs made a long line, all down the hill! Everyone followed the crumbs to get here. The painter, the baker and Pompom’s owner all come!',
+  '“We’re all here, so let’s have breakfast!” says {name}. They sit on the grass and eat together. And Bijou gets the best seat of all!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

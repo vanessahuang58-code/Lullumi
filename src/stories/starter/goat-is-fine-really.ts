@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Goat. Goat likes things neat. Goat is fine. Really.',
-  'Duck waddles over. “Goat! Why don’t you smile?”',
-  'Goat smiles. It is not a good smile. The grey cloud gets darker.',
-  'Pig says, “Jump in the mud!” Goat jumps. Goat is muddy now.',
-  'Bee says, “Dance!” Goat dances. It is a very small dance.',
-  '“Are you fine, Goat?” they all ask. “I AM FINE,” says Goat.',
-  'Goat is not fine. Goat is grumpy. That is a big cloud.',
-  '{name} does not say “smile.” {name} just sits down by Goat.',
-  '“It’s okay to be grumpy, Goat,” says {name}.',
-  'Goat is quiet. {name} is quiet. The cloud rains a little.',
-  'Then Goat says, “Banana?” They share it. Grumpily.',
-  'That is better. The cloud is small now. Goat is fine. Mostly.',
+  'This is Goat. There’s a little grey cloud over Goat’s head. Goat is grumpy today. But Goat says, “I’m fine.”',
+  'Duck sees Goat. “You look grumpy, Goat! Why don’t you smile?”',
+  'So Goat smiles. It’s not a real smile. The grey cloud gets darker.',
+  'Pig says, “Jump in the mud! It’s fun!” So Goat jumps. Now Goat is all muddy. Goat doesn’t like mud.',
+  'Bee says, “Dance, Goat!” So Goat dances. It’s a very small dance. It doesn’t help.',
+  '“Are you fine now, Goat?” they all ask. “I AM FINE,” says Goat. The cloud goes rumble!',
+  'Goat is not fine. Goat is very grumpy. When Goat gets more grumpy, the cloud gets bigger!',
+  '{name} doesn’t tell Goat to smile. {name} doesn’t tell Goat to dance. {name} just sits down next to Goat.',
+  '“It’s okay to be grumpy, Goat,” says {name}. “You don’t have to be fine.”',
+  'They just sit. Nobody talks. The cloud rains a little bit.',
+  'Then Goat says, “Do you want some banana?” They share it. That feels nice.',
+  'Now the cloud is very small. Goat is a little bit grumpy. And Goat is a little bit fine.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} carries Pipsalina the partridge to the hen house. “Hello! Sorry!”',
-  'Two grumpy roosters puff up. “No room! Shoo!” Bonk!',
-  '“They don’t like me,” says Pipsalina. Truffleton the pig says, “Mm.”',
-  '“Is it my spots? My suitcase? Sorry, sorry, sorry!”',
-  'The goose carries Truffleton to his bath. “WEEEEE!”',
-  '“A bath takes my MUD,” says Truffleton. “That’s my reason.”',
-  'Inside, the roosters fuss. “My perch!” “MY perch!” Bonk!',
-  '“Oh!” says Pipsalina. “They’re grumpy with each other too!”',
-  '{name} asks, “But why are they so grumpy?”',
-  '“Sorry, perch,” says Pipsalina. The perch wobbles! Its leg is short.',
-  '{name} tucks a corncob under the leg. The perch stays still.',
-  '“Fine,” says Ruckus. “You can stay.” “Middle spot,” says Rumpus.',
-  '“It wasn’t about me,” says Pipsalina. “Mm,” says Truffleton.',
-  'The roosters snore. Truffleton snores. Goodnight, {name}.',
+  '{name} carries Pipsalina to the hen house. She’s a small, round bird. “Hello! Sorry!” she says. She says sorry a lot!',
+  'Two grumpy roosters sit on the perch. That’s a long stick where birds sleep. “No room! Go away!” Bonk! They push her out.',
+  'Pipsalina is sad. “They don’t like me,” she says. Truffleton the pig sits in his mud. “Mm,” he says.',
+  '“Why don’t they like me? Is it my spots? Is it my suitcase? Sorry, sorry, sorry!”',
+  'Then the goose picks Truffleton up. It’s time for his bath. “WEEEEE!” he yells. He doesn’t like it at all!',
+  'Truffleton comes back. He’s all clean. “A bath takes away my MUD,” he says. “That’s why I yelled.”',
+  'Now the two roosters yell at each other. “It’s MY perch!” “No, it’s MINE!” Bonk! Bonk!',
+  '“Oh!” says Pipsalina. “They’re grumpy with each other too! So it’s not because of me!”',
+  '“But why are they so grumpy?” asks {name}. “Go and look,” says Truffleton.',
+  'Pipsalina hops up on the perch. “Sorry, perch,” she says. It wobbles! One of its legs is too short.',
+  '{name} puts a corncob under the short leg. Now the perch doesn’t wobble. And the roosters stop yelling!',
+  'They were grumpy because it wobbled! “You can stay,” says one rooster. “Sleep in the middle,” says the other. “It’s warm.”',
+  '“They weren’t mad at me,” Pipsalina tells Truffleton. “Mm,” he says. He’s back in his mud.',
+  'Now everyone is asleep. The roosters snore. Truffleton snores. Goodnight, Pipsalina. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

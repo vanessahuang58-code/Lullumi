@@ -40,12 +40,12 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Cosmo Bleatley is the coolest goat on Starfall Hill. When things go wrong, he sings, “Chew, chew, think it through!”',
+  'Cosmo Bleatley is the coolest goat on Starfall Hill. When things go wrong, he says, “Chew, chew, think it through!”',
   'Cosmo carries Grandma Nanny’s blueberry pie to the picnic. He stops to chew a dandelion, and the herd trots on.',
   'Plop! His sunglasses fall into the stream. He fishes them out, and now a frog sits on them. Chew, chew!',
   '{name} skips along beside Cosmo, the frog and the pie. The path winds through tall bracken. Rustle. Rustle. RUSTLE.',
   'Out steps Lupkin Grimsnout, a lanky wolf in a tiny hat. His boot squeaks. “That pie is coming home with ME!”',
-  'Cosmo just chews and sings, “Chew, chew, think it through.” Then {name} notices a dusty squeezebox on Lupkin’s back.',
+  'Cosmo just chews and says, “Chew, chew, think it through.” Then {name} notices a dusty squeezebox on Lupkin’s back.',
   'Cosmo says, “Play us a tune first? Pies love music.” Lupkin blinks. Nobody ever asks him to play!',
   'Wheeze… honk… oompah! It’s actually rather good. Cosmo does the hoof-shuffle, {name} claps, and the frog taps one tiny foot.',
   'Lupkin loves an audience. He plays louder and faster, stomping his squeaky boot, until the tune rolls down the valley.',
@@ -59,12 +59,12 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'This is Cosmo Bleatley, the coolest little goat on Starfall Hill. He wears sunglasses on his horns and never hurries. When things go wrong, he sings, “Chew, chew, think it through!”',
+  'This is Cosmo Bleatley, the coolest little goat on Starfall Hill. He wears sunglasses on his horns and never hurries. When things go wrong, he says, “Chew, chew, think it through!”',
   'Today Cosmo is carrying Grandma Nanny’s famous blueberry pie to the picnic. But he stops to chew a dandelion, very slowly, and the herd trots on without him.',
   'Plop! His sunglasses slide off his horns into Burble Stream. Cosmo fishes them out, and now a small green frog is sitting on them. “Chew, chew, think it through!”',
   '{name} skips along beside Cosmo, the frog and the pie. “Plenty of time,” says Cosmo. The path winds through tall, whispery bracken. Rustle. Rustle. RUSTLE.',
   'Out steps Lupkin Grimsnout, a lanky wolf in a bowler hat three sizes too small. His left boot squeaks. “That pie,” he growls, “is coming home with ME!”',
-  'The frog hides under Cosmo’s chin. But Cosmo just chews and sings, “Chew, chew, think it through.” Then {name} notices a dusty old squeezebox on Lupkin’s back.',
+  'The frog hides under Cosmo’s chin. But Cosmo just chews and says, “Chew, chew, think it through.” Then {name} notices a dusty old squeezebox on Lupkin’s back.',
   '“Mr. Grimsnout,” says Cosmo, cool as a cucumber, “a pie travels better with music. Would you play us a tune first?” Lupkin blinks. Nobody has ever asked him to play!',
   'He unbuckles the squeezebox. Wheeze… honk… oompah! It’s lumpy, bumpy and actually rather good. Cosmo does the hoof-shuffle, {name} claps along, and the frog taps one tiny foot.',
   'Lupkin loves an audience. He plays louder. He plays faster. He stomps his squeaky boot, squeak-oompah, squeak-oompah, until the tune rolls all the way down the valley.',
@@ -73,17 +73,17 @@ const step4: PageTexts = [
   'From the hilltop comes a grumble. “I’m a pie-pincher, not a piper! I got so busy showing off, I forgot what I came for.” His tiny hat pops off.',
   '“Your tune was good, though!” calls Cosmo. {name} has an idea: “Come and play at the picnic! Picnics need music, and musicians get pie.” Two hairy ears peek out.',
   'At the picnic, Lupkin plays, first from behind a bush, then from a rock, then right in the middle. Goats dance, sheepdogs dance, and Grandma Nanny dances with the frog.',
-  'Grandma Nanny gives Lupkin a big slice of pie on a proper plate. Cosmo pulls his sunglasses down, chews slowly and sings, “Chew, chew, think it through. It’s all good.”',
+  'Grandma Nanny gives Lupkin a big slice of pie on a proper plate. Cosmo pulls his sunglasses down, chews slowly and says, “Chew, chew, think it through. It’s all good.”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'This is Cosmo Bleatley, the coolest little goat on Starfall Hill. He wears round sunglasses on his horns and never, ever hurries. When things go wrong, he just sings, “Chew, chew, think it through!”',
+  'This is Cosmo Bleatley, the coolest little goat on Starfall Hill. He wears round sunglasses on his horns and never, ever hurries. When things go wrong, he just says, “Chew, chew, think it through!”',
   'Today Cosmo is carrying Grandma Nanny’s famous blueberry pie to the picnic under the daytime moon. But he stops to chew a dandelion clock, very slowly, and the herd trots on without him.',
   'Plop! His sunglasses slide off his horns into Burble Stream. Cosmo fishes them out with a stick, and now a small green frog is sitting on them, looking delighted. “Chew, chew, think it through!”',
   '{name} skips down the path and walks beside Cosmo, the frog and the pie. “Plenty of time,” says Cosmo. The path winds through tall, whispery bracken. Rustle. Rustle. RUSTLE.',
   'Out steps Lupkin Grimsnout, a long, lanky wolf in a bowler hat three sizes too small. His left boot squeaks. “That pie,” he growls, licking his lips, “is coming home with ME!”',
-  'The frog hides under Cosmo’s chin. {name} holds the pie tight. But Cosmo just chews and sings, “Chew, chew, think it through.” Then {name} spots a dusty squeezebox on Lupkin’s back.',
+  'The frog hides under Cosmo’s chin. {name} holds the pie tight. But Cosmo just chews and says, “Chew, chew, think it through.” Then {name} spots a dusty squeezebox on Lupkin’s back.',
   '“Mr. Grimsnout,” says Cosmo, cool as a cucumber, “a pie always travels better with music. Before you take it, would you play us a tune?” Lupkin blinks. Nobody has ever asked him to play!',
   'He unbuckles the squeezebox. Wheeze… honk… oompah! It’s lumpy, bumpy and actually rather good. Cosmo does the hoof-shuffle, {name} claps along, and the frog taps one tiny foot on the sunglasses.',
   'Lupkin loves an audience. He plays louder. He plays faster. He stomps his squeaky boot, squeak-oompah, squeak-oompah, until the whole tune bounces off the hills and down the valley.',
@@ -92,17 +92,17 @@ const step5: PageTexts = [
   'From the top of the hill comes a grumble. “I’m a pie-pincher, not a piper! I got so busy showing off that I forgot what I came for.” His tiny hat pops off in a huff.',
   '“Your tune was good, though!” calls Cosmo. {name} has an idea: “Come and play at the picnic! Picnics need music, and musicians get pie.” The bracken goes quiet. Then two hairy ears peek out.',
   'At the picnic, Lupkin plays, first from behind a bush, then from a rock, then right in the middle of everyone. Goats dance, sheepdogs dance, and Grandma Nanny dances with the frog.',
-  'Grandma Nanny gives Lupkin a big slice of pie on a proper plate. Cosmo pulls his sunglasses down, chews his own slice very slowly and sings, “Chew, chew, think it through. It’s all good.”',
+  'Grandma Nanny gives Lupkin a big slice of pie on a proper plate. Cosmo pulls his sunglasses down, chews his own slice very slowly and says, “Chew, chew, think it through. It’s all good.”',
 ];
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
-  'This is Cosmo Bleatley, the coolest little goat on Starfall Hill. He wears round sunglasses pushed up on his horns, he never, ever hurries, and when anything goes wrong he just chews and sings, “Chew, chew, think it through!”',
+  'This is Cosmo Bleatley, the coolest little goat on Starfall Hill. He wears round sunglasses pushed up on his horns, he never, ever hurries, and when anything goes wrong he just chews and says, “Chew, chew, think it through!”',
   'Today Cosmo is carrying Grandma Nanny’s famous blueberry pie to the picnic under the daytime moon. But he stops to chew a dandelion clock, very, very slowly, and the whole herd trots on without him. “Chew, chew, think it through.”',
   'Mishap number two: his sunglasses slide off his horns and, plop, into Burble Stream. Cosmo fishes them out with a stick, and now a small green frog is sitting on them, looking delighted. “Chew, chew, think it through!”',
   '{name} comes skipping down the path and walks beside Cosmo, the frog and the pie. “Plenty of time,” says Cosmo. The path winds through tall, whispery bracken. The bracken rustles. Then it rustles again, rather loudly.',
   'Out steps Lupkin Grimsnout, a long, lanky wolf in a bowler hat three sizes too small. His left boot squeaks, and on his back is a dusty old squeezebox. “That pie,” he growls, licking his lips, “is coming home with ME!”',
-  'The frog hides under Cosmo’s chin. {name} holds the pie dish tight. But Cosmo just chews, slowly, and sings, “Chew, chew, think it through.” Then {name} notices the squeezebox, all dusty, as if nobody has ever asked to hear it.',
+  'The frog hides under Cosmo’s chin. {name} holds the pie dish tight. But Cosmo just chews, slowly, and says, “Chew, chew, think it through.” Then {name} notices the squeezebox, all dusty, as if nobody has ever asked to hear it.',
   '“Mr. Grimsnout,” says Cosmo, cool as a cucumber, “a pie always travels better with music. Before you take it, would you play us one little tune?” Lupkin blinks. In his whole life, nobody has ever asked him to play!',
   'He unbuckles the squeezebox. Wheeze… honk… oompah! It is lumpy, bumpy and actually rather good. Cosmo does the hoof-shuffle, {name} claps along, and the frog taps one tiny foot on the sunglasses, keeping perfect time.',
   'Lupkin loves an audience. He plays louder. He plays faster. He stomps his squeaky boot, squeak-oompah, squeak-oompah, until the whole tune bounces off the hills and rolls all the way down the valley to the farm.',
@@ -111,7 +111,7 @@ const step6: PageTexts = [
   'From the very top of the hill comes a grumble. “I’m a pie-pincher, not a piper! I got so busy showing off that I forgot what I came for.” His tiny bowler hat pops off in a huff.',
   '“Your tune was good, though!” calls Cosmo. And {name} has an idea: “Why not come and play at the picnic? Picnics need music, and musicians get pie.” The bracken goes very quiet. Then two hairy ears peek out.',
   'At the picnic, Lupkin plays, first from behind a bush, then from a rock, then right in the middle of everyone. The goats dance. Mopsy and Ragamuff dance. Grandma Nanny dances with the frog. What a loud picnic!',
-  'And the pie? Grandma Nanny cuts a big slice for Lupkin and hands it over on a proper plate. Cosmo pulls his sunglasses down, chews his own slice very, very slowly and sings, “Chew, chew, think it through. It’s all good.”',
+  'And the pie? Grandma Nanny cuts a big slice for Lupkin and hands it over on a proper plate. Cosmo pulls his sunglasses down, chews his own slice very, very slowly and says, “Chew, chew, think it through. It’s all good.”',
 ];
 
 export default {

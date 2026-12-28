@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello? Down here! I’m Mibs, a little blue marble. I’m lost.',
-  'My jar of friends is on the last page. Please tilt the book!',
-  'Ding! Ding! I bounce off two spoons. “Pardon me!” Count: one, two!',
-  'Now tap the hole three times. Boing, boing, boing! Three, four, five!',
-  'I roll across a ruler bridge… toward a very big sleeping dog.',
-  '“Pardon me, Mr. Dog,” I say. Haystack wakes up. WAG! Boing! Six!',
-  'Whee! I land in a teacup. Round and round. So dizzy.',
-  'Shake the book gently, please. Hop! Hop! Seven, eight!',
-  'Oh no. I’m stuck in a slipper, far from my jar.',
-  '{name} lays a pencil down like a slide. Tilt slowly… nine!',
-  'CLINK! Ten! I’m home in my jar with all my friends!',
-  'Thank you, {name}. Clink means thank you in marble. Clink!',
+  'Hello! I’m down here! I’m Mibs. I’m a little blue marble, and I’m lost.',
+  'I want to go home. My home is a jar with all my friends in it. It’s on the last page. Please tilt the book, and I’ll roll there!',
+  'Here I go! Ding! Ding! I bump into two spoons and bounce. Let’s count my bounces: one, two!',
+  'Oops! I fell in a hole. Tap it three times to get me out. Tap, tap, tap! Boing, boing, boing! Three, four, five!',
+  'Now I roll over a ruler, like a bridge. Uh-oh. There’s a very big dog, and he’s asleep.',
+  '“Excuse me, Mr. Dog.” He wakes up and wags his tail. The tail hits me! Boing! Six!',
+  'Whee! I land in a teacup. I spin round and round. I’m so dizzy!',
+  'Please shake the book, but not too hard. Hop! I’m out of the cup. Hop! I’m over a sock. Seven, eight!',
+  'Oh no. I rolled into a slipper, and now I’m stuck. My jar is so far away.',
+  '{name} puts a pencil down, from the slipper to the jar. It’s like a slide! Now tilt slowly… Nine!',
+  'CLINK! Ten! I’m home! I’m in my jar with all my friends!',
+  'Thank you, {name}. When marbles want to say thank you, they say clink. Clink!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

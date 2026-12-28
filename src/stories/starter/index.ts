@@ -164,7 +164,6 @@ import greatSpaghettiEscape from './great-spaghetti-escape';
 import greatToothFairyMixUp from './great-tooth-fairy-mix-up';
 import greatUnicornRainbowRace from './great-unicorn-rainbow-race';
 import groceryStoreSpyGame from './grocery-store-spy-game';
-import grownUpsComeBack from './grown-ups-come-back';
 import grumpyMorningHair from './grumpy-morning-hair';
 import grumpySnowman from './grumpy-snowman';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
@@ -493,7 +492,6 @@ import whoElseFitsInTheTeacupBoat from './who-else-fits-in-the-teacup-boat';
 import whyDoWeSleep from './why-do-we-sleep';
 import whyIsTheSkyBlueAskTheBots from './why-is-the-sky-blue-ask-the-bots';
 import whyWhyWren from './why-why-wren';
-import wiggleYourWingsLittleMoth from './wiggle-your-wings-little-moth';
 import windWhoCollectedWhistles from './wind-who-collected-whistles';
 import wiseGoodLuckDumpling from './wise-good-luck-dumpling';
 import witchWhoSneezedSpells from './witch-who-sneezed-spells';
@@ -936,9 +934,7 @@ export const starterStories: readonly StarterStory[] = [
   stickerForListening,
   squeezeTheLemon,
   whenSomethingNewHappens,
-  grownUpsComeBack,
   bikeWithNoPedals,
-  wiggleYourWingsLittleMoth,
   danceOffAtTheDinoDisco,
   clapStompWiggleRocket,
   rubADubSubmarine,
