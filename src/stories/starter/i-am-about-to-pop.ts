@@ -159,17 +159,17 @@ export default {
   choices: [
     {
       afterPage: 6,
-      ask: 'What big, puffy thing should Big Boom think about, {name}: a cloud or a sheep?',
+      ask: 'What kind of big, puffy cloud should Big Boom think about, {name}: a fluffy one or a stormy one?',
       options: [
         {
           icon: '☁️',
-          label: 'A cloud',
-          line: 'A cloud! Good one, {name}. I’m a cloud. I’m a cloud. I’m a cloud.',
+          label: 'A fluffy cloud',
+          line: 'A fluffy cloud! Good one, {name}. I’m a cloud. Floof. I’m a cloud.',
         },
         {
-          icon: '🐑',
-          label: 'A sheep',
-          line: 'A sheep! Good one, {name}. I’m a sheep. Baa. I’m a sheep.',
+          icon: '⛈️',
+          label: 'A stormy cloud',
+          line: 'A stormy cloud! Good one, {name}. I’m a cloud. Rumble, rumble. I’m a cloud.',
         },
       ],
     },

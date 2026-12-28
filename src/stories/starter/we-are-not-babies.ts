@@ -159,29 +159,33 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'What should {name} give the carrots for an office: a muffin tin or an egg box?',
+      ask: 'What should {name} give the carrots for an office: a shoebox or a tea box?',
       options: [
         {
-          icon: '🧁',
-          label: 'A muffin tin',
-          line: '{name} gives them a muffin tin. One hole each!',
+          icon: '👟',
+          label: 'A shoebox',
+          line: '{name} gives them a shoebox with little walls inside. One space each!',
         },
-        { icon: '🥚', label: 'An egg box', line: '{name} gives them an egg box. One hole each!' },
+        {
+          icon: '🫖',
+          label: 'A tea box',
+          line: '{name} gives them an old tea box with little walls inside. One space each!',
+        },
       ],
     },
     {
       afterPage: 11,
-      ask: 'Which report should {name} read: The Bear Report or The Boat Report?',
+      ask: 'Which report should {name} read: The Moon Report or The Star Report?',
       options: [
         {
-          icon: '🐻',
-          label: 'The Bear Report',
-          line: '{name} picks The Bear Report. There is a bear on the front.',
+          icon: '🌙',
+          label: 'The Moon Report',
+          line: '{name} picks The Moon Report. There is a big gold moon on the front.',
         },
         {
-          icon: '⛵',
-          label: 'The Boat Report',
-          line: '{name} picks The Boat Report. There is a boat on the front.',
+          icon: '⭐',
+          label: 'The Star Report',
+          line: '{name} picks The Star Report. There are tiny gold stars on the front.',
         },
       ],
     },

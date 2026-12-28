@@ -159,17 +159,17 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: '{name}, which way should Tuck roll: past the squeaky gate or past the tall pine tree?',
+      ask: '{name}, which way should Tuck roll: past the tall pine trees or over the bumpy snow?',
       options: [
         {
-          icon: '🚪',
-          label: 'Past the squeaky gate',
-          line: 'Tuck rolls right under the squeaky gate. Squeeeak!',
+          icon: '❄️',
+          label: 'Over the bumpy snow',
+          line: 'Tuck rolls right over the bumpy snow. Bump, bump, bump!',
         },
         {
           icon: '🌲',
-          label: 'Past the tall pine tree',
-          line: 'Tuck rolls right past the tall pine tree. Swish!',
+          label: 'Past the pine trees',
+          line: 'Tuck rolls right past the tall pine trees. Swish!',
         },
       ],
     },
@@ -180,7 +180,7 @@ export default {
         {
           icon: '🧤',
           label: 'In a lost mitten',
-          line: 'Tuck finds a lost red mitten in the snow and wriggles inside.',
+          line: 'Tuck finds a lost brown mitten in the snow and wriggles inside.',
         },
         {
           icon: '🪵',

@@ -175,14 +175,18 @@ export default {
     },
     {
       afterPage: 13,
-      ask: 'Which green leaves should {name} save: the parsley or the mint?',
+      ask: 'What should {name} wash Margo with: a sponge or a brush?',
       options: [
         {
-          icon: '🌿',
-          label: 'The parsley',
-          line: '{name} picks up the parsley. It is very thirsty.',
+          icon: '🧽',
+          label: 'A sponge',
+          line: '{name} gets a soft, bubbly sponge. “That tickles!” says Margo.',
         },
-        { icon: '🍃', label: 'The mint', line: '{name} picks up the mint. It is very thirsty.' },
+        {
+          icon: '🫧',
+          label: 'A brush',
+          line: '{name} gets a soft, bubbly brush. “That tickles!” says Margo.',
+        },
       ],
     },
   ],
