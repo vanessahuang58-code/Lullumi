@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'But the Grabbler won’t get off! She sits there up high. “Now go get my kite! And go get me some pie!”',
   'Thurston works for her all day, till late in the night. No time for his clovers! This just isn’t right.',
   '{name} finds the stag. The poor stag’s sad today. “I need somewhere flat for my dancing,” he’ll say.',
-  '“Get off me now!” says Thurston. He’s so mad. The Grabbler stomps off at last, and he’s so glad!',
+  '“Get off me now!” says Thurston. He’s so mad. The Grabbler stomps off at last. Thurston’s so glad!',
   '{name} finds a big rock. Plinkety-plonk! The stag can dance here! Clinkety-clonk!',
   'Now Thurston is free, and the clovers all grow. One clover’s named {name}! He says, “Hello!”',
 ];

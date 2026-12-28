@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'Murgatroyd is a wombat. Peeksie is a ladybug. They climb a hill with {name}. “I’ll be lucky today!” says Murgatroyd.',
   'BONK! He looks at his big map, and he walks into a sign. “Bad luck!” “That’s not luck,” says Peeksie. “That’s a sign.”',
   'SPLOSH! “Bad luck again!” “That’s a puddle,” says Peeksie. “And you’re holding your map upside down.”',
-  'He sits on some thorns. “OW! Why is my luck so bad?” “You didn’t look!” she says.',
+  'He sits on some thorns. “OW! Why is my luck so bad?” “You didn’t look!” says Peeksie.',
   '“It’s all because of you!” he yells. “You’re my bad luck!” Peeksie looks so sad. Hmph.',
   '“I need a nap,” he says. He lies down by a deep, deep well. “Not THERE!” says Peeksie. Zzz.',
   'He rolls over in his sleep. Now he might fall in! Peeksie is too small to stop him. “{name}, help!”',

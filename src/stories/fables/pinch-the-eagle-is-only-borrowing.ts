@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'But Posy was there! She and {name} held out her apron, nice and tight. Boing! Boing! My babies were safe.',
   'I felt so small. Posy could have been mean to me. But she wasn’t. She gave my babies a bun.',
   '“I’m sorry,” I said. “I didn’t keep my promise. I took too much, and that made my nest fall.” “Come in and have some tea,” said Posy.',
-  '{name} made a list, and I gave everything back. The blanket was first. I even baked a new pie for Posy!',
+  '{name} made a list, and I gave everything back. I even baked a new pie for Posy!',
   'Now I really am good to everyone! You can ask the fox. You can ask {name}. I still have one roller skate. Is it yours?',
 ];
 

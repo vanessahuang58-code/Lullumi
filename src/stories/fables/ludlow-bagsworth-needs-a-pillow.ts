@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '{name}, shake this book, so the lamb falls out! You didn’t shake it, did you? Hmph!',
   'Winsome looks out of the window. “I like it in here!” she says. “I don’t want to be your pillow!”',
   'Yaaawn! {name} looks at me. “Ludlow, are you mean, or are you just very, very tired?” I’m just tired.',
-  'Here comes Madam Shushworth. “You can have a library card, Ludlow,” she says. “But no running after lambs! And you have to whisper.”',
+  'Here comes Madam Shushworth. “Here’s a library card for books, Ludlow,” she says. “But no running after lambs! And you have to whisper.”',
   'She shows Winsome how to sing softly. La-la-la. It’s so nice and quiet now. My eyes start to close.',
   'Now I’m asleep at last! But I snore. SNORRRK! “SHHHH!” says Madam Shushworth. Close the book softly, {name}. Goodnight.',
 ];

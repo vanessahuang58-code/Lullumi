@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Then {name} looks up. There are birds in the dark sky. They’re gulls. They fly around and around. What do they want?',
   'Skerrick is the first gull. “They’ll get so mad that they’ll all swim away,” he whispers. “Then Hush Hollow will be MINE!”',
   '“We have to tell them!” says Minnet. “But they never listen to me.” “Then don’t tell them,” says {name}. “Show them!”',
-  'So they hold a lantern up very high. It lights up the sky. Now everyone can see the gulls! “Oops,” says one gull.',
+  'The lantern shines up high. It lights up the sky. Now everyone can see the gulls! “Oops,” says one gull.',
   '“If we keep on yelling, the gulls will get our bed,” says Bertrand. “Oh dear,” sings Gorbel. This time, he sings it softly.',
   'Bertrand blows one slow bubble. It looks like a little moon. Gorbel sings a soft song. It sounds so nice! Nobody is mad now.',
   '“We’re sorry, Minnet,” they say. “We should have listened.” Skerrick looks sad. “Can the gulls sleep here too?” asks {name}.',

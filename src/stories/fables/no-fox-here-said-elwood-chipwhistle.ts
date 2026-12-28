@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Here’s a note for him from Saffy the fox. “HELP! Some geese want to brush my tail. Please hide me! From Saffy.”',
   'There’s a sign on a tree. “We’ll brush your tail tonight! We want to brush Saffy the most. Honk!”',
   'Elwood writes back to her. “You can hide in my shed. I won’t tell anyone that you’re here.”',
-  'Saffy hides. She sends a note. “I’M IN THE SHED. IT’S DARK. A MOTH IS LOOKING AT ME.”',
+  'Saffy hides. She sends a note. “I’M IN THE SHED. IT’S SPOOKY. A MOTH IS LOOKING AT ME.”',
   'Here come the geese with their brushes. They have a note too. “Did you see a fox with a messy tail? Honk!”',
   'So Elwood makes a sign. It says “NO FOX HERE.” But he always puts an arrow on. Oops! It points right at the shed! →',
   'The geese read the words. “No fox,” they say, and they go away. Phew! But {name} sees the arrow.',
