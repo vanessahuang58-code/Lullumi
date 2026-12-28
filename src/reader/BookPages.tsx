@@ -121,7 +121,7 @@ export function BookPages({
     );
   }
   if (beside) {
-    const half = [styles.side, styles.besideSide, { maxWidth: paintingWidth() }];
+    const half = [styles.side, styles.besideSide, { maxWidth: paintingWidth([], leastBeside) }];
     return (
       <View style={[styles.sides, styles.beside]}>
         <View style={half}>{paintings[0]}</View>
@@ -143,20 +143,23 @@ export function BookPages({
 
 /** The space above and below a painting that the page's edges and the buttons take. */
 const aroundPainting = 190;
-/** How many letters fit in a line under a painting: beside another page, and in a picture book. */
+/** How many letters fit in a line under a painting that shares the screen with another page's. */
 const lettersInLine = 42;
+/** The same in a picture book, whose words are as wide as the page. */
 const lettersInWideLine = 64;
 const lineHeight = 34;
-/** However low the window, a painting is this wide, and the words under it get this much. */
+/** However low the window, a painting is at least this wide. */
 const leastPainting = 300;
+/** Words get a column at least this wide, when the screen has it: beside a painting, and under one. */
+const leastBeside = 360;
 const leastSide = 480;
 /** Above each paragraph under a painting. */
 const gap = 16;
 
 /**
- * How wide a painting gets, at `least` if the window is very low. It is square, so on a low window it leaves room for
- * the words under it, those of the page with the most; leave them out when they
- * are beside it. The iPhone and iPad app's screens are tall enough.
+ * How wide a painting gets, or the column that holds it: at least `least`. The
+ * painting is square, so on a low window it leaves room for `wordsUnder`, those
+ * of the page with the most. The iPhone and iPad app's screens are tall enough.
  */
 function paintingWidth(
   wordsUnder: readonly WordsOnPage[] = [],
