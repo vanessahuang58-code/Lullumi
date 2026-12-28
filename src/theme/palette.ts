@@ -197,6 +197,12 @@ export const storybook = {
   goldGlow: 'rgba(255, 205, 110, 0.6)',
 } as const;
 
+/** The games' line of icy blue and purple light around a card. */
+export const icyLine = {
+  borderColor: 'rgba(170, 190, 255, 0.85)',
+  boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+} as const;
+
 /** Body text: Nunito, rounded and easy for early readers. */
 export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**

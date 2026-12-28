@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Heading, Stack } from '@reactive/silk-native';
+import { Heading, Inline, Stack } from '@reactive/silk-native';
 import { useRef, useState } from 'react';
 
 import { finishReading } from '@/goals/goals';
@@ -13,6 +13,7 @@ import { storyPages, storyVersion, withName } from '@/stories/starter/reading';
 import { earnedBy, getStickers, type Earned } from '@/stickers/stickers';
 import { Choices } from '@/ui/Choices';
 import { PageTitle } from '@/ui/PageTitle';
+import { ReadToMe } from '@/ui/ReadToMe';
 
 import { LearnDone } from './LearnDone';
 import { LearnPage } from './LearnPage';
@@ -28,7 +29,9 @@ type Place =
   | { readonly at: 'levels' }
   | { readonly at: 'page'; readonly level: LevelId; readonly page: number }
   | { readonly at: 'quiz'; readonly level: LevelId }
-  | { readonly at: 'done'; readonly level: LevelId; readonly earned: Earned };
+  | { readonly at: 'done'; readonly level: LevelId; readonly earned: Earned | undefined };
+
+const ask = 'How do you want to learn?';
 
 const waitText = { normal: 'Normal', longer: 'Longer' } as const;
 
@@ -54,15 +57,24 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
     },
   );
   const fresh = newWords(pages, name);
+  // A very short or easy book may have no new words to quiz.
+  const offers = (level: LevelId) => level !== 'quiz' || fresh.length > 0;
+  /** The page a level goes on from. The book may have fewer pages than it had then. */
+  const pageOf = (level: LevelId) => {
+    const page = learning.placeIn(story.id, level);
+    return page < pages.length ? page : 0;
+  };
 
   const showLevels = () => setPlace({ at: 'levels' });
   function start(level: LevelId) {
     if (level === 'few' || level === 'hard') void ears.wake();
     aloudPages.current = 0;
-    const page = learning.placeIn(story.id, level);
-    setPlace({ at: 'page', level, page: page < pages.length ? page : 0 });
+    setPlace({ at: 'page', level, page: pageOf(level) });
   }
   function finish(level: LevelId) {
+    // The levels of one book are one book read.
+    const isNew = !learnLevels.some(({ id }) => learning.isDone(story.id, id));
+    if (isNew) void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishLevel, { book: story.id, level });
     const reading = {
       story: story.id,
@@ -70,9 +82,11 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
       aloudPages: aloudPages.current,
       canHear: true,
     };
-    void ctrl.fetch(finishReading, reading);
-    void ctrl.fetch(countBookRead);
-    setPlace({ at: 'done', level, earned: earnedBy(reading, reads) });
+    const earned = earnedBy(reading, reads);
+    // Reading out loud always earns, as it does with a book read again.
+    const counts = isNew || earned === 'aloud';
+    if (counts) void ctrl.fetch(finishReading, reading);
+    setPlace({ at: 'done', level, earned: counts ? earned : undefined });
   }
   /** The page is done, and whether the child said all of it out loud. */
   function turn(level: LevelId, page: number, saidIt: boolean) {
@@ -120,7 +134,9 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
         <LearnDone
           earned={place.earned}
           name={name}
-          level={place.level}
+          next={learnLevels
+            .slice(learnLevels.findIndex(({ id }) => id === place.level) + 1)
+            .find(({ id }) => offers(id))}
           onLevel={start}
           onLevels={showLevels}
         />
@@ -131,9 +147,12 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
           <PageTitle back="/learn" backLabel="Pick another book">
             {story.title}
           </PageTitle>
-          <Heading level="2" size="md">
-            How do you want to learn?
-          </Heading>
+          <Inline gap="3" align="center" wrap="nowrap">
+            <Heading level="2" size="md" style={{ flexShrink: 1 }}>
+              {ask}
+            </Heading>
+            <ReadToMe size="small" text={ask} />
+          </Inline>
           <Stack gap="3">
             {learnLevels.map((level, at) => (
               <LevelCard
@@ -141,9 +160,8 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
                 level={level}
                 number={at + 1}
                 done={learning.isDone(story.id, level.id)}
-                // A very short or easy book may have no new words to quiz.
-                disabled={level.id === 'quiz' && fresh.length === 0}
-                page={learning.placeIn(story.id, level.id)}
+                disabled={!offers(level.id)}
+                page={pageOf(level.id)}
                 pages={pages.length}
                 onPress={() => start(level.id)}
               />

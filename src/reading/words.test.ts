@@ -59,6 +59,7 @@ describe('soundParts', () => {
     ['queue', ['queue']],
     ['someone', ['some', 'one']],
     ['sometimes', ['some', 'times']],
+    ['somersault', ['so', 'mer', 'sault']],
   ])('splits %s', (word, parts) => {
     expect(soundParts(word)).toEqual(parts);
   });

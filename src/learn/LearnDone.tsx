@@ -12,24 +12,25 @@ import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 
-import { learnLevels, type LevelId } from './levels';
+import type { LearnLevel, LevelId } from './levels';
 
 /** The end of a level: a cheer, the stickers it earned, and what to try next. */
 export function LearnDone({
   earned,
   name,
-  level,
+  next,
   onLevel,
   onLevels,
 }: {
-  readonly earned: Earned;
+  /** Nothing for one more level of the same book, unless it was read out loud. */
+  readonly earned: Earned | undefined;
   readonly name: string;
-  readonly level: LevelId;
+  /** The level to try after this one; none after the last. */
+  readonly next: LearnLevel | undefined;
   readonly onLevel: (level: LevelId) => void;
   readonly onLevels: () => void;
 }) {
   const words = stickerWords.en;
-  const next = learnLevels[learnLevels.findIndex(({ id }) => id === level) + 1];
   return (
     <Stack gap="4">
       <PageTitle back="/learn" backLabel="Pick another book">
@@ -42,13 +43,15 @@ export function LearnDone({
       />
       <GlowFrame>
         <Stack gap="5" align="center">
-          <Inline gap="3" align="center" justify="center" wrap="nowrap">
-            <Text role="headingSm" style={styles.earned}>
-              {words.earned[earned]}
-            </Text>
-            <ReadToMe size="small" text={words.earned[earned]} />
-          </Inline>
-          {earned === 'tryAloud' ? null : (
+          {earned ? (
+            <Inline gap="3" align="center" justify="center" wrap="nowrap">
+              <Text role="headingSm" style={styles.earned}>
+                {words.earned[earned]}
+              </Text>
+              <ReadToMe size="small" text={words.earned[earned]} />
+            </Inline>
+          ) : null}
+          {earned === undefined || earned === 'tryAloud' ? null : (
             <Inline justify="center">
               <SparkLink href="/stickers">{words.open}</SparkLink>
             </Inline>

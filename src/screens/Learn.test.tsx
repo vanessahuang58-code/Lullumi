@@ -88,6 +88,21 @@ describe('Learn', () => {
       await press(/Skip for now/);
     expect(screen.getByText(/You finished a book, so you get a sticker/)).toBeTruthy();
     expect(loadSaved<{ stickers: unknown[] }>('stickers')?.stickers).toHaveLength(1);
+
+    // One more level of the same book is not one more book.
+    await press(/All levels/);
+    await press(/^Level 4/);
+    for (let turns = 0; turns < 40 && !screen.queryByText(/You did it/); turns++)
+      await press(/Skip for now/);
+    expect(screen.queryByText(/so you get/)).toBeNull();
+    expect(loadSaved<{ stickers: unknown[] }>('stickers')?.stickers).toHaveLength(1);
+
+    // Reading it out loud still wins two.
+    await press(/All levels/);
+    await press(/^Level 4/);
+    for (let turns = 0; turns < 80 && !screen.queryByText(/You did it/); turns++)
+      await press(/We read it!|→/);
+    expect(screen.getByText(/you get two stickers/)).toBeTruthy();
   });
 
   it('teaches new words, quizzes them, and ends with the sticker book', async () => {
