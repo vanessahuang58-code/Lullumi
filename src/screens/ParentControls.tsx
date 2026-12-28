@@ -8,6 +8,8 @@ import childIcon from '@/assets/dashboard/child-night.svg';
 import games from '@/assets/dashboard/galaxies/games.webp';
 import make from '@/assets/dashboard/galaxies/make.webp';
 import night from '@/assets/dashboard/galaxies/night.webp';
+import lookOne from '@/assets/dashboard/look-1.webp';
+import lookTwo from '@/assets/dashboard/look-2.webp';
 import moonIcon from '@/assets/dashboard/moon-night.svg';
 import shieldIcon from '@/assets/dashboard/shield-night.svg';
 import { getReaderSettings } from '@/reader/settings';
@@ -113,10 +115,79 @@ function Group({ title, children }: { readonly title: string; readonly children:
   );
 }
 
-function ChildPreferences({ name }: { readonly name: string }) {
+const looks = [
+  { name: '1 page', about: 'One picture, with its words under it.', phone: '' },
+  {
+    name: '2 pages',
+    about: 'Two pages side by side, each with its own picture.',
+    phone: ' On a phone, one sits under the other.',
+  },
+  {
+    name: 'More words',
+    about: 'The words of two pages, with one picture.',
+    phone: ' On a phone, the words sit under it.',
+  },
+] as const;
+
+/** A small open book showing the look that is picked, with a real page of ours in it. */
+function LookPreview({ look, name }: { readonly look: number; readonly name: string }) {
+  const wide = useWide();
+  const first =
+    'I am a bagel. I have a hole in my middle. I keep all my plans in there. I have a lot of plans!';
+  const second = `Every Sunday, ${name} sits down for breakfast. And I tell everyone what to do. We do it my way!`;
+  const words = (text: string) => <Text style={styles.tinyWords}>{text}</Text>;
+  const page = (picture: ImageSource | number, text: string) => (
+    <View style={styles.leaf}>
+      <Image source={picture} style={styles.painting} />
+      {words(text)}
+    </View>
+  );
+  return (
+    <View style={styles.preview} accessibilityLiveRegion="polite">
+      <View aria-hidden style={styles.stage}>
+        <View style={[styles.book, look === 0 && styles.bookOfOne]}>
+          {look === 2 ? (
+            <>
+              <View style={[styles.leaf, styles.allWords]}>
+                {words(first)}
+                {words(second)}
+              </View>
+              <View style={styles.leaf}>
+                <Image source={lookOne} style={styles.painting} />
+              </View>
+            </>
+          ) : (
+            <>
+              {page(lookOne, first)}
+              {look === 1 ? page(lookTwo, second) : null}
+            </>
+          )}
+          {look === 0 ? null : <View style={styles.spine} />}
+        </View>
+      </View>
+      <View style={styles.caption}>
+        <Text style={styles.label}>{looks[look]!.name}</Text>
+        <Text style={styles.help}>
+          {looks[look]!.about}
+          {wide ? null : looks[look]!.phone}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+function ChildPreferences({
+  name,
+  look,
+  onLook,
+}: {
+  readonly name: string;
+  readonly look: number;
+  readonly onLook: (look: number) => void;
+}) {
+  const wide = useWide();
   const [autopilot, setAutopilot] = useState(true);
   const [wait, setWait] = useState(true);
-  const [look, setLook] = useState(0);
   const [grade, setGrade] = useState(2);
   return (
     <>
@@ -148,10 +219,11 @@ function ChildPreferences({ name }: { readonly name: string }) {
         <Row label="How books look" under>
           <Pick
             label="How books look"
-            options={['1 page', '2 pages', 'More words']}
+            options={looks.map((each) => each.name)}
             value={look}
-            onChange={setLook}
+            onChange={onLook}
           />
+          {wide ? null : <LookPreview look={look} name={name} />}
         </Row>
         <Row label="Page wait" help="5 seconds before a page can turn.">
           <Switch accessibilityLabel="Page wait" checked={wait} onCheckedChange={setWait} />
@@ -284,6 +356,7 @@ function Galaxy({ section, size }: { readonly section: Section; readonly size: n
 export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
   const [open, setOpen] = useState<Section['id']>();
+  const [look, setLook] = useState(0);
   const wide = useWide();
   const section = sections.find(({ id }) => id === open);
 
@@ -341,13 +414,16 @@ export function ParentControls() {
         <Text style={styles.backWords}>‹ Parent controls</Text>
       </Pressable>
       <View style={wide ? styles.beside : styles.stacked}>
-        {tabs}
+        <View style={wide && styles.aside}>
+          {tabs}
+          {wide && section.id === 'child' ? <LookPreview look={look} name={name} /> : null}
+        </View>
         <View style={[styles.sheet, wide && styles.words]}>
           <Text accessibilityRole="header" style={[styles.title, !wide && styles.titleSmall]}>
             {section.title}
           </Text>
           {section.id === 'child' ? (
-            <ChildPreferences name={name} />
+            <ChildPreferences name={name} look={look} onLook={setLook} />
           ) : section.id === 'night' ? (
             <NightSettings name={name} />
           ) : (
@@ -414,8 +490,41 @@ const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start', paddingVertical: 10 },
   backWords: { fontSize: 17, lineHeight: 24, fontWeight: 600, color: onSky },
   beside: { flexDirection: 'row', gap: 40, alignItems: 'flex-start' },
+  aside: { width: 296, gap: 20 },
+  preview: {
+    width: '100%',
+    gap: 14,
+    padding: 16,
+    borderRadius: 26,
+    borderWidth: 1,
+    borderColor: line,
+    backgroundColor: glass,
+  },
+  // The same height for all three, so nothing below moves when the choice changes.
+  stage: { height: 196, alignItems: 'center', justifyContent: 'center' },
+  caption: { minHeight: 71 },
+  book: {
+    flexDirection: 'row',
+    width: '100%',
+    maxWidth: 262,
+    borderRadius: 10,
+    backgroundColor: '#f7ecd6',
+    boxShadow: '0 10px 28px rgba(8, 6, 32, 0.55), 0 0 26px rgba(150, 138, 255, 0.28)',
+  },
+  bookOfOne: { width: 142 },
+  leaf: { flex: 1, gap: 6, padding: 9 },
+  allWords: { gap: 8, justifyContent: 'center' },
+  painting: { width: '100%', aspectRatio: 1, borderRadius: 6 },
+  tinyWords: { fontSize: 8, lineHeight: 11, color: '#3b2f55' },
+  spine: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: '50%',
+    width: 1,
+    backgroundColor: 'rgba(80, 60, 110, 0.28)',
+  },
   rail: {
-    width: 296,
     gap: 6,
     padding: 8,
     borderRadius: 30,
