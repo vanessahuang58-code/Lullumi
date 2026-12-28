@@ -19,7 +19,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Farmer Gordy never waits for anything. He ate all of his winter food in one week! {name} watches with his dogs, Skerry and Spud.',
+  'Farmer Gordy never waits for anything. He ate all of his winter food in one week! {name} watches with the farm dogs, Skerry and Spud.',
   'Then it snows and snows. Now Gordy can’t go out to get food. Rumble! Here comes Mrs Kettlewell. She has food on her sled.',
   '“I’ll give you a pie for your hens,” she says. Gordy gives her the hens! Gobble! The dogs feel worried. They sing, “Wibbly-wee! One, two, three.”',
   'The next day, he’s hungry again. So he gives her the goats for a cake. Gobble! The dogs feel more worried. “Wibbly-wee! One, two, three.”',

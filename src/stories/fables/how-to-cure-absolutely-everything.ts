@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Step four: mix some water from a pond with jam and pink soda. Call it Wonder Gloop! Say that it fixes everything.',
   'Step five: look smart. Don’t measure people’s feet! Oops! He can’t stop. He loves to measure feet.',
   'Mayor Puddlesworth is a hippo, and she has a cold. She drinks the Gloop. “I feel better!” she says. AH-CHOO! No, she doesn’t.',
-  '{name} looks at his boots. Flip-flap! “If Gloop fixes everything, why don’t you fix your boots with it?”',
+  '{name} points at the doctor’s boots. Flip-flap! “If Gloop fixes everything, why don’t you fix your boots with it?”',
   'The mayor thinks about that. She puts pepper in the Gloop. This pepper makes you sneeze for a week! “You drink it, Doctor!”',
   'Lysander looks at the cup. Gulp! He knows the Gloop won’t help him. There’s no step in his book for this.',
   '“I’m not a doctor!” he says. “I just make shoes. And it’s only jam!” “You tricked us!” says the mayor.',

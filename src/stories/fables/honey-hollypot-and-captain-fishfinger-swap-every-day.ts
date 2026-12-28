@@ -25,7 +25,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s bedtime. “Dad, can we have pancakes every day?” asks {name}. “Hmm,” says Dad. “Let’s play a game and find out.”',
-  'They pretend! The bed is a hill with bees. {name} is Honey Hollypot, and she sells honey. Bzzz!',
+  'They pretend! The bed is a hill with bees. {name} is a honey seller named Honey Hollypot. Bzzz!',
   'Dad is Captain Fishfinger. His boat is a laundry basket! He sells fish fingers. “Ahoy!”',
   'Click! Dad turns the lamp on. It’s Monday! They swap honey for fish fingers. “Yum!” they both say.',
   'Click! Now it’s Tuesday. They swap again. “Mmm. That’s still good.”',
@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'Click! Now it’s Thursday. They swap a big bucket of honey for a whole boat full of fish fingers!',
   'Click! Now it’s Friday. “I don’t want any more fish fingers,” says Hollypot. “I don’t want any more honey,” says the Captain.',
   '“KAAAW!” Dad makes a noise like a seagull. Then something moves under the blanket. What is it?',
-  'It’s Bosun the dog! {name} puts two socks on his nose. Now he looks like a walrus! “It’s the Wise Old Walrus!”',
+  'It’s Bosun the dog! {name} puts two socks on Bosun’s nose. Now he looks like a walrus! “It’s the Wise Old Walrus!”',
   '“I know why you’re bored,” says the Walrus. (It’s really Dad, in a funny voice.) “You swap every day!”',
   '“Only swap on Saturdays,” says the Walrus. “Then you have to wait for it. And it will taste good again!”',
   'Click, click, click! They wait and wait. Now it’s Saturday! SWAP! “YUM!” It’s so good again!',
