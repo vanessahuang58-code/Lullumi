@@ -852,7 +852,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sleepy',
     blurb:
       'Every night the flowers in the Lullaby Garden sing the world to sleep. But tonight the wind has blown their song away, and glowing notes are scattered everywhere, from the brook to the owl’s tree.',
-    pages: 12,
+    pages: 14,
     load: () => import('./starter/lullaby-garden'),
   },
   {
@@ -922,7 +922,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'magic',
     blurb:
       'Behind a little green door in an old wall, you find a greenhouse full of flowers made of glass. Grandpa Fern the mole says they used to sparkle and sing, but now they’re dull and silent.',
-    pages: 12,
+    pages: 14,
     load: () => import('./starter/glass-flower-garden'),
   },
   {
@@ -1092,7 +1092,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'feelings',
     blurb:
       'A new bunny called Clover moves into the burrow on the hill. She has one floppy ear and speaks different words, and the other bunnies whisper but don’t ask her to play.',
-    pages: 12,
+    pages: 14,
     load: () => import('./starter/new-bunny-at-the-burrow'),
   },
   {
