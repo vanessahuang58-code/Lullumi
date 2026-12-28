@@ -64,18 +64,24 @@ function Everything({ account }: { readonly account: Account }) {
       <View style={styles.top}>
         <View style={styles.group}>
           <MyBubble account={account} />
-          <StickerMeter />
+          {wide && <StickerMeter />}
         </View>
         {wide && <PlaceTabs wide />}
         <View style={styles.group}>
-          <Stars />
+          {wide && <Stars />}
           <MusicButton />
           <SettingsButton />
         </View>
+        {!wide && (
+          <View style={[styles.group, styles.secondRow]}>
+            <StickerMeter />
+            <Stars />
+          </View>
+        )}
       </View>
       <PrizeShelf />
       <View style={styles.middle}>
-        <Lumiverse fill bare galaxy={<SwirlingGalaxy />} />
+        <Lumiverse fill bare galaxy={<GreatSwirl />} />
       </View>
       <View style={styles.bottom}>
         <UpNext />
@@ -83,6 +89,15 @@ function Everything({ account }: { readonly account: Account }) {
       </View>
       {!wide && <PlaceTabs wide={false} />}
     </ScrollView>
+  );
+}
+
+/** The galaxy, so large that its arms reach out behind the planets. */
+function GreatSwirl() {
+  return (
+    <View style={styles.swirl}>
+      <SwirlingGalaxy />
+    </View>
   );
 }
 
@@ -107,11 +122,12 @@ function Stars() {
 }
 
 function UpNext() {
+  const wide = useWide();
   const { next } = useNextStory();
   const title = next ? next.title : 'You read them all!';
   const line = next ? 'Up next' : 'Pick a book from the library';
   return (
-    <View style={[styles.pill, styles.upNext]}>
+    <View style={[styles.pill, styles.upNext, wide && styles.wideUpNext]}>
       <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
       <Link href={next ? { pathname: '/read', params: { book: next.story } } : '/library'} asChild>
         <Pressable accessibilityRole="link" style={styles.upNextWords}>
@@ -131,9 +147,10 @@ function UpNext() {
 }
 
 function Progress() {
+  const wide = useWide();
   const { done, of } = useNextStory();
   return (
-    <View style={[styles.pill, styles.progress]}>
+    <View style={[styles.pill, styles.progress, wide && styles.wideProgress]}>
       <View style={styles.progressWords}>
         <Text style={styles.big}>The Lumiverse</Text>
         <Text style={styles.big}>{`${done} of ${of}`}</Text>
@@ -161,6 +178,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   group: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
+  secondRow: { width: '100%', justifyContent: 'space-between' },
+  // The planets' middle is 60% of the galaxy's width, so this is a little wider than all of it.
+  swirl: { position: 'absolute', top: 0, bottom: 0, left: '-45%', right: '-45%' },
   middle: { flexGrow: 1, minHeight: 300 },
   bottom: {
     flexDirection: 'row',
@@ -180,12 +200,13 @@ const styles = StyleSheet.create({
   },
   upNext: {
     flexBasis: 300,
-    maxWidth: 520,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
     padding: 12,
   },
+  wideUpNext: { maxWidth: 520 },
+  wideProgress: { maxWidth: 360 },
   upNextWords: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52 },
   words: { flex: 1 },
   small: { ...words, fontSize: 14, lineHeight: 18, opacity: 0.85 },
@@ -193,7 +214,6 @@ const styles = StyleSheet.create({
   arrow: { ...words, fontSize: 38, lineHeight: 42, paddingRight: 10 },
   progress: {
     flexBasis: 260,
-    maxWidth: 360,
     justifyContent: 'center',
     gap: 10,
     paddingVertical: 14,

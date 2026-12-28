@@ -16,7 +16,6 @@ import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
-import { LibraryButton } from '@/ui/LibraryButton';
 import { BandPage } from '@/ui/Page';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
@@ -65,7 +64,6 @@ function FrontPage() {
               <SparkLink soft href="/make">
                 ✨ Make my own story
               </SparkLink>
-              <LibraryButton soft />
             </Inline>
             <HomeCovers />
           </View>

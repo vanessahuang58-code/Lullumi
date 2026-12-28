@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { brand, playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { LightsUp } from '@/ui/LightsUp';
+import { fluid } from '@/ui/wide';
 
 import { dashboard, places } from './places';
 
@@ -63,7 +64,8 @@ const styles = StyleSheet.create({
   phoneRow: { borderRadius: 26, width: '100%', maxWidth: 560, alignSelf: 'center' },
   share: { flexGrow: 1, flexBasis: 0 },
   tab: { alignItems: 'center', justifyContent: 'center', gap: 3, borderRadius: 999 },
-  wideTab: { height: 72, minWidth: 92, paddingHorizontal: 12 },
+  // Seven of them fit beside the bubble and the stars from the narrowest laptop up.
+  wideTab: { height: 72, minWidth: fluid(76, 6.4, 92), paddingHorizontal: fluid(5, 0.8, 12) },
   phoneTab: { height: 58, borderRadius: 21 },
   here: {
     backgroundImage: brand.spark,
@@ -72,5 +74,5 @@ const styles = StyleSheet.create({
   wideIcon: { width: 32, height: 32 },
   phoneIcon: { width: 26, height: 26 },
   name: { fontFamily: playful, fontSize: 12, lineHeight: 15, color: brand.moonlight },
-  wideName: { fontSize: 16, lineHeight: 20 },
+  wideName: { fontSize: fluid(13.5, 1.1, 16), lineHeight: 20 },
 });
