@@ -73,6 +73,13 @@ describe('the Story mixer', () => {
     }
   });
 
+  it('keeps a thing’s color where the plot makes it grow, and leaves its size to the plot', () => {
+    const spark = { premise: 'giant-thing', kind: 'silly' as const, text: '' };
+    const { story } = make({ idea: 'a tiny red kite', spark, seed: 4 });
+    const text = story.text['4-5'].simple.join(' ');
+    expect(text).toContain('a red kite on the path');
+  });
+
   it('makes a ten-page book with two questions when no length is picked', () => {
     for (const kind of storyKinds) {
       const { story } = make({ kind, seed: 3 });

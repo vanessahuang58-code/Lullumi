@@ -321,7 +321,14 @@ export function isFriendlyName(given: string): boolean {
 }
 
 /** Lists of things a child may say the look of: "a tiny red bus". A friend's look is read apart. */
-const ownsLook: ReadonlySet<DeckName> = new Set(['objects', 'play', 'travel', 'music'] as const);
+const decksWithLooks: ReadonlySet<DeckName> = new Set([
+  'objects',
+  'play',
+  'travel',
+  'music',
+  'foods',
+  'plants',
+] as const);
 
 /**
  * What a child's idea asks for. Blocked words are dropped first. Then the
@@ -332,7 +339,12 @@ const ownsLook: ReadonlySet<DeckName> = new Set(['objects', 'play', 'travel', 'm
 export function readIdea(text: string, dictionary: Dictionary): Idea {
   const { text: clean, removed } = removeBlocked(text);
   const original = clean.replace(/[’]/g, "'");
-  const tokens = original.match(/[A-Za-z]+(?:'[a-z]+)?/g) ?? [];
+  const matches = [...original.matchAll(/[A-Za-z]+(?:'[a-z]+)?/g)];
+  const tokens = matches.map(([token]) => token);
+  /** Whether only a space parts the word at `i` from the one before it. */
+  const followsOn = (i: number) =>
+    i > 0 &&
+    original.slice(matches[i - 1]!.index + tokens[i - 1]!.length, matches[i]!.index).trim() === '';
   const lower = tokens.map((t) => t.toLowerCase());
 
   const heard: string[] = [];
@@ -367,21 +379,23 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       const item = findIngredient(run);
       if (item) {
         const last = found.at(-1);
-        const flavor =
-          item.deck === 'foods' && last?.deck === 'foods' && last.end === i - 1
-            ? [tokens[i - 1], tokens[i]].join(' ')
-            : undefined;
-        let text = item.text;
-        if (flavor && original.includes(flavor)) {
+        let said = item.text;
+        if (
+          item.deck === 'foods' &&
+          last?.deck === 'foods' &&
+          last.end === i - 1 &&
+          last.text !== item.text &&
+          followsOn(i)
+        ) {
           // "blueberry pancakes" are one food; "blueberry, pancakes" are two.
-          text = `${last!.text} ${item.text}`;
+          said = `${last.text} ${item.text}`;
           found.pop();
           heard.pop();
-        } else if (ownsLook.has(item.deck)) {
-          text = [lookBefore(lower, i), item.text].filter(Boolean).join(' ');
+        } else if (decksWithLooks.has(item.deck)) {
+          said = [lookBefore(lower, i), item.text].filter(Boolean).join(' ');
         }
-        found.push({ deck: item.deck, group: item.group, text, end: i + length - 1 });
-        heard.push(text);
+        found.push({ deck: item.deck, group: item.group, text: said, end: i + length - 1 });
+        heard.push(said);
         i += length - 1;
         matched = true;
       }

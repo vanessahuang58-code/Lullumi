@@ -164,7 +164,7 @@ function settingFromRaw(raw: RawSetting): Setting {
 
 /** Words in a place's name that don't point to it on their own. */
 const placeFillerWords = new Set([
-  // How a friend feels, not a place: \"a sleepy whale\".
+  // How a friend feels, not a place: "a sleepy whale".
   'sleepy',
   'the',
   'and',
