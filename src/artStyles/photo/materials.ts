@@ -63,7 +63,7 @@ export const materials = {
   print: {
     label: 'Stamped or printed',
     paint:
-      'hand-pulled block print, bold carved shapes, a few inks slightly out of line, uneven ink and paper texture',
+      'carved linocut block print, flat cut shapes in a few solid inks, each ink printed slightly out of line, pale carved lines between the shapes, speckled uneven ink',
   },
   glow: {
     label: 'Soft and glowing',
