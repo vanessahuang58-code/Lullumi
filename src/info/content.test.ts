@@ -1,15 +1,19 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { heroBooks } from '@/heroes/books';
-import { stories } from '@/stories/catalog';
+import { moodList, stories } from '@/stories/catalog';
 
-import { exampleBooks, starringBooks } from './content';
+import { starringBooks, worldBooks } from './content';
 
-const shelf = new Set(stories.map((story) => story.id));
+const byId = new Map(stories.map((story) => [story.id, story]));
 
-describe('example books', () => {
-  it('are all on the shelf', () => {
-    expect(exampleBooks.filter((id) => !shelf.has(id))).toEqual([]);
+describe("our world's books", () => {
+  it.each(moodList)('are 10 to 12 different %s books, all on the shelf', (mood) => {
+    const books = worldBooks[mood];
+    expect(books.filter((id) => byId.get(id)?.mood !== mood)).toEqual([]);
+    expect(new Set(books).size).toBe(books.length);
+    expect(books.length).toBeGreaterThanOrEqual(10);
+    expect(books.length).toBeLessThanOrEqual(12);
   });
 });
 
@@ -18,6 +22,6 @@ describe('books that star the visitor', () => {
     const [toTry, ...drawn] = starringBooks;
     expect(toTry).toBe('sock-monster-who-wanted-a-pair');
     expect([...drawn].sort()).toEqual([...heroBooks.keys()].sort());
-    expect(starringBooks.filter((id) => !shelf.has(id))).toEqual([]);
+    expect(starringBooks.filter((id) => !byId.has(id))).toEqual([]);
   });
 });

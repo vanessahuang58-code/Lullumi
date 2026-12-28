@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Detective {name} has a case. The tree has no apples!',
-  'Farmer Crumbleboot says, “No apples? Dig it up!” ACHOO!',
-  'Clue one: a buzzing sound inside the tree. Bzzzz!',
-  'Clue two: a sticky, golden drip. It smells sweet.',
-  'Clue three: tiny petals on the ground. Blossom!',
-  '{name} peeks inside the tree. It is full of bees!',
-  'The farmer licks the honey. “Yum! Keep the tree!”',
-  '{name} says, “Bees help blossoms turn into apples!”',
-  'The farmer looks up. Little green apples are growing!',
-  'The farmer says sorry to the tree and the sparrows.',
-  'In autumn, there is apple pie for everyone!',
-  'ACHOO! The petals fly everywhere. Case closed!',
+  '{name} is a detective, and finds out why things happen. Some sparrows live in an apple tree. But it has no apples! Why?',
+  'Farmer Crumbleboot is mad. “This tree is no good! I’ll dig it up!” Then he sneezes. ACHOO!',
+  '{name} looks for clues. Here’s clue one! There’s a hollow in the tree. That’s a hole. And there’s a sound in it! Bzzzz!',
+  'Clue two! Something gold and sticky drips down the tree. It smells so sweet.',
+  'Clue three! There are tiny pink petals on the ground. They fell off the tree’s flowers. The farmer never saw any flowers.',
+  '{name} looks into a hole in the tree. It’s full of bees! They live in there, and they make honey.',
+  'The farmer tastes the honey. “Yum! I’ll keep the tree!” But the sparrows are sad. He just wants the honey.',
+  '“Bees do more than that!” says {name}. “They fly to all the flowers. That helps the flowers turn into apples!”',
+  'The farmer looks up. There are little green apples on the tree! They were hiding behind the leaves.',
+  '“The tree was working all the time,” he says. “I just didn’t look. I’m sorry, tree. I’m sorry, sparrows.”',
+  'In the fall, the apples are big and red. There’s apple pie for everyone!',
+  'The next spring, he comes to see the flowers. ACHOO! His sneeze blows the petals all over! Case closed!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

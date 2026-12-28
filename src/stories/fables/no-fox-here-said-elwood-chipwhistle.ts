@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} carries the night post. Elwood puts arrows on every sign.',
-  'A note: “DEAR SIGN BIRD. HELP. GEESE WITH BRUSHES. HIDE ME! SAFFY.”',
-  'A poster: “TAIL BRUSHING TONIGHT! Especially Saffy. Honk!”',
-  'Elwood writes back: “Hide in my shed →. I won’t say a word.”',
-  '“IN THE SHED. IT IS DARK. A MOTH IS STARING. S.”',
-  'The geese write: “Have you seen a tangly fox? Honk!”',
-  'Elwood paints “NO FOX HERE.” Then he adds an arrow →',
-  'The geese read the words and waddle off. {name} sees the arrow.',
-  'Saffy runs home. No note. No thank you.',
-  '“Dear Saffy, I hid you! Not even a thank-you? Hmph!”',
-  '“YOUR WORDS SAID NO FOX. YOUR ARROW SAID FOX. S.”',
-  '{name} shows Elwood the arrow. “Oh,” says Elwood. “Oh dear.”',
-  'Elwood paints a new sign: “SORRY ←”. The arrow points at him.',
-  '“THANK YOU. THIS TIME I MEAN IT. ALSO, MY TAIL ITCHES.”',
-  'The geese brush Saffy’s tail. Out come a mitten, a spoon and a snail!',
-  'One last sign: “FOX SLEEPING HERE. SHHH ↓”. Goodnight, {name}.',
+  '{name} brings the mail at night. Elwood is a bird who makes signs. He puts an arrow on every sign. That’s so you know where to go!',
+  'Here’s a note for him from Saffy the fox. “HELP! Some geese want to brush my tail. Please hide me! From Saffy.”',
+  'There’s a sign on a tree. “We’ll brush your tail tonight! We want to brush Saffy the most. Honk!”',
+  'Elwood writes back to her. “You can hide in my shed. I won’t tell anyone that you’re here.”',
+  'Saffy hides. She sends a note. “I’M IN THE SHED. IT’S SPOOKY. A MOTH IS LOOKING AT ME.”',
+  'Here come the geese with their brushes. They have a note too. “Did you see a fox with a messy tail? Honk!”',
+  'So Elwood makes a sign. It says “NO FOX HERE.” But he always puts an arrow on. Oops! It points right at the shed! →',
+  'The geese read the words. “No fox,” they say, and they go away. Phew! But {name} sees the arrow.',
+  'Saffy comes out, and she runs home. She doesn’t say thank you.',
+  'Elwood is mad. He writes, “Dear Saffy, I hid you! And you didn’t even say thank you. Hmph!”',
+  'She writes back, “YOUR WORDS SAID NO FOX. BUT YOUR ARROW SAID I WAS IN THE SHED! THEY COULD HAVE FOUND ME.”',
+  '{name} shows Elwood the sign. He looks at the arrow. “Oh!” he says. “Oh dear! I didn’t see that.”',
+  'So he makes a new sign. It says “SORRY ←”. This time, the arrow points at him.',
+  '“THANK YOU,” writes Saffy. “I MEAN IT THIS TIME. AND MY TAIL REALLY ITCHES. THE GEESE CAN COME.”',
+  'So the geese brush her tail. It was so messy that things were stuck in it! Out come a mitten, a spoon and a snail!',
+  'Now Saffy is sleepy. Here’s one last sign. “A FOX IS SLEEPING HERE. SHHH! ↓” Goodnight, Saffy. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

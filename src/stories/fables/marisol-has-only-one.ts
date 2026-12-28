@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Marisol the lioness flip-flops slowly with Kiki and {name}. Hum-dee-dum!',
-  'Mrs. Hogwallop has eleven piglets in eleven striped socks.',
-  'Three hundred tadpoles in a bathtub! Twenty-two chicks… and a ladybird.',
-  'The only spot left is by the anthill. Ants take the sandwich!',
-  '“Eleven!” “Three hundred!” “Twenty-two!” “Marisol, how many have you?”',
-  '“One,” says Marisol. “Only one? Ha!” “Only one. But she’s a lion.”',
-  'Splash! Spill! Tug! Marisol just hums. “Hum-dee-dum, it’s all sunny.”',
-  'A big wind blows! Socks fly! Chicks scatter! Everyone panics!',
-  '{name} sees the tadpole bathtub rolling down to the river!',
-  'Kiki takes a big breath. “ROAR!” Everyone freezes.',
-  'Marisol strolls down and stops the bathtub with one paw. Phew!',
-  'Every little one is safe. “One,” says Mrs. Hogwallop, “but what a lion!”',
-  '“Yours are wonderful too,” says Marisol. “It’s not about how many.”',
-  'Kiki teaches everyone the song. “Hum-dee-dum, it’s all sunny!”',
+  'Marisol is a lion. Kiki is her cub. They go to a big picnic with {name}. Marisol walks slowly and sings, “Hum-dee-dum!”',
+  'Lots of moms are there with their babies. Mrs. Hogwallop the pig has eleven piglets in striped socks!',
+  'Madame Ribbitson the frog has three hundred babies! They’re in a bathtub with wheels. And the hen has twenty-two chicks.',
+  'There’s only one spot left. It’s next to some ants. They take Marisol’s sandwich! She’s not mad. “Hum-dee-dum!”',
+  '“I have eleven babies!” says the pig. “I have three hundred!” says the frog. “Marisol, how many do you have?”',
+  '“One,” says Marisol. They all laugh. “Only ONE?” “Yes, only one,” says Marisol. “But she’s a lion.”',
+  'The piglets spill her drink. The frogs splash her. The chicks pull her tail! Marisol just hums. “Hum-dee-dum.”',
+  'Then a big wind blows! Socks fly away. Chicks run all over. The moms shout. But Kiki stays calm, like her mom.',
+  '“Look!” says {name}. The bathtub is rolling down the hill! The baby frogs are in it, and it’s going to the river!',
+  'Kiki takes a big breath. “ROAR!” It’s so loud that they all stop running around. Now they can hear {name}!',
+  'Marisol walks down the hill. She puts out one paw, and she stops the bathtub. Phew! The baby frogs are safe.',
+  'Kiki helps get all the little ones back. “You have only one,” says the pig. “But what a lion!”',
+  '“We’re sorry that we laughed,” says the frog. “All our babies are great,” says Marisol. “One or lots!”',
+  'The ants even give the sandwich back! Then Kiki shows everyone her mom’s song. “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

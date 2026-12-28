@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps Captain Gwennie the pelican catch a fish.',
-  '“You never know!” she says. In goes a net.',
-  'In goes a rod with a bell, and the net.',
-  'In go bored worms, the rod, and the net.',
-  'In goes a bagpipe. Toot! Then worms, rod and net.',
-  'In goes Admiral, a wooden duck. Toot, wriggle, jingle, net!',
-  'In goes a wobbly jelly. The boat sinks lower. Glub!',
-  'In goes a ladder. Now the sea is nearly in!',
-  'In goes a teeny umbrella for the worms. Wibble-wobble!',
-  'All day, the fish swim away. Nobody catches a thing.',
-  'A seagull lands on top. SPLOOSH! Everything falls out!',
-  'Gwennie sits in the empty boat. She shares her sandwich.',
-  'THWUMP! A big tuna jumps in! A dolphin jumps in too!',
-  '{name} asks the dolphin why. “Tag! You’re it!” Everyone laughs.',
-  'Gwennie wins a ribbon. Then the fish swim home.',
-  'Gwennie packs just one sandwich now. “You never know!”',
+  'Gwennie is a pelican with a little boat called the Dinky Daffodil. She has never caught a fish! {name} is going to help her.',
+  'What does she need? She puts a net in the boat. “You never know!” she says.',
+  '“You never know!” She puts in a fishing rod with a bell. Now there’s a rod and a net.',
+  '“You never know!” In go some worms. Now there are worms, a rod and a net.',
+  'Fish like music! So in goes a bagpipe. Toot! Now there’s a bagpipe, worms, a rod and a net.',
+  'In goes a duck made of wood. Now there’s a duck, a bagpipe, worms, a rod and a net!',
+  'In goes a big green jelly, for a party. There’s so much in the boat! It goes down a bit in the water. Glub!',
+  'In goes a ladder. Glub, glub! It’s all so heavy! The boat sinks lower. The sea is almost in it.',
+  'And in goes a tiny umbrella, for the worms. Now it’s a very big pile. Wibble-wobble!',
+  'The fish see the big, wobbly pile, and they swim away. So Gwennie doesn’t catch a thing all day.',
+  'A bird lands on top of the pile. It tips over! SPLOOSH! Everything falls in the sea!',
+  'Now the boat is empty. “I give up,” says Gwennie. She shares her sandwich with {name}.',
+  'THWUMP! A big fish jumps in the boat! She’s a tuna. THWUMP! A dolphin jumps in after her!',
+  '“Why did you chase her?” asks {name}. “We’re playing tag!” says the dolphin. “You’re it!” Everyone laughs.',
+  'Gwennie wins a prize for the biggest fish! Then the tuna and the dolphin go home. Splash!',
+  'Now Gwennie doesn’t pack so many things. She just packs one sandwich. “You never know!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

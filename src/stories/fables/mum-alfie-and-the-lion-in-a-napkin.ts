@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Who’s a mountain goat?” asks Mum. “Me!” says {name}.',
-  'The cushions grow and grow. Now it’s a real cliff, with a real goat!',
-  'Agatha the goat nibbles Alfie’s sock. “Sorry! So hungry!”',
-  'A lion calls up, “The clover’s lovely down here. Come down!”',
-  '{name} says, “Mum, why does a lion care about clover?”',
-  '“He’s wearing a bib!” says Alfie. The lion’s tummy goes RRROWL.',
-  'Agatha says, “You’re thinking about YOUR lunch, not mine!”',
-  '“YOU come up!” The lion’s knees wobble. He’s scared of heights!',
-  '{name} opens the picnic. Agatha crunches an apple.',
-  '{name} lowers a sandwich to the lion. “Hmph. Yummy.”',
-  'Off goes the lion. “Ask who it’s good for,” says Agatha.',
-  'Back on the sofa. “And lions wear bibs,” says Alfie.',
-  'Mum says, “Come down, it’s lovely!” “Nice try, Mum!” says {name}.',
+  'It’s raining, so they play pretend. The sofa is a mountain. “Who’s a goat?” asks Mum. “Me!” says {name}. “I’m a LION!” says little Alfie.',
+  '{name} climbs up. The cushions get bigger and bigger. Now it’s a real mountain! And there’s a real goat next to {name}.',
+  '“I’m Agatha,” says the goat. She’s eating Alfie’s sock! “I’m sorry. I’m so hungry. There are only rocks up here.”',
+  '“I’m Mr. Pawsley!” calls a lion. He’s down at the bottom. “There’s so much nice clover down here! Come down, goat!”',
+  'Goats eat clover. Lions don’t. “Mum, why does a lion want to help a goat find lunch?” asks {name}. “Good question!” says Mum.',
+  '“Look, he has a bib on!” says Alfie. You wear a bib when you’re going to eat. And the lion’s tummy goes RRROWL!',
+  '“You don’t want to help me get MY lunch,” says Agatha. “You want ME for YOUR lunch!” The lion’s face turns pink.',
+  '“Why don’t YOU come up here?” says Agatha. The lion looks up. His knees shake. “I… I don’t like to go up high,” he says.',
+  'Now Agatha is hungry, and so is the lion. What can they do? “We can share our picnic!” says {name}. Agatha eats an apple. Crunch!',
+  '{name} ties a sandwich to a string, and lets it down to the lion. He sniffs it. He eats it. “Hmph! It’s very good,” he says.',
+  'The lion goes home. “If someone tells you to come down,” says Agatha, “ask who it helps. Does it help you, or does it help them?”',
+  'The mountain is a sofa again. “What did we learn?” asks Mum. “Lions wear bibs!” says Alfie.',
+  'Then Mum puts a towel on, like a bib. “Come down, little goat! It’s nice down here!” “Nice try, Mum!” says {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
