@@ -5,6 +5,7 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import bookCover from '@/assets/books/fox-cub-who-followed-the-moon/page-01.webp';
 import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
@@ -73,6 +74,38 @@ function Machines() {
             ⭐ My word stars
           </Button>
         </Link>
+        <Inline gap="2" align="start" wrap="nowrap">
+          <View style={styles.learnLink}>
+            {' '}
+            <Link href={'/learn' as '/arcade'} asChild>
+              <Card
+                interactive="true"
+                padding="4"
+                radius="lg"
+                style={StyleSheet.flatten([styles.machine, styles.learn])}
+              >
+                <Inline gap="4" align="center" wrap="nowrap">
+                  <Image source={bookCover} contentFit="cover" alt="" style={styles.cover} />
+                  <Stack gap="1" style={styles.shrink}>
+                    <Heading level="2" size="md">
+                      📖 Learn with a book
+                    </Heading>
+                    <Text role="body">
+                      Pick a book you love. Say it after us, then read it all by yourself!
+                    </Text>
+                    <Text role="label" tone="accent">
+                      First book: The Fox Cub Who Followed the Moon
+                    </Text>
+                  </Stack>
+                </Inline>
+              </Card>
+            </Link>
+          </View>
+          <ReadToMe
+            size="small"
+            text="Learn with a book. Pick a book you love. Say it after us, then read it all by yourself!"
+          />
+        </Inline>
         {forGrade.map((game) => (
           <Machine key={game.id} game={game} canPlay={!game.listens || canListen} />
         ))}
@@ -167,5 +200,8 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(170, 190, 255, 0.85)',
     boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
   },
+  learnLink: { flex: 1 },
+  learn: { borderColor: '#ffd97a', borderWidth: 2.5 },
+  cover: { width: 96, height: 96, borderRadius: 14 },
   words: { alignSelf: 'flex-start' },
 });

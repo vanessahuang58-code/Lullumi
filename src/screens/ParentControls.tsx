@@ -1,11 +1,12 @@
 import { useSuspense } from '@data-client/react';
-import { a11yState, Card, Pressable, Slider, Stack, Text, useTheme } from '@reactive/silk-native';
+import { Card, Pressable, Slider, Stack, Text, useTheme } from '@reactive/silk-native';
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import picture from '@/assets/books/super-sneeze/page-01.webp';
-import { getReaderSettings } from '@/reader/settings';
+import { BookLookSettings } from '@/reader/BookLookSettings';
+import { getReaderSettings, type BookLook } from '@/reader/settings';
 import { storyPages, storyVersion } from '@/stories/starter/reading';
 import sample from '@/stories/starter/super-sneeze';
 import { schoolGrades } from '@/words/grades';
@@ -14,6 +15,7 @@ import { schoolGrades } from '@/words/grades';
 const hardWords = /(sparkly|cinnamon|comet)/;
 
 const bookCounts = ['1', '2', '3', '4', '5', '6'];
+const nightMarks = ['Just listen', 'One choice', 'Every choice'];
 const gradeMarks = ['Pre', 'K', '1st', '2nd', '3rd', '4th', '5th'];
 
 /** One question with a slider: the answers sit under it, the picked one in color. */
@@ -64,94 +66,25 @@ function Gauge({
   );
 }
 
-const joins = [
-  {
-    id: 'repeat',
-    icon: '🔁',
-    title: 'Repeat after me',
-    note: 'We say a few words, then NAME does.',
-  },
-  { id: 'aloud', icon: '🗣️', title: 'Read out loud', note: 'NAME reads some pages out loud.' },
-  { id: 'none', icon: '🎧', title: 'None', note: 'NAME just enjoys the story.' },
-] as const;
-type Join = (typeof joins)[number]['id'];
-
-/** How the child joins in: one question, one answer. */
-function JoinIn({
-  name,
-  value,
-  onChange,
-}: {
-  readonly name: string;
-  readonly value: Join;
-  readonly onChange: (join: Join) => void;
-}) {
-  const { accent, neutral } = useTheme().theme.semantic.color.tones;
-  return (
-    <Card padding="4" radius="lg">
-      <Stack gap="3" accessibilityRole="radiogroup" accessibilityLabel="Reading practice">
-        <Text role="headingSm">How should {name} join in?</Text>
-        {joins.map(({ id, icon, title, note }) => {
-          const picked = id === value;
-          return (
-            <Pressable
-              key={id}
-              accessibilityRole="radio"
-              {...a11yState({ checked: picked })}
-              onPress={() => onChange(id)}
-              style={[
-                styles.tile,
-                { borderColor: picked ? accent.solid : neutral.border },
-                picked && { backgroundColor: accent.subtle },
-              ]}
-            >
-              <Text style={styles.icon}>{icon}</Text>
-              <View style={styles.words}>
-                <Text role="headingSm">{title}</Text>
-                <Text role="bodySm">{note.replace('NAME', name)}</Text>
-              </View>
-              <Text style={styles.check}>{picked ? '✅' : ''}</Text>
-            </Pressable>
-          );
-        })}
-      </Stack>
-    </Card>
-  );
-}
-
 const folders = [
   {
     icon: '🧒',
     title: 'My child',
-    note: 'Grade, character, language',
+    note: 'Grade, character, language, page wait',
     rows: [
       ['School grade', '1st'],
       ['Character', 'Change'],
       ['Language', 'English'],
-    ],
-  },
-  {
-    icon: '📖',
-    title: 'Reading',
-    note: 'How books look and how your child reads',
-    rows: [
-      ['How books look', 'Picture book'],
       ['Wait before a page turns', 'Normal'],
-      ['Read out loud: how often', 'Sometimes'],
-      ['Read out loud: how much', 'The whole page'],
-      ['Read out loud: what counts', 'A good try'],
-      ['Read out loud at bedtime', 'Off'],
-      ['Repeat after me: how much', 'A few words'],
-      ['Repeat after me: time to answer', 'Normal'],
     ],
   },
   {
     icon: '🌙',
     title: 'Day and night',
-    note: 'Music, night light, what happens at bedtime',
+    note: 'Music, night light, bedtime hours',
     rows: [
       ['Day or night', 'Follows the clock'],
-      ['What your child does at night', 'One choice'],
+      ['Bedtime hours', '7 pm to 6 am'],
       ['Music', 'On'],
       ['Screen goes dark on the last page', 'On'],
       ['Extra-warm night light', 'Off'],
@@ -164,14 +97,13 @@ const folders = [
     note: 'Safety notes, new stories a day, your login',
     rows: [
       ['Safety notes', 'All quiet'],
-      ['New stories each day', '3'],
-      ['Where true facts come from', 'See'],
+      ['New stories each day', '1 on the free plan'],
       ['Your account', 'See'],
     ],
   },
 ] as const;
 
-/** Every other choice, in four folders that open one at a time. */
+/** Every other choice, in three folders that open one at a time. */
 function Folders({ phone }: { readonly phone: boolean }) {
   const [open, setOpen] = useState<string>();
   const { accent, neutral } = useTheme().theme.semantic.color.tones;
@@ -235,11 +167,12 @@ function Folders({ phone }: { readonly phone: boolean }) {
 /** What a parent sets, beside a book page that changes with it. */
 export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
-  const [join, setJoin] = useState<Join>('repeat');
+  const [look, setLook] = useState<BookLook>('picture');
   const [grade, setGrade] = useState(2);
   const [books, setBooks] = useState(2);
+  const [night, setNight] = useState(0);
   const phone = useWindowDimensions().width < 640;
-  const { accent } = useTheme().theme.semantic.color.tones;
+
   const words = storyPages(sample, storyVersion(schoolGrades[grade]!, 'right'), name)[0]!;
   return (
     <Stack gap="4">
@@ -268,23 +201,8 @@ export function ParentControls() {
               ),
             )}
           </Text>
-          {join === 'repeat' ? (
-            <View style={[styles.badge, { backgroundColor: accent.solid }]}>
-              <Text role="label" style={styles.onBadge}>
-                🔁 Repeat after me
-              </Text>
-            </View>
-          ) : null}
-          {join === 'aloud' ? (
-            <View style={[styles.badge, { backgroundColor: accent.solid }]}>
-              <Text role="label" style={styles.onBadge}>
-                🗣️ Your turn to read!
-              </Text>
-            </View>
-          ) : null}
         </View>
         <View style={[styles.gauges, !phone && styles.half]}>
-          <JoinIn name={name} value={join} onChange={setJoin} />
           <Gauge
             question="How hard are the words?"
             marks={gradeMarks}
@@ -292,12 +210,21 @@ export function ParentControls() {
             onChange={setGrade}
             aside={`✨ Autopilot is on. It moves this for you as ${name} grows.`}
           />
+          <Card padding="4" radius="lg">
+            <BookLookSettings settings={{ grade: '1', bookLook: look }} onChange={setLook} />
+          </Card>
           <Gauge
             question="How many books at bedtime?"
             marks={bookCounts}
             value={books}
             onChange={setBooks}
             aside="🌙 Bedtime is 7 pm to 6 am."
+          />
+          <Gauge
+            question={`What does ${name} do in bedtime books?`}
+            marks={nightMarks}
+            value={night}
+            onChange={setNight}
           />
         </View>
       </View>
@@ -345,11 +272,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     backgroundColor: '#fff8e7',
   },
-  check: { width: 24, fontSize: 18 },
   icon: { fontSize: 28, lineHeight: 38 },
   words: { flex: 1, gap: 2 },
-  onBadge: { color: '#ffffff' },
-  badge: { alignSelf: 'center', borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14 },
   story: { color: '#2b2140', fontSize: 19, lineHeight: 29 },
   hard: { textDecorationLine: 'underline', textDecorationStyle: 'dotted', fontWeight: '700' },
   marks: { flexDirection: 'row' },
