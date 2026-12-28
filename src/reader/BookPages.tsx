@@ -105,12 +105,15 @@ export function BookPages({
     </Stack>
   ));
 
-  const longest = Math.max(...pages.map(({ line = '', text }) => line.length + text.length));
-
   if (look === 'picture') {
     return (
       <View style={styles.under}>
-        <View style={[styles.painting, { maxWidth: sideWidth(longest, lettersInWideLine) }]}>
+        <View
+          style={[
+            styles.painting,
+            { maxWidth: paintingWidth(pages, leastPainting, lettersInWideLine) },
+          ]}
+        >
           {paintings}
         </View>
         <View>{words}</View>
@@ -118,7 +121,7 @@ export function BookPages({
     );
   }
   if (beside) {
-    const half = [styles.side, styles.besideSide, { maxWidth: sideWidth() }];
+    const half = [styles.side, styles.besideSide, { maxWidth: paintingWidth() }];
     return (
       <View style={[styles.sides, styles.beside]}>
         <View style={half}>{paintings[0]}</View>
@@ -129,8 +132,8 @@ export function BookPages({
   return (
     <View style={styles.sides}>
       {pages.map(({ label }, i) => (
-        <View key={label} style={[styles.side, { maxWidth: sideWidth(longest) }]}>
-          {paintings[i]}
+        <View key={label} style={[styles.side, { maxWidth: paintingWidth(pages, leastSide) }]}>
+          <View style={[styles.painting, { maxWidth: paintingWidth(pages) }]}>{paintings[i]}</View>
           {words[i]}
         </View>
       ))}
@@ -140,27 +143,40 @@ export function BookPages({
 
 /** The space above and below a painting that the page's edges and the buttons take. */
 const aroundPainting = 190;
-const lettersInLine = 36;
-/** The words under a picture book's painting are wider than it. */
+/** How many letters fit in a line under a painting: beside another page, and in a picture book. */
+const lettersInLine = 42;
 const lettersInWideLine = 64;
 const lineHeight = 34;
-/** Between a painting and the words under it. */
+/** However low the window, a painting is this wide, and the words under it get this much. */
+const leastPainting = 300;
+const leastSide = 480;
+/** Above each paragraph under a painting. */
 const gap = 16;
 
 /**
- * How wide one side of the book gets. Its square painting is as tall as it is
- * wide, so on a low window it leaves room for this many letters under it. The
- * iPhone and iPad app's screens are tall enough.
+ * How wide a painting gets, at `least` if the window is very low. It is square, so on a low window it leaves room for
+ * the words under it, those of the page with the most; leave them out when they
+ * are beside it. The iPhone and iPad app's screens are tall enough.
  */
-function sideWidth(lettersBelow = 0, inLine = lettersInLine) {
-  const lines = Math.ceil(lettersBelow / inLine);
-  const below = lines && gap + lines * lineHeight;
-  return cssSize(`max(360px, 100vh - ${aroundPainting + below}px)`, '100%' as const);
+function paintingWidth(
+  wordsUnder: readonly WordsOnPage[] = [],
+  least = leastPainting,
+  inLine = lettersInLine,
+) {
+  const heights = wordsUnder.map(({ line, text }) =>
+    [line, text].reduce(
+      (height, part) =>
+        part ? height + gap + Math.ceil(part.length / inLine) * lineHeight : height,
+      0,
+    ),
+  );
+  const under = Math.max(0, ...heights);
+  return cssSize(`max(${least}px, 100vh - ${aroundPainting + under}px)`, '100%' as const);
 }
 
 const styles = StyleSheet.create({
   under: { alignItems: 'center', gap },
-  painting: { width: '100%' },
+  painting: { width: '100%', alignSelf: 'center' },
   sides: {
     flexDirection: 'row',
     flexWrap: 'wrap',
