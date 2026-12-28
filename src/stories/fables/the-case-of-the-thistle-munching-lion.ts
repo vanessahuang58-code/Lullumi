@@ -40,7 +40,7 @@ const step2: PageTexts = [
   'The baby frogs hug Uncle. “We like you the way you are!” they say.',
   '“I want you to like me too,” says Tiberius. “Not a costume. Just me.” And they do!',
   'Tiberius loves thistles. And Delvina has a recipe for thistle crumble! So they all bake it.',
-  'Everyone eats some. Tiberius sings, “Hee-haw!” And Uncle doesn’t have hiccups now.',
+  'Everyone eats some. Tiberius says, “Hee-haw!” And Uncle doesn’t have hiccups now.',
   'Case closed! You can be big, or you can be small. Just be you!',
 ];
 

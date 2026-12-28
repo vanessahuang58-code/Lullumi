@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Clap your hands, {name}! Here comes Twyla the cow. She has bells on her tail, and she loves to sing and dance. Jingle, jingle!',
   'This is Old Ingmar the ox. He is working. He pulls a plough, a big tool that digs up the field. Then the farmer can plant seeds. Plod, plod.',
-  'Twyla sings, “Poor old ox! You work all day! Not me! I sing and wiggle!” Wiggle, wiggle!',
+  'Twyla says, “Poor old ox! You work all day! Not me! I sing and wiggle!” Wiggle, wiggle!',
   '“Hmph,” says Ingmar. He keeps on working.',
   '“Why don’t I have to work?” Twyla asks the farmer. “I’m saving you for something special,” says the farmer. Ooh, something special!',
   'So every day, Twyla sings in the flowers. {name} brings water to Ingmar. “She thinks it’s easy to be special,” says Ingmar. “She’ll see.”',
@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'BONG! Three hours are up. Twyla wins! “Good job!” says the judge. “Now come back and do it again every Saturday!” Every Saturday? Oh no!',
   'Twyla goes home and tells Ingmar. He laughs. “Now you know why you didn’t have to work,” he says. “The farmer was saving you for the hard job!”',
   '“Please,” says Twyla to the farmer, “can I plough the field with Ingmar? I want to move!” The farmer smiles and says yes.',
-  'Ploughing is hard work! Puff, puff! But now Twyla can wiggle all she wants. She sings a new song. “Good old ox! We work side by side!”',
+  'Ploughing is hard work! Puff, puff! But now Twyla can wiggle all she wants. She makes up a new song. “Good old ox! We work side by side!”',
   'Ingmar sings too. Plod, plod! Now you do it! Clap, stomp and wiggle, {name}!',
 ];
 
@@ -46,11 +46,11 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Clap your hands, {name}! Here comes Twyla Jinglehoof, a young cow with bells on her tail. Jingle, jingle! She sings about everything.',
   'Across the fence, Old Ingmar the ox ploughs the long field. He digs it up so the farmer can plant seeds. Plod, plod. He hums, “Mmm, one more row.” Hmph.',
-  'Twyla sings, “Poor old ox!” You sing, “Plod, plod!” “Work, work, all day long! Not me, not me, I wiggle and I sing!” Wiggle!',
+  'Twyla says, “Poor old ox!” You say, “Plod, plod!” “Work, work, all day long! Not me, not me, I wiggle and I sing!” Wiggle!',
   'Ingmar looks at Twyla. “Hmph,” he says. His lunch bucket swings on his horn. He keeps on ploughing.',
   '“Why don’t I work?” Twyla asks Farmer Ludmilla. “Oh, you are being saved for something special,” says the farmer. Special!',
   'Every day Twyla lies in the buttercups and sings. Stomp, stomp! {name} carries water to Ingmar. “Hmph,” says Ingmar. “You’ll see.”',
-  'The night before the Fair, the farmer brings soap, brushes, curlers and a bow as big as a cartwheel. “For ME?” sings Twyla.',
+  'The night before the Fair, the farmer brings soap, brushes, curlers and a bow as big as a cartwheel. “For ME?” says Twyla.',
   'Fair Day! The farmer takes off Ingmar’s harness. “Day off, old friend.” Twyla trots to the Harvest Moon Fair, all ribbons.',
   'Judge Fusterly the stork taps a clipboard. “The Stillest Cow Contest. Stand perfectly still for three hours. FREEZE!” Freeze, {name}!',
   'Twyla freezes. Her tail wants to wiggle. Her bells want to jingle. A fly lands right on her nose. Itchy! Freeze!',
@@ -59,19 +59,19 @@ const step3: PageTexts = [
   'BONG! Three hours! Twyla wins a rosette. “Come back and stand still every Saturday, all summer,” says the judge. Twyla’s bells droop.',
   'That evening, Ingmar chuckles a low chuckle. “Now you know why you got the easy days. You were saved for the hard part.”',
   '“Please,” says Twyla, “can I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who loves standing still.',
-  'Ploughing is hard! Puff, puff! But now Twyla can move all she wants, and her wiggles shake the seeds in. She sings, “Proud old ox! Work, work, side by side!”',
-  'And Ingmar sings too, very deep. “Plod, plod!” Clap your hands, stomp your feet and wiggle, {name}! Me too, me too!',
+  'Ploughing is hard! Puff, puff! But now Twyla can move all she wants, and her wiggles shake the seeds in. She says, “Proud old ox! Work, work, side by side!”',
+  'And Ingmar joins in too, very deep. “Plod, plod!” Clap your hands, stomp your feet and wiggle, {name}! Me too, me too!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Clap your hands, {name}! Here comes Twyla Jinglehoof, a toffee-brown young cow with tiny brass bells on her tail. Jingle, jingle! Twyla sings about everything: grass, clouds, her own feet.',
   'Across the fence, Old Ingmar Furrowgrey the ox ploughs the long field, with his lunch bucket hanging on one horn. Plod, plod. He hums very low, “Mmm, one more row.”',
-  'Twyla makes up a song. She sings, “Poor old ox!” You sing, “Plod, plod!” “Work, work, all day long!” Clap, clap! “Not me, not me, I wiggle and I sing!” Wiggle, wiggle!',
+  'Twyla makes up a song. She says, “Poor old ox!” You say, “Plod, plod!” “Work, work, all day long!” Clap, clap! “Not me, not me, I wiggle and I sing!” Wiggle, wiggle!',
   'Ingmar looks at Twyla over the fence. “Hmph,” he says. That is all he says. His lunch bucket swings. He turns at the end of the row and keeps on ploughing.',
   '“Why don’t I ever have to work?” Twyla asks Farmer Ludmilla. “Oh, you are being saved for something special, dear,” says the farmer. Special! Twyla sings the song again, louder.',
   'Every day, Twyla lies in the buttercups and sings. Stomp, stomp! {name} carries a bucket of water to hot, tired Ingmar. “Hmph,” says Ingmar. “Thank you.” Then, “She’ll see.”',
-  'The night before the Fair, the farmer brings soap, brushes, curlers, bell polish and a bow as big as a cartwheel. “All for ME?” sings Twyla. “I knew I was special!”',
+  'The night before the Fair, the farmer brings soap, brushes, curlers, bell polish and a bow as big as a cartwheel. “All for ME?” says Twyla. “I knew I was special!”',
   'Fair Day! The farmer takes off Ingmar’s harness. “Day off, old friend.” Ingmar strolls to the pond. Twyla trots to the Harvest Moon Fair, ribbons flying. Jingle, jingle!',
   'Twyla is scrubbed, fluffed and curled. Judge Fusterly, a very tall stork, taps a clipboard. “The Stillest Cow Contest! Stand perfectly still for three hours.” Ready? FREEZE! Freeze, {name}!',
   'Twyla freezes. Her tail wants to wiggle. Her bells want to jingle. Her feet want to dance. Then a fly lands right on the end of her nose. Itchy, itchy! Freeze!',
@@ -81,18 +81,18 @@ const step4: PageTexts = [
   'That evening, Ingmar comes home from the pond, dripping and cool. He chuckles a low, rumbly chuckle. “Now you know why you got all the easy days,” he says. “You were saved for the hard part.”',
   '“Please,” says Twyla, “may I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who adores standing still. Twyla is hitched up right beside Ingmar.',
   'Ploughing is hard! Puff, puff! But Twyla’s wiggles shake the seeds right into the soil. She makes up a new song: “Proud old ox! Work, work, side by side! Me too, me too, I wiggle and I plough!”',
-  'And Old Ingmar, who never sings, sings along in a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph!',
+  'And Old Ingmar, who never joins in, joins in with a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Clap your hands, {name}! Here comes Twyla Jinglehoof, a toffee-brown young cow with a white star on her nose and tiny brass bells on her tail. Jingle, jingle! Twyla sings about everything: grass, clouds, her own feet.',
   'Across the fence, Old Ingmar Furrowgrey the ox ploughs the long field under the low pink moon, with his lunch bucket hanging on one horn. Plod, plod. He hums very low, “Mmm, one more row.”',
-  'Twyla makes up a song about him. She sings, “Poor old ox!” You sing, “Plod, plod!” “Work, work, all day long!” Clap, clap! “Not me, not me, I wiggle and I sing!” Wiggle, wiggle! Everybody, again!',
+  'Twyla makes up a song about him. She says, “Poor old ox!” You say, “Plod, plod!” “Work, work, all day long!” Clap, clap! “Not me, not me, I wiggle and I sing!” Wiggle, wiggle! Everybody, again!',
   'Ingmar looks at Twyla over the fence for a long time. “Hmph,” he says. That is all he says. His lunch bucket swings. He turns slowly at the end of the row and keeps on ploughing.',
   '“Why don’t I ever have to work?” Twyla asks Farmer Ludmilla. “Oh, you are being saved for something very special, dear,” says the farmer. Special! Twyla sings her song again, much louder, with extra wiggles.',
   'Every day, Twyla lies in the buttercups and sings. Stomp, stomp! {name} carries a bucket of water to hot, tired Ingmar. “Hmph,” says Ingmar. “Thank you.” Then he looks at Twyla. “She’ll see.”',
-  'The night before the Fair, the farmer brings soap, brushes, curlers, bell polish and a bow as big as a cartwheel. “All for ME?” sings Twyla, twirling. “I knew it! I knew I was special!”',
+  'The night before the Fair, the farmer brings soap, brushes, curlers, bell polish and a bow as big as a cartwheel. “All for ME?” says Twyla, twirling. “I knew it! I knew I was special!”',
   'Fair Day! The farmer takes off Ingmar’s heavy harness. “Day off, old friend.” Ingmar strolls to the pond. Twyla trots off to the Harvest Moon Fair, ribbons flying, bells ringing. Jingle, jingle, jingle!',
   'Twyla is scrubbed, fluffed and curled until she squeaks. Judge Fusterly, a very tall stork, taps a clipboard. “The Stillest Cow Contest! Stand perfectly still for three whole hours.” Ready? FREEZE! Freeze, {name}!',
   'Twyla freezes. Her tail wants to wiggle. Her bells want to jingle. Her feet want to dance a little dance. Then a fly lands right on the very end of her nose. Itchy, itchy, itchy! Freeze!',
@@ -102,18 +102,18 @@ const step5: PageTexts = [
   'That evening, Ingmar comes home from the pond, dripping and cool and rested. He chuckles a low, rumbly chuckle. “Now you know why you got all the easy days,” he says. “You were being saved for the hard part.”',
   '“Please,” says Twyla, “may I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who adores standing still and has never once wiggled. Twyla is hitched up right beside Ingmar.',
   'Ploughing is hard! Puff, puff! Her legs ache. But Twyla’s wiggles shake the seeds right into the soil. She makes up a new song: “Proud old ox! Work, work, side by side! Me too, me too, I wiggle and I plough!”',
-  'And Old Ingmar, who never, ever sings, sings along in a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! One more time!',
+  'And Old Ingmar, who never, ever joins in, joins in with a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! One more time!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Clap your hands, {name}! Here comes Twyla Jinglehoof, a toffee-brown young cow with a white star on her nose and tiny brass bells on her tail. Jingle, jingle! Twyla sings about absolutely everything: grass, clouds, puddles, her own four feet.',
   'Across the fence, Old Ingmar Furrowgrey the ox ploughs the long field under the low pink moon, with his lunch bucket hanging on one enormous horn. Plod, plod. He hums very low, like a far-off drum, “Mmm, one more row.”',
-  'Twyla makes up a song about him, of course. She sings, “Poor old ox!” You sing, “Plod, plod!” “Work, work, all day long!” Clap, clap! “Not me, not me, I wiggle and I sing!” Wiggle, wiggle! Everybody, one more time!',
+  'Twyla makes up a song about him, of course. She says, “Poor old ox!” You say, “Plod, plod!” “Work, work, all day long!” Clap, clap! “Not me, not me, I wiggle and I sing!” Wiggle, wiggle! Everybody, one more time!',
   'Ingmar looks at Twyla over the fence for a long, long time. “Hmph,” he says. That is all he says. His lunch bucket swings gently. He turns slowly at the end of the row, the way he always does, and keeps on ploughing.',
   '“Why don’t I ever have to work?” Twyla asks Farmer Ludmilla. “Oh, you are being saved for something very special, dear,” says the farmer, patting her head. Special! Twyla sings her song again, much louder, with extra wiggles and a twirl.',
   'Every day, Twyla lies in the buttercups and sings while Ingmar ploughs. Stomp, stomp! {name} carries a bucket of cool water to hot, tired Ingmar. “Hmph,” says Ingmar. “Thank you.” Then he looks at Twyla. “She’ll see.”',
-  'The night before the Fair, the farmer brings soap, brushes, curlers, bell polish and a bow as big as a cartwheel. “All for ME?” sings Twyla, twirling until her bells tangle. “I knew it! I knew I was special!”',
+  'The night before the Fair, the farmer brings soap, brushes, curlers, bell polish and a bow as big as a cartwheel. “All for ME?” says Twyla, twirling until her bells tangle. “I knew it! I knew I was special!”',
   'Fair Day! The farmer takes off Ingmar’s heavy harness and scratches his ears. “Day off, old friend.” Ingmar strolls to the pond. Twyla trots off to the Harvest Moon Fair, ribbons flying, bells ringing. Jingle, jingle, jingle!',
   'Twyla is scrubbed, fluffed and curled until she squeaks. Judge Fusterly, a very tall stork with a very short temper, taps a clipboard. “The Stillest Cow Contest! Stand perfectly still for three whole hours.” Ready? FREEZE! Freeze, {name}!',
   'Twyla freezes. Her tail wants to wiggle. Her bells want to jingle. Her feet want to dance a tiny dance. Then a fly lands right on the very end of her nose and starts washing its face. Itchy, itchy, itchy! Freeze!',
@@ -123,7 +123,7 @@ const step6: PageTexts = [
   'That evening, Ingmar comes home from the pond, dripping and cool and thoroughly rested. He chuckles a low, rumbly chuckle, the first one anybody has heard. “Now you know why you got all the easy days,” he says. “You were being saved for the hard part.”',
   '“Please,” says Twyla, very politely, “may I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who adores standing still and has never once wiggled in her life. Twyla is hitched up right beside Ingmar.',
   'Ploughing is hard! Puff, puff! Her legs ache and her bells are muddy. But Twyla’s wiggles shake the seeds right down into the soil. She makes up a new song: “Proud old ox! Work, work, side by side! Me too, me too, I wiggle and I plough!”',
-  'And Old Ingmar, who never, ever sings, sings along in a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! Everybody, one more time, all the way to the end of the row!',
+  'And Old Ingmar, who never, ever joins in, joins in with a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! Everybody, one more time, all the way to the end of the row!',
 ];
 
 export default {

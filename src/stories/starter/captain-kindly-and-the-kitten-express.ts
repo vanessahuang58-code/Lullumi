@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} drives a train today! It’s called the Kitten Express. {name}’s train name is Captain Kindly.',
   'Four kittens are on the train. They are Sardine, Pepper, Toffee and Clove. The train will take them to their new homes. “All aboard!”',
-  'Choo-choo! Off they go. The train is named Pennywhistle, and she can talk! The kittens sing, “Mew-mew!”',
+  'Choo-choo! Off they go. The train is named Pennywhistle, and she can talk! The kittens say, “Mew-mew!”',
   'Squeeeal! Stop! There’s a bridge over the river. But the bridge is broken! They can’t get across.',
   'Pennywhistle is worried. When she’s worried, she gets the hiccups! Hic-toot! Hic-toot!',
   'The toots are so loud that the beavers hear them. Up they pop out of the river! “Did somebody call us?”',
@@ -36,7 +36,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Captain {name} Kindly straightens a shiny conductor’s hat. Today the Kitten Express takes four kittens to their brand-new homes.',
   'Ticket check! Punch, Sardine. Punch, Pepper. Punch, Toffee. Punch, Clove, who is sitting in the captain’s hat again. “All aboard, all the way home!”',
-  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields. Mew-mew, sing the kittens from their basket car.',
+  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields. Mew-mew, call the kittens from their basket car.',
   'Squeeeal! Pennywhistle stops just in time. The bridge over Rushwater River has a big crack and a missing beam!',
   'Pennywhistle is a worrier. When she worries, she gets the hiccups. Hic-toot! Hic-toot! Her cheeks go red.',
   'But the hiccup toots echo far down the river, and up pop the Birchbottom beavers. “Did somebody call?”',
@@ -52,7 +52,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Captain {name} Kindly straightens a shiny conductor’s hat with a gold button. Today the Kitten Express has a very important job: taking four kittens to their brand-new homes.',
   'Ticket check! Punch, Sardine. Punch, Pepper. Punch, Toffee. Punch, Clove, who is sitting in the captain’s hat again, for the third time today. “All aboard, all the way home!”',
-  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields and sleepy cows. Mew-mew, mew-mew, sing the kittens from their basket car.',
+  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields and sleepy cows. Mew-mew, mew-mew, call the kittens from their basket car.',
   'Squeeeal! Pennywhistle stops just in time. The wooden bridge over Rushwater River has a big crack in it, and the middle beam is missing!',
   'Now, Pennywhistle is a worrier. And when she worries, she gets the hiccups. Hic-toot! Hic-toot! Her round cheeks go bright red. “Oh, I’m so sorry!”',
   'But the hiccup toots bounce far down the river, from bank to bank, and up pop the Birchbottom beavers, dripping wet. “Did somebody call for help?”',
@@ -68,7 +68,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Captain {name} Kindly straightens a shiny conductor’s hat with a gold button on the front. Today the Kitten Express has a very important job: taking four kittens to their brand-new homes.',
   'Ticket check! Punch, Sardine. Punch, Pepper. Punch, Toffee. Punch, Clove, who is sitting in the captain’s hat again, for the third time today. “All aboard, all the way home!”',
-  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields and sleepy cows, her round face smiling. Mew-mew, mew-mew, sing the kittens from their basket car.',
+  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields and sleepy cows, her round face smiling. Mew-mew, mew-mew, call the kittens from their basket car.',
   'Squeeeal! Pennywhistle’s brakes screech, and she stops just in time. The wooden bridge over Rushwater River has a big crack in it, and the middle beam is missing!',
   'Now, Pennywhistle is a worrier. And when she worries, she gets the hiccups. Hic-toot! Hic-toot! Hic-toot! Her round cheeks go bright red. “Oh dear, I’m so sorry! I can’t stop!”',
   'But the hiccup toots bounce far down the river, from bank to bank, and up pop the Birchbottom beavers, dripping wet and very curious. “Did somebody call for help?”',
@@ -84,7 +84,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Captain {name} Kindly straightens a shiny conductor’s hat with a gold button on the front and checks the big pocket watch. Today the Kitten Express has a very important job: taking four kittens to their brand-new homes.',
   'Ticket check! Punch, Sardine. Punch, Pepper. Punch, Toffee. Punch, Clove, who is sitting in the captain’s hat again, for the third time today, looking very pleased about it. “All aboard, all the way home!”',
-  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields and sleepy brown cows, her round face smiling at everyone she passes. Mew-mew, mew-mew, sing the kittens from their basket car.',
+  'Choo-choo! Pennywhistle the little green engine puffs past sunflower fields and sleepy brown cows, her round face smiling at everyone she passes. Mew-mew, mew-mew, call the kittens from their basket car.',
   'Squeeeal! Pennywhistle’s brakes screech, and she stops just in time. The old wooden bridge over Rushwater River has a big crack running across it, and the middle beam has washed away completely!',
   'Now, Pennywhistle is a worrier. And when she worries, she gets the hiccups. Hic-toot! Hic-toot! Hic-toot! Her round cheeks go bright red. “Oh dear, I’m so sorry! I can’t stop, and it’s so embarrassing!”',
   'But the hiccup toots bounce far down the river, from bank to bank to bank, and up pop the Birchbottom beavers, dripping wet and very curious. “Did somebody call for help? We heard a very unusual whistle.”',

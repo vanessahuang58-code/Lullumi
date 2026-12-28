@@ -3,7 +3,7 @@ import type { PageTexts, StarterStory } from '../starter/types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Hush, {name}. Stars.',
-  'La, la… HOOOWL!',
+  'Soft, soft… HOOOWL!',
   'CLANG-A-LANG! “Hush, wolf!”',
   'Poor Mabbott. Alone.',
   'BANG! TOOT! CLANG!',
@@ -12,14 +12,14 @@ const step1: PageTexts = [
   'Oh! Two faces.',
   'Oh! Sorry, Mabbott.',
   'A sock for the bell.',
-  'La, la… hoo.',
+  'Soft, soft… hoo.',
   'Goodnight, {name}.',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Shh, {name}. You’re on a hill at night. You can see so many stars from here!',
-  'This is Mabbott. He’s a wolf who sings to the moon. He starts softly. La, la… But then he goes HOOOWL!',
+  'This is Mabbott. He’s a wolf who sings to the moon. He starts off soft and low. But then he goes HOOOWL!',
   'CLANG! Marjolaine and her brother take care of sheep on the hill. Marjolaine rings a big bell. “You’re too loud, wolf! Go away!”',
   'So Mabbott goes far away to sing. He’s all alone. But {name} can hear him, and it sounds so pretty.',
   'One night, there’s a lot of noise. BANG! TOOT! CLANG! It’s not Mabbott! The shepherds are having a party in Marjolaine’s cottage.',
@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'The music stops. The door opens. Marjolaine and her brother look out.',
   '{name} points at the lambs. They’re all awake! “Oh,” says Marjolaine. “We told you to be quiet, and then we were loud. We’re sorry, Mabbott!”',
   'The lambs can’t go back to sleep. So her brother puts a sock on the bell. “Mabbott, will you sing to them?” he asks.',
-  'Mabbott sings very softly. La, la… hoo. No big howl this time! All the lambs yawn.',
+  'Mabbott sings very softly. Hoo, hoo… hoo. No big howl this time! All the lambs yawn.',
   'Now the lambs are asleep. Goodnight, lambs. Goodnight, Mabbott. Goodnight, {name}.',
 ];
 

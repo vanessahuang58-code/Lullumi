@@ -75,7 +75,7 @@ export default {
         'Snow! Hold paws.',
         'So many penguins!',
         'Sing, Pip!',
-        'La la la!',
+        'Pip sings!',
         'Mum! Hug!',
         'A pebble for {name}!',
       ],

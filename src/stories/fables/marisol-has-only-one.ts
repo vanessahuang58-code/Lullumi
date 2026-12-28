@@ -15,12 +15,12 @@ const step1: PageTexts = [
   'Stop! Safe!',
   'What a lion!',
   'Yours too.',
-  'All sing: hum-dee-dum!',
+  'All say: hum-dee-dum!',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Marisol is a lion. Kiki is her cub. They go to a big picnic with {name}. Marisol walks slowly and sings, “Hum-dee-dum!”',
+  'Marisol is a lion. Kiki is her cub. They go to a big picnic with {name}. Marisol walks slowly and says, “Hum-dee-dum!”',
   'Lots of moms are there with their babies. Mrs. Hogwallop the pig has eleven piglets in striped socks!',
   'Madame Ribbitson the frog has three hundred babies! They’re in a bathtub with wheels. And the hen has twenty-two chicks.',
   'There’s only one spot left. It’s next to some ants. They take Marisol’s sandwich! She’s not mad. “Hum-dee-dum!”',
@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'Marisol walks down the hill. She puts out one paw, and she stops the bathtub. Phew! The baby frogs are safe.',
   'Kiki helps get all the little ones back. “You have only one,” says the pig. “But what a lion!”',
   '“We’re sorry that we laughed,” says the frog. “All our babies are great,” says Marisol. “One or lots!”',
-  'The ants even give the sandwich back! Then Kiki shows everyone her mom’s song. “Hum-dee-dum, it’s all sunny!”',
+  'The ants even give the sandwich back! Then Kiki shows everyone her mom’s saying. “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'Under two suns, Marisol the lioness flip-flops to the Big Family Picnic. Kiki the cub and {name} come too. Hum-dee-dum!',
   'Marisol stops to sniff every flower, so they’re last. Mrs. Hogwallop is already there, with eleven piglets in eleven striped socks.',
   'Madame Ribbitson has three hundred tadpoles in a bathtub on wheels. Mrs. Peckabee has twenty-two chicks… and one ladybird.',
-  'The only spot left is by the anthill. The ants carry off Marisol’s sandwich. She just sings, “Hum-dee-dum, it’s all sunny.”',
+  'The only spot left is by the anthill. The ants carry off Marisol’s sandwich. She just says, “Hum-dee-dum, it’s all sunny.”',
   '“I have eleven!” “I have three hundred!” “I have twenty-two!” Then they all look at Marisol. “How many have YOU got?”',
   '“One,” says Marisol. The others laugh. “Only ONE?” Marisol sips her smoothie. “Only one. But she’s a lion.”',
   'Piglets knock her smoothie over. Tadpoles splash her fur frizzy. Chicks skip with her tail. “Hum-dee-dum, it’s all sunny.”',
@@ -51,12 +51,12 @@ const step3: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, and stops the bathtub with one paw, right at the water’s edge.',
   'Kiki counts the chicks back. {name} gathers piglets and socks. “Only one,” says Mrs. Hogwallop. “But what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson. “Yours are wonderful too,” says Marisol. “It was never about how many.”',
-  'Then the ants bring back the sandwich, and Kiki teaches everyone the song. “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants bring back the sandwich, and Kiki teaches everyone the saying. “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Under two suns, Marisol the lioness flip-flops slowly to the Big Family Picnic. Kiki the cub and {name} come too. Marisol sips a mango smoothie and sings, “Hum-dee-dum, it’s all sunny.”',
+  'Under two suns, Marisol the lioness flip-flops slowly to the Big Family Picnic. Kiki the cub and {name} come too. Marisol sips a mango smoothie and says, “Hum-dee-dum, it’s all sunny.”',
   'Marisol stops to sniff every flower, so they arrive last. Mrs. Hogwallop the warthog is already there, with eleven piglets in eleven striped socks, all talking at once.',
   'Madame Ribbitson the frog has three hundred tadpoles in a bathtub on wheels. Mrs. Peckabee the guinea hen has twenty-two chicks who count off. “…twenty-two, twenty-three?” It’s a ladybird.',
   'The only spot left is right next to the anthill. Marching ants carry off Marisol’s sandwich, one crumb at a time. Marisol just leans back. “Hum-dee-dum, it’s all sunny.”',
@@ -69,12 +69,12 @@ const step4: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, not hurrying one bit, and stops the bathtub with one paw, right at the water’s edge. Three hundred tadpoles cheer. “Blub!”',
   'Kiki counts the chicks back, calm and slow. {name} gathers piglets and socks. Mrs. Hogwallop blinks. “Only one,” she says softly. “But my word, what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson. Marisol shakes her head. “Yours are all wonderful too. It was never about how many. It’s about how they shine.”',
-  'Then the ants march back with Marisol’s sandwich, and Kiki teaches every little one the song. Eleven piglets, three hundred tadpoles and twenty-two chicks sing, “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants march back with Marisol’s sandwich, and Kiki teaches every little one the saying. Eleven piglets, three hundred tadpoles and twenty-two chicks say, “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Under two suns on the Twin-Sun Savannah, Marisol the lioness flip-flops slowly to the Big Family Picnic. Kiki the cub and {name} come too. Marisol wears a flower behind one ear, sips a mango smoothie, and sings, “Hum-dee-dum, it’s all sunny.”',
+  'Under two suns on the Twin-Sun Savannah, Marisol the lioness flip-flops slowly to the Big Family Picnic. Kiki the cub and {name} come too. Marisol wears a flower behind one ear, sips a mango smoothie, and says, “Hum-dee-dum, it’s all sunny.”',
   'Marisol stops to sniff every single flower on the way, so they arrive last. Mrs. Hogwallop the warthog is already there, with eleven piglets in eleven striped socks, all talking at once and none of them listening.',
   'Madame Ribbitson the frog has three hundred tadpoles in a bathtub on wheels. Mrs. Peckabee the guinea hen has twenty-two chicks who count off in a line. “…twenty-one, twenty-two, twenty-three?” It’s a ladybird. Again.',
   'The only spot left is right next to the anthill. A line of marching ants carries off Marisol’s sandwich, one crumb at a time. Marisol just leans back on her towel. “Hum-dee-dum, it’s all sunny.”',
@@ -87,12 +87,12 @@ const step5: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, not hurrying one little bit, and stops the bathtub with one paw, right at the water’s edge. Three hundred tadpoles cheer at once. “Blub-blub-hooray!”',
   'Kiki counts the chicks back into line, calm and slow, ladybird included. {name} gathers up piglets and socks. Mrs. Hogwallop blinks. “Only one,” she says softly. “But my word, what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson, looking at her toes. Marisol shakes her head. “Yours are all wonderful too. It was never about how many. It’s about how each one shines.”',
-  'Then the ants march back with Marisol’s sandwich, one crumb at a time, and Kiki teaches every little one the song. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird sing, “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants march back with Marisol’s sandwich, one crumb at a time, and Kiki teaches every little one the saying. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird say, “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Under two warm suns on the Twin-Sun Savannah, Marisol the lioness flip-flops slowly to the Big Family Picnic. Kiki the cub and {name} come too. Marisol wears a pink flower behind one ear, sips a mango smoothie through a bendy straw, and sings, “Hum-dee-dum, it’s all sunny.”',
+  'Under two warm suns on the Twin-Sun Savannah, Marisol the lioness flip-flops slowly to the Big Family Picnic. Kiki the cub and {name} come too. Marisol wears a pink flower behind one ear, sips a mango smoothie through a bendy straw, and says, “Hum-dee-dum, it’s all sunny.”',
   'Marisol stops to sniff every single flower on the way, even the prickly ones, so they arrive last. Mrs. Hogwallop the warthog is already there, with eleven piglets in eleven striped socks, all talking at once and none of them listening.',
   'Madame Ribbitson the frog has three hundred tadpoles in a bathtub on wheels. Mrs. Peckabee the guinea hen has twenty-two chicks who count off in a perfect line. “…twenty-one, twenty-two, twenty-three?” It’s a ladybird. Again. It always is.',
   'The only spot left is right next to the anthill. A long line of marching ants carries off Marisol’s sandwich, one crumb at a time, like a tiny parade. Marisol just leans back on her stripy towel. “Hum-dee-dum, it’s all sunny.”',
@@ -105,7 +105,7 @@ const step6: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, not hurrying one little bit, and stops the bathtub with one paw, right at the water’s edge, without spilling a drop. Three hundred tadpoles cheer at once. “Blub-blub-hooray!”',
   'Kiki counts the chicks back into line, calm and slow, ladybird included. {name} gathers up piglets and socks, matching every pair. Mrs. Hogwallop blinks. “Only one,” she says softly. “But my word, what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson, looking down at her webbed toes. Marisol shakes her head kindly. “Yours are all wonderful too. It was never about how many. It’s about how each one shines.”',
-  'Then the ants march back with Marisol’s sandwich, one crumb at a time, to say sorry, and Kiki teaches every little one the song. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird sing, “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants march back with Marisol’s sandwich, one crumb at a time, to say sorry, and Kiki teaches every little one the saying. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird say, “Hum-dee-dum, it’s all sunny!”',
 ];
 
 export default {

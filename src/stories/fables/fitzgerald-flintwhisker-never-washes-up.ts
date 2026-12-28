@@ -62,7 +62,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Fitzgerald the fox on Hazelby Hill hates washing up, so all his plates are flat, with not one bowl or cup. “No bubbles for me,” he sings. “Flat is fine!”',
+  'Fitzgerald the fox on Hazelby Hill hates washing up, so all his plates are flat, with not one bowl or cup. “No bubbles for me,” he says. “Flat is fine!”',
   'Fitz serves soup to Gale the crane and {name} on plates so flat. Gale’s long beak goes tap, tap, tap, and that is that. She smiles politely, tummy rumbling.',
   '“TOO FLAT! TOO TALL! CAN’T EAT AT ALL!” Fitz slurps up Gale’s soup too, plate and all. Gale bows very low and goes home. “Toodle-oo.”',
   'Next night, Gale serves stew in jars so tall and thin. Her beak dips in. But Fitz can’t get his snout in! Lick, lick at the rim. Not a crumb!',
@@ -82,7 +82,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Fitzgerald the fox on Hazelby Hill hates washing up, so all his plates are flat, with not one bowl or cup. “No bubbles for me,” he sings. “One lick, and flat is fine!”',
+  'Fitzgerald the fox on Hazelby Hill hates washing up, so all his plates are flat, with not one bowl or cup. “No bubbles for me,” he says. “One lick, and flat is fine!”',
   'Fitz serves leek soup to Gale the crane and {name} on plates so flat. Gale’s long beak goes tap, tap, tap, and that is that. She smiles politely, her tummy rumbling.',
   '“TOO FLAT! TOO TALL! CAN’T EAT AT ALL!” Fitz slurps up Gale’s soup too, plate and all. “Not hungry? Shame!” Gale bows very low and goes home. “Toodle-oo.”',
   'Next night, Gale serves carrot stew in jars so tall and thin. Her beak dips in. But Fitz can’t get his snout in! Lick, lick at the rim. Not one single crumb!',
@@ -102,7 +102,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Fitzgerald Flintwhisker, the fox on Hazelby Hill, hates washing up, so all his plates are flat, with not one bowl or cup. “No bubbles for me,” he sings, swishing his tail. “One lick, and flat is fine! Why scrub?”',
+  'Fitzgerald Flintwhisker, the fox on Hazelby Hill, hates washing up, so all his plates are flat, with not one bowl or cup. “No bubbles for me,” he says, swishing his tail. “One lick, and flat is fine! Why scrub?”',
   'Fitz serves leek soup to Gale the crane and {name} on plates so flat. Gale’s long, pointy beak goes tap, tap, tap, and that is that. She smiles politely, her tummy rumbling like faraway thunder.',
   '“TOO FLAT! TOO TALL! CAN’T EAT AT ALL!” Fitz slurps up Gale’s soup too, plate and all. “Not hungry? Shame!” Gale bows very low and goes home. “Toodle-oo,” she says, thinking hard.',
   'Next night, Gale serves carrot stew in jars so tall and thin. Her beak dips right in. But Fitz can’t get his snout in! Lick, lick, lick at the rim. Not one single crumb! Not even a pea!',

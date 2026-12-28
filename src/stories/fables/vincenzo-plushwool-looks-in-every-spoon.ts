@@ -18,9 +18,9 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Fluffalina, a little llama. When things go wrong, she doesn’t get mad. She sings, “Cool as a pool, soft as wool!”',
+  'This is Fluffalina, a little llama. When things go wrong, she doesn’t get mad. She says, “Cool as a pool, soft as wool!”',
   'Vincenzo is her big brother. His hair is so fluffy! He looks at himself in anything that shines.',
-  'They’re at the market with {name}. Vincenzo looks in a mirror. “I look good!” he says. “You’re messy.” That’s mean. Fluffalina just sings.',
+  'They’re at the market with {name}. Vincenzo looks in a mirror. “I look good!” he says. “You’re messy.” That’s mean. Fluffalina just hums.',
   'He looks at himself in a shiny teapot. Crash! He knocks over the apples! Fluffalina and {name} pick them up. “Cool as a pool!”',
   'He looks at himself in a trumpet. PARP! Now his hair is all flat! Fluffalina fluffs it up for him.',
   'A little goat named Bibby is crying. She can’t find her mama. “Not now,” says Vincenzo. But Fluffalina sits with her.',
@@ -29,12 +29,12 @@ const step2: PageTexts = [
   'Then they go home. “Papa, I look the best of all the llamas!” says Vincenzo. “And I’m the messy one,” says Fluffalina.',
   'Papa hugs them both. “It’s nice to look good,” he says. “But it’s even better to be kind, like Fluffalina.”',
   '“You were the best today,” Vincenzo tells her. He lets her use his comb. BOING! Now her hair sticks up. They laugh!',
-  'Now Vincenzo uses his mirror to help others. Flash! Hello, Bibby! And they all sing, “Cool as a pool, soft as wool!”',
+  'Now Vincenzo uses his mirror to help others. Flash! Hello, Bibby! And they all say, “Cool as a pool, soft as wool!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'This is Fluffalina Plushwool, the coolest little llama in Highpuff. When things go wrong, she sings, “Cool as a pool, soft as wool.”',
+  'This is Fluffalina Plushwool, the coolest little llama in Highpuff. When things go wrong, she says, “Cool as a pool, soft as wool.”',
   'Her big brother Vincenzo has the fluffiest topknot in the mountains. He admires himself in every shiny thing.',
   'At the market mirror, Vincenzo says, “I’m so handsome. You’re so scruffy.” Fluffalina’s ears wobble. “Cool as a pool…”',
   'Vincenzo admires himself in a teapot. Crash! Apples everywhere! Fluffalina and {name} pick them up. “Cool as a pool, soft as wool.”',
@@ -45,14 +45,14 @@ const step3: PageTexts = [
   'At home, Vincenzo says, “Papa, I’m the handsomest llama in Highpuff!” “And I’m the scruffy one,” says Fluffalina quietly.',
   'Papa hugs them both. “Vincenzo, make your heart as lovely as your fluff. Fluffalina, your kindness shines brighter than any fluff.”',
   '“You were the coolest one today,” Vincenzo tells Fluffalina. He lends her his comb. Her wool goes BOING! They both laugh.',
-  'Now Vincenzo uses shiny things to help. Flash! Hello, Bibby! And {name} sings along, “Cool as a pool, soft as wool!”',
+  'Now Vincenzo uses shiny things to help. Flash! Hello, Bibby! And {name} joins in, “Cool as a pool, soft as wool!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'This is Fluffalina Plushwool, the coolest little llama in Highpuff Village. Her wool is short and shaggy. When things go wrong, she just sings, “Cool as a pool, soft as wool.”',
+  'This is Fluffalina Plushwool, the coolest little llama in Highpuff Village. Her wool is short and shaggy. When things go wrong, she just says, “Cool as a pool, soft as wool.”',
   'Her big brother, Vincenzo, has the fluffiest topknot in the mountains. He combs it a hundred times a day and admires himself in every shiny thing: spoons, windows, kettles.',
-  'At the Moon Market there’s a big mirror. “Look! I’m so handsome,” says Vincenzo. “And you’re so scruffy.” Fluffalina’s ears wobble. Then she sings, “Cool as a pool…”',
+  'At the Moon Market there’s a big mirror. “Look! I’m so handsome,” says Vincenzo. “And you’re so scruffy.” Fluffalina’s ears wobble. Then she says, “Cool as a pool…”',
   'Mishap one: Vincenzo admires himself in a teapot and bumps the apple cart. Crash! Apples everywhere! Fluffalina and {name} calmly pick them up. “Cool as a pool, soft as wool.”',
   'Mishap two: Vincenzo admires himself in the band’s trumpet. PARP! His topknot goes flat as a pancake. “My fluff!” Fluffalina calmly fluffs it back up. “Cool as a pool.”',
   'Mishap three: a tiny goat called Bibby is lost and crying. “Not now,” says Vincenzo. “My fluff is busy.” But Fluffalina sits right down beside Bibby, calm as anything.',
@@ -61,14 +61,14 @@ const step4: PageTexts = [
   'That evening, Vincenzo looks in the hall mirror. “Papa, I’m the handsomest llama in Highpuff!” Fluffalina looks too. “And I’m the scruffy one,” she says quietly.',
   'Papa Plushwool hugs them both. “Vincenzo, make your heart as lovely as your fluff. Fluffalina, your kindness shines brighter than any fluff. And your wool is perfect for hugs.”',
   '“Fluffalina, you were the coolest one today,” says Vincenzo. He lends her his comb. She combs her wool up tall. BOING! It springs right back out. They both laugh.',
-  'Now Vincenzo uses shiny things to help. Flash! Hello, Bibby, up the mountain! And Fluffalina, Vincenzo and {name} all sing, “Cool as a pool, soft as wool!”',
+  'Now Vincenzo uses shiny things to help. Flash! Hello, Bibby, up the mountain! And Fluffalina, Vincenzo and {name} all say, “Cool as a pool, soft as wool!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'This is Fluffalina Plushwool, the coolest little llama in Highpuff Village, way up in the mountains under two suns. Her wool is short and shaggy. When things go wrong, she just sings, “Cool as a pool, soft as wool.”',
+  'This is Fluffalina Plushwool, the coolest little llama in Highpuff Village, way up in the mountains under two suns. Her wool is short and shaggy. When things go wrong, she just says, “Cool as a pool, soft as wool.”',
   'This is her big brother, Vincenzo. He has the fluffiest topknot in the mountains, and he combs it a hundred times a day. He admires himself in every shiny thing he passes: spoons, windows, puddles, kettles.',
-  'At the Moon Market there is a big old mirror. “Look at me! I’m so handsome,” says Vincenzo. “And you’re so scruffy.” Fluffalina’s ears wobble a little. Then she sings, “Cool as a pool, soft as wool.”',
+  'At the Moon Market there is a big old mirror. “Look at me! I’m so handsome,” says Vincenzo. “And you’re so scruffy.” Fluffalina’s ears wobble a little. Then she says, “Cool as a pool, soft as wool.”',
   'Mishap number one: Vincenzo stops to admire himself in a shiny teapot and bumps the apple cart. Crash! Apples roll everywhere. Fluffalina and {name} calmly pick them all up. “Cool as a pool, soft as wool.”',
   'Mishap number two: Vincenzo admires himself in the shiny trumpet of the market band. PARP! His topknot goes as flat as a pancake. “My fluff!” he wails. Fluffalina calmly fluffs it back up. “Cool as a pool, soft as wool.”',
   'Mishap number three: a tiny goat called Bibby is lost and crying by the cheese stall. “Not now,” says Vincenzo. “My fluff is very busy.” But Fluffalina sits right down beside Bibby, as calm as anything.',
@@ -77,14 +77,14 @@ const step5: PageTexts = [
   'That evening, Vincenzo looks in the big hall mirror. “Papa, I’m the handsomest llama in Highpuff!” Fluffalina looks too. “And I’m the scruffy one,” she says quietly. Her ears droop.',
   'Papa Plushwool, big and grey in his pompom poncho, hugs them both. “Vincenzo, make your heart as lovely as your fluff. Fluffalina, your kindness shines brighter than any fluff. And your wool is perfect for hugs.”',
   'Vincenzo thinks for a long time. “Fluffalina, you were the coolest one today,” he says. He lends her his comb. She combs her wool up tall, and it goes BOING, right back out. They both laugh.',
-  'Now when Vincenzo sees something shiny, he doesn’t just admire himself. He uses it to help. Flash! Hello, Bibby, up the mountain! And Fluffalina, Vincenzo and {name} all sing, “Cool as a pool, soft as wool!”',
+  'Now when Vincenzo sees something shiny, he doesn’t just admire himself. He uses it to help. Flash! Hello, Bibby, up the mountain! And Fluffalina, Vincenzo and {name} all say, “Cool as a pool, soft as wool!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'This is Fluffalina Plushwool, the coolest little llama in Highpuff Village, way up in the mountains under two warm suns. Her wool is short and shaggy, and it sticks out sideways. When anything goes wrong, she just sings, “Cool as a pool, soft as wool.”',
+  'This is Fluffalina Plushwool, the coolest little llama in Highpuff Village, way up in the mountains under two warm suns. Her wool is short and shaggy, and it sticks out sideways. When anything goes wrong, she just says, “Cool as a pool, soft as wool.”',
   'This is her big brother, Vincenzo. He has the fluffiest, tallest topknot in all the mountains, and he combs it a hundred times a day. He admires himself in every shiny thing he passes: spoons, windows, puddles, kettles, even doorknobs.',
-  'At the Moon Market there is a big old mirror with a golden frame. “Look at me! I’m so handsome,” says Vincenzo. “And you’re so scruffy.” Fluffalina’s ears wobble a little. Then she sings, “Cool as a pool, soft as wool.”',
+  'At the Moon Market there is a big old mirror with a golden frame. “Look at me! I’m so handsome,” says Vincenzo. “And you’re so scruffy.” Fluffalina’s ears wobble a little. Then she says, “Cool as a pool, soft as wool.”',
   'Mishap number one: Vincenzo stops to admire himself in a shiny teapot and bumps right into the apple cart. Crash! Apples roll everywhere. Fluffalina and {name} calmly pick them all up, one by one. “Cool as a pool, soft as wool.”',
   'Mishap number two: Vincenzo admires himself in the shiny trumpet of the market band. PARP! His topknot goes as flat as a pancake. “My fluff!” he wails. Fluffalina calmly fluffs it back up with her nose. “Cool as a pool, soft as wool.”',
   'Mishap number three: a tiny goat called Bibby is lost and crying by the cheese stall. “Not now,” says Vincenzo, fixing his topknot. “My fluff is very busy.” But Fluffalina sits right down beside Bibby, as calm as anything.',
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'That evening, Vincenzo looks in the big hall mirror and fluffs his topknot. “Papa, I’m the handsomest llama in Highpuff!” Fluffalina looks too. “And I’m the scruffy one,” she says quietly. Her ears droop.',
   'Papa Plushwool, big and grey in his poncho with seven pompoms, hugs them both. “Vincenzo, make your heart as lovely as your fluff. Fluffalina, your kindness shines brighter than any fluff. And your wool is perfect for hugs.”',
   'Vincenzo thinks for a long, long time. “Fluffalina, you were the coolest one today,” he says. He lends her his special comb. She combs her wool up tall, and it goes BOING, right back out sideways. They both laugh and laugh.',
-  'Now when Vincenzo sees something shiny, he doesn’t just admire himself. He uses it to help. Flash! Hello, Bibby, up on the mountain! And Fluffalina, Vincenzo and {name} all sing together, “Cool as a pool, soft as wool!”',
+  'Now when Vincenzo sees something shiny, he doesn’t just admire himself. He uses it to help. Flash! Hello, Bibby, up on the mountain! And Fluffalina, Vincenzo and {name} all say it together, “Cool as a pool, soft as wool!”',
 ];
 
 export default {
@@ -105,7 +105,7 @@ export default {
   touches: ['shout-along', 'feelings-strategy', 'oops-to-wow'],
   source: { tale: 'The Brother and the Sister', origin: "Aesop's Fables (Townsend no. 232)" },
   blurb:
-    'Vincenzo the llama has the fluffiest topknot in the mountains and admires it in every spoon, teapot and trumpet. His little sister Fluffalina has scruffy wool and the calmest song in Highpuff. When a tiny goat gets lost, {name} finds a much better use for Vincenzo’s pocket mirror.',
+    'Vincenzo the llama has the fluffiest topknot in the mountains and admires it in every spoon, teapot and trumpet. His little sister Fluffalina has scruffy wool and the calmest words in Highpuff. When a tiny goat gets lost, {name} finds a much better use for Vincenzo’s pocket mirror.',
   lesson: 'Being kind is what makes you truly lovely, inside and out.',
   artStyle:
     'Bright, playful cut-paper collage with painted tissue and patterned papers, crisp edges and soft drop shadows, on a sunny mountain-village background under two small suns. Palette: sky turquoise, sunflower yellow, raspberry pink, leaf green and warm cream wool. Highpuff Village is a cluster of round adobe houses on a green slope, with a Moon Market of striped stalls (an apple cart, a cheese stall, a three-piece band) and a big mirror in a curly golden frame. Fluffalina Plushwool is a small cream llama with short, shaggy wool that sticks out sideways like a dandelion clock, half-closed relaxed eyes, a little woven pink-and-orange saddle blanket and a daisy behind one ear; little musical notes float around her whenever she sings. Vincenzo Plushwool is a taller cream llama with a huge, swirly, perfectly combed topknot, long eyelashes, a gold neck ribbon, a tortoiseshell comb tucked in it and a small round pocket mirror in a satchel; he is always glancing sideways at shiny things, which show his tiny reflection. Papa Plushwool is a big grey llama in a striped poncho with seven bobbly pompoms. Bibby is a tiny white goat kid with a brass bell; Mama Bleatrice is a sturdy brown goat. The child wears a woolly hat with ear flaps and carries a market basket.',
@@ -148,12 +148,12 @@ export default {
     },
     {
       afterPage: 6,
-      ask: 'Little Bibby is crying. How should {name} cheer her up: sing Fluffalina’s song, or pull a funny face?',
+      ask: 'Little Bibby is crying. How should {name} cheer her up: say Fluffalina’s rhyme, or pull a funny face?',
       options: [
         {
           icon: '🎶',
-          label: 'Sing the song',
-          line: '{name} sings, “Cool as a pool, soft as wool,” and Bibby sniffs a smile.',
+          label: 'Say the rhyme',
+          line: '{name} says, “Cool as a pool, soft as wool,” and Bibby sniffs a smile.',
         },
         {
           icon: '😜',
