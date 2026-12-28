@@ -1,4 +1,5 @@
-import { line as l, type Line } from './template';
+import { line as l, slotsIn, type Line } from './template';
+import type { StoryKind } from './types';
 
 /**
  * A small adventure on the way, over two pages: something they meet, and how
@@ -11,12 +12,29 @@ export interface Scene {
   readonly lines: readonly [Line, Line];
   /** Gentle enough for a bedtime story. */
   readonly calm: boolean;
+  /** Where it can happen; left out when it fits anywhere. No streams on the moon. */
+  readonly where?: SceneWhere;
+  /** Plots (by id) it would contradict, like a chat with a friend who is across the river. */
+  readonly notWith?: readonly string[];
 }
+
+export type SceneWhere = 'outdoors' | 'space' | 'cozy';
+
+/** Where each kind of story is by the time its small adventures come. */
+export const sceneWhere: Readonly<Record<StoryKind, SceneWhere>> = {
+  galaxy: 'space',
+  silly: 'outdoors',
+  teamwork: 'outdoors',
+  mystery: 'outdoors',
+  bedtime: 'cozy',
+};
 
 export const scenes: readonly Scene[] = [
   {
     id: 'turtle-ferry',
     calm: false,
+    where: 'outdoors',
+    notWith: ['broken-bridge'],
     lines: [
       l(
         'A stream! Will it float?',
@@ -31,6 +49,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'badger-toll',
     calm: false,
+    where: 'outdoors',
     lines: [
       l(
         'Stop! Tell a joke!',
@@ -45,6 +64,8 @@ export const scenes: readonly Scene[] = [
   {
     id: 'backward-hill',
     calm: false,
+    where: 'outdoors',
+    notWith: ['heavy-load'],
     lines: [
       l(
         'Up, up, up the hill!',
@@ -59,6 +80,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'tunnel-song',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'A dark tunnel. One note.',
@@ -73,6 +95,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'lost-mood',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'Someone looked glum.',
@@ -87,6 +110,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'small-cloud',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'A tiny, sad cloud.',
@@ -101,6 +125,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'silly-sign',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'Which way?',
@@ -115,10 +140,11 @@ export const scenes: readonly Scene[] = [
   {
     id: 'ant-picnic',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'Snack time! Who took some?',
-        'Everyone was hungry, so they stopped to share some {food}. {name} looked away for a moment. When {name} looked back, there was a little less of it than before.',
+        'Everyone was hungry, so they stopped to share some {food}. {name} looked away for a moment. When {name} looked back, there was a little less than before.',
       ),
       l(
         'A tiny ant!',
@@ -129,6 +155,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'shared-secret',
     calm: true,
+    notWith: ['stuck-friend', 'broken-bridge', 'rainbow-bridge'],
     lines: [
       l(
         'A secret. Shh!',
@@ -143,6 +170,8 @@ export const scenes: readonly Scene[] = [
   {
     id: 'deep-puddle',
     calm: false,
+    where: 'outdoors',
+    notWith: ['stuck-friend', 'broken-bridge'],
     lines: [
       l(
         'Only a puddle. Splash!',
@@ -157,6 +186,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'owl-crossing',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'Stop, said the owl.',
@@ -171,6 +201,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'pebble-map',
     calm: true,
+    where: 'outdoors',
     lines: [
       l(
         'A funny map!',
@@ -185,6 +216,8 @@ export const scenes: readonly Scene[] = [
   {
     id: 'polite-door',
     calm: true,
+    where: 'outdoors',
+    notWith: ['secret-door'],
     lines: [
       l(
         'A door! Knock, knock!',
@@ -199,6 +232,7 @@ export const scenes: readonly Scene[] = [
   {
     id: 'big-wind',
     calm: false,
+    where: 'outdoors',
     lines: [
       l(
         'Whoosh! Hold on!',
@@ -210,12 +244,204 @@ export const scenes: readonly Scene[] = [
       ),
     ],
   },
+  {
+    id: 'floating-snack',
+    calm: true,
+    where: 'space',
+    lines: [
+      l(
+        'Snacks float in space!',
+        'It was time for a snack. But in space, nothing stays where you put it. {name} let go for one second, and away the {food} floated, turning slowly.',
+      ),
+      l(
+        'Chomp! Got it!',
+        '{buddy} swam after it through the air, paws paddling, and caught a bite. Then another. “Best snack ever,” said {buddy}, floating upside down. After that, everyone wanted to eat that way.',
+      ),
+    ],
+  },
+  {
+    id: 'star-crossing',
+    calm: true,
+    where: 'space',
+    lines: [
+      l(
+        'Stop! Stars go first!',
+        'A very small alien with a very big whistle held up one hand. “Stop, please,” it said. “Baby stars crossing.” They stopped. They waited.',
+      ),
+      l(
+        'Hello, baby stars!',
+        'Nine baby stars went by in a wobbly line. The last one stopped to look at {name}, forgot what it was doing, and had to be reminded. “Every single day,” said the alien, and waved them on.',
+      ),
+    ],
+  },
+  {
+    id: 'ticklish-rock',
+    calm: true,
+    where: 'space',
+    lines: [
+      l(
+        'A rock to rest on.',
+        'They sat down to rest on a big, round space rock. The rock giggled. “Sorry,” it said. “I am very ticklish, and nobody ever sits here.”',
+      ),
+      l(
+        'Tee-hee! Bye, rock!',
+        '{name} sat very, very still, to be polite. The rock told them a shortcut past the next three planets. Then {buddy} wagged by mistake, and the rock laughed so hard that they all slid off.',
+      ),
+    ],
+  },
+  {
+    id: 'late-letter',
+    calm: true,
+    where: 'space',
+    lines: [
+      l(
+        'Space mail! It is late.',
+        'A mail rocket pulled up beside them. “Letter for the moon,” said the pilot, who looked tired. “It is only a hundred years late. Do you know where the moon is?”',
+      ),
+      l(
+        'That way! Thank you!',
+        '{name} pointed. “Oh, the big round one,” said the pilot. “I went past it twice.” The letter said, “You look nice tonight.” Everyone agreed that it was still true.',
+      ),
+    ],
+  },
+  {
+    id: 'quiet-space',
+    calm: true,
+    where: 'space',
+    lines: [
+      l(
+        'Shh. Space is quiet.',
+        'Space was very big and very quiet. It was so quiet that {name} could hear {buddy} thinking. So {name} took out {instrument} and played one small note.',
+      ),
+      l(
+        'A star hummed back!',
+        'Far away, a star hummed it back. Then another did, a bit lower. Soon there was a song all around them, and space did not feel so big anymore.',
+      ),
+    ],
+  },
+  {
+    id: 'space-lost-found',
+    calm: true,
+    where: 'space',
+    lines: [
+      l(
+        'Come back!',
+        'Oops! Out of the bag floated {thing}. They all swam after, right into a cloud of lost things: one mitten, some buttons and a great many spoons. “So this is where things go,” said {name}.',
+      ),
+      l(
+        'Whose is it?',
+        'A small robot was putting the lost things in order. “This is yours,” it said, “and please take a mitten. I have so many.” {name} gave the mitten to {buddy}, who wore it as a hat all the way.',
+      ),
+    ],
+  },
+  {
+    id: 'shadow-shapes',
+    calm: true,
+    where: 'cozy',
+    notWith: ['lights-wont-dim'],
+    lines: [
+      l(
+        'A rabbit on the wall!',
+        'A bit of moonlight made a bright patch on the wall. {name} held up two fingers and made a shadow rabbit. {buddy} held up a paw and made a shadow paw.',
+      ),
+      l(
+        'The rabbit waved!',
+        '“That is a very good paw,” said {name} kindly. Then the shadow rabbit wiggled its ears, which was odd, because {name} had not moved. It waved goodnight and hopped off into the dark.',
+      ),
+    ],
+  },
+  {
+    id: 'traveling-yawn',
+    calm: true,
+    where: 'cozy',
+    lines: [
+      l(
+        'Yaaawn!',
+        '{name} yawned. {buddy} saw it and yawned too. The yawn went out of the window, along the fence, and into a passing cat.',
+      ),
+      l(
+        'It came back!',
+        'The cat gave it to an owl. The owl gave it to the moon, who has the biggest yawn of all. By the time it came back to {name}, it was so big that it took two tries.',
+      ),
+    ],
+  },
+  {
+    id: 'quiet-contest',
+    calm: true,
+    where: 'cozy',
+    notWith: ['noisy-night'],
+    lines: [
+      l(
+        'Who can be the quietest?',
+        '“Let’s see who can be the quietest,” whispered {name}. They sat without a sound. They heard a clock. They heard the wind. They heard {buddy} trying not to laugh.',
+      ),
+      l(
+        'The snail won.',
+        '“I win,” whispered somebody very small. It was a snail on the windowsill, who had been there the whole time. Nobody could say that was not fair.',
+      ),
+    ],
+  },
+  {
+    id: 'tuck-in-toy',
+    calm: true,
+    where: 'cozy',
+    lines: [
+      l(
+        'Goodnight, toy!',
+        '{name} tucked in {toy} under a tiny blanket. A minute later, the blanket was on the floor. {name} tucked it in again. The blanket slid off again.',
+      ),
+      l(
+        'Now it can see the moon.',
+        '“Maybe the blanket is not the problem,” said {name}, and turned everything around to face the window. After that, the blanket stayed right where it was. Some just like to see the moon.',
+      ),
+    ],
+  },
+  {
+    id: 'soft-song',
+    calm: true,
+    where: 'cozy',
+    lines: [
+      l(
+        'Play a soft, soft song.',
+        '{name} played {instrument} as softly as anyone can. It was a slow song with only four notes. {buddy} hummed along and got three of them right.',
+      ),
+      l(
+        'The crickets joined in.',
+        'Outside, the crickets stopped to listen. Then they joined in, very quietly, and they knew the fourth note. So the song was finished after all.',
+      ),
+    ],
+  },
+  {
+    id: 'late-crumbs',
+    calm: true,
+    where: 'cozy',
+    lines: [
+      l(
+        'A little bedtime bite.',
+        '{name} and {buddy} shared a small plate of {food}. “Just one bite each,” said {name}. They each took one bite. {buddy}’s was very large.',
+      ),
+      l(
+        'One bite for the moth.',
+        'One tiny bit was left. A moth landed beside it and looked at {name} politely. “You are right,” said {name}. “One bite each.” The moth ate it all up and did a slow, happy loop.',
+      ),
+    ],
+  },
+];
+
+/** What leads from a small adventure back to the trouble, so the story never forgets it. */
+export const wayBack: readonly Line[] = [
+  l('On we go!', '“That was fun,” said {buddy}. “But we still have to {goal}.”'),
+  l('What now?', '“Now,” said {name}, “how do we {goal}?”'),
+  l(
+    'Back to it!',
+    'Nobody had forgotten about {problem}. Not even for a minute. Well, maybe for one.',
+  ),
+  l('Time to help!', 'Then {name} remembered {problem}, and it was time to get back to it.'),
 ];
 
 /** What a scene is about: the cast it names besides the child and the mascot beside them. */
 export function sceneSlots({ lines }: Scene): readonly string[] {
-  const words = lines.map((line) => line.core).join(' ');
-  return [...new Set([...words.matchAll(/\{(\w+)\}/g)].map(([, slot]) => slot!))].filter(
+  return slotsIn(lines.map((line) => line.core).join(' ')).filter(
     (slot) => slot !== 'name' && slot !== 'buddy',
   );
 }

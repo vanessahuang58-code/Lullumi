@@ -8,6 +8,7 @@ import type { SchoolGrade } from '@/words/grades';
 
 import { mixStory, skeletonOfCombo, skeletonsFor } from './mixer';
 import { recipes } from './recipes';
+import { scenes } from './scenes';
 import { quirks, shapeSuits, twists, twistSuits } from './skeletons';
 import { storyText } from './storyText';
 import {
@@ -96,6 +97,44 @@ describe('the Story mixer', () => {
     }
   });
 
+  it('keeps a long book’s small adventures where the story is', () => {
+    const ids = (kind: StoryKind) =>
+      Array.from({ length: 30 }, (_, s) => make({ kind, length: 'long', seed: 900 + s })).flatMap(
+        ({ entry }) =>
+          entry.keys.filter((k) => k.startsWith('scene:')).map((k) => k.slice('scene:'.length)),
+      );
+    const where = (id: string) => scenes.find((scene) => scene.id === id)!.where;
+    expect(ids('galaxy').map(where)).not.toContain('outdoors');
+    expect(ids('galaxy').map(where)).not.toContain('cozy');
+    expect(ids('bedtime').map(where)).not.toContain('outdoors');
+    for (const kind of ['silly', 'teamwork', 'mystery'] as const) {
+      expect(ids(kind).map(where)).not.toContain('cozy');
+    }
+  });
+
+  it('names only plots there are in what a small adventure would contradict', () => {
+    const plots = storyKinds.flatMap((kind) => recipes[kind].premises.map((p) => p.id));
+    for (const { notWith = [] } of scenes)
+      expect(plots).toEqual(expect.arrayContaining([...notWith]));
+  });
+
+  it('has three small adventures left for every plot, at night too', () => {
+    for (const kind of storyKinds) {
+      for (const premise of recipes[kind].premises) {
+        const spark = { premise: premise.id, kind, text: '' };
+        const { entry } = make({ kind, spark, mood: 'bedtime', length: 'long', seed: 31 });
+        const told = entry.keys.filter((k) => k.startsWith('scene:'));
+        expect(new Set(told).size).toBe(3);
+      }
+    }
+  });
+
+  it('uses no blocked word in any small adventure', () => {
+    for (const { lines } of scenes) {
+      for (const { tiny, core } of lines) expect(findBlocked(`${tiny} ${core}`)).toEqual([]);
+    }
+  });
+
   it('gives what the family added its own part of a long book', () => {
     const { story } = make({
       idea: 'a dragon with a tuba',
@@ -103,7 +142,7 @@ describe('the Story mixer', () => {
       length: 'long',
       seed: 21,
     });
-    expect(story.text['4-5'].simple.join(' ')).toMatch(/picked up a tuba and played/);
+    expect(story.text['4-5'].simple.join(' ')).toMatch(/took out a tuba and played/);
   });
 
   it('fills every slot, and leaves only the child’s name for the reader', () => {

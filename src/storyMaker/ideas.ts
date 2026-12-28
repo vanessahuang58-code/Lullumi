@@ -215,49 +215,12 @@ const sortWords = [
   'seal',
 ];
 
-/**
- * Words young children say all the time that our lists miss, or only have
- * special kinds of ("African elephant"). What the story says comes first, then
- * other ways to say it.
- */
-const everydayWords: readonly (Ingredient & { readonly said: readonly string[] })[] = (
-  [
-    ['animals', 'Savanna and grassland', ['elephant', 'hippo', 'rhino']],
-    ['animals', 'Forest and woodland', ['fox', 'wolf', 'panda', 'bee', 'worm']],
-    [
-      'foods',
-      'Everyday foods',
-      [
-        'noodles|noodle',
-        'cheese',
-        'pickles|pickle',
-        'bread',
-        'candy',
-        'cookies|cookie',
-        'donuts|donut',
-        'sandwiches|sandwich',
-        'burgers|burger|hamburger',
-        'fries',
-        'milk',
-        'juice',
-        'rice',
-        'sushi',
-        'honey',
-        'cereal',
-        'lollipops|lollipop',
-        'peanut butter',
-      ],
-    ],
-    ['play', 'Classic toys', ['ball', 'doll', 'puzzle', 'blocks', 'toy train']],
-    ['objects', 'Things to find', ['phone']],
-    ['travel', 'Ways to travel', ['plane|airplane', 'fire truck|firetruck']],
-  ] as const
-).flatMap(([deck, group, items]) =>
-  items.map((item) => {
-    const [text, ...said] = item.split('|');
-    return { deck, group, text: text!, said: [text!, ...said] };
-  }),
-);
+/** Other words children say for something on our lists. */
+const sameAs: Readonly<Record<string, string>> = {
+  plane: 'airplane',
+  firetruck: 'fire truck',
+  hamburger: 'burgers',
+};
 
 /** Every ingredient by its lowercase name (and without a final "s"), built once. */
 function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
@@ -278,8 +241,14 @@ function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
     );
     if (item) map.set(head, item);
   }
-  for (const { said, ...item } of everydayWords) {
-    for (const word of said) if (!map.has(word)) map.set(word, item);
+  // Foods are listed as a plateful ("cookies"), and a child may say just one.
+  for (const item of decks.foods) {
+    const one = item.text.toLowerCase().replace(/s$/, '');
+    if (!map.has(one)) map.set(one, item);
+  }
+  for (const [word, name] of Object.entries(sameAs)) {
+    const item = map.get(name);
+    if (item && !map.has(word)) map.set(word, item);
   }
   lexicon = map;
   return map;

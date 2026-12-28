@@ -160,6 +160,11 @@ export class Mentions {
 
 const slotPattern = /\{([a-zA-Z]+)(?:\.([a-zA-Z]+)|('s))?\}/g;
 
+/** The slots a template names, each once: "{thing.was}" names "thing". */
+export function slotsIn(template: string): readonly string[] {
+  return [...new Set([...template.matchAll(slotPattern)].map(([, slot]) => slot!))];
+}
+
 /**
  * The template with every slot filled from the cast. Slots that hold other
  * slots (the problem, the goal) are filled too. `{name}` is left for the reader.

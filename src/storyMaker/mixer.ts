@@ -30,7 +30,7 @@ import {
   type Skeleton,
   type Twist,
 } from './skeletons';
-import { scenes, sceneSlots, type Scene } from './scenes';
+import { scenes, sceneSlots, sceneWhere, wayBack, type Scene, type SceneWhere } from './scenes';
 import { storyText } from './storyText';
 import {
   calmTones,
@@ -60,6 +60,7 @@ import {
   line,
   Mentions,
   readsAsMany,
+  slotsIn,
   withArticle,
   type Cast,
   type Line,
@@ -210,6 +211,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     planPages({
       recipe,
       premise,
+      where: place.habitat === 'space' ? 'space' : sceneWhere[kind],
       parts,
       tone,
       night,
@@ -548,6 +550,7 @@ function drawSkeleton(
 function planPages({
   recipe,
   premise,
+  where,
   parts,
   tone,
   night,
@@ -557,6 +560,8 @@ function planPages({
 }: {
   recipe: Recipe;
   premise: Premise;
+  /** Where a long book's scenes happen. */
+  where: SceneWhere;
   parts: Parts;
   tone: Tone;
   night: boolean;
@@ -625,7 +630,14 @@ function planPages({
 
   if (length === 'medium') return [...start, ...toBigMoment(middle), ...beforeEnd];
 
-  const [first, second, third] = pickScenes({ premise, night, isMystery, picker, idea });
+  const [first, second, third] = pickScenes({
+    premise,
+    where: sceneWhere[recipe.kind],
+    night,
+    isMystery,
+    picker,
+    idea,
+  });
   return [
     ...start,
     ...first!,
@@ -650,37 +662,53 @@ const scenesInLong = 3;
  */
 function pickScenes({
   premise,
+  where,
   night,
   isMystery,
   picker,
   idea,
 }: {
   premise: Premise;
+  where: SceneWhere;
   night: boolean;
   isMystery: boolean;
   picker: Picker;
   idea: Idea;
 }): PagePlan[][] {
-  const plot = [premise.trigger, ...premise.grow, premise.clever, premise.reveal]
-    .map((l) => l?.core)
-    .join(' ');
+  const told = slotsIn(
+    [premise.trigger, ...premise.grow, premise.clever, premise.reveal]
+      .map((l) => l?.core)
+      .join(' '),
+  );
   const usable = scenes.filter(
     (scene) =>
       (scene.calm || !night) &&
+      (!scene.where || scene.where === where) &&
+      !scene.notWith?.includes(premise.id) &&
       sceneSlots(scene).every((slot) =>
-        slot === 'friend' ? !isMystery : slot === 'pal' || !plot.includes(`{${slot}`),
+        slot === 'friend' ? !isMystery : slot === 'pal' || !told.includes(slot),
       ),
   );
+  // The friend and the pal are in every plot already, so a scene about them is not special.
   const added = (scene: Scene) =>
     sceneSlots(scene).some(
       (slot) => slot !== 'friend' && slot !== 'pal' && ideaHas(idea, slot as LeanSlot),
     );
   const key = (scene: Scene) => `scene:${scene.id}`;
+  const backKey = (l: Line) => `back:${l.tiny}`;
   return Array.from({ length: scenesInLong }, () => {
     const left = usable.filter((scene) => !picker.hasUsed(key(scene)));
     const asked = left.filter(added);
     const scene = picker.pick(asked.length ? asked : left, key);
-    return scene.lines.map((l) => ({ lines: [l], extras: ['buddy', 'place'] }));
+    const [meets, turnsOut] = scene.lines;
+    const back = picker.pick(
+      wayBack.filter((l) => !picker.hasUsed(backKey(l))),
+      backKey,
+    );
+    return [
+      { lines: [meets], extras: ['buddy', 'place'] },
+      { lines: [turnsOut, back], extras: ['buddy', 'place'] },
+    ];
   });
 }
 
