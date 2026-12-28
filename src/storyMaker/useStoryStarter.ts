@@ -13,6 +13,7 @@ import { stretchedGrade } from '@/words/grades';
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
+import { newSpark, sparkSwitches, type Spark } from './sparks';
 import { extraStories, starsInWords, withExtra } from './stars';
 import type { StoryKind } from './types';
 
@@ -38,6 +39,11 @@ export function useStoryStarter() {
   const most = withExtra(plan.most, days);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
+  // The sparks seen since the last story, newest last; closing one keeps it for later.
+  const [sparks, setSparks] = useState<readonly Spark[]>([]);
+  const [sparkOpen, setSparkOpen] = useState(false);
+  const spark = sparkOpen ? sparks.at(-1) : undefined;
+  const switchesLeft = sparkSwitches - Math.max(0, sparks.length - 1);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
@@ -55,16 +61,23 @@ export function useStoryStarter() {
     }, []),
   );
 
-  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
+  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined, from?: Spark) {
     setStatus('making');
     try {
       const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
+        ...(from && { spark: from }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
+      if (from) {
+        // It is told: the next story starts with an empty box and all its switches.
+        setSparks([]);
+        setSparkOpen(false);
+        kindWords.startOver();
+      }
       // The child went elsewhere while it was being made: it is saved, and they stay put.
       if (!showing.current) {
         setStatus('ready');
@@ -99,6 +112,26 @@ export function useStoryStarter() {
     tuckedAway: kindWords.tuckedAway,
     kind,
     pickKind: setKind,
+    /** The little idea the family is building on, if they asked for one. */
+    spark,
+    /** How many more times they may switch it. */
+    switchesLeft,
+    /** Shows a spark: the one they closed, or their first. */
+    openSpark: () => {
+      if (!sparks.length) setSparks([newSpark(kind, [])]);
+      setSparkOpen(true);
+    },
+    switchSpark: () => {
+      if (switchesLeft > 0)
+        setSparks([
+          ...sparks,
+          newSpark(
+            kind,
+            sparks.map((s) => s.premise),
+          ),
+        ]);
+    },
+    closeSpark: () => setSparkOpen(false),
     making,
     failed: status === 'failed',
     /** New stories left today. */
@@ -116,7 +149,7 @@ export function useStoryStarter() {
     /** Checks the idea and makes a story from it, unless it worried Lumi. */
     make: () => {
       const checked = kindWords.finish();
-      if (!checked.worried) void makeFrom(checked.text, kind);
+      if (!checked.worried) void makeFrom(checked.text, spark?.kind ?? kind, spark);
     },
     /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
     makeCozy: () => {

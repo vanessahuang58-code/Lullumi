@@ -25,10 +25,13 @@ import { NoticeCard } from '@/ui/Notice';
 import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
+import type { Spark } from './sparks';
 import { storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 const ideaQuestion = 'What should the story be about?';
+const addQuestion = 'What would you add?';
+const addHint = 'Take turns! What color is it? What does it wear? Who comes along?';
 const kindQuestion = 'What kind of story?';
 /** The question, then each kind to pick, for children who can't read the cards. */
 const kindsAloud = [
@@ -48,30 +51,102 @@ export function IdeaBox({
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
   const byDay = useByDay();
+  const spark = starter?.spark;
+  const question = spark ? addQuestion : ideaQuestion;
   return (
     <Stack gap="2">
+      {starter && spark ? (
+        <SparkCard starter={starter} spark={spark} />
+      ) : (
+        <Button
+          variant="soft"
+          tone="accent"
+          size="md"
+          disabled={!starter}
+          onPress={starter?.openSpark}
+        >
+          💡 Need an idea? Get a story starter
+        </Button>
+      )}
       <Inline gap="3" align="center" wrap="nowrap">
-        {spoken ? <ReadToMe size="small" text={ideaQuestion} /> : null}
+        {spoken ? (
+          <ReadToMe size="small" text={spark ? `${addQuestion} ${addHint}` : ideaQuestion} />
+        ) : null}
         <Text role="label" nativeID={label} style={styles.shrink}>
-          {ideaQuestion}
+          {question}
         </Text>
       </Inline>
+      {spark ? (
+        <Text role="bodySm" tone="secondary">
+          {addHint}
+        </Text>
+      ) : null}
       <ByDay>
         <Input
           size="lg"
           value={starter?.idea ?? ''}
           onChangeText={starter?.changeIdea}
           disabled={!starter}
-          placeholder="A dragon named Sparkle who loves pancakes…"
+          placeholder={
+            !spark
+              ? 'A dragon named Sparkle who loves pancakes…'
+              : spark.friend
+                ? `The ${spark.friend.kind} is blue and has a red hat…`
+                : 'It’s a fuzzy raccoon with big feet…'
+          }
           accessibilityLabelledBy={label}
           autoComplete="off"
-          maxLength={200}
+          maxLength={300}
           multiline
           style={byDay && styles.mist}
         />
       </ByDay>
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
+  );
+}
+
+/** A little idea to build on, with a few chances to switch it. */
+function SparkCard({
+  starter: { switchesLeft, switchSpark, closeSpark },
+  spark,
+}: {
+  readonly starter: StoryStarter;
+  readonly spark: Spark;
+}) {
+  const byDay = useByDay();
+  return (
+    <ByDay>
+      <Card padding="4" radius="lg" style={byDay && styles.mist} testID="spark">
+        <Stack gap="3">
+          <Inline gap="3" align="center" wrap="nowrap">
+            <ReadToMe size="small" text={spark.text} label="Read the story starter to me" />
+            <Text role="body" style={styles.shrink}>
+              {spark.text}
+            </Text>
+          </Inline>
+          <Inline gap="2" wrap="wrap">
+            <Button
+              variant="soft"
+              tone="accent"
+              size="sm"
+              disabled={switchesLeft === 0}
+              onPress={switchSpark}
+            >
+              {`🔄 Switch it (${switchesLeft} left)`}
+            </Button>
+            <Button variant="ghost" tone="accent" size="sm" onPress={closeSpark}>
+              ✏️ Use my own idea
+            </Button>
+          </Inline>
+          {switchesLeft === 0 ? (
+            <Text role="bodySm" tone="secondary">
+              That was the last one! Build on it together, or tell Lumi your own idea.
+            </Text>
+          ) : null}
+        </Stack>
+      </Card>
+    </ByDay>
   );
 }
 

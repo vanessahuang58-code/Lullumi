@@ -192,3 +192,58 @@ describe('MakeStory daily limit', () => {
     expect(screen.queryByRole('button', { name: /Make my story/ })).toBeNull();
   });
 });
+
+describe('MakeStory story starters', () => {
+  beforeEach(() => {
+    save('story-limit', { perDay: null, day: '', made: 0 });
+    mockPush.mockClear();
+  });
+  const shown = () => screen.getByTestId('spark').textContent;
+  const button = (name: RegExp) => screen.getByRole('button', { name });
+
+  it('gives a little idea to build on, switched eight times at most', async () => {
+    await renderForm();
+    fireEvent.click(button(/Get a story starter/));
+    expect(screen.getByText('What would you add?')).toBeTruthy();
+    // The starter has its own kind.
+    expect(screen.queryByRole('radiogroup')).toBeNull();
+    for (let left = 8; left > 0; left--) {
+      const before = shown();
+      fireEvent.click(button(new RegExp(`Switch it \\(${left} left\\)`)));
+      expect(shown()).not.toBe(before);
+    }
+    expect((button(/Switch it \(0 left\)/) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByText(/That was the last one/)).toBeTruthy();
+
+    // Closing and opening again brings the same one back, not more switches.
+    const last = shown();
+    fireEvent.click(button(/Use my own idea/));
+    expect(screen.queryByTestId('spark')).toBeNull();
+    fireEvent.click(button(/Get a story starter/));
+    expect(shown()).toBe(last);
+  });
+
+  it('makes the story from the starter and what was added, then starts fresh', async () => {
+    const box = await renderForm();
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'Pip Goes to Work' } as MadeStory['story'],
+      kind: 'teamwork',
+      heard: [],
+      entry: { keys: [], combo: 'pip' },
+    });
+    try {
+      fireEvent.click(button(/Get a story starter/));
+      fireEvent.change(box, { target: { value: 'it is blue' } });
+      fireEvent.click(button(/Make my story/));
+      await waitFor(() => expect(mockPush).toHaveBeenCalled());
+      const [request] = make.mock.calls[0]!;
+      expect(request.idea).toBe('it is blue');
+      expect(request.spark?.premise).toBeTruthy();
+      expect(request.kind).toBe(request.spark?.kind);
+      expect(screen.queryByTestId('spark')).toBeNull();
+      expect((box as HTMLTextAreaElement).value).toBe('');
+    } finally {
+      make.mockRestore();
+    }
+  });
+});

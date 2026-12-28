@@ -3,6 +3,7 @@ import type { StarterStory } from '@/stories/starter/types';
 import type { SchoolGrade } from '@/words/grades';
 
 import type { Habitat } from './ingredients';
+import type { Spark } from './sparks';
 
 /** The five kinds of story a family can ask for, each with its own kind of solution and ending. */
 export const storyKinds = ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'] as const;
@@ -43,6 +44,8 @@ export type Companion = (typeof companions)[number];
 export interface StoryRequest {
   /** The idea, typed or said: "a dragon who loves pancakes". May be empty. */
   readonly idea: string;
+  /** The little idea it builds on, if the family took one: its plot and cast win over the kind. */
+  readonly spark?: Spark;
   /** The kind of story; picked from the idea when left out. */
   readonly kind?: StoryKind;
   /** Bedtime stories are calm and end with goodnight. Bedtime kind is always bedtime. */

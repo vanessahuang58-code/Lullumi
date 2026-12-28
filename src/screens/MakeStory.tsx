@@ -109,7 +109,8 @@ function IdeaForm() {
 
           <IdeaBox spoken starter={starter} />
 
-          <KindPicker spoken starter={starter} />
+          {/* A story starter already has its kind. */}
+          {starter.spark ? null : <KindPicker spoken starter={starter} />}
 
           <MakeRow starter={starter} />
         </Stack>

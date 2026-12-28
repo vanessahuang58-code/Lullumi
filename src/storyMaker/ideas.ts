@@ -420,6 +420,14 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   };
 }
 
+/**
+ * What a sentence of its own says a friend does: "loves pancakes" becomes
+ * "who loved pancakes". Only gentle words, like `clauseAfter`.
+ */
+export function saidAbout(doing: string): string | undefined {
+  return clauseAfter(['', 'who', ...(doing.toLowerCase().match(/[a-z]+/g) ?? [])], 0);
+}
+
 /** The kind of story an idea's words point to most, if any. */
 function kindFrom(words: ReadonlySet<string>): StoryKind | undefined {
   let best: StoryKind | undefined;
