@@ -118,9 +118,9 @@ export function ReadingHelpSettings({
           disabled={!readAloudOn}
           onChange={(readAloudAtBedtime) => onChange({ readAloudAtBedtime })}
         />
-        {/* At bedtime a page waits for the narrator anyway; this is the rest after it. */}
+        {/* By day a page rests from when it opens; at bedtime, once the narrator finishes it. */}
         <Choices
-          label="🌙 Bedtime pause before the next page"
+          label="🌙 Short pause before the next page"
           options={pageRests.map((value) => ({
             value,
             text: marked(restText[value], value === suggested.pageRest),

@@ -31,6 +31,8 @@ export interface ReaderWords {
   readonly backAPage: string;
   readonly closeTheBook: string;
   readonly nextPage: string;
+  /** By day, while the page rests a moment before the next one opens. */
+  readonly nextSoon: string;
   /** The next-page button while the narrator still reads. */
   readonly listenFirst: string;
   /** The next-page button while the page waits for the child to read it. */
@@ -91,6 +93,7 @@ const en: ReaderWords = {
   backAPage: 'Back a page',
   closeTheBook: 'Close the book',
   nextPage: 'Next page',
+  nextSoon: 'Next page, in a moment',
   listenFirst: 'Listen to this page: the next one opens after it',
   readAloudFirst: 'Read this page aloud to open the next one',
   readThisPage: 'Read this page to me',
@@ -159,6 +162,7 @@ const es: ReaderWords = {
   backAPage: 'Página anterior',
   closeTheBook: 'Cerrar el libro',
   nextPage: 'Página siguiente',
+  nextSoon: 'Página siguiente, en un momento',
   listenFirst: 'Escucha esta página: la siguiente se abre después',
   readAloudFirst: 'Lee esta página en voz alta para abrir la siguiente',
   readThisPage: 'Léeme esta página',
@@ -251,6 +255,7 @@ const zh: ReaderWords = {
   backAPage: '上一页',
   closeTheBook: '合上书',
   nextPage: '下一页',
+  nextSoon: '下一页，马上就好',
   listenFirst: '先听完这一页，下一页就会打开',
   readAloudFirst: '大声读完这一页，下一页就会打开',
   readThisPage: '给我读这一页',

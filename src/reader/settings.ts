@@ -49,8 +49,8 @@ export function bookLookOf({
 const openFrom = schoolGrades.indexOf('3');
 
 /**
- * How long a bedtime page rests once the narrator has read it, before the next
- * one opens: a short page rests a little, a long one a little more, so a child
+ * How long a page rests before the next one opens, by day from when it shows
+ * and at bedtime once the narrator has read it: a short page rests a little, a long one a little more, so a child
  * can't flip through but isn't kept waiting either.
  */
 export const pageRests = ['short', 'normal', 'off'] as const;
@@ -117,7 +117,7 @@ export class ReaderSettings extends Entity {
   readonly passLevel: PassLevel = 'try';
   /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
   readonly readAloudAtBedtime: boolean = false;
-  /** How long a bedtime page rests after the narrator before the next one opens. */
+  /** How long a page rests before the next one opens, by day and at bedtime. */
   readonly pageRest: PageRest = 'normal';
   /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
   readonly echoSize: EchoSize = 'few';

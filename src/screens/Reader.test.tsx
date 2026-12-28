@@ -73,6 +73,16 @@ jest.mock('@/print/printBook', () => ({
 const { printBook: mockPrintBook } = jest.requireMock<{ printBook: jest.Mock }>(
   '@/print/printBook',
 );
+// Pages rest a moment before the next one opens; only the tests about that wait for it.
+let mockRests = false;
+jest.mock('@/reader/settings', () => {
+  const actual = jest.requireActual<typeof import('@/reader/settings')>('@/reader/settings');
+  return {
+    ...actual,
+    pageRestMs: (...args: Parameters<typeof actual.pageRestMs>) =>
+      mockRests ? actual.pageRestMs(...args) : 0,
+  };
+});
 jest.mock('@/stories/choiceArt');
 jest.mock('@/stories/translations');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
@@ -191,6 +201,7 @@ function setMode(values: Partial<ModeSettingsValues>) {
 
 describe('Reader', () => {
   beforeEach(() => {
+    mockRests = false;
     localStorage.clear();
     // This visit's saves outlive the browser's storage, so start each test afresh.
     for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight'])
@@ -507,8 +518,9 @@ describe('Reader', () => {
     expect(await screen.findByText(words(/It was keeping my toes warm/))).toBeTruthy();
   }, 20_000);
 
-  it('rests a bedtime page briefly after the narrator, with a filling moon, unless turned off', async () => {
+  it('rests a bedtime page briefly after the narrator, with a filling moon', async () => {
     jest.useFakeTimers();
+    mockRests = true;
     setMode({ choice: 'night', nightInteraction: 'full' });
     renderReader('night-the-stars-fell-down');
     await openAs('Arya');
@@ -524,12 +536,32 @@ describe('Reader', () => {
 
   it('opens the next bedtime page as the narrator finishes when the rest is off', async () => {
     jest.useFakeTimers();
+    mockRests = true;
     setMode({ choice: 'night', nightInteraction: 'full' });
     save('reader-settings', { pageRest: 'off' });
     renderReader('night-the-stars-fell-down');
     await openAs('Arya');
     finishSaying();
     act(() => jest.advanceTimersByTime(0));
+    expect(screen.getByLabelText('Next page')).toBeTruthy();
+  });
+
+  it('rests a page a moment by day from when it opens, so pages can’t be flipped through', async () => {
+    jest.useFakeTimers();
+    mockRests = true;
+    setMode({ choice: 'day' });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    const back = () => screen.getByRole('button', { name: 'Back a page' });
+    const resting = screen.getByLabelText('Next page, in a moment');
+    expect(resting.textContent).toContain('🌑');
+    fireEvent.click(resting);
+    expect(back().hasAttribute('disabled') || back().getAttribute('aria-disabled')).toBeTruthy();
+    act(() => jest.advanceTimersByTime(3000));
+    next();
+    // The new page rests too, then a page already rested turns freely.
+    expect(await screen.findByLabelText('Next page, in a moment')).toBeTruthy();
+    fireEvent.click(back());
     expect(screen.getByLabelText('Next page')).toBeTruthy();
   });
 

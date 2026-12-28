@@ -136,21 +136,25 @@ const nightQuestions: Readonly<Record<ModeSettings['nightInteraction'], number>>
   full: Infinity,
 };
 
-/** The Next button's moon fills over a bedtime page's rest, so a child sees it coming. */
+/** The Next button's moon fills over a page's rest, so a child sees it coming. */
 const moonPhases = ['🌑', '🌒', '🌓', '🌔', '🌕'] as const;
 
 /**
- * The moon for a rest that began `since` (ms) and lasts `ms`: a new phase
+ * The moon for a rest that begins as it shows and lasts `ms`: a new phase
  * each fifth of the way, full at the end. On its own, so only it redraws.
  */
-function RestMoon({ since, ms }: { readonly since: number; readonly ms: number }) {
-  const [now, setNow] = useState(() => Date.now());
+function RestMoon({ ms, onDone }: { readonly ms: number; readonly onDone?: () => void }) {
+  const [since] = useState(() => Date.now());
+  const [now, setNow] = useState(since);
+  const done = useEffectEvent(() => onDone?.());
   useEffect(() => {
     const tick = setInterval(
       () => {
         const time = Date.now();
         setNow(time);
-        if (time >= since + ms) clearInterval(tick);
+        if (time < since + ms) return;
+        clearInterval(tick);
+        done();
       },
       Math.max(100, ms / moonPhases.length),
     );
@@ -253,8 +257,10 @@ function BookFlow({
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
   const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
+  /** By day: steps that rested their moment since the book opened, so they turn freely now. */
+  const [rested, setRested] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: the page whose narrator finished, resting before the next one opens. */
-  const [resting, setResting] = useState<{ at: number; since: number; ms: number }>();
+  const [resting, setResting] = useState<{ at: number; ms: number }>();
   /** Night: times the child asked to hear the page again. */
   const [replay, setReplay] = useState(0);
 
@@ -296,9 +302,10 @@ function BookFlow({
     setEarned(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
-    setResting(undefined);
     setReadingAlong(false);
     setPlace({ at: 'step', step: from });
+    setResting(undefined);
+    setRested(new Set());
   }
 
   /** Shows a step; reaching the end finishes the book. */
@@ -484,7 +491,7 @@ function BookFlow({
    * to finish it, or for the child to read it first, which makes it their turn.
    */
   function turnTo(target: number) {
-    if (target > current && hearing) return;
+    if (target > current && (hearing || dayResting)) return;
     if (target > current && waitsForReading(current)) {
       setEcho(undefined);
       setTurning(true);
@@ -558,8 +565,11 @@ function BookFlow({
   // At night the next page waits until it has.
   const hearing =
     night && narration !== undefined && next !== undefined && !heardSteps.has(current);
-  const restingHere = hearing && resting?.at === current;
   const restMs = pageRestMs(hero.pageRest, tokens(currentText ?? '').length);
+  // By day a page rests a moment from when it shows, once each reading; at night, after the narrator.
+  const dayResting =
+    !night && currentText !== undefined && next !== undefined && restMs > 0 && !rested.has(current);
+  const restingHere = hearing && resting?.at === current;
 
   // What is showing and what comes after it, with `{name}` still in place.
   const soon = shown
@@ -808,17 +818,37 @@ function BookFlow({
           </Button>
         )}
         <Button
-          variant={locked || hearing ? 'outline' : 'soft'}
+          variant={locked || hearing || dayResting ? 'outline' : 'soft'}
           tone="accent"
           size="lg"
           accessibilityLabel={
-            hearing ? copy.listenFirst : locked ? copy.readAloudFirst : copy.nextPage
+            hearing
+              ? copy.listenFirst
+              : dayResting
+                ? copy.nextSoon
+                : locked
+                  ? copy.readAloudFirst
+                  : copy.nextPage
           }
-          disabled={next === undefined || hearing}
+          disabled={next === undefined || hearing || dayResting}
           onPress={() => next !== undefined && turnTo(next)}
           style={glow}
         >
-          {restingHere ? <RestMoon {...resting} /> : hearing ? '🎧' : locked ? '🔒' : '→'}
+          {dayResting ? (
+            <RestMoon
+              key={current}
+              ms={restMs}
+              onDone={() => setRested((done) => new Set(done).add(current))}
+            />
+          ) : restingHere ? (
+            <RestMoon key={current} ms={resting.ms} />
+          ) : hearing ? (
+            '🎧'
+          ) : locked ? (
+            '🔒'
+          ) : (
+            '→'
+          )}
         </Button>
       </Inline>
       <WordCard
@@ -854,7 +884,7 @@ function BookFlow({
         replay={replay}
         resumes={night}
         rest={restMs}
-        onResting={(ms) => setResting({ at: current, since: Date.now(), ms })}
+        onResting={(ms) => setResting({ at: current, ms })}
         onRead={() => heard(current)}
       />
       {inTheDark && lastPage?.kind === 'page' ? (
