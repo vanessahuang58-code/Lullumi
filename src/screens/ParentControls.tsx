@@ -106,10 +106,9 @@ const folders = [
   {
     icon: '🧒',
     title: 'My child',
-    note: 'Name, character, language',
+    note: 'Grade, character, language',
     rows: [
-      ['Name', 'Mia'],
-      ['How to say it', 'MEE-uh'],
+      ['School grade', '1st'],
       ['Character', 'Change'],
       ['Language', 'English'],
     ],
@@ -156,7 +155,7 @@ const folders = [
 ] as const;
 
 /** Every other choice, in four folders that open one at a time. */
-function Folders({ phone, name }: { readonly phone: boolean; readonly name: string }) {
+function Folders({ phone }: { readonly phone: boolean }) {
   const [open, setOpen] = useState<string>();
   const { accent, neutral } = useTheme().theme.semantic.color.tones;
   const shown = folders.find((f) => f.title === open);
@@ -172,7 +171,7 @@ function Folders({ phone, name }: { readonly phone: boolean; readonly name: stri
               {label}
             </Text>
             <Text role="body" style={{ color: accent.text, fontWeight: '700' }}>
-              {label === 'Name' ? name : value} ›
+              {value} ›
             </Text>
           </View>
         ))}
@@ -299,7 +298,7 @@ export function ParentControls() {
           />
         </View>
       </View>
-      <Folders phone={phone} name={name} />
+      <Folders phone={phone} />
     </Stack>
   );
 }
