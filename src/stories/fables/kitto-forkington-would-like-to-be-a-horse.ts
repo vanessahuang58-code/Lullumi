@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Time to sing the Night Song to the baby ducks! Kitto opens his mouth… “NEIGH!” They all wake up.',
   '“I can’t sing anymore!” says Kitto. “I wanted to be a horse. Now I forgot how to be me.”',
   'He’s so sad that he sighs. A little whistle comes out. Wee-oo! {name} hears it. “Do that again!”',
-  '“Wee-oo,” sings Kitto. “That’s your own sound,” says Ondine. “Nobody else can do that.”',
+  '“Wee-oo,” whistles Kitto. “That’s your own sound,” says Ondine. “Nobody else can do that.”',
   'So they sing together. She sings low, and he sings high. Hmmm, wee-oo. The baby ducks fall asleep.',
   'Kitto puts his head on a sock. “I like being a bird,” he says. “Goodnight, Ondine. Goodnight, {name}.” “Wee-oo.”',
 ];

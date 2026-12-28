@@ -103,7 +103,7 @@ const step6: PageTexts = [
   '“That doctor is purring,” whispers {name} from the window across the street. The finches peep out of their round window. “We’re very well, thank you,” they say together. “From in here.” And they shut it with a click.',
   'On Tuesday there are six sneezes. A nurse with a big pot of worm soup knocks on the round door. “Hot soup for poorly birds! Open up!” PRRRR. “From in here!” chirp the finches, without even peeping.',
   'On Wednesday there are five sneezes. A window cleaner climbs a tall ladder with a sloshy bucket and a squeaky sponge. “Shiny windows help poorly birds!” But his purr rattles every window on the street. “From in here!”',
-  'On Thursday there are four sneezes. A very big, very feathery bird flaps up the lamppost, holding its breath so it won’t purr. Its cheeks puff, and puff, and puff, until… “PRRR-hic!” “From in here!” sing the finches.',
+  'On Thursday there are four sneezes. A very big, very feathery bird flaps up the lamppost, holding its breath so it won’t purr. Its cheeks puff, and puff, and puff, until… “PRRR-hic!” “From in here!” say the finches.',
   'On Friday there are three sneezes. Halloran brings a music box to hide his purr, and winds it up tight. It plays “Get Well Soon,” slower, and slower, and slower, and then it stops. PRRRR. “From in here!”',
   'On Saturday there are only two sneezes, and the finches have a plan of their own. {name} helps them build a cat costume out of an old ginger coat, two button eyes, some broom-bristle whiskers and a lot of string.',
   'Seven finches, stacked one on top of another inside the coat, knock on Halloran’s door. “Hello. I am a cat,” says the coat. “No, you’re not,” says Halloran. “I can see beaks. And cats don’t say tweet.”',

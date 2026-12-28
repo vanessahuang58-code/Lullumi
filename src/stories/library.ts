@@ -3221,7 +3221,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'sleepy',
     blurb:
-      'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon sings goodnight.',
+      'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon whispers goodnight.',
     pages: 12,
     load: () => import('./starter/ten-moons-sleeping'),
   },
@@ -3331,7 +3331,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'Dream the bunny labels everything, especially her five glowing feelings jars, until one dandelion sneeze swirls them into a muddy rainbow. {name} sings the sorting song and names each feeling, one by one.',
+      'Dream the bunny labels everything, especially her five glowing feelings jars, until one dandelion sneeze swirls them into a muddy rainbow. {name} says the sorting rhyme and names each feeling, one by one.',
     pages: 12,
     load: () => import('./starter/feelings-jar-mix-up'),
   },
@@ -4121,7 +4121,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'Dream the bunny’s tummy flips on her first day at music class. {name} teaches her a little song: when something new is near, find one thing you know right here.',
+      'Dream the bunny’s tummy flips on her first day at music class. {name} teaches her a little rhyme: when something new is near, find one thing you know right here.',
     pages: 12,
     load: () => import('./starter/when-something-new-happens'),
   },
@@ -4221,7 +4221,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'Little {name} has a brand-new potty, Nana has a song for it, and Teddy, Duck and Lumi all want a pretend turn. There’s an accident that’s totally okay, and one very big, very proud parade.',
+      'Little {name} has a brand-new potty, Nana has a rhyme for it, and Teddy, Duck and Lumi all want a pretend turn. There’s an accident that’s totally okay, and one very big, very proud parade.',
     pages: 12,
     load: () => import('./starter/potty-party-parade'),
   },
@@ -4991,7 +4991,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'cultures',
     blurb:
-      'At Chuseok, the Korean harvest festival, a shy little half-moon rice cake named Songi is too nervous to join the circle dance under the full moon. {name} and Dream teach it a little song for brave bounces.',
+      'At Chuseok, the Korean harvest festival, a shy little half-moon rice cake named Songi is too nervous to join the circle dance under the full moon. {name} and Dream teach it a little rhyme for brave bounces.',
     pages: 12,
     load: () => import('./starter/rice-cake-who-learned-to-bounce'),
   },
@@ -5044,6 +5044,56 @@ export const library: readonly LibraryEntry[] = [
       'On a grey day, Lumi and the friends all say “I’m fine,” but nobody is. Then Opal the unicorn trots down a rainbow, because he can feel that the meadow’s energy is low, and helps everyone say what is really wrong.',
     pages: 16,
     load: () => import('./starter/opal-and-the-grey-day'),
+  },
+  {
+    id: 'merlin-is-not-lost',
+    title: 'Merlin Is Not Lost',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Merlin the eagle knows all the ways to Blueberry Hill. So why do he and {name} keep passing the same duck? This time, {name} teaches the wisest bird in the woods the three hardest words he has ever had to say.',
+    pages: 16,
+    load: () => import('./starter/merlin-is-not-lost'),
+  },
+  {
+    id: 'nova-does-not-fall',
+    title: 'Nova Does Not Fall',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Nova the cat always lands on her feet, so every time she tumbles on the ice, she says it was a trick. Only {name} sees that she isn’t having any fun, and teaches her the best trick of all: getting up.',
+    pages: 16,
+    load: () => import('./starter/nova-does-not-fall'),
+  },
+  {
+    id: 'rascal-never-loses',
+    title: 'Rascal Never Loses',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Rascal the raccoon has built a board game out of buttons and junk, and he never loses, because each time he’s behind he makes up a new rule. But {name} stays beside him and teaches him how to lose: puff, shake, again.',
+    pages: 16,
+    load: () => import('./starter/rascal-never-loses'),
+  },
+  {
+    id: 'stretch-is-not-a-tree',
+    title: 'Stretch Is Not a Tree',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'It’s Picture Day, and there is a new tree by the school gate. It has ears, and it’s wearing a bow tie. Soon {name} finds out why Stretch the giraffe would rather be a tree, and has an idea that gets his whole face into the picture.',
+    pages: 16,
+    load: () => import('./starter/stretch-is-not-a-tree'),
+  },
+  {
+    id: 'passport-with-no-stamps',
+    title: 'The Passport With No Stamps',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'A brand-new passport is stuck in a drawer with a roll of tape, and all it wants is one stamp. Then {name} takes it on a trip, and the first border goes beep.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/passport-with-no-stamps'),
   },
   {
     id: 'how-lumis-tail-learned-to-glow',
@@ -5780,7 +5830,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'A grand eagle in a hat three sizes too big hums over anyone smaller than his hat, so a beetle with a wobbly antenna has a song for that. {name} helps her roll it out, past a very ticklish bull and all the way up to a cloud.',
+      'A grand eagle in a hat three sizes too big hums over anyone smaller than his hat, so a beetle with a wobbly antenna has a rhyme for that. {name} helps her roll it out, past a very ticklish bull and all the way up to a cloud.',
     pages: 17,
     load: () => import('./fables/admiral-gustwhistle-cannot-hear-small-things'),
   },
@@ -5890,7 +5940,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesCareful',
     blurb:
-      'Barnstorm Fetlock, a donkey who sings “Oh woe!” about everything, discovers that a fall in Fizzleford Brook melts his salty, sugary, sherbety load away. So he keeps falling in. On purpose. Until {name} and Granny Chalkhorn try a little bucket test.',
+      'Barnstorm Fetlock, a donkey who wails “Oh woe!” about everything, discovers that a fall in Fizzleford Brook melts his salty, sugary, sherbety load away. So he keeps falling in. On purpose. Until {name} and Granny Chalkhorn try a little bucket test.',
     pages: 16,
     load: () => import('./fables/barnstorm-fetlock-falls-in-the-brook-on-purpose'),
   },
@@ -5926,7 +5976,7 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'bartrum-hushmane-must-never-hear-a-rooster',
-    title: 'Bartrum Hushmane Must NEVER Hear a Rooster (Hmm-hmm-HMMM)',
+    title: 'Bartrum Hushmane Must NEVER Hear a Rooster',
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
@@ -5940,7 +5990,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTogether',
     blurb:
-      'A sunburnt lion and a lifeguard bear both want the last deckchair on a beach with two suns, so they tug, and tug, and SNAP. Guess who strolls up with a flask of tea? {name} helps them finally finish their grabby-paws song.',
+      'A sunburnt lion and a lifeguard bear both want the last deckchair on a beach with two suns, so they tug, and tug, and SNAP. Guess who strolls up with a flask of tea? {name} helps them finally finish their grabby-paws rhyme.',
     pages: 14,
     load: () => import('./fables/bellamy-roarwell-and-the-very-last-deckchair'),
   },
@@ -5990,7 +6040,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'A huge bull who is scared of thunder shelters in the tidiest cave on the hill, and its goat would like him OUT, please, poke, poke. Bramley has a little song for big feelings. It turns out somebody else needs it too.',
+      'A huge bull who is scared of thunder shelters in the tidiest cave on the hill, and its goat would like him OUT, please, poke, poke. Bramley has a little rhyme for big feelings. It turns out somebody else needs it too.',
     pages: 15,
     load: () => import('./fables/bramley-meadowbulk-waits-out-the-weather'),
   },
@@ -6250,7 +6300,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Old Grumbleby Fluster piles forty teapots on Dahlia the donkey and never says thank you. So when the drums come over the hill and he begs her to run, Dahlia has just one answer. Sing it with {name}: Hee-haw, NO!',
+      'Old Grumbleby Fluster piles forty teapots on Dahlia the donkey and never says thank you. So when the drums come over the hill and he begs her to run, Dahlia has just one answer. Say it with {name}: Hee-haw, NO!',
     pages: 13,
     load: () => import('./fables/dahlia-trotalong-will-not-budge'),
   },
@@ -6370,7 +6420,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a song for that. Several times.',
+      'Desmond Bramblehorn has made the most perfect birthday bouquet in the world, until a thunderstorm squeezes him into a cave full of bonking, nibbling goat kids. Luckily he has a rhyme for that. Several times.',
     pages: 12,
     load: () => import('./fables/desmond-bramblehorn-counts-to-four'),
   },
@@ -6460,7 +6510,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Dorian Sortington labels everything, so a lamb raised by a goat is clearly in the WRONG PILE. Mallow eats the label, sings a little song for mixed-up feelings, and {name} asks Dorian the one question that unsorts everything.',
+      'Dorian Sortington labels everything, so a lamb raised by a goat is clearly in the WRONG PILE. Mallow eats the label, says a little rhyme for mixed-up feelings, and {name} asks Dorian the one question that unsorts everything.',
     pages: 14,
     load: () => import('./fables/dorian-sortington-puts-everyone-in-the-right-pile'),
   },
@@ -6620,7 +6670,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesClever',
     blurb:
-      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} sing it back out!',
+      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
     pages: 18,
     load: () => import('./fables/farmer-tumbleby-sings-a-snake-warm'),
   },
@@ -6810,7 +6860,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Fusswell Prickleby judges Making Day with his nose stuck to a magnifying glass, and everything has something wrong with it. PRICKLE! Until he tries making something himself, and {name} teaches him the ouchy-words song.',
+      'Fusswell Prickleby judges Making Day with his nose stuck to a magnifying glass, and everything has something wrong with it. PRICKLE! Until he tries making something himself, and {name} teaches him the ouchy-words rhyme.',
     pages: 13,
     load: () => import('./fables/fusswell-prickleby-finds-something-wrong'),
   },
@@ -6990,7 +7040,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTruth',
     blurb:
-      'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing sing-along with a duck on holiday.',
+      'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing shout-along with a duck on holiday.',
     pages: 15,
     load: () => import('./fables/great-aunt-wavely-did-not-do-it'),
   },
@@ -7100,7 +7150,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Hedda the country mouse sings a song for every job. Quintley the town mouse is always in a hurry and says her peas are plain. So off they go to a grand hotel feast, where the cream puffs are perfect, but a giant floor-polishing machine keeps whirring in and everybody has to FREEZE. Then {name} asks Quintley one very good question.',
+      'Hedda the country mouse has a rhyme for every job. Quintley the town mouse is always in a hurry and says her peas are plain. So off they go to a grand hotel feast, where the cream puffs are perfect, but a giant floor-polishing machine keeps whirring in and everybody has to FREEZE. Then {name} asks Quintley one very good question.',
     pages: 16,
     load: () => import('./fables/hedda-barleycorn-goes-to-town'),
   },
@@ -7590,7 +7640,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTruth',
     blurb:
-      'Clap, stomp and shout “NO, it’s not!” as a giant catfish offers Cosimo the beaver a gold axe, then a silver one. His pal Hogarth, who sticks MINE on everything, has a much less honest plan. {name} leads the song and spots the clue that sends a basket of plums home.',
+      'Clap, stomp and shout “NO, it’s not!” as a giant catfish offers Cosimo the beaver a gold axe, then a silver one. His pal Hogarth, who sticks MINE on everything, has a much less honest plan. {name} leads the rhyme and spots the clue that sends a basket of plums home.',
     pages: 17,
     load: () => import('./fables/is-this-your-axe-cosimo-chipperfield'),
   },
@@ -8026,7 +8076,7 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'minnet-flinderling-and-the-very-loud-bedtime',
-    title: 'Minnet Flinderling and the Very Loud Bedtime (La-LAAA!)',
+    title: 'Minnet Flinderling and the Very Loud Bedtime',
     mood: 'bedtime',
     genre: 'fablesTogether',
     blurb:
@@ -8490,7 +8540,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Philomel the song thrush can never stop at one berry, and grumpy Mister Gripe has painted the twigs with something sticky. Clap, stomp, freeze and wiggle your toes as {name} and the Hedgerow Band sing her free.',
+      'Philomel the song thrush can never stop at one berry, and grumpy Mister Gripe has painted the twigs with something sticky. Clap, stomp, freeze and wiggle your toes as {name} and the Hedgerow Band help her get free.',
     pages: 17,
     load: () => import('./fables/philomel-speckletop-wants-one-more-berry'),
   },
@@ -8610,7 +8660,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTogether',
     blurb:
-      'Primula Hopscotch has handed out a hundred daisy badges, so when four huge, slobbery puppies come galumphing, help should be easy. The horse has her braids, the bull has his nap, the goat has her knees… Sing the thump-thump song with {name}, and meet the grumpy neighbour who never got a badge.',
+      'Primula Hopscotch has handed out a hundred daisy badges, so when four huge, slobbery puppies come galumphing, help should be easy. The horse has her braids, the bull has his nap, the goat has her knees… Say the thump-thump rhyme with {name}, and meet the grumpy neighbour who never got a badge.',
     pages: 14,
     load: () => import('./fables/primula-hopscotch-has-a-hundred-best-friends'),
   },
@@ -8750,7 +8800,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Ravelston the hawk catches tiny Trilla in a game of Catch and Keep, but his tail twitches whenever something bigger strolls by. Luckily {name} knows a song for that.',
+      'Ravelston the hawk catches tiny Trilla in a game of Catch and Keep, but his tail twitches whenever something bigger strolls by. Luckily {name} knows a rhyme for that.',
     pages: 17,
     load: () => import('./fables/ravelston-talonby-wants-the-bigger-one'),
   },
@@ -8940,7 +8990,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'Sir Algernon is the politest knight at the Turnip Fair, but every bow sends his enormous orange wig somewhere new. When a bridge, a goat and a very low bow end in a splash, {name} helps him remember the real last line of Granny’s song.',
+      'Sir Algernon is the politest knight at the Turnip Fair, but every bow sends his enormous orange wig somewhere new. When a bridge, a goat and a very low bow end in a splash, {name} helps him remember the real last line of Granny’s rhyme.',
     pages: 12,
     load: () => import('./fables/sir-algernon-smoothington-bows-too-low'),
   },
@@ -8980,7 +9030,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Sing, stomp and freeze along with {name} until the frogs remember what they had all along.',
+      'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Croak, stomp and freeze along with {name} until the frogs remember what they had all along.',
     pages: 16,
     load: () => import('./fables/sir-gulpwell-wants-a-king'),
   },
@@ -9010,7 +9060,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesCareful',
     blurb:
-      'Farmer Gordy never waits, so he ate the winter larder in a week. Now he’s snowed in and swapping the hens for pie, the goats for cake and the oxen for trifle. His dogs have a wobbly feeling about who’s next, and {name} reminds them of the last line of their song.',
+      'Farmer Gordy never waits, so he ate the winter larder in a week. Now he’s snowed in and swapping the hens for pie, the goats for cake and the oxen for trifle. His dogs have a wobbly feeling about who’s next, and {name} reminds them of the last line of their rhyme.',
     pages: 13,
     load: () => import('./fables/skerry-and-spud-have-a-wobbly-feeling'),
   },
@@ -9480,7 +9530,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'Vincenzo the llama has the fluffiest topknot in the mountains and admires it in every spoon, teapot and trumpet. His little sister Fluffalina has scruffy wool and the calmest song in Highpuff. When a tiny goat gets lost, {name} finds a much better use for Vincenzo’s pocket mirror.',
+      'Vincenzo the llama has the fluffiest topknot in the mountains and admires it in every spoon, teapot and trumpet. His little sister Fluffalina has scruffy wool and the calmest words in Highpuff. When a tiny goat gets lost, {name} finds a much better use for Vincenzo’s pocket mirror.',
     pages: 12,
     load: () => import('./fables/vincenzo-plushwool-looks-in-every-spoon'),
   },
@@ -9520,7 +9570,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'Wendeline the hare makes a brave speech about turns in the shade, and the lions just yawn: “Words have no claws, bunnies.” With a little song, some very scared frogs and {name} beside her, Wendeline finds out what her long ears can do.',
+      'Wendeline the hare makes a brave speech about turns in the shade, and the lions just yawn: “Words have no claws, bunnies.” With a little rhyme, some very scared frogs and {name} beside her, Wendeline finds out what her long ears can do.',
     pages: 16,
     load: () => import('./fables/wendeline-twitchwhisker-has-no-claws'),
   },
@@ -9760,7 +9810,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, sing along with {name}!',
+      'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, say it with {name}!',
     pages: 14,
     load: () => import('./fables/ziggy-slatewing-stays-cool-mostly'),
   },

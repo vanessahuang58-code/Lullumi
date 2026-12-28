@@ -12,7 +12,7 @@ const step1: PageTexts = [
   'Shake, shake, CRUNCH!',
   'Dance, dance, dance!',
   'FREEZE! CRUNCH! Go!',
-  '“La la LAAA!”',
+  'Doña Chela sings! So LOUD!',
   'Tito, in the band!',
 ];
 
