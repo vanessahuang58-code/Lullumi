@@ -17,14 +17,26 @@ import { scenes } from './starring';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
- * swing, like a camera rocking over a painting. Calm enough for bedtime.
+ * swing, like a camera rocking over a painting. Calm enough for bedtime. The
+ * shifts are shares of its size, small enough for each scale that its edges
+ * never come into its frame.
  */
 const drift = css.keyframes({
   from: {
-    transform: [{ scale: 1.06 }, { translateX: -12 }, { translateY: 7 }, { rotate: '-1deg' }],
+    transform: [
+      { scale: 1.075 },
+      { translateX: '-2%' },
+      { translateY: '1.2%' },
+      { rotate: '-1deg' },
+    ],
   },
   to: {
-    transform: [{ scale: 1.17 }, { translateX: 13 }, { translateY: -9 }, { rotate: '1deg' }],
+    transform: [
+      { scale: 1.17 },
+      { translateX: '2.5%' },
+      { translateY: '-1.5%' },
+      { rotate: '1deg' },
+    ],
   },
 });
 
