@@ -224,6 +224,9 @@ def say_short(text, speed, around):
     if len(pauses) < 2:
         return None
     start, end = pauses[0][0], pauses[-1][1]
+    # Without a pause before it the first silence comes later, and its first word would be cut off.
+    if first < last and heard[first][1] < start / SR - 0.12:
+        return None
     return sound[start:end], [[word, time - start / SR] for word, time in heard[first:last]]
 
 
@@ -268,8 +271,13 @@ def best(text):
                 heard = hear(sound)
             if same(heard, text):
                 return sound, heard, True
-            first = first or (sound, heard, False)
-    return first or (speak(text), [], False)
+            # Fewer words than written: the cut may have lost one ("This way!" calls Pat).
+            if len(heard) >= len(plain(text)):
+                first = first or (sound, heard, False)
+    if first:
+        return first
+    sound = speak(text)
+    return sound, hear(sound), False
 
 
 def hushes(sound, start, end):
