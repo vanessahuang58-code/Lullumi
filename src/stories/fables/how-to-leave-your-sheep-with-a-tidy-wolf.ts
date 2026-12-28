@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Step 3: Keep looking at him. But he doesn’t eat the sheep. He just cleans! Sweep, sweep. He puts them all in a row.',
   '{name} sees something funny. Wolfram measures how long their wool is. “I just like it,” he says, with a big smile. Hmm.',
   'Weeks go by. Wolfram finds the lost lambs. He folds up the blankets. “What a nice wolf,” says Mabbles.',
-  'Then there’s a big sale at the market. Mabbles loves a sale! She has to go. But who will watch the sheep?',
+  'Step 6: Stay home! But there’s a big sale at the market. Mabbles loves a sale! Who will watch the sheep?',
   'Step 7: Do NOT ask the wolf! Oops. “You watch them, Wolfram!” says Mabbles. And off she goes with {name}.',
   'When they get back, there are no sheep! The field is very clean. There’s a note. “I’m gone, and I won’t be back. W.”',
   '{name} sees the sheep’s hoofprints. They’re all in a neat row! Only Wolfram would do that. Let’s follow them!',

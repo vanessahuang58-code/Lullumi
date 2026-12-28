@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Kitto sees {name}. “Can you help me be a horse?” he asks. “Oh dear,” says Ondine.',
   '“NEEEIGH!” Kitto does it all day long. “It’s almost time for our song,” says Ondine. “One more!” he says.',
   'Horses have long hair on their necks. So Kitto makes some out of socks! “Do I look like a horse?”',
-  'It’s night. Time to sing to the baby ducks! Kitto opens his mouth… “NEIGH!” Oh no! They all wake up.',
+  'Time to sing the Night Song to the baby ducks! Kitto opens his mouth… “NEIGH!” They all wake up.',
   '“I can’t sing anymore!” says Kitto. “I wanted to be a horse. Now I forgot how to be me.”',
   'He’s so sad that he sighs. A little whistle comes out. Wee-oo! {name} hears it. “Do that again!”',
   '“Wee-oo,” sings Kitto. “That’s your own sound,” says Ondine. “Nobody else can do that.”',

@@ -25,7 +25,7 @@ const step2: PageTexts = [
   '{name} and Nana are in the woods. They pretend that they’re walking in the snow. It’s too warm for real snow!',
   'Scritch, scritch! What’s that? It’s a boar, a big wild pig. She’s making her tusks sharp. Those are her long teeth.',
   'Her name is Gertrude. She has a list of things to do before the snow comes. “Sharp tusks. Practice digging. Pack snacks.”',
-  'Percival the fox is lying down in a hammock. That’s a bed that hangs from the trees. “There’s no snow!” he laughs. “I have plenty of time!”',
+  'They all have a picnic. Percival the fox lies in a hammock. That’s a bed that hangs from the trees. “There’s no snow!” he laughs. “I have plenty of time!”',
   '“When the snow comes, it’s too late to get ready,” says Gertrude. “So I get ready now. Just in case.”',
   'Percival eats up all of the honey buns from the picnic! “Plenty of time,” he says, and he yawns.',
   '{name} looks up. “Nana! Look at that!” A comet flies over them. It’s like a star with a tail. And its tail is made of snow!',

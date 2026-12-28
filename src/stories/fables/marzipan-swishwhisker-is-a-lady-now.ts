@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'This is Marzipan. She’s a cat at a bakery. She likes to push things off the table. Plink! Down goes a spoon.',
   'Mr. Doughty bakes the buns. Marzipan loves him. She pushes a cup for him. Plink! “Oh. Thank you,” he says.',
   'There’s a sign. It says NO CATS IN THE KITCHEN. So Marzipan can’t be with him. Sigh.',
-  '{name} comes to get a bun. “You can wish on a star!” says {name}. “It only works on Tuesdays.” Today is Tuesday!',
+  '{name} comes to get a bun. “You can wish on the star!” says {name}. “It sits on the weathervane, up on the roof.” Ooh!',
   'They climb up to the star. Marzipan wants to go in the kitchen. “One… wish,” says the star. Ting!',
   'Look! Now Marzipan is a lady, not a cat! So she can go in the kitchen.',
   '“A new baker!” says Mr. Doughty. She bakes very good buns. She does NOT push the cup. Well… Plink!',

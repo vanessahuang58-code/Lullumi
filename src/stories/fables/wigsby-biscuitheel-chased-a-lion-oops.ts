@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mix, stir, plop! {name} and Wigsby make a big cake. Wigsby is a very small donkey.',
+  'Mix, stir, plop! {name} and Wigsby make a big cake at the ranch. Wigsby is a small donkey.',
   'Sniff, sniff! A big lion smells the cake. He comes over the dunes to see. Dunes are hills of sand. Eep! Wigsby hides!',
   'There’s a rooster here too. His name is Kazooley. When he crows, KA-ZOOO-DOOO! It’s so loud that it hurts the lion’s ears. He runs away!',
   'But Wigsby thinks, “He ran away from ME!” Hee-HAW! He kicks up his feet. Splat! The cake lands on Kazooley.',

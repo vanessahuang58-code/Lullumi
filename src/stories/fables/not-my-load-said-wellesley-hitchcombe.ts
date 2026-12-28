@@ -34,7 +34,7 @@ const step2: PageTexts = [
   '“Not my load! Not my load! Not on this road!” One more melon rolls off. {name} grabs it! Whoa!',
   'Her legs start to wobble. She sits on the ground. PLONK! She can’t go on now. She doesn’t make a sound.',
   'So who takes the melons? Mrs Melonby knows! She puts them on Wellesley! Oh my! On they go!',
-  'She puts Lobelia on top of them too! What will he do?',
+  'She puts Lobelia on top! She’s asleep. Snore! What will he do?',
   '“ALL my load! ALL my load! All on this road!” He puffs up the hill. It’s so hard, and so slow!',
   '“I could have helped her with one melon,” he said. “Then I’d have just one. Now I have ALL instead!”',
   'They get to the top. It’s the market! Hooray! They sell all the pillows and melons that day.',

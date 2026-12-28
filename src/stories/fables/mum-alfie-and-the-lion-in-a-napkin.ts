@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'It’s raining, so they play pretend. The sofa is a mountain. “Who’s a goat?” asks Mum. “Me!” says {name}. “I’m a LION!” says little Alfie.',
   '{name} climbs up. The cushions get bigger and bigger. Now it’s a real mountain! And there’s a real goat next to {name}.',
   '“I’m Agatha,” says the goat. She’s eating Alfie’s sock! “I’m sorry. I’m so hungry. There are only rocks up here.”',
-  '“Hello!” calls a lion. He’s down at the bottom. “There’s so much nice clover to eat down here! Come down, goat!”',
+  '“I’m Mr. Pawsley!” calls a lion. He’s down at the bottom. “There’s so much nice clover down here! Come down, goat!”',
   'Goats eat clover. Lions don’t. “Mum, why does a lion want to help a goat find lunch?” asks {name}. “Good question!” says Mum.',
   '“Look, he has a bib on!” says Alfie. You wear a bib when you’re going to eat. And the lion’s tummy goes RRROWL!',
   '“You don’t want to help me get MY lunch,” says Agatha. “You want ME for YOUR lunch!” The lion’s face turns pink.',

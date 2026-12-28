@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} and big sister Marisa are camping in the garden. {name} has a toy tortoise. “Humbug wants to fly!” says {name}.',
   '“Tortoises can’t fly,” says Marisa. “But we can pretend. I’ll be an eagle. KREEE!”',
-  'KREEE! It’s so good that a real eagle comes! He lands on the tent. And Humbug opens his eyes! He’s real now too!',
+  'KREEE! It’s so good that a real eagle comes! He’s Captain Highwind. He lands on the tent. And Humbug opens his eyes! He’s real now too!',
   '“Who called me?” asks the eagle. “I did,” says Marisa. “Sorry! I was just playing.”',
   '“Please take me up to fly!” says Humbug. “You belong on the ground,” says the eagle. But he says yes.',
   '“What if he falls?” asks {name}. “Good thinking,” says Marisa. “We need something soft for him to land on.”',

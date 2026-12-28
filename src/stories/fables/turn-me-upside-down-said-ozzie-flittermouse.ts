@@ -25,7 +25,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '“Hello, {name}! I’m Ozzie. I’m a bat, and bats hang upside down. So turn the book upside down! That’s better!”',
-  'Ozzie is flying home. He looks at his map. But he holds it upside down! So he goes the wrong way.',
+  'Ozzie is flying home to Shushmurmur Cave. He looks at his map. But he holds it upside down! So he goes the wrong way.',
   'BUMP! He falls into a weasel’s house. The sign says NO BIRDS. “A BIRD!” yells Edwina Weasel.',
   '“Birds make a mess!” she says. “I’ll mail you far away!” “Help me, {name}!” whispers Ozzie.',
   '“I’m not a bird!” says Ozzie. “Look, I have fur! I’m a mouse! Say SQUEAK, {name}!”',

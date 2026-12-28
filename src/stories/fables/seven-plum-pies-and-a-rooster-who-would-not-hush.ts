@@ -25,7 +25,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s Monday, and {name} is on the farm. Mrs Trudgewell the cow bakes seven plum pies. She puts them by the window to cool.',
-  'That night, Ruffleby the rooster whispers his crow. “Cock-a-doodle-hush.” Two possums walk up on their toes. They want the pies!',
+  'That night, Ruffleby the rooster whispers his crow. “Cock-a-doodle-hush.” Two possums walk up on their toes. They’re Scrounge and Popkin. They want the pies!',
   'Ruffleby sees them, and he jumps. “COCK-A-DOODLE-DOO!” It’s so loud! The possums fall down, and they pretend to be asleep.',
   '“Poor little things. They’re so tired,” says Mrs Trudgewell. She puts a blanket on them. There are still seven pies.',
   'It’s Tuesday night. The possums get a ladder. Up, up… “COCK-A-DOODLE-DOO!” Flop! They pretend to sleep again. Still seven pies!',

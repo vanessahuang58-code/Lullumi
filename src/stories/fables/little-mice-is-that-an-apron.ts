@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s night. {name} helps to make buns at the bakery. They glow like the moon!',
+  'It’s night. {name} helps to make moon-buns at the bakery. Those are buns that glow like the moon!',
   'Marjoram the cat has to keep the mice away from the buns. The mice hide from her. So she wants to trick them.',
   'She hangs on the wall like an apron! Little mice, what do you see?',
   '“We see your tail move!” So she hides in a bag of flour. Little mice, what do you see?',

@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'This is Isadora. She’s a cat with no fur at all! So she’s always cold. Brrr! She has a bell. Jingle!',
   'Jingle, jangle! Clap, clap! “Get off that roof!” says the cat. “You sing too early!”',
   '“But I have to wake up the baker!” says Obadiah. “Then we get bread. It’s my job!” Everybody sing, “That’s his job!”',
-  'Jingle, jangle! Clap, clap! “You sing at night too!” she says. That’s true! He sang at the moon. It was round and yellow.',
+  'Jingle, jangle! Clap, clap! “You sing at night too!” she says. That’s true! He crowed at the moon. It was round and yellow.',
   'So {name} helps him. Now he sings only at the sun! Wiggle, wiggle! But the cat still wants him to get off.',
   'Jingle, jangle! Clap, clap! “You’re too loud for the chicks!” she says. But the chicks say, “We love it! Sing it again!”',
   '“Your tail tickles me! And your bow tie is too yellow!” Hmm. Is that why she’s mad? It’s just a bow tie.',

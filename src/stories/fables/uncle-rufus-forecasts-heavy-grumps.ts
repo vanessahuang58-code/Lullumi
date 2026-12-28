@@ -26,7 +26,7 @@ const step2: PageTexts = [
   '“Why do bad things happen all at once?” asks {name}. “It’s the Grumblies,” he says. “I’ll tell you a story.”',
   '“Grumblies are bad things, and Goodies are good things. The Grumblies pushed all the Goodies up to the moon!”',
   '“Now the Goodies come back. But they come one at a time, and they’re very quiet.”',
-  '“So you have to look for them!” “Then let’s look!” says {name}. “We’ll count all the Goodies!”',
+  '“So you have to look for them!” “Then let’s look!” says {name}. “We’ll be the Goodie Spotters!”',
   'Uncle Rufus writes it down. Four Grumblies, and no Goodies. A seal waves at them outside. But nobody sees it!',
   '{name} looks out. “A rainbow! That’s a Goodie!” But Uncle Rufus doesn’t look. His chin is so itchy!',
   'Then there’s a snail on the window. Then the sun comes out. That’s three Goodies!',

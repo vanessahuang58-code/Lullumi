@@ -33,7 +33,7 @@ const step2: PageTexts = [
   '“Hide behind my leg!” says a tall bird. But her leg is as thin as a straw! They can still see me.',
   '“Hide in my shell!” says the tortoise. But only my head fits in there! There’s no room for the rest of me.',
   'Step 5: Oh no, oh no! The geese are all around me! I have a hundred tricks and a hundred friends. But nothing helped!',
-  'Then {name} looks up at Pomona in the tree. Her long tail hangs down. But I don’t see it!',
+  'Then {name} looks up at Pomona in the tree. Her long tail hangs down. But I don’t look up!',
   '“Climb,” says Pomona. I grab her tail, and I climb up. I’m safe! Her one good trick is better than all of mine.',
   '“But you’re not even in my Friend Book,” I tell her. “Friend,” says Pomona. She’s the one who helped me!',
   'The geese are sad. “We just wanted you to have clean paws for our picnic!” Oh! So I wash my paws. Splish! It’s nice!',

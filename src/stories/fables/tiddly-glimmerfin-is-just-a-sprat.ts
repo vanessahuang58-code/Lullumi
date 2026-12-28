@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'The whale says, “No, it’s for lullabies!” She sings in her old shell. That’s when she’s sleepy.',
   '“It’s ours!” “No, it’s OURS!” They’re all so loud! Nobody can sleep in this noisy crowd.',
   'Tiddly’s a sprat, a fish that’s small. “Please stop!” They all laugh. “Just a sprat! That’s all!”',
-  '{name} floats by in a bubble of light. “I heard you, Tiddly! And I think you’re right.”',
+  '{name} floats by in a moon-bubble, so bright. “I heard you, Tiddly! And I think you’re right.”',
   'Twirly flips too much. Bump! Oh, no! Down a deep crack the whale’s shell will go!',
   'The whale can’t fit in. She’s much too big! The dolphins can’t fit. They can’t even dig!',
   '“I’m small!” Tiddly says. “I’ll fit, so I’ll go!” {name} holds a light, to make it glow.',

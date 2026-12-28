@@ -26,7 +26,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Brannock is a beaver. He’s cleaning out an old jam shop. He rings a bell and throws things away. “Ding! Out!”',
   '“Old string? Ding! Out!” “Wait!” says Zelda. She’s an anteater with a very long nose. “Ding! Too late.”',
-  '{name} finds an old jar. There was jam in it long ago. “It’s empty,” says Brannock. “Ding! Out!” “WAIT!” says Zelda.',
+  '{name} finds a dusty old jar. There was jam in it long ago. “It’s empty,” says Brannock. “Ding! Out!” “WAIT!” says Zelda.',
   'She puts her long nose in it. Sniff! “Oh! It smells pink!” “Jars can’t smell pink,” says Brannock.',
   '“It smells like the old fair,” says Zelda. “I can remember it all!” “It’s EMPTY,” says Brannock. “It’s FULL!” says Zelda.',
   'Zelda hides the jar in her sweater, to keep it safe. Oh no, it slips out! {name} catches it. Phew!',

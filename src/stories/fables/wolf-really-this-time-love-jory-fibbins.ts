@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“WOLF!!! Come quick!!! From Jory.” Jory takes care of the sheep. {name} takes his note to the village.',
+  '“WOLF!!! Come quick!!! From Jory.” Jory takes care of the sheep up in Top Field. {name} takes his note to the village.',
   'Everyone runs up the hill to help! But there’s no wolf. Just a note: “HA HA! It was a JOKE!!! From Jory.”',
   'The next day he writes, “WOLF!!! Really!!!” They all run up again. No wolf! Now they’re mad at Jory.',
   '{name} has another letter. “Dear Auntie, I made some clothes that look like a sheep! From Wolstan.” Hmm. Who’s Wolstan?',
