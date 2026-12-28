@@ -23,9 +23,3 @@ stories, merchandise, and personalized printed books.
 ## Platforms
 
 Web first, then iPhone (and iPad). Android comes later, once people love the product.
-
-## Checks on a device
-
-Check on an iPhone any change to: native modules or the app config (`app.json`, `app.config.ts`),
-fonts, the icon or splash screen, gestures and animation, audio (narration), or layout that differs
-on phones. Other changes are covered by the web checks.
