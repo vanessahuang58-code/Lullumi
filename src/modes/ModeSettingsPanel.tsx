@@ -94,7 +94,7 @@ export function ModeSettingsPanel() {
           />
           <SettingSwitch
             label="😴 “Are you tired yet?”"
-            about="Near the night’s last story, the storyteller asks twice if it’s time to sleep. Your child can say no; the last story still ends the night."
+            about="Near the night’s last story, the storyteller asks up to twice if it’s time to sleep. Your child can say no; the last story still ends the night."
             checked={settings.sleepyNudges}
             onChange={(sleepyNudges) => update({ sleepyNudges })}
           />

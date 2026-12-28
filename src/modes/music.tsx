@@ -64,7 +64,7 @@ export function BackgroundMusic({
   const [player, setPlayer] = useState<PlayingTune | undefined>(undefined);
   const { app, story } = tracks[mode];
   // Night stories settle into calmer music as the night goes on, where the page can mix sound.
-  const settling = mode === 'night' && webAudio() !== undefined;
+  const settling = mode === 'night' && canMix();
   return (
     <Playing value={player}>
       {children}
@@ -203,18 +203,21 @@ const calmSeconds = 8;
 
 let context: AudioContext | undefined;
 
+/** Whether the browser can mix sound in the page. */
+function canMix(): boolean {
+  return typeof window !== 'undefined' && typeof window.AudioContext === 'function';
+}
+
 /**
- * The page's sound mixer, made once, if the browser has one. iPhone browsers
- * ignore a volume set on a song, but follow this mixer's.
+ * The page's sound mixer, made the first time a night story plays. iPhone
+ * browsers ignore a volume set on a song, but follow this mixer's.
  */
-function webAudio(): AudioContext | undefined {
+function pageMixer(): AudioContext {
   if (context) return context;
-  const Mixer = typeof window === 'undefined' ? undefined : window.AudioContext;
-  if (!Mixer) return undefined;
   // An iPhone in silent mode mutes mixed sound unless it is called playback.
   const session = (navigator as { audioSession?: { type: string } }).audioSession;
   if (session) session.type = 'playback';
-  context = new Mixer();
+  context = new window.AudioContext();
   return context;
 }
 
@@ -258,7 +261,7 @@ function NightStoryTune({
 
   useEffect(() => {
     if (!active) return;
-    const mixer = webAudio()!;
+    const mixer = pageMixer();
     const whole = mixer.createGain();
     const lullaby = mixer.createGain();
     const drift = mixer.createGain();
