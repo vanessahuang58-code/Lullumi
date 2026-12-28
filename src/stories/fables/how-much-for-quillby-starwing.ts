@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '“Him? Just buy those two, and he comes for free.” “He’s FREE?” says Quillby. “But that bird is ME!”',
   '“His beak is up high, so he falls down,” says she. CLONK! Down goes the bird. “Oh dear, oh dear me!”',
   'Quillby looks down, for he wants to see. “Oh no! {name}’s letter! It’s late because of me!”',
-  '“It’s me,” says Quillby. “Yes, dear, I know.” She cuts the bird’s beak so it points down low.',
+  '“It’s me,” says Quillby. “Yes, dear, I know.” Bettony cuts the toy bird’s beak so it points down low.',
   'He gives {name} the letter. “Here you are. Goodnight! I’m not the best bird. But I’ll do my job right.”',
   'He looks where he’s going and flies away. Goodnight, {name}. Sleep tight until day.',
 ];
