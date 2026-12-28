@@ -50,6 +50,9 @@ export const brand = {
   dayVeil: 'rgba(251, 248, 255, 0.62)',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The dashboard's panes of dark glass, and the dark that lets its galaxy shine. */
+  nightGlass: 'linear-gradient(180deg, rgba(58, 44, 130, 0.92), rgba(30, 22, 84, 0.94))',
+  spaceVeil: 'rgba(16, 10, 52, 0.62)',
   /** The music button's dark glass. */
   noteGlass: 'rgba(52, 42, 116, 0.86)',
   /** Behind the row that stays at the top of a page. */
