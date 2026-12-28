@@ -7,11 +7,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import night from '@/assets/brand/sky/night.webp';
 import { MyBubble } from '@/account/MyBubble';
 import { accountsReady, getAccount, type Account } from '@/account/session';
-import { Lumiverse } from '@/crew/CompanionsBox';
 import { getStoriesRead, journey } from '@/crew/storyGalaxy';
 import { pane } from '@/dashboard/pane';
 import { dashboard } from '@/dashboard/places';
 import { PlaceTabs } from '@/dashboard/PlaceTabs';
+import { planets, StoryMap } from '@/dashboard/StoryMap';
 import { checkGoals } from '@/goals/goals';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
@@ -22,7 +22,6 @@ import { themes } from '@/theme/themes';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { StarIcon } from '@/ui/StarIcon';
-import { SwirlingGalaxy } from '@/ui/SwirlingGalaxy';
 import { useWide } from '@/ui/wide';
 import { Layer } from '@/ui/WorldWindow';
 
@@ -82,7 +81,7 @@ function Everything({ account }: { readonly account: Account }) {
       </View>
       <PrizeShelf />
       <View style={styles.middle}>
-        <Lumiverse fill bare galaxy={<GreatSwirl />} />
+        <StoryMap />
       </View>
       <View style={styles.bottom}>
         <UpNext />
@@ -90,15 +89,6 @@ function Everything({ account }: { readonly account: Account }) {
       </View>
       {!wide && <PlaceTabs wide={false} />}
     </ScrollView>
-  );
-}
-
-/** The galaxy, so large that its arms reach out behind the planets. */
-function GreatSwirl() {
-  return (
-    <View style={styles.swirl}>
-      <SwirlingGalaxy />
-    </View>
   );
 }
 
@@ -149,15 +139,16 @@ function UpNext() {
 
 function Progress() {
   const wide = useWide();
-  const { done, of } = journey(useSuspense(getStoriesRead).read);
+  const { read } = useSuspense(getStoriesRead);
+  const done = planets.filter((star) => read.includes(star.story)).length;
   return (
     <View style={[pane, styles.pill, styles.progress, wide && styles.wideProgress]}>
       <View style={styles.progressWords}>
         <Text style={styles.big}>The Lumiverse</Text>
-        <Text style={styles.big}>{`${done} of ${of}`}</Text>
+        <Text style={styles.big}>{`${done} of ${planets.length}`}</Text>
       </View>
       <View style={styles.track}>
-        <View style={[styles.fill, { width: `${(done / of) * 100}%` }]} />
+        <View style={[styles.fill, { width: `${(done / planets.length) * 100}%` }]} />
       </View>
     </View>
   );
@@ -180,8 +171,6 @@ const styles = StyleSheet.create({
   },
   group: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
   secondRow: { width: '100%', justifyContent: 'space-between' },
-  // The planets' middle is 60% of the galaxy's width, so this is a little wider than all of it.
-  swirl: { position: 'absolute', top: 0, bottom: 0, left: '-45%', right: '-45%' },
   middle: { flexGrow: 1, minHeight: 300 },
   bottom: {
     flexDirection: 'row',

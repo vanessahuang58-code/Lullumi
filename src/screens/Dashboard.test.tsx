@@ -65,7 +65,8 @@ describe('Dashboard', () => {
   });
 
   it('offers the first story not read yet, and counts the read ones', async () => {
-    const [first, second] = galaxyStars.filter((star) => star.ready);
+    const painted = galaxyStars.filter((star) => star.ready);
+    const [first, second] = painted;
     await markStoryRead({ story: first!.story });
     mockSession = { user: parent };
     await open('dashboard');
@@ -76,7 +77,7 @@ describe('Dashboard', () => {
         })
         .getAttribute('href'),
     ).toContain(second!.story);
-    expect(screen.getByText(`1 of ${galaxyStars.length}`)).toBeTruthy();
+    expect(screen.getByText(`1 of ${painted.length}`)).toBeTruthy();
   });
 
   it('puts a dot on Settings when the story maker left a note for a grown-up', async () => {
