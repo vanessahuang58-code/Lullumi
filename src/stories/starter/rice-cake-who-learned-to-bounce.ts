@@ -104,7 +104,7 @@ export default {
   voice: 'feelings-song',
   touches: ['silly-food', 'dance-break'],
   blurb:
-    'At Chuseok, the Korean harvest festival, a shy little half-moon rice cake named Songi is too nervous to join the circle dance under the full moon. {name} and Dream teach it a little song for brave bounces.',
+    'At Chuseok, the Korean harvest festival, a shy little half-moon rice cake named Songi is too nervous to join the circle dance under the full moon. {name} and Dream teach it a little rhyme for brave bounces.',
   lesson: 'When you feel shy, you can try just a little, and little by little is enough.',
   artStyle:
     'Soft, rounded gouache and colored-pencil picture-book art with gentle texture and glowing moonlight, cozy and festive, like a family photo album at harvest time. A traditional Korean house with curved tiled roofs, a wooden-floored room with a low table, a bamboo steamer lined with pine needles, paper lanterns in the yard, and a huge round harvest moon. The rice cakes are small half-moons with dot faces, in pastel pink, green, yellow and white; Songi is the smallest, white and round-cheeked, with a little hiccup bubble that pops each time. Uncle’s rice cakes are lumpy and proud. The family wears hanbok in bright silk colors; Halmoni has a grey bun and a warm smile. Dream is a soft white bunny with long ears who keeps looking up at the moon. Palette: moon gold, pine green, silk pink and night indigo. Gentle, warm and celebratory.',

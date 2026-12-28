@@ -3221,7 +3221,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'sleepy',
     blurb:
-      'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon sings goodnight.',
+      'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon whispers goodnight.',
     pages: 12,
     load: () => import('./starter/ten-moons-sleeping'),
   },
@@ -4991,7 +4991,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'cultures',
     blurb:
-      'At Chuseok, the Korean harvest festival, a shy little half-moon rice cake named Songi is too nervous to join the circle dance under the full moon. {name} and Dream teach it a little song for brave bounces.',
+      'At Chuseok, the Korean harvest festival, a shy little half-moon rice cake named Songi is too nervous to join the circle dance under the full moon. {name} and Dream teach it a little rhyme for brave bounces.',
     pages: 12,
     load: () => import('./starter/rice-cake-who-learned-to-bounce'),
   },

@@ -156,7 +156,7 @@ export default {
       afterPage: 11,
       ask: 'How should {name} join in the lullaby: hum it or whisper it?',
       options: [
-        { icon: '🎵', label: 'Hum it', line: 'Hmm… so soft, and so sleepy.' },
+        { icon: '🎵', label: 'Hum it', line: '{name} hums along, so soft and so sleepy.' },
         { icon: '🤫', label: 'Whisper it', line: 'Psst-psst-psst…' },
       ],
     },

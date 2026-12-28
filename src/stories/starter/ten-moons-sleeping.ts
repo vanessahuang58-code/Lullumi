@@ -104,7 +104,7 @@ export default {
   voice: 'counting-days',
   touches: ['counting-along', 'slow-down'],
   blurb:
-    'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon sings goodnight.',
+    'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon whispers goodnight.',
   lesson: 'Everyone finds their own cozy place to rest, and then it’s our turn.',
   artStyle:
     'Soft, dreamy watercolor on thick cotton paper, with wet-in-wet indigo and plum skies that bloom at the edges and tiny white gouache stars dotted on top. Ten little moons, each a different shape and soft color: round silver, plump peach, a button-sized one, a thin crescent, a shy pale one, a snowy white one, a bright gold one, a sleepy lavender one, a tiny pearl one and the last, softest cream one, each with closed or drowsy eyes and rosy cheeks. The cloud bed is a big fluffy cream cloud with a quilted edge. Luna is a small glowing star pup with a pale yellow coat and a star-shaped patch on her chest. {name} watches from a bedroom window with a wooden sill. As the pages turn the paintings get darker and quieter, with fewer moons on the cloud and more scattered sleeping across the landscape below.',

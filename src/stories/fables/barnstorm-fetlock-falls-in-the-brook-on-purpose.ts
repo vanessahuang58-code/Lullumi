@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'They put a big bag of salt on his back. It’s heavy! Barnstorm makes a big, sad fuss about it. “Oh woe!” That means “Poor me!”',
   'Then they put on a bag of sugar. Now he has sugar and salt! “Oh woe, poor me!”',
   'Then they put on a bag of fizzy candy powder. It’s called sherbet. Sherbet, sugar and salt! “OH WOE!”',
-  'They come to a little river. Barnstorm shuts his eyes when he sings, so he doesn’t see a stone. He trips! SPLASH!',
+  'They come to a little river. Barnstorm shuts his eyes when he wails, so he doesn’t see a stone. He trips! SPLASH!',
   'Fizz! The water gets into the bags. The salt, the sugar and the sherbet all melt away! Now the bags are empty and light. “Oh JOY!” says Barnstorm.',
   'The next day, his bags are heavy again. Barnstorm has an idea. He falls in the water on purpose! SPLASH! Now the bags are light again!',
   'The next day, {name} watches him. Barnstorm winks! Then he falls in. SPLASH! It’s a trick! He just doesn’t want to carry the bags.',

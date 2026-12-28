@@ -180,7 +180,7 @@ export default {
         {
           icon: '🤝',
           label: 'Hold a hoof',
-          line: '{name} holds one small hoof, and Bramley begins to say it.',
+          line: '{name} holds one small hoof, and Bramley begins to say his rhyme.',
         },
       ],
     },

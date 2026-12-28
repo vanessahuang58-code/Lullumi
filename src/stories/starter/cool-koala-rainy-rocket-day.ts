@@ -61,7 +61,7 @@ const step4: PageTexts = [
   'And then, the rain stops. Drip… drip… done. The sun peeks out, and a big, bright rainbow stretches right over the Space Fair, from the Moon Bounce to the popcorn stand.',
   'The Rocket Ride is fixed! And everyone who was ahead of them went home in the rain, so now {name} and Koko are right at the front of the line!',
   'They climb into the rainbow rocket and buckle up. Three, two, one… up, up, up they go, round and round, higher than the trees, higher than the rainbow. Whee!',
-  'At the very top, {name} and Koko shout together, as loud as they like: “No worries, we’re cool as a cloud!” Then Koko falls fast asleep. Of course he does.',
+  'At the very top, {name} and Koko say it together, nice and loud: “No worries, we’re cool as a cloud!” Then Koko falls fast asleep. Of course he does.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -77,7 +77,7 @@ const step5: PageTexts = [
   'And then, the rain stops. Drip… drip… done. The sun peeks out, and a big, bright rainbow stretches right over the Space Fair, all the way from the Moon Bounce to the popcorn stand.',
   'The Rocket Ride is fixed! And everyone who was ahead of them got tired of the rain and went home, so now {name} and Koko are right at the very front of the line!',
   'They climb into the rainbow rocket and buckle up tight. Three, two, one… up, up, up they go, round and round, higher than the trees, higher than the rainbow. Whee! The whole park twinkles below.',
-  'At the very top, {name} and Koko shout together, as loud as they like: “No worries, we’re cool as a cloud!” Then Koko falls fast asleep, snoring softly. Of course he does. No worries.',
+  'At the very top, {name} and Koko say it together, nice and loud: “No worries, we’re cool as a cloud!” Then Koko falls fast asleep, snoring softly. Of course he does. No worries.',
 ];
 
 /** Ages 8-9 challenging. */
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'And then, the rain stops. Drip… drip… done. The sun peeks out from behind the clouds, and a big, bright rainbow stretches right over the Space Fair, all the way from the Moon Bounce to the popcorn stand.',
   'The Rocket Ride is fixed! And everyone who was ahead of them got tired of the rain and went home, so now {name} and Koko, the very last in line, are right at the very front. Napping, it turns out, can be lucky.',
   'They climb into the rainbow rocket and buckle up tight. Three, two, one… up, up, up they go, round and round, higher than the trees, higher than the rainbow. Whee! The whole park twinkles below like a puddle full of stars.',
-  'At the very top, {name} and Koko shout together, as loud as they like: “No worries, we’re cool as a cloud!” Then Koko falls fast asleep, snoring softly against {name}’s shoulder. Of course he does. No worries.',
+  'At the very top, {name} and Koko say it together, nice and loud: “No worries, we’re cool as a cloud!” Then Koko falls fast asleep, snoring softly against {name}’s shoulder. Of course he does. No worries.',
 ];
 
 export default {

@@ -60,7 +60,7 @@ const step3: PageTexts = [
   'The Admiral’s big hat always covers his eyes. Now he pushes it up, and sees Teasel for the very first time. “You caught them? But you’re so small!”',
   '“I didn’t listen to you, just because you were little,” says the Admiral. “I was wrong. Small ones should be heard too.” He gives back the kite. “Happy birthday.”',
   'Crack! Three tiny chicks hatch, and they peep in tiny voices. The Admiral takes off his big hat and bends right down, so he can hear every word.',
-  'Barley’s kite flies again, and everyone rolls the muddy ball back across the meadow together. “Small and glad? Then sing and shout! Roll it out!”',
+  'Barley’s kite flies again, and everyone rolls the muddy ball back across the meadow together. “Small and glad? Then jump and shout! Roll it out!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -81,7 +81,7 @@ const step4: PageTexts = [
   'The Admiral dives down and pushes up the too-big hat. For the first time ever, he sees Teasel. “You caught them? But you’re so small!” “Small, yes,” says Teasel. “Not nothing.”',
   '“I didn’t listen because you were little,” says the Admiral slowly. “That was wrong. Nobody is too small to be heard.” He unties the kite. “Happy birthday, Barley.”',
   'Crack, crack, crack! Three tiny chicks peep in three tiny voices. The Admiral takes off the big hat, bends right down, and listens carefully. The hat makes a lovely bed.',
-  'Barley’s kite flies high, and everyone rolls the ball together, chicks riding on top. “Small and glad? Then sing and shout! Take your glad and roll it out!”',
+  'Barley’s kite flies high, and everyone rolls the ball together, chicks riding on top. “Small and glad? Then jump and shout! Take your glad and roll it out!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -102,7 +102,7 @@ const step5: PageTexts = [
   'The Admiral dives down and shoves up the too-big hat. For the very first time, he actually sees Teasel. “You caught them? But you’re so small!” Teasel straightens the stripy scarf. “Small, yes. But not nothing.”',
   '“I didn’t listen because you were little,” says the Admiral slowly. “That was wrong. Nobody is too small to be heard.” Daisyhorn nods. “And the biggest doesn’t always win.” The Admiral unties the kite. “Happy birthday, Barley.”',
   'Crack, crack, crack! Three fluffy chicks peep in three tiny voices. The Admiral takes off the big hat, bends right down to the grass, and listens very carefully to every single peep. The hat makes a perfect bed.',
-  'Barley’s kite flies high over Thimble Meadow, and everyone rolls the ball together, three chicks riding on top. Teasel says a brand-new verse: “Small and glad? Then sing and shout! Take your glad and roll it out!”',
+  'Barley’s kite flies high over Thimble Meadow, and everyone rolls the ball together, three chicks riding on top. Teasel says a brand-new verse: “Small and glad? Then jump and shout! Take your glad and roll it out!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -123,7 +123,7 @@ const step6: PageTexts = [
   'The Admiral dives down, wings wide, and shoves up the too-big hat. For the very first time, he actually sees Teasel. “You caught them? But you’re so… small!” Teasel straightens the stripy scarf and lifts that wobbly antenna. “Small, yes. But not nothing.”',
   '“I didn’t listen to you because you were little,” says the Admiral slowly. “That was wrong of me. Nobody is too small to be heard.” Daisyhorn nods. “And the biggest doesn’t always win. My nose could have told you that.” The Admiral unties the kite. “Happy birthday, Barley.”',
   'Crack, crack, crack! Three fluffy chicks peep in three teeny-tiny voices. The Admiral takes off the enormous hat, bends right down to the grass, and listens very carefully to every single peep. It turns out the hat makes a perfect bed for three.',
-  'Barley’s kite flies high over Thimble Meadow, and everyone rolls the ball together, with three chicks riding on top and the Admiral humming along, for once at the right time. Teasel says a brand-new verse: “Small and glad? Then sing and shout! Take your glad and roll it out!”',
+  'Barley’s kite flies high over Thimble Meadow, and everyone rolls the ball together, with three chicks riding on top and the Admiral humming along, for once at the right time. Teasel says a brand-new verse: “Small and glad? Then jump and shout! Take your glad and roll it out!”',
 ];
 
 export default {
