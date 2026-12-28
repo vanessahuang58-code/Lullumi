@@ -128,7 +128,7 @@ export default {
   voice: 'cool-and-calm',
   touches: ['feelings-strategy', 'shout-along'],
   blurb:
-    'Nova the cat always lands on her feet, so every time she tumbles on the ice, she says it was a trick. {name} is the only one who sees that she isn’t having any fun, and teaches her the best trick of all: getting up.',
+    'Nova the cat always lands on her feet, so every time she tumbles on the ice, she says it was a trick. Only {name} sees that she isn’t having any fun, and teaches her the best trick of all: getting up.',
   lesson:
     'Everybody falls when they are learning. It’s brave to say so, and what counts is getting back up.',
   artStyle:

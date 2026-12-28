@@ -128,7 +128,7 @@ export default {
   voice: 'tender-lyrical',
   touches: ['big-little-moments', 'feelings-strategy'],
   blurb:
-    'Luna the wolf pup won’t touch her corn, won’t laugh, and won’t take her paw off her mouth. {name} finds out that she isn’t afraid it will hurt. She just doesn’t want to say goodbye to her first little tooth.',
+    'Luna the wolf pup won’t touch her corn, won’t laugh, and won’t take her paw off her mouth. Then {name} finds out that she isn’t afraid it will hurt. She just doesn’t want to say goodbye to her first little tooth.',
   lesson:
     'When a goodbye feels too hard, start with thank you. You can be sad and happy at the same time.',
   artStyle:

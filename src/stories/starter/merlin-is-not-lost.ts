@@ -128,7 +128,7 @@ export default {
   voice: 'repeat-predict',
   touches: ['feelings-strategy', 'ask-why'],
   blurb:
-    'Merlin the eagle knows all the ways to Blueberry Hill. So why do he and {name} keep passing the same duck? {name} teaches the wisest bird in the woods the three hardest words he has ever had to say.',
+    'Merlin the eagle knows all the ways to Blueberry Hill. So why do he and {name} keep passing the same duck? This time, {name} teaches the wisest bird in the woods the three hardest words he has ever had to say.',
   lesson: 'Nobody knows everything. “I don’t know. Let’s find out!” is a wise thing to say.',
   artStyle:
     'A whole world made of knitting: every tree, hill and mushroom is chunky knitted wool with clear stitches, moss-stitch grass, cable-knit tree bark, pom-pom bushes, blue yarn for the brook, and soft autumn light that makes the fuzz glow. Rust, mustard, moss green, cream and berry red. Merlin is a round young bald eagle knitted in cream and warm brown, with a yellow felt beak and feet, a tall purple wizard hat with gold stars, a short purple cape fastened with a gold star, and a very fat Big Book of Plans. Duck is a plump white duck with small round glasses who sits on a log, knitting a bright red scarf. The scarf is the clock of the book: it must be longer each time we see it. The crooked tree bends like a letter S. Merlin’s faces matter: grand and sure at first, then shifty, then small and worried without his hat, and at last wide open with delight.',

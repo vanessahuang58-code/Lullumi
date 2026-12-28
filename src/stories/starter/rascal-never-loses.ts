@@ -128,7 +128,7 @@ export default {
   voice: 'family-talk',
   touches: ['feelings-strategy', 'pile-up'],
   blurb:
-    'Rascal the raccoon has built a board game out of buttons and junk, and he never loses, because each time he’s behind he makes up a new rule. {name} stays beside him and teaches him how to lose: puff, shake, again.',
+    'Rascal the raccoon has built a board game out of buttons and junk, and he never loses, because each time he’s behind he makes up a new rule. But {name} stays beside him and teaches him how to lose: puff, shake, again.',
   lesson: 'Losing feels hot and fizzy for everybody. Blow it out, say “good game,” and play again.',
   artStyle:
     'A cozy world built from cardboard, junk and bits of paper: corrugated cardboard walls with torn edges, bottle caps, buttons, string, springs, old maps, tin lids and jam-jar lamps, all looking real enough to touch, like a tiny handmade theater set photographed in warm lamplight, with rain in blue strips of paper outside the windows. Honey brown, brick red, teal and shiny gold. Rascal is a gray raccoon with a dark mask, a striped tail, clever paws and a tool belt; the tips of his ears turn red when he is losing. Pip is a small neat penguin with a blue bow and, for reading, round glasses. Cheddar is a tiny beige mouse with huge ears. The board is a winding path of buttons ending at a moon made of a shiny tin lid, with a big arrow to spin. The four pieces: a blue button for the child, a bottle cap for Cheddar, a tiny bell for Pip, a shiny gold bolt for Rascal. Rascal’s face tells the story: smug, cross, puffed-up, lost, sorry, brave, glad.',

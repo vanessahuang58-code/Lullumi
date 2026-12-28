@@ -128,7 +128,7 @@ export default {
   voice: 'deadpan',
   touches: ['feelings-strategy', 'oops-to-wow'],
   blurb:
-    'It’s Picture Day, and there is a new tree by the school gate. It has ears, and it’s wearing a bow tie. {name} finds out why Stretch the giraffe would rather be a tree, and has an idea that gets his whole face into the picture.',
+    'It’s Picture Day, and there is a new tree by the school gate. It has ears, and it’s wearing a bow tie. Soon {name} finds out why Stretch the giraffe would rather be a tree, and has an idea that gets his whole face into the picture.',
   lesson:
     'When everybody is looking, find one friend, take one breath and do one wiggle. And nobody has to make themselves small to fit in.',
   artStyle:
