@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { getReaderSettings } from '@/reader/settings';
 import { SettingSwitch } from '@/ui/InfoTip';
+import { Choices } from '@/ui/Choices';
 import { useWide } from '@/ui/wide';
 
 const bookCounts = ['1', '2', '3', '4', '5', '6'];
@@ -65,7 +66,7 @@ function Setting({
   readonly children?: ReactNode;
 }) {
   return (
-    <Card padding="4" radius="lg" style={useWide() ? styles.half : undefined}>
+    <Card padding="4" radius="lg">
       <Stack gap="3">
         <View style={styles.head}>
           <Text style={styles.icon}>{icon}</Text>
@@ -89,22 +90,6 @@ const folders = [
       ['School grade', '1st'],
       ['Language', 'English'],
       ['How books look', 'Picture book'],
-      ['Wait before a page turns', 'Normal'],
-    ],
-  },
-  {
-    icon: '🌙',
-    title: 'Day and night',
-    note: 'When night starts, music, night light',
-    rows: [
-      ['Night starts', '6 pm'],
-      ['Day starts', '6 am'],
-      ['Different on weekends', 'Off'],
-      ['In bedtime books', 'Just listen'],
-      ['Music', 'On'],
-      ['Screen goes dark on the last page', 'On'],
-      ['Extra-warm night light', 'Off'],
-      ['Night Shift reminder', 'On'],
     ],
   },
   {
@@ -119,63 +104,106 @@ const folders = [
   },
 ] as const;
 
-/** Every other choice, in three folders that open one at a time. */
-function Folders({ wide }: { readonly wide: boolean }) {
+const moreNight = [
+  ['Different on weekends', 'Off'],
+  ['In bedtime books', 'Just listen'],
+  ['Extra-warm night light', 'Off'],
+  ['Night Shift reminder', 'On'],
+] as const;
+
+/** A setting that opens to change: its name, and what it is now. */
+function Line({ label, value }: { readonly label: string; readonly value: string }) {
+  const { accent, neutral } = useTheme().theme.semantic.color.tones;
+  return (
+    <View style={[styles.line, { borderColor: neutral.border }]}>
+      <Text role="body" style={styles.words}>
+        {label}
+      </Text>
+      <Text role="body" style={{ color: accent.text, fontWeight: '700' }}>
+        {value} ›
+      </Text>
+    </View>
+  );
+}
+
+const modes = [
+  { value: 'auto', text: '✨ Automatic' },
+  { value: 'day', text: '☀️ Day' },
+  { value: 'night', text: '🌙 Night' },
+] as const;
+
+/** Everything about bedtime in one place. Day needs no rules. */
+function NightMode() {
+  const [mode, setMode] = useState<(typeof modes)[number]['value']>('auto');
+  const [books, setBooks] = useState(2);
+  const [music, setMusic] = useState(true);
+  const [dark, setDark] = useState(true);
+  const [more, setMore] = useState(false);
+  return (
+    <Setting icon="🌙" title="Night mode" note="Calm books at bedtime. The day is free to explore.">
+      <Choices label="Day or night now" options={modes} value={mode} onChange={setMode} />
+      <Line label="Bedtime hours" value="6 pm to 6 am" />
+      <Stack gap="1">
+        <Text role="body">Books at bedtime</Text>
+        <Gauge label="Books at bedtime" marks={bookCounts} value={books} onChange={setBooks} />
+      </Stack>
+      <SettingSwitch label="Bedtime music" checked={music} onChange={setMusic} />
+      <SettingSwitch label="Screen goes dark on the last page" checked={dark} onChange={setDark} />
+      <Pressable
+        accessibilityRole="button"
+        aria-expanded={more}
+        onPress={() => setMore(!more)}
+        style={styles.more}
+      >
+        <Text role="label">{more ? 'Fewer night choices ▴' : 'More night choices ▾'}</Text>
+      </Pressable>
+      {more
+        ? moreNight.map(([label, value]) => <Line key={label} label={label} value={value} />)
+        : null}
+    </Setting>
+  );
+}
+
+/** Every other choice, in two folders that open one at a time. */
+function Folders() {
   const [open, setOpen] = useState<string>();
   const { accent, neutral } = useTheme().theme.semantic.color.tones;
-  const shown = folders.find((f) => f.title === open);
-  const list = shown ? (
-    <Card padding="4" radius="lg">
-      <View style={wide && styles.columns}>
-        {shown.rows.map(([label, value]) => (
-          <View
-            key={label}
-            style={[styles.line, wide && styles.column, { borderColor: neutral.border }]}
-          >
-            <Text role="body" style={styles.words}>
-              {label}
-            </Text>
-            <Text role="body" style={{ color: accent.text, fontWeight: '700' }}>
-              {value} ›
-            </Text>
-          </View>
-        ))}
-      </View>
-    </Card>
-  ) : null;
   return (
     <Stack gap="3">
-      <Text role="headingSm">Want to change more?</Text>
-      <View style={wide ? styles.beside : styles.stacked}>
-        {folders.map(({ icon, title, note }) => {
-          const picked = title === open;
-          return (
-            <View key={title} style={wide ? styles.half : styles.stacked}>
-              <Pressable
-                accessibilityRole="button"
-                aria-expanded={picked}
-                onPress={() => setOpen(picked ? undefined : title)}
-                style={[
-                  styles.tile,
-                  { borderColor: picked ? accent.solid : neutral.border },
-                  picked && { backgroundColor: accent.subtle },
-                ]}
-              >
-                <Text style={styles.icon}>{icon}</Text>
-                <View style={styles.words}>
-                  <Text role="headingSm">{title}</Text>
-                  <Text role="bodySm" tone="secondary">
-                    {note}
-                  </Text>
-                </View>
-                <Text role="headingSm">{picked ? '▴' : '▾'}</Text>
-              </Pressable>
-              {!wide && picked ? list : null}
-            </View>
-          );
-        })}
-      </View>
-      {wide ? list : null}
+      <Text role="headingSm">Everything else</Text>
+      {folders.map(({ icon, title, note, rows }) => {
+        const picked = title === open;
+        return (
+          <Stack key={title} gap="3">
+            <Pressable
+              accessibilityRole="button"
+              aria-expanded={picked}
+              onPress={() => setOpen(picked ? undefined : title)}
+              style={[
+                styles.tile,
+                { borderColor: picked ? accent.solid : neutral.border },
+                picked && { backgroundColor: accent.subtle },
+              ]}
+            >
+              <Text style={styles.icon}>{icon}</Text>
+              <View style={styles.words}>
+                <Text role="headingSm">{title}</Text>
+                <Text role="bodySm" tone="secondary">
+                  {note}
+                </Text>
+              </View>
+              <Text role="headingSm">{picked ? '▴' : '▾'}</Text>
+            </Pressable>
+            {picked ? (
+              <Card padding="4" radius="lg">
+                {rows.map(([label, value]) => (
+                  <Line key={label} label={label} value={value} />
+                ))}
+              </Card>
+            ) : null}
+          </Stack>
+        );
+      })}
     </Stack>
   );
 }
@@ -185,42 +213,47 @@ export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
   const [autopilot, setAutopilot] = useState(true);
   const [grade, setGrade] = useState(2);
-  const [books, setBooks] = useState(2);
+  const [wait, setWait] = useState(true);
   const wide = useWide();
 
   return (
     <Stack gap="5">
       <Text role="body">✓ Everything is already set for {name}. Change only what you want.</Text>
       <View style={wide ? styles.beside : styles.stacked}>
-        <Setting
-          icon="✨"
-          title="How hard the words are"
-          note={
-            autopilot
-              ? `After each book ${name} says if it was too easy, just right or too hard. The next books fit better.`
-              : 'You pick the level.'
-          }
-        >
-          <SettingSwitch label="Autopilot" checked={autopilot} onChange={setAutopilot} />
-          {autopilot ? null : (
-            <Gauge
-              label="How hard the words are"
-              marks={gradeMarks}
-              value={grade}
-              onChange={setGrade}
-            />
-          )}
-        </Setting>
-        <Setting
-          icon="🌙"
-          title="Night starts at 6 pm"
-          note={`It switches by itself, by the clock on this device. We picked 6 pm for ${name}’s age.`}
-        />
-        <Setting icon="📚" title="Books each night">
-          <Gauge label="Books each night" marks={bookCounts} value={books} onChange={setBooks} />
-        </Setting>
+        <View style={wide ? [styles.stacked, styles.half] : styles.stacked}>
+          <Setting
+            icon="✨"
+            title="How hard the words are"
+            note={
+              autopilot
+                ? `After each book ${name} says if it was too easy, just right or too hard. The next books fit better.`
+                : 'You pick the level.'
+            }
+          >
+            <SettingSwitch label="Autopilot" checked={autopilot} onChange={setAutopilot} />
+            {autopilot ? null : (
+              <Gauge
+                label="How hard the words are"
+                marks={gradeMarks}
+                value={grade}
+                onChange={setGrade}
+              />
+            )}
+          </Setting>
+          <Setting
+            icon="⏳"
+            title="Wait before a page turns"
+            note="5 seconds, so kids look and read before they flip."
+          >
+            <SettingSwitch label="Page wait" checked={wait} onChange={setWait} />
+          </Setting>
+          {wide ? <Folders /> : null}
+        </View>
+        <View style={wide && styles.half}>
+          <NightMode />
+        </View>
       </View>
-      <Folders wide={wide} />
+      {wide ? null : <Folders />}
     </Stack>
   );
 }
@@ -233,15 +266,12 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   tile: {
     flexDirection: 'row',
-    flexGrow: 1,
     alignItems: 'center',
     gap: 10,
     padding: 12,
     borderWidth: 2,
     borderRadius: 18,
   },
-  columns: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 32 },
-  column: { flexBasis: '45%', flexGrow: 1 },
   line: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -251,5 +281,6 @@ const styles = StyleSheet.create({
   },
   icon: { fontSize: 28, lineHeight: 38 },
   words: { flex: 1, gap: 2 },
+  more: { paddingVertical: 10 },
   mark: { flex: 1, alignItems: 'center', paddingVertical: 4 },
 });
