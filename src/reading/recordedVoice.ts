@@ -30,6 +30,8 @@ export interface Narration {
   /** The page showing and how many there are, so night's voice settles as the book goes on. */
   readonly page: number;
   readonly pages: number;
+  /** How loud the night has settled to, from 1; left out, 1. Only the loudness changes. */
+  readonly loudness?: number;
 }
 
 /** By day, with no name. */
@@ -179,8 +181,10 @@ export function playClips(
   },
 ): void {
   stopClips();
-  const { time, page, pages } = narration;
-  const { rate, volume } = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
+  const { time, page, pages, loudness = 1 } = narration;
+  const step = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
+  const { rate } = step;
+  const volume = step.volume * loudness;
   const player = audio();
   const loading = new AbortController();
   const slow = setTimeout(() => finish(onError), loadMs);

@@ -14,15 +14,20 @@ import { TwoSides } from '@/heroes/TwoSides';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
+import { useCalmMusic } from '@/modes/music';
+import { NightVeil } from '@/modes/NightVeil';
 import {
   finishNightStory,
   getModeSettings,
   getTonight,
   nightOf,
+  sleepTonight,
   type ModeSettings,
 } from '@/modes/settings';
+import { SleepyAsk } from '@/modes/SleepyAsk';
 import { timeOfDay } from '@/modes/time';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { asksIfSleepy, nightDepth, voiceAt } from '@/modes/windDown';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
@@ -106,7 +111,7 @@ export function BookReader({ book }: { readonly book: Book }) {
   const { mode } = useTimeOfDay();
   const [night] = useState(mode === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
-  const [limited] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
+  const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
   const [look, setLook] = useState<HeroLookValues>(kept);
@@ -215,7 +220,7 @@ function BookFlow({
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const nightKey = useClock(nightOf);
+  const nightKey = useClock((now) => nightOf(now, modes.dayFrom), `${modes.dayFrom}`);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);
@@ -268,7 +273,7 @@ function BookFlow({
   const version = storyVersion(endedIn ?? wordGradeOf(hero), 'right');
   const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
   const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
-  const asleep = limited && tonight.finished >= modes.storiesPerNight;
+  const asleep = limited && (tonight.finished >= modes.storiesPerNight || tonight.sleepy);
   // A bookmark is only ever saved at the rest moment, and Day and Night lay a
   // book out in different steps, so it reopens on the first page after the rest
   // (the saved step only says that there is a bookmark).
@@ -352,6 +357,23 @@ function BookFlow({
   const name = hero.name.trim();
   const nameSound = nameSoundOf(hero);
   useStoryteller(night ? 'night' : 'day', name, nameSound);
+
+  // How far into tonight's stories the child is: the pages dim, the music
+  // calms and the storyteller grows quieter as it goes.
+  const pageCount = steps.filter((step) => step.kind === 'page').length;
+  const pagesRead =
+    place.at === 'step'
+      ? steps.slice(0, place.step).filter((step) => step.kind === 'page').length
+      : 0;
+  const depth = night
+    ? nightDepth({
+        before: Math.max(0, tonight.finished - (earned && limited ? 1 : 0)),
+        perNight: modes.storiesPerNight,
+        page: pagesRead,
+        pages: pageCount,
+      })
+    : 0;
+  useCalmMusic(depth);
 
   if ((place.at === 'cover' || place.at === 'hero') && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -619,6 +641,19 @@ function BookFlow({
                 />
               ) : null}
             </Suspense>
+            {night && limited && earned ? (
+              tonight.finished >= modes.storiesPerNight ? (
+                <Text role="body" style={styles.center}>
+                  {`${copy.lastStory} ${copy.storiesTomorrow}`}
+                </Text>
+              ) : modes.sleepyNudges && asksIfSleepy(tonight.finished, modes.storiesPerNight) ? (
+                <SleepyAsk
+                  name={name}
+                  language={language}
+                  onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
+                />
+              ) : null
+            ) : null}
             {night ? (
               // Bedtime ends calmly: the boxes wait on the home page for the day.
               <Inline gap="3" align="center" justify="center" wrap="nowrap">
@@ -793,12 +828,14 @@ function BookFlow({
         onToggleSave={() => void ctrl.fetch(toggleSavedWord, help.word)}
         onClose={() => setHelp({ word: '', spoken: '' })}
       />
+      {lightsOffHere && !inTheDark ? <NightVeil depth={depth} /> : null}
       <Narrator
         time={night ? 'night' : 'day'}
         name={name}
         nameSound={nameSound}
         page={pagesBefore(steps, current)}
         pages={pages.length}
+        loudness={night ? voiceAt(depth) : 1}
         text={showing ? narration : undefined}
         soon={showing && english ? soon : ''}
         language={language}
@@ -836,6 +873,7 @@ function Narrator({
   nameSound,
   page,
   pages,
+  loudness,
   text,
   soon,
   language,
@@ -872,8 +910,8 @@ function Narrator({
   });
   // Before the reading below, so its words come as they should at this time of day.
   useEffect(
-    () => narrateAs({ time, name, nameSound, page, pages }),
-    [time, name, nameSound, page, pages],
+    () => narrateAs({ time, name, nameSound, page, pages, loudness }),
+    [time, name, nameSound, page, pages, loudness],
   );
   useRecordings(soon, true);
   useEffect(() => {

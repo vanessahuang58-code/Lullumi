@@ -93,8 +93,14 @@ export function ModeSettingsPanel() {
             onChange={(music) => update({ music })}
           />
           <SettingSwitch
+            label="😴 “Are you tired yet?”"
+            about="Near the night’s last story, the storyteller asks up to twice if it’s time to sleep. Your child can say no; the last story still ends the night."
+            checked={settings.sleepyNudges}
+            onChange={(sleepyNudges) => update({ sleepyNudges })}
+          />
+          <SettingSwitch
             label="🌑 Lights-off listening"
-            about="At night the screen fades dark on the last page while the voice keeps reading."
+            about="At night the pages grow dimmer as the stories go on, then the screen fades dark on the last page while the voice keeps reading."
             checked={settings.lightsOff}
             onChange={(lightsOff) => update({ lightsOff })}
           />

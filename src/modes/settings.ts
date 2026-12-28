@@ -33,6 +33,8 @@ export class ModeSettings extends Entity {
   readonly warmLight: boolean = false;
   /** Offer the Night Shift helper when switching to Night. */
   readonly askNightShift: boolean = true;
+  /** Near the night's last story, ask twice "Are you tired yet?"; the child can say no. */
+  readonly sleepyNudges: boolean = true;
 
   static override key = 'ModeSettings';
 
@@ -52,6 +54,7 @@ export class ModeSettings extends Entity {
       ...(typeof input.lightsOff === 'boolean' && { lightsOff: input.lightsOff }),
       ...(typeof input.warmLight === 'boolean' && { warmLight: input.warmLight }),
       ...(typeof input.askNightShift === 'boolean' && { askNightShift: input.askNightShift }),
+      ...(typeof input.sleepyNudges === 'boolean' && { sleepyNudges: input.sleepyNudges }),
     };
   }
 }
@@ -65,6 +68,7 @@ export type ModeSettingsValues = Pick<
   | 'lightsOff'
   | 'warmLight'
   | 'askNightShift'
+  | 'sleepyNudges'
 >;
 
 const modesName = 'mode-settings';
@@ -84,12 +88,14 @@ export const saveModeSettings = new Endpoint(
   { schema: ModeSettings, name: 'saveModeSettings', sideEffect: true },
 );
 
-/** How many Night mode stories the child finished tonight. */
+/** How many Night mode stories the child finished tonight, and whether they said they're sleepy. */
 export class Tonight extends Entity {
   readonly id = 'tonight';
   /** Which night: see `nightOf`. */
   readonly night: string = '';
   readonly finished: number = 0;
+  /** The child said yes to "Are you tired yet?": the stories sleep until tomorrow night. */
+  readonly sleepy: boolean = false;
 
   static override key = 'Tonight';
 
@@ -97,10 +103,17 @@ export class Tonight extends Entity {
     const valid =
       typeof input.night === 'string' && Number.isInteger(input.finished) && input.finished! >= 0;
     return valid
-      ? { id: 'tonight', night: input.night, finished: input.finished }
-      : { id: 'tonight', night: '', finished: 0 };
+      ? {
+          id: 'tonight',
+          night: input.night,
+          finished: input.finished,
+          sleepy: input.sleepy === true,
+        }
+      : { id: 'tonight', night: '', finished: 0, sleepy: false };
   }
 }
+
+type TonightValues = Pick<Tonight, 'night' | 'finished' | 'sleepy'>;
 
 const tonightKey = 'tonight';
 
@@ -115,9 +128,11 @@ export function nightOf(now: Date): string {
   return `${evening.getFullYear()}-${evening.getMonth() + 1}-${evening.getDate()}`;
 }
 
-function savedTonight(night: string): { night: string; finished: number } {
+function savedTonight(night: string): TonightValues {
   const saved = Tonight.process({ ...loadSaved<Partial<Tonight>>(tonightKey) });
-  return saved.night === night ? { night, finished: saved.finished! } : { night, finished: 0 };
+  return saved.night === night
+    ? { night, finished: saved.finished!, sleepy: saved.sleepy! }
+    : { night, finished: 0, sleepy: false };
 }
 
 export const getTonight = new Endpoint(
@@ -129,9 +144,19 @@ export const getTonight = new Endpoint(
 export const finishNightStory = new Endpoint(
   async ({ night }: { night: string }) => {
     const done = savedTonight(night);
-    const next = { night, finished: done.finished + 1 };
+    const next = { ...done, finished: done.finished + 1 };
     save(tonightKey, next);
     return { id: 'tonight', ...next };
   },
   { schema: Tonight, name: 'finishNightStory', sideEffect: true },
+);
+
+/** The child is sleepy: tonight's stories are done. */
+export const sleepTonight = new Endpoint(
+  async ({ night }: { night: string }) => {
+    const next = { ...savedTonight(night), sleepy: true };
+    save(tonightKey, next);
+    return { id: 'tonight', ...next };
+  },
+  { schema: Tonight, name: 'sleepTonight', sideEffect: true },
 );

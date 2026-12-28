@@ -681,6 +681,61 @@ describe('Reader', () => {
     expect(loadSaved<{ finished: number }>('tonight')?.finished).toBe(1);
   });
 
+  it('asks a sleepy child if it’s time to sleep, and puts the stories to sleep on yes', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false, storiesPerNight: 3 });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 8; i++) hearPage();
+    expect(
+      await screen.findByText('Are you tired yet, Arya? Let’s continue tomorrow.'),
+    ).toBeTruthy();
+    expect(lastSaid()).toBe('Are you tired yet, Arya? Let’s continue tomorrow.');
+    fireEvent.click(screen.getByRole('button', { name: /Yes, goodnight/ }));
+    expect(await screen.findByText('The stories will be here tomorrow night.')).toBeTruthy();
+    expect(loadSaved<{ sleepy: boolean }>('tonight')?.sleepy).toBe(true);
+    cleanup();
+    renderReader('night-bakery');
+    expect(await screen.findByText('The stories are asleep now.')).toBeTruthy();
+  });
+
+  it('lets a child say not yet, and asks no more after the night’s last story', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false, storiesPerNight: 2 });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 8; i++) hearPage();
+    fireEvent.click(await screen.findByRole('button', { name: /Not yet/ }));
+    expect(screen.queryByText(/Are you tired yet/)).toBeNull();
+    cleanup();
+    renderReader('collected-clouds');
+    // The name is saved now, so the book opens straight away.
+    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    for (let i = 0; i < 8; i++) hearPage();
+    expect(
+      await screen.findByText(
+        'That was tonight’s last story. The stories will be here tomorrow night.',
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText(/Are you tired yet/)).toBeNull();
+  });
+
+  it('never asks if a grown-up turned the question off', async () => {
+    jest.useFakeTimers();
+    setMode({
+      choice: 'night',
+      nightInteraction: 'listen',
+      lightsOff: false,
+      storiesPerNight: 3,
+      sleepyNudges: false,
+    });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 8; i++) hearPage();
+    expect(await screen.findByText(/Goodnight, Arya/)).toBeTruthy();
+    expect(screen.queryByText(/Are you tired yet/)).toBeNull();
+  });
+
   it('turns the lights off for the last page at night, then says goodnight', async () => {
     jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
