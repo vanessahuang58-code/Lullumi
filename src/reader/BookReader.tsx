@@ -30,6 +30,7 @@ import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
+import { markStoryRead } from '@/crew/storyGalaxy';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
@@ -235,6 +236,8 @@ function BookFlow({
     if (finished) return;
     setFinished(true);
     void ctrl.fetch(countBookRead);
+    // A companion story lights its star in the story galaxy on the companions page.
+    void ctrl.fetch(markStoryRead, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
     if (!night && givesSticker(story.id)) {
       const sticker = storySticker(story.id);
