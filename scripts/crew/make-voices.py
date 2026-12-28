@@ -264,7 +264,7 @@ def write(name, x):
     x = np.concatenate([silence(0.02), x, silence(0.05)])
     speed = SPEED.get(name, 1)
     x = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)
-    # Every friend sounds equally loud, and soft.
+    # Soft, and every voice made here equally loud.
     x *= 10 ** (-22.5 / 20) / loudness(x)
     x *= min(1, 0.5 / np.abs(x).max())
     subprocess.run(
