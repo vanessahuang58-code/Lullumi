@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import { save } from '@/storage/device';
 
-import { finishNightStory, getTonight, ModeSettings, nightOf } from './settings';
+import { finishNightStory, getTonight, ModeSettings, nightOf, sleepTonight } from './settings';
 import { clockHour, timeOfDay } from './time';
 import {
   clawPrizes,
@@ -76,6 +76,17 @@ describe('treasure', () => {
     await finishNightStory.fetch({ night: '2026-12-16' });
     expect((await getTonight.fetch({ night: '2026-12-16' })).finished).toBe(1);
     expect((await getTonight.fetch({ night: '2026-12-17' })).finished).toBe(0);
+  });
+
+  it('keeps a sleepy child’s goodnight until the next night', async () => {
+    await finishNightStory.fetch({ night: '2026-12-20' });
+    await sleepTonight.fetch({ night: '2026-12-20' });
+    await finishNightStory.fetch({ night: '2026-12-20' });
+    expect(await getTonight.fetch({ night: '2026-12-20' })).toMatchObject({
+      finished: 2,
+      sleepy: true,
+    });
+    expect((await getTonight.fetch({ night: '2026-12-21' })).sleepy).toBe(false);
   });
 });
 

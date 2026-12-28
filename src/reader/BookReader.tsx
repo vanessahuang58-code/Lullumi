@@ -7,13 +7,17 @@ import { StyleSheet } from 'react-native';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
+import { useCalmMusic } from '@/modes/music';
+import { NightVeil } from '@/modes/NightVeil';
 import {
   finishNightStory,
   getModeSettings,
   getTonight,
   nightOf,
+  sleepTonight,
   type ModeSettings,
 } from '@/modes/settings';
+import { SleepyAsk } from '@/modes/SleepyAsk';
 import { givesSticker, Stickers, StickersTip } from '@/modes/Stickers';
 import { timeOfDay } from '@/modes/time';
 import {
@@ -24,6 +28,7 @@ import {
   type Sticker,
 } from '@/modes/treasure';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { asksIfSleepy, nightDepth, voiceAt } from '@/modes/windDown';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import type { Narration } from '@/reading/recordedVoice';
@@ -186,7 +191,7 @@ function BookFlow({
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
-  const asleep = limited && tonight.finished >= modes.storiesPerNight;
+  const asleep = limited && (tonight.finished >= modes.storiesPerNight || tonight.sleepy);
   // A bookmark is only ever saved at the rest moment, and Day and Night lay a
   // book out in different steps, so it reopens on the first page after the rest
   // (the saved step only says that there is a bookmark).
@@ -262,6 +267,23 @@ function BookFlow({
 
   const name = hero.name.trim();
   useStoryteller(night ? 'night' : 'day', name);
+
+  // How far into tonight's stories the child is: the pages dim, the music
+  // calms and the storyteller grows quieter as it goes.
+  const pageCount = steps.filter((step) => step.kind === 'page').length;
+  const pagesRead =
+    place.at === 'step'
+      ? steps.slice(0, place.step).filter((step) => step.kind === 'page').length
+      : 0;
+  const depth = night
+    ? nightDepth({
+        before: Math.max(0, tonight.finished - (finished && limited ? 1 : 0)),
+        perNight: modes.storiesPerNight,
+        page: pagesRead,
+        pages: pageCount,
+      })
+    : 0;
+  useCalmMusic(depth);
 
   if (place.at === 'cover' && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -463,6 +485,19 @@ function BookFlow({
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
+            {night && limited && finished ? (
+              tonight.finished >= modes.storiesPerNight ? (
+                <Text role="body" style={styles.center}>
+                  {`${copy.lastStory} ${copy.storiesTomorrow}`}
+                </Text>
+              ) : modes.sleepyNudges && asksIfSleepy(tonight.finished, modes.storiesPerNight) ? (
+                <SleepyAsk
+                  name={name}
+                  language={language}
+                  onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
+                />
+              ) : null
+            ) : null}
             {night ? null : (
               <>
                 {fresh ? (
@@ -567,11 +602,13 @@ function BookFlow({
           cheer={!night}
         />
       ) : null}
+      {lightsOffHere && !inTheDark ? <NightVeil depth={depth} /> : null}
       <Narrator
         time={night ? 'night' : 'day'}
         name={name}
         page={steps.slice(0, current).filter((step) => step.kind === 'page').length}
         pages={pages.length}
+        loudness={night ? voiceAt(depth) : 1}
         text={narration}
         language={language}
         at={current}
@@ -604,6 +641,7 @@ function Narrator({
   name,
   page,
   pages,
+  loudness,
   text,
   language,
   at,
@@ -621,7 +659,10 @@ function Narrator({
 }) {
   const read = useEffectEvent(onRead);
   // Before the reading below, so its words come as they should at this time of day.
-  useEffect(() => narrateAs({ time, name, page, pages }), [time, name, page, pages]);
+  useEffect(
+    () => narrateAs({ time, name, page, pages, loudness }),
+    [time, name, page, pages, loudness],
+  );
   useEffect(() => {
     if (text === undefined) return;
     let live = true;
