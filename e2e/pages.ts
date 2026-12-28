@@ -2,6 +2,7 @@
 export const pages = [
   '',
   'welcome',
+  'dashboard',
   'avatar',
   'avatar?kid=girl',
   'avatar?kid=boy',

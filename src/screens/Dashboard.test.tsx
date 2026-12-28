@@ -1,0 +1,108 @@
+import { DataProvider } from '@data-client/react';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
+import { act, render, screen } from '@testing-library/react';
+
+import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
+import { places } from '@/dashboard/places';
+import { ThemeRoot } from '@/theme/ThemeRoot';
+
+import { Dashboard } from './Dashboard';
+import { Home } from './Home';
+
+type User = { email: string; user_metadata?: { consentedAt: string } };
+let mockSession: { user: User } | null = null;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
+
+jest.mock('expo-router', () => ({
+  ...jest.requireActual<object>('expo-router'),
+  Stack: { Screen: () => null },
+  useRouter: () => ({ push: () => {} }),
+  useFocusEffect: () => {},
+  Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
+}));
+
+/** A parent who signed up and gave their OK to the privacy promise. */
+const parent: User = {
+  email: 'parent@example.com',
+  user_metadata: { consentedAt: '2026-12-27T00:00:00Z' },
+};
+
+async function open(page: 'dashboard' | 'front page') {
+  render(
+    <DataProvider>
+      <ThemeRoot>{page === 'dashboard' ? <Dashboard /> : <Home />}</ThemeRoot>
+    </DataProvider>,
+  );
+  // Who is signed in is read from the device first.
+  await act(async () => {});
+}
+
+const sentTo = () => {
+  const redirect = screen.queryByRole('status')?.textContent;
+  return redirect ? JSON.parse(redirect) : undefined;
+};
+
+describe('Dashboard', () => {
+  afterEach(() => {
+    mockSession = null;
+  });
+
+  it('leads a signed-in family to everything', async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    for (const { title, href } of places) {
+      expect(screen.getByRole('link', { name: title }).getAttribute('href')).toMatch(
+        new RegExp(`${href}$`),
+      );
+    }
+    expect(screen.getByRole('link', { name: 'Settings' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: '0 stars. See my goals to win more' })).toBeTruthy();
+  });
+
+  it('offers the first story not read yet, and counts the read ones', async () => {
+    const [first, second] = galaxyStars.filter((star) => star.ready);
+    await markStoryRead({ story: first!.story });
+    mockSession = { user: parent };
+    await open('dashboard');
+    expect(
+      screen
+        .getByRole('link', {
+          name: (name) => name.startsWith('Up next') && name.includes(second!.title),
+        })
+        .getAttribute('href'),
+    ).toContain(second!.story);
+    expect(screen.getByText(`1 of ${galaxyStars.length}`)).toBeTruthy();
+  });
+
+  it('sends visitors to the front page', async () => {
+    await open('dashboard');
+    expect(sentTo()).toBe('/');
+  });
+
+  it('asks a parent without an OK to finish signing up, then come back', async () => {
+    mockSession = { user: { email: parent.email } };
+    await open('dashboard');
+    expect(sentTo()).toEqual({ pathname: '/signup', params: { next: '/dashboard' } });
+  });
+});
+
+describe('the front page', () => {
+  afterEach(() => {
+    mockSession = null;
+  });
+
+  it('sends a signed-in family to its dashboard', async () => {
+    mockSession = { user: parent };
+    await open('front page');
+    expect(sentTo()).toBe('/dashboard');
+  });
+
+  it('stays for a visitor', async () => {
+    await open('front page');
+    expect(sentTo()).toBeUndefined();
+  });
+});

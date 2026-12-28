@@ -21,6 +21,7 @@ import { themes } from '@/theme/themes';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { StarIcon } from '@/ui/StarIcon';
+import { SwirlingGalaxy } from '@/ui/SwirlingGalaxy';
 import { useWide } from '@/ui/wide';
 import { Layer } from '@/ui/WorldWindow';
 
@@ -74,7 +75,7 @@ function Everything({ account }: { readonly account: Account }) {
       </View>
       <PrizeShelf />
       <View style={styles.middle}>
-        <Lumiverse />
+        <Lumiverse fill bare galaxy={<SwirlingGalaxy />} />
       </View>
       <View style={styles.bottom}>
         <UpNext />
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   group: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
-  middle: { flexGrow: 1, minHeight: 280, alignItems: 'center', justifyContent: 'center' },
+  middle: { flexGrow: 1, minHeight: 300 },
   bottom: {
     flexDirection: 'row',
     flexWrap: 'wrap',

@@ -7,7 +7,7 @@ import shopIcon from '@/assets/dashboard/shop.svg';
 import storiesIcon from '@/assets/dashboard/stories.svg';
 
 /** The dashboard's own page. */
-export const dashboard = '/dashboard';
+export const dashboard = '/dashboard' as const;
 
 /** Where the dashboard's tabs lead, in order; `short` names them on a phone. */
 export const places = [

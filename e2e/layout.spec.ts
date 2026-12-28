@@ -96,7 +96,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
-const accountOnly = ['avatar'];
+const accountOnly = ['avatar', 'dashboard'];
 
 /** A login the account service accepts from storage without asking the network. */
 function madeUpLogin() {
