@@ -5046,16 +5046,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
-    id: 'lunas-tooth-is-not-wobbly',
-    title: 'Luna’s Tooth Is Not Wobbly',
-    mood: 'bedtime',
-    genre: 'feelings',
-    blurb:
-      'Luna the wolf pup won’t touch her corn, won’t laugh, and won’t take her paw off her mouth. Then {name} finds out that she isn’t afraid it will hurt. She just doesn’t want to say goodbye to her first little tooth.',
-    pages: 16,
-    load: () => import('./starter/lunas-tooth-is-not-wobbly'),
-  },
-  {
     id: 'merlin-is-not-lost',
     title: 'Merlin Is Not Lost',
     mood: 'daytime',

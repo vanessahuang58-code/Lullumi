@@ -42,15 +42,4 @@ export default {
     ],
     props: ['confetti'],
   },
-  'lunas-tooth-is-not-wobbly': {
-    sky: 'night',
-    ground: 'room',
-    subjects: [
-      S('bigMoon', 470, 160, 0.5, { float: true }),
-      S('wolf', 325, 560, 0.95, { color: '#b9b2dc', belly: '#f3efff' }),
-      S('tooth', 495, 675, 0.32),
-      kid(120, 610, 0.6, { pose: 'point', mouth: 'smile' }),
-    ],
-    props: ['stars'],
-  },
 };

@@ -249,7 +249,6 @@ import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import lunasStarRescueSquad from './lunas-star-rescue-squad';
-import lunasToothIsNotWobbly from './lunas-tooth-is-not-wobbly';
 import lunchboxDetectives from './lunchbox-detectives';
 import macaronWhoWantedEveryColor from './macaron-who-wanted-every-color';
 import mapThatDrewItself from './map-that-drew-itself';
@@ -1030,7 +1029,6 @@ export const starterStories: readonly StarterStory[] = [
   braveLittleSamosa,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
-  lunasToothIsNotWobbly,
   merlinIsNotLost,
   novaDoesNotFall,
   rascalNeverLoses,
