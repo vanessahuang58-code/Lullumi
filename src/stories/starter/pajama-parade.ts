@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The bath is done. Pajama time! Line up, line up, {name}!',
-  'Here comes Dad in stripy pants, blue and orange, made to dance.',
-  'Here comes Nova the cat in a nightcap, floppy and starry blue.',
-  'Here comes Teddy, dressed in spots. Red spots! Polka dots!',
-  '“Pajama, pajama, march to bed!” Stomp, stomp, stomp, stomp!',
-  'Brush, brush, brush. Now wave your toothbrush like a flag!',
-  'Dance break! Wiggle your hips and wiggle your knees!',
-  '“Pajama, pajama, march to bed!” Up the stairs we go!',
-  'The march gets slow. Dad yawns. Nova yawns. Teddy flops.',
-  'Tiptoe, tiptoe, past the nightlight, soft and dim.',
-  '“pajama… pajama… march to bed…” {name} whispers, very small.',
-  'Teddy, {name} and Nova, snug in bed. Goodnight, parade!',
+  'The bath is done. It’s time for bed! But first, {name} wants to have a parade. A Pajama Parade! Line up!',
+  'Here comes Dad in stripy pants. He can’t wait to march and dance!',
+  'Here comes Nova the cat. She has a floppy blue sleeping hat! It falls down on her eyes.',
+  'Here comes Teddy, dressed in spots. Red spots, pink spots, polka dots!',
+  '“Pajama, pajama, march to bed!” They march by the fridge. Stomp, stomp, stomp, stomp!',
+  'They march to the sink to brush their teeth. Brush, brush, brush! Then they wave their toothbrushes like flags!',
+  'Now they stop to dance! Wiggle your hips! Wiggle your knees!',
+  '“Pajama, pajama, march to bed!” Up the stairs they go, step by step!',
+  'Now the march gets slow. Dad yawns. Nova yawns. Teddy flops over.',
+  'They tiptoe past the little night light. Tiptoe, tiptoe. Shh.',
+  '“pajama… pajama… march to bed…” {name} is so sleepy that it comes out as a whisper.',
+  'Teddy, {name} and Nova get into bed. Dad turns down the light. Goodnight, parade!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

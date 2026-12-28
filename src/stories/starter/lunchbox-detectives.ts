@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Case file: every day, one cookie vanishes from a lunchbox.',
-  'Detectives {name} and Nova the cat take the case.',
-  'Clue one: a trail of crumbs to the open window.',
-  'Clue two: where each cookie was, there’s a shiny button!',
-  '“A squirrel!” says Nova, too fast. Nova always guesses fast.',
-  'Clue three: tiny footprints. Three toes forward, one back. Bird feet!',
-  'Clue four: a black feather that shines blue and purple.',
-  'Fact: crows are clever, and they can remember faces.',
-  'At snack time, the detectives hide and wait. Shh!',
-  'A crow hops in, takes a cookie, drops a button. Caw!',
-  '{name} has an idea: a crow feeder with peanuts, outside.',
-  'The crow still leaves buttons. Case closed!',
+  'Something strange is going on at school! Every day, one cookie is gone from a lunchbox. Who is taking them?',
+  '{name} and Nova the cat want to find out. They’re detectives! Detectives look for clues. Clues are little things that help you find the answer.',
+  'Here’s the first clue. It’s a line of cookie crumbs! It goes from the lunchboxes to the open window.',
+  'Here’s the second clue. Every time a cookie is gone, there’s a shiny button where it was! Somebody left it there.',
+  '“It was a squirrel!” says Nova. Nova always guesses too fast. “Let’s look some more,” says {name}.',
+  'Here’s the third clue. There are tiny footprints by the window. They look like bird feet. So it’s not a squirrel. It’s a bird!',
+  'Here’s the last clue. It’s a feather! It looks black. But in the sun, it shines blue and purple. “That’s a crow feather!” says Nova.',
+  'Crows are smart birds, and they like shiny things. Sometimes a crow even gives people little presents! So the detectives plan a stakeout. They’ll hide and watch!',
+  'Now it’s snack time. {name} and Nova hide and wait to see who comes. Shh! Don’t move!',
+  'Hop, hop! A crow comes in the window. It takes one cookie. Then it puts a shiny button in the lunchbox! Caw!',
+  '“It isn’t stealing! It’s trading!” says {name}. “It gives us a button for each cookie. Let’s give it peanuts. They’re better for crows.”',
+  'They put peanuts outside for the crow. Now the crow leaves them a button every day, and nobody loses a cookie! The case is closed!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -45,7 +45,7 @@ const step3: PageTexts = [
   'At snack time, the detectives hide and wait. Shh. Nova’s tail twitches. Nobody moves. Not even a crumb.',
   'Hop, hop. A crow lands on the sill, takes one cookie, and very politely drops a button in the lunchbox. “Caw!”',
   'The crow isn’t stealing; it’s trading! {name} has a kind idea: a crow feeder outside, with peanuts, which are better for crows than cookies.',
-  'Now the crow leaves buttons on the feeder every day. One is gold, from Ms. Okafor’s old cardigan. She laughs. “Case closed!”',
+  'Now the crow leaves buttons on the feeder every day, and all the cookies stay put. One button is gold, from Ms. Okafor’s old cardigan. She laughs. “Case closed!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

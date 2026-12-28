@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Spain, January 6 is Three Kings Day!',
-  'The Three Kings leave presents by the children’s shoes.',
-  'Then there’s a big ring cake with a tiny king hidden inside.',
-  'Grandpa cuts a slice. He finds a bean! Everyone laughs.',
-  'They cut more slices. Crumbs everywhere, but no little king!',
-  'The whole cake is cut. Where is the tiny king?',
-  '“Somebody has to find it,” says Lucía.',
-  '{name} sees a little bump in the paper crown in the box.',
-  'The tiny king is inside the crown! Lucía finds it!',
-  'Lucía wears the gold crown. Hooray for the queen of the day!',
-  'And Grandpa, who found the bean, will buy next year’s cake!',
-  'Lumi gets a crown of crumbs, all over that furry head!',
+  '{name} and Lumi visit Lucía in Spain. Today is Three Kings Day!',
+  'People say that three kings come in the night. They leave presents by the kids’ shoes. Look! There are presents by Lucía’s shoes!',
+  'Then they have a big cake. There’s a tiny toy king hiding in it! If you find him, you get to wear a gold paper crown.',
+  'There’s a bean in the cake too. Grandpa gets a slice, and he finds the bean! “Oh no!” he laughs. “If you find the bean, you have to buy the next cake!”',
+  'They cut more slices. They look and look. Where is the tiny king?',
+  'Now the whole cake is cut up. But nobody has found him!',
+  '“He has to be here somewhere,” says Lucía.',
+  '{name} looks at the paper crown. It’s folded up in the cake box. There’s a little bump in it!',
+  'Lucía opens the crown. The tiny king falls out! He wasn’t in the cake. He was in the crown all along!',
+  'Lucía found him, so she wears the gold crown. Hooray for the queen of the day!',
+  'And Grandpa will buy the cake next year!',
+  'Lumi rolls in the crumbs. Now Lumi has a crown made of cake!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'In Spain, January 6 is the Day of the Three Kings! The night before, there’s a parade, and the kings throw candy to the crowd.',
   'In the morning, Lucía runs to the window. The Three Kings have left presents by everyone’s shoes!',
   'Then comes the roscón de reyes, a big ring cake with candied fruit like jewels. Hidden inside is a tiny king, and whoever finds it wears the paper crown!',
-  'Grandpa cuts the first slice. Crunch! He finds a dried bean. “Oh no,” he laughs. “The bean means I buy next year’s cake!”',
+  'There’s a dried bean in the cake, too. Grandpa cuts the first slice. Crunch! He finds it. “Oh no,” he laughs. “The bean means I buy next year’s cake!”',
   'Everyone cuts a slice, then another, smaller and smaller. Crumbs fly everywhere! But no little king!',
   'Soon the whole cake is in tiny pieces. And still, nobody has found the little king.',
   '“Somebody has to find it,” says Lucía, peering at the crumbs. “Where did it go?”',

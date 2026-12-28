@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Sir Zebulon Whinemore, the most important gnat ever.',
-  'I do push-ups on a daisy. I write in my diary.',
-  'Look, {name}! A huge bull called Barnstaple. He needs me.',
-  'I land on his horn. He wobbles! I’m so heavy.',
-  'He walks so slowly. It must be my weight.',
-  'He sighs a giant sigh. Poor bull. It’s me.',
-  'Diary: “I am a terrible burden.” {name} looks doubtful.',
-  '“Dear Bull, I shall leave now. You may rest.”',
-  'Barnstaple blinks. “Sorry, who? I didn’t know you were there.”',
-  '{name} says, “Don’t try to be important. Be helpful!”',
-  'Flies buzz at his flowers. I chase them off. Bzzz!',
-  'Diary: “Not important. Very useful. Best day ever.”',
+  'I’m Sir Zebulon! I’m a gnat, a very tiny fly. Do you see that dot on the page? That’s me! I’m very important.',
+  'I get up, and I do push-ups on a flower. Then I write in my book, “I’m so important.”',
+  'Look, {name}! There’s a huge bull. His name is Barnstaple. I think he needs me to help him.',
+  'I land on his horn, and he wobbles! I must be so heavy! (He just stepped around a snail.)',
+  'Now he walks very slowly. It’s because I’m so heavy. (No, he just stops to smell the flowers.)',
+  'Now he sighs. Poor bull! I’m too heavy for him. (No, he just saw some cake.)',
+  'I write in my book, “I’m much too heavy for this poor bull.” {name} doesn’t think so.',
+  '“Dear bull,” I say, “I’ll get off you now. Then you can rest.” I’m so kind!',
+  'The bull looks up. “Who said that?” he asks. “I didn’t know you were there!” Oh. I’m not heavy at all.',
+  'Now I feel very small. “You don’t have to be important,” whispers {name}. “You can be helpful!”',
+  'Some flies bother the bull’s flowers. So I chase them all away! Bzzz! Now his flowers win first prize!',
+  'I write in my book, “I’m not so important. But I helped a friend. It was the best day ever!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

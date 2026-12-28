@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} spills blue paint on a picture.',
-  'Lumi says, “Come! The Mistake Museum!”',
-  'Look! The very first flat pancake!',
-  'Here is Dream’s first hop, into a puddle!',
-  'Here is Lumi’s tail, tied in a knot!',
-  'Lumi knocks over the oranges. A new exhibit!',
-  'The last room has a frame for {name}.',
-  'The blue spill looks like a whale!',
-  '{name} paints a happy whale.',
-  'The snail hangs it upside down. Oops!',
+  '{name} paints a picture of a cat. Oh no! Blue paint spills all over it. “It’s ruined!” says {name}.',
+  '“I know where to go,” says Lumi. “The Mistake Museum!” It’s a place with exhibits. Those are things to look at. They’re all mistakes that turned into good things!',
+  'A snail shows them around. “Look! Someone made this cake too flat by mistake. It was the very first pancake!”',
+  'Here is a picture of Dream’s first hop. She hopped right into a muddy puddle!',
+  'Here is a picture of Lumi when Lumi was little. Lumi’s tail is tied in a knot!',
+  'Bump! Lumi knocks over a hundred oranges! “Wonderful!” says the snail. “A new mistake for our museum!”',
+  'The last room has a frame with nothing in it. It says {name}. It’s for {name}’s mistake!',
+  '{name} looks at the blue spill again. It looks like the tail of a whale!',
+  'So {name} paints eyes and a smile on the spill. Now it’s a happy whale, and the cat gets a ride!',
+  'The snail hangs the picture upside down. Oops! “That’s even better!” he says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

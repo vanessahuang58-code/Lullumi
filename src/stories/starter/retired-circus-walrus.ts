@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Montgomery the walrus used to be in the circus. Now he wants quiet.',
-  'BANG! CLATTER! {name} moves in next door. Montgomery sighs.',
-  '“Can you do a trick?” “No.” But he hums: oom-pah-pah.',
-  '{name} rolls a ball over the fence. “Fine. One.” Spin! HONK!',
-  '“Juggle?” “Fine. Three.” Up, up, up, and round and round!',
-  '“Ride a bike?” “Absolutely not.” Then: wobble, wobble, HONK!',
-  'Peek, peek. The neighbors come out. Soon there’s a crowd!',
-  '“Show’s over,” grumbles Montgomery. But his flipper taps. Oom-pah…',
-  'Montgomery stands tall. “Ladies and gentlemen! The Magnificent Montgomery!”',
-  'Ball, bucket, teapot, all on his nose! Ta-da! SPLOSH!',
-  'Everyone claps. Montgomery blushes. “I missed this,” he says.',
-  'Now every Saturday, there’s a show on Pilchard Lane. HONK!',
+  'Montgomery is a big walrus. He used to do tricks in a circus. Now he’s old, and he just wants to be quiet and drink tea.',
+  'BANG! CLATTER! {name} moves in next door. It’s very loud. Montgomery sighs.',
+  '{name} sees an old circus picture in Montgomery’s window. “Can you do a trick?” asks {name}. “No,” says Montgomery. But he hums a circus song. Oom-pah-pah!',
+  'The next day, {name}’s ball goes over the fence. “Okay,” says Montgomery. “I’ll do one trick.” The ball spins on his nose! HONK!',
+  '“Can you juggle?” asks {name}. “Okay. Just three.” He throws them up and catches them, round and round!',
+  '“Can you ride a bike?” asks {name}. “No, no, no,” says Montgomery. But then he does it! Wobble, wobble, HONK!',
+  'All the neighbors hear the honking. They come out to look. Soon there’s a big crowd!',
+  'Montgomery sees them all and stops. He feels shy. “The show is over,” he says. But his flipper still taps to the song. Oom-pah-pah!',
+  'That helps! Montgomery stands up tall. “Ladies and gentlemen! Here is the Magnificent Montgomery!”',
+  'He puts a ball, a bucket and a teapot on his nose, all at once! Ta-da! Then, SPLOSH! He falls in the bathtub!',
+  'Everyone claps and claps. Montgomery smiles. “I missed this,” he tells {name}. He was a little lonely.',
+  'Now there’s a show at Montgomery’s house every Saturday. Everyone comes! HONK!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

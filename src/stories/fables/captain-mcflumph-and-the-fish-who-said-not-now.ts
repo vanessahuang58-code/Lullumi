@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is Captain Fergus McFlumph. His wellies are on the wrong feet!',
-  'He toots his snoot-flute. “Dance, fish! Dance NOW!” {name} rows the boat.',
-  'Toot-a-zoot-zoot! Not a flip. Not a flop. Not a wibble. Not a hop.',
-  'He toots upside down! Not a flip. Not a flop. “Not now,” says a fish.',
-  'He toots through his boot! Not a wibble. Not a hop.',
-  '“Fizzlesticks!” Stomp, trip, WOMP! Fergus grabs his big net.',
-  'SWOOSH! Up come snorkfish and plonks and glimmergups.',
-  'They flip and they flap! “Oh, NOW you dance?” huffs Fergus.',
-  '“That is flopping, not dancing,” says {name}. “They want to go home.”',
-  'Plip, plop, back they go. “I am sorry, fish,” says Fergus.',
-  '“When do you dance?” asks {name}. “At dusk, when the Moon Bell goes bong.”',
-  'Fergus is bad at waiting. Fidget, fidget. He fixes his wellies at last.',
-  'The sun slides down. The bay glows. BOMMM goes the Moon Bell.',
-  'Up come the fish! What a flip! What a flop! What a wibble! What a hop!',
-  'Now Fergus toots softly. {name} claps. The crab claps too.',
-  '“The right thing at the right time works best,” says Fergus.',
+  'This is Fergus McFlumph. He has a red nose. His boots are on wrong! They squish all of his toes.',
+  'He plays on a flute. “Come and dance, fish!” says he. And {name} rows the boat far out on the sea.',
+  'Toot-a-zoot-zoot! But the fish will not hop. They don’t want to dance. Not a flip. Not a flop.',
+  'He plays upside down! But the fish will not hop. “Not now,” says one fish. Not a flip. Not a flop.',
+  'He plays through his boot! Zoot-a-zoot! But they stop. The fish do not dance. Not a wibble. Not a hop.',
+  'Now Captain McFlumph is as mad as can be. “Then I’ll get my big net! You WILL dance for me!”',
+  'SWOOSH goes the net, and it scoops with a swish. And up in the boat comes a whole lot of fish!',
+  'They flip and they flap on the boat, to and fro. “Oh, NOW you can dance!” says the Captain. “Just so!”',
+  '“That isn’t a dance,” {name} says. “Can’t you see? They need to have water! Their home is the sea!”',
+  'Plip, plop! Back they go. They swim off with a swish. “I’m sorry,” the Captain says to every fish.',
+  '“When DO you all dance?” asks {name}. “At dusk, before night. When the Moon Bell goes bong. Then the time is just right.”',
+  'So Fergus must wait. But he hates to sit still! He fixes his boots, and he waits there until…',
+  'The sun has gone down. Now the water glows. Then BOMMM goes the Moon Bell. And up come the fish, ten by ten!',
+  'The fish want to dance now! They come to the top! What a flip! What a flop! What a wibble! What a hop!',
+  'The Captain plays softly, and {name} claps too. The crab claps his claws, and the fish dance for you!',
+  '“I asked them too soon,” says the Captain. “It’s true. When the time is just right, that’s the time things will do!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

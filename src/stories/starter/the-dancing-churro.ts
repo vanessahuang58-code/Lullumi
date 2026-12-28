@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Madrid, churros sizzle, and hot chocolate waits for dipping.',
-  'Rizo the churro hears clapping. He strikes a pose. “¡Olé!”',
-  'Un, dos, tres, clap your hands! Rizo claps, and flops over.',
-  'Un, dos, tres, stomp your feet! Rizo stomps. Bonk! A fan!',
-  'Un, dos, tres, twirl around! Rizo twirls into the guitar. Twang!',
-  'FREEZE in a pose! Rizo poses, wobbles, and splash! Hot chocolate!',
-  '“I’m too long and too bendy to dance,” sighs Rizo.',
-  '{name} notices something. When Rizo flops, he curls into a circle!',
-  'Rizo curls into a loop and rolls across the stage like a wheel!',
-  'Dance break! Everybody wiggle, everybody roll!',
-  'Rizo stops and poses at just the right moment. “¡OLÉ!”',
-  'Now Rizo dances every morning. Un, dos, tres, ¡olé!',
+  '{name} is in Spain. Here people eat churros. They’re long, crunchy sticks of fried dough. You dip them in hot chocolate!',
+  'Rizo is a long, straight churro. He hears people clapping, and he wants to dance! “¡Olé!” he shouts. That’s what you shout at a dance in Spain.',
+  'One, two, three, clap your hands! In Spanish, that’s “un, dos, tres!” Rizo claps too. But he’s so long that he flops over. Oops!',
+  'Un, dos, tres, stomp your feet! Rizo stomps. But he’s so long that he bumps into a lady and knocks her fan. Bonk!',
+  'Un, dos, tres, twirl around! Rizo twirls and twirls. But he’s so long that he gets stuck in the guitar strings. Twang!',
+  'FREEZE! Don’t move! Rizo stands very still. But then he wobbles… and wobbles… SPLASH! He falls in a cup of hot chocolate!',
+  'Rizo climbs out. He’s sad, and he’s covered in chocolate. “I’m too long and too bendy to dance,” he says.',
+  'But {name} sees something. When Rizo flops over, he bends into a circle. A circle can roll!',
+  '“Curl up and roll!” says {name}. So Rizo makes himself into a circle. He rolls across the stage like a wheel! Whee!',
+  'Now everybody dances! Un, dos, tres, everybody wiggle! Un, dos, tres, everybody roll!',
+  'Then Rizo stops rolling. He stands up tall, and he doesn’t wobble at all. Everyone shouts, “¡OLÉ!”',
+  'Now Rizo dances every morning. He claps, he stomps and he rolls. Un, dos, tres, ¡olé!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

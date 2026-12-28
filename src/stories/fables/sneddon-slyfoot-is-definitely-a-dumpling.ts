@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Zibbleberry buns and wobble-loaves! {name} helps at the bakery.',
-  'Old Sneddon the weasel shoos the mice. But his knees go creak-a-squeak!',
-  'He rolls in flour. FLUMPH! Now he looks just like a dumpling.',
-  'Little Titch sees Bugle the rooster. ZOOP! Scary! The dumpling looks nice.',
-  'Three mice hop on the dumpling. Plop, plop, plop! Into the basket.',
-  'Now Titch tiptoes to the soft, squishy dumpling too…',
-  'Here comes old Whiskerdew, with knots all down her tail.',
-  '“Look twice!” says Whiskerdew. “That dumpling has whiskers!”',
-  '“The loud rooster is kind. The quiet floury one is sneaky!”',
-  'Sneddon sneezes. A-FLUMPH-CHOO! Flour everywhere!',
-  '“Why, Sneddon?” asks {name}. “I’m old. Who needs a slow weasel?”',
-  '“I do!” says Mrs Dumpleford. “Who else tastes all my buns?”',
-  '{name} has an idea. Crumbs for the mice, and Sneddon sweeps!',
-  'COCK-A-DOODLE-ZOOP! Everyone jumps. But not Titch!',
-  'A floury lump naps in the basket. Titch looks twice. “Sneddon!”',
+  '{name} helps at the bakery. What a nice treat! There are zibbleberry buns, and they’re so good to eat!',
+  'Old Sneddon’s a weasel. He keeps the mice out. His knees creak! “I’ll hide and I’ll trick them, no doubt!”',
+  'He rolls in the flour, and curls up in a ball. He looks like a dumpling. Not a weasel at all!',
+  'Here’s little Titch. He’s a mouse, and he’s sweet. He’s scared of the rooster. But that dumpling looks neat!',
+  'Three mice hop on top. “Oh, it’s squishy!” they squeak. Plop! Into Sneddon’s basket! They can’t even peek.',
+  'Now little Titch wants to go to it too. He’s up on his toes. Oh, what will he do?',
+  'Here comes old Whiskerdew. She’s a wise mouse. She knows every trick that they do in this house.',
+  '“Look twice!” she tells him. “Don’t go near it! Wait! That dumpling has whiskers! It’s Sneddon! That’s bait!”',
+  '“The rooster is loud, but he’s kind as can be. It’s the quiet one there who will trick you. You see?”',
+  'The flour tickles Sneddon, right up in his nose. A-FLUMPH-CHOO! He sneezes, and off it all blows!',
+  '“Why did you do that?” asks {name}. “I’m old. If I can’t catch mice, I’ll be out in the cold.”',
+  '“Oh, no!” says the baker. “You’ll stay with us here! You taste all my buns. And I need you, my dear!”',
+  '{name} says, “I know! Let the mice have the crumbs. And Sneddon can sweep up the floor when night comes!”',
+  'COCK-A-DOODLE-ZOOP! That’s the rooster. He’s loud! But Titch isn’t scared now. He’s ever so proud.',
+  'A white, floury lump’s in the basket all day. Titch looks at it twice. “Hi, Sneddon!” he’ll say.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

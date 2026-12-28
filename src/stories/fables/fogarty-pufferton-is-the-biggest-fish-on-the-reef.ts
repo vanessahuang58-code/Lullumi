@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“I’m the biggest fish on the reef!” says Fogarty. PUFF!',
-  '“I wish I was big,” says Ingleby the shrimp, on tiptoe.',
-  'A pelican drops a net. “Big fish for my show!”',
-  '“Don’t look big!” says Ingleby. “But I AM big!” PUFF!',
-  'Swoosh! Ingleby slips through a hole. “Bye!” Fogarty can’t.',
-  '“Help! I don’t want my fins brushed!” “Come through!” “Too big!”',
-  '{name} asks, “Fogarty, what is good about being small?”',
-  '“Small fish fit in cosy places.” And Fogarty shrinks!',
-  'Fogarty slips through the hole. “I’m out!” “Don’t puff!”',
-  'The pelican pulls up her net. Only an old boot!',
-  'The boot wins the show. “Lucky boot.” “Lucky small!”',
-  '“You’re just the right size,” says Fogarty. Home with {name}!',
+  '{name} swims by two friends in the sea. Fogarty is a fish who can puff up like a ball. “I’m the biggest fish here!” PUFF!',
+  'Ingleby is a tiny shrimp. “I wish I was big,” he says. “It’s no good to be tiny,” says Fogarty.',
+  'Look up! A big bird drops a net. “I want the biggest fish for my show!” she says. “I’ll brush its fins all day!”',
+  '“Don’t look big!” says Ingleby. “She’ll catch you!” “But I AM big!” says Fogarty. PUFF!',
+  'Swoosh! The net gets them both! Ingleby is tiny, so he swims out through a hole. But Fogarty is as big as a ball. He’s stuck!',
+  '“Help! I don’t want to be brushed!” says Fogarty. “Come out through the hole!” “I can’t! I’m too big!”',
+  '{name} sees something. Fogarty puffs up when he shows off! “Fogarty,” asks {name}, “what’s good about being small?”',
+  '“Small fish can hide,” says Fogarty. He gets a little smaller. “Small fish fit in cosy places.” He gets even smaller!',
+  'Now he’s so small that he can swim out through the hole. “I’m out!” “Don’t puff up!” says Ingleby. Phew!',
+  'The bird pulls up her net. There’s no fish in it! Just an old boot. “What a great boot!” she says.',
+  'She puts the boot in her show, and it wins first prize! “I’m glad that’s not me,” says Fogarty.',
+  '“You’re just the right size, Ingleby,” says Fogarty. “So are you,” says Ingleby. They swim home with {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

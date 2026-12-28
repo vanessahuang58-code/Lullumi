@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} blows a dandelion. Puff! Now {name} is tiny as an ant!',
-  'Up pops Captain Pella the ant. “Join my Tiny Rescue Team!”',
-  'Ding-a-ling! The bluebell phone rings. Call one! A ladybug is stuck!',
-  'Ruby the ladybug is on her back. {name} holds out a grass blade. “One, two, three!” Roll! Done!',
-  'Ding-a-ling! Call two! A dewdrop is stuck in a flower.',
-  'They tip the flower, slow and gentle. Plop! The dewdrop rolls out. Done!',
-  'Ding-a-ling! Call three! Quill the snail’s wagon has a flat wheel.',
-  'The team rolls over a round green pea. A new wheel! Done!',
-  'Ding-a-ling! A big call! A pebble blocks the beetles’ front door!',
-  'Everyone pushes and pushes. The pebble won’t move at all.',
-  '{name} makes a seesaw over a stone. “One, two, three!” Push, and up goes the pebble!',
-  'The beetles are free! “No job too tiny!” cheers the whole team.',
+  '{name} is in the backyard. {name} blows on a fluffy dandelion. Puff! It’s magic! Now {name} is as tiny as an ant!',
+  'An ant comes up to say hello. She’s Captain Pella. “You’re just the right size!” she says. “We help tiny animals. Join my Tiny Rescue Team!”',
+  'Ding-a-ling! A flower rings like a phone. Somebody needs help! “Ruby the ladybug is stuck!” says Captain Pella.',
+  'Ruby fell on her back, and she can’t get up. {name} holds out a piece of grass. Ruby grabs it. One, two, three, roll! She’s up!',
+  'Ding-a-ling! Somebody else needs help! A big drop of water is stuck in a flower. Now the bee can’t get in.',
+  'The team tips the flower very slowly. The water rolls out. Plop! Now the bee can go in.',
+  'Ding-a-ling! Quill the snail needs help! He has a little wagon. One wheel got squished, and it won’t roll.',
+  '{name} finds a round green pea. It rolls just like a wheel! They put it on the wagon. All fixed!',
+  'Ding-a-ling! This is a big job! A big pebble rolled in front of the beetles’ door. They can’t get out!',
+  'Everyone pushes the pebble. Push, push! But it won’t move. It’s much too heavy.',
+  '{name} puts something long and strong over a stone, like a seesaw. They push down on one end. The other end goes up and lifts the pebble!',
+  'The pebble rolls away, and the beetles come out! “No job is too tiny!” shouts the team.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

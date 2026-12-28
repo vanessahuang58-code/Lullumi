@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} and Lumi are in Mexico with Sofía. Today is a special day. Families remember people they love who have died. There is music and good food!',
-  'Sofía’s family fills a table with photos, candles and flowers. Sofía puts up a photo of her great-grandma Rosa, who loved to dance.',
+  'Sofía’s family fills a table with photos, candles and flowers. The table is called an ofrenda. Sofía puts up a photo of her great-grandma Rosa, who loved to dance.',
   'Next, they make a path of orange flower petals from the gate to the table. The bright path is there to show Great-Grandma Rosa the way home.',
   'Whoosh! The wind blows the petals away!',
   'They put the petals back. Whoosh! The wind blows again. Now there are petals in their hair!',

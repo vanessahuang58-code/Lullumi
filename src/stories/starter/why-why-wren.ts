@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Wren the little wren loves her bath puddle by the blue gate.',
-  'But today, the puddle is gone! “Why?” asks Wren.',
-  '“Did a thirsty dog drink it?” asks {name}. Hmm. No paw prints.',
-  '“Let’s find out,” says {name}. “Scientists don’t just guess. They test!”',
-  'Now they wait. Wren can’t wait! “Is it done yet?” she sings.',
-  'After lunch they look. The sunny lid is nearly empty!',
-  '{name} knows! The sun warms the water, and it floats away.',
-  '“But where does it go?” Up, up, up, to make clouds!',
-  'Look! A misty patch appears. “A tiny cloud!” says {name}.',
-  'In a cloud, tiny drops bump and join. Too heavy! Rain!',
-  'That evening it rains. A brand-new puddle! Splish, splash, Wren!',
-  '“But where does ALL the rain go?” asks {name}. Next time!',
+  'Wren is a little bird. It rained yesterday, and it made a puddle by the blue gate. Wren loves to take a bath in it!',
+  'But today, the puddle is gone! “Why?” asks Wren. “Why, why, why?”',
+  '“Maybe a dog drank it,” says {name}. They look for paw prints. There are none. So it wasn’t a dog.',
+  '“Let’s find out,” says {name}. {name} puts water in two little lids. One goes in the sun. One goes in the shade.',
+  'Now they have to wait. Wren doesn’t like to wait! “Is it done yet?” she sings.',
+  'After lunch, they look. The lid in the shade still has water in it. But the lid in the sun is almost empty!',
+  '“The sun did it!” says {name}. The sun makes water warm. Then it floats up into the air, in bits too tiny to see.',
+  '“Where does it go?” asks Wren. Up, up, up! High in the sky, it turns into clouds!',
+  '{name}’s warm breath makes a little fog. “Look! It’s like a tiny cloud!” says {name}.',
+  'A cloud is made of tiny drops of water. They bump and stick together. Then they get too heavy to float. So they fall down. That’s rain!',
+  'That night, it rains. And now there’s a new puddle! Splish, splash, Wren!',
+  '“But where does all the rain go?” asks Wren. Let’s find that out next time!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

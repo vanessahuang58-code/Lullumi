@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dream the bunny sings while she sweeps. La-loo, la-loo!',
-  'There’s a talent show on the moon. “Sing!” says {name}. Dream shakes.',
-  'Three moths come to watch. Dream freezes like a statue.',
-  'Smell the flower. Blow out the candle. Dream feels a bit better.',
-  '“Don’t sing to everybody,” says {name}. “Just sing to me.”',
-  '{name} stands far away. Dream sings to {name} anyway. La-loo!',
-  'Show night! Dream sweeps backstage. Sweep, sweep! So many faces!',
-  'Now it is Dream’s turn. The lights shine. Dream freezes!',
-  'Dream looks for one face, and finds {name} in the crowd.',
-  'Dream sings to {name}: “La-loo, la-loo, I sing to you.”',
-  'Then the whole moon claps! Clap, clap, CLAP!',
-  '“Next time,” whispers Dream, “maybe I’ll sing to two friends.”',
+  'Dream the bunny loves to sing. She sings when she sweeps her house. La-loo, la-loo!',
+  'There’s going to be a show on the moon! “You should sing in it!” says {name}. But Dream is shy. She starts to shake.',
+  'Dream tries to sing outside. Three moths come to listen. They look at her! Dream gets scared, and no sound comes out.',
+  '“Here’s a trick,” says {name}. “Smell a flower. Now blow out a candle.” Breathe in, and breathe out. Now Dream feels a bit better.',
+  '“You don’t have to sing to everybody,” says {name}. “Just sing to me.” So Dream looks at {name} and sings. La-loo!',
+  '{name} goes farther and farther away. Dream still looks only at {name}. And she still sings! It works!',
+  'Now it’s the night of the show. So many people came! Dream is nervous, so she sweeps the floor. Sweep, sweep!',
+  'It’s Dream’s turn. The lights are so bright. Everyone looks at her. Dream can’t move!',
+  'Dream looks for just one face. There’s {name}, waving to her! They breathe together. Smell a flower. Blow out a candle.',
+  'Dream sings just to {name}. “La-loo, la-loo, I sing to you.” Everyone can hear how pretty it is.',
+  'The song is over. Then everyone on the moon claps! Clap, clap, CLAP!',
+  '“Next time,” whispers Dream, “maybe I’ll sing to TWO friends.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

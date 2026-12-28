@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is Making Day on Cloud Nine! {name} is the helper.',
-  'Fusswell the porcupine is the judge. He finds faults. PRICKLE!',
-  'Oskar the moose makes a cloud cow. “Horns on top? Wrong!” PRICKLE!',
-  'Oskar sings, “Ouchy words, I hear you. I breathe in slow, one, two.”',
-  'Granny Otter makes a bubble friend. “No tummy window? Wrong!” PRICKLE!',
-  'Kiri the kiwi builds a twig house. “No wheels? Wrong!” PRICKLE!',
-  '“Then YOU make something,” say the makers. Fusswell stomps off.',
-  'He makes a wobbly kite. It flops. Now Fusswell feels ouchy.',
-  '{name} sings the song with Fusswell. “Ouchy words… one, two.”',
-  '{name} says, “Put down the magnifying glass. Look at all of it!”',
-  'Fusswell looks. “Oh! The cow is lovely! The house is cosy!”',
-  '“What if the house had wheels, to visit friends?” “Yes!”',
-  'Everyone rides the house on wheels. The kite flies! Wheee!',
+  '{name} is up on a cloud. Today, everyone here will make something! {name} is the helper.',
+  'Fusswell is a porcupine. He looks at what they make through a little magnifying glass, so it looks bigger. He always finds something wrong! Then his sharp quills go PRICKLE!',
+  'Oskar the moose makes a cow out of cloud. “Her name is Moobelle!” Fusswell looks very close. “Her horns are in the wrong place!” PRICKLE!',
+  'That hurts Oskar’s feelings. So he sings a little song. “Ouchy words, I hear you. I breathe in slow, one, two.” Now he feels better.',
+  'Granny Otter makes a friend out of bubbles. “He needs a window in his tummy!” says Fusswell. “It’s wrong!” PRICKLE!',
+  'Kiri is a little bird. She makes a house out of sticks. “It doesn’t have wheels!” says Fusswell. “It’s wrong!” PRICKLE!',
+  '“Then YOU make something!” they say. “That’s easy!” says Fusswell. He stomps away.',
+  'He makes a kite. But it’s hard! It’s all crooked. Flop! It falls down. Now Fusswell’s feelings are hurt too.',
+  '{name} sits down with him. They sing the song. “Ouchy words, I hear you. I breathe in slow, one, two.”',
+  '“You always look through that little glass,” says {name}. “It makes you see just one tiny bit. Put it down, and look at everything!”',
+  'Fusswell puts it down and looks. “Oh! The cow is so pretty! The bubble friend has a nice smile! The house is so cosy!”',
+  '“What if the house had wheels, so it could go and see friends?” asks Fusswell nicely. “Yes!” says Kiri. Then they all help him fix his kite.',
+  'Now they all ride in the house on wheels, and the kite flies high! Wheee! Fusswell’s quills don’t prickle at all.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

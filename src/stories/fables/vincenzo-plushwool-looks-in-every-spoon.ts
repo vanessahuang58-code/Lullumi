@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Fluffalina the llama sings, “Cool as a pool, soft as wool!”',
-  'Her big brother Vincenzo has the fluffiest topknot. He loves shiny things.',
-  'At the market mirror, Vincenzo says, “I’m handsome. You’re scruffy!” Fluffalina sings softly.',
-  'Vincenzo admires himself in a teapot. Crash! Apples everywhere! “Cool as a pool.”',
-  'He admires himself in a trumpet. PARP! His topknot goes flat! Fluffalina fluffs it.',
-  'A little goat called Bibby is lost and crying. “Not now,” says Vincenzo.',
-  '{name} has an idea. “Flash your little mirror up the mountain!”',
-  'Flash! Flash! Mama goat sees it and comes running. Hooray!',
-  'At home, Vincenzo says, “Papa, I’m the handsomest!” Fluffalina’s ears droop.',
-  'Papa hugs them both. “A kind heart makes you truly lovely.”',
-  '“You were the coolest today,” Vincenzo tells Fluffalina. Her wool goes BOING!',
-  'Now Vincenzo uses shiny things to help. Flash! Hello, Bibby! “Cool as a pool!”',
+  'This is Fluffalina, a little llama. When things go wrong, she doesn’t get mad. She sings, “Cool as a pool, soft as wool!”',
+  'Vincenzo is her big brother. His hair is so fluffy! He looks at himself in anything that shines.',
+  'They’re at the market with {name}. Vincenzo looks in a mirror. “I look good!” he says. “You’re messy.” That’s mean. Fluffalina just sings.',
+  'He looks at himself in a shiny teapot. Crash! He knocks over the apples! Fluffalina and {name} pick them up. “Cool as a pool!”',
+  'He looks at himself in a trumpet. PARP! Now his hair is all flat! Fluffalina fluffs it up for him.',
+  'A little goat named Bibby is crying. She can’t find her mama. “Not now,” says Vincenzo. But Fluffalina sits with her.',
+  '{name} has an idea. Vincenzo’s little mirror can flash in the sun! “Then her mama will see it!”',
+  'Flash! Flash! Bibby’s mama sees the light, up on the mountain. She runs down.',
+  'Then they go home. “Papa, I look the best of all the llamas!” says Vincenzo. “And I’m the messy one,” says Fluffalina.',
+  'Papa hugs them both. “It’s nice to look good,” he says. “But it’s even better to be kind, like Fluffalina.”',
+  '“You were the best today,” Vincenzo tells her. He lets her use his comb. BOING! Now her hair sticks up. They laugh!',
+  'Now Vincenzo uses his mirror to help others. Flash! Hello, Bibby! And they all sing, “Cool as a pool, soft as wool!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} goes to quiet story time.',
-  'Dream’s tummy rumbles. {name} giggles!',
-  'The giggle pops out. Boing! It bounces!',
-  '{name} tries to hold it in. More giggles!',
-  'Giggles bounce off the bookshelves!',
-  'Now everyone is giggling!',
-  'The whole library shakes!',
-  'Mrs. Owl says, “Let’s go outside!”',
-  'Everyone giggles in the garden. Ha!',
-  'Mrs. Owl giggles too. Hoot-hee!',
+  '{name}, Lumi and Dream go to the library for story time. Mrs. Owl reads the story. Everyone has to be quiet.',
+  'Then Dream’s tummy goes RUMBLE! It’s so funny that {name} giggles. Hee!',
+  'The giggle pops out of {name}’s mouth like a pink ball. Boing! It bounces around the room!',
+  '{name} tries to keep the giggles in. But that makes even more pop out! Boing, boing!',
+  'The giggles bounce off the books. If one bumps you, you giggle too!',
+  'Now Lumi giggles. Dream giggles. All the kids giggle!',
+  'Even the books giggle! The letters jump off the pages and dance! The whole library shakes!',
+  '“The giggles grow when you hold them in,” says Mrs. Owl. “Let’s go outside and let them out!”',
+  'In the garden, everyone laughs as loud as they can. Ha ha ha! Then the giggles are all gone.',
+  'They go back in for the story. It’s quiet now. Then Mrs. Owl giggles! “Hoot-hee!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

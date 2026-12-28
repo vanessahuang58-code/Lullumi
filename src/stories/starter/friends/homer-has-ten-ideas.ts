@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Homer the otter has ideas. Lots of them. “Ooh!” means one is coming.',
-  'It’s Sandcastle Day. Pip, Hypa and {name} are building a big castle.',
-  'Then: plip, plop, PLOP. Rain! “Ooh! I have ideas!” says Homer.',
-  '“Idea One: a leaf umbrella!” The wind blows it away. Whoosh!',
-  '“Idea Two: build in the cave!” It’s dark. Pip bumps the wall. Bonk.',
-  '“Idea Three: ask the clouds to stop!” The clouds rain harder.',
-  '“Idea Four: build it on Hypa’s back!” Hypa sneezes. Sploosh!',
-  '“Five! Six! Seven!” Homer talks so fast. Pip sits down, tired.',
-  '{name} says, “Homer, take a breath. Let’s ask what everyone likes.”',
-  '“I like splashing,” says Hypa. “I like sliding on my tummy,” says Pip.',
-  'Idea Eight: a sand slide! Idea Nine: the rain makes it slippery!',
-  'They slide and slide until everyone is giggly and sandy and tired.',
-  '“Idea Ten,” says Homer, slowly. “Let’s float.”',
-  '“Otters hold hands so they don’t drift apart.” Everyone holds hands with {name}.',
-  'The rain stops. A rainbow! “Ooh!” says Homer. “Just ooh.”',
-  'The castle never got built. Best day ever. See you tomorrow, {name}!',
+  'This is Homer the otter. He has lots and lots of ideas! When he gets one, he says, “Ooh!”',
+  'Today is Sandcastle Day at the beach. {name} is there with Pip the penguin and Hypa the dolphin. They want to make a very big sandcastle!',
+  'Plip, plop! Oh no, it’s raining! Rain will wash the sandcastle away. “Ooh!” says Homer. “I know what to do! I have ten ideas!”',
+  '“Idea One! Let’s use a big leaf for an umbrella!” Whoosh! The wind blows the leaf away.',
+  '“Idea Two! Let’s make it in the cave!” But it’s too dark in there. Pip walks into the wall. Bonk!',
+  '“Idea Three! Let’s ask the clouds to stop!” They ask nicely. But it just rains more!',
+  '“Idea Four! Let’s make it on Hypa’s back!” Homer puts sand on Hypa. It tickles! Hypa sneezes, and the sand falls off.',
+  '“Idea Five! Six! Seven!” Homer talks so fast that nobody can keep up. Pip is tired. She sits down in the rain.',
+  '“Homer, stop and take a breath,” says {name}. “Let’s ask our friends what they like to do.” Homer didn’t think of that!',
+  '“I like to splash,” says Hypa. “I like to slide on my tummy,” says Pip. “Ooh!” says Homer. “Idea Eight! Let’s make a big slide out of sand!”',
+  'It’s a great idea! And here’s Idea Nine. The rain makes the sand wet, so it’s very slippery! Now they slide so fast! Splash, into the sea!',
+  'They slide again and again. They laugh so much! Now everyone is sandy, and everyone is tired. Even Homer!',
+  '“Idea Ten,” says Homer. He says it slowly this time. “Let’s float on our backs and rest.”',
+  '“Otters hold hands when they sleep,” says Homer. “Then the water can’t pull them apart.” So they all hold hands.',
+  'The rain stops. A rainbow comes out! “Ooh!” says Homer. Is it a new idea? “No,” he says. “It’s just pretty.”',
+  'They never did make a sandcastle. But it was the best Sandcastle Day ever! See you tomorrow, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

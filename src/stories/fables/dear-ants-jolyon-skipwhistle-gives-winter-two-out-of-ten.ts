@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Postcard: “Dear Ants, Floating on the puddle! 10/10! Love, Jolyon.”',
-  'Note: “Dear Jolyon, We are BUSY. Winter is coming. Edna.”',
-  'Postcard: “Winter? Pfft. 2/10. Today I hopped, then didn’t.”',
-  '{name} brings more mail: “Carrying seeds? 1/10. Too heavy!”',
-  'Postcard: “Dear Ants, Leaves on my head. Bit chilly. 6/10.”',
-  'Wobbly letter: “Dear Ants, Snow. 1/10. May I have a crumb?”',
-  'Note: “Dear Jolyon, You played all summer. Now DANCE! No. Edna.”',
-  '{name} hears tiny cries in the anthill. The babies can’t sleep!',
-  'Note from {name}: “Jolyon knows lullabies. Seeds for songs?”',
-  '“FINE,” writes Edna. Jolyon writes, “Sorry. Next summer I’ll carry seeds.”',
-  'Sign: “QUIET PLEASE. LULLABY.” Snore, snore, go the baby ants.',
-  'Postcard: “Warm: 10/10. Ants: 11/10. Goodnight, {name}!”',
+  '{name} brings the mail! Jolyon is a grasshopper. He writes a note to the ants. “Dear Ants, I’m floating on a puddle! So fun! 10 out of 10!”',
+  'The ants write back. “Dear Jolyon, We’re BUSY. Winter is coming. We need to save seeds to eat. From Edna.”',
+  '“Dear Ants, Winter? Boring! 2 out of 10! Today I made up a new hop. You hop, and then you don’t!”',
+  '“Dear Ants, I tried to carry one seed. It’s too heavy! 1 out of 10! I’m going back to my puddle.”',
+  '“Dear Ants, Now it’s fall. Leaves keep landing on my head. It’s a little cold. 6 out of 10.”',
+  '“Dear Ants, It’s snowing. 1 out of 10. I’m so cold and hungry! I don’t have any food. Can I please have a crumb?”',
+  'Edna writes back. “Dear Jolyon, We worked all summer. You just played. So NO.” Oh dear!',
+  '{name} takes the mail to the ants’ house. WAAH! The baby ants are crying. They can’t sleep! So nobody can sleep!',
+  '{name} has an idea and writes a letter. “Dear Edna, Jolyon knows lots of sleepy songs. He can sing for you, and you can give him seeds!”',
+  '“FINE,” writes Edna. “Thank you!” writes Jolyon. “I’m sorry I just played. Next summer, I’ll help you carry seeds.”',
+  'Now there’s a sign on the babies’ door. “Shh! Jolyon is singing!” All the baby ants are asleep. Even Edna is!',
+  '“Dear {name}, It’s warm here! 10 out of 10! And the ants are 11 out of 10! Goodnight! Love, Jolyon.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

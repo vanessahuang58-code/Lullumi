@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'RUMBLE-GRUMBLE, low and long! Something’s out there, big and strong!',
-  'Badger gasps. “It’s a monster with spiky ears!”',
-  'Soon everyone says it has a trumpet nose and a drum tummy!',
-  '{name} says, “Let’s not guess. Let’s look for clues!”',
-  'Over the stream, splish, splosh! Big paw prints. Five toes!',
-  'Through the brambles, snag, tug! A tuft of brown fur.',
-  '“It’s thunder!” says Badger. But the sky is blue. No!',
-  'Up the hill, crunch, crunch. The rumble comes from a cave.',
-  'Inside, a sleepy bear yawns. His tummy goes RUMBLE!',
-  '“Hmph,” says Bear. “I’m hungry. Sorry for the scare.”',
-  'Everyone brings Bear breakfast. Dandelions, nuts and more!',
-  'Bear’s tummy gives a tiny rumble. That means thank you.',
+  'RUMBLE-GRUMBLE, low and long! What’s that sound in the woods? Something’s out there, big and strong!',
+  '“It’s a monster!” says Badger. “I bet it has spiky ears!” But Badger didn’t see it. He just made it up.',
+  'Rabbit tells Squirrel. “It has spiky ears and a long nose!” Squirrel tells everyone. “And a tummy like a drum!” Now everyone is scared!',
+  '“We don’t know what it is,” says {name}. “Let’s look for clues and find out!”',
+  'They walk over the stream. Splish, splosh! There are big paw prints in the mud. They have five toes!',
+  'They walk past some thorns. There’s brown fur stuck on one. So it’s big, and it’s brown!',
+  'RUMBLE! “It’s thunder!” says Badger. {name} looks up. The sky is blue. It’s not thunder!',
+  'They walk up the hill. Crunch, crunch. The sound comes from a cave!',
+  'They look in. It’s a sleepy bear! He slept all winter, and now he’s very hungry. The sound was his tummy! RUMBLE-GRUMBLE!',
+  '“I’m hungry,” says Bear. “I’m sorry my tummy scared you.”',
+  'So everyone brings Bear some breakfast. They bring flowers and nuts and more!',
+  'Bear eats it all up. Then his tummy makes a tiny, soft sound. “That means thank you,” says Bear.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

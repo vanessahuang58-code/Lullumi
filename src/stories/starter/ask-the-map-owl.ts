@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Peep! A baby bird named Chirrup falls into {name}’s garden.',
-  'Who can help? Shout it: MAP OWL! Here she comes!',
-  'Map Owl forgets the way. “Where first?” Shout: WOBBLY BRIDGE!',
-  'Vines block the bridge! Shout: OPEN! The vines curl back.',
-  '“Next is Mushroom… Muffin?” Shout: MUSHROOM MEADOW! “I knew that.”',
-  'Fog in the meadow! Take a big breath and blow. Whooo!',
-  'Splash! A pond? {name} sees the map is upside down. Turn!',
-  '“Last is the Tall… Tall…” Shout: TALL TREE!',
-  'Map Owl flies Chirrup up, up, up, so gently.',
-  'Chirrup is home with Mama. Now whisper: welcome home.',
-  '“We did it!” says Map Owl. “I mean, YOU did it!”',
-  'One more time: Bridge! Meadow! Tree! Map Owl rolls the map… upside down.',
+  'Peep! A baby bird falls into {name}’s garden. His name is Chirrup. He’s too little to fly. He needs to go home to his nest!',
+  'Who can help us find his nest? Let’s call for Map Owl! Shout it with me: MAP OWL! Here she comes with her map!',
+  'But Map Owl forgets things. “First we go to the… hmm.” Look at the map. It’s a bridge that wobbles! Shout: WOBBLY BRIDGE!',
+  'Here’s the bridge! But there are plants all over it. We can’t get by! Say the magic word. Shout: OPEN! The plants move out of the way!',
+  '“Next we go to Mushroom… Muffin?” says Map Owl. No! Let’s help her. Shout: MUSHROOM MEADOW! “Yes, I knew that,” she says.',
+  'Now we’re in the meadow. But it’s so foggy that we can’t see! Take a big breath and blow the fog away. Whooo!',
+  'Splash! Why are we in a pond? {name} looks at the map. It’s upside down! That’s why we went the wrong way! Turn it around.',
+  '“Last, we go to the Tall… Tall…” Map Owl forgot again! Can you help her? Shout: TALL TREE!',
+  'There’s the nest, way up high! Map Owl holds Chirrup very softly. She flies up, up, up.',
+  'Chirrup is home with his mama! Now he’s sleepy. Let’s whisper it: welcome home.',
+  '“We did it!” says Map Owl. “No, YOU did it! I forgot everything!”',
+  'Let’s say it one more time. Bridge! Meadow! Tree! Map Owl puts her map away. Oh no. It’s upside down again!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

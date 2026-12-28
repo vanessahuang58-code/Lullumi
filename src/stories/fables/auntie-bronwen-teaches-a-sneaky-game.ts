@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Auntie, there’s a wolf with your sheep!” says {name}. “That’s Scrumble.”',
-  '“Let’s play Sneaky Paws,” says Auntie Bronwen. “Tiptoe, like spies!”',
-  'Scrumble nabs one of Mrs Gruntle’s strawberries. Auntie claps. “Clever boy!”',
-  '“Is that fair?” asks {name}. “Only a game,” says Auntie.',
-  'Next morning, Auntie’s toast is gone. “Who took my toast?”',
-  'Then her welly goes. Then her hair peg. Boing go her curls!',
-  'Scrumble wags. “You taught me to nab, Auntie! You clapped!”',
-  '“Oh, crumbs,” says Auntie. “What I teach comes back to me.”',
-  'Mrs Gruntle the goat stomps up the hill. “Who took my strawberries?”',
-  '{name} has an idea. “Let’s teach Scrumble a new game!”',
-  '“Sneaky GIVING!” Tiptoe, tiptoe… and leave a present and a SORRY note.',
-  'Scrumble loves it. He sneaks back the welly, the peg, the toast crust.',
-  '“I’m sorry,” says Auntie to Mrs Gruntle. Mrs Gruntle smiles at last.',
-  'Now the whole hill wakes up to sneaky presents. Aw-hic-OOO!',
+  '“Auntie, there’s a wolf with your sheep!” says {name}. “That’s Scrumble,” says Auntie Bronwen. “I found him when he was little. He thinks he’s a sheepdog!”',
+  '“Let’s play a game,” says Auntie. “You walk very quietly. Then you take something, and nobody sees you! Let’s take one of Mrs Gruntle’s strawberries.”',
+  'Scrumble goes under the fence, very quietly. He takes a big red strawberry! Auntie claps her hands. “Clever boy! Do it again!”',
+  '“Is that fair?” asks {name}. “They’re Mrs Gruntle’s strawberries.” “It’s only a game,” says Auntie. So Scrumble plays it all week.',
+  'The next morning, Auntie makes some toast. She looks away. When she looks back, it’s gone! “Who took my toast?”',
+  'Then one of her boots is gone! Then the pin in her hair is gone too. Boing! Her curls pop out! Who is taking all her things?',
+  '{name} finds them under the hay. Scrumble took them! He wags his tail. “I did it just like you showed me!” he says. “You clapped!”',
+  '“Oh no,” says Auntie. “I taught him to take things. So now he takes MY things!” It isn’t a fun game when they’re your things.',
+  'Here comes Mrs Gruntle the goat! “Who took all my strawberries?”',
+  '“Scrumble is good at being sneaky,” says {name}. “So let’s teach him a new game. Let’s be sneaky and GIVE things!”',
+  'Scrumble walks very quietly to Mrs Gruntle’s house. He puts the basket by her door. There’s a note in it. It says SORRY. Then he runs away!',
+  'Scrumble loves this game even more! He gives Auntie back her boot. He gives back her pin. He even gives back her toast!',
+  '“I’m sorry,” says Auntie to Mrs Gruntle. “I taught him to take your strawberries. That was wrong.” Mrs Gruntle smiles. “Come and have some tea,” she says.',
+  'Now there are surprise presents all over the hill. Who put them there? Everybody knows! Aw-hic-OOO!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,16 +42,16 @@ const step3: PageTexts = [
   '“Fancy a game?” Auntie grins. “It’s called Sneaky Paws. Low belly, soft feet, quick nab! Let’s nab one of Mrs Gruntle’s strawberries.”',
   'Scrumble creeps under the fence, low and soft, and nabs one fat strawberry. Auntie claps and claps. “Clever boy! Again!”',
   '“Auntie, is that fair to Mrs Gruntle?” asks {name}. “Oh, it’s only a game, poppet,” says Auntie. Scrumble practises all week.',
-  'On Monday morning, Auntie’s breakfast toast vanishes right off her plate. “Who took my toast?” There is a trail of crumbs.',
+  'On Monday morning, Auntie turns around, and her breakfast toast vanishes right off her plate. “Who took my toast?” There is only a trail of crumbs.',
   'Then her left welly disappears. Then the peg in her hair. Boing! Her silver curls spring everywhere. “Where is everything going?”',
   '{name} finds a pile under the hay: toast, welly, peg, whistle. Scrumble wags proudly. “You taught me, Auntie! Low belly, soft feet, quick nab!”',
   'Auntie flops onto a hay bale. “Oh, crumbs. I taught him to nab, so now he nabs from me. Whatever you teach comes back to you.”',
   'Then Mrs Gruntle the goat stomps up the hill, very cross. “Somebody has been nabbing my strawberries all week!”',
   '{name} has an idea. “Scrumble is very good at sneaky. So let’s teach him a new game. Sneaky GIVING!”',
   'Low belly, soft feet, quick… plop! Scrumble leaves the basket on Mrs Gruntle’s step, with a note that says SORRY.',
-  'Scrumble loves sneaky giving even more than nabbing. He sneaks back the welly, the peg, the whistle, and one slightly chewed crust.',
+  'Scrumble loves sneaky giving even more than nabbing. He sneaks back the welly, the peg and the whistle. He even gives back one slightly chewed crust.',
   '“I’m sorry, Mrs Gruntle,” says Auntie. “I taught him a silly game.” Mrs Gruntle sniffs. Then she smiles. “Come for tea.”',
-  'Now everyone on the hill wakes up to secret presents on their doorsteps. “Best game ever,” says Auntie, hugging {name}. “Aw-hic-OOO!” says Scrumble.',
+  'Now everyone on the hill wakes up to secret presents on their doorsteps, and everyone knows who left them. “Best game ever,” says Auntie, hugging {name}. “Aw-hic-OOO!” says Scrumble.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

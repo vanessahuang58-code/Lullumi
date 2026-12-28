@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Lemuel the mouse. He has had lunch twice.',
-  'This is an oyster. She is asleep. Her shell is open.',
-  'Inside is something wobbly and shiny. Lemuel is just looking.',
-  'Sidney the crab holds up a sign. It says “NO.”',
-  '“Maybe don’t,” says {name}. “I’m just looking,” says Lemuel.',
-  'Snap.',
-  'Lemuel’s nose is stuck. The oyster is awake. She is cross.',
-  'Everybody pulls. The oyster does not open.',
-  '{name} sees the shell is dry, and runs for the bucket.',
-  'Splosh! The oyster opens. Lemuel falls over. Pink nose.',
-  '“Next time, knock,” says the oyster. Sidney’s sign says “HM.”',
-  'Now Lemuel knocks first. Then he goes home for a sandwich.',
+  'This is Lemuel. He’s a mouse who lives by the sea. He ate lunch today. He ate it two times!',
+  'This is an oyster. She lives in a shell, and it can open and shut. She’s asleep, so it’s open.',
+  'Something shiny is in the shell. It looks like pudding! Lemuel isn’t hungry. He’s just looking.',
+  'This is Sidney the crab. He holds up a sign. It says “NO.” Lemuel is still just looking.',
+  '“Lemuel, don’t do that,” says {name}. “I’m just looking,” he says. But now his nose is in the shell!',
+  'Snap! The shell shuts.',
+  'Lemuel’s nose is stuck in there! The oyster is awake now. She doesn’t like this at all.',
+  'They all pull. Lemuel pulls, {name} pulls and the crab pulls. But the shell stays shut!',
+  '{name} looks at the shell. It’s too dry! Oysters live in water. So {name} runs to get some.',
+  'Splosh! {name} pours water on the shell. Ahh! It opens! Lemuel falls on the sand. His nose is all pink.',
+  '“Thank you, {name},” says the oyster. “And Lemuel, knock next time!” The crab holds up a sign. It says “HM.”',
+  'The next day, Lemuel finds a new shell. He knocks. It doesn’t open. So he goes home and has a sandwich.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

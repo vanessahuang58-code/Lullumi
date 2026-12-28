@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ding-a-ling! Dinga the ice-cream van rolls down Buttercup Lane.',
-  '“Moo!” says Dorothy the cow. “Vanilla, please. Always vanilla.”',
-  'Dinga stops for every hot animal. “Oink!” say the piglets. Ding!',
-  '“Putt-putt!” says Old Bertha the tractor. “One cone, please!”',
-  'HONK! A big shiny food truck zooms by. “Move over, slowpoke!”',
-  'Dust everywhere. Dinga’s bell gives one small, sad ding.',
-  'Round the bend, the big shiny truck is stuck in a muddy ditch!',
-  'Dinga stops, of course. “Ding-a-ling! Do you need a hand?”',
-  'The cows push. The piglets push. Old Bertha pulls. Still stuck!',
-  '{name} sees the flat cardboard cone boxes. “Put them under the wheels!”',
-  'Push! Pull! POP! Out comes the truck. “Thank you. I’m sorry.”',
-  'Ice cream and hot chips for everyone! Ding-a-ling, {name}!',
+  'Ding-a-ling! Here comes Dinga, the little ice-cream truck! {name} rides along and rings the bell.',
+  'It’s a hot day. “Moo!” says Dorothy the cow. “Vanilla, please.” Ding-a-ling!',
+  'Dinga stops for everyone who is hot. “Oink!” say the three piglets. “Pink ice cream, please!” Ding-a-ling!',
+  '“Putt-putt!” says Bertha the old tractor. “I’m hot too! One cone, please!”',
+  'HONK! A big, shiny truck zooms by. “Move over! You’re too slow!”',
+  'The big truck kicks up dust all over them. Dinga is sad. Ding.',
+  'Dinga drives on. And there is the big truck, stuck in the mud! It went too fast! Its wheels spin, but it can’t get out.',
+  'The big truck was mean. But Dinga stops anyway. “Ding-a-ling! Do you need help?”',
+  'The cows push. The pigs push. Old Bertha pulls. But it’s still stuck! The mud is too slippery.',
+  '{name} sees the flat boxes that the cones came in. “Put them under the wheels! Then they won’t slip!”',
+  'Push! Pull! POP! Out comes the big truck! “Thank you,” it says. “I’m sorry I was mean.”',
+  'The big truck has hot chips to sell. So now everyone has ice cream AND chips! Ding-a-ling!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
