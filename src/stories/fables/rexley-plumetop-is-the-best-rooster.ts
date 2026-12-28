@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“The Top Perch is mine!” says Rexley. “Um… mine?” says Pennick.',
-  '{name} says, “Let’s have a contest. Stand on one leg!”',
-  'Pennick counts stars and wobbles. Flop! Rexley wins.',
-  'Rexley flaps up to the barn roof. “I’m the BEST!”',
-  'A big eagle swoops down. “Best? I collect best things!”',
-  'Pennick sits on the Top Perch. “It’s too quiet.”',
-  '“I miss his clinking,” says Pennick. “Let’s find him!”',
-  'Rexley is on the eagle’s shelf. “Help, Pennick!”',
-  '“He stays,” says the eagle. “He’s the best!” Uh-oh.',
-  '“I’m not the best,” says Rexley. “Just loud.” Home they go.',
-  '“The perch is yours,” says Rexley. “It fits two,” says Pennick.',
-  '“Goodnight, Rexley.” “Goodnight, Pennick.” “Goodnight, {name}.” Shh.',
+  'There are two roosters, Rexley and Pennick, but one best spot to sleep. “It’s mine!” says Rexley. “Um… mine?” says Pennick.',
+  '“Let’s have a contest,” says {name}. “You both stand on one leg. The one who doesn’t fall down gets the spot!”',
+  'Pennick looks up, and he counts the stars. Wobble, wobble… FLOP! He falls down. So Rexley wins.',
+  'Rexley flies up on the roof. “I’m the BEST rooster in the WORLD!” he yells. But everyone’s asleep!',
+  'A big eagle hears him. “Did you say BEST? I collect the best things!” Scoop! She takes Rexley away!',
+  'Now Pennick gets the best spot. But he can’t sleep. “It’s too big,” he says. “And it’s too quiet.”',
+  '“I miss Rexley,” he says. {name} holds up a light. “Then let’s go up to Crag Top!”',
+  'There he is! He’s up on the eagle’s shelf, next to the best rock and the best spoon. “Help, Pennick!”',
+  '“No, he has to stay,” says the eagle. “He’s the best rooster in the world. He said so!” Uh-oh.',
+  '“I’m not the best,” says Rexley. “I’m just loud!” “Oh,” says the eagle. So she flies them all home.',
+  '“You can have the best spot, Pennick,” says Rexley. “We can both fit,” says Pennick. He moves over.',
+  'So they sleep side by side. “Goodnight, Rexley.” “Goodnight, Pennick.” “Goodnight, {name}.” Shh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -38,7 +38,7 @@ const step3: PageTexts = [
   '“I have medals!” says Rexley. Clink, clink. “I have… a star book,” says Pennick. {name} says, “Contest! Stand on one leg!”',
   '“Easy,” says Rexley. Pennick counts stars. “One, two, three…” Wobble, wobble… FLOP. “Oh.” Rexley wins.',
   'Rexley flaps onto the barn roof. “I’M THE BEST ROOSTER IN THE WORLD!” “Shh!” says Pennick. “Everyone’s asleep!”',
-  'A huge shadow. An eagle in purple mittens swoops down. “Did somebody say BEST? I collect best things!” Scoop! “Hey!”',
+  'A huge shadow. An eagle in purple mittens swoops down from Crag Top. “Did somebody say BEST? I collect best things!” Scoop! “Hey!”',
   'Pennick climbs onto the Top Perch at last. He wiggles. He sighs. “It’s too big. And too quiet.”',
   '“I miss the clinking,” says Pennick. {name} holds up a lantern. “Then let’s go and find him.”',
   'High on Crag Top, Rexley sits on a shelf between the Best Pebble and the Best Teaspoon. “Pennick! Help!”',

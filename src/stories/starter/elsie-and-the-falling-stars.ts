@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Elsie doesn’t have much. She has some bread, a hat, a coat and a scarf. But she is very kind. Tonight, {name} and Lumi walk with her.',
   'They meet an old man. “I’m so hungry,” he says. So Elsie gives him all her bread.',
   'They meet a little boy. “My ears are so cold,” he says. So Elsie gives him her warm hat.',
-  'They meet a girl who has no coat. She is shivering. So Elsie gives her her own coat.',
+  'They meet a girl who has no coat. She is shivering. So Elsie takes off her own coat and gives it to the girl.',
   'They see a puppy out in the snow. It’s so cold! So Elsie wraps it up in her scarf.',
   'Now Elsie has nothing left. “Are you sad?” asks {name}. “No,” says Elsie. “I’m happy, because now they are warm.”',
   'They sit down in the cold meadow and look up. The stars are so bright tonight! It’s like they are looking at Elsie.',

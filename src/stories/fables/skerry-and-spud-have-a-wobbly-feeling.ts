@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Farmer Gordy never waits. Pudding first! {name} and the dogs watch.',
-  'Snow! Gordy’s tummy rumbles. A swap-sledge jingles up.',
-  'Gordy swaps the hens for a pie. Gobble! The dogs worry.',
-  'Gordy swaps the goats for a cake. Gobble! Wibbly-wee!',
-  'Gordy swaps the oxen for a trifle. The dogs gasp!',
-  '“If he swaps the oxen, we’re next!” Wibbly-wee, one, two, three.',
-  'Skerry and Spud pack little bags. Tiptoe, tiptoe…',
-  '{name} says, “Your song! Say it to someone kind!”',
-  '“Farmer Gordy,” says Skerry, “we’re worried we’re next.”',
-  'Gordy looks at the empty barn. “Oh no. I didn’t wait to think.”',
-  'Gordy shovels Mrs Kettlewell’s lane. Everyone comes home!',
-  'The snow stops. The hens, goats and oxen cheer!',
-  'A new pie! Gordy waits for it to cool. Then everyone shares.',
+  'Farmer Gordy never waits for anything. He ate all of his winter food in one week! {name} watches with the farm dogs, Skerry and Spud.',
+  'Then it snows and snows. Now Gordy can’t go out to get food. Rumble! Here comes Mrs Kettlewell. She has food on her sled.',
+  '“I’ll give you a pie for your hens,” she says. Gordy gives her the hens! Gobble! The dogs feel worried. They sing, “Wibbly-wee! One, two, three.”',
+  'The next day, he’s hungry again. So he gives her the goats for a cake. Gobble! The dogs feel more worried. “Wibbly-wee! One, two, three.”',
+  'The next day, he gives her the two oxen! They’re his big, strong helpers. All he gets is one dessert. Gobble!',
+  '“The oxen helped him so much, and he gave them away,” whispers Skerry. “We’re next!” They sing their song, but not the end.',
+  'The dogs are so scared that they pack their little bags. They walk to the door on their toes. Shh! Creak…',
+  '{name} sees them. “Wait! Your song has one more part. It says to tell someone kind!”',
+  'So the dogs tell him. “Farmer Gordy, you gave away the hens, the goats and the oxen. We’re worried that we’re next.”',
+  'Gordy stops eating. He looks at the barn. It’s empty! “Oh no,” he says. “I didn’t stop to think.”',
+  'He goes to Mrs Kettlewell. “I’ll clean the snow off your road all winter,” he says. “Can I please have them all back?” “Yes!”',
+  'Now they’re all home! The dogs help him dig the snow. The hens, the goats and the oxen are so happy.',
+  'Mrs Kettlewell brings them a hot pie. Gordy wants to eat it right now! This time he waits for it to cool. Then everyone gets some.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

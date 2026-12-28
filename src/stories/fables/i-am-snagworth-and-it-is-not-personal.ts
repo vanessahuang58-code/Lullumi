@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Snagworth, a bramble. I grab socks. Snag! It’s not personal.',
-  'This is Esmé, a bat. She writes her lists upside down.',
-  'This is Pelham, a seagull. He loves shiny brass. Hwonk!',
-  'I knitted fifteen coats with my thorns. I brought them all!',
-  'We packed one little boat. “One boat?” asked {name}. Pfft.',
-  'Wobble, wobble… GLUG! The boat tipped. We all got out.',
-  'The pennies, the brass and my coats sank. All gone.',
-  'Now Esmé hides all day. That’s why bats come out at night.',
-  'Pelham stares at the sea all day, looking for his brass.',
-  'And I grab every coat. Snag! Is it mine? No.',
-  'Snag! I got {name}’s sock. “What have you got now?” Berries!',
-  '{name} finds the squirrel. She isn’t cross. She wants berries!',
-  'New plan: three baskets, three paths. Never one boat.',
-  'Esmé pays the squirrel back. Pelham polishes a berry.',
-  'I still snag things. Snag! That one means hello, {name}.',
+  'I’m Snagworth. I’m a bush with thorns. I grab socks. Snag! I grab coats too. Do you want to know why?',
+  'It starts with my friend Esmé. She’s a bat. She writes everything upside down!',
+  'This is my friend Pelham. He’s a seagull. He loves shiny things. Hwonk!',
+  'We all wanted to go and sell things. Esmé had lots of pennies. Pelham had his shiny things. And I knitted fifteen coats!',
+  'We put it all in one little boat. “Just one boat?” asked {name} from the jetty. We didn’t listen.',
+  'Wobble, wobble… GLUG! It was too heavy. The boat tipped over! We all got out. We were safe, but so wet.',
+  'But the pennies went down in the sea. The shiny things did too. And so did my coats. They’re all gone!',
+  'Esmé borrowed the pennies from a squirrel. Now she can’t pay them back! So she hides all day.',
+  'Pelham looks at the sea all day long. He’s looking for his shiny things.',
+  'And I grab every coat that goes by. Snag! Is it mine? No. I just want to find my coats.',
+  'Snag! Now I got {name}’s sock. “You lost your coats,” says {name}. “But look what you have now!” I have berries!',
+  '{name} goes to see the squirrel. She isn’t mad at Esmé at all! She loves berries. “You can pay me with those!” she says.',
+  'So we have a new plan. We put my berries in three baskets. Never all in one boat again!',
+  'Esmé picks the berries at night. Pelham flies the baskets to the squirrel. Now we’ve paid her back!',
+  'I still grab things. Snag! I got your sock, {name}! That’s because I like you. It means hello!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

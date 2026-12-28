@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Celestine, the finest tutu on the Moon. I was made for a swan.',
-  'Prince Archibald wants a grand ballet. But there are no dancers. Only monkeys!',
-  'They put me on Cashew the monkey. Banana smell! Hmph.',
-  'When I am cross, I go stiff. Cashew twirls like a board.',
-  'Swan masks on. We practice for weeks. Cashew gets good.',
-  'Show night! {name} sits in the front row. Cousin Wimbly is bored.',
-  'Plié, twirl, bow. Perfect! The prince claps. I am so proud.',
-  'Wimbly throws nuts onto the stage. Plink! Plink! Plink!',
-  'The monkeys chase the nuts! Masks fly! I am upside down!',
-  'Everything goes quiet. Cashew freezes, a nut in one cheek.',
-  '{name} claps and laughs. “Best bit ever!” Everyone laughs too.',
-  'Now the monkeys dance like monkeys. I go soft and whirl!',
-  '“A monkey is still a monkey,” says the prince. “Hooray for that!”',
-  'Cashew yawns in a hammock. “Take you off?” “No,” I say.',
-  'I am the finest monkey tutu on the Moon. Goodnight, {name}.',
+  'I’m Celestine. I’m a tutu, a fluffy skirt for dancing. I live on the Moon. I was made for a swan to wear.',
+  'The prince wants to have a big dance show. But there are no swans here. There are no dancers. There are just monkeys!',
+  'So they put me on Cashew. She’s a MONKEY! She smells like bananas, and her tail sticks out. I don’t like this. Hmph!',
+  'When I’m mad, I get stiff, like a board. So when Cashew spins around in me, she can’t dance well at all.',
+  'The monkeys put on swan masks, so they look like swans. They dance every day for weeks. Cashew gets really good! I don’t tell her that.',
+  'Tonight is the show! {name} sits right in front. The prince’s little cousin Wimbly sits there too. He looks bored.',
+  'The monkeys come out in their masks. They spin, and they bow. It’s perfect! The prince claps. They really look like swans!',
+  'Then Wimbly gets out a bag of nuts. He’s so bored that he throws them on the stage! Plink! Plink! Plink!',
+  'Monkeys love nuts! They stop dancing, and run to get them. OOO-AAH! Their masks fall off! And I end up on Cashew’s head!',
+  'Now it’s very quiet. Everyone looks at the monkeys. Cashew stops, with a nut in her cheek. Oh no. Is the prince mad?',
+  '{name} claps and laughs. “That was the BEST part!” Then somebody else laughs. Soon everyone is laughing and clapping!',
+  'So now they dance like monkeys! They swing, and they jump, and they spin their tails. It’s so much fun that I’m not stiff anymore!',
+  '“You put a mask on a monkey, but it’s still a monkey,” says the prince. “Hooray for that! I love monkeys!”',
+  'The show is over. Cashew gets in bed. She’s so sleepy. “Do you want me to take you off, Celestine?” she asks. “No,” I say softly.',
+  'I wasn’t made for a swan. I’m the best monkey tutu on the Moon! Goodnight, Cashew. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

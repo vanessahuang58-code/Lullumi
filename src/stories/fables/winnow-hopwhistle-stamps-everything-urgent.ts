@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dear Foxes, the eagles took our rock! Help! URGENT!” Love, Winnow the hare.',
-  '{name} the postie scoots the letter to the Fox Sisters. Knock, knock!',
-  '“Dear Winnow, we would help, if we didn’t know you both.”',
-  '“WHAT does that mean?” Winnow stamps everything. URGENT! URGENT!',
-  '“Hares are small. Eagles are big. Count the cost first!”',
-  '“Dear Eagles, give back our rock! URGENT!” Love, Winnow.',
-  'Up the cliff goes {name}. The eagle writes back: “NO.”',
-  'Now Winnow counts: no picnics, cross ears, a grumpy summer.',
-  '{name} turns the eagle’s letter over. More words on the back!',
-  '“Dear Eagles, we picnic in the afternoons. Share?” No stamp!',
-  'A new sign: Mornings for eagles. Afternoons for hares!',
-  'Winnow’s new stamp says LOVELY. The eagle writes: “THANK YOU.”',
+  '“Dear Foxes, the eagles took our big rock! Please help us get it back. URGENT!” (That means hurry!) “From Winnow the hare.”',
+  '{name} takes the letter to the two foxes. Winnow put her URGENT stamp on it eleven times!',
+  '“Dear Winnow, we’d help you, but we know you, and we know the eagles too. From the foxes.”',
+  '“What does that MEAN?” asks Winnow. She’s so mad that she stamps everything. She even stamps a carrot! URGENT! URGENT!',
+  '“It means that hares are small, and eagles are big. If you fight with them, what will you lose? Think about it first!”',
+  'But Winnow doesn’t think. She writes, “Dear Eagles, give back our rock! URGENT!” She asks {name} to take it up to them.',
+  '{name} takes it all the way up to the eagles’ nest. They write back just one big word: “NO.”',
+  'Now Winnow thinks about it. “If we fight, we can’t have picnics. We’ll all be mad all summer. Oh. That’s a lot to lose.”',
+  '{name} turns the eagles’ letter over. There’s more on the back! “WE JUST SIT ON THE ROCK IN THE MORNING.”',
+  '“Dear Eagles, we just have picnics after lunch. So we can share the rock!” And this time, she doesn’t use her stamp.',
+  'They put a sign on the rock. The eagles can have it in the morning. The hares can have it after lunch!',
+  'Now Winnow has a new stamp. It says LOVELY! And the eagles write her a new letter: “THANK YOU.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

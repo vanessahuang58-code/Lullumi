@@ -21,27 +21,27 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Petronella the lioness. I need QUIET to sleep. Shhh, {name}.',
-  'I build my Pillow Palace. Seven pillows. Three blankets. Perfect.',
-  'The crickets chirp. STOMP! “QUIET!” I do not look down.',
-  'The mice hum. STOMP! “QUIET!” I do not look down.',
-  'The hedgehog snores. STOMP! “QUIET!” At last, it is quiet.',
-  'Then Bodkin the bull sleepwalks by. CRUNCH! Right through my palace!',
-  'My palace is flat! And Bodkin did not even notice!',
-  'I roar my biggest roar. Tuskington the boar comes with his lantern.',
-  '“Someone squashed my palace!” I cry. Tuskington says, “Three other homes got squashed too.”',
-  '{name} points at my slipper. A pebble. A daisy. A leaf.',
-  'Oh. I squashed their homes, just like Bodkin. Now I know how it feels.',
-  'I say sorry to the crickets, the mice and the hedgehog. I fix their homes.',
-  'Then they all help fix my palace. Bodkin helps too.',
-  'Chirp. Hum. Snore. It sounds like a lullaby now.',
-  'Goodnight, Bodkin. Goodnight, {name}. I look where I step now. Shhh.',
+  'I’m Petronella. I’m a lion. It has to be QUIET when I sleep! You can stay here, {name}. But you have to whisper. Shh!',
+  'I make a Pillow Palace. That’s a fancy house made of pillows! I have seven pillows and three blankets. The top pillow has a pretty tassel. It’s perfect.',
+  'Chirp, chirp! It’s the crickets. Too loud! STOMP, STOMP! “QUIET!” I don’t look down when I walk.',
+  'Hum, hum! Now it’s the mice. STOMP, STOMP! “QUIET!” I don’t look down. Why should I?',
+  'Snore! Now it’s the hedgehog. STOMP, STOMP! “QUIET!” There! Now it’s nice and quiet.',
+  'But who’s this? It’s Bodkin the bull. He’s asleep, and he’s walking! CRUNCH! He walks right on my Pillow Palace!',
+  'Now it’s all flat! And Bodkin just keeps on walking. He didn’t even look! How could he not see it?',
+  'I’m so mad that I ROAR! Tuskington comes running. He’s a pig who helps people find things. He has a lantern.',
+  '“Someone stepped on my palace!” I tell him. “That’s funny,” he says. “Three other homes got stepped on tonight too.”',
+  '{name} points at my slipper. Some things are stuck to it. There’s a stone, a flower and a leaf. Hmm. How did they get there?',
+  'Oh no! Those are bits of their homes! When I went STOMP, I stepped on them. I did just what Bodkin did to me!',
+  'So I go and say I’m sorry. I say it to the crickets, the mice and the hedgehog. Then I fix their homes.',
+  'They all come and help me fix my palace too! Bodkin wakes up. “I’m sorry,” he says, and he helps us.',
+  'Chirp, chirp. Hum, hum. Snore. I don’t mind it now! It sounds like a bedtime song.',
+  'Goodnight, crickets. Goodnight, mice. Goodnight, Bodkin. Goodnight, {name}. Now I look down when I walk. Shh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'I am Petronella Roarington, a lioness, and I need my sleep. Real, QUIET sleep. You may stay, {name}, but whisper.',
-  'Tonight I build my Pillow Palace. Seven pillows. Three blankets. One golden tassel. It is perfect, just like me.',
+  'Tonight I build my Pillow Palace, a fancy house of pillows. Seven pillows. Three blankets. One golden tassel. It is perfect, just like me.',
   'But the crickets are chirping. STOMP, STOMP, STOMP. “QUIET!” I roar. I do not look down. Why would I?',
   'Then the mice start humming. STOMP, STOMP. “QUIET!” I do not look down. The ground is very far away.',
   'Then the hedgehog starts snoring. STOMP. “QUIET!” At last, everything is quiet. I swish back to my palace.',
@@ -52,7 +52,7 @@ const step3: PageTexts = [
   '{name} points at my fluffy slipper. Stuck to it are a tiny pebble, a daisy and a crunchy leaf. Hmm.',
   'Oh. Oh no. A pebble house, a daisy tent, a leaf bed. I squashed them all. “Now you know how they feel,” says Tuskington.',
   'Saying sorry is hard for a lioness. It is a small word, but very heavy. I say it three times anyway, and I fix everything.',
-  'Then the crickets, the mice and the hedgehog help fix MY palace. Bodkin wakes up, says sorry, and lends me his teddy.',
+  'Then the crickets, the mice and the hedgehog help fix MY palace. Bodkin wakes up, says sorry, and lends me his teddy for the night.',
   'Chirp, chirp. Hum, hum. Snore. Funny. Now it all sounds like a lullaby.',
   'Goodnight, crickets. Goodnight, Bodkin. Goodnight, {name}. I am Petronella Roarington, and now I look where I step. Mostly. Shhh.',
 ];

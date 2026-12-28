@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hedda the country mouse sings as she sweeps. Clap, clap, {name}!',
-  'Quintley the town mouse arrives. He checks his watch. “Chop-chop!”',
-  'Peas and barley! “Who’s hungry?” sings Hedda. “WE ARE!” Stomp, stomp!',
-  '“Peas? So plain!” says Quintley. “Come to town for real food.”',
-  'They ride the moon tram to Glitterby. Ding-ding! Bright lights!',
-  'The hotel kitchen has cream puffs, cheese and jelly. Clap, clap!',
-  'Then WHIRR! CLANK! The Big Buffer is coming. FREEZE, everybody!',
-  'The huge machine polishes past. Nobody moves. Not one whisker.',
-  'Back to the puffs! Then RATTLE-DING! A trolley! FREEZE!',
-  'Hedda freezes with a spoon. Quintley freezes with his mouth open.',
-  '{name} asks, “Quintley, when did you last finish your lunch?” “Never.”',
-  'WHIRR! FREEZE again! “I want peas in peace,” whispers Hedda.',
-  'Home at the hedge, Quintley eats a whole lunch. Slowly. Mmm!',
-  'He hangs his watch on a daisy. “Who’s hungry?” “WE ARE!”',
-  'Now they play Freeze just for fun. Wiggle, wiggle… FREEZE! Ha!',
-  'Clap, clap, nibble and munch. Peace is the best bit of lunch, {name}!',
+  'This is Hedda. She’s a mouse who lives on a farm. She sings when she works. “Sweep, sweep, wiggle your feet!” Wiggle, {name}!',
+  'Ding-ding! Here comes her friend Quintley. He’s a mouse from the city. He looks at his watch. “Hurry, hurry!”',
+  'Hedda makes lunch. There are peas! “Who’s hungry?” she sings. Shout it with me! “WE ARE!” Stomp, stomp!',
+  'Quintley tries one pea. “Peas are so plain!” he says. “Come to the city. I’ll show you good food.”',
+  'So they ride the moon tram to the city. It’s like a little train in the sky. Ding-ding! Look at the bright lights!',
+  'They go to a kitchen in a big hotel. There are cream puffs, cheese and jelly! Clap, clap!',
+  'Then WHIRR! CLANK! Here comes a big machine that cleans the floor. It can’t see little mice! FREEZE, everybody!',
+  'The big machine goes right by them. Nobody moves. Shh! Don’t even wiggle your nose.',
+  'Now they can eat! But RATTLE-DING! Someone pushes a cart into the kitchen. FREEZE again!',
+  'Hedda freezes with a spoon in her hand. Quintley freezes with his mouth open!',
+  '“Quintley, do you ever get to finish your lunch here?” asks {name}. “No,” says Quintley. “Never.”',
+  'WHIRR! Here it comes again! FREEZE! “I want to eat my peas in peace,” whispers Hedda. “Let’s go home.”',
+  'Back at the farm, Quintley sits down. He eats a whole lunch, nice and slow. “Oh! Peas are so good!”',
+  'He doesn’t need to hurry now. He hangs his watch on a flower. “Who’s hungry?” sings Hedda. “WE ARE!”',
+  'Now they play Freeze just for fun. Wiggle, wiggle… FREEZE! Ha ha! They all fall over.',
+  'Clap, clap, nibble and munch! It’s nice to have a quiet lunch. Sing it with us, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

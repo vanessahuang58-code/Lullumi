@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Look, {name}! This is Lady Persimmon the leopard. She LOVES her spots.',
-  'Every morning she counts all 101 spots. She is always late.',
-  'Rule: leopards must NEVER, EVER get jam on their spots.',
-  'This is Rowan the fox. His waistcoat has eleven pockets!',
-  '“My coat has 101 spots!” “My head has 101 ideas!”',
-  'Oh no! Only 100 spots today! Rowan sticks on a button.',
-  'At the fair, everyone claps for her spots. Ideas? Yawn.',
-  'CRASH! The giant jam pot tips. Here comes the jam!',
-  'Lady Persimmon freezes. “My spots!” Spots can’t stop jam.',
-  '{name} spots a long row of empty pie dishes.',
-  'Rowan tips a bench into a slide. Jam slides into the dishes!',
-  'Fifty jam pies! But PLOP! One blob lands on her nose.',
-  'A ladybird lands on her back. Spot 101 was a ladybird!',
-  '“Your ideas beat my spots,” she says. Jam pies for all!',
+  'Look, {name}! This is Lady Persimmon. She’s a leopard, a big cat with spots. And she LOVES her spots!',
+  'She has 101 spots. She counts them all every morning. It takes so long that she’s always late!',
+  'Here’s a rule for leopards. They must NEVER, EVER get jam on their spots! Not one drop!',
+  'This is Rowan. He’s a fox. He has no spots. But his vest has eleven pockets, full of things that help!',
+  'Today there’s a fair. Who’s the best animal? “I have 101 spots!” says Persimmon. “I have 101 ideas!” says Rowan.',
+  'But today she counts only 100 spots! One is gone! “I can help,” says Rowan. He sticks a black button on her.',
+  'At the fair, everyone claps for her spots. Then Rowan shows them his ideas. The judge just yawns. Poor Rowan!',
+  'CRASH! A giant pot of jam falls over! A river of jam runs down the hill. It’s coming right at them!',
+  '“Oh no! My spots!” says Persimmon. She stands very still. Spots are pretty. But they can’t stop jam!',
+  '{name} sees lots of empty pie dishes, all in a row. “Rowan, look! We can catch the jam in those!”',
+  'Rowan has an idea! He tips a bench to make a slide. The jam goes down it, and into the dishes. Glug, glug!',
+  'They stopped the jam! And now they have fifty jam pies. But PLOP! One drop lands on her nose. Oh dear!',
+  'Then a ladybug lands on her back. That’s where her spot was! “Your last spot was a ladybug!” laughs {name}. Persimmon laughs too.',
+  '“My spots are pretty,” she says. “But your ideas saved us, Rowan!” Now they all eat jam pie. She has some too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
