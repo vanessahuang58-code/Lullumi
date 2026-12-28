@@ -797,12 +797,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'owl-who-read-bedtime-stories',
-    title: 'The Owl Who Always Skipped Page Nine',
+    title: 'The Owl Who Read Bedtime Stories',
     mood: 'bedtime',
     genre: 'sleepy',
     blurb:
-      'Every night, Grandma Hoo reads the same red book, and every night, she skips a page. She says it’s stuck. It isn’t. It’s held shut with three clothespins, and somebody on page nine has been waiting sixty years to say his only line.',
-    pages: 16,
+      'Every night Grandma Hoo the owl reads bedtime stories to the forest babies, but tonight she can’t find her reading glasses anywhere. You, Lumi and Dream go on a quiet, moonlit search.',
+    pages: 12,
     load: () => import('./starter/owl-who-read-bedtime-stories'),
   },
   {
@@ -907,12 +907,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'rainbow-who-lost-her-colors',
-    title: 'The Rainbow Called In Sick',
+    title: 'The Rainbow Who Lost Her Colors',
     mood: 'daytime',
     genre: 'magic',
     blurb:
-      'Rainbow has a cold, and there’s a rainbow due at four o’clock. {name} has to find somebody to do the job, and fast. The zebra has the wrong stripes. The traffic light only does three. The flamingo has brought her own spotlight.',
-    pages: 16,
+      'After the storm, the rainbow comes out all grey. The wind shook her colors off, and they’ve splashed all over the land. So you grab buckets and giant paintbrushes and set off to scoop them up.',
+    pages: 12,
     load: () => import('./starter/rainbow-who-lost-her-colors'),
   },
   {
@@ -1057,12 +1057,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'little-kangaroos-first-day',
-    title: 'Mum’s First Day',
+    title: 'The Little Kangaroo’s First Day',
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'Kip the little kangaroo loves his first day at Bush School. It’s his mum who can’t manage. There’s a new bush in the classroom, and it’s crying. There’s a new boy called Kevin, and he’s six feet tall.',
-    pages: 16,
+      'It’s Kip the joey’s very first day at Bush School, and his tummy is full of butterflies. At the gate, he dives straight back into Mum’s pouch. “I don’t want to go!”',
+    pages: 12,
     load: () => import('./starter/little-kangaroos-first-day'),
   },
   {
@@ -1077,12 +1077,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'elephant-who-forgot-to-say-sorry',
-    title: 'The Sorry That Wouldn’t Stay Under the Rug',
+    title: 'The Elephant Who Forgot to Say Sorry',
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'Ellie the elephant sits on her friend’s best hat, and hides it. But the sorry she didn’t say follows her home. On Monday, it’s the size of a pebble. By Thursday, it’s as big as a wardrobe, and it wants supper.',
-    pages: 16,
+      'Ellie the elephant can remember everything. But racing to the water hole, she squishes Monkey’s sandcastle and soaks Zebra, and runs off giggling. Later, nobody wants to play with her.',
+    pages: 12,
     load: () => import('./starter/elephant-who-forgot-to-say-sorry'),
   },
   {
@@ -1147,12 +1147,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'reindeer-afraid-of-heights',
-    title: 'The Reindeer Who Took the Bus',
+    title: 'The Reindeer Who Was Afraid of Heights',
     mood: 'daytime',
     genre: 'seasons',
     blurb:
-      'For Christmas. Juniper the reindeer won’t fly, thank you. She takes the Number 12. Then a thick fog lands every sleigh on Christmas Eve, and Santa has to stand at a bus stop, with nine million presents and no change.',
-    pages: 16,
+      'For Christmas. At the snowy North Pole, the young reindeer are learning to fly for Christmas Eve. But every time little Juniper looks down, her legs go wobbly. She’s scared of heights.',
+    pages: 12,
     load: () => import('./starter/reindeer-afraid-of-heights'),
   },
   {
@@ -1177,12 +1177,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'earth-day-garden',
-    title: 'The Dandelion Goes to Court',
+    title: 'The Earth Day Garden',
     mood: 'daytime',
     genre: 'seasons',
     blurb:
-      'For Earth Day. Mr. Prout has a perfect lawn, and a dandelion right in the middle of it. He wants it gone. The dandelion wants a lawyer. {name} takes the case, and the first witness is a bee.',
-    pages: 16,
+      'For Earth Day. The empty lot on the corner is grey, dusty and full of litter, and a lonely bee can’t find a single flower. Then you spot one tiny dandelion growing in a crack.',
+    pages: 12,
     load: () => import('./starter/earth-day-garden'),
   },
   {
@@ -5044,6 +5044,16 @@ export const library: readonly LibraryEntry[] = [
       'On a grey day, Lumi and the friends all say “I’m fine,” but nobody is. Then Opal the unicorn trots down a rainbow, because he can feel that the meadow’s energy is low, and helps everyone say what is really wrong.',
     pages: 16,
     load: () => import('./starter/opal-and-the-grey-day'),
+  },
+  {
+    id: 'passport-with-no-stamps',
+    title: 'The Passport With No Stamps',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'A brand-new passport is stuck in a drawer with a roll of tape, and all it wants is one stamp. Then {name} takes it on a trip, and the first border goes beep.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/passport-with-no-stamps'),
   },
   {
     id: 'how-lumis-tail-learned-to-glow',
