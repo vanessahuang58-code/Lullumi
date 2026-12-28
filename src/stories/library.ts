@@ -5036,6 +5036,46 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'merlin-is-not-lost',
+    title: 'Merlin Is Not Lost',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Merlin the eagle knows all the ways to Blueberry Hill. So why do he and {name} keep passing the same duck? This time, {name} teaches the wisest bird in the woods the three hardest words he has ever had to say.',
+    pages: 16,
+    load: () => import('./starter/merlin-is-not-lost'),
+  },
+  {
+    id: 'nova-does-not-fall',
+    title: 'Nova Does Not Fall',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Nova the cat always lands on her feet, so every time she tumbles on the ice, she says it was a trick. Only {name} sees that she isn’t having any fun, and teaches her the best trick of all: getting up.',
+    pages: 16,
+    load: () => import('./starter/nova-does-not-fall'),
+  },
+  {
+    id: 'rascal-never-loses',
+    title: 'Rascal Never Loses',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Rascal the raccoon has built a board game out of buttons and junk, and he never loses, because each time he’s behind he makes up a new rule. But {name} stays beside him and teaches him how to lose: puff, shake, again.',
+    pages: 16,
+    load: () => import('./starter/rascal-never-loses'),
+  },
+  {
+    id: 'stretch-is-not-a-tree',
+    title: 'Stretch Is Not a Tree',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'It’s Picture Day, and there is a new tree by the school gate. It has ears, and it’s wearing a bow tie. Soon {name} finds out why Stretch the giraffe would rather be a tree, and has an idea that gets his whole face into the picture.',
+    pages: 16,
+    load: () => import('./starter/stretch-is-not-a-tree'),
+  },
+  {
     id: 'passport-with-no-stamps',
     title: 'The Passport With No Stamps',
     mood: 'daytime',
