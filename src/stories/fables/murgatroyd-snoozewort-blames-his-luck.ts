@@ -163,7 +163,7 @@ export default {
           line: '{name} tickles the wombat’s nose with a long grass. A-A-ACHOO!',
         },
         {
-          icon: '🎤',
+          icon: '👏',
           label: 'Clap very loudly',
           line: '{name} stands back and claps very loudly. CLAP! CLAP! CLAP!',
         },

@@ -5526,7 +5526,7 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'bartrum-hushmane-must-never-hear-a-rooster',
-    title: 'Bartrum Hushmane Must NEVER Hear a Rooster (Hmm-hmm-HMMM)',
+    title: 'Bartrum Hushmane Must NEVER Hear a Rooster',
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
@@ -8580,7 +8580,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Sing, stomp and freeze along with {name} until the frogs remember what they had all along.',
+      'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Croak, stomp and freeze along with {name} until the frogs remember what they had all along.',
     pages: 16,
     load: () => import('./fables/sir-gulpwell-wants-a-king'),
   },

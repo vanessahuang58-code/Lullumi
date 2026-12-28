@@ -134,7 +134,7 @@ const step6: PageTexts = [
 
 export default {
   id: 'bartrum-hushmane-must-never-hear-a-rooster',
-  title: 'Bartrum Hushmane Must NEVER Hear a Rooster (Hmm-hmm-HMMM)',
+  title: 'Bartrum Hushmane Must NEVER Hear a Rooster',
   mood: 'daytime',
   genre: 'fablesYourself',
   voice: 'silly-rules',

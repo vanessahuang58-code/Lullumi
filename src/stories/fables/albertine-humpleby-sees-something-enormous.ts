@@ -50,7 +50,7 @@ const step3: PageTexts = [
   'They found the starfish’s rock pool and tucked it in, by a seaweed door. It wiggled and yawned.',
   'Albertine wrote a true postcard: “Today I met a bucket. It was the best.” Whelkins took out his worry list and crossed out “sea serpent.”',
   'Then a round gold light rose far away. They waited and watched. Up it climbed. It was the moon.',
-  'Back to the beach hut they strolled, saying soft: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back to the beach hut they strolled, saying softly: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards. Goodnight, Whelkins, with your shorter list. Goodnight, starfish. Goodnight, {name}.',
 ];
 
