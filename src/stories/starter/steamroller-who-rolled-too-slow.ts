@@ -51,7 +51,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'The road crew is building a path to the new playground in Puddingstone Park. Vroom! goes Revvy the dump truck. Whirr! goes Spinner the cement mixer. And way behind… rumble… goes Myrtle.',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just hums her little road song: “Rumble, rumble, smooth.” She has never hurried in her life.',
+  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just mumbles her little road rhyme: “Rumble, rumble, smooth.” She has never hurried in her life.',
   'And Myrtle stops for every snail. Every single one. Today there’s one right in the road. His name is Gilbert, and he’s going nowhere fast. Myrtle waits, and waits, and waits.',
   '“I can do forty miles an hour!” says Revvy, who tells everyone this. He dumps the gravel quick as a wink. Spinner pours the concrete, spin, spin, splat! “Done already!”',
   '{name} tries the new path on a little red scooter. Bump! Clatter! Wobble, wobble! “It’s too bumpy!” says {name}, hopping off just in time. “Little scooters will tip right over.”',
@@ -67,7 +67,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'The road crew is building a path to the new playground in Puddingstone Park. Vroom! goes Revvy the dump truck. Whirr! goes Spinner the cement mixer. And way, way behind them… rumble… goes Myrtle.',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just hums her little road song, the one she always hums: “Rumble, rumble, smooth.” She has never hurried in her whole life.',
+  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just mumbles her little road rhyme, the one she always mumbles: “Rumble, rumble, smooth.” She has never hurried in her whole life.',
   'And Myrtle stops for every snail. Every single one. Today there’s one right in the middle of the road. His name is Gilbert, and he is going nowhere fast. Myrtle waits, and waits, and waits.',
   '“I can do forty miles an hour!” says Revvy, who tells everyone this, every day. He dumps the gravel quick as a wink. Spinner pours the concrete, spin, spin, splat! “Done already! Easy-peasy!”',
   '{name} tries the new path on a little red scooter. Bump! Clatter! Wobble, wobble! “It’s much too bumpy!” says {name}, hopping off just in time. “The little scooters will tip right over.”',
@@ -83,7 +83,7 @@ const step5: PageTexts = [
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
   'The road crew is building a brand-new path to the brand-new playground in Puddingstone Park. Vroom! goes Revvy the dump truck. Whirr! goes Spinner the cement mixer. And way, way, way behind them… rumble… goes Myrtle.',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just hums her little road song, the one she always hums: “Rumble, rumble, smooth.” Myrtle has never hurried in her whole long life, and she doesn’t plan to start.',
+  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just mumbles her little road rhyme, the one she always mumbles: “Rumble, rumble, smooth.” Myrtle has never hurried in her whole long life, and she doesn’t plan to start.',
   'And Myrtle stops for every snail. Every single one. Today there’s one right in the middle of the road. His name is Gilbert, and he is going nowhere fast, but he is going there very bravely. Myrtle waits, and waits, and waits.',
   '“I can do forty miles an hour!” says Revvy, who tells everyone this, every single day, even the pigeons. He dumps the gravel quick as a wink. Spinner pours the concrete, spin, spin, splat! “Done already! Easy-peasy!”',
   '{name} tries out the new path on a little red scooter. Bump! Clatter! Wobble, wobble, wobble! “It’s much too bumpy!” says {name}, hopping off just in time. “The little scooters will tip right over.”',

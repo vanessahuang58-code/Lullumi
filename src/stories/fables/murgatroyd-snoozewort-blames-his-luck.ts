@@ -155,7 +155,7 @@ export default {
     },
     {
       afterPage: 7,
-      ask: 'Quick! How should {name} wake Murgatroyd: tickle his nose with grass, or sing very loudly?',
+      ask: 'Quick! How should {name} wake Murgatroyd: tickle his nose with grass, or clap very loudly?',
       options: [
         {
           icon: '🌾',
@@ -163,9 +163,9 @@ export default {
           line: '{name} tickles the wombat’s nose with a long grass. A-A-ACHOO!',
         },
         {
-          icon: '🎤',
-          label: 'Sing very loudly',
-          line: '{name} sings very loudly, right in the wombat’s ear. LA-LA-LAAA!',
+          icon: '👏',
+          label: 'Clap very loudly',
+          line: '{name} stands back and claps very loudly. CLAP! CLAP! CLAP!',
         },
       ],
     },

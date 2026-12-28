@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Cora doesn’t want a dirty shell. But then she looks at Lolly. Lolly is cold and scared. “Come in,” says Cora.',
   'They all hide under the shell. It’s very full in there, but it’s warm. Lolly giggles. Cora laughs too.',
   'In the morning, the storm is over. Now there are little footprints all over Cora’s shell! But Cora doesn’t mind.',
-  '“Shine, shine, ours!” sings Cora. Now she shares her shell with her friends. Hush-a, says the sea.',
+  '“Shine, shine, ours!” says Cora. Now she shares her shell with her friends. Hush-a, says the sea.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -61,7 +61,7 @@ const step4: PageTexts = [
   'Cora thinks of smudges and sandy feet and fingerprints. Then she looks at little Lolly, shivering in the wind. Something in her softens. “Come in,” she says.',
   'The storm rumbles over all night. Under the shell, it is crowded and warm. Tib’s cap clinks. Lolly giggles. They tell stories, and Cora laughs harder than she ever has.',
   'In the morning, the sky is washed clean. Cora’s shell is covered in tiny footprints and smudges. She reaches for the seafoam to polish them away, and then she stops.',
-  'Now Cora says, “Good morning, gorgeous,” to everyone on the beach, one by one. “Shine, shine, ours,” she sings. And the sea says, softly, hush-a, hush-a.',
+  'Now Cora says, “Good morning, gorgeous,” to everyone on the beach, one by one. “Shine, shine, ours,” she says. And the sea says, softly, hush-a, hush-a.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -77,7 +77,7 @@ const step5: PageTexts = [
   'Cora thinks of smudges and sandy feet and tiny claws. Then she looks at little Lolly, shivering in the wind with no shell at all. Something in her softens, like sand when the tide comes in. “Come in,” she says.',
   'The storm rumbles over all night long. Under the shell, it is crowded and warm. Tib’s cap clinks. Lolly giggles. They tell stories of faraway rock pools, and Cora laughs harder than she ever has.',
   'In the morning, the sky is washed clean and pink. Cora’s shell is covered in tiny footprints and smudges and one small sandy heart. She reaches for the seafoam to polish them away, and then she stops.',
-  'Now Cora says, “Good morning, gorgeous,” to everyone on the beach, one by one, and Lolly lives in {name}’s old seashell. “Shine, shine, ours,” sings Cora. And the sea says, softly, hush-a, hush-a.',
+  'Now Cora says, “Good morning, gorgeous,” to everyone on the beach, one by one, and Lolly lives in {name}’s old seashell. “Shine, shine, ours,” says Cora. And the sea says, softly, hush-a, hush-a.',
 ];
 
 /** Ages 8-9 challenging. */
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'Cora thinks of smudges and sandy feet and tiny, scratchy claws. Then she looks at little Lolly, shivering in the wind with no shell at all. Something in her softens, the way sand softens when the tide comes in. “Come in,” she says.',
   'The storm rumbles over all night long. Under the shell, it is crowded and warm and smells of seaweed. Tib’s cap clinks. Lolly giggles. They tell stories of faraway rock pools, and Cora laughs harder than she ever has in her life.',
   'In the morning, the sky is washed clean and pink. Cora’s shell is covered in tiny footprints and smudges and one small, sandy heart that Lolly drew. Cora reaches for the seafoam to polish them away, and then she stops.',
-  'Now Cora says, “Good morning, gorgeous,” to everyone on the beach, one by one, and Lolly lives in a pearly shell that {name} found. “Shine, shine, ours,” sings Cora. It turns out that warm is even better than shiny. Hush-a, hush-a, says the sea.',
+  'Now Cora says, “Good morning, gorgeous,” to everyone on the beach, one by one, and Lolly lives in a pearly shell that {name} found. “Shine, shine, ours,” says Cora. It turns out that warm is even better than shiny. Hush-a, hush-a, says the sea.',
 ];
 
 export default {

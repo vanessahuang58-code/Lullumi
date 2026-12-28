@@ -174,7 +174,7 @@ export default {
   choices: [
     {
       afterPage: 10,
-      ask: 'Ozzie needs to look like a bird, fast! How should {name} help: flap like wings or sing tweet-tweet?',
+      ask: 'Ozzie needs to look like a bird, fast! How should {name} help: flap like wings or go tweet-tweet?',
       options: [
         {
           icon: '🪽',
@@ -183,8 +183,8 @@ export default {
         },
         {
           icon: '🐦',
-          label: 'Sing tweet-tweet',
-          line: '{name} sings, “Tweet-tweet!” Ozzie tweets along, very loudly.',
+          label: 'Go tweet-tweet',
+          line: '{name} calls, “Tweet-tweet!” Ozzie tweets along, very loudly.',
         },
       ],
     },
