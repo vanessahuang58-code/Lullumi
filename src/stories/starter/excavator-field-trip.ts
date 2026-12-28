@@ -38,8 +38,8 @@ const step2: PageTexts = [
   'It’s lunchtime! {name} meets the builders. One builder makes things from wood. One puts in the pipes for water. One puts in the wires for lights. They all work together!',
   'This is Pepita. She mixes concrete. It’s like thick mud that dries as hard as a rock! She keeps spinning, so it stays soft.',
   'Now {name} gets to push the big green button! Glooop! Out comes all the gray concrete!',
-  'Marisol puts down some sticky stuff to hold the bricks. Then {name} puts down the very first brick! Tap, tap.',
-  '{name} wants to put the next brick right on top. “Not there,” says Marisol. “Put it on top of the crack. Then the bricks hold on to each other. The wall is strong!”',
+  'Marisol puts down some sticky stuff to hold the bricks. Then {name} puts down the very first brick! Tap, tap. Soon there’s a long row of them.',
+  'Now for the next row! {name} wants to put a brick right on top of another one. “Not there,” says Marisol. “Put it over the crack between two bricks. Then the bricks hold on to each other. The wall is strong!”',
   '“What comes next?” asks {name}. “First the walls,” says Marisol. “Then the windows. Then the roof, to keep out the rain. And at the very end, lots and lots of shelves!”',
   '“This will be a new library!” says Marisol. “But where’s my pencil?” {name} laughs. It’s behind her ear!',
 ];

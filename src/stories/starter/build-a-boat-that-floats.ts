@@ -25,7 +25,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Tweeeet! Grandma Bev blows her whistle. She loves games! “{name}, here’s a challenge! Can you make a boat that holds twenty pennies?”',
   'They each get one piece of shiny foil to make a boat. The sink is full of water. Ready, set, go!',
-  'First, they do a test. What will float? They drop in a big apple. It floats! They drop in a tiny grape. It sinks! So little things can sink, and big things can float.',
+  'First, they do a test. What will float? They drop in a big apple. It floats! They drop in a tiny grape. It sinks! So it isn’t about being big or little. It’s about something else. But what?',
   '{name} squishes the foil into a tight little ball. Plop! It goes right to the bottom.',
   '“Big ships are made of metal,” says {name}. “They’re very heavy. But they float! Why?”',
   '“They’re wide, and they have sides!” So {name} makes the foil flat, and bends the sides up. Now it floats!',

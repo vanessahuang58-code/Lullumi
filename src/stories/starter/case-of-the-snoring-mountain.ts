@@ -189,7 +189,7 @@ export default {
     },
     {
       afterPage: 11,
-      ask: 'Where should {name} and Otto watch from: the wooden path, or the grassy hill?',
+      ask: 'Where should {name} and Otto watch from: down on the wooden path, or up the wooden steps?',
       options: [
         {
           icon: '🪵',
@@ -198,8 +198,8 @@ export default {
         },
         {
           icon: '⛰️',
-          label: 'Grassy hill',
-          line: '{name} and Otto hurry up the grassy hill and wait.',
+          label: 'Wooden steps',
+          line: '{name} and Otto climb up the wooden steps and wait.',
         },
       ],
     },

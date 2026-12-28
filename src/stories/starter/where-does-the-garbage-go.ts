@@ -12,7 +12,7 @@ const step1: PageTexts = [
   'Bottles into coats!',
   'Old can? New can!',
   'Glass gets hot. Glow!',
-  'The rest stays here.',
+  'Stop three! This stays.',
   'Stop four! Peels!',
   'Worms munch. Warm!',
   'Worm poop! Really? Really!',
