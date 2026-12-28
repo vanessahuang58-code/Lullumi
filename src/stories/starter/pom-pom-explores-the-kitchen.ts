@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Boing! Pom-Pom bounces into {name}’s kitchen. Ooooh? What’s all this?',
-  'Pom-Pom opens the fridge. Brrr! The fridge grumbles, “Mmmph. Door!”',
-  'POP! The toaster jumps. Pom-Pom jumps higher. Eek!',
-  'Whirr, whirr! The mixer spins. Pom-Pom spins too. Wheee!',
-  'Then a big paper bag. Sniff, sniff. It tickles Pom-Pom’s nose…',
-  'Ah… ah… AH-CHOO! POOF! Flour everywhere! Everything is white!',
-  'The kettle is shocked. Fweeeee! The fridge shuts its eyes.',
-  '{name} walks in. A white kitchen. A white Pom-Pom. Uh-oh.',
-  'Swish, swish! Boing, boing! A clean-up dance begins!',
-  'Sweep and spin! Wipe and wiggle! The mixer hums the beat.',
-  'Ta-da! The kitchen is clean. Even the fridge smiles a little.',
-  'But one speck is left on Pom-Pom’s nose. Ah… choo. Poof!',
+  'Boing! Pom-Pom is a small, fuzzy ball who can bounce. Today Pom-Pom bounces into {name}’s kitchen. Ooooh! What are all these things?',
+  'Pom-Pom opens the fridge. Brrr! It’s so cold in there! The things in this kitchen can talk. “Close my door!” says the fridge.',
+  'Next is the toaster. Tick, tick, tick… POP! Up jumps the toast! Pom-Pom is so surprised that Pom-Pom jumps too. Eek!',
+  'Next is the mixer. Whirr, whirr! It spins round and round. So Pom-Pom spins round and round too. Wheee!',
+  'Next is a big paper bag. Soft white flour is inside. Sniff, sniff. It gets in Pom-Pom’s nose. That tickles!',
+  'Ah… ah… AH-CHOO! The big sneeze blows the flour out of the bag. POOF! Now the whole kitchen is white!',
+  'The kettle is so surprised that it whistles. Fweeeee! The fridge won’t even look!',
+  '{name} walks in. The kitchen is all white! Pom-Pom is all white too! Uh-oh. Is {name} mad?',
+  'No! {name} starts to dance and clean at the same time! So Pom-Pom dances too. Swish, swish! Boing, boing!',
+  'Sweep and spin! Wipe and wiggle! The mixer hums a song for them. Cleaning up is fun!',
+  'Ta-da! The kitchen is clean again! Even the grumpy fridge smiles a little.',
+  'But look! There’s a tiny bit of flour on Pom-Pom’s nose. Ah… choo! Poof! Everyone laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

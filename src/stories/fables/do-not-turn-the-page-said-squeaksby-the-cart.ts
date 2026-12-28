@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello. I am Squeaksby the cart. Please do not turn the page!',
-  'You turned it! Now a huge pumpkin is on me!',
-  'Plodina and Hauliette pull. I squeak, “EEEK! Ow! Poor me!”',
-  'Blow on the pumpkin to make it lighter! Did it work? No.',
-  'Shake the book! Oh no, it wobbles! The oxen hold it. STOP!',
-  'I moan so loudly, the crows hide. I faint. “Mm,” say the oxen.',
-  'Halfway. {name} sees the oxen puffing. Their hooves are sore.',
-  '“Are you tired?” asks {name}. “Very,” say Plodina and Hauliette.',
-  '“We do the pulling. We are not the ones moaning.”',
-  'Oh. Am I the moaning one? Help me cheer instead. Say HEAVE!',
-  'HEAVE! We reach the Moon Fair. The ribbons go to the oxen.',
-  'Going home, the oxen ride in me. Wheee! Not one moan.',
-  'You can close the book now. Thank you for blowing. “Mm.”',
+  'Hello! I’m Squeaksby. I’m a cart. Please do NOT turn the page. Something very bad is on it!',
+  'Oh no, you turned it! Now there’s a big, big pumpkin on me! We have to take it to the fair. {name} has the map.',
+  'Two oxen pull me. An ox is like a big, strong cow. “EEEK! Ow! Poor me!” I say. “Mm,” say the oxen.',
+  'The pumpkin is so heavy! Can you help? Blow on it! Blow harder! Did it get lighter? No, it didn’t.',
+  'Now shake the book! Maybe the pumpkin will fall off! Oh no, it’s wobbling! The oxen hold on tight. STOP, STOP!',
+  '“Poor me! This is so hard!” I say. I say it so loud that the birds cover their ears. “Mm,” say the oxen.',
+  'Now we’re halfway up the hill. I want a snack. But {name} looks at the oxen. They’re puffing, and their feet hurt.',
+  '“Are you tired?” asks {name}. “Yes,” say the oxen. “Very.” Oh! They never said that before!',
+  '“We’re the ones who pull,” say the oxen. “You just sit on your wheels. But you’re the one who cries!”',
+  'Oh. They’re right. I didn’t do any of the work! I’ll stop crying now, and I’ll cheer for them. Say it with me. HEAVE!',
+  'HEAVE! HEAVE! We’re at the fair! Our pumpkin wins! “Give the prize to the oxen,” I say. “They did all the work.”',
+  'Now we go home. “It’s your turn to ride!” I tell the oxen. They get in, and I roll down the hill. Wheee!',
+  'You can close the book now. Thank you for blowing. It didn’t help, but thank you! “Mm,” say the oxen.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

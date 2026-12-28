@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am a lemon. Yellow outside. Sour inside. Pucker!',
-  'On {name}’s porch, everyone loves the sweet strawberries.',
-  'Nobody says, “Ooh, lemon!” I feel green. Jealous green.',
-  'I try to be sweet. I wear a sugar hat. Plop! It slides off.',
-  'Now I’m sticky, and a bee follows me. Still sour.',
-  'I feel grey. Rainy-day grey. Sigh.',
-  '{name} sets up a lemonade stand. But the jug is plain water.',
-  '{name} picks me up. “Lemon, how sour should it be?”',
-  'A splash of sour. A spoon of sweet. Stir, stir!',
-  'The lemonade turns pink! I feel warm orange inside.',
-  'People line up. They pucker. Then they smile!',
-  'I’m still sour. That’s my zing. Pucker!',
+  'I am a lemon. I’m yellow. I’m very, very sour! If you lick me, your face goes like this: pucker!',
+  'I live in the fruit bowl at {name}’s house. The strawberries live here too. They’re sweet, and everyone loves them.',
+  'Nobody wants a lemon. I wish they liked me too. I feel jealous!',
+  'So I try to be sweet. I put on a hat made of sugar. Plop! It falls off.',
+  'I roll in something sweet and sticky. Now a bee follows me! But I’m still sour.',
+  'I am sad. I’ll never be sweet. Sigh.',
+  '{name} wants to sell lemonade. But the jug just has water in it. Something is missing!',
+  '{name} picks me up. “We can’t make lemonade without a lemon! How sour should it be?” Me? {name} needs ME!',
+  'In goes some sour juice. In go some sweet strawberries. Stir, stir!',
+  'The lemonade turns pink! It’s sour and sweet, all mixed up. Now I feel happy and warm.',
+  'People stand in a line to get some. They take a sip. They pucker. Then they smile!',
+  'I’m still sour, and that’s good. You need sour AND sweet to make lemonade!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

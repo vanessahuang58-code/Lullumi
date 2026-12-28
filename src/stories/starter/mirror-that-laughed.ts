@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} explores the dusty old attic.',
-  'Under a sheet is a big mirror.',
-  '{name} has a giant nose in it! Hee hee!',
-  'Everyone laughs. The mirror laughs louder!',
-  'The teapot giggles. The cat rolls about.',
-  'Soon the whole house is giggling!',
-  '“Help! I can’t stop!” laughs the mirror.',
-  '{name} sees a feather duster behind it.',
-  'The mirror is ticklish! Out comes the duster.',
-  'The giggles slow down. Ahhh. Quiet.',
-  'Now the mirror shows them smiling.',
-  'But Dream’s ears still look extra long!',
+  'It’s a rainy day. {name}, Lumi and Dream go up to the dusty attic.',
+  'They find something big under a sheet. It’s an old mirror!',
+  'In this mirror, everyone looks funny! {name} has a giant nose! “Hee hee!” laughs the mirror.',
+  'The friends laugh too. So the mirror laughs even louder!',
+  'Now the teapot is laughing. And the cat is laughing on the rug!',
+  'Soon the whole house is laughing! The chairs shake!',
+  '“Help!” says the mirror. “Hee hee! I can’t stop!”',
+  '{name} looks behind the mirror. There’s a fluffy feather duster stuck there.',
+  '“The feathers are tickling you!” says {name}. {name} pulls the duster out.',
+  'The mirror stops laughing. Ahhh. Now the house is quiet.',
+  '“Thank you,” says the mirror. Now it shows the friends just as they are, with big smiles.',
+  'But Dream’s ears still look extra long! Dream loves them.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

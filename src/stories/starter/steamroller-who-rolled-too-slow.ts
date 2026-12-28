@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The road crew comes to Puddingstone Park. Vroom! Whirr! Rumble…',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up!”',
-  'Myrtle stops for every snail. Today it’s Gilbert. She waits.',
-  'Revvy dumps gravel fast. Spinner pours fast. Done already!',
-  '{name} tries the new path on a scooter. Bump! Wobble! Too bumpy!',
-  'Revvy zooms over it to flatten it. VROOM! Now it’s bumpier!',
-  'Then along comes Myrtle, very, very slowly. Rumble… rumble…',
-  'Back and forth. Rumble, rumble, smooth. Rumble, rumble, smooth.',
-  '{name} walks ahead and finds the last bumps. “Here! And here!”',
-  'Now the path is smooth as ice. Wheee! Not one bump!',
-  '“How do you do it, Myrtle?” “Rumble, rumble, smooth.”',
-  'The first one down the new path? Gilbert the snail! Hooray, {name}!',
+  'Three trucks come to make a path in the park. Revvy goes vroom! Spinner goes whirr! And Myrtle goes rumble…',
+  'Myrtle has a big, heavy roller on the front. She goes very slowly. She is always last. Honk, honk! “Hurry up, Myrtle!”',
+  'A snail is crossing the road. His name is Gilbert. Myrtle stops and waits, so he will be safe.',
+  'Revvy drops the rocks, very fast. Spinner pours on top, very fast. “We’re done!” they say.',
+  '{name} rides a scooter on the new path. Bump! Wobble! Oh no! It’s too bumpy!',
+  '“I’ll make it flat!” says Revvy. VROOM! He drives over it fast. Now it’s even more bumpy!',
+  'Then here comes Myrtle, very, very slowly. Rumble… rumble… Gilbert the snail rides on her roof!',
+  'Her heavy roller squishes the bumps down flat. Rumble, rumble, smooth. Rumble, rumble, smooth.',
+  '{name} walks in front and looks for bumps. “Here’s one! And here’s one more!” Rumble, rumble, smooth.',
+  'Now the path is as smooth as ice. Wheee! There’s not one bump!',
+  '“How did you do it, Myrtle?” ask the other trucks. “I go slowly,” says Myrtle. “Rumble, rumble, smooth.”',
+  'And who gets to go on the new path first? Gilbert the snail! It takes him all day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Cora the crab has the shiniest shell on the beach.',
-  'She polishes it every day. “Shine, shine, all mine!”',
-  'Three little hermit crabs come close. Cora scuttles away.',
-  '{name} comes to the beach with a red bucket.',
-  'The sky turns gray. The wind blows. Cora keeps polishing.',
-  'The little hermit crabs roll and tumble in the wind!',
-  'Cora’s shell gleams like a lantern. The crabs run to it.',
-  '{name} asks, “Cora, could they hide under your shell?”',
-  'Cora looks at tiny Lolly. “Come in,” she says.',
-  'Under the shell, it is crowded and warm.',
-  'In the morning, Cora’s shell is smudgy. She doesn’t mind.',
-  '“Shine, shine, ours,” sings Cora. Hush-a, says the sea.',
+  'Cora is a crab. She lives on the beach by the sea. Her shell is the shiniest one of all!',
+  'She rubs it every day to make it shine. “Shine, shine, all mine!” she says.',
+  'Three little hermit crabs come to look. They want to see their faces in her shell. But Cora runs away. She doesn’t want them to touch it!',
+  '{name} comes to the beach with a red bucket. {name} sits very still and watches the crabs. The smallest one is Lolly.',
+  'The sky gets dark. The wind starts to blow. A storm is coming! But Cora keeps rubbing her shell. She doesn’t see it.',
+  'The wind blows the little crabs around! They roll and roll. They’re so small, and they have no place to hide!',
+  'It’s so dark now. But Cora’s shell shines like a lamp! The little crabs see the light and run to it.',
+  '“Cora, your shell is so big,” says {name}. “Can they hide under it?”',
+  'Cora doesn’t want a dirty shell. But then she looks at Lolly. Lolly is cold and scared. “Come in,” says Cora.',
+  'They all hide under the shell. It’s very full in there, but it’s warm. Lolly giggles. Cora laughs too.',
+  'In the morning, the storm is over. Now there are little footprints all over Cora’s shell! But Cora doesn’t mind.',
+  '“Shine, shine, ours!” sings Cora. Now she shares her shell with her friends. Hush-a, says the sea.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

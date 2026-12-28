@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} explores the big old library.',
-  'An old book has an egg. It wobbles!',
-  'Crack! A tiny dragon named Pip!',
-  'Pip munches the letters off a page.',
-  'Pip eats words from books and posters.',
-  'Pip grows bigger with every word.',
-  'Pip hiccups letters all over the place!',
-  'Pip stares sadly at the empty book.',
-  '{name} writes Pip a story and a home.',
-  'Pip smiles and hops back in.',
-  'All the letters fly back to their books.',
-  'But the sign still says LIBR RY. Oops!',
+  '{name}, Lumi and Dream are at the library. It has lots of old books.',
+  'They open an old book. There’s a picture of an egg in it. The egg moves!',
+  'Crack! A tiny dragon comes out of the egg, right off the page! His name is Pip.',
+  'Pip is hungry. Munch, munch! He eats the letters off a page!',
+  'He eats more and more words, from books and from signs!',
+  'Each word makes Pip grow. Now he’s as big as a sofa!',
+  'Hic! Pip gets the hiccups. Letters fly out of his mouth!',
+  'Then Pip looks at his old book. The pages are empty. He looks so sad.',
+  '{name} knows why! “Nobody wrote a story for Pip!” So {name} writes him one.',
+  'In the story, Pip has a cozy cave and lots of cookies. Pip smiles. He gets small again and hops back in his book.',
+  'The letters he ate fly back to their books.',
+  'But the sign says LIBR RY. The A is gone! Pip kept it for a snack.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

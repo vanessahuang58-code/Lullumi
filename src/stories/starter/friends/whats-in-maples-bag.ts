@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Maple the red panda has a bag. It clinks and clanks. What’s inside?',
-  'A string, a leaf, a spoon, a bell, a button and a blue marble.',
-  'Today Maple, Mochi and {name} are climbing Misty Bamboo Mountain.',
-  'Snap! Mochi’s sandal strap breaks. Maple holds the bag very tight.',
-  'Then Maple takes out the string. Mochi ties her sandal. “Thank you!”',
-  'It starts to rain. Maple shares the big leaf. An umbrella!',
-  'A baby goat is lost and thirsty. Maple’s spoon scoops water.',
-  'Maple rings the little bell. Mama goat hears it and comes running!',
-  'At the top, Mochi’s jacket button pops off. Maple has a button!',
-  'Now there is just one thing left: Maple’s favorite blue marble.',
-  'It’s chilly. Maple wraps a big fluffy tail around everyone.',
-  'They watch the sunset together, orange and pink.',
-  'Maple gives the blue marble to {name}. “It’s my favorite.”',
-  '“My bag is empty,” says Maple. “No,” says Mochi. “It has room.”',
-  'Mochi adds a bamboo leaf. {name} adds a pebble. Clink, clank!',
-  'What’s in Maple’s bag now? Presents. See you tomorrow, {name}!',
+  'This is Maple. Maple is a red panda with a big bag. It goes clink and clank when Maple walks. What’s inside?',
+  'There’s a string, a big leaf and a spoon. There’s a bell and a button. And there’s a blue marble. That’s Maple’s favorite!',
+  'Today, Maple is climbing a mountain with {name} and Mochi the panda. They want to see the sun go down from the top.',
+  'Snap! Mochi’s sandal breaks. “Do you have something in your bag that can fix it?” asks Mochi. Maple holds the bag tight. Maple doesn’t want to share.',
+  'But Mochi can’t walk with a broken sandal. So Maple takes out the string! Mochi ties the sandal on with it. “Thank you, Maple!”',
+  'Now it starts to rain. Maple takes out the big leaf. They all get under it. It’s an umbrella!',
+  'Then they find a baby goat. The goat is lost, and so thirsty! There’s some water, but the goat can’t reach it. Maple takes out the spoon and gives the goat a drink.',
+  '“Where’s my mama?” cries the baby goat. Maple takes out the bell and rings it. Ding, ding! Mama Goat hears it, and she comes running!',
+  'They get to the top. It’s so windy! Pop! The button comes off Mochi’s jacket and rolls away. But Maple has a button in the bag!',
+  'Maple gave so many things away. Now there’s just one thing left in the bag. It’s the blue marble.',
+  'It’s cold up here. Maple has a big fluffy tail. It goes around everybody like a blanket! Now they’re warm.',
+  'The sun goes down. The sky is orange and pink. It’s so pretty!',
+  'Maple takes out the blue marble and gives it to {name}. “It’s my favorite thing,” says Maple. “I want you to have it.”',
+  '“Now my bag is empty,” says Maple. “That’s okay,” says Mochi. “Now there’s room for new things!”',
+  'Mochi puts a leaf in the bag. {name} puts in a pretty stone. Now the bag goes clink and clank again!',
+  'What’s in Maple’s bag now? Presents from friends! See you tomorrow, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

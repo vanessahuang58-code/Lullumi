@@ -3752,7 +3752,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'Lottie the axolotl always looks like she is smiling, so nobody knows when she is sad. {name} learns real axolotl facts and helps Lottie find words for how she feels.',
-    pages: 12,
+    pages: 19,
     load: () => import('./starter/axolotl-who-kept-smiling'),
   },
   {
@@ -3762,7 +3762,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'Fussy Ignatius the mole keeps big words in jars and never lets them out. {name} helps him open them one by one, until the whole meadow is using them for tiny things.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/mole-who-hoarded-big-words'),
   },
   {
@@ -4226,16 +4226,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/when-something-new-happens'),
   },
   {
-    id: 'grown-ups-come-back',
-    title: 'Grown-Ups Come Back',
-    mood: 'daytime',
-    genre: 'feelings',
-    blurb:
-      'On {name}’s first day at nursery, a tiny song helps every time the door jingles: “Grown-ups come back.” {name} even teaches it to a new friend who misses his mum.',
-    pages: 12,
-    load: () => import('./starter/grown-ups-come-back'),
-  },
-  {
     id: 'bike-with-no-pedals',
     title: 'The Bike With No Pedals',
     mood: 'daytime',
@@ -4244,16 +4234,6 @@ export const library: readonly LibraryEntry[] = [
       'Grandpa gives {name} a bike with no pedals. It’s not a bike, it’s a racehorse called Custard! After a crunchy fall into the leaves, {name} glides so far that Grandpa, and his runaway cap, can’t keep up.',
     pages: 12,
     load: () => import('./starter/bike-with-no-pedals'),
-  },
-  {
-    id: 'wiggle-your-wings-little-moth',
-    title: 'Wiggle Your Wings, Little Moth',
-    mood: 'bedtime',
-    genre: 'sleepy',
-    blurb:
-      'A bedtime sing-along with the Moonmoths on {name}’s washing line: wiggle, stretch, tap and sway, each verse slower, until little Smidge, who can never stop wiggling, finds the slowest wiggle of all.',
-    pages: 12,
-    load: () => import('./starter/wiggle-your-wings-little-moth'),
   },
   {
     id: 'dance-off-at-the-dino-disco',
@@ -4292,7 +4272,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'Each farm animal brings a word and a sound to the parade, but Lucille the goose keeps honking too early and mixing everyone up. {name} gives her a job, then claps out tricky words like “tractor” and “sunflower”, and leads the parade.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/first-words-farm-parade'),
   },
   {
@@ -4332,7 +4312,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'Rexford the dinosaur has fifty teeth and has never brushed a single one. {name} brings a giant toothbrush and a song to shout: tops, bottoms, fronts, backs, and SPIT!',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/brush-brush-brushasaurus'),
   },
   {
@@ -4402,7 +4382,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'mysteries',
     blurb:
       'Grumbleback Mountain is snoring, and Inspector Otto the marmot is sure it’s a sleeping giant. Detective {name} follows the clues (steam, warm ground, smelly pools) to a real-life WHOOSH.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/case-of-the-snoring-mountain'),
   },
   {
@@ -4422,7 +4402,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'mysteries',
     blurb:
       'A line of ants marches straight through the picnic, and nobody can find their map. Detective {name} and Nova the cat crack the case, minute by minute, and give the ants a picnic of their own.',
-    pages: 12,
+    pages: 17,
     load: () => import('./starter/case-of-the-marching-map'),
   },
   {
@@ -4432,7 +4412,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'mysteries',
     blurb:
       'Flit the little bat sleeps all day, every day. Is she sick? Detectives {name} and Dream follow the clues to a real bat secret, and find the one time of day they can all play.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/case-of-the-bat-who-slept-all-day'),
   },
   {
@@ -4442,7 +4422,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'mysteries',
     blurb:
       'The same strange whistle keeps coming from the bay. Is it a secret code? Detective {name} and Captain Juno the pelican crack it, and help a baby dolphin find its mum.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/case-of-the-dolphin-whistle-code'),
   },
   {
@@ -4512,7 +4492,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       '{name} and Lumi build a marble run from the attic to the kitchen. It’s too steep, then too slow, then too bouncy, until one lucky oops gives them the best idea of all.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/marble-run-through-the-house'),
   },
   {
@@ -4521,8 +4501,8 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'learn',
     blurb:
-      'After the rain, {name} spots a rainbow and wants to know how it got there. Three easy experiments (a glass of water, a flashlight and mirror, a garden hose) show the real science, and Lumi ends up wearing a rainbow.',
-    pages: 12,
+      'After the rain, {name} spots a rainbow and wants to know how it got there. Five easy experiments (a glass of water, soap bubbles, a garden hose and more) show the real science, and Lumi ends up wearing a rainbow.',
+    pages: 18,
     load: () => import('./starter/how-does-a-rainbow-get-made'),
   },
   {
@@ -4532,7 +4512,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       '{name} rides along with Hilda the garbage truck to find out where the garbage goes: a magnet crane that grabs cans, bottles that turn into fleece, and a steaming hill where banana peels become soil.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/where-does-the-garbage-go'),
   },
   {
@@ -4542,7 +4522,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'With a hard hat and a clipboard full of questions, {name} visits a building site with Marisol the builder, meets four friendly machines, presses the big green button and lays the first brick of a brand-new library.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/excavator-field-trip'),
   },
   {
@@ -4552,7 +4532,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       'Querk the robot helper is supposed to do chores, but every chore makes its antenna curl into a question mark. {name} answers each why, with a soap trick and a celery experiment, and shows Querk that asking why is how everyone learns.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/robot-who-asked-why'),
   },
   {
@@ -4562,7 +4542,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'robots',
     blurb:
       'Grandma Bev, who never loses, challenges {name} to build a foil boat that carries twenty pennies. A sinking ball, a floating tray and a lot of counting later, there’s a winner, until Lumi climbs aboard.',
-    pages: 12,
+    pages: 17,
     load: () => import('./starter/build-a-boat-that-floats'),
   },
   {
@@ -4572,7 +4552,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'funny',
     blurb:
       'At the science fair there’s a fizzing volcano, squishy slime and a clock that runs on potatoes. But when {name}’s bouncy vinegar egg escapes, the whole school gives chase, with the gym teacher calling every bounce.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/squishy-science-fair'),
   },
   {
@@ -4582,7 +4562,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'B wakes up and can’t say “buh”! Now the bus is just “us” and the banana is an “anana.” {name} helps B and calm, muffin-loving M find the missing sound, with lots of “Buh! Buh! Buh!” to shout along.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/letter-that-lost-its-sound'),
   },
   {
@@ -4592,7 +4572,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'learn',
     blurb:
       'Nine is the biggest number in Tallytown and bumps into everything. Little One wishes to be big. When Ten goes to the beach on parade day, {name} helps them discover that together they make ten, and so do lots of other pairs.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/number-nine-felt-too-big'),
   },
   {
@@ -4722,7 +4702,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'feelings',
     blurb:
       'On a windy island, little puffin Pebbin tries to catch her very first fish. With her big brother’s patience and {name}’s sharp eyes, she learns to wait for the quiet sea.',
-    pages: 12,
+    pages: 18,
     load: () => import('./starter/little-puffins-first-fish'),
   },
   {

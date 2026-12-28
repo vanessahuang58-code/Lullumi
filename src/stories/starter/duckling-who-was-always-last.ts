@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Daisy the duckling is always last in line.',
-  'She is the slowest swimmer too.',
-  'They call her Slowpoke. Daisy feels sad.',
-  '{name} asks what Daisy sees when she’s slow.',
-  'A crooked tree, a mushroom, a singing frog!',
-  'The ducks go on a long walk.',
-  'On the way home, thick fog rolls in.',
-  'The ducks are lost. Nobody can see!',
-  'Daisy hears the frog. She knows the way!',
-  'Daisy leads everyone past the crooked tree.',
-  'Home at last! Mama hugs Daisy.',
-  'Now Daisy notices, and leads the way.',
+  'Mama Duck walks with her ducklings, all in a line. Daisy is always the last one.',
+  'Daisy swims slowly too. She is always the last to eat.',
+  '“Hurry up, Slowpoke!” say the other ducklings. That makes Daisy sad.',
+  '{name}, Lumi and Dream sit with her. “It’s okay to be slow,” says {name}. “What do you see when you go slow?”',
+  '“I see lots of things!” says Daisy. “A crooked tree. A red mushroom. And a frog who sings!”',
+  'The next day, the ducks go on a long walk. Daisy looks at everything.',
+  'On the way home, there is thick fog. It’s like walking in a cloud!',
+  'They can’t see the way home. Even Mama Duck is lost!',
+  'Then Daisy hears a ribbit. It’s the frog who sings! He lives by their pond. “I know the way!” says Daisy.',
+  'Daisy goes first. She walks past the red mushroom. She walks past the crooked tree.',
+  'They’re home! Mama hugs Daisy. “You saved us!” she says.',
+  'Now nobody calls her Slowpoke. When you go slow, you see so much!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
