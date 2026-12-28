@@ -1,286 +1,526 @@
 import { useSuspense } from '@data-client/react';
-import { Card, Pressable, Slider, Stack, Text, useTheme } from '@reactive/silk-native';
+import { Pressable, Switch, Text } from '@reactive/silk-native';
+import type { ImageSource } from 'expo-image';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import childIcon from '@/assets/dashboard/child-night.svg';
+import games from '@/assets/dashboard/galaxies/games.webp';
+import make from '@/assets/dashboard/galaxies/make.webp';
+import night from '@/assets/dashboard/galaxies/night.webp';
+import moonIcon from '@/assets/dashboard/moon-night.svg';
+import shieldIcon from '@/assets/dashboard/shield-night.svg';
 import { getReaderSettings } from '@/reader/settings';
-import { SettingSwitch } from '@/ui/InfoTip';
-import { Choices } from '@/ui/Choices';
+import { brand, playful } from '@/theme/palette';
+import { Image } from '@/ui/Image';
 import { useWide } from '@/ui/wide';
 
-const bookCounts = ['1', '2', '3', '4', '5', '6'];
-const gradeMarks = ['Pre', 'K', '1st', '2nd', '3rd', '4th', '5th'];
-
-/** A slider with its answers under it, the picked one in color. */
-function Gauge({
+/** Some answers to pick one from, side by side in one pill. */
+function Pick({
   label,
-  marks,
+  options,
   value,
   onChange,
 }: {
   readonly label: string;
-  readonly marks: readonly string[];
+  readonly options: readonly string[];
   readonly value: number;
   readonly onChange: (value: number) => void;
 }) {
-  const { accent } = useTheme().theme.semantic.color.tones;
   return (
-    <Stack gap="1">
-      <View style={{ paddingHorizontal: `${50 / marks.length}%` }}>
-        <Slider
-          accessibilityLabel={label}
-          min={0}
-          max={marks.length - 1}
-          step={1}
-          value={[value]}
-          onValueChange={([next]) => onChange(next ?? 0)}
-        />
-      </View>
-      <View style={styles.row}>
-        {marks.map((mark, i) => (
-          <Pressable key={mark} onPress={() => onChange(i)} style={styles.mark}>
-            <Text
-              role="body"
-              tone={i === value ? undefined : 'secondary'}
-              style={i === value && { color: accent.text, fontWeight: '800' }}
-            >
-              {mark}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-    </Stack>
-  );
-}
-
-/** One thing that is already set: its picture, name and what it does, then its control. */
-function Setting({
-  icon,
-  title,
-  note,
-  children,
-}: {
-  readonly icon: string;
-  readonly title: string;
-  readonly note?: string;
-  readonly children?: ReactNode;
-}) {
-  return (
-    <Card padding="4" radius="lg">
-      <Stack gap="3">
-        <View style={styles.head}>
-          <Text style={styles.icon}>{icon}</Text>
-          <View style={styles.words}>
-            <Text role="headingSm">{title}</Text>
-            {note ? <Text role="body">{note}</Text> : null}
-          </View>
-        </View>
-        {children}
-      </Stack>
-    </Card>
-  );
-}
-
-const folders = [
-  {
-    icon: '🧒',
-    title: 'My child',
-    note: 'Grade, language, how books look',
-    rows: [
-      ['School grade', '1st'],
-      ['Language', 'English'],
-      ['How books look', 'Picture book'],
-    ],
-  },
-  {
-    icon: '🛡️',
-    title: 'Safety and account',
-    note: 'Safety notes, new stories, your login',
-    rows: [
-      ['Safety notes', 'All quiet'],
-      ['New stories each day', '1'],
-      ['Your account', 'See'],
-    ],
-  },
-] as const;
-
-const moreNight = [
-  ['Different on weekends', 'Off'],
-  ['In bedtime books', 'Just listen'],
-  ['Extra-warm night light', 'Off'],
-  ['Night Shift reminder', 'On'],
-] as const;
-
-/** A setting that opens to change: its name, and what it is now. */
-function Line({ label, value }: { readonly label: string; readonly value: string }) {
-  const { accent, neutral } = useTheme().theme.semantic.color.tones;
-  return (
-    <View style={[styles.line, { borderColor: neutral.border }]}>
-      <Text role="body" style={styles.words}>
-        {label}
-      </Text>
-      <Text role="body" style={{ color: accent.text, fontWeight: '700' }}>
-        {value} ›
-      </Text>
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.pick}>
+      {options.map((option, i) => (
+        <Pressable
+          key={option}
+          accessibilityRole="radio"
+          aria-checked={i === value}
+          onPress={() => onChange(i)}
+          style={[styles.option, i === value && styles.picked]}
+        >
+          <Text style={[styles.optionWords, i === value && styles.pickedWords]}>{option}</Text>
+        </Pressable>
+      ))}
     </View>
   );
 }
 
-const modes = [
-  { value: 'auto', text: '✨ Automatic' },
-  { value: 'day', text: '☀️ Day' },
-  { value: 'night', text: '🌙 Night' },
-] as const;
-
-/** Everything about bedtime in one place. Day needs no rules. */
-function NightMode() {
-  const [mode, setMode] = useState<(typeof modes)[number]['value']>('auto');
-  const [books, setBooks] = useState(2);
-  const [music, setMusic] = useState(true);
-  const [dark, setDark] = useState(true);
-  const [more, setMore] = useState(false);
+/** A small number to turn up or down. */
+function Count({
+  label,
+  value,
+  most,
+  onChange,
+}: {
+  readonly label: string;
+  readonly value: number;
+  readonly most: number;
+  readonly onChange: (value: number) => void;
+}) {
+  const button = (sign: string, name: string, next: number) => (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${name}: ${label}`}
+      onPress={() => onChange(Math.min(most, Math.max(1, next)))}
+      style={styles.step}
+    >
+      <Text style={styles.stepWords}>{sign}</Text>
+    </Pressable>
+  );
   return (
-    <Setting icon="🌙" title="Night mode" note="Calm books at bedtime. The day is free to explore.">
-      <Choices label="Day or night now" options={modes} value={mode} onChange={setMode} />
-      <Line label="Bedtime hours" value="6 pm to 6 am" />
-      <Stack gap="1">
-        <Text role="body">Books at bedtime</Text>
-        <Gauge label="Books at bedtime" marks={bookCounts} value={books} onChange={setBooks} />
-      </Stack>
-      <SettingSwitch label="Bedtime music" checked={music} onChange={setMusic} />
-      <SettingSwitch label="Screen goes dark on the last page" checked={dark} onChange={setDark} />
-      <Pressable
-        accessibilityRole="button"
-        aria-expanded={more}
-        onPress={() => setMore(!more)}
-        style={styles.more}
-      >
-        <Text role="label">{more ? 'Fewer night choices ▴' : 'More night choices ▾'}</Text>
-      </Pressable>
-      {more
-        ? moreNight.map(([label, value]) => <Line key={label} label={label} value={value} />)
-        : null}
-    </Setting>
+    <View style={styles.count}>
+      {button('−', 'Fewer', value - 1)}
+      <Text style={styles.number}>{value}</Text>
+      {button('+', 'More', value + 1)}
+    </View>
   );
 }
 
-/** Every other choice, in two folders that open one at a time. */
-function Folders() {
-  const [open, setOpen] = useState<string>();
-  const { accent, neutral } = useTheme().theme.semantic.color.tones;
+/** One setting: its name and what it does, with its control beside it, or under it when it's wide. */
+function Row({
+  label,
+  help,
+  value,
+  under = false,
+  children,
+}: {
+  readonly label: string;
+  readonly help?: string;
+  /** What it is now, for a setting that opens to change. */
+  readonly value?: string;
+  readonly under?: boolean;
+  readonly children?: ReactNode;
+}) {
+  const wide = useWide();
   return (
-    <Stack gap="3">
-      <Text role="headingSm">Everything else</Text>
-      {folders.map(({ icon, title, note, rows }) => {
-        const picked = title === open;
-        return (
-          <Stack key={title} gap="3">
-            <Pressable
-              accessibilityRole="button"
-              aria-expanded={picked}
-              onPress={() => setOpen(picked ? undefined : title)}
-              style={[
-                styles.tile,
-                { borderColor: picked ? accent.solid : neutral.border },
-                picked && { backgroundColor: accent.subtle },
-              ]}
-            >
-              <Text style={styles.icon}>{icon}</Text>
-              <View style={styles.words}>
-                <Text role="headingSm">{title}</Text>
-                <Text role="bodySm" tone="secondary">
-                  {note}
-                </Text>
-              </View>
-              <Text role="headingSm">{picked ? '▴' : '▾'}</Text>
-            </Pressable>
-            {picked ? (
-              <Card padding="4" radius="lg">
-                {rows.map(([label, value]) => (
-                  <Line key={label} label={label} value={value} />
-                ))}
-              </Card>
-            ) : null}
-          </Stack>
-        );
-      })}
-    </Stack>
+    <View style={[styles.setting, under && !wide && styles.under]}>
+      <View style={[styles.words, under && !wide && styles.whole]}>
+        <Text style={styles.label}>{label}</Text>
+        {help ? <Text style={styles.help}>{help}</Text> : null}
+      </View>
+      {value ? <Text style={styles.value}>{value} ›</Text> : null}
+      {children}
+    </View>
   );
 }
 
-/** What is already set for the child, with the few things a parent may want to change up front. */
+/** Settings that belong together, on one pane of glass. */
+function Group({ title, children }: { readonly title: string; readonly children: ReactNode }) {
+  return (
+    <View style={styles.group}>
+      <Text style={styles.groupTitle}>{title}</Text>
+      <View style={styles.pane}>{children}</View>
+    </View>
+  );
+}
+
+function ChildPreferences({ name }: { readonly name: string }) {
+  const [autopilot, setAutopilot] = useState(true);
+  const [wait, setWait] = useState(true);
+  const [look, setLook] = useState(0);
+  const [grade, setGrade] = useState(2);
+  return (
+    <>
+      <Group title={`About ${name}`}>
+        <Row label="School grade" value="1st grade" />
+        <Row label="Language" value="English" />
+      </Group>
+      <Group title="Reading">
+        <Row
+          label="Autopilot"
+          help={`After each book ${name} says too easy, just right or too hard. The words adjust.`}
+        >
+          <Switch
+            accessibilityLabel="Autopilot"
+            checked={autopilot}
+            onCheckedChange={setAutopilot}
+          />
+        </Row>
+        {autopilot ? null : (
+          <Row label="How hard the words are" under>
+            <Pick
+              label="How hard the words are"
+              options={['Pre', 'K', '1', '2', '3', '4', '5']}
+              value={grade}
+              onChange={setGrade}
+            />
+          </Row>
+        )}
+        <Row label="How books look" under>
+          <Pick
+            label="How books look"
+            options={['1 page', '2 pages', 'More words']}
+            value={look}
+            onChange={setLook}
+          />
+        </Row>
+        <Row label="Page wait" help="5 seconds before a page can turn.">
+          <Switch accessibilityLabel="Page wait" checked={wait} onCheckedChange={setWait} />
+        </Row>
+      </Group>
+    </>
+  );
+}
+
+function NightSettings({ name }: { readonly name: string }) {
+  const [mode, setMode] = useState(0);
+  const [books, setBooks] = useState(3);
+  const [does, setDoes] = useState(0);
+  const [on, setOn] = useState({ nudge: true, music: true, dark: true, warm: false, shift: true });
+  const flip = (key: keyof typeof on, label: string, help?: string) => (
+    <Row label={label} help={help}>
+      <Switch
+        accessibilityLabel={label}
+        checked={on[key]}
+        onCheckedChange={(value) => setOn({ ...on, [key]: value })}
+      />
+    </Row>
+  );
+  return (
+    <>
+      <Group title="When">
+        <Row label="Day or night" under>
+          <Pick
+            label="Day or night"
+            options={['Automatic', 'Day', 'Night']}
+            value={mode}
+            onChange={setMode}
+          />
+        </Row>
+        <Row label="Bedtime hours" value="6 pm to 6 am" />
+        <Row label="Different on weekends" value="Off" />
+      </Group>
+      <Group title="Bedtime books">
+        <Row label="Books each night">
+          <Count label="Books each night" value={books} most={6} onChange={setBooks} />
+        </Row>
+        <Row label={`What ${name} does`} under>
+          <Pick
+            label={`What ${name} does`}
+            options={['Just listen', 'One choice', 'Every choice']}
+            value={does}
+            onChange={setDoes}
+          />
+        </Row>
+      </Group>
+      <Group title="Falling asleep">
+        {flip('nudge', 'Gentle goodnight', `Asks “Are you tired yet?” ${name} can say no twice.`)}
+        {flip('music', 'Calm music')}
+        {flip('dark', 'Pages get dimmer at the end')}
+        {flip('warm', 'Extra-warm night light')}
+        {flip('shift', 'Night Shift reminder')}
+      </Group>
+    </>
+  );
+}
+
+function SafetyAndAccount() {
+  return (
+    <>
+      <Group title="Safety">
+        <Row
+          label="Safety notes"
+          help="We tell you if a story idea worries us."
+          value="All quiet"
+        />
+      </Group>
+      <Group title="New stories">
+        <Row label="2 a day through January 1" help="Then 1 a day. Made today: 1 of 2." />
+      </Group>
+      <Group title="Account">
+        <Row label="Plan" value="Free" />
+        <Row label="Email and password" value="Change" />
+        <Row label="Log out or delete account" value="Open" />
+      </Group>
+    </>
+  );
+}
+
+interface Section {
+  readonly id: 'child' | 'night' | 'safety';
+  readonly title: string;
+  /** What is set now, at a glance. */
+  readonly now: string;
+  readonly galaxy: ImageSource | number;
+  readonly icon: ImageSource | number;
+}
+
+const sections: readonly Section[] = [
+  {
+    id: 'child',
+    title: 'Child preferences',
+    now: '1st grade, Autopilot on',
+    galaxy: make,
+    icon: childIcon,
+  },
+  {
+    id: 'night',
+    title: 'Night settings',
+    now: '6 pm to 6 am, 3 books',
+    galaxy: night,
+    icon: moonIcon,
+  },
+  {
+    id: 'safety',
+    title: 'Safety and account',
+    now: 'All quiet, free plan',
+    galaxy: games,
+    icon: shieldIcon,
+  },
+];
+
+/** A section's own small galaxy, with its sign in the middle. */
+function Galaxy({ section, size }: { readonly section: Section; readonly size: number }) {
+  return (
+    <View
+      style={{ width: size * 1.4, height: size, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <Image source={section.galaxy} contentFit="contain" style={StyleSheet.absoluteFill} />
+      <Image source={section.icon} style={{ width: size * 0.42, height: size * 0.42 }} />
+    </View>
+  );
+}
+
+/** Three sections to choose from; the one picked opens in full, with all three still in reach. */
 export function ParentControls() {
   const { name } = useSuspense(getReaderSettings);
-  const [autopilot, setAutopilot] = useState(true);
-  const [grade, setGrade] = useState(2);
-  const [wait, setWait] = useState(true);
+  const [open, setOpen] = useState<Section['id']>();
   const wide = useWide();
+  const section = sections.find(({ id }) => id === open);
 
-  return (
-    <Stack gap="5">
-      <Text role="body">✓ Everything is already set for {name}. Change only what you want.</Text>
-      <View style={wide ? styles.beside : styles.stacked}>
-        <View style={wide ? [styles.stacked, styles.half] : styles.stacked}>
-          <Setting
-            icon="✨"
-            title="How hard the words are"
-            note={
-              autopilot
-                ? `After each book ${name} says if it was too easy, just right or too hard. The next books fit better.`
-                : 'You pick the level.'
-            }
-          >
-            <SettingSwitch label="Autopilot" checked={autopilot} onChange={setAutopilot} />
-            {autopilot ? null : (
-              <Gauge
-                label="How hard the words are"
-                marks={gradeMarks}
-                value={grade}
-                onChange={setGrade}
-              />
-            )}
-          </Setting>
-          <Setting
-            icon="⏳"
-            title="Wait before a page turns"
-            note="5 seconds, so kids look and read before they flip."
-          >
-            <SettingSwitch label="Page wait" checked={wait} onChange={setWait} />
-          </Setting>
-          {wide ? <Folders /> : null}
-        </View>
-        <View style={wide && styles.half}>
-          <NightMode />
+  if (!section) {
+    return (
+      <View style={styles.home}>
+        <Text accessibilityRole="header" style={[styles.title, !wide && styles.titleSmall]}>
+          Parent controls
+        </Text>
+        <Text style={styles.lead}>Everything is already set for {name}.</Text>
+        <View style={wide ? styles.doors : styles.stacked}>
+          {sections.map((each) => (
+            <Pressable
+              key={each.id}
+              accessibilityRole="button"
+              onPress={() => setOpen(each.id)}
+              style={wide ? styles.door : styles.doorAcross}
+            >
+              <Galaxy section={each} size={wide ? 190 : 84} />
+              <View style={!wide && styles.words}>
+                <Text style={[styles.doorTitle, wide && styles.center]}>{each.title}</Text>
+                <Text style={[styles.help, wide && styles.center]}>{each.now}</Text>
+              </View>
+            </Pressable>
+          ))}
         </View>
       </View>
-      {wide ? null : <Folders />}
-    </Stack>
+    );
+  }
+
+  const tabs = (
+    <View accessibilityRole="tablist" style={wide ? styles.rail : styles.tabs}>
+      {sections.map((each) => {
+        const picked = each === section;
+        return (
+          <Pressable
+            key={each.id}
+            accessibilityRole="tab"
+            aria-selected={picked}
+            onPress={() => setOpen(each.id)}
+            style={[wide ? styles.railTab : styles.tab, picked && styles.tabPicked]}
+          >
+            <Galaxy section={each} size={wide ? 52 : 44} />
+            <Text style={[wide ? styles.railWords : styles.tabWords, !picked && styles.quiet]}>
+              {each.title}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+  return (
+    <View style={styles.opened}>
+      <Pressable accessibilityRole="button" onPress={() => setOpen(undefined)} style={styles.back}>
+        <Text style={styles.backWords}>‹ Parent controls</Text>
+      </Pressable>
+      <View style={wide ? styles.beside : styles.stacked}>
+        {tabs}
+        <View style={[styles.sheet, wide && styles.words]}>
+          <Text accessibilityRole="header" style={[styles.title, !wide && styles.titleSmall]}>
+            {section.title}
+          </Text>
+          {section.id === 'child' ? (
+            <ChildPreferences name={name} />
+          ) : section.id === 'night' ? (
+            <NightSettings name={name} />
+          ) : (
+            <SafetyAndAccount />
+          )}
+        </View>
+      </View>
+    </View>
   );
 }
 
+const line = 'rgba(190, 185, 255, 0.16)';
+const glass = 'rgba(17, 14, 52, 0.72)';
+const soft = '#c6c1ec';
+/** Quiet words straight on the sky, where it can be light. */
+const onSky = '#e6e2ff';
+
 const styles = StyleSheet.create({
-  stacked: { gap: 16 },
-  beside: { flexDirection: 'row', gap: 16, alignItems: 'stretch' },
-  half: { flex: 1 },
-  row: { flexDirection: 'row' },
-  head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  tile: {
+  home: { alignItems: 'center', paddingTop: 24, gap: 10 },
+  title: {
+    fontFamily: playful,
+    fontSize: 44,
+    lineHeight: 54,
+    fontWeight: 600,
+    color: brand.moonlight,
+  },
+  titleSmall: { fontSize: 32, lineHeight: 40 },
+  lead: { fontSize: 18, lineHeight: 26, color: onSky, marginBottom: 26 },
+  doors: { flexDirection: 'row', gap: 24, alignSelf: 'stretch' },
+  door: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 18,
+    paddingVertical: 38,
+    paddingHorizontal: 20,
+    borderRadius: 32,
+    borderWidth: 1,
+    borderColor: line,
+    backgroundColor: glass,
+    boxShadow: '0 20px 60px rgba(8, 6, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+  },
+  doorAcross: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 18,
+    paddingHorizontal: 14,
+    borderRadius: 26,
+    borderWidth: 1,
+    borderColor: line,
+    backgroundColor: glass,
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+  },
+  doorTitle: {
+    fontFamily: playful,
+    fontSize: 24,
+    lineHeight: 32,
+    fontWeight: 600,
+    color: brand.moonlight,
+  },
+  center: { textAlign: 'center' },
+  stacked: { gap: 16, alignSelf: 'stretch' },
+  opened: { gap: 14, paddingTop: 8 },
+  back: { alignSelf: 'flex-start', paddingVertical: 10 },
+  backWords: { fontSize: 17, lineHeight: 24, fontWeight: 600, color: onSky },
+  beside: { flexDirection: 'row', gap: 40, alignItems: 'flex-start' },
+  rail: {
+    width: 296,
+    gap: 6,
+    padding: 8,
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: line,
+    backgroundColor: glass,
+  },
+  railTab: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     padding: 12,
-    borderWidth: 2,
-    borderRadius: 18,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: 'transparent',
   },
-  line: {
+  railWords: { flex: 1, fontSize: 18, lineHeight: 24, fontWeight: 700, color: brand.moonlight },
+  tabs: {
+    flexDirection: 'row',
+    gap: 4,
+    padding: 6,
+    borderRadius: 26,
+    borderWidth: 1,
+    borderColor: line,
+    backgroundColor: glass,
+  },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 10,
+    paddingHorizontal: 4,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  tabWords: {
+    fontSize: 14,
+    lineHeight: 18,
+    fontWeight: 700,
+    textAlign: 'center',
+    color: brand.moonlight,
+  },
+  quiet: { color: soft, fontWeight: 600 },
+  tabPicked: {
+    borderColor: 'rgba(190, 185, 255, 0.5)',
+    backgroundColor: 'rgba(96, 84, 200, 0.42)',
+    boxShadow: '0 0 28px rgba(120, 108, 240, 0.35)',
+  },
+  sheet: { gap: 22 },
+  group: { gap: 10 },
+  groupTitle: { fontSize: 15, lineHeight: 20, fontWeight: 700, color: onSky, marginLeft: 6 },
+  pane: {
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: line,
+    backgroundColor: glass,
+    paddingHorizontal: 22,
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+  },
+  setting: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingVertical: 10,
+    gap: 20,
+    minHeight: 64,
+    paddingVertical: 12,
+    // Hides the last one's line under the pane's edge.
+    marginBottom: -1,
     borderBottomWidth: 1,
+    borderBottomColor: line,
   },
-  icon: { fontSize: 28, lineHeight: 38 },
-  words: { flex: 1, gap: 2 },
-  more: { paddingVertical: 10 },
-  mark: { flex: 1, alignItems: 'center', paddingVertical: 4 },
+  under: { flexWrap: 'wrap', gap: 10 },
+  whole: { flexBasis: '100%' },
+  words: { flex: 1 },
+  label: { fontSize: 18, lineHeight: 25, fontWeight: 600, color: brand.moonlight },
+  help: { fontSize: 16, lineHeight: 23, color: soft },
+  value: { fontSize: 18, lineHeight: 25, fontWeight: 600, color: '#b9b0ff' },
+  pick: {
+    flexDirection: 'row',
+    maxWidth: '100%',
+    padding: 4,
+    borderRadius: 24,
+    backgroundColor: 'rgba(8, 6, 32, 0.6)',
+  },
+  option: { flexShrink: 1, paddingVertical: 9, paddingHorizontal: 12, borderRadius: 20 },
+  picked: { backgroundColor: '#6f63cf' },
+  optionWords: { fontSize: 15, lineHeight: 22, color: soft },
+  pickedWords: { color: '#ffffff', fontWeight: 700 },
+  count: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  step: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 22,
+    backgroundColor: 'rgba(120, 108, 220, 0.35)',
+  },
+  stepWords: { fontSize: 24, lineHeight: 28, color: brand.moonlight },
+  number: {
+    minWidth: 24,
+    textAlign: 'center',
+    fontFamily: playful,
+    fontSize: 26,
+    lineHeight: 32,
+    fontWeight: 600,
+    color: brand.moonlight,
+  },
 });

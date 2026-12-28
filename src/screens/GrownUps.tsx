@@ -71,21 +71,23 @@ export function GrownUps() {
   return (
     <SkyPage wide>
       <Screen.Screen options={{ title: 'Settings' }} />
-      <Glass>
-        <Stack gap="5">
-          <PageTitle replace>Parent controls</PageTitle>
-          {/* The question is random, so it waits for the page to run. */}
-          {!hydrated ? (
-            <Waiting text={opening} />
-          ) : open ? (
-            <Suspense fallback={<Waiting text={opening} />}>
-              <ParentControls />
-            </Suspense>
-          ) : (
-            <GrownUpQuestion onPass={() => setOpen(true)} />
-          )}
-        </Stack>
-      </Glass>
+      {open ? (
+        <Suspense fallback={<Waiting text={opening} />}>
+          <ParentControls />
+        </Suspense>
+      ) : (
+        <Glass>
+          <Stack gap="5">
+            <PageTitle replace>Parent controls</PageTitle>
+            {/* The question is random, so it waits for the page to run. */}
+            {hydrated ? (
+              <GrownUpQuestion onPass={() => setOpen(true)} />
+            ) : (
+              <Waiting text={opening} />
+            )}
+          </Stack>
+        </Glass>
+      )}
     </SkyPage>
   );
 }
