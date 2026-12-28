@@ -170,9 +170,9 @@ export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
-      {starter?.welcome ? (
-        <Text role="bodySm" tone="secondary" testID="welcome">
-          🎁 {starter.welcome}
+      {starter?.gift ? (
+        <Text role="bodySm" tone="secondary" testID="story-gift">
+          🎁 {starter.gift}
         </Text>
       ) : null}
       {starter?.failed ? (
@@ -239,7 +239,7 @@ export function StoryStopCard({
           spoken
           level={level}
           heading="🌙 All done making stories today"
-          text="Come back tomorrow to make a new one with Lumi! You can read your stories again as many times as you like."
+          text={`Come back tomorrow to make ${starter.canEarn > 1 ? `${starter.canEarn} new ones` : 'a new one'} with Lumi! You can read your stories again as many times as you like.`}
         >
           <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
             <LibraryButton />

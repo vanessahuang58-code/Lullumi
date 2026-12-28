@@ -10,9 +10,10 @@ import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from
 import type { MadeStory, Notebook } from './types';
 
 // So these don't change when the real plans' numbers do.
+let mockMost = 1000;
 jest.mock('@/storyMaker/plan', () => ({
   storiesPerDay: {},
-  storyPlan: () => ({ most: 1000 }),
+  storyPlan: () => ({ most: mockMost }),
 }));
 
 const signedIn = { user: { email: 'parent@example.com' } };
@@ -109,6 +110,37 @@ describe('makeStory', () => {
       await expect(makeStory(input)).rejects.toThrow('No new story');
     } finally {
       mockSession = signedIn;
+      make.mockRestore();
+    }
+  });
+
+  it('gives two the day after all were made, and one again after a story is left over', async () => {
+    mockMost = 1;
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    jest.useFakeTimers({ now: new Date(2026, 11, 24, 20) });
+    const makeAll = async (on: number) => {
+      jest.setSystemTime(new Date(2026, 11, on, 7));
+      let count = 0;
+      while (
+        await makeStory(input).then(
+          () => true,
+          () => false,
+        )
+      )
+        count++;
+      return count;
+    };
+    try {
+      expect(await makeAll(24)).toBe(1);
+      expect(await makeAll(25)).toBe(2);
+      expect(await makeAll(26)).toBe(2);
+      jest.setSystemTime(new Date(2026, 11, 27, 7));
+      await makeStory(input);
+      expect(await makeAll(28)).toBe(1);
+      expect(await makeAll(30)).toBe(1);
+    } finally {
+      mockMost = 1000;
+      jest.useRealTimers();
       make.mockRestore();
     }
   });

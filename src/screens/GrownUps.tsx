@@ -37,7 +37,15 @@ import {
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
-import { getDailyLimit, madeOn, perDayWithin, setPerDay, useToday } from '@/storyMaker/dailyLimit';
+import {
+  getDailyLimit,
+  madeOn,
+  mostAnyDay,
+  mostOn,
+  perDayWithin,
+  setPerDay,
+  useToday,
+} from '@/storyMaker/dailyLimit';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
@@ -332,6 +340,7 @@ function StoriesPerDay() {
   const account = useSuspense(getAccount);
   const plan = storyPlan(account, on);
   const trying = isTrying(account.signedIn);
+  const highestPick = mostAnyDay(plan.most);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -346,26 +355,26 @@ function StoriesPerDay() {
         {trying ? 'The first story is free. A free account makes more.' : planInWords(plan)}
       </Text>
       {trying ? null : (
-        <Text role="body" testID="made-today">
-          Made today: {madeOn(limit, on)} of {perDayWithin(limit, plan.most)}
-        </Text>
+        <>
+          <Text role="body" testID="made-today">
+            Made today: {madeOn(limit, on)} of {mostOn(limit, { on, most: plan.most })}
+          </Text>
+          <Choices
+            label="At most in one day"
+            options={Array.from({ length: highestPick }, (_, i) => ({
+              value: `${i + 1}`,
+              text: `${i + 1}`,
+            }))}
+            value={`${perDayWithin(limit, highestPick)}`}
+            // The highest is no pick, so it follows the plan when that changes.
+            onChange={(picked) =>
+              void ctrl.fetch(setPerDay, {
+                perDay: Number(picked) === highestPick ? null : Number(picked),
+              })
+            }
+          />
+        </>
       )}
-      {plan.most > 1 ? (
-        <Choices
-          label="Let your child make"
-          options={Array.from({ length: plan.most }, (_, i) => ({
-            value: `${i + 1}`,
-            text: `${i + 1}`,
-          }))}
-          value={`${perDayWithin(limit, plan.most)}`}
-          // All the plan makes is no pick, so it follows the plan when that changes.
-          onChange={(picked) =>
-            void ctrl.fetch(setPerDay, {
-              perDay: Number(picked) === plan.most ? null : Number(picked),
-            })
-          }
-        />
-      ) : null}
     </Stack>
   );
 }

@@ -115,11 +115,29 @@ describe('MakeStory daily limit', () => {
     try {
       save('story-limit', { perDay: null, day: '', made: 0 });
       await renderForm();
-      expect(screen.getByTestId('welcome').textContent).toContain('through March 4, then');
+      expect(screen.getByTestId('story-gift').textContent).toContain('through March 4, then');
       cleanup();
       save('story-limit', { perDay: 1, day: '', made: 0 });
       await renderForm();
-      expect(screen.queryByTestId('welcome')).toBeNull();
+      expect(screen.queryByTestId('story-gift')).toBeNull();
+    } finally {
+      mockPlan = { most: 3 };
+    }
+  });
+
+  it('says how a second story is earned, then why there are two', async () => {
+    mockPlan = { most: 1 };
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    try {
+      save('story-limit', { perDay: null, day: '', made: 0 });
+      await renderForm();
+      expect(screen.getByTestId('story-gift').textContent).toContain('you get 2 tomorrow');
+      cleanup();
+      save('story-limit', { perDay: null, day: dayOf(yesterday), made: 1, most: 1 });
+      await renderForm();
+      expect(screen.getByTestId('story-gift').textContent).toContain('You get 2 today');
+      expect(screen.getByTestId('stories-left').textContent).toBe('2 new stories left today');
     } finally {
       mockPlan = { most: 3 };
     }

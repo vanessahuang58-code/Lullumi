@@ -123,14 +123,15 @@ export const makeStory = new Endpoint(
     // Asked before making, so the second check below waits for nothing.
     const account = await getAccount();
     const trying = isTrying(account.signedIn);
-    const isLeft = () => {
+    const storyDay = () => {
       const on = today();
-      return storyIsLeft({ on, trying, most: storyPlan(account, on).most });
+      return { on, trying, most: storyPlan(account, on).most };
     };
-    if (!isLeft()) throw new NoStoryLeftError();
+    if (!storyIsLeft(storyDay())) throw new NoStoryLeftError();
     const made = await makeSafely(input);
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-    if (!isLeft()) throw new NoStoryLeftError();
+    const day = storyDay();
+    if (!storyIsLeft(day)) throw new NoStoryLeftError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
@@ -143,7 +144,7 @@ export const makeStory = new Endpoint(
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
-    const limit = countStory(trying);
+    const limit = countStory(day);
     return { made: values, limit, gone };
   },
   {

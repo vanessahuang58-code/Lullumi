@@ -100,12 +100,16 @@ describe('GrownUps', () => {
     }
   });
 
-  it('only says how many when the plan makes one a day', async () => {
+  it('says how a second story is earned when the plan makes one a day', async () => {
     mockPlan = { most: 1 };
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    save('story-limit', { perDay: null, day: dayOf(yesterday), made: 1, most: 1 });
     renderPage();
     answer('36');
-    expect(await screen.findByText(/^1 new story a day\./)).toBeTruthy();
-    expect(screen.queryByRole('radio', { name: '1' })).toBeNull();
+    expect(await screen.findByText(/^1 new story a day, or 2 the day after/)).toBeTruthy();
+    expect(screen.getByTestId('made-today').textContent).toBe('Made today: 0 of 2');
+    expect(screen.getByRole('radio', { name: '2' }).getAttribute('aria-checked')).toBe('true');
   });
 
   it('lets a grown-up pick the books’ language', async () => {

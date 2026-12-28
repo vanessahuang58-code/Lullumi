@@ -8,7 +8,16 @@ import { getReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
-import { getDailyLimit, perDayWithin, storiesLeft, useToday, whyNoStory } from './dailyLimit';
+import {
+  getDailyLimit,
+  madeOn,
+  mostAnyDay,
+  mostOn,
+  perDayWithin,
+  storiesLeft,
+  useToday,
+  whyNoStory,
+} from './dailyLimit';
 import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
 import type { StoryKind } from './types';
@@ -76,6 +85,17 @@ export function useStoryStarter() {
     }
   }
 
+  const mostToday = mostOn(limit, { on, most });
+  const canEarn = perDayWithin(limit, mostAnyDay(most));
+  let gift: string | undefined;
+  if (trying) gift = undefined;
+  else if (mostToday > most)
+    gift = `You get ${mostToday} today, because you made all your stories yesterday!`;
+  // Not when a grown-up picked fewer.
+  else if (plan.welcomeThrough && mostToday === most) gift = planInWords(plan);
+  else if (canEarn > mostToday && madeOn(limit, on) === 0)
+    gift = `Make today’s story, and you get ${canEarn} tomorrow!`;
+
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
   else if (kindWords.worry !== undefined) stop = 'worry';
@@ -92,9 +112,10 @@ export function useStoryStarter() {
     failed: status === 'failed',
     /** New stories left today. */
     left: storiesLeft(limit, { on, most }),
-    /** A new account's extra stories and when they end, unless a grown-up picked fewer. */
-    welcome:
-      plan.welcomeThrough && perDayWithin(limit, most) === most ? planInWords(plan) : undefined,
+    /** Good news about extra stories, today's or tomorrow's. */
+    gift,
+    /** New stories tomorrow makes when today's are all made. */
+    canEarn,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
     /** Set when a story can't be started now; `StoryStopCard` says why. */
