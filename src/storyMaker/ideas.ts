@@ -121,7 +121,7 @@ const notFriends = new Set(
 );
 
 /**
- * Everyone the dictionary files as a person that may become a story friend:
+ * People and storybook folk no list of ours has that may become a story friend:
  * kind helpers, storybook folk, and the animals filed with people ("bunny").
  */
 const gentlePeople = new Set(
@@ -130,7 +130,9 @@ const gentlePeople = new Set(
   gopher griffin hero heroine heron hiker inventor jester king knight librarian lifeguard magician
   mailman mermaid musician ninja nurse ostrich painter pianist pilot pirate pixie plumber poet
   postman prince princess queen ranger sailor santa scientist shepherd singer skater skunk sorcerer
-  sprite storyteller surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(/\s+/),
+  sprite storyteller superhero surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(
+    /\s+/,
+  ),
 );
 
 /**
@@ -213,6 +215,50 @@ const sortWords = [
   'seal',
 ];
 
+/**
+ * Words young children say all the time that our lists miss, or only have
+ * special kinds of ("African elephant"). What the story says comes first, then
+ * other ways to say it.
+ */
+const everydayWords: readonly (Ingredient & { readonly said: readonly string[] })[] = (
+  [
+    ['animals', 'Savanna and grassland', ['elephant', 'hippo', 'rhino']],
+    ['animals', 'Forest and woodland', ['fox', 'wolf', 'panda', 'bee', 'worm']],
+    [
+      'foods',
+      'Everyday foods',
+      [
+        'noodles|noodle',
+        'cheese',
+        'pickles|pickle',
+        'bread',
+        'candy',
+        'cookies|cookie',
+        'donuts|donut',
+        'sandwiches|sandwich',
+        'burgers|burger|hamburger',
+        'fries',
+        'milk',
+        'juice',
+        'rice',
+        'sushi',
+        'honey',
+        'cereal',
+        'lollipops|lollipop',
+        'peanut butter',
+      ],
+    ],
+    ['play', 'Classic toys', ['ball', 'doll', 'puzzle', 'blocks', 'toy train']],
+    ['objects', 'Things to find', ['phone']],
+    ['travel', 'Ways to travel', ['plane|airplane', 'fire truck|firetruck']],
+  ] as const
+).flatMap(([deck, group, items]) =>
+  items.map((item) => {
+    const [text, ...said] = item.split('|');
+    return { deck, group, text: text!, said: [text!, ...said] };
+  }),
+);
+
 /** Every ingredient by its lowercase name (and without a final "s"), built once. */
 function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
   if (lexicon) return lexicon;
@@ -231,6 +277,9 @@ function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
       (i) => i.text.toLowerCase().endsWith(` ${head}`) && !isNeverCast(i.text),
     );
     if (item) map.set(head, item);
+  }
+  for (const { said, ...item } of everydayWords) {
+    for (const word of said) if (!map.has(word)) map.set(word, item);
   }
   lexicon = map;
   return map;
@@ -356,21 +405,17 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       heard.push(word);
       continue;
     }
-    const known = dictionary.lookup(word);
     // Everything a story casts comes from lists we checked by hand: the ingredient and place
     // lists above, and the short list of gentle people ("a mermaid"). The dictionary has
-    // tombstones, sherry and tapeworms too, so it only tells us a person word is a person.
+    // tombstones, sherry and tapeworms too, so a word only it knows stays out.
     const before = lower[i - 1];
     const doing =
       before !== undefined &&
       (clauseStarts.has(before) || (before === 'that' && /[^s]s$/.test(word)));
-    if (
-      known?.kind === 'person' &&
-      !doing &&
-      gentlePeople.has(singular(word, dictionary)) &&
-      !notFriends.has(word)
-    ) {
-      people.push({ word: singular(word, dictionary), end: i });
+    // As it is first: "princess" is no plural of "princes".
+    const person = [word, singular(word, dictionary)].find((w) => gentlePeople.has(w));
+    if (!doing && person && !notFriends.has(word)) {
+      people.push({ word: person, end: i });
     }
   }
 

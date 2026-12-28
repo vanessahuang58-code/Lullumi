@@ -28,7 +28,7 @@ import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { Spark } from './sparks';
-import { storyKindInfo, storyKinds } from './types';
+import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 const ideaQuestion = 'What should the story be about?';
@@ -229,6 +229,74 @@ export function KindPicker({
   );
 }
 
+const lengthQuestion = 'How long?';
+const lengthsAloud = [
+  lengthQuestion,
+  ...bookLengths.map((b) => `${bookLengthInfo[b].label}: ${bookLengthInfo[b].pages} pages.`),
+].join(' ');
+
+/** How long the book is. Without a starter it rests, while the page gets ready. */
+export function LengthPicker({
+  starter,
+  spoken = false,
+}: {
+  readonly starter?: Pick<StoryStarter, 'length' | 'pickLength'>;
+  /** Has a speaker that reads the question and the lengths, for children who can't. */
+  readonly spoken?: boolean;
+}) {
+  const byDay = useByDay();
+  return (
+    <Stack gap="2">
+      <Inline gap="3" align="center" wrap="nowrap">
+        {spoken ? (
+          <ReadToMe size="small" text={lengthsAloud} label={`Read it to me: ${lengthQuestion}`} />
+        ) : null}
+        <Text role="label" style={styles.shrink}>
+          {lengthQuestion}
+        </Text>
+      </Inline>
+      <ByDay>
+        <View
+          style={styles.lengths}
+          accessibilityRole="radiogroup"
+          accessibilityLabel="How long the book is"
+        >
+          {bookLengths.map((b) => {
+            const { label, pages } = bookLengthInfo[b];
+            const selected = b === starter?.length;
+            return (
+              <Card
+                key={b}
+                interactive="true"
+                padding="2"
+                radius="lg"
+                style={[
+                  styles.length,
+                  byDay && styles.mist,
+                  selected && styles.selected,
+                  byDay && selected && styles.pickedByDay,
+                ]}
+                accessibilityRole="radio"
+                accessibilityLabel={`${label}, ${pages} pages`}
+                {...a11yState({ checked: selected })}
+                disabled={!starter}
+                onPress={() => starter?.pickLength(b)}
+              >
+                <Text role="label" style={styles.centered}>
+                  {label}
+                </Text>
+                <Text role="bodySm" tone="secondary" style={styles.centered}>
+                  {pages} pages
+                </Text>
+              </Card>
+            );
+          })}
+        </View>
+      </ByDay>
+    </Stack>
+  );
+}
+
 /** Makes the story, with how many are left beside it and what to do when it fails. */
 export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
   const making = starter?.making ?? false;
@@ -339,6 +407,9 @@ export function StoryStopCard({
 const styles = StyleSheet.create({
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
+  lengths: { flexDirection: 'row', gap: 8 },
+  length: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minHeight: 44 },
+  centered: { textAlign: 'center' },
   selected: { borderWidth: 2, borderColor: brand.violet },
   mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
   pickedByDay: { backgroundColor: lavender.picked },

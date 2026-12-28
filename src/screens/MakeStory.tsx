@@ -7,7 +7,7 @@ import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { pictureOf } from '@/storyMaker/pictures';
-import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { useStoryStarter } from '@/storyMaker/useStoryStarter';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
@@ -111,6 +111,8 @@ function IdeaForm() {
 
           {/* A story starter already has its kind. */}
           {starter.spark ? null : <KindPicker spoken starter={starter} />}
+
+          <LengthPicker spoken starter={starter} />
 
           <MakeRow starter={starter} />
         </Stack>

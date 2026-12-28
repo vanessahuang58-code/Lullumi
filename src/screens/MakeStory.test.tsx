@@ -206,7 +206,7 @@ describe('MakeStory story starters', () => {
     fireEvent.click(button(/Get a story starter/));
     expect(screen.getByText('What would you add?')).toBeTruthy();
     // The starter has its own kind.
-    expect(screen.queryByRole('radiogroup')).toBeNull();
+    expect(screen.queryByRole('radiogroup', { name: 'Kind of story' })).toBeNull();
     for (let left = 8; left > 0; left--) {
       const before = shown();
       fireEvent.click(button(new RegExp(`Switch it \\(${left} left\\)`)));
@@ -235,6 +235,16 @@ describe('MakeStory story starters', () => {
     // The first came free; each new kind used a switch.
     fireEvent.click(button(/Get a story starter/));
     expect(button(/Switch it \(6 left\)/)).toBeTruthy();
+  });
+
+  it('makes the book as long as picked, and keeps the pick', async () => {
+    await renderForm();
+    const length = (name: RegExp) => screen.getByRole('radio', { name });
+    expect(length(/Medium, 10 pages/).getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(length(/Long, 16 pages/));
+    await waitFor(() => expect(length(/Long, 16 pages/).getAttribute('aria-checked')).toBe('true'));
+    expect(loadSaved('reader-settings')).toMatchObject({ bookLength: 'long' });
+    forget('reader-settings');
   });
 
   it('makes the story from the starter and what was added, then starts fresh', async () => {

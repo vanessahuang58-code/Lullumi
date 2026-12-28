@@ -10,6 +10,7 @@ import {
 } from '@/stories/starter/types';
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
+import { bookLengths, type BookLength } from '@/storyMaker/types';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 const defaultGrade: SchoolGrade = 'K';
@@ -48,6 +49,8 @@ export class ReaderSettings extends Entity {
   readonly passLevel: PassLevel = 'try';
   /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
   readonly readAloudAtBedtime: boolean = false;
+  /** How long the books this family makes are. */
+  readonly bookLength: BookLength = 'medium';
 
   static override key = 'ReaderSettings';
 
@@ -77,6 +80,7 @@ export class ReaderSettings extends Entity {
       ...(typeof input.readAloudAtBedtime === 'boolean' && {
         readAloudAtBedtime: input.readAloudAtBedtime,
       }),
+      ...(bookLengths.includes(input.bookLength!) && { bookLength: input.bookLength }),
     };
   }
 }
@@ -108,6 +112,7 @@ export type ReaderSettingsValues = Pick<
   | 'readAloudWhat'
   | 'passLevel'
   | 'readAloudAtBedtime'
+  | 'bookLength'
 >;
 
 /** The child's part of the settings, which setup asks for. */

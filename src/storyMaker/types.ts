@@ -40,6 +40,18 @@ export function isStoryKind(value: unknown): value is StoryKind {
 export const companions = ['Lumi', 'Luna', 'Dream', 'Nova'] as const;
 export type Companion = (typeof companions)[number];
 
+/** How long a made book can be. A longer one has more happen in it, not more words for the same. */
+export const bookLengths = ['short', 'medium', 'long'] as const;
+export type BookLength = (typeof bookLengths)[number];
+
+export const bookLengthInfo: Readonly<
+  Record<BookLength, { readonly label: string; readonly pages: number }>
+> = {
+  short: { label: 'Short', pages: 7 },
+  medium: { label: 'Medium', pages: 10 },
+  long: { label: 'Long', pages: 16 },
+};
+
 /** What a family asks for when they make a story. */
 export interface StoryRequest {
   /** The idea, typed or said: "a dragon who loves pancakes". May be empty. */
@@ -48,6 +60,8 @@ export interface StoryRequest {
   readonly spark?: Spark;
   /** The kind of story; picked from the idea when left out. */
   readonly kind?: StoryKind;
+  /** Medium when left out. */
+  readonly length?: BookLength;
   /** Bedtime stories are calm and end with goodnight. Bedtime kind is always bedtime. */
   readonly mood: Mood;
   /** The child's school grade, so ingredients use words the child knows. */

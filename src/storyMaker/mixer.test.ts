@@ -11,9 +11,12 @@ import { recipes } from './recipes';
 import { quirks, shapeSuits, twists, twistSuits } from './skeletons';
 import { storyText } from './storyText';
 import {
+  bookLengthInfo,
+  bookLengths,
   emptyNotebook,
   storyKinds,
   writeInNotebook,
+  type BookLength,
   type MadeStory,
   type Notebook,
   type StoryKind,
@@ -49,22 +52,58 @@ describe('the Story mixer', () => {
     for (const idea of ideas) {
       for (const grade of grades) {
         for (const mood of ['daytime', 'bedtime'] as const) {
-          made.push(make({ kind, idea, grade, mood, seed: seed++ }));
+          const length = bookLengths[seed % bookLengths.length]!;
+          made.push(make({ kind, idea, grade, mood, length, seed: seed++ }));
         }
       }
     }
   }
 
-  it('makes a ten-page book in every version, with two questions', () => {
-    for (const { story } of made) {
-      for (const age of ageGroups) {
-        for (const level of readingLevels) {
-          expect(story.text[age][level]).toHaveLength(10);
-        }
-      }
+  it('makes a ten-page book with two questions when no length is picked', () => {
+    for (const kind of storyKinds) {
+      const { story } = make({ kind, seed: 3 });
       expect(story.scenes).toHaveLength(10);
       expect(story.choices?.map((c) => c.afterPage)).toEqual([2, 6]);
     }
+  });
+
+  it('makes every version as long as asked', () => {
+    for (const length of bookLengths) {
+      for (const kind of storyKinds) {
+        const { story } = make({ kind, length, seed: 11 });
+        const { pages } = bookLengthInfo[length];
+        expect(story.scenes).toHaveLength(pages);
+        for (const age of ageGroups) {
+          for (const level of readingLevels) {
+            expect(story.text[age][level]).toHaveLength(pages);
+          }
+        }
+      }
+    }
+    const asks = (kind: StoryKind, length: BookLength) =>
+      make({ kind, length, seed: 5 }).story.choices?.map((c) => c.afterPage);
+    expect(asks('silly', 'short')).toEqual([2, 4]);
+    expect(asks('silly', 'long')).toEqual([2, 8, 12]);
+    expect(asks('mystery', 'long')).toEqual([2, 7, 12]);
+  });
+
+  it('tells more in a long book, saying no page twice', () => {
+    for (let s = 0; s < 60; s++) {
+      const { story, entry } = make({ kind: storyKinds[s % 5]!, length: 'long', seed: 400 + s });
+      expect(entry.keys.filter((k) => k.startsWith('scene:'))).toHaveLength(3);
+      const pages = story.text['4-5'].simple;
+      expect(new Set(pages).size).toBe(pages.length);
+    }
+  });
+
+  it('gives what the family added its own part of a long book', () => {
+    const { story } = make({
+      idea: 'a dragon with a tuba',
+      kind: 'galaxy',
+      length: 'long',
+      seed: 21,
+    });
+    expect(story.text['4-5'].simple.join(' ')).toMatch(/picked up a tuba and played/);
   });
 
   it('fills every slot, and leaves only the child’s name for the reader', () => {

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import lumi from '@/assets/crew/cutout/lumi.webp';
 import { getStoryMakerReady } from '@/storyMaker/endpoints';
-import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { storyKindInfo } from '@/storyMaker/types';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { Glass } from '@/ui/Glass';
@@ -87,6 +87,7 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
               {kindsOpen && starter ? <KindPicker starter={starter} /> : null}
             </>
           )}
+          <LengthPicker starter={starter} />
           <MakeRow starter={starter} />
         </Stack>
       </View>

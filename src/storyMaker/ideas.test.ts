@@ -179,4 +179,21 @@ describe('what a child’s idea may bring into a story', () => {
     expect(idea.foods).toContain('lasagna');
     expect(readIdea('a mermaid', dictionary).friend?.kind).toBe('mermaid');
   });
+
+  it('knows the animals and foods young children say most', () => {
+    for (const friend of ['elephant', 'hippo', 'fox', 'panda', 'bee', 'princess', 'superhero']) {
+      expect(readIdea(`a ${friend} named Bo`, dictionary).friend?.kind).toBe(friend);
+    }
+    expect(readIdea('a cookie, cheese and noodles', dictionary).foods).toEqual([
+      'cookies',
+      'cheese',
+      'noodles',
+    ]);
+    for (const [text, thing] of [
+      ['a firetruck', 'fire truck'],
+      ['a ball', 'ball'],
+    ] as const) {
+      expect(readIdea(text, dictionary).heard).toEqual([thing]);
+    }
+  });
 });

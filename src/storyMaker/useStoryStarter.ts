@@ -6,7 +6,7 @@ import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
-import { getReaderSettings } from '@/reader/settings';
+import { getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
@@ -15,7 +15,7 @@ import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
 import { newSpark, sparkSwitches, type Spark } from './sparks';
 import { extraStories, starsInWords, withExtra } from './stars';
-import type { StoryKind } from './types';
+import type { BookLength, StoryKind } from './types';
 
 /** Why no story can be started right now. */
 export type StoryStop = 'worry' | NonNullable<ReturnType<typeof whyNoStory>>;
@@ -69,6 +69,7 @@ export function useStoryStarter() {
         ...(storyKind && { kind: storyKind }),
         ...(from && { spark: from }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
+        length: settings.bookLength,
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
@@ -118,6 +119,9 @@ export function useStoryStarter() {
     tuckedAway: kindWords.tuckedAway,
     kind,
     pickKind: setKind,
+    length: settings.bookLength,
+    /** Kept for the next books too. */
+    pickLength: (bookLength: BookLength) => void ctrl.fetch(saveReaderSettings, { bookLength }),
     /** The little idea the family is building on, if they asked for one. */
     spark,
     /** How many more times they may switch it. */
