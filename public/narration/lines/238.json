@@ -182,6 +182,7 @@
 "ho[tho]thot": ["511211ba861b1401b94c9c7aa29d5fb8"],
 "huffing": ["c529c5266df82c01d7457c1e9abfad1b"],
 "jingle-jingle": ["e6f1b97d02efde72d274454c2f5fe02e"],
+"mississip[pi]": ["5b547fd222441a80c6cbdd42524e00dd"],
 "moon[wick]": ["a9c7c2dc4fefdf98afc21324e5ecae41"],
 "night[time]": ["b859088b9524a9f1b881e079ae6bd864"],
 "pla[yer]": ["60b7d5261e6c526cb1723d647d997b3c"],
@@ -232,5 +233,6 @@
 "“You kept it on.": ["d3446e6ea7f8883a5565658a93c4b9ab"],
 "“You want to sing!”": ["e841b27e749bc22fe2ba809dcb95ee83"],
 "“Your jumper is inside out!” says {name}.": ["eddde7fb92cdfbbc54ff3d5b78fd70c2", 0.02, "{name}."],
+"“You’ve got tiny little hairs on you,” says {name}, leaning in.": ["37cd5e8f0c7f67ee22cc4592faf7cdd6", 0.02, "{name}", 0.15, "09600f49c0f0cf8a565c7686893259a4"],
 "": []
 }

@@ -111,6 +111,7 @@
 "Simple!": ["f7fd7ee18cdea75be40d1f93e5712b4d"],
 "So Wolfram does.": ["d77d79ee1db16dec29047b2a01c6792c"],
 "So glossy!”": ["cbd615c00ae89d546299c6d6c64e82de"],
+"So he closes it.": ["9ebfd6d3a85ae2ccf80a41795de7947c"],
 "So they hide by the brook and watch.": ["5df52373871304004fcb4b7756e78aa7"],
 "So {name} asks one small question: “If the gnome brings gold every Tuesday, why are you selling it?”": ["5368c9c2695bc022d187fb3548b7d567", 0.02, "{name}", 0.02, "b7a6713387fab424996a7877de6ae4f6"],
 "So {name} bends some cardboard into a curve.": ["b532813853318c05fc179f736d9a90a4", 0.02, "{name}", 0.02, "b51c1eb29b449f9230e78fcab1b4df3a"],
@@ -212,6 +213,7 @@
 "“But did you push?” she asks again.": ["7bd223df9d09fd02c0f429f6524e17dd"],
 "“But you have no claws.": ["aa4e3459ec86db28e2ed7fb3d811d202"],
 "“Can I eat rich?” asks Alfonso.": ["cf5e8a698b63d340a1ec06d1b8d46c50"],
+"“Dear Monty, No, thank you.": ["b850d3286b045666c94ef319a10c0735"],
 "“Don’t worry, we’ll fix it!” says {name}, and runs to the spaceship with Zib.": ["2256355b620825d8a12377fcbabc101b", 0.02, "{name}", 0.15, "aabb7b0c42ae8a43a90b0f5ad35354ae"],
 "“From in here!” sing the finches.": ["98afbb722c8067fbf87054b8ccd6d3fb"],
 "“GRRMMBL,” says the lion.": ["6eca990350cc0992e1f78dea0fe126d8"],
@@ -239,5 +241,6 @@
 "“Then you’ll miss it, and it will taste brand new.”": ["ba575045b0c7842519ce80eda6d521ce"],
 "“We are the most scared animals in the whole wide world.": ["851097b8c33b5c053a999da043c4dc4e"],
 "“You have only one,” says the pig.": ["fa0b25b21bca7c67d1b67d030974e54f"],
+"“You’re back!” he says.": ["376ae9ef91cf8dd9fde86af8a162456e"],
 "": []
 }

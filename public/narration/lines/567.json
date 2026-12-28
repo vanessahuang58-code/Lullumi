@@ -92,6 +92,7 @@
 "No wonder he snores!": ["751b8f6a418de7c855a121668eb2c0cb"],
 "Nova tries to cut the mane, but it’s magic hair, and the scissors bend like noodles.": ["edbd16b3843dd7b78d19f3a64e2813c6"],
 "Now I count my spots in the spoon.": ["2827fb2ef173067fdafc735dae876ae1"],
+"Now it is quiet in the pan.": ["447a52d3c04c92e6f0a06449f397cf2d"],
 "Now it sounds like a lullaby.": ["01e4e4ffb4f8cc955bc612d842fb73d8"],
 "Now she’s warm, and she isn’t hungry.": ["5857d83419fe0a077673e9df7ed402d0"],
 "Now the farmer is coming!": ["9cdfe287502b71c1e69263bbffd97ee5"],
@@ -139,6 +140,7 @@
 "The rain went drip.": ["049834741c7e3584c9abd4ca93de7788"],
 "The roundabout turns slower, slower.": ["7ca4496042574090145324a5a4977879"],
 "The two suns go down.": ["e5fd4fb562fda68e39ec54f474aa2e7d"],
+"The words don’t mean that YOU have to be the best.": ["7c14cd8ef5ebafd3c9090a6eec8b583d"],
 "Their paws were like doormats, their manes like the sun, and their snores made the grass wave.": ["2b8414825bd83e9f6c23993909e32667"],
 "Then it wiggles off his lip and runs away!": ["729fb3f7ee53b4bc7125fc3285b3bc99"],
 "Then the hat zooms right up to the very top of the clock tower.": ["39be0d3c3b3d0cc9d0012b900fb46bbb"],
@@ -202,6 +204,7 @@
 "til[ted]": ["71e6c2a06704c599dc9134ed62d76b72"],
 "uncon[vinced]": ["26478eda7f348f7ef5f42aa157b9bf13"],
 "war[mup]": ["e61c4617bb6fd5772fb60e30ad6b1bc9"],
+"zizz[le]zazzle": ["926e4cf487ab19a9c1f08de61b94e2a3"],
 "{name} and Dream sit close by.": ["{name}", 0.02, "6027d9e8dedf94071053ddee0c9b1dab"],
 "{name} doesn’t pick up a pebble.": ["{name}", 0.02, "2929500e583d22c6e18804b352438fd4"],
 "{name} falls off the balance beam and gets back on.": ["{name}", 0.02, "be7248ff5540a87997376649237d6253"],
@@ -219,6 +222,7 @@
 "“Gretchen!” called {name}.": ["00e42e52db2af75d4ccc4c432cf19857", 0.02, "{name}."],
 "“It’s looking for it!”": ["43a7accb96b3de7419e18534429163e6"],
 "“I’m still as big as a wolf,” he says.": ["53dc159ac5d83a24d52b165dd45879eb"],
+"“Oh dear,” says {name}, wiping flour off a nose.": ["487c18881cac8d9cdedcc49fa5e867eb", 0.02, "{name}", 0.15, "64054d8b2a448a1dfa82dd4740b099cc"],
 "“Sorry too.”": ["b85a095d298f92cb0f7fb811b94ee767"],
 "“TEN CRACKS!”": ["1652ce361e336d20d42dad0f7fd0124f"],
 "“That hammer is far too ssscary and noisy,” Cedric whispers, untangling himself.": ["a8049d613ab3a2847ff6f9543b046e6c"],
@@ -230,5 +234,6 @@
 "“Wake up, Lumi!”": ["76324cbde32c52eff364ae68f2510a23"],
 "“What can they DO?” asks {name}.": ["273a4e1bd1f6eecab98a9301c8e54fac", 0.02, "{name}."],
 "“When she says it now, she means it!”": ["3e38f0c1d9ab6eb3eed857a653a9a5a9"],
+"“Would anyone like a bath?”": ["52ef630f7319e6a19d0868d98e3739d0"],
 "": []
 }

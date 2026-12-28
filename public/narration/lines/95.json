@@ -72,6 +72,7 @@
 "It’s a story about a dragon named Pip, who lives in a cozy cave with a mountain of crunchy alphabet cookies, enough to last forever.": ["cbde4ec75631a3ee1ecc626c06ea025c"],
 "It’s not too heavy now!": ["04f77d22d56b1451be107381f99d0604"],
 "I’m here just for you.”": ["e4a50ee239889bac48da2c37976d664c"],
+"I’ve tried and tried.": ["bb505b40d8ea4f4ec670de42afc9dc6d"],
 "Kizzy puts her whole head in.": ["b7e809d22810dcbb93bd68fd5a5f98fc"],
 "Lambert looks up, yawns a long, slow yawn, and fills in seven letters of his crossword.": ["94f5a4e8a5afa49bb16fd21dc160f784"],
 "Later, a soft sound.": ["acb4cab5f4a71892deabaafced5a2238"],
@@ -242,5 +243,6 @@
 "“We never, ever get muddy!” says Bartolo.": ["02159b1c30dd3f2e5df6b09c21c23ac8"],
 "“What if Humbug falls?” whispers {name}, looking at the hard ground.": ["18a747c84c350501c7f9685b5769e146", 0.02, "{name}", 0.15, "36e6a1802e60a802002697db8c29183c"],
 "“Yours are wonderful too,” says Marisol.": ["2a2b695acacb2e062e2986af2b4de08b"],
+"“You’ve got tiny little hairs on you,” says {name}.": ["002689ecab8d07fca1e1e278ceb9901b", 0.02, "{name}."],
 "": []
 }

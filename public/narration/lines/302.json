@@ -53,6 +53,7 @@
 "His steel band rides on a big, slow truck, and hundreds of dancers in costumes follow behind.": ["190eca9c8801b37e2f79cde1bff73c06"],
 "Hot, hot!": ["e8b44b48c3cdf6c62c06b43a298aeac0"],
 "I didn’t know that!”": ["47a7fc532df4b2e7fe5344fb55adb2ee"],
+"I don’t know how to do it.": ["099b53b7efad56ee91b0aa495f2664fe"],
 "I gave your dumpling to Lumi.": ["6aaf36fc805b63c1322984b76f4590b5"],
 "I grab her tail and scramble up, up, up.": ["a48cb9ac1585dd3c3c1bb3e27f3c95fc"],
 "I need new ones.”": ["3be6e4dea2d807c43463e4ca3d3c5a7e"],
@@ -117,6 +118,7 @@
 "The King’s cheeks puff up like two balloons, ready for the biggest SPLENDID ever…": ["ec7e43e3e48f9660808bd50e83a6dd72"],
 "The boat tips left, then right.": ["072e661f9cbfafea4b631807eafe408f"],
 "The curtain rises.": ["fbd42d7837f44933c9044678bafa033b"],
+"The first one says: “Dear Harriet, MORE CAKE, PLEASE.": ["95c4f583c4aeef75f88851dc6f388580"],
 "The fish kites just hang down.": ["9ed56b74e2dd1a859373346fdd55c799"],
 "The forest glows again!": ["3320d37c7cfe"],
 "The ground is very far away.": ["6cbfc8aadac8fd6118f6e327026e1d69"],
@@ -181,6 +183,7 @@
 "au[re]lia": ["c85b60b21518f11e898e4352e8da56dd"],
 "badeuseyo": ["bace9b47108e1fac99a85d7b15460ad5"],
 "cleve[rest]": ["0a60d13c2f575a6ee08a033d43c8886f"],
+"de[signed]": ["7c217daab201ec0f99900ace087f3e60"],
 "din[ners]": ["30ef5aa591f03cb59becd30d36e11932"],
 "flu": ["4c8eaac3fdb69e9dc73689badbd821f5"],
 "giuli[a]": ["79a7a216db04bc80f31d4cb88ea97100"],
@@ -238,6 +241,7 @@
 "“Thank you, Mo,” says {name}.": ["646b7a8cad71ee7c5d8205252fb231c8", 0.02, "{name}."],
 "“Thank you, dear dirt!": ["ba9ec34eef5713752c3cecbb8a194a34"],
 "“That was the best tiny wish in a hundred years.”": ["6af5c8b83aefa8bcd6e13bb7a355c29e"],
+"“WE ARE NOT BABIES!” shout the carrots.": ["a0a615a7de4db26295dbcefdfe316062"],
 "“Yum!” he says, licking his lips.": ["6d4f59868589e67c010f3dfa5fca6c6b"],
 "": []
 }

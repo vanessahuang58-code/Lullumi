@@ -149,10 +149,12 @@
 "They’re the Pillow Patrol.": ["0b39874c981b18dec839d8e7dcb4cf0f"],
 "Tilda flaps her red flag.": ["d542254803f78acd5b5a664eff6a8352"],
 "Toast, sit there!": ["e6f2d5e0e50f14923e86706aebc08ee1"],
+"Tuck sings, “Roll, roll, slow, slow, slow.": ["066a96b09c08415e78b93a80203499d4"],
 "Twyla sings about everything: grass, clouds, her own feet.": ["fd13984c190f2ff2106d970ce5a92e28"],
 "Up pops Mossop.": ["05e5c6293563857368352e43d32b7e09"],
 "Up the rope ladder they climb, very quietly.": ["1d085d953a320cf2057a52c06f4396e4"],
 "We are all going to be okay.”": ["5b1e5875c313c24c2b1f2b65df64e3b5"],
+"Welcome to the Kitchen Circus!": ["8b74aae06bd1b28dbaa5757d3e2b8c8b"],
 "What should {name} bring chilly Jolyon with the mail: a warm sock to snuggle in, or a cup of cocoa?": ["2a0c9daee7db1595ab7aa271a1339cc8", 0.02, "{name}", 0.05, "3be9b176965db8f229ef60042e4962e5"],
 "What should {name} bring under the table for Coco: a slice of cake, or a quiet song?": ["7ff58b80dfe88ef1d22d20610b883dad", 0.02, "{name}", 0.02, "802abad494a7f408423724c0d15f7207"],
 "What should {name} give Woolly to help: {name}’s second-softest pillow, or a little blanket?": ["289f4bc13b432860ae10e8727febd6ca", 0.02, "{name}", 0.02, "cc7b44e22992e8b2863358ec8b0cf3f3", 0.02, "{name}’s", 0.02, "4a79cdda01ec2b69002895f697a9132f"],
@@ -256,6 +258,7 @@
 "“Did it work?” he asks.": ["6ee78ea38057142c74934e748793b026"],
 "“Do you want one more berry?” asks Mister Gripe.": ["58ea8e4be71a9da1e9ffedf70e97f41c"],
 "“Far too splashy.”": ["42bf1713ae8b5741b61641af0525dfbd"],
+"“He has one every Sunday.": ["7597c75905e1e0320e3ec347c9e28255"],
 "“He planted it for me.”": ["33ee39f31462f03ec1f3c3a07dfaccf0"],
 "“Hmmmf.”": ["b70c743b1a5f3493e6397d1a36fd76e8"],
 "“Hmph,” I said, picking a gooseberry off the very end of my nose.": ["f67e944dae87270b826d7fd148442ea9"],
@@ -274,5 +277,6 @@
 "“Watch this,” I say.": ["50c1efde8995f0f6a7764bdfd3707a95"],
 "“We are not good at fishing.”": ["70ce2d26815f96f8cdfb8b0d7fcf57f8"],
 "“We forgot the basil!” says {name}.": ["4c9eafe644e020f2c540cfe923b2e482", 0.02, "{name}."],
+"“You were gone for AGES!”": ["f1d58b4a2a0c9d54aa679b133b0bf69c"],
 "": []
 }

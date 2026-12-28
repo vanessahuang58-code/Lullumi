@@ -104,6 +104,7 @@
 "Slurp, slurp.": ["46e40bfb235263e64bdb351924f55638"],
 "Small troubles can wait till later.”": ["373e01562a04f01c1bcd5830d7bbac29"],
 "So Dream looks for something she knows.": ["e52641a786860983a0b0a7f0c9979e40"],
+"So I sniff {name}.": ["3c358226c715e475b5ae1a9c87a67be7", 0.02, "{name}."],
 "So Luna stays.": ["38aae6d5b5d935087bbf6bcb982db9f5"],
 "So he grows more leaves to make shade.": ["8b5355ca054d2546d969ba8a7b17b23f"],
 "Soft fireworks bloom far away.": ["139ac5720887fc451e84f0485164e7ed"],

@@ -131,6 +131,7 @@
 "Then a coat made of starlight floats down and wraps around Elsie.": ["617605e82cbb27c535dfbc924a157884"],
 "Then a gentle breeze blows across the top of the hill.": ["5a4b78585496641499784cda7f31bf73"],
 "Then both eyes pop open, very wide, because a speck of dust is floating by in the sunlight, and it might be important.": ["ee3ff2b89c68a58d2df777c3ff8c16f0"],
+"Then he says, “I liked the middle.”": ["e43e9e58a06770cc3bac519769de41fc"],
 "Then she grabs the other half and carries it around, so she can pull it over herself like a door.": ["a8830e0f2a4ac9c7efb7b8a8325ef9f0"],
 "Then she shuffles off to the kitchen to make tea.": ["db89322b665e795b6b3ce7626e0db239"],
 "Then the ball opens its eyes and winks.": ["be251472f2c53df1ae14109be8e68e66"],
@@ -176,6 +177,7 @@
 "[re]scue": ["8251ec3e93a126228059132390827335"],
 "[shel]ter": ["336eb202e70bdbd5a2d9d670034d90dc"],
 "[show]ing": ["e03525061010742d4f002fbada3f4e88"],
+"[ska]ters": ["8f218b2530017ca4001ce938ebb237e1"],
 "[span]ner": ["162b818d690ade5b4904f7970e6ca762"],
 "[toas]tily": ["73c1ecb7a75831b3a076482a4b43589e"],
 "[wil]metta": ["f03f870f50ba2216a6490af6dc8a7348"],
@@ -216,6 +218,7 @@
 "{name} carries a slice of cake out to the gate.": ["{name}", 0.02, "c6ac62ab8fc0b0f11b4c8fa0d0aaef44"],
 "{name} folds both arms and frowns.": ["{name}", 0.02, "fe774dfa1387d323d80cf54be896d45a"],
 "{name} has an idea and climbs up beside the goat.": ["{name}", 0.02, "0eeac1d94c7ba484ac19a26240138cc8"],
+"{name} has noodles.": ["{name}", 0.02, "a01193d791cc48bc0a57f0118aa6c50f"],
 "{name} holds the old teddy from home close and tight.": ["{name}", 0.02, "3feb4c951294aee8be75cb0332b1e751"],
 "{name} looks very closely at the roots, one by one, the way a real explorer would.": ["{name}", 0.02, "bad87d076ba282a1abd8e9268b750cb2"],
 "{name} pours the warm tea, drip, drip, drip.": ["{name}", 0.02, "4fed5920eef411db7352689e1df8dbfb"],
@@ -248,6 +251,7 @@
 "“That was simple.”": ["45c7432ce47ecf316ec9461ee49f983b"],
 "“They need music.": ["841a6d81ed5b2640c38b2ebf0f45274c"],
 "“We did it,” whispers Homer.": ["c85a4c2143bd35f3d30a714652ad3f93"],
+"“Would there be butter for me?”": ["1102d5e171bee29b089fc0450d1156fd"],
 "“You put a mask on a monkey, but it’s still a monkey,” says the prince.": ["60fe15f05dc7eb84b6223f11382fa98d"],
 "": []
 }

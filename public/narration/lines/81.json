@@ -66,6 +66,7 @@
 "Lumi has the hiccups, big bouncy ones that come out of nowhere.": ["fa12e63eab9b904b04f33043bb3c24a2"],
 "Lumi is always in a hurry.": ["21702c8764699824003e1723ee22385a"],
 "Mama listens.": ["007840b0f49f987450a7f9e0b6a6cf36"],
+"Margo gasps.": ["e91f9c0ec1921cfc1731ea3668338b91"],
 "Moon bun.": ["c8f479f28092703a5ac6cc30f815ac67"],
 "Next, a beaver says, “That’s silly!": ["32f43053705c9c12a03e74c53042a496"],
 "No lying across the lane!”": ["f309045016ef7b4a254796ebec9e8398"],
@@ -246,6 +247,8 @@
 "“Up you go, one at a time.”": ["611ab0363e162b4e8fe2a5d8fc1bbf8c"],
 "“Waffles needs a party,” says {name}.": ["1f4d2148ec3e6558d4721c2817e7b884", 0.02, "{name}."],
 "“What a pretty star!": ["038f35ce2a1df12f2390f28cec16d536"],
+"“What do I taste like?”": ["a57d20917c8656bff494bd702b48ac39"],
 "“You aren’t just my helper now.": ["e0d8bfa22adc3f8f5c2939be5b712413"],
+"“You just need a bit longer,” says Grandpa Lou, and he puts all three of us back in the pan.": ["2374fd6e8934927e675af20a79196dcb"],
 "": []
 }

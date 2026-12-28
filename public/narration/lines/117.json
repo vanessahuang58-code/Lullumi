@@ -12,6 +12,7 @@
 "And Mr. Grubbage’s other slipper is VERY stinky.": ["092c2223cd4d8a782f3e4469d0d5f4e1"],
 "And after every goal, no matter which team scores, Bouncy takes a tiny nap, and both teams wait patiently for him to wake up.": ["dbd8192d5f39723eddfa6fd26cf81c48"],
 "And big and loud can be gentle, while small can be pointy!”": ["731ad28110d2ce3ec8871c593a59515d"],
+"And now, if you’ll excuse us, we’re late for work.”": ["e02ac1370311a8c0b48d4e8384141967"],
 "Apron catch?": ["9bb012117853c0738156d9a218a5b84d"],
 "At bedtime, Swoopsy does his best loop-de-loop into the tree and lands upside down, right on the gluevine.": ["5b94c94bcdf13e197e9b837486d59fe4"],
 "At noon, flower petals and good wishes float over all the tiny things that people are holding up in their hands.": ["51180e7d609ca5f81c7cdb53b24ad80d"],
@@ -270,5 +271,6 @@
 "“The truth is better,” says Odessa.": ["e63efa10ad0046b239a857ce12fcd40c"],
 "“Then we splash!”": ["315a8dd9ceb2a1b675e08bb025582b7a"],
 "“Those hats made us look big,” says Tibby.": ["68e3749724381f81f2893e7785e23dad"],
+"“Will it hurt you?” asks {name}.": ["f47a4852063aa2c5450ee7b00f3b1dc8", 0.02, "{name}."],
 "": []
 }

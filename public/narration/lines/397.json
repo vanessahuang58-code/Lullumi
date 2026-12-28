@@ -146,6 +146,7 @@
 "The flamingos twirl on one pink leg, as light as morning air.": ["cabede2467ecfbf8b7a10eabf31c8c01"],
 "The judges clap!": ["3a996879793d806d173fbc4c3f0ae4fb"],
 "The lids pop off, one, two, three, four, five!": ["eb17390f9127f5010fd2f63784aa7ff2"],
+"The light comes on, the door opens, and in comes somebody with a lot of green hair.": ["94a07843923e9b9043efa8c73dd9d2b8"],
 "The mayor checks his thermometer.": ["457f30dd66be80224242bfb9bcf17658"],
 "The snakes hold the yarn.": ["7b85efb07e3e41c9a2da8755c053b82a"],
 "The song is very, very catchy.": ["03e05dabc5578d0af08c2d4f16e5b53b"],
@@ -191,6 +192,7 @@
 "boa": ["26f7fcaa1977f3b361bd2d52d1a5923f"],
 "ca[shews]": ["2861c461189367fe3335e75e50910d0d"],
 "dot[ty]": ["3783845c5127ae352127160a1d9f8d24"],
+"du[pin]": ["63e51fee20617fede0feb4b494a0860f"],
 "enjoys": ["3af33579d920ab02f53c294206a14ea3"],
 "fid[get]ta": ["242e4cdeb93b8cbcee0f38720ec7c0b5"],
 "fits": ["f0f6df5fb7f0444db23489ff256dbe8d"],
@@ -259,5 +261,6 @@
 "“What do you think?”": ["fdd114739096c2d2685188e145a6f1e5"],
 "“You look so pretty!”": ["ba08cfeb45d94b80068c7ddabc07df4b"],
 "“Your cherry is gone!” says {name}.": ["1afc6db498451f0fd866e56259733614", 0.02, "{name}."],
+"“Yuck,” we both say, at the very same time.": ["c2d5cb9d83e2e9cb0467b88e622452e5"],
 "": []
 }

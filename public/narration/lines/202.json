@@ -78,6 +78,7 @@
 "It is very quiet without your P.S.s.”": ["8ac197521cd326d2a6f491841c3d4b80"],
 "It keeps busily exploring.": ["543d6b60a13a38c693e78b8c9df17fe2"],
 "It’s a hot, buzzy afternoon.": ["acb6c87853d4ec245414884bdec5abe3"],
+"It’s a short list, but it’s a good one, and I don’t need any help with it, thank you.": ["467c664fea231b881bbb68ef93212f24"],
 "It’s skinny and bare!": ["bb41d0f72b901d62813bb4ea59a1cdc1"],
 "It’s the same tiny fish!": ["31efc0d8599f3730f656c57a9ad23828"],
 "I’m always spinning, and I keep my smooth grey stone under my arm.": ["4ea55d18434bad29ee587c48f91f0032"],
@@ -176,6 +177,7 @@
 "We still say “slow and steady wins the race,” like the tortoise who beat the hare.": ["5abed606ae845f945fc2e3091c1fec7d"],
 "Were they three?”": ["304fe3c2222462d5940ce60379644c83"],
 "Which are you, friend or not?": ["9fe5445f504a27ba2617c742edcdbc10"],
+"White, fluffy popcorn is flying all around.": ["f2d5def585c08103be156da763b2c706"],
 "You are a jackdaw, we think.": ["5e51c4037ab3b1825d0dcafa3cdca053"],
 "You catch a fish and draw around it with chalk.": ["7519819d82795d988550a0aa3ea00ef8"],
 "Your tail goes stiff as a broom and your stuffed cheeks go purple.": ["780986b4652ee0e540c58a23fb6c556a"],
@@ -213,6 +215,7 @@
 "hazelnut-sized": ["f32394dff5805998741a651a534c3788"],
 "hollypot": ["cb275cf283bf62a2d478a8b9f4170772"],
 "hot-water": ["30c8f22134e22ed215415f4ffcba1775"],
+"hypati[as]": ["079ab529ce5ccc3aa50ad31ed914e39f"],
 "jog[gles]": ["bb6b0c9ab2eeb1e6b6f6d34b029240db"],
 "kazoood[le]dooo": ["adb18ec0787682ddfffff036e9f10e2c"],
 "ladling": ["d6970b57f0b835e10e8ae7730673f1fb"],
@@ -265,5 +268,6 @@
 "“Who’s THAT one?”": ["939f7bdc85af2e7704862360b2717c1c"],
 "“Winning selfie time!”": ["d6a0c6cc0a57068b72749108766b266b"],
 "“You look different!”": ["08b287fd73b49136d7ad052c25cd8e66"],
+"“You work very hard,” says {name}.": ["21547d03e82911447347133ed86f8d40", 0.02, "{name}."],
 "": []
 }
