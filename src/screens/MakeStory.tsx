@@ -12,7 +12,8 @@ import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { kindHint } from '@/storyMaker/kindHints';
 import { useLivePictures } from '@/storyMaker/livePictures';
 import { pictureOf } from '@/storyMaker/pictures';
-import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { toldIdea } from '@/storyMaker/sparks';
+import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { ChoiceChips } from '@/ui/ChoiceChips';
@@ -130,6 +131,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
             <>
               <IdeaBox
                 spoken
+                sparks={false}
                 starter={starter}
                 ask="What do you wonder about?"
                 example="Sharks, the Moon, honey bees…"
@@ -141,7 +143,9 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
           ) : (
             <>
               <IdeaBox spoken starter={starter} />
-              <KindPicker spoken starter={starter} />
+              {/* A story starter already has its kind. */}
+              {starter.spark ? null : <KindPicker spoken starter={starter} />}
+              <LengthPicker spoken starter={starter} />
               <LookAndMake starter={starter} />
             </>
           )}
@@ -153,7 +157,9 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
 
 /** The looks that fit the idea, to pick one for the pictures, then the button that makes the story. */
 function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
-  const { idea, kind } = starter;
+  const { spark } = starter;
+  const idea = toldIdea(starter.idea, spark);
+  const kind = spark?.kind ?? starter.kind;
   const [picked, setPicked] = useState<number | undefined>(undefined);
   // Worked out again as the child types (without holding up typing).
   const lookFor = useDeferredValue(idea);

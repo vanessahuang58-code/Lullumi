@@ -15,7 +15,10 @@ import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ChangePassword } from '@/account/ChangePassword';
+import { isTrying } from '@/account/accounts';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
+import { daysVisited, getVisits } from '@/account/visits';
+import { useToday } from '@/family/days';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
@@ -43,7 +46,9 @@ import {
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { getTopics } from '@/storyMaker/endpoints';
-import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
+import { planInWords, storyPlan } from '@/storyMaker/plan';
+import { starsToLight, withExtra } from '@/storyMaker/stars';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -382,12 +387,18 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay =
-  'How many new stories your child can make each day. Reading them again is always unlimited.';
+const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited. Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.`;
 
 function StoriesPerDay() {
   const ctrl = useController();
   const limit = useSuspense(getDailyLimit);
+  const on = useToday();
+  const account = useSuspense(getAccount);
+  const plan = storyPlan(account, on);
+  const days = daysVisited(useSuspense(getVisits), on);
+  const mostToday = withExtra(plan.most, days);
+  const highestPick = plan.most + 1;
+  const trying = isTrying(account.signedIn);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -398,28 +409,33 @@ function StoriesPerDay() {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
       </Tooltip.Root>
-      <Inline
-        gap="2"
-        wrap="wrap"
-        accessibilityRole="radiogroup"
-        accessibilityLabel="New stories each day"
-      >
-        {dailyLimits.map((perDay) => {
-          const selected = perDay === limit.perDay;
-          return (
-            <Button
-              key={perDay ?? 'none'}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
-            >
-              {perDay ?? 'No limit'}
-            </Button>
-          );
-        })}
-      </Inline>
+      <Text role="body">
+        {trying ? 'The first story is free. A free account makes more.' : planInWords(plan)}
+      </Text>
+      {trying ? null : (
+        <>
+          <Text role="body" testID="made-today">
+            Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
+          </Text>
+          <Text role="body" testID="days-visited">
+            Days with Lullumi: {days}
+          </Text>
+          <Choices
+            label="At most in one day, with the extra story"
+            options={Array.from({ length: highestPick }, (_, i) => ({
+              value: `${i + 1}`,
+              text: `${i + 1}`,
+            }))}
+            value={`${perDayWithin(limit, highestPick)}`}
+            // The highest is no pick, so it follows the plan when that changes.
+            onChange={(picked) =>
+              void ctrl.fetch(setPerDay, {
+                perDay: Number(picked) === highestPick ? null : Number(picked),
+              })
+            }
+          />
+        </>
+      )}
     </Stack>
   );
 }

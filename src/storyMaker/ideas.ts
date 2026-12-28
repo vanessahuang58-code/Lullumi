@@ -4,6 +4,7 @@ import type { Dictionary } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
 import givenNamesData from './givenNamesData';
+import { lookBefore } from './looks';
 import { places } from './places';
 import { friendNames } from './recipes/shared';
 import { capitalize } from './template';
@@ -51,7 +52,7 @@ const notFriends = new Set(
 );
 
 /**
- * Everyone the dictionary files as a person that may become a story friend:
+ * People and storybook folk no list of ours has that may become a story friend:
  * kind helpers, storybook folk, and the animals filed with people ("bunny").
  */
 const gentlePeople = new Set(
@@ -60,7 +61,9 @@ const gentlePeople = new Set(
   gopher griffin hero heroine heron hiker inventor jester king knight librarian lifeguard magician
   mailman mermaid musician ninja nurse ostrich painter pianist pilot pirate pixie plumber poet
   postman prince princess queen ranger sailor santa scientist shepherd singer skater skunk sorcerer
-  sprite storyteller surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(/\s+/),
+  sprite storyteller superhero surfer swimmer teacher tiger unicorn whale wizard wren yeti`.split(
+    /\s+/,
+  ),
 );
 
 /**
@@ -143,6 +146,14 @@ const sortWords = [
   'seal',
 ];
 
+/** Other words children say for something on our lists. */
+const sameAs: Readonly<Record<string, string>> = {
+  plane: 'airplane',
+  firetruck: 'fire truck',
+  hamburger: 'burgers',
+  sandwich: 'sandwiches',
+};
+
 /** Every ingredient by its lowercase name (and without a final "s"), built once. */
 function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
   if (lexicon) return lexicon;
@@ -161,6 +172,15 @@ function ingredientLexicon(): ReadonlyMap<string, Ingredient> {
       (i) => i.text.toLowerCase().endsWith(` ${head}`) && !isNeverCast(i.text),
     );
     if (item) map.set(head, item);
+  }
+  // Foods are listed as a plateful ("cookies"), and a child may say just one.
+  for (const item of decks.foods) {
+    const one = item.text.toLowerCase().replace(/s$/, '');
+    if (!map.has(one)) map.set(one, item);
+  }
+  for (const [word, name] of Object.entries(sameAs)) {
+    const item = map.get(name);
+    if (item && !map.has(word)) map.set(word, item);
   }
   lexicon = map;
   return map;
@@ -230,6 +250,9 @@ export function isFriendlyName(given: string): boolean {
   return givenNames.has(word);
 }
 
+/** Lists of things a child may say the look of: "a tiny red bus". A friend's look is read apart. */
+const ownsLook: ReadonlySet<DeckName> = new Set(['objects', 'play', 'travel', 'music'] as const);
+
 /**
  * What a child's idea asks for. Blocked words are dropped first. Then the
  * idea's words are matched to the ingredient lists ("baby dragon", "pancakes"),
@@ -273,8 +296,22 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       const run = lower.slice(i, i + length).join(' ');
       const item = findIngredient(run);
       if (item) {
-        found.push({ deck: item.deck, group: item.group, text: item.text, end: i + length - 1 });
-        heard.push(item.text);
+        const last = found.at(-1);
+        const flavor =
+          item.deck === 'foods' && last?.deck === 'foods' && last.end === i - 1
+            ? [tokens[i - 1], tokens[i]].join(' ')
+            : undefined;
+        let text = item.text;
+        if (flavor && original.includes(flavor)) {
+          // "blueberry pancakes" are one food; "blueberry, pancakes" are two.
+          text = `${last!.text} ${item.text}`;
+          found.pop();
+          heard.pop();
+        } else if (ownsLook.has(item.deck)) {
+          text = [lookBefore(lower, i), item.text].filter(Boolean).join(' ');
+        }
+        found.push({ deck: item.deck, group: item.group, text, end: i + length - 1 });
+        heard.push(text);
         i += length - 1;
         matched = true;
       }
@@ -286,21 +323,17 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       heard.push(word);
       continue;
     }
-    const known = dictionary.lookup(word);
     // Everything a story casts comes from lists we checked by hand: the ingredient and place
     // lists above, and the short list of gentle people ("a mermaid"). The dictionary has
-    // tombstones, sherry and tapeworms too, so it only tells us a person word is a person.
+    // tombstones, sherry and tapeworms too, so a word only it knows stays out.
     const before = lower[i - 1];
     const doing =
       before !== undefined &&
       (clauseStarts.has(before) || (before === 'that' && /[^s]s$/.test(word)));
-    if (
-      known?.kind === 'person' &&
-      !doing &&
-      gentlePeople.has(singular(word, dictionary)) &&
-      !notFriends.has(word)
-    ) {
-      people.push({ word: singular(word, dictionary), end: i });
+    // As it is first: "princess" is no plural of "princes".
+    const person = [word, singular(word, dictionary)].find((w) => gentlePeople.has(w));
+    if (!doing && person && !notFriends.has(word)) {
+      people.push({ word: person, end: i });
     }
   }
 
@@ -348,6 +381,14 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     heard: [...new Set(heard)],
     removed,
   };
+}
+
+/**
+ * What a sentence of its own says a friend does: "loves pancakes" becomes
+ * "who loved pancakes". Only gentle words, like `clauseAfter`.
+ */
+export function saidAbout(doing: string): string | undefined {
+  return clauseAfter(['', 'who', ...(doing.toLowerCase().match(/[a-z]+/g) ?? [])], 0);
 }
 
 /**

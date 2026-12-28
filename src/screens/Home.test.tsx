@@ -4,13 +4,19 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { accounts } from '@/account/accounts';
 import { forget, loadSaved, save } from '@/storage/device';
-import { dayOf } from '@/storyMaker/dailyLimit';
+import { dayOf } from '@/family/days';
 import { storyMaker } from '@/storyMaker/endpoints';
 import type { MadeStory } from '@/storyMaker/types';
 import { stories } from '@/stories/catalog';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Home } from './Home';
+
+// So these don't change when the real plans' numbers do.
+jest.mock('@/storyMaker/plan', () => ({
+  storiesPerDay: {},
+  storyPlan: () => ({ most: 3 }),
+}));
 
 let mockSession: { user: { email: string } } | null = null;
 jest.mock('@supabase/supabase-js', () => ({
@@ -117,7 +123,8 @@ describe('Home story starter', () => {
       expect.objectContaining({ idea: 'a kite that sings' }),
     );
     expect(mockPush).toHaveBeenCalledWith(expect.objectContaining({ pathname: '/make' }));
-    expect(loadSaved('story-limit')).toMatchObject({ made: 1 });
+    // The free one only marks the day, so signing up gives the whole day's stories.
+    expect(loadSaved('story-limit')).toMatchObject({ day: dayOf(new Date()), made: 0 });
   });
 
   it('opens the kinds of story without losing the typed idea', async () => {

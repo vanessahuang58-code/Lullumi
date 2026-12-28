@@ -11,6 +11,7 @@ import {
 } from '@/stories/starter/types';
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
+import { bookLengths, type BookLength } from '@/storyMaker/types';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 const defaultGrade: SchoolGrade = 'K';
@@ -79,6 +80,8 @@ export class ReaderSettings extends Entity {
   readonly echoWait: EchoWait = 'normal';
   /** Whether those two were asked already: they are asked once, then kept for every book. */
   readonly echoAsked: boolean = false;
+  /** How long the books this family makes are. */
+  readonly bookLength: BookLength = 'medium';
 
   static override key = 'ReaderSettings';
 
@@ -113,6 +116,7 @@ export class ReaderSettings extends Entity {
       ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
       ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
+      ...(bookLengths.includes(input.bookLength!) && { bookLength: input.bookLength }),
     };
   }
 }
@@ -148,6 +152,7 @@ export type ReaderSettingsValues = Pick<
   | 'echoSize'
   | 'echoWait'
   | 'echoAsked'
+  | 'bookLength'
 >;
 
 /** After this many books in a row with the same reading help, covers stop asking about it. */
