@@ -138,7 +138,7 @@ def spoken_text(text):
 
 
 # Part of a word, as its sounds between slashes: "/dˈoʊ/" for the end of "window".
-SOUND = r'/(\S+)/'
+SOUND = r'(?<!\S)/(\S+)/(?=\.?(?:\s|$))'
 
 
 def speak(text, speed=SPEED):
@@ -519,8 +519,6 @@ def pack(out, app, sentences):
 
     {listed as: sentence} lists a recording under another name, as "win[dow]": "/dˈoʊ/".
     """
-    if isinstance(sentences, list):
-        sentences = {sentence: sentence for sentence in sentences}
     lines = packed_lines(app)
     added = 0
     os.makedirs(f'{app}/heart/names', exist_ok=True)
@@ -575,7 +573,11 @@ def pack_names(out, app):
 def main():
     what, *args = sys.argv[1:]
     if what == 'pack':
-        return pack(*args[:2], [s for path in args[2:] for s in json.load(open(path))])
+        wanted = {}
+        for path in args[2:]:
+            some = json.load(open(path))
+            wanted.update(some if isinstance(some, dict) else zip(some, some))
+        return pack(*args[:2], wanted)
     if what == 'keep':
         wanted = {s for path in args[1:] for s in json.load(open(path))}
         return write_lines({s: p for s, p in packed_lines(args[0]).items() if s in wanted}, args[0])
