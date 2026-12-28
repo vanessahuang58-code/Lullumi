@@ -75,7 +75,7 @@ const step4: PageTexts = [
   'Because Winslow is so calm, {name} can think. “Your flags are the problem! They’re too wide for the door. Take them off!” “Never!” cries Pomeroy. “Then nobody will know I’m important!”',
   'Winslow unbuckles his banner. “A general isn’t a flag, old chap,” he says, and pops through. Jitterella pops through too. Pomeroy waits for one more splat, then grumbles, “Hmph,” and tumbles in, right into the cocoa pot.',
   'Pomeroy drips cocoa and sighs. “I was so busy looking important, I forgot to be useful.” {name} has an idea. “What are mice best at?” “Squeezing through tiny places,” says Winslow.',
-  'Round two! No banners, just mice. They scurry through secret tunnels under the snow. Pomeroy hums a soft “Da-da-DAAA,” and fifty mice pop up everywhere at once. “Where did they all come from?” gasps Slinka.',
+  'Round two! No banners, just mice. They scurry through secret tunnels under the snow. Pomeroy hums a soft “Ta-ra, ta-RA,” and fifty mice pop up everywhere at once. “Where did they all come from?” gasps Slinka.',
   'For the first time ever, the Showdown is a draw. Everyone shares cocoa and toasts marshmallows on the old banner poles. Slinka hands back Reginald, but Winslow tucks him into a chilly bird’s nest instead.',
   '“Show-off things can get you stuck,” says Winslow, his bald head shining under three moons, “and a good laugh at yourself keeps you warm.” {name} sips cocoa, and everyone says, “Cool, cool, cool as snow.”',
 ];
@@ -95,7 +95,7 @@ const step5: PageTexts = [
   'Because Winslow stays so calm, {name} can think. {name} looks at the tiny door, then up at the wide flags. “Your banners are too big for the door! Take them off!” “Never!” cries Pomeroy. “Then nobody will know I’m important!”',
   'Winslow unbuckles his banner. “A general isn’t a flag, old chap,” he says, and pops through. Jitterella pops through too. Pomeroy holds on for one more splat. Then, with a grumpy “Hmph,” he unbuckles and tumbles in, straight into the cocoa pot.',
   'Pomeroy sits there, dripping cocoa, and sighs. “I was so busy looking important, I forgot to be useful.” {name} has an idea. “What are mice best at?” “Squeezing through tiny places,” says Winslow slowly. “Exactly,” says {name}.',
-  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft “Da-da-DAAA,” and fifty mice pop up everywhere at once.',
+  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft “Ta-ra, ta-RA,” and fifty mice pop up everywhere at once.',
   'For the first time ever, the Great Snowball Showdown is a draw. Everybody, weasels too, shares cocoa by the fort, toasting marshmallows on the old banner poles. Slinka hands back Reginald, but Winslow tucks him into a chilly little bird’s nest instead.',
   '“Show-off things can get you stuck,” says Winslow, his bald head shining under three moons, “and a good laugh at yourself keeps you warm.” {name} sips cocoa, and everyone says, “Cool, cool, cool as snow.”',
 ];
@@ -115,7 +115,7 @@ const step6: PageTexts = [
   'Because Winslow is so calm, {name} can think. {name} looks at the tiny door, then up at the great wide flags. “Your banners are the problem! They’re too big for the door. Take them off!” “Never!” cries Pomeroy. “Then nobody will know I’m important!”',
   'Winslow unbuckles his banner. “A general isn’t a flag, old chap,” he says, and pops through. Jitterella unbuckles hers and pops through too. Pomeroy holds on for one more snowball. Splat. Then, with a grumpy “Hmph,” he unbuckles and tumbles in, straight into the cocoa pot.',
   'Pomeroy sits there, dripping cocoa, and sighs. “I was so busy looking important, I forgot to be useful.” {name} has an idea. “What are mice best at?” “Squeezing through tiny places,” says Winslow, slowly, the way he does everything. “Exactly,” says {name}.',
-  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft and very proud “Da-da-DAAA,” and fifty mice pop up everywhere at once.',
+  'Round two! No banners this time, just mice. They scurry through secret tunnels under the snow. Pomeroy gives the signal, a soft and very proud “Ta-ra, ta-RA,” and fifty mice pop up everywhere at once.',
   'For the first time ever, the Great Snowball Showdown is a draw. Everybody, weasels too, shares cocoa by the fort, toasting marshmallows on the old banner poles. Slinka hands back Reginald, but Winslow tucks him into a chilly little bird’s nest instead. “He was never really mine.”',
   '“Show-off things can get you stuck,” says Winslow, his bald head shining under three moons, “and a good laugh at yourself keeps you warm.” Pomeroy hums the quietest fanfare in the world. {name} sips cocoa, and everyone says, “Cool, cool, cool as snow.”',
 ];

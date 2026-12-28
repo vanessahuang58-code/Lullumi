@@ -153,7 +153,7 @@ export default {
         {
           icon: '🎶',
           label: 'Sing a song',
-          line: '{name} sings, “Goats, goats, come and eat with us!”',
+          line: '{name} says, “Goats, goats, come and eat with us!”',
         },
         {
           icon: '🪧',

@@ -154,7 +154,7 @@ export default {
   choices: [
     {
       afterPage: 6,
-      ask: 'Cedric wants to ask the file again. What should {name} suggest: say please very, very nicely, or sing a hungry song?',
+      ask: 'Cedric wants to ask the file again. What should {name} suggest: say please very, very nicely, or say a hungry rhyme?',
       options: [
         {
           icon: '🙏',
@@ -163,8 +163,8 @@ export default {
         },
         {
           icon: '🎵',
-          label: 'Sing a hungry song',
-          line: 'Cedric sings, “Rumble, rumble, tum-tum-tee, is there a snack for hungry me?”',
+          label: 'Say a hungry rhyme',
+          line: 'Cedric says, “Rumble, rumble, tum-tum-tee, is there a snack for hungry me?”',
         },
       ],
     },

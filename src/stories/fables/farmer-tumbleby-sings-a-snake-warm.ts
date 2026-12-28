@@ -141,7 +141,7 @@ export default {
   touches: ['shout-along', 'dance-break'],
   source: { tale: 'The Farmer and the Snake', origin: 'Aesop’s Fables (Townsend no. 24)' },
   blurb:
-    'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
+    'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She rhymes it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
   lesson: 'Be kind, but be wise too: kindness doesn’t mean letting someone take everything.',
   artStyle:
     'Chunky, cheerful crayon and wax-resist on cream paper, with snow left as bare paper and warm kitchen light scribbled in thick orange and gold. Palette: snow white, berry red, porridge cream, shed green and a cool lilac for shadows. Frostbottom Farm has a red kitchen door with a big iron key, a round black stove, a rocking chair with a heart cut-out, and a little green shed with a rumbling boiler. Farmer Tumbleby is a big, round, pink pig in blue dungarees and red wellies, with a pom-pom earmuff band and her mouth always open mid-song; little musical notes float near her on every page except page 12. Sylvester Wrigglesby is a slim, smooth snake with yellow and black zigzag stripes, heavy-lidded eyes and a very smug smile; frozen, he is perfectly straight with frost on his stripes; when he freezes in the game, he freezes in a funny wiggle shape. The three hens are speckled brown, with tiny red knitted leg-warmers, and they share one patchwork blanket. The flowerpot bed is terracotta with a red hot-water bottle peeking out.',

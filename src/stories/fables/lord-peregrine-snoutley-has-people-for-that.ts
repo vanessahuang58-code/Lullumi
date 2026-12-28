@@ -179,7 +179,7 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'How should {name} cheer from the jetty: clap and stamp, or sing a kicking song?',
+      ask: 'How should {name} cheer from the jetty: clap and stamp, or call out a kicking rhyme?',
       options: [
         {
           icon: '👏',
@@ -188,8 +188,8 @@ export default {
         },
         {
           icon: '🎵',
-          label: 'Sing a kicking song',
-          line: '{name} sings, “Kick, kick, splash!” I pretend not to hear.',
+          label: 'A kicking rhyme',
+          line: '{name} calls, “Kick, kick, splash!” I pretend not to hear.',
         },
       ],
     },

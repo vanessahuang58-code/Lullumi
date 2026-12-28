@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'I fly home to my family. But I still have some dust on me. “Who’s that white bird? Only ravens live here!”',
   'I sit on a lamppost, all alone. {name} looks up at me. “Who do you miss?” asks {name}. I miss my family.',
   'Then it rains, soft and slow. The rain washes off the dust. I’m black again!',
-  'I sing the song that my family sings at night. “KRUK! All’s well!” They know my voice! It’s me!',
+  'I call out what my family calls out every night. “KRUK! All’s well!” They know my voice! It’s me!',
   'My granny gives me a hug. “We missed you,” she says. I tried to be a swan and a dove. But I like being me.',
   'The stars look so bright next to my black feathers. Goodnight, {name}. KRUK.',
 ];
@@ -55,7 +55,7 @@ const step3: PageTexts = [
   'I fly home, still dusty. My family squints at me. “Who’s that pale thing? Ravens only.” Oh dear.',
   'I sit on a lamppost, belonging nowhere. {name} looks up and asks, “Which home do you miss most?”',
   'Pitter-patter. Soft rain falls. The dust washes away. The water finally does something! I am black again.',
-  'It’s time for the night watch, so I sing it. “KRUK! All’s well!” My family knows my voice at once!',
+  'It’s time for the night watch, so I call it. “KRUK! All’s well!” My family knows my voice at once!',
   'Granny Krawk tucks me in. “We missed your impressions.” I tried being a swan and a dove. Being me fits best.',
   'The stars twinkle brighter against my black feathers. Shh. KRUK… all’s well. Goodnight, {name}.',
 ];
@@ -75,7 +75,7 @@ const step4: PageTexts = [
   'I fly home to the bell tower, still dusty and pale. My family squints at me. “Who’s that? A ghost-pigeon? Ravens only, thank you.” Oh dear. Oh dear, oh dear.',
   'I sit on a lamppost, belonging nowhere, which is a very lonely place to sit. {name} looks up at me and asks a quiet question: “Which home do you miss most?”',
   'I know the answer straight away. Pitter-patter. A soft rain begins. The dust washes off, feather by feather. All that water finally does something! I am black again.',
-  'The town clock strikes, and nobody is singing the night watch. So I fly up and sing it. “KRUK! All’s well!” My family knows my voice at once. “Corvina!”',
+  'The town clock strikes, and nobody is calling the night watch. So I fly up and call it. “KRUK! All’s well!” My family knows my voice at once. “Corvina!”',
   'Granny Krawk tucks me under her wing. “We missed your impressions, my pet.” I tried being a swan and I tried being a dove. Being me fits best.',
   'Up in the bell tower, the stars twinkle brighter against my black feathers. Lady Glissade was right, by the way. Shh, now. KRUK… all’s well. Goodnight, {name}.',
 ];
@@ -95,7 +95,7 @@ const step5: PageTexts = [
   'I fly home to the bell tower, still dusty and pale. My family squints at me. “Who’s that? A ghost-pigeon? Ravens only, thank you.” Oh dear. Oh dear, oh dear, oh dear.',
   'I sit on a lamppost, belonging nowhere, which is a very lonely place to sit. {name} looks up at me from the path below and asks one quiet question: “Which home do you miss most?”',
   'I know the answer straight away. Then, pitter-patter, a soft rain begins. The dust washes off, feather by feather. All that water finally does something useful! I am black again.',
-  'The town clock strikes, and nobody is singing the night watch. So I fly up and sing it, loud and croaky. “KRUK! All’s well!” My family knows my voice at once. “Corvina!”',
+  'The town clock strikes, and nobody is calling the night watch. So I fly up and call it, loud and croaky. “KRUK! All’s well!” My family knows my voice at once. “Corvina!”',
   'Granny Krawk tucks me under her big, scruffy wing. “We missed your impressions, my pet.” I tried being a swan, and I tried being a dove. Being me, it turns out, fits best.',
   'Up in the bell tower, the stars twinkle brighter against my black feathers. Lady Glissade was right, by the way. Don’t tell her. Shh, now. KRUK… all’s well. Goodnight, {name}.',
 ];
@@ -115,7 +115,7 @@ const step6: PageTexts = [
   'I fly home to the bell tower, still dusty and pale. My family squints at me. “Who’s that? A ghost-pigeon? Sorry, ravens only, thank you.” Oh dear. I tried so hard to fit in somewhere new that I don’t fit in at home.',
   'I sit on a lamppost, belonging nowhere at all, which is a very lonely place to sit. {name} looks up at me from the path below, under the lantern light, and asks one quiet question: “Which home do you miss most?”',
   'I know the answer straight away. Then, pitter-patter, a soft, warm rain begins. The moon-dust washes off, feather by feather, until it’s all gone. All that water finally does something useful! I am black again, from beak to tail.',
-  'The town clock strikes nine, and nobody is singing the night watch. So I fly up and sing it, loud and croaky and completely me. “KRUK! All’s well!” My family knows my voice at once. “Corvina! You’re back!”',
+  'The town clock strikes nine, and nobody is calling the night watch. So I fly up and call it, loud and croaky and completely me. “KRUK! All’s well!” My family knows my voice at once. “Corvina! You’re back!”',
   'Granny Krawk tucks me under her big, scruffy wing. “We missed your impressions, my pet. Nobody does a squeaky door like you.” I tried being a swan, and I tried being a dove. Being me, it turns out, fits best.',
   'Up in the bell tower, the stars twinkle brighter against my black feathers, like sugar on a dark blanket. Lady Glissade was right, by the way. Please don’t tell her. Shh, now. KRUK… all’s well. Goodnight, {name}.',
 ];

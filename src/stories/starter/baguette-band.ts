@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'It’s early in the morning in Paris. {name} is helping Madame Anouk in her bakery. It smells so good!',
   'She takes the baguettes out of the oven. They’re long, crunchy loaves of bread. They’re hot, and they make little sounds as they cool down. Crackle, crackle, pop!',
-  '“Listen,” says Madame Anouk. “The bread is singing!” And today, it really is! “Bon-jour!” sing the baguettes. That means hello.',
+  '“Listen,” says Madame Anouk. “The bread is singing!” And today, it really is! “Bon-jour!” say the baguettes. That means hello.',
   'Now everything in the bakery wants to play! Two baguettes tap like drumsticks. A croissant toots like a horn. A jam jar shakes. It’s a band!',
   'A band needs a leader to show it when to play. {name} picks up a long, thin breadstick and waves it. {name} is the leader!',
   'The band goes out the door and marches down the hill. {name} goes first. Crumbs fall all over the street!',
@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'The band plays faster and faster, and louder and louder! Crumbs fly everywhere. A man’s hat flies off! It’s too fast!',
   '{name} is the leader, so {name} can stop them. {name} holds the breadstick up high. “FREEZE!” And everyone stops!',
   'Now {name} waves the breadstick very softly. The band plays soft and slow. Little birds come to dance and eat the crumbs.',
-  '“Tap your toes and clap your hands! Here comes the Baguette Band!” Now everyone at the market sings along.',
+  '“Tap your toes and clap your hands! Here comes the Baguette Band!” Now everyone at the market joins in.',
   'They go back to the bakery. They all have crumbs on their noses! Madame Anouk laughs. “What a good song!” she says.',
 ];
 
@@ -36,7 +36,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Early one morning in Paris, {name} helps Madame Anouk open her little bakery on Rue des Martyrs. It smells warm and toasty.',
   'Long, golden baguettes cool on the rack. Crackle, crackle, pop! Their crusts make tiny noises as they cool.',
-  '“Listen,” says Madame Anouk. “Bakers say the bread is singing.” And today, it really is! “Bon-jour!” sing the baguettes.',
+  '“Listen,” says Madame Anouk. “Bakers say the bread is singing.” And today, it really is! “Bon-jour!” say the baguettes.',
   'Two baguettes tap like drumsticks. A croissant toots like a horn, and then once more. A jam jar goes shake-shake. “Tap your toes and clap your hands, here comes the Baguette Band!”',
   '“Every band needs a leader,” booms the big round loaf. {name} picks up a skinny breadstick and holds it up high.',
   'Out the door and down the hill goes the band, with {name} in front. Crumbs fall on the street like snow.',
@@ -44,7 +44,7 @@ const step3: PageTexts = [
   'Faster! Louder! Every extra toot from the croissant makes the band speed up. Crumbs fly everywhere. A man’s hat spins off and lands on a cabbage!',
   '{name} lifts the breadstick high. “FREEZE!” The drums stop. The horn stops. The whole market stands as still as statues.',
   'Then {name} waves the breadstick softly, slowly. The band plays a gentle song, and brown sparrows hop in to dance on the crumbs.',
-  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market sings, and the croissant’s extra toot is the perfect ending.',
+  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market joins in, and the croissant’s extra toot is the perfect ending.',
   'Back at the bakery, there are crumbs on every nose. Madame Anouk laughs. “Lots of crumbs means a very good song!”',
 ];
 
@@ -52,7 +52,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Early one morning in Paris, while the streets are still sleepy, {name} helps Madame Anouk open her little bakery on Rue des Martyrs. The whole shop smells warm and toasty.',
   'Long, golden baguettes cool on the wire rack. Crackle, crackle, pop! As they cool, their crispy crusts make tiny cracking noises, like rain on a roof.',
-  '“Listen,” says Madame Anouk, cupping her ear. “Bakers in Paris say that when the crust crackles, the bread is singing.” And today, it really is! “Bon-jour!” sing the baguettes.',
+  '“Listen,” says Madame Anouk, cupping her ear. “Bakers in Paris say that when the crust crackles, the bread is singing.” And today, it really is! “Bon-jour!” say the baguettes.',
   'Two baguettes tap on the counter like drumsticks. A croissant toots like a little curly horn, and then once more, just because. A jam jar goes shake-shake-shake. “Tap your toes and clap your hands, here comes the Baguette Band!”',
   '“Every band needs a leader,” booms the big round loaf, who plays the bass drum. {name} picks up a skinny breadstick and holds it up high, just like a real conductor.',
   'Out the door and down the hill goes the band, with {name} in front and Madame Anouk hurrying behind, brushing up crumbs with her tiny brush. More crumbs fall like snowflakes.',
@@ -60,7 +60,7 @@ const step4: PageTexts = [
   'Faster! Louder! Every extra toot from the croissant makes the drums go faster. Crumbs fly everywhere, and a gentleman’s hat spins off his head and lands on a cabbage!',
   '{name} lifts the breadstick high and calls, “FREEZE!” The drums stop. The horn stops. The jam jar stops mid-shake. The whole market stands as still as statues. Can you freeze too?',
   'Then {name} waves the breadstick softly and slowly. The band plays a gentle song, and little brown sparrows hop out from under the stalls to dance on the crumbs.',
-  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market sings, and this time the croissant’s extra toot is the perfect ending. A boy nibbles the tip of his baguette on the way home, the way kids in Paris do.',
+  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market joins in, and this time the croissant’s extra toot is the perfect ending. A boy nibbles the tip of his baguette on the way home, the way kids in Paris do.',
   'Back at the bakery, there are crumbs on every nose and in every pocket. Madame Anouk just laughs. “Lots of crumbs,” she says, “means it was a very good song.”',
 ];
 
@@ -68,7 +68,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Early one morning in Paris, while the streets are still sleepy and blue, {name} helps Madame Anouk open her little bakery on Rue des Martyrs. The whole shop smells warm, buttery and toasty.',
   'Long, golden baguettes cool on the wire rack by the window. Crackle, crackle, pop! As they cool, their crispy crusts make tiny cracking noises, like rain tapping on a roof.',
-  '“Listen,” says Madame Anouk, cupping her ear. “Bakers in Paris say that when the crust crackles, the bread is singing.” And today, for the very first time, it really is! “Bon-jour!” sing the baguettes.',
+  '“Listen,” says Madame Anouk, cupping her ear. “Bakers in Paris say that when the crust crackles, the bread is singing.” And today, for the very first time, it really is! “Bon-jour!” say the baguettes.',
   'Two baguettes tap on the counter like drumsticks. A croissant toots like a little curly horn, and then once more, just because. A jar of apricot jam goes shake-shake-shake. “Tap your toes and clap your hands, here comes the Baguette Band!”',
   '“Every band needs a leader,” booms the big round loaf, who plays the bass drum with his tummy. {name} picks up a skinny breadstick and holds it up high, just like a real conductor.',
   'Out the door and down the hill goes the band, with {name} in front and Madame Anouk hurrying behind, brushing up crumbs with the tiny brush she keeps in her apron. More crumbs fall like golden snowflakes.',
@@ -76,7 +76,7 @@ const step5: PageTexts = [
   'Faster! Louder! The croissant keeps adding extra toots, so the baguettes drum faster on the melons. Crumbs fly everywhere, and a gentleman’s hat spins right off his head and lands on a cabbage!',
   '{name} lifts the breadstick high and calls, “FREEZE!” The drums stop. The horn stops. The jam jar stops in the middle of a shake. The whole market stands as still as statues. Can you freeze too?',
   'Then {name} waves the breadstick softly and slowly, like stirring honey. The band plays a gentle song, and little brown sparrows hop out from under the stalls to dance on the crumbs.',
-  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market sings, and this time the croissant’s extra toot is the perfect ending. A boy nibbles the crunchy tip of his baguette on the way home, the way kids in Paris do.',
+  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market joins in, and this time the croissant’s extra toot is the perfect ending. A boy nibbles the crunchy tip of his baguette on the way home, the way kids in Paris do.',
   'Back at the bakery, there are crumbs on every nose, in every pocket and in Madame Anouk’s hair. She just laughs. “Lots of crumbs,” she says, “means it was a very good song.”',
 ];
 
@@ -84,7 +84,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Early one morning in Paris, while the streets are still sleepy and blue, {name} helps Madame Anouk open her little bakery on Rue des Martyrs, a hilly street famous for its food shops. The whole shop smells warm, buttery and toasty.',
   'Long, golden baguettes cool on the wire rack by the window. Crackle, crackle, pop! As they cool, their crispy crusts make tiny cracking noises, like rain tapping on a roof or a fire popping in winter.',
-  '“Listen,” says Madame Anouk, cupping her ear. “Bakers in Paris say that when the crust crackles, the bread is singing.” And today, for the very first time ever, it really is! “Bon-jour!” sing the baguettes.',
+  '“Listen,” says Madame Anouk, cupping her ear. “Bakers in Paris say that when the crust crackles, the bread is singing.” And today, for the very first time ever, it really is! “Bon-jour!” say the baguettes.',
   'Two baguettes tap on the counter like drumsticks. A croissant toots like a little curly horn, and then once more, because this croissant always plays one toot too many. A jar of apricot jam goes shake-shake-shake, like a maraca full of sunshine. “Tap your toes and clap your hands, here comes the Baguette Band!”',
   '“Every band needs a leader,” booms the big round loaf, who plays the bass drum with his round tummy. {name} picks up a ficelle, the skinniest bread in the shop, and holds it up high, just like a real conductor.',
   'Out the door and down the hill goes the band, with {name} in front and Madame Anouk hurrying behind, brushing up every crumb with the tiny brush she always keeps in her apron pocket. It is hopeless. More crumbs fall like golden snowflakes.',
@@ -92,7 +92,7 @@ const step6: PageTexts = [
   'Faster! Louder! The croissant keeps adding extra toots, so the baguettes drum faster and faster on the melons, bonk, bonk, bonk. Crumbs fly everywhere, and a gentleman’s hat spins right off his head and lands neatly on a cabbage!',
   '{name} lifts the breadstick high and calls, “FREEZE!” The drums stop. The horn stops. The jam jar stops in the middle of a shake. The whole market stands as still as the statues in the park. Can you freeze too? Hold it… hold it…',
   'Then {name} waves the breadstick softly and slowly, like stirring a pot of honey. The band plays a gentle, swaying song, and little brown sparrows hop out from under the stalls to dance on the crumbs, peck, hop, peck.',
-  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market sings, and this time the croissant’s extra toot is the perfect ending. A boy nibbles the crunchy tip of his baguette on the way home, the way kids in Paris have done for a very long time.',
+  '“Tap your toes and clap your hands, here comes the Baguette Band!” The whole market joins in, and this time the croissant’s extra toot is the perfect ending. A boy nibbles the crunchy tip of his baguette on the way home, the way kids in Paris have done for a very long time.',
   'Back at the bakery, there are crumbs on every nose, in every pocket and all through Madame Anouk’s hair. She just laughs and reaches for her broom. “Lots of crumbs,” she says, “means it was a very good song. Same time tomorrow?”',
 ];
 

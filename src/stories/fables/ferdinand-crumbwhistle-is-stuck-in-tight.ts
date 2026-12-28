@@ -148,7 +148,7 @@ export default {
     },
     {
       afterPage: 9,
-      ask: 'What sleepy song should {name} hum: a soft hum-hum, or a gentle la-la-la?',
+      ask: 'What sleepy song should {name} hum: a low, slow one, or a soft, swishy one?',
       options: [
         {
           icon: '🎵',
@@ -157,8 +157,8 @@ export default {
         },
         {
           icon: '🌙',
-          label: 'A gentle la-la-la',
-          line: 'La-la, la-la, soft and low.',
+          label: 'A soft, swishy one',
+          line: '{name} hums a swishy song, soft as snow.',
         },
       ],
     },

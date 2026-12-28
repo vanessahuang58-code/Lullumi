@@ -6220,7 +6220,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesClever',
     blurb:
-      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
+      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She rhymes it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
     pages: 18,
     load: () => import('./fables/farmer-tumbleby-sings-a-snake-warm'),
   },
@@ -8540,7 +8540,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'Sir Algernon is the politest knight at the Turnip Fair, but every bow sends his enormous orange wig somewhere new. When a bridge, a goat and a very low bow end in a splash, {name} helps him remember the real last line of Granny’s song.',
+      'Sir Algernon is the politest knight at the Turnip Fair, but every bow sends his enormous orange wig somewhere new. When a bridge, a goat and a very low bow end in a splash, {name} helps him remember the real last line of Granny’s rhyme.',
     pages: 12,
     load: () => import('./fables/sir-algernon-smoothington-bows-too-low'),
   },
