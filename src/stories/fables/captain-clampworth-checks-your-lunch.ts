@@ -33,7 +33,7 @@ const step2: PageTexts = [
   '{name} makes a soft pile. Now the kite can come down! Bump! “I just wanted some crumbs,” she says with a frown.',
   'The hawk has a new job, out there on the street, stopping the cars for the ducklings. TWEET, TWEET!',
   'Now everyone shares. There’s enough bread for all, for the kite and the pigeons, the big and the small.',
-  '“Just talk to them first! Coo, coo, now it’s true!” sings {name}. “Coo, coo, we know what to do!”',
+  '“Just talk to them first! Coo, coo, now it’s true!” says {name}. “Coo, coo, we know what to do!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

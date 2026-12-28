@@ -56,7 +56,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'In Fernhallow Wood, Pipwick the partridge sings with glee: “I’m the best singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be.”',
+  'In Fernhallow Wood, Pipwick the partridge calls out with glee: “I’m the best singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be.”',
   'In a cave lies a bear who is wide awake. Ottoway grumbles, “For goodness’ sake! Forty-eleven sheep… that’s not right! I can’t sleep a wink tonight!”',
   'He hears Pipwick singing, so loud and so clear. “A singer! Just what I need here!” SWISH goes his net, and, oh yes, Pipwick is caught in a feathery mess.',
   '“Sing me to sleep every night,” says the bear. “Every night?” squeaks Pipwick. “That isn’t fair!” He wriggles with all of his might, but the net holds him tight.',
@@ -74,7 +74,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'In Fernhallow Wood, when the moon’s riding high, Pipwick the partridge sings loud to the sky: “I’m the best little singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be!”',
+  'In Fernhallow Wood, when the moon’s riding high, Pipwick the partridge calls loud to the sky: “I’m the best little singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be!”',
   'Down the hill, in a cave, lies a bear, wide awake. Big Ottoway grumbles, “Oh, for goodness’ sake! One sheep, two sheep, forty-eleven… not right! I just cannot sleep, not a wink, not tonight!”',
   'Then he hears Pipwick singing, so loud and so clear. “A singer!” says Ottoway. “Just what I need here!” He tiptoes outside with his butterfly net. SWISH! Pipwick is caught, just as cross as can get.',
   '“You’ll sing me to sleep every night,” says the bear. “Every night?” squeaks Pipwick. “That isn’t fair!” He wriggles and flutters with all of his might, but the net holds him snug and tight.',
@@ -92,7 +92,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'In Fernhallow Wood, when the moon’s riding high, a partridge called Pipwick sings loud to the sky: “I’m the best little singer from here to the sea!” And {name}, with a lantern, whispers, “Shh… goodness me, it’s as late as can be!”',
+  'In Fernhallow Wood, when the moon’s riding high, a partridge called Pipwick calls loud to the sky: “I’m the best little singer from here to the sea!” And {name}, with a lantern, whispers, “Shh… goodness me, it’s as late as can be!”',
   'Down the hill, in a cave, lies a bear, wide awake. Big Ottoway Honeyhush grumbles, “For goodness’ sake! One sheep, two sheep, forty-eleven… that’s not right! I’ve counted all week, and I can’t sleep tonight!”',
   'Then he hears Pipwick singing, so loud and so clear. “A singer!” says Ottoway. “Just what I need here!” He tiptoes outside with his big butterfly net, and SWISH! Pipwick is caught, just as cross as can get.',
   '“You’ll sing me to sleep every night,” says the bear, “for always and ever, from my big comfy chair.” Pipwick wriggles and flutters with all of his might, but the net holds him snug, and its knots hold him tight.',
@@ -156,7 +156,7 @@ export default {
       afterPage: 11,
       ask: 'How should {name} join in the lullaby: hum it or whisper it?',
       options: [
-        { icon: '🎵', label: 'Hum it', line: 'Hmm-hmm-hmm…' },
+        { icon: '🎵', label: 'Hum it', line: '{name} hums along, so soft and so sleepy.' },
         { icon: '🤫', label: 'Whisper it', line: 'Psst-psst-psst…' },
       ],
     },
