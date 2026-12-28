@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Trinidad, it’s Carnival, with feathers and music!',
-  'Steel drums go ping and pong. They sound like rain and bells.',
-  'Devon will play his steel drum in the big parade.',
-  'But his song comes out all wrong, like it’s backwards!',
-  'The dancers hear it and start dancing backwards!',
-  'Soon the whole parade is going backwards!',
-  '“My drum is broken,” says Devon sadly.',
-  '{name} sees a little painted star on the far side of the drum.',
-  'They turn the drum so the star faces Devon. The right song!',
-  'Now everyone dances forwards, wiggling and waving.',
-  'It’s the best Carnival ever!',
-  'But Lumi likes dancing backwards, so Lumi keeps going!',
+  '{name} and Lumi are on an island called Trinidad. It’s time for Carnival, a big street party with music, dancing and feathers!',
+  'These are steel drums. They are made from big metal cans. They go ping and pong, like rain and bells.',
+  'This is Devon. He will play his steel drum in the big parade today.',
+  'The parade starts, and Devon starts to play. But the song comes out all wrong! It sounds like it’s going backwards!',
+  'The dancers hear the backwards song. So they start to dance backwards too!',
+  'Soon the whole parade is going backwards down the street! Beep, beep, beep! Even the truck is backing up.',
+  '“My drum is broken,” says Devon. He puts down his sticks. He is sad.',
+  '{name} looks at the drum. There is a little star painted on the far side. “The star is always next to me when I play,” says Devon.',
+  'The drum isn’t broken. Someone just turned it around! They turn it back, so the star is next to Devon. Ping, pong! Now the song is right!',
+  'Now everyone dances forwards again. They wiggle and wave, and the truck rolls on.',
+  'Devon plays and plays, and he smiles the whole way. It’s the best Carnival ever!',
+  'But Lumi liked dancing backwards. So Lumi keeps on going backwards, tail first, all the way down the street!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

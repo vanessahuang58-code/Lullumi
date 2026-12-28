@@ -16,28 +16,28 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} watches the slow, slow snail race.',
-  'Sid the snail sips Lumi’s fizzy lemonade.',
-  'ZOOM! Sid is super fast!',
-  'Sid leaves a sparkly, slippery trail.',
-  'Everyone slips and slides on it!',
-  'Sid zooms round and round the town!',
-  'Now Sid is zooming toward the pond!',
-  'The label says, “Wears off after a nap.”',
-  '{name} sings softly. Sid falls asleep. Stop!',
-  'Now everyone skates on the slime trail!',
+  '{name}, Lumi and Dream are watching a snail race. Snails are very, very slow. This will take all day!',
+  'Sid the snail is thirsty. He takes a sip of Lumi’s lemonade. It is called Zoom-Zoom Lemonade. Fizz, fizz!',
+  'ZOOM! The lemonade makes Sid super fast! He wins the race. But he can’t stop! He keeps on going!',
+  'Snails leave a trail of slippery slime. Sid is so fast that his trail goes all over the garden and through the house!',
+  'Everyone steps on the slime. Whee! They slip and slide!',
+  'Sid zooms round and round the town. “I can’t stop!” he cries.',
+  'Oh no! Now Sid is zooming right at the pond! He will fall in!',
+  '{name} reads what it says on the lemonade bottle. “The fizz stops after a nap.” So Sid has to go to sleep! But how?',
+  '{name} sings a soft, sleepy song. Sid gets slower and slower. He yawns. Then he falls asleep, right next to the pond. Phew!',
+  'Sid naps all day long. And everyone in town has fun skating on his slippery trail!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It’s the Great Garden Snail Race. {name}, Lumi the fox and Dream the bunny cheer. The snails are very, very slow.',
   'Sid the snail is thirsty. He takes a sip of Lumi’s Zoom-Zoom Lemonade. Fizz, fizz, fizz!',
-  'ZOOM! Sid shoots off like a rocket! He crosses the finish line, then keeps going, and going!',
+  'ZOOM! The lemonade makes Sid super fast! He shoots off like a rocket, crosses the finish line, then keeps going, and going!',
   'Sid leaves a long, sparkly, slippery slime trail across the garden, through the kitchen and out the door!',
-  'Everyone who steps on it slips and slides. Whee! The mail carrier spins like a top!',
+  'Everyone who steps on it slips and slides. Whee! The mail carrier spins like a top! What a slippery mess!',
   'Sid zooms round and round the town, his shell spinning like a wheel. “I can’t stop!” he cries.',
   'Now Sid is zooming straight toward the duck pond! The ducks quack in alarm.',
-  '{name} reads the lemonade bottle. It says: “Fizz wears off after a nap.” Sid needs to sleep!',
+  '{name} reads the lemonade bottle. It says: “Fizz wears off after a nap.” Sid needs to sleep! But how?',
   '{name} sings a soft lullaby. Sid slows… and yawns… and snores. He stops right at the edge of the pond!',
   'Sid sleeps all afternoon. And everyone in town goes skating on his sparkly slime trail!',
 ];

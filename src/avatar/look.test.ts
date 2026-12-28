@@ -15,7 +15,7 @@ import {
   wearOutfit,
   type LookValues,
 } from './look';
-import { fitted } from './art';
+import { fitted, petLayerSheets } from './art';
 import {
   type Accessory,
   accessories,
@@ -23,6 +23,7 @@ import {
   bottomWith,
   clothPatterns,
   companions,
+  cutOf,
   kidLayers,
   kids,
   markingsFor,
@@ -168,6 +169,13 @@ describe('outfits', () => {
   });
 });
 
+it('dresses a boy saved in the ripped jeans in his plain ones', () => {
+  const { pants } = AvatarLook.process(
+    lookFromSaved({ kid: 'boy', outfit: 'Polo shirt', pants: 'Skinny jeans' }),
+  );
+  expect(kidLayers.boy.bottoms[pants!]?.name).toBe('Straight jeans');
+});
+
 describe('worn accessories', () => {
   it('have a drawing for every worn piece', () => {
     for (const { sheet, frame, back } of accessories as readonly Accessory[])
@@ -191,6 +199,14 @@ describe('surprise', () => {
         expect(outfit.accessories).toEqual(look.accessories);
         expect(AvatarLook.process(outfit)).toMatchObject(outfit);
       }
+  });
+
+  it('never gives away a shop or prize outfit', () => {
+    for (const kid of kids)
+      kidLayers[kid].outfits.forEach((_, outfit) => {
+        const got = surprise({ ...startingLook(kid), outfit }, 'outfit', () => 0.999).outfit;
+        expect(kidLayers[kid].outfits[got]!.from).toBeUndefined();
+      });
   });
 });
 
@@ -414,6 +430,15 @@ describe('companion dress-up', () => {
   it('dresses painted friends in whole outfits, with no separate body things', () => {
     expect(thingsFor(fox, 'body')).toEqual(['None']);
     expect(thingsFor(fox, 'head')).toContain('Cozy beanie');
+  });
+
+  it('has markings, eye colours and lashes painted for each friend in every outfit', () => {
+    for (const [i] of companions.entries()) {
+      const cut = cutOf(i);
+      if (!cut) continue;
+      expect(petLayerSheets[cut]).toHaveLength(thingsFor(i, 'head').length);
+      expect(markingsFor(i).length).toBeGreaterThan(1);
+    }
   });
 
   it("saves markings and worn things by name, among that friend's own", () => {

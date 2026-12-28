@@ -10,7 +10,9 @@ import {
   clothPatterns,
   companions,
   eyeColors,
+  faceShapes,
   freckles,
+  freeOutfits,
   hairColors,
   heights,
   kidLayers,
@@ -35,6 +37,7 @@ export interface LookValues {
   readonly eye: number;
   readonly freckles: number;
   readonly smile: number;
+  readonly faceShape: number;
   readonly height: number;
   /** An index into the kid's own hairstyles, `kidLayers[kid].hair`. */
   readonly hairStyle: number;
@@ -116,6 +119,7 @@ export function startingLook(kid: Kid, companion = 0): LookValues {
     kid,
     ...painted[kid],
     smile: 0,
+    faceShape: 0,
     height: 1,
     hairStyle: 0,
     outfit: 0,
@@ -168,6 +172,7 @@ export class AvatarLook extends Entity implements LookValues {
   readonly eye: number = girlStart.eye;
   readonly freckles: number = girlStart.freckles;
   readonly smile: number = girlStart.smile;
+  readonly faceShape: number = girlStart.faceShape;
   readonly height: number = girlStart.height;
   readonly hairStyle: number = girlStart.hairStyle;
   readonly hairColor: number = girlStart.hairColor;
@@ -212,6 +217,7 @@ export class AvatarLook extends Entity implements LookValues {
       eye: pick(input.eye, eyeColors.length, start.eye),
       freckles: pick(input.freckles, freckles.length, start.freckles),
       smile: pick(input.smile, smiles.length, start.smile),
+      faceShape: pick(input.faceShape, faceShapes.length, start.faceShape),
       height: pick(input.height, heights.length, start.height),
       hairStyle: pick(input.hairStyle, kidLayers[kid].hair.length, 0),
       hairColor: pick(input.hairColor, hairColors.length, start.hairColor),
@@ -275,7 +281,8 @@ export function surprise(
     };
   // Mostly plain cloth, so a pattern is a treat.
   const pattern = (count: number) => (random() < 0.35 ? any(count) : 0);
-  const outfit = other(layers.outfits.length, look.outfit);
+  const free = freeOutfits(look.kid);
+  const outfit = free[other(free.length, free.indexOf(look.outfit))]!;
   const loose = looseBottoms(look.kid);
   return {
     ...look,
@@ -326,6 +333,7 @@ const choiceNames: Readonly<
   eye: eyeColors.map(([name]) => name),
   freckles,
   smile: smiles,
+  faceShape: faceShapes,
   height: heights.map(([name]) => name),
   hairColor: hairColors.map(([name]) => name),
   top: clothPatterns,
@@ -432,12 +440,15 @@ const oldOutfits: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     'Button jacket': 'Suit jacket',
   },
 };
+/** Bottoms no longer offered, and the closest one now. */
+const oldBottoms: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
+  girl: {},
+  boy: { 'Skinny jeans': 'Straight jeans' },
+};
 const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
   girl: {
     Classic: 'Star sneakers',
-    'Canvas sneakers': 'Star sneakers',
     Trainers: 'Chunky sneakers',
-    'Slip-ons': 'Star sneakers',
     'Black strap shoes': 'Bow flats',
     'Cream strap shoes': 'Bow flats',
     'Bow boots': 'Fluffy boots',
@@ -446,7 +457,6 @@ const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     Classic: 'White sneakers',
     Trainers: 'Running shoes',
     'Dress shoes': 'Loafers',
-    'Slip-ons': 'Loafers',
     'Fluffy boots': 'Adventure boots',
     'Space boots': 'Adventure boots',
   },
@@ -526,6 +536,7 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
     own(
       'pants',
       kidLayers[kid].bottoms.map((b) => b.name),
+      oldBottoms[kid],
     );
     own(
       'shoeStyle',

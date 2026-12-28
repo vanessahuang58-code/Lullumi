@@ -66,6 +66,47 @@ export function splitShared(files, base) {
 }
 
 /**
+ * Takes the storyteller's older recordings out of a site (`files` of
+ * `{ name, body }`), so each is stored once, beside the newer ones
+ * (scripts/upload-voice.mjs), rather than again for every preview.
+ *
+ * The app plays a recording from there when the list of sentences names it by
+ * its MD5 (src/reading/recorded.ts), so the lists in `own` name it that way.
+ * `voice` has the recordings, named `<MD5>.mp3`.
+ */
+export function splitVoice(files) {
+  const isList = ({ name }) => /^narration\/lines\/\d+\.json$/.test(name);
+  const id = /"([0-9a-f]{12})"/g;
+  const listed = new Set(
+    files.filter(isList).flatMap(({ body }) => [...body.toString().matchAll(id)].map(([, x]) => x)),
+  );
+  const own = [];
+  const voice = new Map();
+  const prints = new Map();
+  for (const file of files) {
+    const [, clip] = /^narration\/heart\/([0-9a-f]{12})\.mp3$/.exec(file.name) ?? [];
+    if (!listed.has(clip)) {
+      own.push(file);
+      continue;
+    }
+    const print = md5(file.body);
+    prints.set(clip, print);
+    voice.set(print, { name: `${print}.mp3`, body: file.body });
+  }
+  return {
+    voice: [...voice.values()],
+    own: own.map((file) => {
+      if (!isList(file)) return file;
+      const named = file.body.toString().replace(id, (old, clip) => {
+        const print = prints.get(clip);
+        return print ? `"${print}"` : old;
+      });
+      return { name: file.name, body: Buffer.from(named) };
+    }),
+  };
+}
+
+/**
  * Packs files into bundles as cloudflare/publish.js reads them: a line of JSON, then the contents.
  * More files in one would take the publisher longer than the free plan lets it work on a request.
  */

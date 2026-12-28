@@ -81,10 +81,11 @@ const sentenceBreak = '\u0000';
  * Splits words into sentences the way the recordings were made: after
  * . ! ? or …, with an optional closing quote. A small letter after it means
  * the sentence goes on (“Boo!” cries Owl), and so does a title like Mr.
+ * A poem's line breaks count as spaces.
  */
 export function sentences(text: string): string[] {
   return text
-    .replace(/\b(?:Mrs?|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
+    .replace(/\b(?:Mrs?|Ms|Dr)\.\s+|([.!?…][”’"]?)\s+(?![a-z\s])/g, (found, end?: string) =>
       end === undefined ? found : `${end}${sentenceBreak}`,
     )
     .split(sentenceBreak)
@@ -113,6 +114,22 @@ function withNameSlot(text: string, name: string): string {
 export function slottedSentences(text: string, name: string): string[] {
   // Split with the slot in place, so a name typed in small letters still starts a sentence.
   return sentences(name === '' ? text : withNameSlot(text, name));
+}
+
+/**
+ * How a word said on its own was recorded, as when a child taps "Jars": in small
+ * letters, and the child's name as at the end of a sentence. Undefined for more words.
+ */
+function loneWord(sentence: string): string | undefined {
+  if (sentence.includes(' ')) return undefined;
+  if (sentence === nameSlot) return `${nameSlot}.`;
+  return sentence.toLowerCase().replaceAll("'", '’');
+}
+
+/** What a sentence's recording may be listed under, best first. */
+export function listedAs(sentence: string): readonly string[] {
+  const word = loneWord(sentence);
+  return word === undefined || word === sentence ? [sentence] : [sentence, word];
 }
 
 /** The slots that say the name, the most common first. */
@@ -153,7 +170,14 @@ export function partsFor(
   for (const sentence of slottedSentences(text, name)) {
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
-    const pieces = recorded.lines.get(printed) ?? recorded.lines.get(sentence);
+    // A name alone is said as at a sentence's end, never as inside one.
+    const pieces = [printed, ...listedAs(sentence)]
+      .map(
+        (listed) =>
+          recorded.lines.get(listed) ??
+          (listed !== nameSlot && nameSlots.includes(listed) ? [listed] : undefined),
+      )
+      .find((found) => found !== undefined);
     if (pieces === undefined) return [{ words: text }];
     const unknownName = !nameKnown && pieces.some((piece) => slotKeys[piece] !== undefined);
     let part = parts.at(-1);

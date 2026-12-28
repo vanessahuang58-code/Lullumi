@@ -132,12 +132,20 @@ def spoken_text(text):
     text = re.sub(r'\bI’M\b', 'I’m', text)
     # Shouted words in capitals would be spelled out.
     text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
+    # The full stop of a title would be a pause: "Mrs. … Crumb".
+    text = re.sub(r'\b(Mrs?|Ms|Dr)\.(?=\s)', r'\1', text)
     return text.translate(str.maketrans('’“”', '\'""'))
+
+
+# Part of a word, as its sounds between slashes: "/dˈoʊ/" for the end of "window".
+SOUND = r'/(\S+)/'
 
 
 def speak(text, speed=SPEED):
     """The words in Heart's voice, at the narration's loudness."""
-    sound, _ = voice().create(phonemes(spoken_text(text)), voice=voice().get_voice_style('af_heart'),
+    said = ''.join(part if at % 2 else phonemes(spoken_text(part)) if part.strip(' .') else part
+                   for at, part in enumerate(re.split(SOUND, text)))
+    sound, _ = voice().create(said, voice=voice().get_voice_style('af_heart'),
                               speed=speed, trim=True, is_phonemes=True)
     voiced = sound[np.abs(sound) > 1e-4]
     gain = 10 ** (RMS_DB / 20) / np.sqrt(np.mean(voiced**2))
@@ -219,9 +227,35 @@ def say_short(text, speed, around):
     return sound[start:end], [[word, time - start / SR] for word, time in heard[first:last]]
 
 
+def say_sound(sound, speed):
+    """A part of a word said alone, or None if its ends can't be found: no word for the recognizer.
+
+    It is cut out at the pauses the dashes make: the longest, and the longest before that one.
+    A k or t inside it makes a shorter one.
+    """
+    said = speak(f'Here we go. — {sound}. — Then we went home.', speed)
+    length = lambda pause: pause[1] - pause[0]
+    pauses = [pause for pause in hushes(said, 0.5, len(said) / SR - 0.5) if length(pause) > SR * 0.06]
+    if len(pauses) < 2:
+        return None
+    after = max(pauses, key=length)
+    before = max((pause for pause in pauses if pause[1] < after[0] - SR * 0.12), key=length, default=None)
+    if before is None:
+        return None
+    cut = said[before[1] - SR // 100:after[0] + SR // 50]
+    loud = np.sqrt(np.mean(cut**2))
+    return cut if 0.12 < len(cut) / SR < 1.1 and loud > 0.02 else None
+
+
 def best(text):
     """The words said so that the recognizer hears exactly them, or else as usual, and what it heard."""
     first = None
+    if re.fullmatch(SOUND, text):
+        for speed in (SPEED, 0.88, 0.8, 0.92, 0.76, 0.96):
+            sound = say_sound(text, speed)
+            if sound is not None:
+                return sound, [], True
+        return speak(text), [], False
     for around in AROUND if len(plain(text)) <= 4 else (None,):
         for speed in (SPEED, 0.88, 0.8, 0.92):
             if around:
@@ -481,21 +515,26 @@ def write_lines(lines, app):
 
 
 def pack(out, app, sentences):
-    """Adds what was recorded so far, of these sentences and all names, to what the app has."""
+    """Adds what was recorded so far, of these sentences and all names, to what the app has.
+
+    {listed as: sentence} lists a recording under another name, as "win[dow]": "/dˈoʊ/".
+    """
+    if isinstance(sentences, list):
+        sentences = {sentence: sentence for sentence in sentences}
     lines = packed_lines(app)
     added = 0
     os.makedirs(f'{app}/heart/names', exist_ok=True)
-    for sentence in sentences:
+    for listed, sentence in sentences.items():
         path = f'{out}/work/lines/{clip_id(sentence, 0)}.json'
         if not os.path.exists(path):
             continue
-        lines[sentence] = json.load(open(path))
+        lines[listed] = json.load(open(path))
         added += 1
-        for at, piece in enumerate(lines[sentence]):
+        for at, piece in enumerate(lines[listed]):
             if isinstance(piece, str) and NAME not in piece:
                 # scripts/upload-voice.mjs stores it under this name, away from the repository.
                 with open(f'{out}/heart/{piece}.mp3', 'rb') as mp3:
-                    lines[sentence][at] = hashlib.md5(mp3.read()).hexdigest()
+                    lines[listed][at] = hashlib.md5(mp3.read()).hexdigest()
     print(added, 'of', len(sentences), 'sentences added')
     write_lines(lines, app)
     pack_names(out, app)

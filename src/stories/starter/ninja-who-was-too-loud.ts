@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Kiko the little red panda goes to ninja school with {name} and Dream. But Kiko is LOUD!',
-  'Today is Grandmaster Bao’s birthday. The ninjas plan a surprise party. Shh!',
-  'They sneak the cake down the hall. Tiptoe, tiptoe. Kiko’s sandals go SQUEAK, SQUEAK!',
-  '{name} wraps scarves around Kiko’s feet. Shh, shh. Oops! Too slippery!',
-  'Kiko hides behind a flower pot. A petal tickles his nose. ACHOO!',
-  'He steps on a rubber duck. SQUEAK! He trips into the pots. CLANG! BANG! BONG!',
-  'A door opens. It’s Bao! “Freeze!” They all stand like statues.',
-  '“Shhh!” say the ninjas. Kiko hangs his head. “I am the worst ninja ever.”',
-  'Everyone hides in the party room. The lights go out. The door opens. Here comes Bao!',
-  'The ninjas whisper, “surprise.” Too quiet! Bao does not hear. He yawns and turns to go!',
-  'Kiko puts both paws over his mouth. He must be quiet! Mmmf!',
-  '{name} nudges Kiko. “Now! This is your job! Be LOUD!”',
-  '“SURPRISE!” shouts Kiko. The lanterns swing! Bao jumps, then laughs and laughs.',
-  'Bao gives Kiko a gold ribbon. “Sometimes a ninja must be quiet. Sometimes, LOUD!”',
-  'Bao shows Kiko how to tiptoe. Creak! “Oops,” says Bao. “That was me!”',
-  'Now Kiko shouts SURPRISE at every party. And he rings the dinner gong. BONG!',
+  'Kiko is a little red panda. He goes to ninja school with {name} and Dream. Ninjas have to be very quiet. But Kiko is LOUD!',
+  'Today is Grandmaster Bao’s birthday. He is their teacher. The ninjas plan a surprise party for him. Shh! He can’t find out!',
+  'They carry the cake down the hall. They have to tiptoe so Bao won’t hear. But Kiko’s sandals go SQUEAK, SQUEAK!',
+  '{name} wraps soft scarves around Kiko’s sandals. Now they don’t squeak! But the scarves are slippery. Wheee! Kiko slides all the way down the hall!',
+  'Kiko hides behind a big flower pot. He is very quiet. Then a petal falls on his nose, and it tickles. ACHOO!',
+  'Kiko steps on a rubber duck. SQUEAK! He jumps and falls into some pots. CLANG! BANG! BONG!',
+  'A door opens. It’s Bao! “Freeze!” whispers {name}. They all stand very still, like statues. Bao looks at them and goes back in. Phew!',
+  '“Shhh!” the other ninjas say to Kiko. Kiko looks down at his feet. “I’m too loud. I am the worst ninja ever.”',
+  'They all hide in the party room and turn off the lights. The door opens. Here comes Bao!',
+  '“Surprise,” whisper the ninjas. But they are too quiet! Bao doesn’t hear them. He yawns and starts to go back to bed!',
+  'Kiko wants to shout so much! But he thinks he has to be quiet. So he puts both paws over his mouth. Mmmf!',
+  '{name} looks at Kiko. “We need someone loud! This is your job, Kiko. Be LOUD!”',
+  '“SURPRISE!” shouts Kiko. It is so loud that the lanterns swing! Bao jumps. Then he laughs and laughs.',
+  'They all eat cake. Bao gives Kiko a gold ribbon. “Sometimes a ninja must be quiet,” he says. “And sometimes a ninja must be LOUD!”',
+  '“I’ll show you how to tiptoe,” says Bao. He puts one foot down very slowly. Creak! “Oops!” says Bao. “That was me!”',
+  'Now Kiko has a special job. He shouts SURPRISE at every party! And he rings the gong when it’s time for dinner. BONG!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

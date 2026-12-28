@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
 import type { Language } from '@/language/language';
@@ -186,9 +186,8 @@ function BookFlow({
   /** Night: times the child asked to hear the page again. */
   const [replay, setReplay] = useState(0);
 
-  /** Stops the page being read with 🔊 by day; turning or closing the page does too. */
-  const stopPage = useRef<(() => void) | undefined>(undefined);
-  useEffect(() => () => stopPage.current?.(), [place]);
+  /** By day: 🔊 was tapped, so this page and each one after it is read until it's tapped off. */
+  const [readingAlong, setReadingAlong] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
   const steps = bookSteps(story, { rest: night, questions });
@@ -221,6 +220,7 @@ function BookFlow({
     setFinished(false);
     setMetSteps(new Set());
     setHeardSteps(new Set());
+    setReadingAlong(false);
     setPlace({ at: 'step', step: from });
   }
 
@@ -362,6 +362,7 @@ function BookFlow({
 
   /** The narrator finished a page: the next one opens, and in Just-listen nights turns by itself. */
   function heard(at: number) {
+    if (!night) return;
     setHeardSteps(new Set(heardSteps).add(at));
     if (!listening || at + 1 >= shown.length) return;
     meetWordStars(at);
@@ -410,10 +411,14 @@ function BookFlow({
   const lastPage = steps[lastPageAt];
   const lightsOffHere = night && modes.lightsOff && !lightsOn;
   const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && finished));
-  // At night the narrator reads every page aloud, except the one heard in the dark.
-  const narration = night && !inTheDark ? currentText : undefined;
-  // ...and the next page waits until it has.
-  const hearing = narration !== undefined && next !== undefined && !heardSteps.has(current);
+  // At night the narrator reads every page aloud, except the one heard in the dark. By day it
+  // starts with 🔊, and lets the child take a turn at reading.
+  const along = readingAlong && !night;
+  const reads = night ? !inTheDark : along && !turning;
+  const narration = reads ? currentText : undefined;
+  // At night the next page waits until it has.
+  const hearing =
+    night && narration !== undefined && next !== undefined && !heardSteps.has(current);
 
   // The page showing and the one after it, with `{name}` still in place.
   const soon = shown
@@ -470,6 +475,8 @@ function BookFlow({
             picture={book.pictures[moment.afterPage - 1]!}
             night={night}
             language={language}
+            readAlong={along}
+            onStop={() => setReadingAlong(false)}
           />
         );
       }
@@ -576,16 +583,17 @@ function BookFlow({
           variant="ghost"
           tone="neutral"
           size="lg"
-          accessibilityLabel={copy.readThisPage}
+          accessibilityLabel={
+            currentText !== undefined && along ? copy.stopReading : copy.readThisPage
+          }
           disabled={currentText === undefined}
           onPress={() => {
-            if (currentText === undefined) return;
             // At night the narrator starts over, so the page still waits for it.
-            if (narration !== undefined) setReplay(replay + 1);
-            else stopPage.current = say(currentText, { language });
+            if (night) setReplay(replay + 1);
+            else setReadingAlong(!readingAlong);
           }}
         >
-          🔊
+          {currentText !== undefined && along ? '⏹️' : '🔊'}
         </Button>
         <Button
           variant={locked || hearing ? 'outline' : 'soft'}
@@ -632,6 +640,7 @@ function BookFlow({
         language={language}
         at={current}
         replay={replay}
+        resumes={night}
         onRead={() => heard(current)}
       />
       {inTheDark && lastPage?.kind === 'page' ? (
@@ -666,6 +675,7 @@ function Narrator({
   language,
   at,
   replay,
+  resumes,
   onRead,
 }: Narration & {
   /** The words to read; nothing is read while this is left out. */
@@ -677,6 +687,8 @@ function Narrator({
   readonly at: number;
   /** Counts the times the page was asked for again (🔊): each one reads it from the start. */
   readonly replay: number;
+  /** Whether a page that a tapped word cut off is read again, or left there. */
+  readonly resumes: boolean;
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
@@ -695,8 +707,8 @@ function Narrator({
         language,
         onDone: (how) => {
           if (!live) return;
-          if (how === 'cut') resumeWhenQuiet(1);
-          else pause = setTimeout(() => live && read(), heardPauseMs);
+          if (how === 'cut' && resumes) resumeWhenQuiet(1);
+          else if (how === 'said') pause = setTimeout(() => live && read(), heardPauseMs);
         },
       });
     // A tapped word cut in: read the page again once the voice is quiet, or
@@ -717,7 +729,7 @@ function Narrator({
       clearTimeout(pause);
       hush();
     };
-  }, [text, language, at, replay]);
+  }, [text, language, at, replay, resumes]);
   return null;
 }
 

@@ -100,7 +100,13 @@ const accountOnly = ['avatar'];
 
 /** A login the account service accepts from storage without asking the network. */
 function madeUpLogin() {
-  const user = { id: 'layout-check', email: 'grown-up@example.com', aud: 'authenticated' };
+  const user = {
+    id: 'layout-check',
+    email: 'grown-up@example.com',
+    aud: 'authenticated',
+    // Without the parent's OK these pages send them to finish signing up.
+    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z' },
+  };
   return JSON.stringify({
     access_token: 'layout-check',
     refresh_token: 'layout-check',

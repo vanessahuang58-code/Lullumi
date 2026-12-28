@@ -1,6 +1,15 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { isNameWord, isNewWord, noteFor, plainWord, soundParts, spokenWord, tokens } from './words';
+import {
+  isNameWord,
+  isNewWord,
+  noteFor,
+  plainWord,
+  partInWord,
+  soundParts,
+  spokenWord,
+  tokens,
+} from './words';
 
 describe('tokens', () => {
   it('keeps punctuation on the printed word and drops it from the plain word', () => {
@@ -40,8 +49,23 @@ describe('soundParts', () => {
     ['star', ['star']],
     ['rain', ['rain']],
     ['pocket', ['pock', 'et']],
+    ['stopped', ['stopped']],
+    ['dances', ['dan', 'ces']],
+    ['wanted', ['wan', 'ted']],
+    ['giggled', ['gig', 'gled']],
+    ['invitation', ['in', 'vi', 'ta', 'tion']],
+    ['special', ['spe', 'cial']],
+    ['quacking', ['quack', 'ing']],
+    ['queue', ['queue']],
   ])('splits %s', (word, parts) => {
     expect(soundParts(word)).toEqual(parts);
+  });
+});
+
+describe('partInWord', () => {
+  it('keeps a part apart from the same letters in other words', () => {
+    expect(partInWord(['down', 'town'], 0)).toBe('[down]town');
+    expect(partInWord(['win', 'dow'], 1)).toBe('win[dow]');
   });
 });
 

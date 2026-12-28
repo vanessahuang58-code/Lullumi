@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mellow Moose wakes up. His red, nibbled hat is gone!',
-  'He does not stomp. He chews a twig and sings, “Hats come back.”',
-  'No hat. Moose dips his head into the cool pond.',
-  '“Beaver, did you take my hat?” “No, I use sticks!”',
-  '{name} finds a red thread on a thorny bush.',
-  'More red threads lead away. Moose hums, “Hats come back.”',
-  'Bonk! A pinecone hits his nose. “Hats come back.”',
-  'The red threads go up a tall white birch tree.',
-  'High up is a nest. It is red and woolly!',
-  'Inside are three blue eggs. A robin peeks out.',
-  '“Keep it till your babies hatch,” says Moose.',
-  'Moose wears a leaf hat. He thinks, and chews, and eats it.',
+  'Mellow Moose wakes up. Every night, he hangs his red hat on a branch. But now the hat is gone!',
+  'He does not stomp or shout. He chews on a twig, because chewing helps him think. He sings, “Hats come back.”',
+  'The hat isn’t there. Did it fall in the pond? Moose puts his whole head in the water to look. No hat!',
+  'Moose asks Beaver, “Did you take my hat?” “No,” says Beaver. “I build my house with sticks, not hats!”',
+  'Then {name} finds a bit of red thread on a bush. It came from the hat! It’s a clue.',
+  'There is one more red thread, and one more! They follow the threads into the woods. Moose hums, “Hats come back.”',
+  'Bonk! A pinecone falls on his nose. Moose isn’t mad. He just smiles and sings, “Hats come back.”',
+  'The red threads stop at a very tall tree. There is something red way up at the top!',
+  '{name} looks up. It’s a bird’s nest, and it is red and woolly. It’s Moose’s hat!',
+  'There are three blue eggs in the hat. A robin peeks out. “I’m sorry,” she says. “It was so soft and warm for my eggs.”',
+  '“You can keep it until your babies hatch,” says Moose. “They need to stay warm.”',
+  'So Moose puts a big leaf on his head for a hat. Then he thinks. When he thinks, he chews. Oops! He ate his new hat!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

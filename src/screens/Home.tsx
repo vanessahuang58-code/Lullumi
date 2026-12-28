@@ -4,15 +4,11 @@ import { Link } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AccountBar } from '@/account/AccountBar';
 import { SignUpButton } from '@/account/SignUpButton';
-import { getAvatarLook } from '@/avatar/look';
-import { MyHero } from '@/avatar/MyHero';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
 import { StickerShelf } from '@/modes/StickerShelf';
-import { getReaderSettings } from '@/reader/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
@@ -44,11 +40,9 @@ export function Home() {
   const wide = useWide();
   return (
     <BandPage>
-      <Band ground="sky" vines>
-        <AccountBar />
+      <Band ground="sky" vines underBar>
         <View style={[styles.hero, wide && styles.level]}>
           <View style={[styles.half, styles.pitch, wide && styles.clearOfControls]}>
-            <Greeting />
             <Text role="heading" style={glow}>
               Lullumi
             </Text>
@@ -95,8 +89,13 @@ export function Home() {
             <SparkLink href="/try">Try your own story</SparkLink>
             <SignUpButton />
           </Inline>
-          <Inline justify="center">
+          <Inline justify="center" align="center" gap="2" wrap="wrap">
             <GrownUpsLink />
+            <Link href="/privacy" asChild>
+              <Button variant="ghost" tone="neutral" size="sm">
+                Privacy policy
+              </Button>
+            </Link>
           </Inline>
         </Stack>
       </Band>
@@ -188,31 +187,6 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
   );
 }
 
-/** The child's own character says hello, once they have made one. */
-function Greeting() {
-  const hydrated = useHydrated();
-  if (!hydrated) return null;
-  return (
-    <Suspense fallback={null}>
-      <Hello />
-    </Suspense>
-  );
-}
-
-function Hello() {
-  const { name } = useSuspense(getReaderSettings);
-  const { made } = useSuspense(getAvatarLook);
-  if (!made) return null;
-  return (
-    <Inline gap="3" align="center" wrap="nowrap">
-      <MyHero show="face" size={84} />
-      <GlowHeading level="2" size="md" style={styles.shrink}>
-        {name ? `Hi, ${name}!` : 'Hi there!'}
-      </GlowHeading>
-    </Inline>
-  );
-}
-
 /**
  * The way into the grown-ups area. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
@@ -248,7 +222,6 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
 }
 
 const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
   // Side by side where both fit, one under the other on a phone.
   hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
   // On a laptop the covers end level with the picture, above its arrows.

@@ -3,6 +3,8 @@
 // them is published. Runs in GitHub Actions only (scripts/publisher.mjs).
 // The recordings come from the "narration-work" prerelease, where
 // .github/workflows/narration.yml leaves them, and are named after their MD5.
+// The older ones are in public/narration/heart, which publishing leaves out of
+// the site (scripts/publish-site.mjs).
 // Stored ones are never changed or removed, so sites published earlier keep working.
 import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
@@ -10,20 +12,37 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { listAll, sendFiles } from './publisher.mjs';
-import { md5 } from './site-files.js';
+import { filesIn, listAll, sendFiles } from './publisher.mjs';
+import { md5, splitVoice } from './site-files.js';
 
-const lists = join(import.meta.dirname, '../public/narration/lines');
+const narration = filesIn(join(import.meta.dirname, '../public')).filter(({ name }) =>
+  name.startsWith('narration/'),
+);
+const { own, voice: older } = splitVoice(narration);
+// The lists in `own` name every recording by its MD5.
 const wanted = new Set(
-  readdirSync(lists)
-    .flatMap((file) => Object.values(JSON.parse(readFileSync(join(lists, file), 'utf8'))))
+  own
+    .filter(({ name }) => name.startsWith('narration/lines/'))
+    .flatMap(({ body }) => Object.values(JSON.parse(body.toString())))
     .flat()
     .filter((piece) => /^[0-9a-f]{32}$/.test(piece)),
 );
 
-const missing = new Set(wanted);
-if (wanted.size > 0) for (const name of await listAll('voice')) missing.delete(name.slice(0, 32));
+// Listing the stored recordings takes a request for every thousand. So a run that
+// has stored a set leaves a note, named after the set, and later runs look for that first.
+const set = Buffer.from(`All stored: ${md5([...wanted].sort().join())}`);
+const note = { name: `${md5(set)}.json`, body: set };
+const noted = await fetch(`https://preview.lullumi.app/shared/${note.name}`, { method: 'HEAD' })
+  .then((response) => response.ok)
+  .catch(() => false);
+
+const missing = new Set(noted ? [] : wanted);
+if (missing.size > 0) for (const name of await listAll('voice')) missing.delete(name.slice(0, 32));
 const before = missing.size;
+// Half as many in a request as usual: with tens of thousands to send, the publisher
+// ran out of its time for a request with 50 (Cloudflare's error 1102), again and again.
+const sendVoice = (files) => sendFiles('voice', files, 25);
+await sendVoice(older.filter(({ name }) => missing.delete(name.slice(0, 32))));
 
 async function github(url, accept) {
   const response = await fetch(url, {
@@ -60,10 +79,14 @@ if (missing.size > 0) {
   for (const { url } of assets) {
     if (missing.size === 0) break;
     const tar = await (await github(url, 'application/octet-stream')).arrayBuffer();
-    await sendFiles('voice', missingIn(Buffer.from(tar)));
+    await sendVoice(missingIn(Buffer.from(tar)));
   }
 }
 if (missing.size > 0) {
   throw new Error(`No recording to send for ${missing.size}, such as ${[...missing][0]}`);
+}
+// The publisher takes shared files from pull requests only. The site can go on without the note.
+if (!noted && process.env.GITHUB_EVENT_NAME === 'pull_request') {
+  await sendFiles('shared', [note]).catch((error) => console.log(`No note left: ${error.message}`));
 }
 console.log(`${before} new recordings stored, ${wanted.size - before} already there`);

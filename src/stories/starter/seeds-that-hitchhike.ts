@@ -16,30 +16,30 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lumi comes home covered in prickly burrs!',
-  'A burr says, “I’m Bertie, a seed!”',
-  'Burrs have tiny hooks to grab fur.',
-  'Dandelion seeds fly like parachutes.',
-  'Maple seeds spin like helicopters!',
-  'Some seed pods go POP!',
-  'Squirrels bury acorns and forget some.',
-  'Birds eat berries. The seeds come out in poop!',
-  'Coconuts float across the sea!',
-  '{name} plants Bertie. Lumi is prickly again!',
+  'Lumi comes home from a walk. There are little prickly balls stuck all over Lumi’s fur! They are called burrs.',
+  'One burr can talk! “Hi, I’m Bertie. I’m a seed! Seeds can’t walk. But we need to find a sunny place to grow. So we catch a ride!”',
+  '“Look, I have tiny hooks,” says Bertie. “They grab on to fur. That’s how I got a ride on Lumi!”',
+  'Dream blows on a dandelion. Each seed has fluff on top. The wind picks up the fluff and carries the seeds far away!',
+  'These seeds are from a maple tree. Each one has a little wing. When they fall, they spin round and round, like helicopters!',
+  'Dream touches a seed pod. POP! It bursts open, and the seeds shoot out. Some land in her ears!',
+  'This squirrel hides acorns in the ground to eat in winter. But she forgets some of them. Those acorns grow into big oak trees!',
+  'A bird eats a berry with seeds in it and flies away. Later, the seeds come out in its poop, far from the bush. Then they can grow there!',
+  'A coconut is a big seed, and it can float! The sea carries it to a new island. Then it can grow there.',
+  '{name} plants Bertie in a sunny spot. Now Bertie can grow! Then Lumi comes back from one more walk. Oh no! Lumi has burrs all over again!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Lumi the fox comes back from a walk covered in prickly burrs. One of them winks at {name}. “Hello! I’m Bertie, a burdock seed. Thanks for the ride!”',
+  'Lumi the fox comes back from a walk covered in prickly little balls called burrs. One of them winks at {name}. “Hello! I’m Bertie, a burdock seed. Thanks for the ride!”',
   '“Seeds can’t walk,” says Bertie. “But we need to travel, to find space and sunshine to grow. So we hitchhike!”',
   '“I have tiny hooks that grab onto fur,” says Bertie. “A man once saw burrs on his dog and invented Velcro!”',
-  'Dream the bunny blows a dandelion. Each seed has a fluffy parachute. The wind carries them far away!',
+  'Dream the bunny blows a dandelion. Each seed has a fluffy parachute on top. The wind catches the fluff and carries the seeds far away!',
   'Maple seeds have one wing. When they fall, they spin round and round, like little helicopters. Whirr!',
   'Dream touches a seed pod on a jewelweed plant. POP! It bursts open and flings its seeds into her ears!',
-  'A squirrel buries acorns to eat in winter. But she forgets some, and they grow into big oak trees!',
-  'A bird eats a berry. Later, the seeds come out in its poop, far away. Everyone giggles. It’s true!',
-  'On the beach, a coconut floats out to sea. It can drift across the ocean and grow on a new island!',
-  '{name} plants Bertie in a sunny spot. Then Lumi comes back from another walk, covered in burrs again!',
+  'A squirrel buries acorns to eat in winter. But she forgets where some of them are, and those acorns grow into big oak trees!',
+  'A bird eats a berry and flies away. Later, the seeds come out in its poop, far from the bush, where they can grow. Everyone giggles. It’s true!',
+  'On the beach, a coconut floats out to sea. A coconut is a giant seed! It can drift across the ocean and grow on a new island!',
+  '{name} plants Bertie in a sunny spot. Now Bertie can grow! Then Lumi comes back from another walk, covered in burrs all over again!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
