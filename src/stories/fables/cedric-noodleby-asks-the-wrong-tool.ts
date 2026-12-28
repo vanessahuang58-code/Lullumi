@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s raining, so {name} and Grandma Garnetta play Talking Tools in the shed.',
-  '{name} does a hammer voice: “BONK!” Then a real voice hisses, “Excusssse me!”',
-  'A long green snake slides in. “I’m Cedric. I’m ssso hungry!”',
-  'BONK! The loud old hammer bangs. Cedric ties himself in a knot!',
-  '“That shiny file looks kind,” says Cedric. “I’ll ask him.”',
-  'The file whispers, “I take. I keep. I never give.”',
-  'The file says, “Lovely. Still no.” He takes Cedric’s last pea. “Mine.”',
-  'Scrape, scrape. The file’s heap grows. Cedric’s tummy rumbles louder.',
-  '{name} spots walnut shells by the hammer, and three full, sleepy mice.',
-  '“Big Bonk is loud, but kind,” says Grandma. “He shares.”',
-  '“A snack? CERTAINLY!” booms Bonk. BONK! A walnut cracks open.',
-  'Crunch! Cedric’s tummy is happy. “Sorry I’m loud,” says Bonk.',
-  'The file looks at his heap. “Could I… give something?”',
-  'Scrape! The file sharpens a pencil. Now {name} can draw everyone!',
-  '“Ask a giver, not a taker,” says {name}. Grandma smiles. “Cocoa!”',
+  'It’s raining. {name} and Grandma are in the shed with all the tools. They make the tools talk. It’s a funny game!',
+  '{name} is the hammer. “BONK!” says {name}. Then they hear a new voice. “Excussse me!” Who said that?',
+  'It’s a long green snake! He comes in through the cat’s little door. “I’m Cedric,” he says. “I’m ssso hungry!”',
+  'BONK! The big hammer hits something, all by itself! The tools are real! Cedric is so scared that he ties himself in a knot.',
+  '“That hammer is too loud and ssscary,” says Cedric. “But look at that shiny file. He’s quiet. He looks nice. I’ll ask him for food.”',
+  'A file is a tool that scrapes things. “Do you have a snack?” asks Cedric. “No,” says the file. “I take things. I never give.”',
+  '“That was nice,” says the file. “But still no!” Then he takes the last pea that Cedric has! “It’s mine now,” he says.',
+  'Scrape, scrape! The file takes a button. He takes a bit of a pencil. He keeps it all. And poor Cedric is still hungry.',
+  '{name} looks at the hammer. There are nut shells all around him. And there are three little mice asleep, with big full tummies!',
+  '“That’s Big Bonk,” says Grandma. “He’s loud, but he’s kind. He opens nuts for the mice every day!”',
+  'Now Cedric isn’t so scared. “Do you have a snack for me?” he asks. “YES!” says Bonk. BONK! He opens up a nut.',
+  'Crunch, crunch! Cedric is so happy. “I’m sorry I’m so loud,” says Bonk. “It’s the only way I can talk!”',
+  'The file sits all alone with his things. He looks sad. “Could I give something too?” he asks.',
+  'He thinks hard. Scrape, scrape! He makes a pencil nice and sharp. Now {name} can draw a picture of everyone!',
+  '“The loud one was kind, and the quiet one wasn’t,” says {name}. “You can’t tell just by looking!” Grandma smiles. “Let’s have cocoa!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -1,3 +1,8 @@
+import girlStarEarrings from '@/assets/avatar/pieces/girl-starEarrings.webp';
+import boyStarEarrings from '@/assets/avatar/pieces/boy-starEarrings.webp';
+import girlHoopEarrings from '@/assets/avatar/pieces/girl-hoopEarrings.webp';
+import boyHoopEarrings from '@/assets/avatar/pieces/boy-hoopEarrings.webp';
+import boyStudEarring from '@/assets/avatar/pieces/boy-studEarring.webp';
 import boyBlackBeanie from '@/assets/avatar/pieces/boy-blackBeanie.webp';
 import boyDino from '@/assets/avatar/pieces/boy-dino.webp';
 import boyBackCap from '@/assets/avatar/pieces/boy-backCap.webp';
@@ -124,7 +129,7 @@ export interface Piece {
   readonly box: Box;
   /**
    * Outfits and hairstyles it is worn another way with, by name: a hood over it,
-   * or a band stretched over an Afro. Each has its own frame, in this order, after
+   * a necklace inside a collar, or a band stretched over an Afro. Each has its own frame, in this order, after
    * the plain one.
    */
   readonly under?: readonly string[];
@@ -184,6 +189,9 @@ const sources = {
   scarfBehind: { girl: girlScarfBehind, boy: boyScarfBehind },
   slim: { girl: girlSlim, boy: boySlim },
   star: { girl: girlStar, boy: boyStar },
+  starEarrings: { girl: girlStarEarrings, boy: boyStarEarrings },
+  hoopEarrings: { girl: girlHoopEarrings, boy: boyHoopEarrings },
+  studEarring: { boy: boyStudEarring },
   starNecklace: { girl: girlStarNecklace, boy: boyStarNecklace },
   straw: { girl: girlStraw, boy: boyStraw },
   strawBehind: { girl: girlStrawBehind, boy: boyStrawBehind },
@@ -197,7 +205,8 @@ const sources = {
 } as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;
 
 interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
-  readonly under?: readonly string[];
+  /** The same for both kids, or a list each when it is fitted to every top. */
+  readonly under?: readonly string[] | Readonly<Partial<Record<Kid, readonly string[]>>>;
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
 }
@@ -223,7 +232,10 @@ export function pieceFor(name: string, kid: Kid): Piece | undefined {
     lift,
     by,
   } = (fits as unknown as Readonly<Record<string, Fit>>)[plain(name)] ?? {};
-  return source && box ? { source, box, under, lift: lift?.[kid], by: by?.[kid] } : undefined;
+  const own = Array.isArray(under)
+    ? under
+    : (under as Partial<Record<Kid, readonly string[]>>)?.[kid];
+  return source && box ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid] } : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */

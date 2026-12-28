@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bom-ba-bom! Down by the river, it’s Jungle Dance Day!',
-  'Flamingos twirl. Monkeys flip. Meerkats hop in a row.',
-  'Helga the hippo hums when she’s nervous. Hmm-hmm-hmm!',
-  'She hums so hard she forgets her feet. BOOM! Everyone laughs.',
-  'Helga hides in the river reeds. “I can’t dance.”',
-  '{name} sits by Helga. She hums. Plip, plop! The frogs hum back!',
-  '{name} sees Helga’s head go swish and her tail go sway.',
-  '“Swish-sway, Helga! Dance your way!” Into the river she goes.',
-  'Splish to the left, splash to the right, she twirls around!',
-  'The dancers stop and stare. “Ooh,” says a flamingo. “Teach us!”',
-  'Dance break! The whole jungle jumps in. Swish, sway, splash!',
-  'Swish-sway, Helga! Swish-sway, {name}! Dance YOUR way!',
+  'Bom-ba-bom! The drums play down by the river. It’s Jungle Dance Day!',
+  'The flamingos twirl. The monkeys flip. The meerkats hop, all in a row.',
+  'Helga the hippo wants to dance too. But she’s nervous. So she hums. Hmm-hmm-hmm!',
+  'She hums so loud that she can’t think about her feet! BOOM! She falls down. All the animals laugh.',
+  'Helga goes to hide in the tall grass by the river. “I’m too big. I can’t dance,” she says.',
+  '{name} sits with her. Helga hums. Plip, plop! The frogs like her song, and they sing back!',
+  '{name} looks at Helga. Her head goes swish. Her tail goes sway. She’s dancing to the frogs, and she doesn’t even know it!',
+  '“Swish-sway, Helga!” says {name}. “Dance your way!” Helga smiles. She goes into the river. SPLOOSH!',
+  'She isn’t heavy in the water! She floats! She splishes and splashes and twirls around!',
+  'The other dancers stop and look. “Ooh!” says a flamingo. “Will you teach us that dance?”',
+  'They all jump in the river with her. Swish, sway, splash!',
+  'Swish-sway, Helga! Swish-sway, {name}! We can all dance our own way!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -40,7 +40,7 @@ const step3: PageTexts = [
   'She hums so loud she loses count. She wibbles, she wobbles, then BOOM! She sits down hard. The whole jungle laughs. Helga’s cheeks go pink.',
   'Helga tiptoes off to the river and hides among the reeds. “I’m too big,” she sighs. “Fancy steps are what a dancer needs.”',
   '{name} sits by the reeds. Helga hums, hmm-hmm, and the frogs, shiny as beads, hum back with a beat: plip, plop, ploomp!',
-  'And {name} sees something. Helga’s head goes swish. Her tail goes sway. She’s dancing to the frogs, in her very own way!',
+  'And {name} sees something. Helga’s head goes swish. Her tail goes sway. She’s dancing to the frogs, and she doesn’t even know it!',
   '“Swish-sway, Helga! Dance your way!” Helga smiles. She slides off the bank and into the cool brown river. SPLOOSH!',
   'In the water, Helga floats as light as a leaf. Splish to the left, splash to the right, she twirls in a ring!',
   'The drum goes quiet. The dancers creep down to the river and stare. “Ooh,” says a flamingo. “That’s the best dance anywhere!”',

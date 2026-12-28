@@ -18,24 +18,24 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Horace the bear likes things just so. Porridge, nap, then puzzle.',
-  'KNOCK KNOCK KNOCK! “HELLO, HAMISH!” It’s Figgy the mouse. Again.',
-  'Boing, boing! Figgy jumps on his bed. Horace sighs. Haaah.',
-  'Slurp, slurp! Figgy eats his porridge. Horace sighs. Haaah.',
-  'Horace looks in the mirror. A birthday cake bear! The biggest sigh.',
-  'Next day, no porridge. Ah… ah… ACHOO! Horace has a cold.',
-  'Figgy takes care of him, LOUDLY. CLANG go the pots! LA LA LA!',
-  '{name} comes from next door to help. “Shh, Figgy!” But wait…',
-  'Horace is sad. His puzzle has a hole. Figgy has the piece!',
-  'Soon Horace is well, and Figgy goes home. Tick. Tock. Too quiet.',
-  'Knock… knock. Horace is at Figgy’s door. “Come back tomorrow?”',
-  'Boing! Slurp! Swish! Horace smiles a happy sigh. Haaah.',
+  'Horace is a big bear. He likes a quiet house. Every day he eats his porridge, takes a nap and does his puzzle.',
+  'KNOCK KNOCK KNOCK! “HELLO, HAMISH!” It’s Figgy the mouse. She’s very small and very loud. And she always gets his name wrong!',
+  'Boing, boing! Figgy jumps on Horace’s bed. Now it’s a mess. Horace just sighs. Haaah.',
+  'Slurp, slurp! Figgy eats Horace’s porridge. Now it’s all gone. Horace just sighs. Haaah.',
+  'Horace looks in the mirror. He looks like a birthday cake! He sighs a very, very big sigh. Haaaaaah.',
+  'The next day, Figgy comes back. But Horace is in bed. Ah… ah… ACHOO! He has a cold.',
+  'Figgy wants to take care of him. But she does it so LOUDLY! CLANG go the pots! She sings, “LA LA LA, GET WELL!” {name} lives next door, and {name} comes to help too.',
+  '“Shh, Figgy!” says {name}. But look! Horace is smiling. His ears are stuffed up, so he likes it loud!',
+  'But Horace is sad about his puzzle. One piece is gone. {name} looks in Figgy’s pocket. There it is! Figgy gives it back.',
+  'Soon Horace feels better, so Figgy goes home. Now the house is quiet. Tick. Tock. It’s too quiet! Horace misses Figgy.',
+  'So Horace goes to Figgy’s little door. Knock… knock. “Will you come back tomorrow?” he asks.',
+  'Boing! Slurp! Swish! Figgy is back, and the house is a mess. Horace sighs. Haaah. But this time, it’s a happy sigh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Under the Wobbly Pine lives Horace, a big bear who likes things just so. Porridge at eight. Nap at one. Puzzle at three.',
-  'KNOCK KNOCK KNOCK! “HELLO, HAMISH!” It’s Figgy, the smallest mouse in the woods, with the loudest voice. Again.',
+  'Under the Wobbly Pine lives Horace, a big bear who likes things quiet and just so. Porridge at eight. Nap at one. Puzzle at three.',
+  'KNOCK KNOCK KNOCK! “HELLO, HAMISH!” It’s Figgy, the smallest mouse in the woods, with the loudest voice. She never gets his name right.',
   'Boing, boing, BOING! Figgy bounces on his neat, flat bed. Horace closes his eyes and sighs. Haaaah.',
   'Slurp, slurp, SLURP! Figgy dives into his porridge, spoon and all. Horace counts to ten and sighs. Haaaah.',
   'Horace looks in the mirror. He looks like a birthday cake. He sighs the longest sigh in the whole forest. Haaaaaaah.',

@@ -6,7 +6,6 @@ import { storybook } from '@/theme/palette';
 
 import {
   cutPets,
-  cutPetSize,
   drawnPetFrames,
   drawnPetSheet,
   fitted,
@@ -14,9 +13,6 @@ import {
   paintedPets,
   patternSheet,
   patternTiles,
-  petMarkingSheets,
-  petThingFrame,
-  petThingSheets,
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
@@ -27,14 +23,10 @@ import {
   type Kid,
   patternInk,
   patternTile,
-  petBodyThings,
-  petHeadThings,
-  petLayers,
   type PaintedPet,
   type CutPet,
-  type PetId,
 } from './options';
-import { markingInk } from './PetLayers';
+import { PaintedFriend, type PetLook } from './PetLayers';
 import { bagFor, pieceFor } from './pieces';
 import { alonePrizeArt } from './prizeArt';
 import type { Option } from './OptionRow';
@@ -262,16 +254,15 @@ export function drawnPetOption(label: string, frame: number): Option {
 }
 
 /** A friend painted in the final style, shown by its head and shoulders. */
-export function cutPetOption(label: string, pet: CutPet, outfit?: number): Option {
+export function cutPetOption(label: string, pet: CutPet): Option {
   return {
     label,
     render: ({ w, h }) => {
-      const s = w / (cutPetSize * 0.62);
-      const size = cutPetSize * s;
+      const size = w / 0.62;
       return (
         <View style={{ width: w, height: h, overflow: 'hidden' }}>
           <Image
-            source={outfit ?? cutPets[pet]}
+            source={cutPets[pet]}
             style={{
               position: 'absolute',
               width: size,
@@ -343,51 +334,11 @@ export function noneOption(label = 'None'): Option {
   };
 }
 
-/** A thing a friend can wear, fitted into the cell. */
-export function petThingOption(label: string, kind: 'head' | 'body'): Option {
-  const sheet = kind === 'head' ? petHeadThings : petBodyThings;
-  const index = sheet.indexOf(label);
-  const count = sheet.length;
+/** All of a friend as it would look with one more pick, to choose from. */
+export function friendOption(label: string, look: PetLook): Option {
   return {
     label,
-    render: ({ w, h }) => {
-      // Things sit in the middle of their 200-wide frame; show its middle 140.
-      const s = Math.min(w, h) / 140;
-      const f = petThingFrame.size * s;
-      const centreY = kind === 'head' ? 95 : 105;
-      return (
-        <View style={{ width: w, height: h }}>
-          <Crop
-            source={petThingSheets[kind]}
-            sheet={[f, f * count]}
-            from={[(f - w) / 2, index * f + centreY * s - h / 2]}
-            at={[0, 0]}
-            size={[w, h]}
-          />
-        </View>
-      );
-    },
-  };
-}
-
-/** A friend's marking, drawn on a patch of its fur in the picked colour. */
-export function markingOption(label: string, pet: PetId, marking: number, fur: string): Option {
-  const count = petLayers[pet].markings.length;
-  return {
-    label,
-    round: true,
-    render: ({ w, h }) => (
-      <View style={{ width: w, height: h, backgroundColor: fur }}>
-        <Crop
-          source={petMarkingSheets[pet]}
-          sheet={[w, h * count]}
-          from={[0, marking * h]}
-          at={[0, 0]}
-          size={[w, h]}
-          tint={markingInk(label, fur)}
-        />
-      </View>
-    ),
+    render: ({ w, h }) => <PaintedFriend look={look} size={Math.min(w, h) * 0.92} />,
   };
 }
 const styles = StyleSheet.create({

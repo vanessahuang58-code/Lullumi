@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Snoozeville, the Moon hums a lullaby, and everyone falls asleep.',
-  'But tonight, the Moon has hiccups. Hic! Hic! Nobody can sleep.',
-  'Tap, tap. Dream the bunny is at the window with a soft blanket cape.',
-  '{name} puts on the cape and becomes Captain Cozy, with quiet superpowers!',
-  'Whisper Power! “Goodnight, puppies,” whispers {name}. They curl up.',
-  'Slow-Breath Power! The busy baker breathes in, breathes out, and yawns.',
-  'Up to the Moon. “Hic! I can’t stop,” she says. “Hic! I can’t sing.”',
-  'Dream says, “Let’s all breathe slowly, together.”',
+  'In the town of Snoozeville, the Moon hums a song every night. The song helps everyone fall asleep.',
+  'But tonight, the Moon has hiccups. Hic! Hic! She can’t hum her song, so nobody can sleep.',
+  'Tap, tap. Dream the bunny is at {name}’s window with a soft blanket cape. “Snoozeville needs a hero!”',
+  '{name} puts on the cape and becomes Captain Cozy! Captain Cozy has quiet superpowers that help people get sleepy.',
+  'First comes Whisper Power! The puppies are barking. “Goodnight, puppies,” whispers {name}, so softly. They stop and curl up.',
+  'Next comes Slow-Breath Power! The baker can’t stop thinking. He breathes in slowly, and out slowly. Then he yawns.',
+  'Then they float up to see the Moon. “Hic! I can’t stop,” she says. “Hic! I can’t sing.”',
+  '“Slow breaths helped the baker,” says Dream. “Let’s all breathe slowly, together.”',
   'In… and out… In… and out… The hiccups stop!',
-  'The Moon hums her lullaby again, soft and low.',
-  'Big-Yawn Power! {name} yawns, and all of Snoozeville falls asleep.',
-  'Dream tucks Captain Cozy into bed. Superheroes need sleep too. Goodnight.',
+  'Now the Moon can hum her lullaby again. It’s soft and low. It floats down to the town.',
+  'Last comes Big-Yawn Power! Yawns are easy to catch. {name} yawns, then everyone in Snoozeville yawns, and they all fall asleep.',
+  'Dream takes Captain Cozy home and tucks {name} into bed. Superheroes need sleep too. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

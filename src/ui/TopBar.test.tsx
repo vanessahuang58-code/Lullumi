@@ -7,7 +7,13 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { TopBar } from './TopBar';
 
-let mockSession: { user: { email: string } } | null = null;
+type User = { email: string; user_metadata?: { consentedAt: string } };
+let mockSession: { user: User } | null = null;
+/** A parent who signed up and gave their OK to the privacy promise. */
+const parent: User = {
+  email: 'sam.lee@example.com',
+  user_metadata: { consentedAt: '2026-12-27T00:00:00Z' },
+};
 jest.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     auth: { getSession: async () => ({ data: { session: mockSession } }) },
@@ -42,7 +48,7 @@ describe('TopBar', () => {
   });
 
   it('shows a family with an account its settings and its child’s first name', async () => {
-    mockSession = { user: { email: 'sam.lee@example.com' } };
+    mockSession = { user: parent };
     save('reader-settings', { name: 'Mia Rose' });
     await renderBar();
     expect(links()).toEqual(['Settings', 'Mia, my character']);
@@ -50,8 +56,14 @@ describe('TopBar', () => {
   });
 
   it('shows the email up to the @ until there is a name', async () => {
-    mockSession = { user: { email: 'sam.lee@example.com' } };
+    mockSession = { user: parent };
     await renderBar();
     expect(links()).toEqual(['Settings', 'sam.lee, my character']);
+  });
+
+  it('asks a parent who came through Google without an OK to finish signing up', async () => {
+    mockSession = { user: { email: parent.email } };
+    await renderBar();
+    expect(links()).toEqual(['Settings', 'Finish signing up']);
   });
 });

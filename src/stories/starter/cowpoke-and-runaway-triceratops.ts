@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Big Sky Ranch, baby Trix chases anything that flaps.',
-  'A butterfly flutters by. Trix chases it, all the way out the gate!',
-  'Roll call! Cowpoke {name}, Lumi and Tumbleweed the raptor. Saddle up!',
-  'They follow round, three-toed tracks. Tumbleweed sneezes at the dust. ACHOO!',
-  'In Thunder Canyon, every sound bounces back. ACHOO-choo-choo!',
-  'Lumi looks through the spyglass. Trix is across the creek, scared!',
-  '“We don’t rope our friends,” says {name}. “Let’s sing her song!”',
-  '{name} hums Trix’s favorite song, slow and soft. Tumbleweed holds his sneeze.',
-  'Trix wants to come. Tumbleweed rolls stones into the creek.',
-  'Hop, hop, hop! Trix runs right into {name}’s arms.',
-  'They ride home at sunset. Gran Peaches shouts, “Yee-haw!”',
-  'Then Tumbleweed sneezes. ACHOO! And tiny Trix sneezes too. Achoo!',
+  'Trix is a baby triceratops. She lives on a big ranch with cowpokes and dinosaurs. She runs after anything that flaps!',
+  'A butterfly flies by. Flap, flap! Trix runs after it, right out the gate! Oh no! Now she’s lost!',
+  '{name} is a cowpoke who plays songs on a harmonica. {name} will go and find her! Lumi comes too, and so does Tumbleweed. He’s a dinosaur who runs very fast.',
+  'They see little footprints with three toes. Those are Trix’s feet! They follow them. But the dust tickles Tumbleweed’s nose. ACHOO!',
+  'They ride into a big, deep canyon. Every sound here bounces off the walls and comes back! ACHOO-choo-choo!',
+  'Lumi looks far away with a spyglass. There’s Trix, on the other side of the water! All the sounds scared her.',
+  '“Do we need a rope?” asks Tumbleweed. “No,” says {name}. “We don’t tie up our friends. Let’s sing her favorite song. Then she’ll come to us!”',
+  '{name} plays the song, slow and soft. Tumbleweed has to sneeze again. But he holds it in, so he won’t scare her!',
+  'Trix hears her song! She wants to come. But the water is too wide. So Tumbleweed rolls big stones into it.',
+  'Now Trix can walk on the stones! Hop, hop, hop! She runs right into {name}’s arms.',
+  'They all ride home together. The sun goes down. “Yee-haw!” shouts Gran Peaches. She’s so happy that Trix is back!',
+  'Then Tumbleweed can’t hold it in anymore. ACHOO! And tiny Trix sneezes too. Achoo!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

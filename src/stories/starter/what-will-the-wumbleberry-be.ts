@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Nana keeps everything in tins. In one, {name} finds a stripy seed.',
-  '{name} plants it in a blue pot. Why water? Seeds drink!',
-  'On Monday, there is one green sprout, curly as a question.',
-  'On Tuesday, two leaves. Mrs. Abebe tells it a joke. It giggles!',
-  'On Wednesday, three round buds. Each one wears a tiny hat.',
-  'On Thursday, four friends guess. What will the wumbleberry be?',
-  'On Friday, five branches, taller than {name}, leaning toward the sun.',
-  'On Saturday, nothing happens. Six whole hours of nothing!',
-  'So everyone waits together under the stripy branches.',
-  'On Sunday, seven blooms open, and every one is different!',
-  'A pear for Nana! A mango, a lemon, cherries!',
-  'And for {name}, one stripy wumbleberry. Nana finds a tin for its seed.',
+  '{name} finds a stripy seed at Nana’s house. The tag on it says, “Wumbleberry. Wait and see.” What is a wumbleberry?',
+  '{name} plants it in a blue pot and gives it water. Seeds need a drink to grow!',
+  'On Monday, one little green plant comes up. What will the wumbleberry be?',
+  'On Tuesday, it has two leaves. Mrs. Abebe from next door tells it a joke. The plant giggles! Hee-hee!',
+  'On Wednesday, it has three round buds. A bud is a flower that isn’t open yet. Each one wears a tiny hat!',
+  'On Thursday, four friends come to guess. “A pumpkin!” “A pickle!” “A broom!” What will the wumbleberry be?',
+  'On Friday, it has five branches. It’s taller than {name}! It leans to the sun, because plants need sunshine.',
+  'On Saturday, nothing happens. They wait for six whole hours! It’s hard to wait.',
+  '“Waiting is part of growing,” says Nana. So everyone brings a blanket, and they all wait together.',
+  'On Sunday, seven flowers open! And each one turns into a different fruit!',
+  'There’s a pear for Nana. There’s a mango for Mrs. Abebe. There are lemons and cherries too!',
+  'And at the top is one stripy wumbleberry, just for {name}! It has a stripy seed in it. Nana will save that seed.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

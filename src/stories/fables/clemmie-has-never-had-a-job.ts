@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Kezia from next door is minding {name} and two dogs today.',
-  'Wilkie the collie works all day. Clemmie the pug gets treats.',
-  '“Let’s do their voices,” says Kezia. {name} does Clemmie.',
-  'Kezia does grumpy Wilkie. “I do everything, and she gets sausages!”',
-  '{name} does Clemmie. “Nobody gave me a job. Treats just fall!”',
-  'Kezia stops. “Who drops the treats?” {name} points. “Oh. Me. Oops.”',
-  'Then Tumbril the tortoise escapes! Wilkie just lines up the gnomes.',
-  '“Clemmie has the best nose,” says {name}. “That can be her job!”',
-  'Clemmie sits with big eyes. No treat. “For finding,” says Kezia.',
-  'Sniff, snort! Clemmie finds Tumbril in the strawberries. Now, a treat!',
-  'Clemmie gives half to Wilkie. “Hmph,” says Wilkie-Kezia. “Thank you.”',
-  '“It wasn’t Clemmie’s fault,” says Kezia. “Nobody taught her. Now we did.”',
-  '{name} does big eyes at Kezia. “Nice try. What’s your job?”',
+  'Kezia lives next door. Today she takes care of {name} and two dogs. “Snacks for everybody!” she says.',
+  'Wilkie is a big dog. He works all day long. Clemmie is a little dog. She sits on a pillow and gets treats.',
+  '“Let’s make the dogs talk!” says Kezia. “You can be Clemmie, and I’ll be Wilkie.”',
+  'Kezia talks like grumpy Wilkie. “I do ALL the work! Why does SHE get all the treats?”',
+  '{name} talks like Clemmie. “Nobody gave me a job! I just sit here, and treats fall down!”',
+  'Then Kezia stops. “Who gives her all the treats?” {name} points at her. “Oh,” says Kezia. “It’s me! Oops!”',
+  'Oh no! Tumbril the tortoise got out! They have to find him. Wilkie tries to help. But he just lines up the garden gnomes.',
+  '“Clemmie has the best nose,” says {name}. “She can sniff and find him! That can be her job!”',
+  'Clemmie sits down and makes big eyes. She wants a treat. “Not for sitting,” says Kezia. “You get a treat when you find him!”',
+  'Sniff, sniff! Clemmie goes under the bushes. She finds Tumbril! He’s eating strawberries. Now she gets a treat!',
+  'Clemmie gives half of her treat to Wilkie. “Hmph,” says Kezia, in Wilkie’s voice. “Thank you.”',
+  '“I was mad at Clemmie,” says Kezia. “But nobody ever showed her what to do. Now we did!”',
+  '{name} makes big eyes at Kezia. {name} wants a treat too! “Nice try,” says Kezia. “What’s YOUR job?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

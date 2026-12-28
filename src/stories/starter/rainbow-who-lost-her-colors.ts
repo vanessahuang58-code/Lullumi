@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The rain stops. {name} looks up.',
-  'The rainbow is grey and very sad.',
-  'They grab buckets and big paintbrushes.',
-  'Red strawberries. Orange pumpkins. Scoop!',
-  'Yellow sunflowers. A green frog pond.',
-  'Blue bluebells. Dream sniffs some lavender.',
-  'They paint the rainbow’s stripes.',
-  'But one stripe is grey. No purple!',
-  '{name} sees Dream’s nose. It’s purple!',
-  '{name} paints the very last stripe.',
-  'The rainbow shines! Whee, they slide down!',
-  'Dream’s nose still has a purple dot.',
+  'The rain stops. {name}, Lumi and Dream look up to see the rainbow.',
+  'But she is all grey! “The storm shook my colors off,” she says. She is sad.',
+  'Her colors fell on the ground. So the friends get buckets and brushes to pick them up.',
+  'They get red from the strawberries. They get orange from the pumpkins.',
+  'They get yellow from the sunflowers. They get green from the frog pond.',
+  'They get blue from the bluebells. Dream stops to smell a purple flower.',
+  'Then they go up a ladder and paint the rainbow, one stripe at a time.',
+  'But the last stripe is still grey. They have no purple!',
+  '{name} looks at Dream and laughs. Dream’s nose is purple!',
+  'The purple came off the flower when Dream smelled it! {name} uses it to paint the last stripe.',
+  'Now the rainbow is bright! “Slide down me!” she says. Whee!',
+  'And Dream’s nose still has a little purple dot.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -54,14 +54,14 @@ export default {
     },
     '4-5': {
       simple: [
-        '{name} meets Pablo the penguin. “Penguins are boring,” he sighs. “I want to be a beautiful pink flamingo!”',
-        'First, Pablo pulls on bright pink socks up to his knees. The other penguins blink, and {name} giggles.',
-        'Then Pablo tries to stand on one leg like a flamingo. Wobble, wobble, flop! He falls into the snow.',
-        'Next, he dips his feathers in pink berry juice. Splat! Now he’s pink and spotty and very sticky.',
-        '{name} helps Pablo build a flamingo costume with a long neck and stilts for the Bird Beauty Contest.',
-        'But on stage, a big gust of wind comes. Whoosh! The costume flies away, and Pablo is just Pablo.',
-        'So Pablo does what penguins do best. He slides on his belly, dives, and swims like a dancer!',
-        'Everyone cheers! Pablo wins a medal for Most Fabulous Bird. “I like being me,” he says, hugging {name}.',
+        '{name} meets Pablo the penguin. Pablo is sad. “Penguins are boring,” he says. “I want to be a flamingo! They are big, pink birds with long legs.”',
+        'Flamingos have pink legs. So first, Pablo puts on long pink socks. The other penguins stare, and {name} tries not to giggle.',
+        'Flamingos stand on one leg. So Pablo tries that too. Wobble, wobble, flop! He falls over in the snow.',
+        'Flamingos have pink feathers. So Pablo jumps in pink berry juice. Splat! Now he has pink spots, and he’s very sticky!',
+        'Tomorrow is a contest to find the best bird. {name} helps Pablo make a flamingo costume. It has paper feathers, a long neck and tall sticks to stand on.',
+        'Now it’s Pablo’s turn to go on the stage. Whoosh! A big wind blows his costume away! Everyone can see that he is just a penguin.',
+        'Pablo thinks, “What can a penguin do?” He slides on the ice on his belly. He jumps in the water. He swims and spins like a dancer!',
+        'Everyone cheers! Pablo wins a medal for being the best bird. He hugs {name}. “I don’t want to be a flamingo now,” he says. “I like being me!”',
       ],
       harder: [
         'Where the snowy beach meets a warm blue lagoon, {name} meets Pablo, a chubby little penguin. “Penguins are so boring,” Pablo sighs. “I want to be a beautiful pink flamingo!”',

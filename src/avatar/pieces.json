@@ -1,13 +1,81 @@
 {
   "chain": {
-    "boy": [154.0, 265.0, 39.0, 30.0]
+    "boy": [135.0, 256.0, 77.0, 56.0],
+    "under": {
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    }
   },
   "backpack": {
-    "boy": [115.0, 265.5, 123.0, 147.5],
-    "under": []
+    "boy": [100.0, 236.0, 176.0, 156.0],
+    "under": {
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    }
   },
   "backpackBehind": {
-    "boy": [74.5, 252.5, 102.5, 194.0]
+    "boy": [54.5, 248.5, 122.5, 198.0],
+    "under": {
+      "boy": [
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Wizard student",
+        "Karate uniform",
+        "Pirate outfit",
+        "Star hero"
+      ]
+    }
   },
   "cap": {
     "girl": [86.5, -1.5, 238.5, 139.5],
@@ -35,15 +103,75 @@
   },
   "tiara": {
     "girl": [119.5, -10.5, 160.0, 118.0],
-    "boy": [88.0, 41.0, 174.0, 85.0]
+    "boy": [88.0, 41.0, 174.0, 85.0],
+    "under": {
+      "girl": ["Bald"],
+      "boy": ["Bald"]
+    }
   },
   "wreath": {
     "girl": [82.5, 21.0, 204.5, 111.5],
     "boy": [43.5, 54.5, 229.0, 123.5]
   },
   "starNecklace": {
-    "girl": [195.0, 201.0, 24.0, 34.0],
-    "boy": [155.0, 266.0, 37.0, 41.0]
+    "girl": [185.0, 196.0, 45.0, 45.0],
+    "under": {
+      "girl": [
+        "Star blouse",
+        "Moon hoodie",
+        "Cable knit sweater",
+        "Flutter top",
+        "Star tee",
+        "Soft long sleeve",
+        "Star sweater",
+        "Chunky cardigan",
+        "Bomber jacket",
+        "Zip hoodie",
+        "Denim jacket",
+        "Leather jacket",
+        "Star dress",
+        "Ruffle dress",
+        "Collar dress",
+        "Pinafore",
+        "Overalls",
+        "Long overalls",
+        "Karate uniform",
+        "Pirate outfit",
+        "Pink princess gown",
+        "Golden ball gown",
+        "Starry ball gown",
+        "Ocean gown",
+        "Moon hero"
+      ],
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    },
+    "boy": [137.0, 253.0, 74.0, 67.0]
   },
   "bunny": {
     "girl": [105.0, -91.0, 197.5, 223.5],
@@ -56,11 +184,19 @@
   "headphones": {
     "girl": [92.0, -0.5, 212.0, 194.5],
     "boy": [52.5, 31.5, 212.0, 213.0],
-    "under": ["Afro"]
+    "under": {
+      "girl": ["Afro", "Bald"],
+      "boy": ["Afro"]
+    }
   },
   "headphonesBehind": {
     "girl": [278.0, 92.5, 24.0, 47.5],
-    "boy": [244.0, 166.0, 30.0, 57.5]
+    "boy": [244.0, 166.0, 30.0, 57.5],
+    "by": {
+      "girl": {
+        "Bald": [270.0, 92.5, 24.0, 47.5]
+      }
+    }
   },
   "straw": {
     "girl": [36.5, -15.5, 298.5, 196.0],
@@ -104,7 +240,11 @@
   },
   "velvet": {
     "girl": [104.0, -45.5, 162.0, 194.5],
-    "boy": [46.5, -22.5, 194.0, 213.5]
+    "boy": [46.5, -22.5, 194.0, 213.5],
+    "under": {
+      "girl": ["Bald"],
+      "boy": ["Bald"]
+    }
   },
   "hibiscus": {
     "girl": [69.0, 49.0, 92.0, 85.0],
@@ -131,9 +271,64 @@
     "boy": [69.5, 53.0, 194.5, 133.0]
   },
   "bowtie": {
-    "girl": [191.5, 188.0, 60.5, 37.5],
-    "boy": [138.0, 241.0, 88.5, 61.5],
-    "under": ["Suit jacket"]
+    "girl": [178.0, 200.0, 56.0, 42.0],
+    "under": {
+      "girl": [
+        "Star blouse",
+        "Moon hoodie",
+        "Cable knit sweater",
+        "Flutter top",
+        "Star tee",
+        "Soft long sleeve",
+        "Star sweater",
+        "Chunky cardigan",
+        "Bomber jacket",
+        "Zip hoodie",
+        "Denim jacket",
+        "Leather jacket",
+        "Star dress",
+        "Ruffle dress",
+        "Collar dress",
+        "Pinafore",
+        "Overalls",
+        "Long overalls",
+        "Karate uniform",
+        "Pirate outfit",
+        "Pink princess gown",
+        "Golden ball gown",
+        "Starry ball gown",
+        "Ocean gown",
+        "Moon hero"
+      ],
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    },
+    "boy": [130.0, 266.0, 87.0, 56.0]
   },
   "scarfBehind": {
     "girl": [128.0, 178.0, 42.0, 56.5],
@@ -161,19 +356,135 @@
   },
   "headChain": {
     "girl": [97.0, 28.5, 179.0, 85.0],
-    "boy": [61.0, 69.0, 201.0, 96.0]
+    "boy": [61.0, 69.0, 201.0, 96.0],
+    "under": {
+      "girl": ["Bald"],
+      "boy": ["Bald"]
+    }
   },
   "unicorn": {
     "girl": [112.5, -43.5, 149.5, 191.5],
     "boy": [69.5, -29.0, 174.0, 222.5]
   },
   "goldChain": {
-    "girl": [193.0, 199.0, 28.0, 30.0],
-    "boy": [153.0, 263.0, 41.0, 38.0]
+    "girl": [183.0, 197.0, 48.0, 38.0],
+    "under": {
+      "girl": [
+        "Star blouse",
+        "Moon hoodie",
+        "Cable knit sweater",
+        "Flutter top",
+        "Star tee",
+        "Soft long sleeve",
+        "Star sweater",
+        "Chunky cardigan",
+        "Bomber jacket",
+        "Zip hoodie",
+        "Denim jacket",
+        "Leather jacket",
+        "Star dress",
+        "Ruffle dress",
+        "Collar dress",
+        "Pinafore",
+        "Overalls",
+        "Long overalls",
+        "Karate uniform",
+        "Pirate outfit",
+        "Pink princess gown",
+        "Golden ball gown",
+        "Starry ball gown",
+        "Ocean gown",
+        "Moon hero"
+      ],
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    },
+    "boy": [135.0, 255.0, 78.0, 58.0]
   },
   "iced": {
-    "girl": [193.0, 201.0, 28.0, 31.0],
-    "boy": [153.0, 265.0, 41.0, 39.0]
+    "girl": [184.0, 195.0, 46.0, 39.0],
+    "under": {
+      "girl": [
+        "Star blouse",
+        "Moon hoodie",
+        "Cable knit sweater",
+        "Flutter top",
+        "Star tee",
+        "Soft long sleeve",
+        "Star sweater",
+        "Chunky cardigan",
+        "Bomber jacket",
+        "Zip hoodie",
+        "Denim jacket",
+        "Leather jacket",
+        "Star dress",
+        "Ruffle dress",
+        "Collar dress",
+        "Pinafore",
+        "Overalls",
+        "Long overalls",
+        "Karate uniform",
+        "Pirate outfit",
+        "Pink princess gown",
+        "Golden ball gown",
+        "Starry ball gown",
+        "Ocean gown",
+        "Moon hero"
+      ],
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student"
+      ]
+    },
+    "boy": [136.0, 252.0, 76.0, 59.0]
   },
   "energyBehind": {
     "girl": [-22.2, 8.9, 427.5, 204.4],
@@ -282,8 +593,8 @@
     "boy": [52.5, 49.5, 252.5, 117.0]
   },
   "pirate": {
-    "girl": [41.5, -48.5, 268.0, 166.5],
-    "boy": [6.0, -29.5, 293.5, 172.0]
+    "girl": [51.0, -18.0, 258.0, 148.0],
+    "boy": [19.0, 2.0, 280.0, 155.0]
   },
   "redScarf": {
     "girl": [50.5, -1.5, 224.5, 201.0],
@@ -296,5 +607,16 @@
   "wizardHatBehind": {
     "girl": [44.5, 30.0, 278.0, 114.0],
     "boy": [6.0, 60.5, 300.0, 95.5]
+  },
+  "starEarrings": {
+    "girl": [130.86, 177.49, 18.93, 32.91],
+    "boy": [90.61, 229.52, 22.33, 38.38]
+  },
+  "hoopEarrings": {
+    "girl": [129.46, 178.77, 20.0, 30.24],
+    "boy": [87.14, 230.01, 24.56, 36.65]
+  },
+  "studEarring": {
+    "boy": [93.6, 226.42, 12.16, 12.13]
   }
 }

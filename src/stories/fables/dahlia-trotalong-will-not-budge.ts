@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Dahlia the donkey. She only walks to songs! Clap!',
-  'Old Grumbleby packs a bathtub, a clock and forty teapots. Clank!',
-  'Dahlia carries it all up the hill. Grumbleby never says thanks.',
-  'FREEZE! Boom, boom! Drums! Bossy Agathe wants the hill!',
-  '“Run, Dahlia!” sings Grumbleby. “Hee-haw, NO!” sings Dahlia.',
-  'Dahlia sits right down. PLOP! Forty teapots rattle.',
-  '{name} asks why. “Will Agathe give me more to carry? No? Then why run?”',
-  'Grumbleby looks at the huge pile. Oh! It is much too heavy.',
-  'Grumbleby unpacks and carries his own trombone. “Thank you, Dahlia!”',
-  '“Hee-haw, YES!” Dahlia jumps up. Clip-clop, up they go!',
-  'Boom! Agathe’s goats sit down too. PLOP! Too much to carry!',
-  '{name} says, “Share the hill and share the carrying!” Stomp, stomp!',
-  'Everyone marches and sings. “Thank you, Dahlia!” “Hee-haw, YES!”',
+  '{name} meets Dahlia. She’s a donkey, and she only walks when somebody sings to her! Clap, clap!',
+  'Old Grumbleby wants to go up the hill. He packs a bathtub, a clock and forty teapots! He puts them all on Dahlia.',
+  '“Clip-clop, clap-clap, up the hill we go!” sings Grumbleby. Dahlia carries it all. But he never says thank you.',
+  'FREEZE! Boom, boom! What’s that? It’s Agathe the goat and her loud band. She wants to take the hill for herself!',
+  '“Run, Dahlia, run!” sings Grumbleby. “Will you run?” But Dahlia sings back, “Hee-haw, NO!”',
+  'Dahlia sits right down in the grass. PLOP! She won’t move at all.',
+  '“Why won’t you run?” asks {name}. “It’s all the same to me,” says Dahlia. “If Agathe gets me, I’ll still have to carry all this heavy stuff!”',
+  'Grumbleby looks at Dahlia’s back. The pile is taller than a tree! “Oh dear,” he says. “That’s much too heavy.”',
+  'Grumbleby takes off the bathtub. He takes off the clock and the teapots. “Thank you for carrying them, Dahlia,” he says. “I’m sorry.”',
+  '“Hee-haw, YES!” Dahlia jumps up. It’s not too heavy now! Clip-clop, up the hill they go!',
+  'Boom! Here comes Agathe’s band. But her goats sit down too! PLOP! They have too much to carry, just like Dahlia did.',
+  '{name} has an idea. “Let’s all share the hill! And let’s all carry just one little thing.” Stomp, stomp!',
+  'Now they march and sing together. “Thank you, Dahlia!” sings {name}. “Hee-haw, YES!” sings Dahlia.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

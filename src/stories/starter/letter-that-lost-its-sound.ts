@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'B yawns into a bubble. “Good morning, M! I’m… ee?”',
-  '“Ee! EE!” says B. M hums. “Mmm. That is not a buh.”',
-  '“Say bus,” says M. “Us,” says B. The bus honks.',
-  '“Say ball.” “All.” “Say bee.” “Ee.” The bee is confused.',
-  '“My banana is an ANANA!” wails B. “Mmm,” says M. “Still yummy.”',
-  '{name} shows B: lips together, pop! Buh! Buh! Buh!',
-  'B tries. Nothing. B gets nervous and blows more bubbles.',
-  '“B,” says {name}, “did you blow a bubble this morning?”',
-  'Bubbles float over Letter Lane. One wobbles: “b-b-b-b.”',
-  'POP! goes the bubble. BUH! goes B. It’s back!',
-  '“Bus! Ball! Bee! BANANA!” shouts B. Buh! Buh! Buh!',
-  'Then M yawns into a bubble. “…Nnn?” Uh-oh.',
+  'This is the letter B. One morning, B yawned and blew a big bubble. Then B said hello to M. “Good morning, M! I’m… ee?”',
+  '“Ee!” says B. “EE!” That’s not right! B can’t say its own sound! “Mmm,” says M. “That’s not a buh.”',
+  '“Try to say bus,” says M. “Us,” says B. The bus honks. That’s not its name!',
+  '“Try to say ball.” “All.” “Try to say bee.” “Ee.” Now the bee doesn’t know who you mean!',
+  '“My sound is gone!” cries B. “Now my banana is an ANANA!” M takes a bite. “Mmm. It’s still yummy.”',
+  '“I know that sound!” says {name}. “Put your lips together. Now pop them open. Buh! Buh! Buh!” Can you say it too?',
+  'B tries. B’s lips pop open, but no sound comes out. B is so worried that B blows more bubbles.',
+  'Bubbles! That makes {name} think. “B, did you blow a bubble this morning?” “Yes,” says B. “When I yawned.” Maybe the sound is in the bubble!',
+  'They look up. There are lots of bubbles in the sky. They listen. One bubble says, “Buh-buh-buh-buh!” That’s the one!',
+  'POP! The bubble breaks, and the sound comes out. It goes right back to B. “BUH!” says B. It’s back!',
+  '“Bus! Ball! Bee! BANANA!” shouts B. Say it with B! Buh! Buh! Buh!',
+  'Then M gets sleepy. M yawns, right into a bubble. “…Nnn?” says M. Oh no! Not again!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

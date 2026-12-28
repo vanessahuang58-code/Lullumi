@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dad, this box is a clubhouse,” says {name}. Dad brings his umbrella. Indoors.',
-  '“Captain Dad, ready for take-off?” “Ready!” And the clubhouse floats up!',
-  'Every room is a cloud. The bouncy room goes boing, boing!',
-  'In the rain room, warm rain falls. Dad opens his umbrella. “See?”',
-  'Then down the rainbow slide, all the way to the snack cloud. Wheee!',
-  'Nova the cat and Dream the bunny visit by balloon. Hello!',
-  'Then the wind blows. Our street looks tiny. “Dad, we’re too far!”',
-  '{name} sees Dad’s umbrella tugging in the wind, like a kite.',
-  'Umbrella out the window, like a sail! Lean, steer, home we go.',
-  'Down, down, through the window, onto the rug. Bump!',
-  'Mum walks in. “Why is the rug wet?” Dad and {name} smile.',
-  '“Next time, two umbrellas,” says Dad. “Indoors?” “You never know.”',
+  '{name} has a big box. “Dad, this is our clubhouse!” Dad gets in with his umbrella. “We’re inside,” says {name}. “You never know,” says Dad.',
+  '“Let’s pretend it can fly!” says {name}. “Are you ready, Captain Dad?” “Ready!” And the clubhouse floats up, up, out the window!',
+  'In the sky, the clubhouse has lots of rooms. Each room is a cloud! One cloud is very bouncy. Boing, boing!',
+  'It rains in the next room. The rain is nice and warm. Dad opens his umbrella. “See?” he says. “You never know!”',
+  'Then they go down a rainbow slide! Wheee! They land on a cloud that’s full of snacks.',
+  'Here comes a balloon! Nova the cat and Dream the bunny are in it. They came to visit!',
+  'Then the wind blows hard. It pushes the clubhouse far, far away. Now their street looks tiny! “Dad, we’ve gone too far!”',
+  '{name} looks at Dad’s umbrella. The wind pulls on it, like it pulls on a kite! That gives {name} an idea.',
+  'They hold the umbrella out the window. The wind pushes it, and the clubhouse turns around! Now it’s going home!',
+  'Down, down, down they go. They go in the window and land on the rug. Bump!',
+  'Mum walks in. “Why is the rug wet?” she asks. {name} and Dad just smile.',
+  '“Next time, I’ll bring TWO umbrellas,” says Dad. “Inside?” asks {name}. “You never know!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

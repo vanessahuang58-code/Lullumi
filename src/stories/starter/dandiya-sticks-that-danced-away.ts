@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Navratri, nine nights of dancing in India!',
-  'Riya shows {name} her painted dance sticks.',
-  'Boom, boom! The big drum starts. Dance time!',
-  'Riya opens her bag. Her sticks are gone!',
-  'They look under chairs and snack tables.',
-  'Lumi sniffs. Just a samosa! No sticks.',
-  'Everyone dances. Riya can only watch.',
-  '{name} hears the drum go click, click!',
-  'The drummer has the sticks! He gets spoons.',
-  'Click, click, spin! Riya and {name} dance!',
+  'It’s Navratri! That is a big party in India, with nine nights of dancing. Riya spins in her sparkly skirt.',
+  'Riya shows {name} her painted dance sticks. When you dance, you click your sticks with a friend’s sticks.',
+  'Everyone makes a big circle around a glowing lamp. Boom, boom! The big drum starts. It’s time to dance!',
+  'Riya looks in her bag for her sticks. But the bag is empty. Her sticks are gone!',
+  'They look for the sticks. They look under the chairs. They look under the snack table. No sticks!',
+  'Lumi sniffs and finds something under a bench. Is it a stick? No, it’s just a snack called a samosa! Crunch.',
+  'Everyone else is dancing. Riya has no sticks, so she can only sit and watch. She is sad.',
+  '{name} listens to the drum. It used to go boom, boom. Now it goes boom, click! That sounds like Riya’s sticks!',
+  'The drummer has them! His own stick broke, so he used hers. “I’m sorry,” he says, and gives them back. Now he drums with spoons.',
+  'Riya has her sticks again. Now she and {name} can dance! Click, click, spin!',
   'Everyone dances round and round in circles.',
-  'Lumi spins too much and gets dizzy!',
+  'Lumi spins and spins, and gets so dizzy! Plop! Lumi sits down, and everyone dances around Lumi. Happy Navratri!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Comet is the fastest unicorn in Cloudmeadow. Willow is little and slow, but she loves to try. {name} and Dream are her friends.',
-  'The Rainbow Race is next week. “You’ll never win,” says Comet. Willow’s ears droop. “Let’s practice!” says {name}.',
-  'Every morning they practice: running, jumping logs and hopping on bouncy clouds.',
-  'Willow falls off the clouds. Boing! Plop! She tries again and again. Soon she can hop them all!',
+  'Comet is the fastest unicorn. Willow is little and slow. But Willow loves to try! {name} and Dream are her friends.',
+  'There will be a big race next week. “You’ll never win,” says Comet. Willow is sad. “Let’s practice!” says {name}.',
+  'So they practice every morning. They run. They jump over logs. They hop on bouncy clouds!',
+  'The clouds are hard. Willow bounces off! Boing! Plop! But she tries again and again. Soon she can hop on all of them!',
   'Comet trots by. “I don’t need to practice. I’m already the fastest.”',
   'Race day! Ready, set, GO! Comet zooms ahead. Willow runs steadily behind.',
-  'At the bouncy clouds, Comet jumps too fast. BOING! She lands upside down, stuck! Willow hops past.',
-  'Then Willow hears, “Help! I’m stuck!” Willow stops. {name} and Dream run over too.',
-  'They pull and push together. POP! Comet is free! “Thank you! Now run!”',
-  'Side by side they race to the finish. Willow wins, just by a nose!',
-  '“Great race!” says Willow. “I’m sorry I teased you,” says Comet. “Will you teach me cloud hops?”',
-  'Now Willow and Comet practice together every morning. {name} holds the stopwatch!',
+  'Then they come to the bouncy clouds. Comet didn’t practice! She jumps too fast. BOING! Now she is upside down, stuck in a cloud. Willow hops past her.',
+  'Then Willow hears, “Help! I’m stuck!” Willow could run on and win. But she stops to help. {name} and Dream run over too.',
+  'They push and pull. POP! Comet is free! “Thank you!” she says. “Now run!”',
+  'They both race to the end. They run side by side. And Willow wins, but just by a nose!',
+  '“I’m sorry I was mean to you,” says Comet. “You practiced, and you were kind. Will you teach me how to hop on the clouds?”',
+  'Now Willow and Comet practice together every morning. And {name} says, “Ready, set, go!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

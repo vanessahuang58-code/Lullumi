@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At the Pinecone Club, Mumford the bear gives out badges. Today: brave!',
-  'The brave badge means walking into the dark cave. Quillon curls up tight.',
-  '{name} makes up a song. Stomp, stomp! Clap, clap! I’ll be brave with you!',
-  'At the cave, Quillon counts every step. “One… two… three…”',
-  'Mumford sings the song too loud. BRAVE! BRAVE! The cave echoes back!',
-  '“Let’s whisper-sing,” says {name}. “Who’s brave?” “We’re brave.”',
-  'Drip, drip. The torch only shows wet, grey rocks.',
-  '{name} turns the torch off. “FREEZE!” Everyone stands still.',
-  'The ceiling twinkles. Glowworms, making their very own light!',
-  'Quillon counts them. “One hundred and… lots!”',
-  'Outside, Mumford gives out the badges. “Brave badge!” shout {name} and Quillon.',
-  'Mumford sings the badge song quietly. Then… “BADGE!” Oh, Mumford.',
+  'At the Pinecone Club, you can win badges. Mumford the bear gives them out. He’s very loud. “Today is the BRAVE badge!” he says.',
+  'To get the badge, you have to walk into a dark cave. Quillon the hedgehog is scared. Quillon curls up into a ball.',
+  '“Let’s make up a brave song!” says {name}. “Stomp, stomp! Clap, clap! I’ll be brave with you!”',
+  'Now they’re at the cave. It’s very dark. When Quillon is scared, Quillon counts. “One step… two steps… three steps…”',
+  'Mumford sings the brave song too. But he’s too loud! BRAVE! BRAVE! The sound bounces off the walls. Quillon curls up again.',
+  '“Let’s sing it in a whisper,” says {name}. “Who’s brave?” Quillon uncurls a little. “We’re brave,” whispers Quillon.',
+  'They walk in deeper. Drip, drip. Their flashlight shows them some wet, grey rocks. That’s all.',
+  'Then {name} sees a tiny blue light, up high. “Turn off the flashlight,” says {name}. “And FREEZE!” Now it’s all dark. Everyone stands still.',
+  'Look up! There are little lights all over! They look like stars. They’re glowworms! They’re bugs that make their own light!',
+  'Quillon counts the lights. “One, two, three… one hundred… Lots! There are lots!” Quillon isn’t scared now.',
+  'They all go back out. Mumford gives them their badges. “Brave badge!” shout {name} and Quillon.',
+  'Mumford tries to sing the badge song quietly. But then… “BADGE!” Oh, Mumford!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

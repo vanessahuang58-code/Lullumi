@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ahem. This is a sensible book. Read this word LOUDLY: BLORP.',
-  'Oh dear. Too loud! The word wiggled… and jumped off the page!',
-  'Admiral the cat opens wide to meow. “BLORP.” Admiral is not pleased.',
-  'The toaster pops. Two slices of toast, with BLORP burnt on top.',
-  'The teapot whistles, “BLORRRP!” The fridge magnets spell BLORP too.',
-  'A book with a missing word is like a sandwich with no middle!',
-  'Quick, {name}! Pull a sentence off my page and make a net.',
-  'Swish! Missed! BLORP bounces into the bath. The duck says, “Blorp.”',
-  'Got it! Oh no. BLORP slips out through the spaces. And it’s fading!',
-  'A word only stays where someone reads it. So {name} reads it, softly.',
-  'Admiral says, “Meow.” The toaster makes plain toast. Phew.',
-  'BLORP lives on the last page now. Wave hello! Softly, please.',
+  'Hello. I am a book. I have no silly words in me. Well, I have one. Read this word, and read it LOUD: BLORP.',
+  'Oh no! That was too loud! You woke the word up. It wiggles. It jumps right off my page!',
+  'Now BLORP is loose in the house! It gets into everything. Admiral the cat tries to say meow. “BLORP!” Admiral is mad.',
+  'Ding! The toast pops up. It says BLORP on it!',
+  'The teapot whistles, “BLORRRP!” The letters on the fridge spell BLORP too!',
+  'Please bring my word back, {name}! A book needs all its words. I’m like a sandwich with no middle!',
+  'I know what to do! Pull a sentence off my page. That’s a line of words. Now twist it into a net. You can catch BLORP with it!',
+  'Swish! You missed! BLORP jumps into the bath. The rubber duck says, “Blorp.”',
+  'You got it! Oh no. BLORP is small, and it slips out of the holes. And look! It’s hard to see now. It’s going away!',
+  'Now I know! A word stays when someone reads it. So read it on my last page, {name}. But softly this time. Blorp.',
+  'It worked! Now Admiral says, “Meow.” The toast is just toast. Phew!',
+  'BLORP lives here now, on my last page. Wave hello! And please, read it softly.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

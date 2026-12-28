@@ -55,12 +55,12 @@ export default {
     '4-5': {
       simple: [
         "It's Christmas Eve! {name} is helping at the North Pole with a little elf named Jingle. The elves wrap presents and the reindeer practice flying.",
-        "Oh no! The magic star on top of the tallest tree is gone! “Without its sparkle, I can't find my way,” says Santa.",
-        '{name} and Jingle ride a sled through a snowy village. They stop to help an old man find his lost mittens.',
+        "Oh no! The magic star on top of the tallest tree is gone! “Its light shows me the way,” says Santa. “I can't fly without it.”",
+        '{name} and Jingle go to look for the star on a sled. In a snowy village, they stop to help an old man find his lost mittens.',
         'In the candy cane forest, some snow bunnies are shivering and hungry. {name} shares the candy canes.',
         'They climb a frozen mountain, then zoom down a long icy slide on the other side. Wheee!',
-        "In a tiny cottage, they find the star! It's shining for a family whose lights went out in a storm.",
-        'Then the old man and the bunnies arrive with lanterns and candles. Now the cottage is bright, and the star can go home!',
+        'In a tiny cottage, they find the star! A storm made all the lights go out there. The kind star came to give the family some light.',
+        'Then the old man and the bunnies come. {name} helped them, so now they want to help too. They bring lanterns and candles. The cottage is bright, so the star can go home!',
         "The star shines on the tree again, and Santa's sleigh flies away. {name} snuggles into bed. Merry Christmas!",
       ],
       harder: [

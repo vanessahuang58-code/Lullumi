@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Down Gravel Road, two big monster trucks go VROOM! HONK!',
-  '“A fancy tea party!” HONK! (Crusher honks when excited.)',
-  '{name} brings teacups, a teapot and a cake in a wagon.',
-  'Crusher rolls up for a cup. CRUNCH! Oops. CRUNCH! Oops.',
-  'Mudslide can’t skip a puddle. VROOM! Mud flies. SPLAT!',
-  '“Trucks can’t be fancy,” says Crusher. Beep… boo-hoo.',
-  '{name} sees Mudslide’s little flag. It sticks up like a pinky!',
-  '{name} shows them pinky manners: roll slow, sip small, honk soft.',
-  'And for giant trucks, giant teacups: a trough and a tub!',
-  'Sip… sip… “Lovely,” says Crusher, flag up. “Delightful.”',
-  '{name}’s wagon gets stuck. Mudslide knows mud. Nudge, out!',
-  'Crusher wants to HONK. Crusher holds it in. “Hnk. Thank you.”',
+  'Here come two big monster trucks! Their names are Crusher and Mudslide. VROOM! HONK!',
+  '“We saw a tea party,” says Crusher. “It had tiny cups and tiny cakes. We want to have a fancy tea party too!” HONK!',
+  '“I can help!” says {name}. {name} brings a wagon full of teacups, with a teapot and a cake.',
+  'Crusher wants to pick up the cup. CRUNCH! Oops. The wheel is so big that it breaks the cup! Crusher tries again. CRUNCH! Oops.',
+  'Mudslide sees a big puddle and drives right in. VROOM! Mud flies all over. SPLAT! It lands on the cake!',
+  '“We can’t be fancy,” says Crusher. “We’re too big and too loud.” Beep. Now the trucks are sad.',
+  '{name} looks at Mudslide. There’s a little flag on top. It sticks up, just like a pinky finger! Fancy people put up a pinky when they drink tea.',
+  '“You CAN be fancy!” says {name}. “Put your flag up. Drive slowly. Take small sips. Honk softly.”',
+  '“And big trucks need big teacups!” {name} finds a giant tub and fills it up. Now it won’t break!',
+  'Sip… sip… The trucks drink very slowly, with their flags up. “Lovely,” says Crusher. They’re so fancy!',
+  'Now it’s time to go home. But {name}’s wagon is stuck in the mud! Mudslide knows all about mud. One soft push, and it’s out!',
+  '“Thank you!” says {name}. Crusher is so happy and wants to HONK! But Crusher holds it in. “Hnk,” says Crusher, very softly. “Thank YOU.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -34,7 +34,6 @@ import coverBartlebyBlubbingtonWouldRatherGetSoggy from '@/assets/covers/bartleb
 import coverBartoloGrinwaterComesFromGrandCrocodiles from '@/assets/covers/bartolo-grinwater-comes-from-grand-crocodiles.webp';
 import coverBartrumHushmaneMustNeverHearARooster from '@/assets/covers/bartrum-hushmane-must-never-hear-a-rooster.webp';
 import coverBeachDayThatKeptBlowingAway from '@/assets/covers/beach-day-that-kept-blowing-away.webp';
-import coverBeanInTheKingsCake from '@/assets/covers/bean-in-the-kings-cake.webp';
 import coverBearWhoWouldntShareTheSwing from '@/assets/covers/bear-who-wouldnt-share-the-swing.webp';
 import coverBeforeItHappened from '@/assets/covers/before-it-happened.webp';
 import coverBellamyRoarwellAndTheVeryLastDeckchair from '@/assets/covers/bellamy-roarwell-and-the-very-last-deckchair.webp';
@@ -47,13 +46,10 @@ import coverBikeWithNoPedals from '@/assets/covers/bike-with-no-pedals.webp';
 import coverBirthdayPartyForTheDog from '@/assets/covers/birthday-party-for-the-dog.webp';
 import coverBlanketMadeOfNightSky from '@/assets/covers/blanket-made-of-night-sky.webp';
 import coverBookThatHatchedADragon from '@/assets/covers/book-that-hatched-a-dragon.webp';
-import coverBopAndBeanShareAnUmbrella from '@/assets/covers/bop-and-bean-share-an-umbrella.webp';
 import coverBoscoTrowelbyGetsThreeTipsAndOneBigFib from '@/assets/covers/bosco-trowelby-gets-three-tips-and-one-big-fib.webp';
-import coverBossyBagel from '@/assets/covers/bossy-bagel.webp';
 import coverBoyBandOfBusyBeavers from '@/assets/covers/boy-band-of-busy-beavers.webp';
 import coverBrailleAndTheWigglyLetters from '@/assets/covers/braille-and-the-wiggly-letters.webp';
 import coverBramleyMeadowbulkWaitsOutTheWeather from '@/assets/covers/bramley-meadowbulk-waits-out-the-weather.webp';
-import coverBraveLittlePea from '@/assets/covers/brave-little-pea.webp';
 import coverBraveLittleSamosa from '@/assets/covers/brave-little-samosa.webp';
 import coverBreakfastInBedSurprise from '@/assets/covers/breakfast-in-bed-surprise.webp';
 import coverBrindleClackworthWalksPerfectlyStraight from '@/assets/covers/brindle-clackworth-walks-perfectly-straight.webp';
@@ -65,7 +61,6 @@ import coverBusyTapperlyIsNotRestingYet from '@/assets/covers/busy-tapperly-is-n
 import coverButThePotIsStillEmptySaidMrsCrankshaw from '@/assets/covers/but-the-pot-is-still-empty-said-mrs-crankshaw.webp';
 import coverBuzzlebyGrandsbyMadeAllThatDust from '@/assets/covers/buzzleby-grandsby-made-all-that-dust.webp';
 import coverCaptainBranchleysAntlersHoldEverything from '@/assets/covers/captain-branchleys-antlers-hold-everything.webp';
-import coverCaptainBubbleWrap from '@/assets/covers/captain-bubble-wrap.webp';
 import coverCaptainBuffingtonWantsToKnowWhoDidIt from '@/assets/covers/captain-buffington-wants-to-know-who-did-it.webp';
 import coverCaptainClampworthChecksYourLunch from '@/assets/covers/captain-clampworth-checks-your-lunch.webp';
 import coverCaptainGrumbleclapPicksTheTallestTree from '@/assets/covers/captain-grumbleclap-picks-the-tallest-tree.webp';
@@ -74,10 +69,8 @@ import coverCaptainMcflumphAndTheFishWhoSaidNotNow from '@/assets/covers/captain
 import coverCaptainRibbonslipsTailWantsATurn from '@/assets/covers/captain-ribbonslips-tail-wants-a-turn.webp';
 import coverCardboardRocket from '@/assets/covers/cardboard-rocket.webp';
 import coverCarnivalAfterMidnight from '@/assets/covers/carnival-after-midnight.webp';
-import coverCarpStreamerThatWouldntSwim from '@/assets/covers/carp-streamer-that-wouldnt-swim.webp';
 import coverCaseOfTheBatWhoSleptAllDay from '@/assets/covers/case-of-the-bat-who-slept-all-day.webp';
 import coverCaseOfTheDolphinWhistleCode from '@/assets/covers/case-of-the-dolphin-whistle-code.webp';
-import coverCaseOfTheGlowingSquid from '@/assets/covers/case-of-the-glowing-squid.webp';
 import coverCaseOfTheMarchingMap from '@/assets/covers/case-of-the-marching-map.webp';
 import coverCaseOfTheMidnightLights from '@/assets/covers/case-of-the-midnight-lights.webp';
 import coverCaseOfTheSnoringMountain from '@/assets/covers/case-of-the-snoring-mountain.webp';
@@ -104,7 +97,6 @@ import coverCrayonWhoColoredOutsideTheLines from '@/assets/covers/crayon-who-col
 import coverCressidaPottinghamSaysAndThen from '@/assets/covers/cressida-pottingham-says-and-then.webp';
 import coverCrispleySnickersnoutMeantToDoThat from '@/assets/covers/crispley-snickersnout-meant-to-do-that.webp';
 import coverCroissantWhoCouldntStopRolling from '@/assets/covers/croissant-who-couldnt-stop-rolling.webp';
-import coverCrownOfCandles from '@/assets/covers/crown-of-candles.webp';
 import coverCuddleCrewMissingPurr from '@/assets/covers/cuddle-crew-missing-purr.webp';
 import coverCurtainUpLouisa from '@/assets/covers/curtain-up-louisa.webp';
 import coverCuthbertClatterbeakIsDefinitelyARaven from '@/assets/covers/cuthbert-clatterbeak-is-definitely-a-raven.webp';
@@ -112,18 +104,15 @@ import coverDabneyDibbsSaysDibsBeforeHeLooks from '@/assets/covers/dabney-dibbs-
 import coverDadTheSocksAndTheLionWhoWouldRatherSing from '@/assets/covers/dad-the-socks-and-the-lion-who-would-rather-sing.webp';
 import coverDahliaTrotalongWillNotBudge from '@/assets/covers/dahlia-trotalong-will-not-budge.webp';
 import coverDanceOffAtTheDinoDisco from '@/assets/covers/dance-off-at-the-dino-disco.webp';
-import coverDancingShoesThatClickedTooLoud from '@/assets/covers/dancing-shoes-that-clicked-too-loud.webp';
 import coverDashiellVelvetpawGoesABitPink from '@/assets/covers/dashiell-velvetpaw-goes-a-bit-pink.webp';
 import coverDashwoodFirstwhistleIsFirstToNap from '@/assets/covers/dashwood-firstwhistle-is-first-to-nap.webp';
 import coverDayTheDogsWoreFlowers from '@/assets/covers/day-the-dogs-wore-flowers.webp';
 import coverDayTheShoesWalkedAway from '@/assets/covers/day-the-shoes-walked-away.webp';
-import coverDayTheWholeCityPlayedMusic from '@/assets/covers/day-the-whole-city-played-music.webp';
 import coverDearAntsJolyonSkipwhistleGivesWinterTwoOutOfTen from '@/assets/covers/dear-ants-jolyon-skipwhistle-gives-winter-two-out-of-ten.webp';
 import coverDearCrowLoveSeraphine from '@/assets/covers/dear-crow-love-seraphine.webp';
 import coverDearGrannyIAmADoveNow from '@/assets/covers/dear-granny-i-am-a-dove-now.webp';
 import coverDearJinksJitterbyLookBeforeYouGrab from '@/assets/covers/dear-jinks-jitterby-look-before-you-grab.webp';
 import coverDearMoonIAmBrighterThanYou from '@/assets/covers/dear-moon-i-am-brighter-than-you.webp';
-import coverDearMoonLoveNightLight from '@/assets/covers/dear-moon-love-night-light.webp';
 import coverDearMrsJarleyTheNetIsHeavy from '@/assets/covers/dear-mrs-jarley-the-net-is-heavy.webp';
 import coverDearPetalinaLoveFromTheTallOneByTheShed from '@/assets/covers/dear-petalina-love-from-the-tall-one-by-the-shed.webp';
 import coverDearThudlowLoveYourFreind from '@/assets/covers/dear-thudlow-love-your-freind.webp';
@@ -151,17 +140,12 @@ import coverDunmoreHaybottomHasTheJealousHiccups from '@/assets/covers/dunmore-h
 import coverDunstanPlodkinWouldLikeToThankHisFans from '@/assets/covers/dunstan-plodkin-would-like-to-thank-his-fans.webp';
 import coverEarthDayGarden from '@/assets/covers/earth-day-garden.webp';
 import coverEbenezerGrumpletonCountsHisComplaints from '@/assets/covers/ebenezer-grumpleton-counts-his-complaints.webp';
-import coverEggThatNeededOneMoreColor from '@/assets/covers/egg-that-needed-one-more-color.webp';
 import coverElephantWhoForgotToSaySorry from '@/assets/covers/elephant-who-forgot-to-say-sorry.webp';
-import coverElsieAndTheFallingStars from '@/assets/covers/elsie-and-the-falling-stars.webp';
 import coverEmpanadaWhoKeptASecret from '@/assets/covers/empanada-who-kept-a-secret.webp';
 import coverEsmeFlitterbankBlowsTheWhistle from '@/assets/covers/esme-flitterbank-blows-the-whistle.webp';
 import coverEsmeraldaPlumewrightGoesRoundAndRound from '@/assets/covers/esmeralda-plumewright-goes-round-and-round.webp';
 import coverEudoraChewsomeIsNotJealous from '@/assets/covers/eudora-chewsome-is-not-jealous.webp';
-import coverEverardTrimwhistleWouldLikeOneSmallStick from '@/assets/covers/everard-trimwhistle-would-like-one-small-stick.webp';
 import coverEverythingAboutIgnatzGrumblejaw from '@/assets/covers/everything-about-ignatz-grumblejaw.webp';
-import coverEverythingAboutMoonMoles from '@/assets/covers/everything-about-moon-moles.webp';
-import coverEverythingTurnedOrange from '@/assets/covers/everything-turned-orange.webp';
 import coverExcavatorFieldTrip from '@/assets/covers/excavator-field-trip.webp';
 import coverFairyWhoCouldntFlyYet from '@/assets/covers/fairy-who-couldnt-fly-yet.webp';
 import coverFandangoFloofingtonSaysFloofIsOut from '@/assets/covers/fandango-floofington-says-floof-is-out.webp';
@@ -185,7 +169,6 @@ import coverFiggyWobblethorpeCanDoThat from '@/assets/covers/figgy-wobblethorpe-
 import coverFindersKeepersSaidFarmerMossbottle from '@/assets/covers/finders-keepers-said-farmer-mossbottle.webp';
 import coverFireflyAfraidOfTheDark from '@/assets/covers/firefly-afraid-of-the-dark.webp';
 import coverFireflyLanternWalk from '@/assets/covers/firefly-lantern-walk.webp';
-import coverFirstFootAtMidnight from '@/assets/covers/first-foot-at-midnight.webp';
 import coverFirstWordsFarmParade from '@/assets/covers/first-words-farm-parade.webp';
 import coverFitzgeraldFlintwhiskerNeverWashesUp from '@/assets/covers/fitzgerald-flintwhisker-never-washes-up.webp';
 import coverFitzwilliamSmirkleHasACleverIdea from '@/assets/covers/fitzwilliam-smirkle-has-a-clever-idea.webp';
@@ -214,7 +197,6 @@ import coverGiraffeWhoFeltTooTall from '@/assets/covers/giraffe-who-felt-too-tal
 import coverGlassFlowerGarden from '@/assets/covers/glass-flower-garden.webp';
 import coverGlitterHairConcert from '@/assets/covers/glitter-hair-concert.webp';
 import coverGlowCrayonAtMidnight from '@/assets/covers/glow-crayon-at-midnight.webp';
-import coverGlowThatStretches from '@/assets/covers/glow-that-stretches.webp';
 import coverGoatIsFineReally from '@/assets/covers/goat-is-fine-really.webp';
 import coverGoatWhoAteTheFlowerCarpet from '@/assets/covers/goat-who-ate-the-flower-carpet.webp';
 import coverGoatWhoAteTheMayorsHat from '@/assets/covers/goat-who-ate-the-mayors-hat.webp';
@@ -224,7 +206,6 @@ import coverGoldfishAndTheSevenS from '@/assets/covers/goldfish-and-the-seven-s.
 import coverGoodnightFromTheSpeckledKeeper from '@/assets/covers/goodnight-from-the-speckled-keeper.webp';
 import coverGoodnightOttokarShhBees from '@/assets/covers/goodnight-ottokar-shh-bees.webp';
 import coverGoodnightPlayground from '@/assets/covers/goodnight-playground.webp';
-import coverGoodnightSpaceship from '@/assets/covers/goodnight-spaceship.webp';
 import coverGoodnightThirteenSheep from '@/assets/covers/goodnight-thirteen-sheep.webp';
 import coverGordonThistlebrayIsASuperstarInTheBarn from '@/assets/covers/gordon-thistlebray-is-a-superstar-in-the-barn.webp';
 import coverGrandadClemLikesHisPuddle from '@/assets/covers/grandad-clem-likes-his-puddle.webp';
@@ -241,7 +222,6 @@ import coverGreatUnicornRainbowRace from '@/assets/covers/great-unicorn-rainbow-
 import coverGrimbleSnatchwhistleIsNotATooter from '@/assets/covers/grimble-snatchwhistle-is-not-a-tooter.webp';
 import coverGrisbyWrapworthIsGivingYouAPresent from '@/assets/covers/grisby-wrapworth-is-giving-you-a-present.webp';
 import coverGrizzwoldLampwickSaysLightsOut from '@/assets/covers/grizzwold-lampwick-says-lights-out.webp';
-import coverGroceryStoreSpyGame from '@/assets/covers/grocery-store-spy-game.webp';
 import coverGrownUpsComeBack from '@/assets/covers/grown-ups-come-back.webp';
 import coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits from '@/assets/covers/gruffton-furzebottom-must-never-give-away-the-biscuits.webp';
 import coverGrumpySnowman from '@/assets/covers/grumpy-snowman.webp';
@@ -251,7 +231,6 @@ import coverHaircutThatGrewAGarden from '@/assets/covers/haircut-that-grew-a-gar
 import coverHalloranMewsleyPurrsAtTheWrongMoment from '@/assets/covers/halloran-mewsley-purrs-at-the-wrong-moment.webp';
 import coverHannibalDawnworthyCrowsOneMoreEachDay from '@/assets/covers/hannibal-dawnworthy-crows-one-more-each-day.webp';
 import coverHartleyDashawayAlwaysBringsThingsBack from '@/assets/covers/hartley-dashaway-always-brings-things-back.webp';
-import coverHatsOnAHippo from '@/assets/covers/hats-on-a-hippo.webp';
 import coverHectorYawnwhiskerIsVeryVeryPoorly from '@/assets/covers/hector-yawnwhisker-is-very-very-poorly.webp';
 import coverHeddaBarleycornGoesToTown from '@/assets/covers/hedda-barleycorn-goes-to-town.webp';
 import coverHedgehogsNightWalk from '@/assets/covers/hedgehogs-night-walk.webp';
@@ -280,7 +259,6 @@ import coverHowTheLullumiFriendsFoundEachOther from '@/assets/covers/how-the-lul
 import coverHowToBeAFancyFly from '@/assets/covers/how-to-be-a-fancy-fly.webp';
 import coverHowToBeEverythingAtOnce from '@/assets/covers/how-to-be-everything-at-once.webp';
 import coverHowToBuildATrapForABirthdayWish from '@/assets/covers/how-to-build-a-trap-for-a-birthday-wish.webp';
-import coverHowToCatchAFallingStar from '@/assets/covers/how-to-catch-a-falling-star.webp';
 import coverHowToCatchAHareByDunstableFlopjowl from '@/assets/covers/how-to-catch-a-hare-by-dunstable-flopjowl.webp';
 import coverHowToCatchASnowSprite from '@/assets/covers/how-to-catch-a-snow-sprite.webp';
 import coverHowToCureAbsolutelyEverything from '@/assets/covers/how-to-cure-absolutely-everything.webp';
@@ -293,7 +271,6 @@ import coverHowToKeepTheChompingtonGoatsOut from '@/assets/covers/how-to-keep-th
 import coverHowToLeaveYourSheepWithATidyWolf from '@/assets/covers/how-to-leave-your-sheep-with-a-tidy-wolf.webp';
 import coverHowToSingLikeAGrasshopper from '@/assets/covers/how-to-sing-like-a-grasshopper.webp';
 import coverHowToStudyEverything from '@/assets/covers/how-to-study-everything.webp';
-import coverHowToThrowAPorcupineParty from '@/assets/covers/how-to-throw-a-porcupine-party.webp';
 import coverHowToWinBestDressedTree from '@/assets/covers/how-to-win-best-dressed-tree.webp';
 import coverHubbardBrayworthIsWonderfulSayIt from '@/assets/covers/hubbard-brayworth-is-wonderful-say-it.webp';
 import coverHugoFluffmaneHasACarefulList from '@/assets/covers/hugo-fluffmane-has-a-careful-list.webp';
@@ -330,20 +307,15 @@ import coverIslandWhereEveryoneWhispered from '@/assets/covers/island-where-ever
 import coverIvoNabwellPicksUpThingsThatStick from '@/assets/covers/ivo-nabwell-picks-up-things-that-stick.webp';
 import coverJarvisTuftwhistleIsDefinitelyNotGrey from '@/assets/covers/jarvis-tuftwhistle-is-definitely-not-grey.webp';
 import coverJellyTheJealousJellyfish from '@/assets/covers/jelly-the-jealous-jellyfish.webp';
-import coverJethroPocklingtonHasNeverOpenedHisUmbrella from '@/assets/covers/jethro-pocklington-has-never-opened-his-umbrella.webp';
 import coverJingleDressDance from '@/assets/covers/jingle-dress-dance.webp';
 import coverJollofRiceParty from '@/assets/covers/jollof-rice-party.webp';
 import coverJudgeHootworthDoesNotLookUp from '@/assets/covers/judge-hootworth-does-not-look-up.webp';
 import coverJungleDrumMystery from '@/assets/covers/jungle-drum-mystery.webp';
-import coverJustOneMoreMinuteLuna from '@/assets/covers/just-one-more-minute-luna.webp';
-import coverKaguyaTheMoonPrincess from '@/assets/covers/kaguya-the-moon-princess.webp';
 import coverKindLittleIceCreamVan from '@/assets/covers/kind-little-ice-cream-van.webp';
-import coverKindOldLadyWithTheBroom from '@/assets/covers/kind-old-lady-with-the-broom.webp';
 import coverKindnessPebbles from '@/assets/covers/kindness-pebbles.webp';
 import coverKindnessValentines from '@/assets/covers/kindness-valentines.webp';
 import coverKingOrvilThunderpuddingSaysSplendid from '@/assets/covers/king-orvil-thunderpudding-says-splendid.webp';
 import coverKingdomInsideARaindrop from '@/assets/covers/kingdom-inside-a-raindrop.webp';
-import coverKitchenWithRoomForEveryone from '@/assets/covers/kitchen-with-room-for-everyone.webp';
 import coverKiteAsBigAsAHouse from '@/assets/covers/kite-as-big-as-a-house.webp';
 import coverKittoForkingtonWouldLikeToBeAHorse from '@/assets/covers/kitto-forkington-would-like-to-be-a-horse.webp';
 import coverKizzyScrabblewingAndTheMuchTooTallJug from '@/assets/covers/kizzy-scrabblewing-and-the-much-too-tall-jug.webp';
@@ -368,11 +340,9 @@ import coverLifeguardSeals from '@/assets/covers/lifeguard-seals.webp';
 import coverLighthouseThatHummed from '@/assets/covers/lighthouse-that-hummed.webp';
 import coverLionAndMouse from '@/assets/covers/lion-and-mouse.webp';
 import coverLionWhoHatedLosing from '@/assets/covers/lion-who-hated-losing.webp';
-import coverLittleBoatThatKeptFloatingBack from '@/assets/covers/little-boat-that-kept-floating-back.webp';
 import coverLittleKangaroosFirstDay from '@/assets/covers/little-kangaroos-first-day.webp';
 import coverLittleMiceIsThatAnApron from '@/assets/covers/little-mice-is-that-an-apron.webp';
 import coverLittlePuffinsFirstFish from '@/assets/covers/little-puffins-first-fish.webp';
-import coverLittleRedAndTheKindWolf from '@/assets/covers/little-red-and-the-kind-wolf.webp';
 import coverLittleWhalesBathBubbleSong from '@/assets/covers/little-whales-bath-bubble-song.webp';
 import coverLoftusHighneedleKeepsHisCoatOn from '@/assets/covers/loftus-highneedle-keeps-his-coat-on.webp';
 import coverLoopDeLoopToyRace from '@/assets/covers/loop-de-loop-toy-race.webp';
@@ -382,13 +352,11 @@ import coverLordSitwellMakesFourPiles from '@/assets/covers/lord-sitwell-makes-f
 import coverLorenzoMossbyIsChillAsAHill from '@/assets/covers/lorenzo-mossby-is-chill-as-a-hill.webp';
 import coverLostBabyPenguin from '@/assets/covers/lost-baby-penguin.webp';
 import coverLostCityOfTheAnts from '@/assets/covers/lost-city-of-the-ants.webp';
-import coverLostLeafBoat from '@/assets/covers/lost-leaf-boat.webp';
 import coverLouBreezebySaysNoBigDeal from '@/assets/covers/lou-breezeby-says-no-big-deal.webp';
 import coverLudlowBagsworthNeedsAPillow from '@/assets/covers/ludlow-bagsworth-needs-a-pillow.webp';
 import coverLudovicaThumpwhistleBlowsTheWhistleOnEverybody from '@/assets/covers/ludovica-thumpwhistle-blows-the-whistle-on-everybody.webp';
 import coverLullabyGarden from '@/assets/covers/lullaby-garden.webp';
 import coverLulusSecretBlinks from '@/assets/covers/lulus-secret-blinks.webp';
-import coverLumiCanDoItAllByMyself from '@/assets/covers/lumi-can-do-it-all-by-myself.webp';
 import coverLunaAndTheMissingEcho from '@/assets/covers/luna-and-the-missing-echo.webp';
 import coverLunasStarRescueSquad from '@/assets/covers/lunas-star-rescue-squad.webp';
 import coverLunchboxDetectives from '@/assets/covers/lunchbox-detectives.webp';
@@ -397,11 +365,9 @@ import coverMabbottMoonbrushIsTooLoud from '@/assets/covers/mabbott-moonbrush-is
 import coverMacaronWhoWantedEveryColor from '@/assets/covers/macaron-who-wanted-every-color.webp';
 import coverMadameLoopingtonSaysYes from '@/assets/covers/madame-loopington-says-yes.webp';
 import coverMagnificoGrandwhiskersKeepsAllThreePiles from '@/assets/covers/magnifico-grandwhiskers-keeps-all-three-piles.webp';
-import coverMagnoliaGrabbityFindsSomethingLuckyEveryDay from '@/assets/covers/magnolia-grabbity-finds-something-lucky-every-day.webp';
 import coverMagnusBoldwhiskersIsNotScared from '@/assets/covers/magnus-boldwhiskers-is-not-scared.webp';
 import coverMamaRumblebyAndTheTinyPeep from '@/assets/covers/mama-rumbleby-and-the-tiny-peep.webp';
 import coverMarbleRunThroughTheHouse from '@/assets/covers/marble-run-through-the-house.webp';
-import coverMarbleWhoNeededATilt from '@/assets/covers/marble-who-needed-a-tilt.webp';
 import coverMarisolHasOnlyOne from '@/assets/covers/marisol-has-only-one.webp';
 import coverMarjorieFernwhistleIsWatchingTheWrongWay from '@/assets/covers/marjorie-fernwhistle-is-watching-the-wrong-way.webp';
 import coverMarshmallowsInTheCocoaSea from '@/assets/covers/marshmallows-in-the-cocoa-sea.webp';
@@ -412,7 +378,6 @@ import coverMayorThimblebyHasAVeryGoodPlan from '@/assets/covers/mayor-thimbleby
 import coverMeatballWhoSailedThroughVenice from '@/assets/covers/meatball-who-sailed-through-venice.webp';
 import coverMerlinIsInCharge from '@/assets/covers/merlin-is-in-charge.webp';
 import coverMermaidBathroom from '@/assets/covers/mermaid-bathroom.webp';
-import coverMermaidSleepover from '@/assets/covers/mermaid-sleepover.webp';
 import coverMildredGrudgewingHasAList from '@/assets/covers/mildred-grudgewing-has-a-list.webp';
 import coverMillicentClatterclawMovesToTheMeadow from '@/assets/covers/millicent-clatterclaw-moves-to-the-meadow.webp';
 import coverMimiTakesTheLongWay from '@/assets/covers/mimi-takes-the-long-way.webp';
@@ -421,15 +386,12 @@ import coverMirabelShellsbyFutureFlyer from '@/assets/covers/mirabel-shellsby-fu
 import coverMirrorThatLaughed from '@/assets/covers/mirror-that-laughed.webp';
 import coverMistakeMuseum from '@/assets/covers/mistake-museum.webp';
 import coverMochiWhoStretchedTooFar from '@/assets/covers/mochi-who-stretched-too-far.webp';
-import coverMochisQuietMinute from '@/assets/covers/mochis-quiet-minute.webp';
 import coverMoleWhoHoardedBigWords from '@/assets/covers/mole-who-hoarded-big-words.webp';
 import coverMonsterNextDoorBakesMuffins from '@/assets/covers/monster-next-door-bakes-muffins.webp';
 import coverMonsterTruckTeaParty from '@/assets/covers/monster-truck-tea-party.webp';
 import coverMonsterWhoCouldntShareCrayons from '@/assets/covers/monster-who-couldnt-share-crayons.webp';
-import coverMonsterWhoWasScaredOfKids from '@/assets/covers/monster-who-was-scared-of-kids.webp';
 import coverMooncakeAndTheJadeRabbit from '@/assets/covers/mooncake-and-the-jade-rabbit.webp';
 import coverMoonsBedtimeBath from '@/assets/covers/moons-bedtime-bath.webp';
-import coverMooseIsNotReady from '@/assets/covers/moose-is-not-ready.webp';
 import coverMorrisBurrowbrightCanSeeEverything from '@/assets/covers/morris-burrowbright-can-see-everything.webp';
 import coverMossopPuddlebyWakesUpForTheCrinkle from '@/assets/covers/mossop-puddleby-wakes-up-for-the-crinkle.webp';
 import coverMostPerfectMudPie from '@/assets/covers/most-perfect-mud-pie.webp';
@@ -439,7 +401,6 @@ import coverMoxieKickabyIsARugNow from '@/assets/covers/moxie-kickaby-is-a-rug-n
 import coverMoxleyShaggermaneSaysNotToday from '@/assets/covers/moxley-shaggermane-says-not-today.webp';
 import coverMrsThimblebriskHasThreeWatches from '@/assets/covers/mrs-thimblebrisk-has-three-watches.webp';
 import coverMuddiestPuddleContest from '@/assets/covers/muddiest-puddle-contest.webp';
-import coverMuffinWhoBragged from '@/assets/covers/muffin-who-bragged.webp';
 import coverMumAlfieAndTheLionInANapkin from '@/assets/covers/mum-alfie-and-the-lion-in-a-napkin.webp';
 import coverMumTheMoonCartAndTheFlyWhoWasDriving from '@/assets/covers/mum-the-moon-cart-and-the-fly-who-was-driving.webp';
 import coverMumblesIsHoldingHisBiscuit from '@/assets/covers/mumbles-is-holding-his-biscuit.webp';
@@ -449,16 +410,12 @@ import coverMusicBoxDancer from '@/assets/covers/music-box-dancer.webp';
 import coverMusicBoxRoom from '@/assets/covers/music-box-room.webp';
 import coverNanaGrumblegristSaysRighto from '@/assets/covers/nana-grumblegrist-says-righto.webp';
 import coverNeverAskThePondbottomsToBuildTogether from '@/assets/covers/never-ask-the-pondbottoms-to-build-together.webp';
-import coverNeverFeedACloudAPickle from '@/assets/covers/never-feed-a-cloud-a-pickle.webp';
 import coverNeverGiveMrsQuiltsbyStarFluff from '@/assets/covers/never-give-mrs-quiltsby-star-fluff.webp';
 import coverNeverLetTheFleecewellsNearTheCoat from '@/assets/covers/never-let-the-fleecewells-near-the-coat.webp';
-import coverNeverTellAGoldfishASecret from '@/assets/covers/never-tell-a-goldfish-a-secret.webp';
 import coverNewBunnyAtTheBurrow from '@/assets/covers/new-bunny-at-the-burrow.webp';
 import coverNibblesworthWantsTheBiggerOne from '@/assets/covers/nibblesworth-wants-the-bigger-one.webp';
 import coverNightBakery from '@/assets/covers/night-bakery.webp';
 import coverNightNightNoisyFarm from '@/assets/covers/night-night-noisy-farm.webp';
-import coverNightTheDrummerLostHisVoice from '@/assets/covers/night-the-drummer-lost-his-voice.webp';
-import coverNightTheMatarikiStarsCameBack from '@/assets/covers/night-the-matariki-stars-came-back.webp';
 import coverNightTrainToDreamland from '@/assets/covers/night-train-to-dreamland.webp';
 import coverNightWatchOwls from '@/assets/covers/night-watch-owls.webp';
 import coverNoFoxHereSaidElwoodChipwhistle from '@/assets/covers/no-fox-here-said-elwood-chipwhistle.webp';
@@ -486,9 +443,7 @@ import coverOopsBecameAnOwl from '@/assets/covers/oops-became-an-owl.webp';
 import coverOpalAndTheGreyDay from '@/assets/covers/opal-and-the-grey-day.webp';
 import coverOrlandoHoneytongueThinksEverythingIsMagnificent from '@/assets/covers/orlando-honeytongue-thinks-everything-is-magnificent.webp';
 import coverOrsinoPidgeleyHasNoTimeToLook from '@/assets/covers/orsino-pidgeley-has-no-time-to-look.webp';
-import coverOrsonMellowbyKnowsTheSqueezegap from '@/assets/covers/orson-mellowby-knows-the-squeezegap.webp';
 import coverOttavioOttavioWhatsOnYourNose from '@/assets/covers/ottavio-ottavio-whats-on-your-nose.webp';
-import coverOwlWhoLostHerHoot from '@/assets/covers/owl-who-lost-her-hoot.webp';
 import coverOwlWhoReadBedtimeStories from '@/assets/covers/owl-who-read-bedtime-stories.webp';
 import coverOzwinGrowlsworthHasTwelveCactiAndNoVisitors from '@/assets/covers/ozwin-growlsworth-has-twelve-cacti-and-no-visitors.webp';
 import coverPaintbrushThatPaintedDoors from '@/assets/covers/paintbrush-that-painted-doors.webp';
@@ -522,7 +477,6 @@ import coverPippinQuickstampLabelsItKitten from '@/assets/covers/pippin-quicksta
 import coverPipsalinaFernsbyIsSorryAboutEverything from '@/assets/covers/pipsalina-fernsby-is-sorry-about-everything.webp';
 import coverPipwickPennyroyalSingsForAGrump from '@/assets/covers/pipwick-pennyroyal-sings-for-a-grump.webp';
 import coverPirateShipInTheBathtub from '@/assets/covers/pirate-ship-in-the-bathtub.webp';
-import coverPirateWhoCouldntSayArrr from '@/assets/covers/pirate-who-couldnt-say-arrr.webp';
 import coverPizzaSliceInTheParade from '@/assets/covers/pizza-slice-in-the-parade.webp';
 import coverPlacesPlease from '@/assets/covers/places-please.webp';
 import coverPleaseDoNotBlowOnHorace from '@/assets/covers/please-do-not-blow-on-horace.webp';
@@ -531,22 +485,16 @@ import coverPleaseDontWakeTheMoonGiant from '@/assets/covers/please-dont-wake-th
 import coverPlopGoesTheFrog from '@/assets/covers/plop-goes-the-frog.webp';
 import coverPockettGrinwhistleGoesUpDumblebyGoesFlat from '@/assets/covers/pockett-grinwhistle-goes-up-dumbleby-goes-flat.webp';
 import coverPomPomAtTheLaundromat from '@/assets/covers/pom-pom-at-the-laundromat.webp';
-import coverPomPomBigBubbleBath from '@/assets/covers/pom-pom-big-bubble-bath.webp';
 import coverPomPomExploresTheKitchen from '@/assets/covers/pom-pom-explores-the-kitchen.webp';
 import coverPorcupineWhoWantedAHug from '@/assets/covers/porcupine-who-wanted-a-hug.webp';
-import coverPostcardsFromARunawayKite from '@/assets/covers/postcards-from-a-runaway-kite.webp';
-import coverPotThatBubbledOver from '@/assets/covers/pot-that-bubbled-over.webp';
 import coverPottyPartyParade from '@/assets/covers/potty-party-parade.webp';
 import coverPretzelSnaffletonMustNeverHaveABell from '@/assets/covers/pretzel-snaffleton-must-never-have-a-bell.webp';
 import coverPretzelTiedInKnots from '@/assets/covers/pretzel-tied-in-knots.webp';
 import coverPrimulaHopscotchHasAHundredBestFriends from '@/assets/covers/primula-hopscotch-has-a-hundred-best-friends.webp';
 import coverPrincePemroseIsPerfectlySafe from '@/assets/covers/prince-pemrose-is-perfectly-safe.webp';
-import coverPrincessAndTheStarPea from '@/assets/covers/princess-and-the-star-pea.webp';
-import coverPrincessPoppysBakery from '@/assets/covers/princess-poppys-bakery.webp';
 import coverProfessorLoftwhistleIsLookingUp from '@/assets/covers/professor-loftwhistle-is-looking-up.webp';
 import coverProfessorWadeworthDrawsAnArrow from '@/assets/covers/professor-wadeworth-draws-an-arrow.webp';
 import coverProfessorWoolgatherWritesAVeryCrossLetter from '@/assets/covers/professor-woolgather-writes-a-very-cross-letter.webp';
-import coverPterodactylWhoOnlyAteCircles from '@/assets/covers/pterodactyl-who-only-ate-circles.webp';
 import coverPtolemySnuffwickServesSoupOnAPlate from '@/assets/covers/ptolemy-snuffwick-serves-soup-on-a-plate.webp';
 import coverPumbletonWagglesbyWillBuildItWhenItsCold from '@/assets/covers/pumbleton-wagglesby-will-build-it-when-its-cold.webp';
 import coverPumpkinWhoWantedToBePicked from '@/assets/covers/pumpkin-who-wanted-to-be-picked.webp';
@@ -565,7 +513,6 @@ import coverRainbowReefRescueCrew from '@/assets/covers/rainbow-reef-rescue-crew
 import coverRainbowWhoLostHerColors from '@/assets/covers/rainbow-who-lost-her-colors.webp';
 import coverRainyDayPuddleParade from '@/assets/covers/rainy-day-puddle-parade.webp';
 import coverRainyDayRestaurant from '@/assets/covers/rainy-day-restaurant.webp';
-import coverRakhiThatRolledAway from '@/assets/covers/rakhi-that-rolled-away.webp';
 import coverRavellaVelvetstepRemembersWhoThrewWhat from '@/assets/covers/ravella-velvetstep-remembers-who-threw-what.webp';
 import coverRavelstonTalonbyWantsTheBiggerOne from '@/assets/covers/ravelston-talonby-wants-the-bigger-one.webp';
 import coverRecessOnTheMoon from '@/assets/covers/recess-on-the-moon.webp';
@@ -576,13 +523,8 @@ import coverRexleyPlumetopIsTheBestRooster from '@/assets/covers/rexley-plumetop
 import coverRhodricMudslamIsNotTicklish from '@/assets/covers/rhodric-mudslam-is-not-ticklish.webp';
 import coverRibbletonSnerkworthTiesAFriendshipKnot from '@/assets/covers/ribbleton-snerkworth-ties-a-friendship-knot.webp';
 import coverRiceCakeWhoLearnedToBounce from '@/assets/covers/rice-cake-who-learned-to-bounce.webp';
-import coverRoadThatWentEveryWay from '@/assets/covers/road-that-went-every-way.webp';
-import coverRobotDogWhoCouldntFetch from '@/assets/covers/robot-dog-who-couldnt-fetch.webp';
 import coverRobotWhoAskedWhy from '@/assets/covers/robot-who-asked-why.webp';
-import coverRobotWhoLearnedToSaySorry from '@/assets/covers/robot-who-learned-to-say-sorry.webp';
-import coverRobotWhoWantedToDance from '@/assets/covers/robot-who-wanted-to-dance.webp';
 import coverRoccoFibbletonLeaptTwelveBarrels from '@/assets/covers/rocco-fibbleton-leapt-twelve-barrels.webp';
-import coverRocketThatForgotHowToLand from '@/assets/covers/rocket-that-forgot-how-to-land.webp';
 import coverRolloSnitchpocketWhatsInYourPocket from '@/assets/covers/rollo-snitchpocket-whats-in-your-pocket.webp';
 import coverRookbySaysBeaksHonour from '@/assets/covers/rookby-says-beaks-honour.webp';
 import coverRosalieWishesOutLoud from '@/assets/covers/rosalie-wishes-out-loud.webp';
@@ -591,7 +533,6 @@ import coverRudyTumblefrockSwapsHisCoatForSummer from '@/assets/covers/rudy-tumb
 import coverRudyardDunemaneSleepsWithOneEyeOpen from '@/assets/covers/rudyard-dunemane-sleeps-with-one-eye-open.webp';
 import coverRufinaCrustwickIsScrubbingVeryHard from '@/assets/covers/rufina-crustwick-is-scrubbing-very-hard.webp';
 import coverRufinoFandangleKnocksOnTheGoldenHead from '@/assets/covers/rufino-fandangle-knocks-on-the-golden-head.webp';
-import coverRumpelstiltskinAndTheStardustWheel from '@/assets/covers/rumpelstiltskin-and-the-stardust-wheel.webp';
 import coverRupertPlumtuftIsExtremelyRoyal from '@/assets/covers/rupert-plumtuft-is-extremely-royal.webp';
 import coverRutherfordTanglehornIsEatingHisHidingPlace from '@/assets/covers/rutherford-tanglehorn-is-eating-his-hiding-place.webp';
 import coverSafeWaterMarkTwain from '@/assets/covers/safe-water-mark-twain.webp';
@@ -599,7 +540,6 @@ import coverSandcastleThatWantedToSwim from '@/assets/covers/sandcastle-that-wan
 import coverScrimshawPinchbeakOnlyBothersTheSoftOnes from '@/assets/covers/scrimshaw-pinchbeak-only-bothers-the-soft-ones.webp';
 import coverScuttlesAndRootleRuinTheParade from '@/assets/covers/scuttles-and-rootle-ruin-the-parade.webp';
 import coverSeedWhoWasScaredToGrow from '@/assets/covers/seed-who-was-scared-to-grow.webp';
-import coverSevenDaysOfSnacksForASnail from '@/assets/covers/seven-days-of-snacks-for-a-snail.webp';
 import coverSevenPlumPiesAndARoosterWhoWouldNotHush from '@/assets/covers/seven-plum-pies-and-a-rooster-who-would-not-hush.webp';
 import coverSheepWhoWouldntBeCounted from '@/assets/covers/sheep-who-wouldnt-be-counted.webp';
 import coverSheepWithASqueakyBeep from '@/assets/covers/sheep-with-a-squeaky-beep.webp';
@@ -620,24 +560,19 @@ import coverSkerryAndSpudHaveAWobblyFeeling from '@/assets/covers/skerry-and-spu
 import coverSleepySeaCliff from '@/assets/covers/sleepy-sea-cliff.webp';
 import coverSleepySnowGlobe from '@/assets/covers/sleepy-snow-globe.webp';
 import coverSleepyStatueGame from '@/assets/covers/sleepy-statue-game.webp';
-import coverSleepyUnicornLullaby from '@/assets/covers/sleepy-unicorn-lullaby.webp';
 import coverSlothWhoWasToldToHurry from '@/assets/covers/sloth-who-was-told-to-hurry.webp';
 import coverSnagglewickIsTheBossOfTheOrchard from '@/assets/covers/snagglewick-is-the-boss-of-the-orchard.webp';
-import coverSnailWhoRodeAComet from '@/assets/covers/snail-who-rode-a-comet.webp';
 import coverSneddonSlyfootIsDefinitelyADumpling from '@/assets/covers/sneddon-slyfoot-is-definitely-a-dumpling.webp';
 import coverSnowDayFortTrouble from '@/assets/covers/snow-day-fort-trouble.webp';
 import coverSnowballThatRolledThroughTown from '@/assets/covers/snowball-that-rolled-through-town.webp';
 import coverSnowmanWhoWantedToSeeSummer from '@/assets/covers/snowman-who-wanted-to-see-summer.webp';
 import coverSnuggleSlothWentToTheMoon from '@/assets/covers/snuggle-sloth-went-to-the-moon.webp';
-import coverSocksHaveSomethingToSay from '@/assets/covers/socks-have-something-to-say.webp';
 import coverSongThatChasedAwayTheGrumbles from '@/assets/covers/song-that-chased-away-the-grumbles.webp';
 import coverSorrySandwich from '@/assets/covers/sorry-sandwich.webp';
-import coverSourLittleLemon from '@/assets/covers/sour-little-lemon.webp';
 import coverSparkleGardenInTheDollhouse from '@/assets/covers/sparkle-garden-in-the-dollhouse.webp';
 import coverSparkysGreatBigTale from '@/assets/covers/sparkys-great-big-tale.webp';
 import coverSpiderWhoKnittedABridge from '@/assets/covers/spider-who-knitted-a-bridge.webp';
 import coverSquallGobbleswickTestsItFirst from '@/assets/covers/squall-gobbleswick-tests-it-first.webp';
-import coverSquareCakeThatKeptGoingRound from '@/assets/covers/square-cake-that-kept-going-round.webp';
 import coverSqueepAndBodgettMopmaneMakeADeal from '@/assets/covers/squeep-and-bodgett-mopmane-make-a-deal.webp';
 import coverSqueezeTheLemon from '@/assets/covers/squeeze-the-lemon.webp';
 import coverSquirrelsWhoFoughtOverAnAcorn from '@/assets/covers/squirrels-who-fought-over-an-acorn.webp';
@@ -658,7 +593,6 @@ import coverTalkingPlushWhoLostItsVoice from '@/assets/covers/talking-plush-who-
 import coverTallestTreeInTheWorld from '@/assets/covers/tallest-tree-in-the-world.webp';
 import coverTeamSteadyPailAndTheHundredChickens from '@/assets/covers/team-steady-pail-and-the-hundred-chickens.webp';
 import coverTeapotWhoCouldntStopSinging from '@/assets/covers/teapot-who-couldnt-stop-singing.webp';
-import coverTenMoonsSleeping from '@/assets/covers/ten-moons-sleeping.webp';
 import coverThaddeusKnobbWantsNoVisitors from '@/assets/covers/thaddeus-knobb-wants-no-visitors.webp';
 import coverThankYouFeast from '@/assets/covers/thank-you-feast.webp';
 import coverThaxterDusklewingIsOnTheWinningTeam from '@/assets/covers/thaxter-dusklewing-is-on-the-winning-team.webp';
@@ -680,7 +614,6 @@ import coverTheCaseOfTheWolfWithFifteenRules from '@/assets/covers/the-case-of-t
 import coverTheChalkDoor from '@/assets/covers/the-chalk-door.webp';
 import coverTheCreakyDoor from '@/assets/covers/the-creaky-door.webp';
 import coverTheDancingChurro from '@/assets/covers/the-dancing-churro.webp';
-import coverTheDayLumiMetLuna from '@/assets/covers/the-day-lumi-met-luna.webp';
 import coverTheDayLumiWasBraveIsh from '@/assets/covers/the-day-lumi-was-brave-ish.webp';
 import coverTheGirlWhoListened from '@/assets/covers/the-girl-who-listened.webp';
 import coverTheLandOfBlanketHills from '@/assets/covers/the-land-of-blanket-hills.webp';
@@ -699,7 +632,6 @@ import coverTheTallBoyAndTheSwan from '@/assets/covers/the-tall-boy-and-the-swan
 import coverTheTeacherWhoWroteLullabies from '@/assets/covers/the-teacher-who-wrote-lullabies.webp';
 import coverTheTiniestBooks from '@/assets/covers/the-tiniest-books.webp';
 import coverTheTurnipPatrolAndTheSquealWithAHiccup from '@/assets/covers/the-turnip-patrol-and-the-squeal-with-a-hiccup.webp';
-import coverThisBookIsNotSleepy from '@/assets/covers/this-book-is-not-sleepy.webp';
 import coverThorntonIsNotBotheredAboutTheBackSeat from '@/assets/covers/thornton-is-not-bothered-about-the-back-seat.webp';
 import coverThurstonHayworthWantsThatStagGone from '@/assets/covers/thurston-hayworth-wants-that-stag-gone.webp';
 import coverTibbaldPricklemossAndTheWaltzingLion from '@/assets/covers/tibbald-pricklemoss-and-the-waltzing-lion.webp';
@@ -707,53 +639,38 @@ import coverTiddlyGlimmerfinIsJustASprat from '@/assets/covers/tiddly-glimmerfin
 import coverTigerTooShyToRoar from '@/assets/covers/tiger-too-shy-to-roar.webp';
 import coverTinyIsNotTiny from '@/assets/covers/tiny-is-not-tiny.webp';
 import coverTippetPepperhoofFloatsOn from '@/assets/covers/tippet-pepperhoof-floats-on.webp';
-import coverTiptoeThroughTheSleepingTown from '@/assets/covers/tiptoe-through-the-sleeping-town.webp';
 import coverTollyMossbrayDoesItToo from '@/assets/covers/tolly-mossbray-does-it-too.webp';
 import coverToolboxOfSillySurprises from '@/assets/covers/toolbox-of-silly-surprises.webp';
-import coverToothFairysFirstNight from '@/assets/covers/tooth-fairys-first-night.webp';
 import coverTortoiseAndHare from '@/assets/covers/tortoise-and-hare.webp';
 import coverTowTruckTilly from '@/assets/covers/tow-truck-tilly.webp';
-import coverToysWentOnStrike from '@/assets/covers/toys-went-on-strike.webp';
-import coverTryItTib from '@/assets/covers/try-it-tib.webp';
 import coverTummyButterflies from '@/assets/covers/tummy-butterflies.webp';
 import coverTurnMeUpsideDownSaidOzzieFlittermouse from '@/assets/covers/turn-me-upside-down-said-ozzie-flittermouse.webp';
 import coverTurnTurnLittlePoem from '@/assets/covers/turn-turn-little-poem.webp';
 import coverTurtleWhoCarriedTheNight from '@/assets/covers/turtle-who-carried-the-night.webp';
-import coverTwelvePrincessesWhoDancedWithTheStars from '@/assets/covers/twelve-princesses-who-danced-with-the-stars.webp';
 import coverTwoMoustachesAndAVerySweetLion from '@/assets/covers/two-moustaches-and-a-very-sweet-lion.webp';
-import coverTwoSnailsDisagree from '@/assets/covers/two-snails-disagree.webp';
 import coverUlyssesGlimmerdomeHasAMoonOnHisHead from '@/assets/covers/ulysses-glimmerdome-has-a-moon-on-his-head.webp';
 import coverUncleFitzroySaysThisTreeIsUseless from '@/assets/covers/uncle-fitzroy-says-this-tree-is-useless.webp';
 import coverUncleRufusForecastsHeavyGrumps from '@/assets/covers/uncle-rufus-forecasts-heavy-grumps.webp';
 import coverUncleTeodorAndTheChicksWithTeeth from '@/assets/covers/uncle-teodor-and-the-chicks-with-teeth.webp';
-import coverUnicornWhoLostHerSparkle from '@/assets/covers/unicorn-who-lost-her-sparkle.webp';
 import coverUpsideDownDay from '@/assets/covers/upside-down-day.webp';
 import coverValentinoFanfareWouldLikeANewVoice from '@/assets/covers/valentino-fanfare-would-like-a-new-voice.webp';
-import coverVegetablesWroteAComplaint from '@/assets/covers/vegetables-wrote-a-complaint.webp';
 import coverVeryPoliteVolcano from '@/assets/covers/very-polite-volcano.webp';
-import coverVeryRudeRutabaga from '@/assets/covers/very-rude-rutabaga.webp';
 import coverVincenzoPlushwoolLooksInEverySpoon from '@/assets/covers/vincenzo-plushwool-looks-in-every-spoon.webp';
 import coverWaffleWhoWantedSquares from '@/assets/covers/waffle-who-wanted-squares.webp';
 import coverWallopSlurpwellWillDrinkTheWholePond from '@/assets/covers/wallop-slurpwell-will-drink-the-whole-pond.webp';
 import coverWalterPeerwellDidNotSeeThatComing from '@/assets/covers/walter-peerwell-did-not-see-that-coming.webp';
-import coverWeaverGirlAndTheMagpieBridge from '@/assets/covers/weaver-girl-and-the-magpie-bridge.webp';
-import coverWeekOfAHundredPancakes from '@/assets/covers/week-of-a-hundred-pancakes.webp';
 import coverWellOfTinyWishes from '@/assets/covers/well-of-tiny-wishes.webp';
 import coverWellingtonPuddinghamIsVeryImportantHere from '@/assets/covers/wellington-puddingham-is-very-important-here.webp';
 import coverWendelineTwitchwhiskerHasNoClaws from '@/assets/covers/wendeline-twitchwhisker-has-no-claws.webp';
-import coverWhaleWhoWantedLegs from '@/assets/covers/whale-who-wanted-legs.webp';
 import coverWhatDidTeacherKongSay from '@/assets/covers/what-did-teacher-kong-say.webp';
 import coverWhatIfSaidBramble from '@/assets/covers/what-if-said-bramble.webp';
-import coverWhatWillTheWumbleberryBe from '@/assets/covers/what-will-the-wumbleberry-be.webp';
 import coverWhateverYouDoDontSayItchy from '@/assets/covers/whatever-you-do-dont-say-itchy.webp';
 import coverWhatsInMaplesBag from '@/assets/covers/whats-in-maples-bag.webp';
 import coverWhenSomethingNewHappens from '@/assets/covers/when-something-new-happens.webp';
 import coverWhenYouWakeUpTomorrow from '@/assets/covers/when-you-wake-up-tomorrow.webp';
-import coverWhereDidBlankieGo from '@/assets/covers/where-did-blankie-go.webp';
 import coverWhereDoesTheGarbageGo from '@/assets/covers/where-does-the-garbage-go.webp';
 import coverWhoWillBellBarnabusBristlebrow from '@/assets/covers/who-will-bell-barnabus-bristlebrow.webp';
 import coverWhySellItFlorinGlibwhistle from '@/assets/covers/why-sell-it-florin-glibwhistle.webp';
-import coverWhyWhyWren from '@/assets/covers/why-why-wren.webp';
 import coverWigbyPrimpsbyHasFortyBrushesAndNoOats from '@/assets/covers/wigby-primpsby-has-forty-brushes-and-no-oats.webp';
 import coverWiggleYourWingsLittleMoth from '@/assets/covers/wiggle-your-wings-little-moth.webp';
 import coverWigmoreGrandbyChompIsVeryImportant from '@/assets/covers/wigmore-grandby-chomp-is-very-important.webp';
@@ -767,14 +684,12 @@ import coverWingsAndNumbers from '@/assets/covers/wings-and-numbers.webp';
 import coverWinifredPottlewickTakesHerHouseToTheParty from '@/assets/covers/winifred-pottlewick-takes-her-house-to-the-party.webp';
 import coverWinnowHopwhistleStampsEverythingUrgent from '@/assets/covers/winnow-hopwhistle-stamps-everything-urgent.webp';
 import coverWiseGoodLuckDumpling from '@/assets/covers/wise-good-luck-dumpling.webp';
-import coverWitchWhoSneezedSpells from '@/assets/covers/witch-who-sneezed-spells.webp';
 import coverWizardsRunawayHat from '@/assets/covers/wizards-runaway-hat.webp';
 import coverWizzlePlopkinsJumpsFirst from '@/assets/covers/wizzle-plopkins-jumps-first.webp';
 import coverWobblyWonderMachine from '@/assets/covers/wobbly-wonder-machine.webp';
 import coverWolfReallyThisTimeLoveJoryFibbins from '@/assets/covers/wolf-really-this-time-love-jory-fibbins.webp';
 import coverWolfgangGulpalooGobblesItAll from '@/assets/covers/wolfgang-gulpaloo-gobbles-it-all.webp';
 import coverWoofByTheGateSaidMrsWoolbottom from '@/assets/covers/woof-by-the-gate-said-mrs-woolbottom.webp';
-import coverWordThatWouldntStayPut from '@/assets/covers/word-that-wouldnt-stay-put.webp';
 import coverWordsThatSwing from '@/assets/covers/words-that-swing.webp';
 import coverWorryMonsterWhoAteTheWhatIfs from '@/assets/covers/worry-monster-who-ate-the-what-ifs.webp';
 import coverWorryThatGrewWings from '@/assets/covers/worry-that-grew-wings.webp';
@@ -829,7 +744,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'bartolo-grinwater-comes-from-grand-crocodiles': coverBartoloGrinwaterComesFromGrandCrocodiles,
   'bartrum-hushmane-must-never-hear-a-rooster': coverBartrumHushmaneMustNeverHearARooster,
   'beach-day-that-kept-blowing-away': coverBeachDayThatKeptBlowingAway,
-  'bean-in-the-kings-cake': coverBeanInTheKingsCake,
   'bear-who-wouldnt-share-the-swing': coverBearWhoWouldntShareTheSwing,
   'before-it-happened': coverBeforeItHappened,
   'bellamy-roarwell-and-the-very-last-deckchair': coverBellamyRoarwellAndTheVeryLastDeckchair,
@@ -842,13 +756,10 @@ export const coverArt: Readonly<Record<string, number>> = {
   'birthday-party-for-the-dog': coverBirthdayPartyForTheDog,
   'blanket-made-of-night-sky': coverBlanketMadeOfNightSky,
   'book-that-hatched-a-dragon': coverBookThatHatchedADragon,
-  'bop-and-bean-share-an-umbrella': coverBopAndBeanShareAnUmbrella,
   'bosco-trowelby-gets-three-tips-and-one-big-fib': coverBoscoTrowelbyGetsThreeTipsAndOneBigFib,
-  'bossy-bagel': coverBossyBagel,
   'boy-band-of-busy-beavers': coverBoyBandOfBusyBeavers,
   'braille-and-the-wiggly-letters': coverBrailleAndTheWigglyLetters,
   'bramley-meadowbulk-waits-out-the-weather': coverBramleyMeadowbulkWaitsOutTheWeather,
-  'brave-little-pea': coverBraveLittlePea,
   'brave-little-samosa': coverBraveLittleSamosa,
   'breakfast-in-bed-surprise': coverBreakfastInBedSurprise,
   'brindle-clackworth-walks-perfectly-straight': coverBrindleClackworthWalksPerfectlyStraight,
@@ -860,7 +771,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'but-the-pot-is-still-empty-said-mrs-crankshaw': coverButThePotIsStillEmptySaidMrsCrankshaw,
   'buzzleby-grandsby-made-all-that-dust': coverBuzzlebyGrandsbyMadeAllThatDust,
   'captain-branchleys-antlers-hold-everything': coverCaptainBranchleysAntlersHoldEverything,
-  'captain-bubble-wrap': coverCaptainBubbleWrap,
   'captain-buffington-wants-to-know-who-did-it': coverCaptainBuffingtonWantsToKnowWhoDidIt,
   'captain-clampworth-checks-your-lunch': coverCaptainClampworthChecksYourLunch,
   'captain-grumbleclap-picks-the-tallest-tree': coverCaptainGrumbleclapPicksTheTallestTree,
@@ -869,10 +779,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'captain-ribbonslips-tail-wants-a-turn': coverCaptainRibbonslipsTailWantsATurn,
   'cardboard-rocket': coverCardboardRocket,
   'carnival-after-midnight': coverCarnivalAfterMidnight,
-  'carp-streamer-that-wouldnt-swim': coverCarpStreamerThatWouldntSwim,
   'case-of-the-bat-who-slept-all-day': coverCaseOfTheBatWhoSleptAllDay,
   'case-of-the-dolphin-whistle-code': coverCaseOfTheDolphinWhistleCode,
-  'case-of-the-glowing-squid': coverCaseOfTheGlowingSquid,
   'case-of-the-marching-map': coverCaseOfTheMarchingMap,
   'case-of-the-midnight-lights': coverCaseOfTheMidnightLights,
   'case-of-the-snoring-mountain': coverCaseOfTheSnoringMountain,
@@ -899,7 +807,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'cressida-pottingham-says-and-then': coverCressidaPottinghamSaysAndThen,
   'crispley-snickersnout-meant-to-do-that': coverCrispleySnickersnoutMeantToDoThat,
   'croissant-who-couldnt-stop-rolling': coverCroissantWhoCouldntStopRolling,
-  'crown-of-candles': coverCrownOfCandles,
   'cuddle-crew-missing-purr': coverCuddleCrewMissingPurr,
   'curtain-up-louisa': coverCurtainUpLouisa,
   'cuthbert-clatterbeak-is-definitely-a-raven': coverCuthbertClatterbeakIsDefinitelyARaven,
@@ -907,19 +814,16 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dad-the-socks-and-the-lion-who-would-rather-sing': coverDadTheSocksAndTheLionWhoWouldRatherSing,
   'dahlia-trotalong-will-not-budge': coverDahliaTrotalongWillNotBudge,
   'dance-off-at-the-dino-disco': coverDanceOffAtTheDinoDisco,
-  'dancing-shoes-that-clicked-too-loud': coverDancingShoesThatClickedTooLoud,
   'dashiell-velvetpaw-goes-a-bit-pink': coverDashiellVelvetpawGoesABitPink,
   'dashwood-firstwhistle-is-first-to-nap': coverDashwoodFirstwhistleIsFirstToNap,
   'day-the-dogs-wore-flowers': coverDayTheDogsWoreFlowers,
   'day-the-shoes-walked-away': coverDayTheShoesWalkedAway,
-  'day-the-whole-city-played-music': coverDayTheWholeCityPlayedMusic,
   'dear-ants-jolyon-skipwhistle-gives-winter-two-out-of-ten':
     coverDearAntsJolyonSkipwhistleGivesWinterTwoOutOfTen,
   'dear-crow-love-seraphine': coverDearCrowLoveSeraphine,
   'dear-granny-i-am-a-dove-now': coverDearGrannyIAmADoveNow,
   'dear-jinks-jitterby-look-before-you-grab': coverDearJinksJitterbyLookBeforeYouGrab,
   'dear-moon-i-am-brighter-than-you': coverDearMoonIAmBrighterThanYou,
-  'dear-moon-love-night-light': coverDearMoonLoveNightLight,
   'dear-mrs-jarley-the-net-is-heavy': coverDearMrsJarleyTheNetIsHeavy,
   'dear-petalina-love-from-the-tall-one-by-the-shed': coverDearPetalinaLoveFromTheTallOneByTheShed,
   'dear-thudlow-love-your-freind': coverDearThudlowLoveYourFreind,
@@ -948,17 +852,12 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dunstan-plodkin-would-like-to-thank-his-fans': coverDunstanPlodkinWouldLikeToThankHisFans,
   'earth-day-garden': coverEarthDayGarden,
   'ebenezer-grumpleton-counts-his-complaints': coverEbenezerGrumpletonCountsHisComplaints,
-  'egg-that-needed-one-more-color': coverEggThatNeededOneMoreColor,
   'elephant-who-forgot-to-say-sorry': coverElephantWhoForgotToSaySorry,
-  'elsie-and-the-falling-stars': coverElsieAndTheFallingStars,
   'empanada-who-kept-a-secret': coverEmpanadaWhoKeptASecret,
   'esme-flitterbank-blows-the-whistle': coverEsmeFlitterbankBlowsTheWhistle,
   'esmeralda-plumewright-goes-round-and-round': coverEsmeraldaPlumewrightGoesRoundAndRound,
   'eudora-chewsome-is-not-jealous': coverEudoraChewsomeIsNotJealous,
-  'everard-trimwhistle-would-like-one-small-stick': coverEverardTrimwhistleWouldLikeOneSmallStick,
   'everything-about-ignatz-grumblejaw': coverEverythingAboutIgnatzGrumblejaw,
-  'everything-about-moon-moles': coverEverythingAboutMoonMoles,
-  'everything-turned-orange': coverEverythingTurnedOrange,
   'excavator-field-trip': coverExcavatorFieldTrip,
   'fairy-who-couldnt-fly-yet': coverFairyWhoCouldntFlyYet,
   'fandango-floofington-says-floof-is-out': coverFandangoFloofingtonSaysFloofIsOut,
@@ -983,7 +882,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'finders-keepers-said-farmer-mossbottle': coverFindersKeepersSaidFarmerMossbottle,
   'firefly-afraid-of-the-dark': coverFireflyAfraidOfTheDark,
   'firefly-lantern-walk': coverFireflyLanternWalk,
-  'first-foot-at-midnight': coverFirstFootAtMidnight,
   'first-words-farm-parade': coverFirstWordsFarmParade,
   'fitzgerald-flintwhisker-never-washes-up': coverFitzgeraldFlintwhiskerNeverWashesUp,
   'fitzwilliam-smirkle-has-a-clever-idea': coverFitzwilliamSmirkleHasACleverIdea,
@@ -1014,7 +912,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'glass-flower-garden': coverGlassFlowerGarden,
   'glitter-hair-concert': coverGlitterHairConcert,
   'glow-crayon-at-midnight': coverGlowCrayonAtMidnight,
-  'glow-that-stretches': coverGlowThatStretches,
   'goat-is-fine-really': coverGoatIsFineReally,
   'goat-who-ate-the-flower-carpet': coverGoatWhoAteTheFlowerCarpet,
   'goat-who-ate-the-mayors-hat': coverGoatWhoAteTheMayorsHat,
@@ -1024,7 +921,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'goodnight-from-the-speckled-keeper': coverGoodnightFromTheSpeckledKeeper,
   'goodnight-ottokar-shh-bees': coverGoodnightOttokarShhBees,
   'goodnight-playground': coverGoodnightPlayground,
-  'goodnight-spaceship': coverGoodnightSpaceship,
   'goodnight-thirteen-sheep': coverGoodnightThirteenSheep,
   'gordon-thistlebray-is-a-superstar-in-the-barn': coverGordonThistlebrayIsASuperstarInTheBarn,
   'grandad-clem-likes-his-puddle': coverGrandadClemLikesHisPuddle,
@@ -1041,7 +937,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'grimble-snatchwhistle-is-not-a-tooter': coverGrimbleSnatchwhistleIsNotATooter,
   'grisby-wrapworth-is-giving-you-a-present': coverGrisbyWrapworthIsGivingYouAPresent,
   'grizzwold-lampwick-says-lights-out': coverGrizzwoldLampwickSaysLightsOut,
-  'grocery-store-spy-game': coverGroceryStoreSpyGame,
   'grown-ups-come-back': coverGrownUpsComeBack,
   'gruffton-furzebottom-must-never-give-away-the-biscuits':
     coverGrufftonFurzebottomMustNeverGiveAwayTheBiscuits,
@@ -1053,7 +948,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'halloran-mewsley-purrs-at-the-wrong-moment': coverHalloranMewsleyPurrsAtTheWrongMoment,
   'hannibal-dawnworthy-crows-one-more-each-day': coverHannibalDawnworthyCrowsOneMoreEachDay,
   'hartley-dashaway-always-brings-things-back': coverHartleyDashawayAlwaysBringsThingsBack,
-  'hats-on-a-hippo': coverHatsOnAHippo,
   'hector-yawnwhisker-is-very-very-poorly': coverHectorYawnwhiskerIsVeryVeryPoorly,
   'hedda-barleycorn-goes-to-town': coverHeddaBarleycornGoesToTown,
   'hedgehogs-night-walk': coverHedgehogsNightWalk,
@@ -1083,7 +977,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'how-to-be-a-fancy-fly': coverHowToBeAFancyFly,
   'how-to-be-everything-at-once': coverHowToBeEverythingAtOnce,
   'how-to-build-a-trap-for-a-birthday-wish': coverHowToBuildATrapForABirthdayWish,
-  'how-to-catch-a-falling-star': coverHowToCatchAFallingStar,
   'how-to-catch-a-hare-by-dunstable-flopjowl': coverHowToCatchAHareByDunstableFlopjowl,
   'how-to-catch-a-snow-sprite': coverHowToCatchASnowSprite,
   'how-to-cure-absolutely-everything': coverHowToCureAbsolutelyEverything,
@@ -1096,7 +989,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'how-to-leave-your-sheep-with-a-tidy-wolf': coverHowToLeaveYourSheepWithATidyWolf,
   'how-to-sing-like-a-grasshopper': coverHowToSingLikeAGrasshopper,
   'how-to-study-everything': coverHowToStudyEverything,
-  'how-to-throw-a-porcupine-party': coverHowToThrowAPorcupineParty,
   'how-to-win-best-dressed-tree': coverHowToWinBestDressedTree,
   'hubbard-brayworth-is-wonderful-say-it': coverHubbardBrayworthIsWonderfulSayIt,
   'hugo-fluffmane-has-a-careful-list': coverHugoFluffmaneHasACarefulList,
@@ -1136,21 +1028,15 @@ export const coverArt: Readonly<Record<string, number>> = {
   'ivo-nabwell-picks-up-things-that-stick': coverIvoNabwellPicksUpThingsThatStick,
   'jarvis-tuftwhistle-is-definitely-not-grey': coverJarvisTuftwhistleIsDefinitelyNotGrey,
   'jelly-the-jealous-jellyfish': coverJellyTheJealousJellyfish,
-  'jethro-pocklington-has-never-opened-his-umbrella':
-    coverJethroPocklingtonHasNeverOpenedHisUmbrella,
   'jingle-dress-dance': coverJingleDressDance,
   'jollof-rice-party': coverJollofRiceParty,
   'judge-hootworth-does-not-look-up': coverJudgeHootworthDoesNotLookUp,
   'jungle-drum-mystery': coverJungleDrumMystery,
-  'just-one-more-minute-luna': coverJustOneMoreMinuteLuna,
-  'kaguya-the-moon-princess': coverKaguyaTheMoonPrincess,
   'kind-little-ice-cream-van': coverKindLittleIceCreamVan,
-  'kind-old-lady-with-the-broom': coverKindOldLadyWithTheBroom,
   'kindness-pebbles': coverKindnessPebbles,
   'kindness-valentines': coverKindnessValentines,
   'king-orvil-thunderpudding-says-splendid': coverKingOrvilThunderpuddingSaysSplendid,
   'kingdom-inside-a-raindrop': coverKingdomInsideARaindrop,
-  'kitchen-with-room-for-everyone': coverKitchenWithRoomForEveryone,
   'kite-as-big-as-a-house': coverKiteAsBigAsAHouse,
   'kitto-forkington-would-like-to-be-a-horse': coverKittoForkingtonWouldLikeToBeAHorse,
   'kizzy-scrabblewing-and-the-much-too-tall-jug': coverKizzyScrabblewingAndTheMuchTooTallJug,
@@ -1175,11 +1061,9 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lighthouse-that-hummed': coverLighthouseThatHummed,
   'lion-and-mouse': coverLionAndMouse,
   'lion-who-hated-losing': coverLionWhoHatedLosing,
-  'little-boat-that-kept-floating-back': coverLittleBoatThatKeptFloatingBack,
   'little-kangaroos-first-day': coverLittleKangaroosFirstDay,
   'little-mice-is-that-an-apron': coverLittleMiceIsThatAnApron,
   'little-puffins-first-fish': coverLittlePuffinsFirstFish,
-  'little-red-and-the-kind-wolf': coverLittleRedAndTheKindWolf,
   'little-whales-bath-bubble-song': coverLittleWhalesBathBubbleSong,
   'loftus-highneedle-keeps-his-coat-on': coverLoftusHighneedleKeepsHisCoatOn,
   'loop-de-loop-toy-race': coverLoopDeLoopToyRace,
@@ -1189,14 +1073,12 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lorenzo-mossby-is-chill-as-a-hill': coverLorenzoMossbyIsChillAsAHill,
   'lost-baby-penguin': coverLostBabyPenguin,
   'lost-city-of-the-ants': coverLostCityOfTheAnts,
-  'lost-leaf-boat': coverLostLeafBoat,
   'lou-breezeby-says-no-big-deal': coverLouBreezebySaysNoBigDeal,
   'ludlow-bagsworth-needs-a-pillow': coverLudlowBagsworthNeedsAPillow,
   'ludovica-thumpwhistle-blows-the-whistle-on-everybody':
     coverLudovicaThumpwhistleBlowsTheWhistleOnEverybody,
   'lullaby-garden': coverLullabyGarden,
   'lulus-secret-blinks': coverLulusSecretBlinks,
-  'lumi-can-do-it-all-by-myself': coverLumiCanDoItAllByMyself,
   'luna-and-the-missing-echo': coverLunaAndTheMissingEcho,
   'lunas-star-rescue-squad': coverLunasStarRescueSquad,
   'lunchbox-detectives': coverLunchboxDetectives,
@@ -1206,12 +1088,9 @@ export const coverArt: Readonly<Record<string, number>> = {
   'macaron-who-wanted-every-color': coverMacaronWhoWantedEveryColor,
   'madame-loopington-says-yes': coverMadameLoopingtonSaysYes,
   'magnifico-grandwhiskers-keeps-all-three-piles': coverMagnificoGrandwhiskersKeepsAllThreePiles,
-  'magnolia-grabbity-finds-something-lucky-every-day':
-    coverMagnoliaGrabbityFindsSomethingLuckyEveryDay,
   'magnus-boldwhiskers-is-not-scared': coverMagnusBoldwhiskersIsNotScared,
   'mama-rumbleby-and-the-tiny-peep': coverMamaRumblebyAndTheTinyPeep,
   'marble-run-through-the-house': coverMarbleRunThroughTheHouse,
-  'marble-who-needed-a-tilt': coverMarbleWhoNeededATilt,
   'marisol-has-only-one': coverMarisolHasOnlyOne,
   'marjorie-fernwhistle-is-watching-the-wrong-way': coverMarjorieFernwhistleIsWatchingTheWrongWay,
   'marshmallows-in-the-cocoa-sea': coverMarshmallowsInTheCocoaSea,
@@ -1222,7 +1101,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'meatball-who-sailed-through-venice': coverMeatballWhoSailedThroughVenice,
   'merlin-is-in-charge': coverMerlinIsInCharge,
   'mermaid-bathroom': coverMermaidBathroom,
-  'mermaid-sleepover': coverMermaidSleepover,
   'mildred-grudgewing-has-a-list': coverMildredGrudgewingHasAList,
   'millicent-clatterclaw-moves-to-the-meadow': coverMillicentClatterclawMovesToTheMeadow,
   'mimi-takes-the-long-way': coverMimiTakesTheLongWay,
@@ -1231,15 +1109,12 @@ export const coverArt: Readonly<Record<string, number>> = {
   'mirror-that-laughed': coverMirrorThatLaughed,
   'mistake-museum': coverMistakeMuseum,
   'mochi-who-stretched-too-far': coverMochiWhoStretchedTooFar,
-  'mochis-quiet-minute': coverMochisQuietMinute,
   'mole-who-hoarded-big-words': coverMoleWhoHoardedBigWords,
   'monster-next-door-bakes-muffins': coverMonsterNextDoorBakesMuffins,
   'monster-truck-tea-party': coverMonsterTruckTeaParty,
   'monster-who-couldnt-share-crayons': coverMonsterWhoCouldntShareCrayons,
-  'monster-who-was-scared-of-kids': coverMonsterWhoWasScaredOfKids,
   'mooncake-and-the-jade-rabbit': coverMooncakeAndTheJadeRabbit,
   'moons-bedtime-bath': coverMoonsBedtimeBath,
-  'moose-is-not-ready': coverMooseIsNotReady,
   'morris-burrowbright-can-see-everything': coverMorrisBurrowbrightCanSeeEverything,
   'mossop-puddleby-wakes-up-for-the-crinkle': coverMossopPuddlebyWakesUpForTheCrinkle,
   'most-perfect-mud-pie': coverMostPerfectMudPie,
@@ -1249,7 +1124,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'moxley-shaggermane-says-not-today': coverMoxleyShaggermaneSaysNotToday,
   'mrs-thimblebrisk-has-three-watches': coverMrsThimblebriskHasThreeWatches,
   'muddiest-puddle-contest': coverMuddiestPuddleContest,
-  'muffin-who-bragged': coverMuffinWhoBragged,
   'mum-alfie-and-the-lion-in-a-napkin': coverMumAlfieAndTheLionInANapkin,
   'mum-the-moon-cart-and-the-fly-who-was-driving': coverMumTheMoonCartAndTheFlyWhoWasDriving,
   'mumbles-is-holding-his-biscuit': coverMumblesIsHoldingHisBiscuit,
@@ -1259,16 +1133,12 @@ export const coverArt: Readonly<Record<string, number>> = {
   'music-box-room': coverMusicBoxRoom,
   'nana-grumblegrist-says-righto': coverNanaGrumblegristSaysRighto,
   'never-ask-the-pondbottoms-to-build-together': coverNeverAskThePondbottomsToBuildTogether,
-  'never-feed-a-cloud-a-pickle': coverNeverFeedACloudAPickle,
   'never-give-mrs-quiltsby-star-fluff': coverNeverGiveMrsQuiltsbyStarFluff,
   'never-let-the-fleecewells-near-the-coat': coverNeverLetTheFleecewellsNearTheCoat,
-  'never-tell-a-goldfish-a-secret': coverNeverTellAGoldfishASecret,
   'new-bunny-at-the-burrow': coverNewBunnyAtTheBurrow,
   'nibblesworth-wants-the-bigger-one': coverNibblesworthWantsTheBiggerOne,
   'night-bakery': coverNightBakery,
   'night-night-noisy-farm': coverNightNightNoisyFarm,
-  'night-the-drummer-lost-his-voice': coverNightTheDrummerLostHisVoice,
-  'night-the-matariki-stars-came-back': coverNightTheMatarikiStarsCameBack,
   'night-train-to-dreamland': coverNightTrainToDreamland,
   'night-watch-owls': coverNightWatchOwls,
   'no-fox-here-said-elwood-chipwhistle': coverNoFoxHereSaidElwoodChipwhistle,
@@ -1298,9 +1168,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'orlando-honeytongue-thinks-everything-is-magnificent':
     coverOrlandoHoneytongueThinksEverythingIsMagnificent,
   'orsino-pidgeley-has-no-time-to-look': coverOrsinoPidgeleyHasNoTimeToLook,
-  'orson-mellowby-knows-the-squeezegap': coverOrsonMellowbyKnowsTheSqueezegap,
   'ottavio-ottavio-whats-on-your-nose': coverOttavioOttavioWhatsOnYourNose,
-  'owl-who-lost-her-hoot': coverOwlWhoLostHerHoot,
   'owl-who-read-bedtime-stories': coverOwlWhoReadBedtimeStories,
   'ozwin-growlsworth-has-twelve-cacti-and-no-visitors':
     coverOzwinGrowlsworthHasTwelveCactiAndNoVisitors,
@@ -1335,7 +1203,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'pipsalina-fernsby-is-sorry-about-everything': coverPipsalinaFernsbyIsSorryAboutEverything,
   'pipwick-pennyroyal-sings-for-a-grump': coverPipwickPennyroyalSingsForAGrump,
   'pirate-ship-in-the-bathtub': coverPirateShipInTheBathtub,
-  'pirate-who-couldnt-say-arrr': coverPirateWhoCouldntSayArrr,
   'pizza-slice-in-the-parade': coverPizzaSliceInTheParade,
   'places-please': coverPlacesPlease,
   'please-do-not-blow-on-horace': coverPleaseDoNotBlowOnHorace,
@@ -1344,22 +1211,16 @@ export const coverArt: Readonly<Record<string, number>> = {
   'plop-goes-the-frog': coverPlopGoesTheFrog,
   'pockett-grinwhistle-goes-up-dumbleby-goes-flat': coverPockettGrinwhistleGoesUpDumblebyGoesFlat,
   'pom-pom-at-the-laundromat': coverPomPomAtTheLaundromat,
-  'pom-pom-big-bubble-bath': coverPomPomBigBubbleBath,
   'pom-pom-explores-the-kitchen': coverPomPomExploresTheKitchen,
   'porcupine-who-wanted-a-hug': coverPorcupineWhoWantedAHug,
-  'postcards-from-a-runaway-kite': coverPostcardsFromARunawayKite,
-  'pot-that-bubbled-over': coverPotThatBubbledOver,
   'potty-party-parade': coverPottyPartyParade,
   'pretzel-snaffleton-must-never-have-a-bell': coverPretzelSnaffletonMustNeverHaveABell,
   'pretzel-tied-in-knots': coverPretzelTiedInKnots,
   'primula-hopscotch-has-a-hundred-best-friends': coverPrimulaHopscotchHasAHundredBestFriends,
   'prince-pemrose-is-perfectly-safe': coverPrincePemroseIsPerfectlySafe,
-  'princess-and-the-star-pea': coverPrincessAndTheStarPea,
-  'princess-poppys-bakery': coverPrincessPoppysBakery,
   'professor-loftwhistle-is-looking-up': coverProfessorLoftwhistleIsLookingUp,
   'professor-wadeworth-draws-an-arrow': coverProfessorWadeworthDrawsAnArrow,
   'professor-woolgather-writes-a-very-cross-letter': coverProfessorWoolgatherWritesAVeryCrossLetter,
-  'pterodactyl-who-only-ate-circles': coverPterodactylWhoOnlyAteCircles,
   'ptolemy-snuffwick-serves-soup-on-a-plate': coverPtolemySnuffwickServesSoupOnAPlate,
   'pumbleton-wagglesby-will-build-it-when-its-cold': coverPumbletonWagglesbyWillBuildItWhenItsCold,
   'pumpkin-who-wanted-to-be-picked': coverPumpkinWhoWantedToBePicked,
@@ -1378,7 +1239,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rainbow-who-lost-her-colors': coverRainbowWhoLostHerColors,
   'rainy-day-puddle-parade': coverRainyDayPuddleParade,
   'rainy-day-restaurant': coverRainyDayRestaurant,
-  'rakhi-that-rolled-away': coverRakhiThatRolledAway,
   'ravella-velvetstep-remembers-who-threw-what': coverRavellaVelvetstepRemembersWhoThrewWhat,
   'ravelston-talonby-wants-the-bigger-one': coverRavelstonTalonbyWantsTheBiggerOne,
   'recess-on-the-moon': coverRecessOnTheMoon,
@@ -1389,13 +1249,8 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rhodric-mudslam-is-not-ticklish': coverRhodricMudslamIsNotTicklish,
   'ribbleton-snerkworth-ties-a-friendship-knot': coverRibbletonSnerkworthTiesAFriendshipKnot,
   'rice-cake-who-learned-to-bounce': coverRiceCakeWhoLearnedToBounce,
-  'road-that-went-every-way': coverRoadThatWentEveryWay,
-  'robot-dog-who-couldnt-fetch': coverRobotDogWhoCouldntFetch,
   'robot-who-asked-why': coverRobotWhoAskedWhy,
-  'robot-who-learned-to-say-sorry': coverRobotWhoLearnedToSaySorry,
-  'robot-who-wanted-to-dance': coverRobotWhoWantedToDance,
   'rocco-fibbleton-leapt-twelve-barrels': coverRoccoFibbletonLeaptTwelveBarrels,
-  'rocket-that-forgot-how-to-land': coverRocketThatForgotHowToLand,
   'rollo-snitchpocket-whats-in-your-pocket': coverRolloSnitchpocketWhatsInYourPocket,
   'rookby-says-beaks-honour': coverRookbySaysBeaksHonour,
   'rosalie-wishes-out-loud': coverRosalieWishesOutLoud,
@@ -1404,7 +1259,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rudyard-dunemane-sleeps-with-one-eye-open': coverRudyardDunemaneSleepsWithOneEyeOpen,
   'rufina-crustwick-is-scrubbing-very-hard': coverRufinaCrustwickIsScrubbingVeryHard,
   'rufino-fandangle-knocks-on-the-golden-head': coverRufinoFandangleKnocksOnTheGoldenHead,
-  'rumpelstiltskin-and-the-stardust-wheel': coverRumpelstiltskinAndTheStardustWheel,
   'rupert-plumtuft-is-extremely-royal': coverRupertPlumtuftIsExtremelyRoyal,
   'rutherford-tanglehorn-is-eating-his-hiding-place':
     coverRutherfordTanglehornIsEatingHisHidingPlace,
@@ -1413,7 +1267,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'scrimshaw-pinchbeak-only-bothers-the-soft-ones': coverScrimshawPinchbeakOnlyBothersTheSoftOnes,
   'scuttles-and-rootle-ruin-the-parade': coverScuttlesAndRootleRuinTheParade,
   'seed-who-was-scared-to-grow': coverSeedWhoWasScaredToGrow,
-  'seven-days-of-snacks-for-a-snail': coverSevenDaysOfSnacksForASnail,
   'seven-plum-pies-and-a-rooster-who-would-not-hush': coverSevenPlumPiesAndARoosterWhoWouldNotHush,
   'sheep-who-wouldnt-be-counted': coverSheepWhoWouldntBeCounted,
   'sheep-with-a-squeaky-beep': coverSheepWithASqueakyBeep,
@@ -1435,24 +1288,19 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sleepy-sea-cliff': coverSleepySeaCliff,
   'sleepy-snow-globe': coverSleepySnowGlobe,
   'sleepy-statue-game': coverSleepyStatueGame,
-  'sleepy-unicorn-lullaby': coverSleepyUnicornLullaby,
   'sloth-who-was-told-to-hurry': coverSlothWhoWasToldToHurry,
   'snagglewick-is-the-boss-of-the-orchard': coverSnagglewickIsTheBossOfTheOrchard,
-  'snail-who-rode-a-comet': coverSnailWhoRodeAComet,
   'sneddon-slyfoot-is-definitely-a-dumpling': coverSneddonSlyfootIsDefinitelyADumpling,
   'snow-day-fort-trouble': coverSnowDayFortTrouble,
   'snowball-that-rolled-through-town': coverSnowballThatRolledThroughTown,
   'snowman-who-wanted-to-see-summer': coverSnowmanWhoWantedToSeeSummer,
   'snuggle-sloth-went-to-the-moon': coverSnuggleSlothWentToTheMoon,
-  'socks-have-something-to-say': coverSocksHaveSomethingToSay,
   'song-that-chased-away-the-grumbles': coverSongThatChasedAwayTheGrumbles,
   'sorry-sandwich': coverSorrySandwich,
-  'sour-little-lemon': coverSourLittleLemon,
   'sparkle-garden-in-the-dollhouse': coverSparkleGardenInTheDollhouse,
   'sparkys-great-big-tale': coverSparkysGreatBigTale,
   'spider-who-knitted-a-bridge': coverSpiderWhoKnittedABridge,
   'squall-gobbleswick-tests-it-first': coverSquallGobbleswickTestsItFirst,
-  'square-cake-that-kept-going-round': coverSquareCakeThatKeptGoingRound,
   'squeep-and-bodgett-mopmane-make-a-deal': coverSqueepAndBodgettMopmaneMakeADeal,
   'squeeze-the-lemon': coverSqueezeTheLemon,
   'squirrels-who-fought-over-an-acorn': coverSquirrelsWhoFoughtOverAnAcorn,
@@ -1473,7 +1321,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'tallest-tree-in-the-world': coverTallestTreeInTheWorld,
   'team-steady-pail-and-the-hundred-chickens': coverTeamSteadyPailAndTheHundredChickens,
   'teapot-who-couldnt-stop-singing': coverTeapotWhoCouldntStopSinging,
-  'ten-moons-sleeping': coverTenMoonsSleeping,
   'thaddeus-knobb-wants-no-visitors': coverThaddeusKnobbWantsNoVisitors,
   'thank-you-feast': coverThankYouFeast,
   'thaxter-dusklewing-is-on-the-winning-team': coverThaxterDusklewingIsOnTheWinningTeam,
@@ -1496,7 +1343,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-chalk-door': coverTheChalkDoor,
   'the-creaky-door': coverTheCreakyDoor,
   'the-dancing-churro': coverTheDancingChurro,
-  'the-day-lumi-met-luna': coverTheDayLumiMetLuna,
   'the-day-lumi-was-brave-ish': coverTheDayLumiWasBraveIsh,
   'the-girl-who-listened': coverTheGirlWhoListened,
   'the-land-of-blanket-hills': coverTheLandOfBlanketHills,
@@ -1515,7 +1361,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'the-teacher-who-wrote-lullabies': coverTheTeacherWhoWroteLullabies,
   'the-tiniest-books': coverTheTiniestBooks,
   'the-turnip-patrol-and-the-squeal-with-a-hiccup': coverTheTurnipPatrolAndTheSquealWithAHiccup,
-  'this-book-is-not-sleepy': coverThisBookIsNotSleepy,
   'thornton-is-not-bothered-about-the-back-seat': coverThorntonIsNotBotheredAboutTheBackSeat,
   'thurston-hayworth-wants-that-stag-gone': coverThurstonHayworthWantsThatStagGone,
   'tibbald-pricklemoss-and-the-waltzing-lion': coverTibbaldPricklemossAndTheWaltzingLion,
@@ -1523,53 +1368,38 @@ export const coverArt: Readonly<Record<string, number>> = {
   'tiger-too-shy-to-roar': coverTigerTooShyToRoar,
   'tiny-is-not-tiny': coverTinyIsNotTiny,
   'tippet-pepperhoof-floats-on': coverTippetPepperhoofFloatsOn,
-  'tiptoe-through-the-sleeping-town': coverTiptoeThroughTheSleepingTown,
   'tolly-mossbray-does-it-too': coverTollyMossbrayDoesItToo,
   'toolbox-of-silly-surprises': coverToolboxOfSillySurprises,
-  'tooth-fairys-first-night': coverToothFairysFirstNight,
   'tortoise-and-hare': coverTortoiseAndHare,
   'tow-truck-tilly': coverTowTruckTilly,
-  'toys-went-on-strike': coverToysWentOnStrike,
-  'try-it-tib': coverTryItTib,
   'tummy-butterflies': coverTummyButterflies,
   'turn-me-upside-down-said-ozzie-flittermouse': coverTurnMeUpsideDownSaidOzzieFlittermouse,
   'turn-turn-little-poem': coverTurnTurnLittlePoem,
   'turtle-who-carried-the-night': coverTurtleWhoCarriedTheNight,
-  'twelve-princesses-who-danced-with-the-stars': coverTwelvePrincessesWhoDancedWithTheStars,
   'two-moustaches-and-a-very-sweet-lion': coverTwoMoustachesAndAVerySweetLion,
-  'two-snails-disagree': coverTwoSnailsDisagree,
   'ulysses-glimmerdome-has-a-moon-on-his-head': coverUlyssesGlimmerdomeHasAMoonOnHisHead,
   'uncle-fitzroy-says-this-tree-is-useless': coverUncleFitzroySaysThisTreeIsUseless,
   'uncle-rufus-forecasts-heavy-grumps': coverUncleRufusForecastsHeavyGrumps,
   'uncle-teodor-and-the-chicks-with-teeth': coverUncleTeodorAndTheChicksWithTeeth,
-  'unicorn-who-lost-her-sparkle': coverUnicornWhoLostHerSparkle,
   'upside-down-day': coverUpsideDownDay,
   'valentino-fanfare-would-like-a-new-voice': coverValentinoFanfareWouldLikeANewVoice,
-  'vegetables-wrote-a-complaint': coverVegetablesWroteAComplaint,
   'very-polite-volcano': coverVeryPoliteVolcano,
-  'very-rude-rutabaga': coverVeryRudeRutabaga,
   'vincenzo-plushwool-looks-in-every-spoon': coverVincenzoPlushwoolLooksInEverySpoon,
   'waffle-who-wanted-squares': coverWaffleWhoWantedSquares,
   'wallop-slurpwell-will-drink-the-whole-pond': coverWallopSlurpwellWillDrinkTheWholePond,
   'walter-peerwell-did-not-see-that-coming': coverWalterPeerwellDidNotSeeThatComing,
-  'weaver-girl-and-the-magpie-bridge': coverWeaverGirlAndTheMagpieBridge,
-  'week-of-a-hundred-pancakes': coverWeekOfAHundredPancakes,
   'well-of-tiny-wishes': coverWellOfTinyWishes,
   'wellington-puddingham-is-very-important-here': coverWellingtonPuddinghamIsVeryImportantHere,
   'wendeline-twitchwhisker-has-no-claws': coverWendelineTwitchwhiskerHasNoClaws,
-  'whale-who-wanted-legs': coverWhaleWhoWantedLegs,
   'what-did-teacher-kong-say': coverWhatDidTeacherKongSay,
   'what-if-said-bramble': coverWhatIfSaidBramble,
-  'what-will-the-wumbleberry-be': coverWhatWillTheWumbleberryBe,
   'whatever-you-do-dont-say-itchy': coverWhateverYouDoDontSayItchy,
   'whats-in-maples-bag': coverWhatsInMaplesBag,
   'when-something-new-happens': coverWhenSomethingNewHappens,
   'when-you-wake-up-tomorrow': coverWhenYouWakeUpTomorrow,
-  'where-did-blankie-go': coverWhereDidBlankieGo,
   'where-does-the-garbage-go': coverWhereDoesTheGarbageGo,
   'who-will-bell-barnabus-bristlebrow': coverWhoWillBellBarnabusBristlebrow,
   'why-sell-it-florin-glibwhistle': coverWhySellItFlorinGlibwhistle,
-  'why-why-wren': coverWhyWhyWren,
   'wigby-primpsby-has-forty-brushes-and-no-oats': coverWigbyPrimpsbyHasFortyBrushesAndNoOats,
   'wiggle-your-wings-little-moth': coverWiggleYourWingsLittleMoth,
   'wigmore-grandby-chomp-is-very-important': coverWigmoreGrandbyChompIsVeryImportant,
@@ -1585,14 +1415,12 @@ export const coverArt: Readonly<Record<string, number>> = {
     coverWinifredPottlewickTakesHerHouseToTheParty,
   'winnow-hopwhistle-stamps-everything-urgent': coverWinnowHopwhistleStampsEverythingUrgent,
   'wise-good-luck-dumpling': coverWiseGoodLuckDumpling,
-  'witch-who-sneezed-spells': coverWitchWhoSneezedSpells,
   'wizards-runaway-hat': coverWizardsRunawayHat,
   'wizzle-plopkins-jumps-first': coverWizzlePlopkinsJumpsFirst,
   'wobbly-wonder-machine': coverWobblyWonderMachine,
   'wolf-really-this-time-love-jory-fibbins': coverWolfReallyThisTimeLoveJoryFibbins,
   'wolfgang-gulpaloo-gobbles-it-all': coverWolfgangGulpalooGobblesItAll,
   'woof-by-the-gate-said-mrs-woolbottom': coverWoofByTheGateSaidMrsWoolbottom,
-  'word-that-wouldnt-stay-put': coverWordThatWouldntStayPut,
   'words-that-swing': coverWordsThatSwing,
   'worry-monster-who-ate-the-what-ifs': coverWorryMonsterWhoAteTheWhatIfs,
   'worry-that-grew-wings': coverWorryThatGrewWings,

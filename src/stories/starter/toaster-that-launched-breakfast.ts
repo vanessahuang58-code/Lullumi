@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} puts bread in the toaster.',
-  'POP! The toast shoots up to the ceiling!',
-  'The next toast flies out of the window!',
-  'Waffles fly out like frisbees!',
-  'Bagels land on people’s heads!',
-  'Toast rains down on the whole town!',
-  'Now the toaster starts to hop!',
-  '{name} sees the dial says MOON!',
-  '{name} turns it back. Click. Gentle toast!',
-  'At night, there’s toast on the moon!',
+  'It’s time for breakfast. {name}, Lumi and Dream put some bread in Grandpa’s toaster.',
+  'POP! The toast shoots up so high that it sticks to the ceiling!',
+  'They try again. POP! This time, the toast flies right out the window!',
+  'Lumi puts in some waffles. POP! They fly out the window like frisbees! A dog jumps up and gets one.',
+  'Dream puts in some bagels. POP! They land on people’s heads, like little hats!',
+  'Now the toaster won’t stop! Pop, pop, pop! Toast falls on the whole town, like rain!',
+  'Then the toaster starts to shake and hop. It looks like a rocket that is about to take off!',
+  '{name} looks closely at the knob on the toaster. It’s turned to MOON! That’s why the toast goes so high. The toaster is trying to send it to the moon!',
+  '{name} turns the knob back. Click! The toaster stops shaking. Pop! Out comes one nice piece of toast, right onto the plate.',
+  'That night, they look up at the moon with Grandpa’s telescope. There’s a piece of toast on it! It really went all the way there!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'Dream tries bagels. POP! They land on people’s heads all down the street, like hats!',
   'Now everything is flying: crumpets, muffins, a whole loaf! Toast rains down on the town square.',
   'Then the toaster starts to hop and shake on the counter, like it’s getting ready to launch itself!',
-  '{name} looks closely at the dial. It doesn’t say Light or Dark. It says MOON! Grandpa turned it by mistake when he cleaned it.',
+  '{name} looks closely at the dial. It doesn’t say Light or Dark. It says MOON! Grandpa turned it by mistake when he cleaned it. That’s why the toast goes so high!',
   '{name} turns the dial back to Medium. Click. The toaster calms down and pops out one perfect slice of toast.',
   'That night, they look through Grandpa’s telescope. There, on the moon, is a slice of buttered toast!',
 ];

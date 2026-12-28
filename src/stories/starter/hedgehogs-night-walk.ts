@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At dusk, under the hedge, something snuffles. It’s Prickle!',
-  '“Why are you awake?” whispers {name}. “Hedgehogs love the… ooh. Worm.”',
-  'Snuffle, snuffle. Prickle’s nose finds a beetle. Crunch. Slurp.',
-  'Shh. Listen. A pale moth floats by, soft as a petal.',
-  'Shh. Look. A bat zigzags over the treetops, catching bugs.',
-  'Hoo! says an owl. Prickle curls into a spiky ball.',
-  'Prickle’s gate in the fence is blocked by a heavy pot.',
-  '{name} sees a little path in the grass and moves the pot.',
-  'Through the gap they go. “Look up,” says Prickle. Stars!',
-  'Prickle piles up leaves. “My bed for the long cold sleep.”',
-  'Prickle curls up. A snore. A mumble: “Ooh… worm.”',
-  'Back in bed, {name} whispers, “Goodnight, Prickle.”',
+  'It’s getting dark. {name} hears a little sound in the garden. Sniff, sniff! It’s Prickle the hedgehog!',
+  '“Why are you awake?” whispers {name}. “I sleep in the day,” says Prickle. “I wake up at night to… ooh! A worm!” Slurp.',
+  'They go for a walk. Prickle can’t see very well, but Prickle has a good nose! Sniff, sniff. It finds a beetle to eat. Crunch.',
+  'Shh. Be very quiet, {name}. A white moth flies by. It’s as soft as a flower.',
+  'Shh. Look up, {name}. A bat flies over the trees. It’s catching bugs for its dinner.',
+  'Hoo! That’s an owl! Prickle is scared, so Prickle curls up into a ball. Now all you can see are spikes! The owl flies away.',
+  'Prickle goes home through a little hole in the fence. But there’s a big flowerpot in front of it! Prickle can’t get by.',
+  '“I can move it,” says {name}. The pot is heavy. But slowly, slowly, it moves. Now the hole is open!',
+  'They go through the hole. “Look up,” says Prickle. The sky is full of stars!',
+  'Prickle makes a big pile of leaves. “This is my bed,” says Prickle. “Winter is coming. I will sleep in here until it’s warm again.”',
+  'Prickle curls up in the leaves and starts to snore. Prickle even talks in the dream! “Ooh… worm.”',
+  'Now {name} is back in bed too. “Goodnight, Prickle,” whispers {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

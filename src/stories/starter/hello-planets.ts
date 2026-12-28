@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Luna the star pup takes {name} on a comet ride!',
-  'The Sun is a star. It is very, very big.',
-  'Mercury is the smallest planet.',
-  'Venus is the hottest planet.',
-  'Earth is our home. Hello, Earth!',
-  'Mars is red with rusty dust. It has a giant volcano and a robot rover.',
-  'Jupiter is the biggest planet.',
-  'Saturn has rings of ice and rock.',
-  'Uranus rolls. Neptune is very windy.',
-  'Home again! “Is there a carrot planet?”',
+  'Luna the star pup comes to {name}’s window. She is riding a comet, a fast ball of ice! “Let’s go and meet the planets!”',
+  'First they see the Sun. The Sun is a star. It is very, very big and very hot.',
+  'This is Mercury. It is the smallest planet. It is the one closest to the Sun.',
+  'This is Venus. It is the hottest planet. Its thick clouds keep the heat in, like a blanket.',
+  'This one is blue and white. It is Earth! Earth is our home. Hello, Earth!',
+  'This is Mars. It is red, because its dust is red. It has a giant volcano. A little robot drives around to look at it.',
+  'This is Jupiter. It is the biggest planet. The big red spot on it is a giant storm!',
+  'This is Saturn. It has pretty rings all around it. The rings are made of bits of ice and rock.',
+  'This is Uranus. It rolls on its side, like a ball. And this is Neptune. It is far away and very windy.',
+  'That’s all eight planets! Now they are home again. Dream loves carrots. “Is there a carrot planet?” she asks.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

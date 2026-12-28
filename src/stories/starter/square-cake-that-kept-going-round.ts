@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s almost Tet, New Year in Vietnam!',
-  'Grandpa tells about a prince’s square cake.',
-  'Green leaves, sticky rice, beans. Fold it square!',
-  'Oops! Linh’s cake comes out round!',
-  'She tries again. Round! Lumi gets tangled.',
-  'The round cake rolls under the tree!',
-  '“Mine won’t be square,” Linh says sadly.',
-  '{name} sees Grandma make a round cake too!',
-  '“In the south, we make them round!”',
-  'The big pot bubbles all night long.',
-  '“Chuc mung nam moi!” Happy New Year!',
-  'Lumi’s cake is shaped like a star!',
+  'It’s almost Tet! That’s New Year in Vietnam. {name} and Lumi are at Linh’s house.',
+  'Grandpa tells a story. Long ago, a prince made a square rice cake for the king. So now families make square cakes for Tet.',
+  'They put rice and beans on big green leaves. Then they fold the leaves up to make a square.',
+  'Linh ties her cake with string. But when she lets go… oops! Her cake is round!',
+  'She tries again. It’s even more round! Lumi tries to help and gets all tangled up in the string.',
+  'The round cake rolls off the table. It rolls under the tree and out the door!',
+  '“All the other cakes are square,” says Linh sadly. “Mine won’t be square.”',
+  '{name} looks at Grandma. Grandma is making a long, round cake. And she’s doing it on purpose!',
+  '“Where I grew up, we make them round!” says Grandma. “Square cakes and round cakes are both good for Tet!”',
+  'They cook the cakes in a big pot, all night long. Everyone stays up and tells stories.',
+  'In the morning, it’s Tet! “Chuc mung nam moi!” That means “Happy New Year!”',
+  'Then Lumi opens the cake that Lumi made. It isn’t square, and it isn’t round. It’s a star!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
