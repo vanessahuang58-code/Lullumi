@@ -189,7 +189,7 @@ export default {
     },
     {
       afterPage: 11,
-      ask: 'Where should {name} and Otto watch from: down on the wooden path, or up the wooden steps?',
+      ask: 'Where should {name} and Otto watch from: standing on the wooden path, or sitting on the bench beside the railing?',
       options: [
         {
           icon: '🪵',
@@ -197,9 +197,9 @@ export default {
           line: '{name} and Otto step back onto the wooden path and wait.',
         },
         {
-          icon: '⛰️',
-          label: 'Wooden steps',
-          line: '{name} and Otto climb up the wooden steps and wait.',
+          icon: '🪑',
+          label: 'The bench',
+          line: '{name} and Otto sit down on the bench on the path and wait.',
         },
       ],
     },
