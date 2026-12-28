@@ -16,6 +16,7 @@ import beanInTheKingsCake from './bean-in-the-kings-cake';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import beautyAndTheMoonBeast from './beauty-and-the-moon-beast';
+import bestByFriday from './best-by-friday';
 import bestFriendWhoMovedToTheMoon from './best-friend-who-moved-to-the-moon';
 import bigRobotRace from './big-robot-race';
 import bigSisterSwap from './big-sister-swap';
@@ -106,6 +107,7 @@ import dreamBoatOnTheMilkyWay from './dream-boat-on-the-milky-way';
 import dreamsCousinTheMoonRabbit from './dreams-cousin-the-moon-rabbit';
 import dreidelThatSpunTooLong from './dreidel-that-spun-too-long';
 import ducklingWhoWasAlwaysLast from './duckling-who-was-always-last';
+import dumplingWhoGotBored from './dumpling-who-got-bored';
 import earthDayGarden from './earth-day-garden';
 import easterEggMystery from './easter-egg-mystery';
 import eggThatNeededOneMoreColor from './egg-that-needed-one-more-color';
@@ -161,6 +163,7 @@ import greatGalaxyBubble from './great-galaxy-bubble';
 import greatJellyWobble from './great-jelly-wobble';
 import greatRescueRace from './great-rescue-race';
 import greatSpaghettiEscape from './great-spaghetti-escape';
+import greatToastini from './great-toastini';
 import greatToothFairyMixUp from './great-tooth-fairy-mix-up';
 import greatUnicornRainbowRace from './great-unicorn-rainbow-race';
 import groceryStoreSpyGame from './grocery-store-spy-game';
@@ -197,6 +200,8 @@ import hungryRumbleInTheWood from './hungry-rumble-in-the-wood';
 import hurryUpMoonbeam from './hurry-up-moonbeam';
 import hushGoesTheWheat from './hush-goes-the-wheat';
 import hutWithARoofOfStars from './hut-with-a-roof-of-stars';
+import iAmAboutToPop from './i-am-about-to-pop';
+import iDontLikeKids from './i-dont-like-kids';
 import iLoveYouMoreThanMoonPie from './i-love-you-more-than-moon-pie';
 import iceCreamThatFell from './ice-cream-that-fell';
 import insideTheBeehive from './inside-the-beehive';
@@ -281,6 +286,7 @@ import mooncakeAndTheJadeRabbit from './mooncake-and-the-jade-rabbit';
 import moonmothsLostLullaby from './moonmoths-lost-lullaby';
 import moonsBedtimeBath from './moons-bedtime-bath';
 import mooseIsNotReady from './moose-is-not-ready';
+import moreCakePleaseLoveYourTooth from './more-cake-please-love-your-tooth';
 import mostPerfectMudPie from './most-perfect-mud-pie';
 import motherHolleAndTheSnowQuilts from './mother-holle-and-the-snow-quilts';
 import mouseAndTheNewBaby from './mouse-and-the-new-baby';
@@ -483,6 +489,7 @@ import veryRudeRutabaga from './very-rude-rutabaga';
 import villainWhoStoleTheGiggles from './villain-who-stole-the-giggles';
 import waffleWhoWantedSquares from './waffle-who-wanted-squares';
 import walrusWhoHidTheLastPage from './walrus-who-hid-the-last-page';
+import weAreNotBabies from './we-are-not-babies';
 import weaverGirlAndTheMagpieBridge from './weaver-girl-and-the-magpie-bridge';
 import weekOfAHundredPancakes from './week-of-a-hundred-pancakes';
 import wellOfTinyWishes from './well-of-tiny-wishes';
@@ -840,6 +847,13 @@ export const starterStories: readonly StarterStory[] = [
   bossyBagel,
   sourLittleLemon,
   braveLittlePea,
+  iAmAboutToPop,
+  bestByFriday,
+  weAreNotBabies,
+  greatToastini,
+  moreCakePleaseLoveYourTooth,
+  iDontLikeKids,
+  dumplingWhoGotBored,
   muffinWhoBragged,
   everythingAboutMoonMoles,
   pterodactylWhoOnlyAteCircles,
