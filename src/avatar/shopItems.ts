@@ -1,3 +1,5 @@
+import type { Kid } from './options';
+
 /**
  * What the Lumi shop sells for stars: costumes painted for it, and new colours of other
  * things, made by scripts/avatar/prize-colors.py. None of them is ever free or a prize, so a star is
@@ -90,6 +92,10 @@ export interface ShopDesign {
   readonly price: number;
   /** Whether hair tucks under it. */
   readonly hat?: true;
+  /** Whether it is wrapped so close that all the hair is inside. */
+  readonly allHair?: true;
+  /** The only kid it is painted for. */
+  readonly only?: Kid;
   /** Whether it holds on to hair, so a kid with none wears it on a soft band. */
   readonly clip?: true;
   /** Parts that move by themselves, in front of it. */
@@ -400,6 +406,38 @@ export const shopDesigns: readonly ShopDesign[] = [
     price: 35,
     colors: ['Clear teal', 'Clear pink', 'Clear purple', 'Clear orange', 'Clear blue'],
   },
+  {
+    name: 'SWAG chain',
+    frame: 'swag',
+    place: 'neck',
+    price: 40,
+    colors: ['Silver ice', 'Gold', 'Pink ice', 'Blue ice'],
+  },
+  {
+    name: 'dragonfly necklace',
+    frame: 'dragonfly',
+    place: 'neck',
+    price: 25,
+    colors: ['Sapphire blue', 'Rose pink', 'Emerald green', 'Amethyst purple', 'Sunset amber'],
+  },
+  {
+    name: 'satin bonnet',
+    frame: 'bonnet',
+    ...hat,
+    allHair: true,
+    only: 'girl',
+    price: 20,
+    colors: ['Royal purple', 'Rose pink', 'Emerald green', 'Ruby red', 'Moon and stars'],
+  },
+  {
+    name: 'satin durag',
+    frame: 'durag',
+    ...hat,
+    allHair: true,
+    only: 'boy',
+    price: 20,
+    colors: ['Royal blue', 'Night black', 'Emerald green', 'Ruby red', 'Moon and stars'],
+  },
 ];
 
 /** Shoes painted for the shop, in a few colours of their own. They come last in a kid's `shoeStyles`. */
@@ -452,6 +490,32 @@ export const shopShoes: readonly {
     boots: true,
     price: 40,
     colors: ['Periwinkle', 'Snow white', 'Rose pink', 'Mint', 'Lavender'],
+  },
+  {
+    name: 'striped socks with sneakers',
+    frame: 'socks',
+    boots: true,
+    price: 15,
+    colors: ['Green and pink', 'Yellow and purple', 'Blue and orange', 'Pink and lime'],
+  },
+  {
+    name: 'slip-on sneakers',
+    frame: 'slip',
+    price: 20,
+    colors: [
+      'Navy and red',
+      'Pink and purple',
+      'Black and gold',
+      'Green and orange',
+      'Lavender and teal',
+    ],
+  },
+  {
+    name: 'monster boots',
+    frame: 'monster',
+    boots: true,
+    price: 45,
+    colors: ['Green and purple', 'Pink and blue', 'Orange and teal', 'Yellow and pink'],
   },
 ];
 

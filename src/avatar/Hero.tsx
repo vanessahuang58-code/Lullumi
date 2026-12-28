@@ -194,7 +194,8 @@ export function Hero({
   const fits = worn.filter((a) => a.sheet === 'worn');
   const magic = parts === 'all' ? hairMagic(look.accessories) : undefined;
   const hat = worn.some((a) => a.hat);
-  const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle) } : look;
+  const allHair = worn.some((a) => a.allHair);
+  const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle, allHair) } : look;
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
   const face = faces[kid][look.faceShape]!;
@@ -219,7 +220,7 @@ export function Hero({
         ]}
       >
         <Raised by={face.up}>
-          {magic ? <MagicLayer look={look} magic={magic} layer="behind" still={still} /> : null}
+          {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
             a.back && a.place === 'head' ? (
               <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
@@ -254,7 +255,7 @@ export function Hero({
         {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
         <Raised by={face.up}>
           {head ? <Head look={headLook} hat={hat} magic={magic} still={still} /> : null}
-          {onBack?.over && !hairInFront.has(kidLayers[kid].hair[look.hairStyle]!) ? (
+          {onBack?.over && !hairInFront.has(kidLayers[kid].hair[headLook.hairStyle]!) ? (
             <PieceOn look={look} name={onBack.over} />
           ) : null}
           {/* Over the hair and under a hat, whose flaps may cover the ears. */}

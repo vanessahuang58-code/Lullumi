@@ -151,6 +151,13 @@ describe('hair under a hat', () => {
       for (const style of kidLayers[kid].hair.keys())
         expect(kidLayers[kid].hair[styleUnderHat(kid, style)]).toBeDefined();
   });
+
+  it('is all inside a bonnet or durag', () => {
+    for (const kid of kids) {
+      const { hair } = kidLayers[kid];
+      expect(hair[styleUnderHat(kid, hair.indexOf('Afro'), true)]).toBe('Bald');
+    }
+  });
 });
 
 describe('accessories saved under an old name', () => {
