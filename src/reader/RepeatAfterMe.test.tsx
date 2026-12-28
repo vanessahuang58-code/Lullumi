@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 
 import type { Hearing, ListenHandlers } from '@/reading/listen';
+import type { EchoSize } from '@/reading/echo';
 import type { SayOptions } from '@/reading/speech';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -34,22 +35,18 @@ jest.mock('expo-router', () => ({ useFocusEffect: () => undefined }));
 const text = 'Tansy runs down the lane. Peek!';
 const onSaid = jest.fn();
 
-function Page({ asked }: { readonly asked: boolean }) {
+function Page({ explained, size }: { readonly explained: boolean; readonly size: EchoSize }) {
   const [phase, setPhase] = useState<EchoPhase>();
-  const [how, setHow] = useState({
-    echoSize: 'few' as 'few' | 'one',
-    echoWait: 'normal' as 'normal' | 'longer',
-    echoAsked: asked,
-  });
-  const glow = echoGlow(phase, text, how.echoSize);
+  const [echoExplained, setExplained] = useState(explained);
+  const glow = echoGlow(phase, text, size);
   return (
     <>
       <RepeatAfterMe
         text={text}
-        settings={how}
+        settings={{ echoSize: size, echoWait: 'normal', echoExplained }}
         phase={phase}
         onPhase={setPhase}
-        onSettings={(more) => setHow({ ...how, ...more })}
+        onExplained={() => setExplained(true)}
         onSaid={onSaid}
       />
       <output>{glow ? `${glow.from}-${glow.to}${glow.turn ? ' turn' : ''}` : 'dark'}</output>
@@ -57,11 +54,11 @@ function Page({ asked }: { readonly asked: boolean }) {
   );
 }
 
-const open = async (asked: boolean, recorded = true) => {
+const open = async (explained: boolean, recorded = true, size: EchoSize = 'few') => {
   mockRecorded.mockReturnValue(recorded);
   render(
     <ThemeRoot>
-      <Page asked={asked} />
+      <Page explained={explained} size={size} />
     </ThemeRoot>,
   );
   await act(async () => {});
@@ -107,16 +104,14 @@ describe('RepeatAfterMe', () => {
     expect(onSaid).toHaveBeenCalledTimes(1);
   });
 
-  it('asks how to read the first time only', async () => {
-    await open(false);
+  it('starts at the tap, and tells the child what to do the first time only', async () => {
+    await open(false, true, 'one');
     await press(/Repeat after me/);
-    await act(async () => void fireEvent.click(screen.getByText('One word')));
-    await press(/Let’s read/);
+    expect(lastWords()).toBe('Listen first, then say it after me.');
     await finishWords();
     expect(lastWords()).toBe('Tansy');
     await press(/Stop repeating/);
     await press(/Repeat after me/);
-    expect(screen.queryByText('How should we read?')).toBeNull();
     expect(lastWords()).toBe('Tansy');
   });
 
@@ -194,8 +189,14 @@ describe('RepeatAfterMe', () => {
     await open(false);
     await press(/Repeat after me/);
     expect(screen.queryByText(/Your voice stays on this device/)).toBeNull();
-    await press(/Let’s read/);
     expect(mockPrepare).not.toHaveBeenCalled();
+  });
+
+  it('tells parents about the microphone the first time only', async () => {
+    mockSupport.mockResolvedValue('ready');
+    await open(true);
+    await press(/Repeat after me/);
+    expect(screen.queryByText(/Your voice stays on this device/)).toBeNull();
   });
 
   it('gets the listener ready at the tap, without holding the child up', async () => {
@@ -205,9 +206,9 @@ describe('RepeatAfterMe', () => {
     await open(false);
     await press(/Repeat after me/);
     expect(screen.getByText(/Your voice stays on this device/)).toBeTruthy();
-    await press(/Let’s read/);
     await finishWords();
     await finishWords();
+    expect(screen.getByText(/Your voice stays on this device/)).toBeTruthy();
     expect(screen.getByRole('status').textContent).toBe('0-5 turn');
     await act(async () => ready(true));
     expect(mockListen).not.toHaveBeenCalled();

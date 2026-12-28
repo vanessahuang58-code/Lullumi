@@ -404,7 +404,7 @@ function BookFlow({
   const currentText = currentStep?.kind === 'page' ? pageWords(currentStep.page) : undefined;
   // Repeat after me is playful, so it is by day only; turning the page ends it.
   const echoPhase = !night && echo?.step === current ? echo.phase : undefined;
-  const echoing = echoPhase !== undefined && echoPhase.at !== 'ask';
+  const echoing = echoPhase !== undefined;
 
   // Night's last page, heard in the dark: the screen fades and the voice reads on.
   const lastPageAt = steps.findLastIndex((step) => step.kind === 'page');
@@ -548,7 +548,7 @@ function BookFlow({
               phase ? { step: current, phase } : now?.step === current ? undefined : now,
             )
           }
-          onSettings={(picked) => void ctrl.fetch(saveReaderSettings, picked)}
+          onExplained={() => void ctrl.fetch(saveReaderSettings, { echoExplained: true })}
           onSaid={() => {
             readIt(true);
             // On to the next page the same way, with no tap needed.

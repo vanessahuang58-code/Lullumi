@@ -1,4 +1,4 @@
-import { Button, Dialog, Inline, Progress, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Progress, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -30,9 +30,8 @@ import { useInFront } from '@/ui/useInFront';
 
 import type { ReaderSettingsValues } from './settings';
 
-/** Where a page being repeated is: the first question, a bit read or said back, or the end. */
+/** Where a page being repeated is: what to do, a bit read or said back, or the end. */
 export type EchoPhase =
-  | { readonly at: 'ask' }
   | { readonly at: 'intro' }
   | { readonly at: 'listen' | 'turn'; readonly bit: number }
   | { readonly at: 'check' };
@@ -59,8 +58,6 @@ const sizeText: Readonly<Record<EchoSize, string>> = { few: 'A few words', one: 
 const waitText: Readonly<Record<EchoWait, string>> = { normal: 'Normal', longer: 'Longer' };
 
 const intro = 'Listen first, then say it after me.';
-const question =
-  'Should I read a few words at a time, or one word? And how much time do you need to answer?';
 const check = 'Did you say it out loud?';
 
 /** How long the child must be quiet, in milliseconds, before a bit counts as said to its end. */
@@ -72,9 +69,9 @@ const listenerLagMs = 1500;
 
 /**
  * Repeat after me: the storyteller reads a little bit of the page, then the
- * child says it back, until the page is done. How much at a time and how long
- * the child has are asked the first time only, and kept for every book. Where
- * the device can hear on its own, Lullumi listens and any real try goes on;
+ * child says it back, until the page is done. It starts at the tap, with
+ * nothing to choose: how much at a time and how long the child has are changed
+ * in the grown-ups area (`RepeatAfterMeSettings`). Where the device can hear on its own, Lullumi listens and any real try goes on;
  * elsewhere a turn ends by itself or at a tap. It shows only in books whose
  * little bits were recorded. As everywhere, a bit with a name nobody recorded
  * is said in the device's voice.
@@ -84,25 +81,28 @@ export function RepeatAfterMe({
   settings,
   phase,
   onPhase,
-  onSettings,
+  onExplained,
   onSaid,
 }: {
   /** The page's words. */
   readonly text: string;
-  readonly settings: HowToRepeatValues;
+  readonly settings: HowToRepeatValues & Pick<ReaderSettingsValues, 'echoExplained'>;
   /** Left out while the page is not being repeated. */
   readonly phase: EchoPhase | undefined;
   readonly onPhase: (phase: EchoPhase | undefined) => void;
-  readonly onSettings: (picked: HowToRepeatValues) => void;
+  /** The child is being told what to do, which happens the first time only. */
+  readonly onExplained: () => void;
   /** The child said the whole page out loud. */
   readonly onSaid: () => void;
 }) {
-  const { echoSize, echoWait, echoAsked } = settings;
+  const { echoSize, echoWait, echoExplained } = settings;
   const bits = echoBits(text, echoSize);
   // Never talks once the book is closed or another page is over it.
   useInFront(() => onPhase(undefined));
 
   const [hearing, setHearing] = useState<Hearing>();
+  /** The first page ever repeated, where parents are told what the microphone does. */
+  const [first] = useState(!echoExplained);
   const repeating = phase !== undefined;
   // Asked only once a page is repeated: a page just read has no use for the microphone.
   useEffect(() => {
@@ -142,44 +142,21 @@ export function RepeatAfterMe({
     else onPhase({ at: 'check' });
   };
 
-  if (phase === undefined || phase.at === 'ask') {
+  if (phase === undefined) {
     return (
-      <Inline gap="2" align="center" justify="center" style={styles.row}>
+      <Inline align="center" justify="center" style={styles.row}>
         <Button
           tone="accent"
           size="lg"
           style={buttonGlow.bright}
           onPress={() => {
-            if (!echoAsked) return onPhase({ at: 'ask' });
             void wakeEars();
-            begin('listen');
+            begin(echoExplained ? 'listen' : 'intro');
+            if (!echoExplained) onExplained();
           }}
         >
           🗣️ Repeat after me
         </Button>
-        {echoAsked ? (
-          <Button
-            tone="neutral"
-            variant="ghost"
-            size="lg"
-            accessibilityLabel="Change how we repeat"
-            onPress={() => onPhase({ at: 'ask' })}
-          >
-            ⚙️
-          </Button>
-        ) : null}
-        {phase === undefined ? null : (
-          <HowToRepeat
-            settings={settings}
-            listens={hearing === 'ready' || hearing === 'needs-download'}
-            onStart={(picked) => {
-              onSettings(picked);
-              void wakeEars();
-              begin('intro');
-            }}
-            onClose={() => onPhase(undefined)}
-          />
-        )}
       </Inline>
     );
   }
@@ -222,34 +199,49 @@ export function RepeatAfterMe({
     </Button>
   );
 
+  const aboutVoice =
+    first && (hearing === 'ready' || hearing === 'needs-download') ? (
+      <Text role="bodySm" tone="secondary" style={styles.aboutVoice}>
+        {`🎤 ${voicePromise.beside}`}
+      </Text>
+    ) : null;
+
   if (phase.at === 'turn') {
     return (
-      <Inline gap="3" align="center" justify="center" style={styles.row}>
-        <ChildsTurn
-          key={phase.bit}
-          words={bits[phase.bit]!.say}
-          ms={echoTurnMs(bits[phase.bit]!, echoWait)}
-          listens={hearing === 'ready'}
-          onDeaf={() => setHearing('unavailable')}
-          onDone={(heard) => goOn(phase.bit, heard)}
-        />
-        {stop}
-      </Inline>
+      <>
+        <Inline gap="3" align="center" justify="center" style={styles.row}>
+          <ChildsTurn
+            key={phase.bit}
+            words={bits[phase.bit]!.say}
+            ms={echoTurnMs(bits[phase.bit]!, echoWait)}
+            listens={hearing === 'ready'}
+            onDeaf={() => setHearing('unavailable')}
+            onDone={(heard) => goOn(phase.bit, heard)}
+          />
+          {stop}
+        </Inline>
+        {aboutVoice}
+      </>
     );
   }
 
   return (
-    <Inline gap="3" align="center" justify="center" style={styles.row}>
-      <Reading
-        key={phase.at === 'intro' ? 'intro' : phase.bit}
-        words={phase.at === 'intro' ? intro : bits[phase.bit]!.say}
-        onRead={() =>
-          onPhase(phase.at === 'intro' ? { at: 'listen', bit: 0 } : { at: 'turn', bit: phase.bit })
-        }
-        onCut={() => onPhase(undefined)}
-      />
-      {stop}
-    </Inline>
+    <>
+      <Inline gap="3" align="center" justify="center" style={styles.row}>
+        <Reading
+          key={phase.at === 'intro' ? 'intro' : phase.bit}
+          words={phase.at === 'intro' ? intro : bits[phase.bit]!.say}
+          onRead={() =>
+            onPhase(
+              phase.at === 'intro' ? { at: 'listen', bit: 0 } : { at: 'turn', bit: phase.bit },
+            )
+          }
+          onCut={() => onPhase(undefined)}
+        />
+        {stop}
+      </Inline>
+      {aboutVoice}
+    </>
   );
 }
 
@@ -371,53 +363,9 @@ function ChildsTurn({
   );
 }
 
-type HowToRepeatValues = Pick<ReaderSettingsValues, 'echoSize' | 'echoWait' | 'echoAsked'>;
+type HowToRepeatValues = Pick<ReaderSettingsValues, 'echoSize' | 'echoWait'>;
 
-/** Asked before the first time, and from ⚙️ later: how much to read at a time, and how long to wait. */
-function HowToRepeat({
-  settings,
-  listens,
-  onStart,
-  onClose,
-}: {
-  readonly settings: HowToRepeatValues;
-  /** Whether the microphone will be used, so parents are told what it does. */
-  readonly listens: boolean;
-  readonly onStart: (picked: HowToRepeatValues) => void;
-  readonly onClose: () => void;
-}) {
-  const [picked, setPicked] = useState<HowToRepeatValues>({
-    echoSize: settings.echoSize,
-    echoWait: settings.echoWait,
-    echoAsked: true,
-  });
-  return (
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
-      <Dialog.Content placement="bottom">
-        <Stack gap="4">
-          <Inline justify="between" align="center" wrap="nowrap">
-            <Dialog.Title size="lg">How should we read?</Dialog.Title>
-            <ReadToMe size="small" text={question} label="Read the question to me" />
-          </Inline>
-          <RepeatAfterMeSettings
-            settings={picked}
-            onChange={(changes) => setPicked({ ...picked, ...changes })}
-          />
-          {listens ? (
-            <Text role="bodySm" tone="secondary">
-              {`🎤 ${voicePromise.beside}`}
-            </Text>
-          ) : null}
-          <Button tone="accent" size="lg" onPress={() => onStart(picked)}>
-            Let’s read!
-          </Button>
-        </Stack>
-      </Dialog.Content>
-    </Dialog.Root>
-  );
-}
-
-/** The two choices of "Repeat after me". Picking one answers the question a book would ask. */
+/** The two choices of "Repeat after me", for the grown-ups area. Books never ask. */
 export function RepeatAfterMeSettings({
   settings,
   onChange,
@@ -428,16 +376,16 @@ export function RepeatAfterMeSettings({
   return (
     <>
       <Choices
-        label="She reads"
+        label="How much we read at a time"
         options={echoSizes.map((value) => ({ value, text: sizeText[value] }))}
         value={settings.echoSize}
-        onChange={(echoSize) => onChange({ echoSize, echoAsked: true })}
+        onChange={(echoSize) => onChange({ echoSize })}
       />
       <Choices
         label="Time to answer"
         options={echoWaits.map((value) => ({ value, text: waitText[value] }))}
         value={settings.echoWait}
-        onChange={(echoWait) => onChange({ echoWait, echoAsked: true })}
+        onChange={(echoWait) => onChange({ echoWait })}
       />
     </>
   );
@@ -447,4 +395,5 @@ const styles = StyleSheet.create({
   /** One height for every phase, so the page above doesn't jump. */
   row: { minHeight: 68, paddingHorizontal: 16, paddingTop: 8 },
   turn: { width: 120 },
+  aboutVoice: { textAlign: 'center', paddingHorizontal: 16 },
 });

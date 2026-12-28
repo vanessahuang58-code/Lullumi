@@ -75,8 +75,8 @@ export class ReaderSettings extends Entity {
   /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
   readonly echoSize: EchoSize = 'few';
   readonly echoWait: EchoWait = 'normal';
-  /** Whether those two were asked already: they are asked once, then kept for every book. */
-  readonly echoAsked: boolean = false;
+  /** Whether the child was told what to do in "Repeat after me", which happens once. */
+  readonly echoExplained: boolean = false;
 
   static override key = 'ReaderSettings';
 
@@ -109,7 +109,7 @@ export class ReaderSettings extends Entity {
       }),
       ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
-      ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
+      ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
     };
   }
 }
@@ -144,7 +144,7 @@ export type ReaderSettingsValues = Pick<
   | 'readAloudAtBedtime'
   | 'echoSize'
   | 'echoWait'
-  | 'echoAsked'
+  | 'echoExplained'
 >;
 
 /** The child's part of the settings, which setup asks for. */
