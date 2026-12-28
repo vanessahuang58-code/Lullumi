@@ -1,5 +1,24 @@
 {
   "words": {
+    "f-f-free": "fəfəfɹˈiː",
+    "d-d-dear": "dədədˈɪɹ",
+    "c-c-cold": "kəkəkˈoʊld",
+    "b-b-brrr": "bəbəbˈɜːɹ",
+    "a-(a-)+achoo": "ɐɐɐtʃˈuː",
+    "stre-e-e-etch": "stɹˈɛːːtʃ",
+    "thith": "θˈɪθ",
+    "d-(d-)?duck": "dədədˈʌk",
+    "p-(p-)?pig": "pəpəpˈɪɡ",
+    "c-(c-)?cow": "kəkəkˈaʊ",
+    "g-(g-)?goose": "ɡəɡəɡˈuːs",
+    "w-(w-)*whoa": "wəwəwˈoʊ",
+    "t-t(-t)?": "tətətˈʌ",
+    "b-b(-b)*": "bəbəbˈʌ",
+    "a-a-a-choo": "ɐɐɐtʃˈuː",
+    "sun-flow-er": "sˈʌn flˈaʊ ˈɜː",
+    "cat-er-pil-lar": "kˈæt ˈɚ pˈɪl ˈɚ",
+    "wheel-bar-row": "wˈiːl bˈæɹ ˈoʊ",
+    "wheel-bar-oink": "wˈiːl bˈæɹ ˈɔɪŋk",
     "sutton-ton": "sˌuːtoʊntˈoʊn",
     "st": "sˈeɪnt",
     "pl": "plˈʌ",
@@ -659,6 +678,7 @@
     "he'e": "hˈeɪeɪ"
   },
   "by_grammar": {
+    "zzz": { "": "zˈɪz" },
     "live": {
       "": "lˈɪv",
       "JJ": "lˈaɪv"
@@ -772,6 +792,7 @@
     }
   },
   "by_phrase": {
+    "z.s .<zzz>": "zzzzz",
     "one <bow> from": "bˈoʊ",
     "(?:politest|one small|sorry|grandest|every|another|very best|soft,) <bow>(?! tie)": "bˈaʊ",
     "<bow> is (?:how|when) you": "bˈaʊ",
