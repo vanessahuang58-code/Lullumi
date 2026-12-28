@@ -5086,6 +5086,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/stretch-is-not-a-tree'),
   },
   {
+    id: 'passport-with-no-stamps',
+    title: 'The Passport With No Stamps',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'A brand-new passport is stuck in a drawer with a roll of tape, and all it wants is one stamp. Then {name} takes it on a trip, and the first border goes beep.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/passport-with-no-stamps'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',
