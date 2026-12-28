@@ -227,6 +227,9 @@ def say_short(text, speed, around):
     # Without a pause before it the first silence comes later, and its first word would be cut off.
     if first < last and heard[first][1] < start / SR - 0.12:
         return None
+    said_from, said_to = edges(sound[start:end])
+    if said_to - said_from < SR * max(0.3, 0.045 * len(''.join(plain(text)))):
+        return None
     return sound[start:end], [[word, time - start / SR] for word, time in heard[first:last]]
 
 
