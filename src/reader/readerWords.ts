@@ -61,6 +61,8 @@ export interface ReaderWords {
   readonly shelf: string;
   readonly readAloud: string;
   readonly goalStar: string;
+  /** For a star that comes in place of a present, once every present is won. */
+  readonly bookStar: string;
   readonly claw: ClawWords;
   readonly prize: PrizeWords;
   /** At bedtime, when a mystery prize was earned. */
@@ -124,6 +126,7 @@ const en: ReaderWords = {
   shelf: '📚 Back to the shelf',
   readAloud: 'Read this page out loud',
   goalStar: '⭐ You reached a goal, so you won a star!',
+  bookStar: '⭐ You have every present, so you won a star!',
   claw: {
     pickACapsule: '🕹️ Pick a capsule to see who is on your new sticker!',
     capsule: (number) => `Capsule ${number}`,
@@ -196,6 +199,7 @@ const es: ReaderWords = {
   shelf: '📚 Volver al librero',
   readAloud: 'Leer esta página en voz alta',
   goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
+  bookStar: '⭐ ¡Ya tienes todos los regalos, así que ganaste una estrella!',
   claw: {
     pickACapsule: '🕹️ ¡Elige una cápsula para ver quién sale en tu calcomanía!',
     capsule: (number) => `Cápsula ${number}`,
@@ -282,6 +286,7 @@ const zh: ReaderWords = {
   shelf: '📚 回到书架',
   readAloud: '大声读这一页',
   goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
+  bookStar: '⭐ 你已经有了所有的礼物，所以得到一颗星星！',
   claw: {
     pickACapsule: '🕹️ 选一个扭蛋，看看新贴纸上是谁！',
     capsule: (number) => `扭蛋${number}`,

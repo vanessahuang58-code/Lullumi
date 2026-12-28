@@ -532,9 +532,14 @@ function BookFlow({
                     )}
                   </>
                 ) : null}
-                {goals.news.some(({ gave }) => gave === 'star') ? (
+                {goals.news.some(({ goal, gave }) => goal !== 'books' && gave === 'star') ? (
                   <Text role="label" style={styles.center}>
                     {copy.goalStar}
+                  </Text>
+                ) : null}
+                {goals.news.some(({ goal }) => goal === 'books') ? (
+                  <Text role="label" style={styles.center}>
+                    {copy.bookStar}
                   </Text>
                 ) : null}
                 {/* One game at a time: a mystery prize takes the claw machine's turn. */}
