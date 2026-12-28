@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Come with me, {name}! We’re going to the beach. The sand meets the sea here.',
+  'Come with me, {name}! We’re going to the beach. The sand meets the sea here. A tall lighthouse blinks its light.',
   'Leander the lion lives on the sand. He hates wet paws. So he wears four yellow boots. Squeak!',
   'Wendolyn the dolphin lives in the sea. She hums songs for bedtime. She always gets one note wrong. Oops!',
   'They’re best friends. “If you need help,” they tell each other, “I’ll come!”',

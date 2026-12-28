@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is with Ptolemy the fox. “Will you come and eat with us, Hester?” asks Ptolemy. “Yes, please!” says Hester. She’s a bird with a long beak.',
+  '{name} is with Ptolemy the fox. “Will you come to supper with us, Hester?” asks Ptolemy. “Yes, please!” says Hester. She’s a bird with a long beak.',
   'Ptolemy throws his bowls up in the air, and he catches them. CRASH! They all break. “Oh well! I still have plates!”',
   'So he puts the soup on flat plates. “It’s flat,” says Hester. “Flat is fun!” he says.',
   'Slurp! Ptolemy licks up his soup. But Hester can’t get any with her long beak. “Aren’t you hungry?” he asks.',

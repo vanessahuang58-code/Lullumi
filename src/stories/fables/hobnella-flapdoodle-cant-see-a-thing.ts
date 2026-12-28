@@ -31,7 +31,7 @@ const step2: PageTexts = [
   'The next time, he takes her rocking chair! Creak, clonk! He leaves a button there too.',
   'Clonk! Clonk! He takes her lamp and her teapot. He leaves two more buttons.',
   '“Your room looks empty,” says {name}. “No, it doesn’t!” says Hobnella. She can’t see that her things are gone.',
-  'CLONK! BONK! He takes the rug AND the piano! His bag is so fat now. Puff, puff!',
+  'CLONK! BONK! He takes the rug AND the piano! He leaves two buttons. His bag is fat now. Puff!',
   'He takes the lettuce off her eyes. Now Hobnella can see! “You’re all better!” he says. “Pay me!”',
   'Hobnella looks all around her room. She looks very, very slowly. Something is wrong.',
   '“I’m NOT all better!” she says. “Before, I could see six things in here. Now I can’t see any!”',

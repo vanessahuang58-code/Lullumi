@@ -22,7 +22,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'King Orvil is a lion. He wants a picnic where big animals sit next to small ones. “SPLENDID!” He claps his paws. BOOM! They all run away!',
-  '{name} has a team to help him. Shivvy is a scared little hare. Clovis is a fluffy lamb. Their map shows where to sit. “Big or small, there’s room for all!”',
+  '{name} has a team to help the King. Shivvy is a scared little hare. Clovis is a fluffy lamb. Their map shows where to sit. “Big or small, there’s room for all!”',
   'First, they need big animals. Here’s Woolfric the wolf. He’s knitting. “No picnics,” he says. “And no lambs. Hmph!”',
   'Clovis is so scared that bits of fluff fall off him. {name} picks some up. “Look, Woolfric! You can knit with this. It’s so soft!”',
   'So the wolf sits next to the lamb! It worked! The King is so happy that he claps. “SPLENDID!” BOOM! They all run away again.',
