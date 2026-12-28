@@ -27,7 +27,8 @@ export function ReadToMe({
   /** Rests, such as while a microphone listens and would hear it. */
   readonly disabled?: boolean;
 }) {
-  useRecordings();
+  const words = spoken(text);
+  useRecordings(language === undefined || language === 'en' ? words : '');
   return (
     <Button
       tone="accent"
@@ -35,7 +36,7 @@ export function ReadToMe({
       style={[size === 'big' ? styles.big : styles.small, buttonGlow.bright]}
       accessibilityLabel={label}
       disabled={disabled}
-      onPress={() => say(spoken(text), { language })}
+      onPress={() => say(words, { language })}
     >
       <Text role="headingLg" style={size === 'small' && styles.smallIcon} accessible={false}>
         🔊

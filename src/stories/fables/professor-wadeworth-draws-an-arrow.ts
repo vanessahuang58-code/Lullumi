@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Minnow the water vole splashes in Mooncup Pond. “Just one more splash!”',
-  'Professor Wadeworth the heron draws a rule. “Stay in the shallow end!”',
-  'Two moons shine in the water. Minnow paddles after them. One more!',
-  'Minnow climbs on a spinning log and sings, “Hold on tight, breathe in slow!”',
-  '“Help!” calls Minnow. The Professor comes to the edge of the pond.',
-  'But she draws a picture instead. “Lesson time! Here is where you went wrong.”',
-  '“Hold on tight, breathe in slow… Please help first, Professor! Talk later!”',
-  '{name} points. “Professor, your legs are so long! And your board floats!”',
-  'The Professor wades out. Minnow rides the board back to shore. Safe!',
-  'The Professor starts a lesson, steps back… squelch! Stuck in the mud!',
-  'A bat yawns, “Should have tested the mud!” “Help first, please!”',
-  '{name} and Minnow pull hard. SHLOOP! Out pops the Professor.',
-  'The Professor writes a new rule: “1. Help. 2. Then talk.” Splash!',
+  '{name} is at the pond with Minnow. Minnow is a little animal who loves to swim. Splash! “Just one more splash!”',
+  'The Professor is a tall bird with long legs. She draws a rule on her board. “Stay where the water isn’t deep!”',
+  'But two moons shine on the water, and they’re so pretty. Minnow swims out to them. One more splash! One more!',
+  'Now Minnow is too far out, and so tired. Minnow holds on to a spinning log and sings, “Hold on tight, breathe in slow!”',
+  '“Help!” calls Minnow. The Professor walks to the side of the pond. She looks out at Minnow.',
+  'But she doesn’t help! She draws a picture. “Here’s what you did wrong,” she says. “You went too far!”',
+  'The log goes around and around. “Please help me first, Professor!” calls Minnow. “You can tell me what I did wrong later!”',
+  '{name} looks at the Professor. “You have long legs, so you can walk in the water! And your board can float!”',
+  '“Oh!” says the Professor. She walks out into the water. Minnow rides on the board, like a boat. Minnow is safe!',
+  '“Now for my lesson!” says the Professor. She steps back. SQUELCH! Now her feet are stuck in the mud!',
+  'A bat hangs in the tree. “You should have looked at the mud first,” he says. “Please help me first!” says the Professor. Oh! That’s what Minnow said!',
+  '{name} and Minnow put the board on the mud, so they won’t get stuck too. They pull and pull. SHLOOP! Out she pops!',
+  'Now the Professor has a new rule. “One: help. Two: then talk.” And Minnow does one more splash, where it isn’t deep!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

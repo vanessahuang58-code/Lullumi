@@ -6,7 +6,6 @@ import { storybook } from '@/theme/palette';
 
 import {
   cutPets,
-  cutPetSize,
   drawnPetFrames,
   drawnPetSheet,
   fitted,
@@ -14,9 +13,6 @@ import {
   paintedPets,
   patternSheet,
   patternTiles,
-  petMarkingSheets,
-  petThingFrame,
-  petThingSheets,
   wornSheet,
 } from './art';
 import { Crop } from './Crop';
@@ -27,15 +23,14 @@ import {
   type Kid,
   patternInk,
   patternTile,
-  petBodyThings,
-  petHeadThings,
-  petLayers,
   type PaintedPet,
   type CutPet,
-  type PetId,
 } from './options';
-import { markingInk } from './PetLayers';
+import { PaintedFriend, type PetLook } from './PetLayers';
 import { bagFor, pieceFor } from './pieces';
+import { alonePrizeArt } from './prizeArt';
+import { shopShoeArt } from './shopShoes';
+import { shopWornAlone } from './shopWorn';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -125,8 +120,45 @@ export function accessoryOption(accessory: Accessory, kid: Kid, skin: string): O
   };
 }
 
+/** An accessory by itself, large: its own picture when the way it is worn leaves some out. */
+export function AccessoryAlone({
+  accessory,
+  kid,
+  skin,
+  size,
+}: {
+  readonly accessory: Accessory;
+  readonly kid: Kid;
+  /** The colour of a hand holding it. */
+  readonly skin: string;
+  readonly size: Size;
+}) {
+  const own = alonePrizeArt[accessory.frame];
+  if (!own) return <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />;
+  return <Alone source={own} size={size} />;
+}
+
+/** A pair of shoes from the shop by itself, by its name in shopShoes.ts. */
+export function shoesOption(label: string, art: string): Option {
+  return { label, render: (size) => <Alone source={shopShoeArt[art]!.alone} size={size} /> };
+}
+
+/** A picture of the whole thing by itself, fitted into the cell. */
+function Alone({ source, size }: { readonly source: number; readonly size: Size }) {
+  return (
+    <View style={styles.middle}>
+      <Image
+        source={source}
+        style={{ width: size.w * 0.82, height: size.h * 0.8 }}
+        contentFit="contain"
+        accessible={false}
+      />
+    </View>
+  );
+}
+
 function AccessoryPicture({
-  accessory: { sheet, frame, back, apart },
+  accessory: { sheet, frame, back, apart, parts: front = [] },
   kid,
   skin,
   size: { w, h },
@@ -137,6 +169,8 @@ function AccessoryPicture({
   readonly skin: string;
   readonly size: Size;
 }) {
+  const alone = shopWornAlone[frame];
+  if (alone) return <Alone source={alone} size={{ w, h }} />;
   if (sheet === 'worn') {
     const { frame: box, names, inked } = fitted.worn;
     const i = names.indexOf(frame);
@@ -175,7 +209,9 @@ function AccessoryPicture({
   const parts =
     sheet === 'held'
       ? [bagFor(frame)]
-      : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
+      : [...(back === undefined || apart ? [] : [back]), frame, ...front].map((name) =>
+          pieceFor(name, kid),
+        );
   const shown = parts.flatMap((part) => part ?? []);
   const left = Math.min(...shown.map(({ box }) => box[0]));
   const top = Math.min(...shown.map(({ box }) => box[1]));
@@ -185,7 +221,7 @@ function AccessoryPicture({
   return (
     <View style={styles.middle}>
       <View style={{ width: across * s, height: down * s }}>
-        {shown.map(({ source, box, under = [] }) => (
+        {shown.map(({ source, box, under = [], turn = 0 }) => (
           <View
             key={source}
             style={{
@@ -196,6 +232,7 @@ function AccessoryPicture({
               // A hair less with another frame below, whose top edge would show.
               height: box[3] * s - Math.sign(under.length),
               overflow: 'hidden',
+              transform: [{ rotate: `${turn}deg` }],
             }}
           >
             <Image
@@ -235,16 +272,15 @@ export function drawnPetOption(label: string, frame: number): Option {
 }
 
 /** A friend painted in the final style, shown by its head and shoulders. */
-export function cutPetOption(label: string, pet: CutPet, outfit?: number): Option {
+export function cutPetOption(label: string, pet: CutPet): Option {
   return {
     label,
     render: ({ w, h }) => {
-      const s = w / (cutPetSize * 0.62);
-      const size = cutPetSize * s;
+      const size = w / 0.62;
       return (
         <View style={{ width: w, height: h, overflow: 'hidden' }}>
           <Image
-            source={outfit ?? cutPets[pet]}
+            source={cutPets[pet]}
             style={{
               position: 'absolute',
               width: size,
@@ -316,51 +352,11 @@ export function noneOption(label = 'None'): Option {
   };
 }
 
-/** A thing a friend can wear, fitted into the cell. */
-export function petThingOption(label: string, kind: 'head' | 'body'): Option {
-  const sheet = kind === 'head' ? petHeadThings : petBodyThings;
-  const index = sheet.indexOf(label);
-  const count = sheet.length;
+/** All of a friend as it would look with one more pick, to choose from. */
+export function friendOption(label: string, look: PetLook): Option {
   return {
     label,
-    render: ({ w, h }) => {
-      // Things sit in the middle of their 200-wide frame; show its middle 140.
-      const s = Math.min(w, h) / 140;
-      const f = petThingFrame.size * s;
-      const centreY = kind === 'head' ? 95 : 105;
-      return (
-        <View style={{ width: w, height: h }}>
-          <Crop
-            source={petThingSheets[kind]}
-            sheet={[f, f * count]}
-            from={[(f - w) / 2, index * f + centreY * s - h / 2]}
-            at={[0, 0]}
-            size={[w, h]}
-          />
-        </View>
-      );
-    },
-  };
-}
-
-/** A friend's marking, drawn on a patch of its fur in the picked colour. */
-export function markingOption(label: string, pet: PetId, marking: number, fur: string): Option {
-  const count = petLayers[pet].markings.length;
-  return {
-    label,
-    round: true,
-    render: ({ w, h }) => (
-      <View style={{ width: w, height: h, backgroundColor: fur }}>
-        <Crop
-          source={petMarkingSheets[pet]}
-          sheet={[w, h * count]}
-          from={[0, marking * h]}
-          at={[0, 0]}
-          size={[w, h]}
-          tint={markingInk(label, fur)}
-        />
-      </View>
-    ),
+    render: ({ w, h }) => <PaintedFriend look={look} size={Math.min(w, h) * 0.92} />,
   };
 }
 const styles = StyleSheet.create({

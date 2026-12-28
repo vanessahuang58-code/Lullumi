@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Pipwick the partridge sings loud. “Shh!” says {name}.',
-  'Ottoway the bear can’t sleep. “Forty-eleven sheep… hmph!”',
-  'SWISH goes the big net. Pipwick is caught!',
-  '“Sing me to sleep every night!” “Every single night?”',
-  '“Let me go! I’ll bring my friends to your net!”',
-  '“Trade your friends? No!” Peep-peep-peep! A friend is a friend you keep!',
-  'Pipwick droops low. “That was mean of me.”',
-  '{name} asks, “Why not just ask?” “Who sings for a grump?”',
-  '“Sorry. I won’t trade my friends. I’ll ask them.”',
-  'So the bear opens the net, and off flies Pipwick.',
-  'But back comes Pipwick, with friends who said yes!',
-  'They sing, and {name} hums. A friend is a friend you keep!',
-  'Big Ottoway yawns, and snores, at last. Snore…',
-  'Peep-peep-peep. A friend is a friend you keep. Goodnight, {name}.',
+  'Pipwick the bird sings a song to the sky. “Shh!” whispers {name}. “It’s late! Oh my!”',
+  'A bear’s in his cave, and he can’t get to sleep. His name’s Ottoway. He keeps on counting sheep.',
+  'He hears Pipwick singing. He gets a big net. SWISH! He has caught him! Now he’s so upset.',
+  '“You’ll sing me to sleep every night!” says the bear. “Every night?” says poor Pipwick. “But that isn’t fair!”',
+  '“Let me go, and I’ll bring all my friends after dark! You can catch THEM: the robins, the wrens and the lark!”',
+  '“You’d give me your friends? No!” Peep-peep-peep! A friend is a friend you keep!',
+  'Pipwick feels bad now. His head’s hanging low. “That was a mean thing to say. Now I know.”',
+  '“Why use a net?” asks {name}. “Why not just ask?” “Who sings for a grump?” says the bear. “That’s a hard task.”',
+  '“I’m sorry,” says Pipwick. “I won’t trade a friend. But I’ll ask them to sing, if this net can end.”',
+  'So the bear lifts the net up, and off Pipwick flies. The bear’s all alone, and he sits there and sighs.',
+  'But look! Pipwick’s back, and his friends are all here! “I asked, and they came!” Now they’re all singing near.',
+  'They sing a soft song, and {name} hums. Peep-peep-peep! A friend is a friend you keep!',
+  'The bear gives a yawn, and his eyes close at last. He’s snoring so softly. The night’s going past.',
+  'The birds go to sleep now. Peep-peep-peep. A friend is a friend you keep. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Roll call! Hands, Feet, Eyes, Mouth, and {name} the Noticer!',
-  'They save a pelican. Moodge the walrus just stirs her pot.',
-  '“Moodge did nothing!” squawks Captain Clarion. “She just eats!”',
-  '“No more groceries for Moodge!” Moodge says, “Mm. As you like.”',
-  'Day one. Everyone feels great. “See?” says Clarion.',
-  'Day two. Tummies grumble. Moodge’s big pot is empty.',
-  'ALARM! Seven ducklings drift toward the rocks! Go, Stew Crew!',
-  'But Octavia’s arms flop like noodles. She can’t hold on!',
-  'Bounder only boops. Peeper sees double. Clarion just squeaks.',
-  '{name} looks at the empty pot. “The stew gives us our GO!”',
-  'Everyone shares their snacks. Moodge makes stew, fast. Slurp!',
-  'Grab! Bounce! Spot! Shout! The ducklings are safe!',
-  '“No job too small… and tummies too!” shouts everyone, with {name}.',
+  'The Stew Crew saves animals by the sea! Octavia the octopus grabs. Bounder the kangaroo jumps. Peeper the chameleon looks. Captain Clarion the cockatoo shouts. And {name} sees things that others miss.',
+  'They save a bird who’s all tangled up. But Moodge the walrus stays in the kitchen. She just stirs her pot.',
+  '“We do all the work!” says Captain Clarion. “Moodge doesn’t do anything! She just sits there and eats!”',
+  '“So we won’t bring her any more food!” they say. “Mm. Okay,” says Moodge. She isn’t mad.',
+  'It’s day one. They all feel great! “See?” says Clarion. “We don’t need her!”',
+  'It’s day two. Rumble! Now they’re hungry. Moodge has no food, so she can’t make any stew.',
+  'Help! There are seven ducklings on a raft. It’s going to hit the rocks! Go, Stew Crew!',
+  'Octavia grabs on. She has eight arms, but they’re all so tired. They flop like noodles! She can’t hold on.',
+  'Bounder can’t jump. Peeper can’t see well. Clarion can’t shout. What’s wrong with them?',
+  '{name} sees the empty pot. “It’s the stew! It makes us strong! Moodge DID help us!” “Oh,” says Clarion.',
+  'They give Moodge all their snacks. She makes stew, very fast. Slurp! Now they feel strong again!',
+  'Grab! Jump! Look! Shout! They all do their jobs, and the ducks are safe!',
+  '“Moodge, you helped us all the time,” says Clarion. “We’re sorry.” Now she’s on the team too. Hooray, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

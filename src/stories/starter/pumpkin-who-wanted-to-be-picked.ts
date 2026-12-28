@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am a pumpkin. I am not round. I am lumpy and bumpy.',
-  'Every fall, people come and pick the round pumpkins. Every year.',
-  'Not me. When I feel sad, I count my bumps. Eleven.',
-  'Plan A: suck in my bumps. I hold my breath. Pop!',
-  'Plan B: push-ups. Pumpkins can’t do push-ups. I did one.',
-  'Plan C: sit next to Gourdon, the roundest pumpkin. Nope.',
-  'Saturday! The wagons come! I count my bumps, out loud.',
-  'A kid hears me counting. The kid stops. It is {name}.',
-  '{name} looks at my bumps for a long, long time.',
-  '“This one!” says {name}. “A nose bump! Eyebrow bumps!”',
-  '{name} paints a face around my bumps. The funniest face!',
-  'I count my bumps. Eleven good things. I got picked. Me!',
+  'Hi! I’m a pumpkin. I live on a farm. I’m not round like the other pumpkins. I have lots of bumps!',
+  'Every fall, people come to the farm to pick a pumpkin and take it home. They always pick the round ones.',
+  'Nobody ever picks me. When I feel sad, I count my bumps. I have eleven. Counting helps.',
+  'This year, I have a plan! Plan A: I hold my breath and pull my bumps in. Mmmmf! Pop! They come right back out.',
+  'Plan B: I do push-ups to get smooth and strong. But pumpkins don’t have arms! It took me a week to do one.',
+  'Plan C: I sit next to Gourdon. He’s the roundest pumpkin here. Maybe I will look round too! No. I just look bumpier.',
+  'Today is Saturday. Here come the people! I’m so nervous. So I count my bumps out loud. “One, two, three…”',
+  '“…nine, ten, eleven!” A kid hears me and stops. It’s {name}!',
+  '{name} sits down and looks at my bumps. {name} looks for a long, long time.',
+  '“I want this one!” says {name}. “Look! This bump is a nose. These two are eyebrows. It already has a face!” Me? You picked ME?',
+  '{name} takes me home and paints a face on my bumps. It’s the funniest face ever!',
+  'Now I sit by {name}’s front door. Everyone smiles at me. I have eleven bumps, and I love every one!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

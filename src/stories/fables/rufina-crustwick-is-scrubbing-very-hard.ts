@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Rufina the raven. She is very, very tidy.',
-  '“Grenville, you are so white! I want to be white.”',
-  '“I will wash in your lake.” “And leave your crusts?”',
-  'Scrub, scrub! Bubbles cover Rufina. “Look! I am white!”',
-  'Pop, pop, pop. Black again. Her tummy rumbles.',
-  'For one moment she is white. ACHOO! It blows away.',
-  'Grenville rolls in mud. “I’m a raven!” “You’re a muddy swan.”',
-  'The sun comes out. {name} says, “Rufina, your feathers have rainbows!”',
-  '“I don’t have rainbows,” says Grenville. “Only black can do that.”',
-  'At the bakery, a big pile of warm crusts is waiting.',
-  '“Washing didn’t change me,” says Rufina. “But I can scrub your knees.”',
-  'Rufina shines on her chimney. Grenville keeps one muddy knee. Friends!',
+  '{name} meets Rufina. She’s a raven, a large black bird. She lives at the bakery. She likes to be very clean.',
+  'Grenville is a swan. “You’re so white!” says Rufina. “I want to be white too!” “I like mud,” he says.',
+  '“I’ll wash in your lake until I’m white!” she says. “But the bakery has warm bread!” says Grenville.',
+  'Scrub, scrub, scrub! There are bubbles all over her. “Look! Now I’m white!” But it’s just the bubbles.',
+  'Pop, pop, pop! All the bubbles are gone. She’s black again. And her tummy rumbles. She’s hungry!',
+  'She puts it all over her. Now she’s white! But it tickles her nose. ACHOO! It all blows away.',
+  'Grenville rolls in the mud. “Look! Now I’m black, like you!” “No,” says Rufina. “You’re just a muddy swan.”',
+  'The sun comes out. “Rufina, look at your feathers!” says {name}. “They have rainbows in them!”',
+  'They shine blue, and green, and purple! “I don’t have rainbows,” says Grenville. “Only black can do that.”',
+  'They go back to the bakery. The baker saved lots of warm bread for Rufina!',
+  '“I washed and washed, but I’m still me,” says Rufina. “And I like me! Now I’ll wash your muddy knees.”',
+  'Rufina sits on top of the bakery, and she shines. Grenville keeps one muddy knee. See you tomorrow, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

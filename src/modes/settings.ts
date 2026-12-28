@@ -1,8 +1,9 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { ageOn, FamilyProfile, getFamilyProfile } from '@/family/profile';
 import { loadSaved, save } from '@/storage/device';
 
-import { nightHours } from './time';
+import { hoursRange, usualHours, usualHoursAt, type DayHours } from './time';
 
 /** Day or Night, as a grown-up set it: Auto follows the clock. */
 export type ModeChoice = 'auto' | 'day' | 'night';
@@ -18,10 +19,16 @@ export const nightInteractions: readonly NightInteraction[] = ['listen', 'little
 /** The fewest and most stories a grown-up can allow in one night. */
 export const storiesPerNightRange = { min: 1, max: 6 } as const;
 
+/** How many books a child can leave partway before finishing one; null for no limit. */
+export const unfinishedBooksChoices: readonly (number | null)[] = [1, 2, 3, null];
+
 /** The grown-up's Day and Night settings: set once, used everywhere. */
 export class ModeSettings extends Entity {
   readonly id = 'modes';
   readonly choice: ModeChoice = 'auto';
+  /** When Auto turns to Night, and back to Day. */
+  readonly nightFrom: number = usualHours.nightFrom;
+  readonly dayFrom: number = usualHours.dayFrom;
   readonly nightInteraction: NightInteraction = 'little';
   /** Night stories a child can finish before the stories go to sleep. */
   readonly storiesPerNight: number = 3;
@@ -36,16 +43,23 @@ export class ModeSettings extends Entity {
 
   /** By day the narrator reads each page as it opens; at night it always does. */
   readonly readByDay: boolean = true;
-  /** One book at a time: a child finishes the book they left before opening another. */
-  readonly finishFirst: boolean = true;
+  /** Books a child can leave partway before one must be finished to open another. */
+  readonly unfinishedBooks: number | null = 2;
 
   static override key = 'ModeSettings';
 
   /** Drops saved values this version of the app doesn't know. */
   static override process(input: Partial<ModeSettings>): Partial<ModeSettings> {
     const perNight = input.storiesPerNight;
+    const hour = (key: keyof DayHours) => {
+      const at = input[key];
+      const { min, max } = hoursRange[key];
+      return typeof at === 'number' && at >= min && at <= max ? { [key]: at } : undefined;
+    };
     return {
       id: 'modes',
+      ...hour('nightFrom'),
+      ...hour('dayFrom'),
       ...(modeChoices.includes(input.choice!) && { choice: input.choice }),
       ...(nightInteractions.includes(input.nightInteraction!) && {
         nightInteraction: input.nightInteraction,
@@ -58,7 +72,9 @@ export class ModeSettings extends Entity {
       ...(typeof input.warmLight === 'boolean' && { warmLight: input.warmLight }),
       ...(typeof input.askNightShift === 'boolean' && { askNightShift: input.askNightShift }),
       ...(typeof input.readByDay === 'boolean' && { readByDay: input.readByDay }),
-      ...(typeof input.finishFirst === 'boolean' && { finishFirst: input.finishFirst }),
+      ...(unfinishedBooksChoices.includes(input.unfinishedBooks!) && {
+        unfinishedBooks: input.unfinishedBooks,
+      }),
     };
   }
 }
@@ -66,6 +82,8 @@ export class ModeSettings extends Entity {
 export type ModeSettingsValues = Pick<
   ModeSettings,
   | 'choice'
+  | 'nightFrom'
+  | 'dayFrom'
   | 'nightInteraction'
   | 'storiesPerNight'
   | 'music'
@@ -73,13 +91,28 @@ export type ModeSettingsValues = Pick<
   | 'warmLight'
   | 'askNightShift'
   | 'readByDay'
-  | 'finishFirst'
+  | 'unfinishedBooks'
 >;
 
 const modesName = 'mode-settings';
 
+/** The hours for the child's age today, or the usual ones while no birthday is known. */
+async function hoursForChild(): Promise<DayHours> {
+  const { birthMonth, birthYear } = FamilyProfile.process(
+    (await getFamilyProfile()) as Partial<FamilyProfile>,
+  );
+  return birthMonth && birthYear
+    ? usualHoursAt(ageOn(new Date(), birthMonth, birthYear))
+    : usualHours;
+}
+
+/** The hours a grown-up never picked follow the child's age: fetch again when the birthday changes. */
 export const getModeSettings = new Endpoint(
-  async () => ({ id: 'modes', ...loadSaved<ModeSettingsValues>(modesName) }),
+  async () => ({
+    id: 'modes',
+    ...(await hoursForChild()),
+    ...loadSaved<Partial<ModeSettingsValues>>(modesName),
+  }),
   { schema: ModeSettings, name: 'getModeSettings' },
 );
 
@@ -88,7 +121,7 @@ export const saveModeSettings = new Endpoint(
   async (changes: Partial<ModeSettingsValues>) => {
     const values = { ...loadSaved<Partial<ModeSettingsValues>>(modesName), ...changes };
     save(modesName, values);
-    return { id: 'modes', ...values };
+    return { id: 'modes', ...(await hoursForChild()), ...values };
   },
   { schema: ModeSettings, name: 'saveModeSettings', sideEffect: true },
 );
@@ -119,8 +152,8 @@ const tonightKey = 'tonight';
  * Night mode's hours do, so a whole day counts as one night when a grown-up
  * keeps Night on.
  */
-export function nightOf(now: Date): string {
-  const evening = new Date(now.getTime() - nightHours.to * 60 * 60 * 1000);
+export function nightOf(now: Date, dayFrom: number = usualHours.dayFrom): string {
+  const evening = new Date(now.getTime() - dayFrom * 60 * 60 * 1000);
   return `${evening.getFullYear()}-${evening.getMonth() + 1}-${evening.getDate()}`;
 }
 

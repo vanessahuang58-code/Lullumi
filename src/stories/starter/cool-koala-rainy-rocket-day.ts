@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Koko the koala takes {name} to the Space Fair. Big yawn.',
-  'Then, plip, plop, it rains! Did Koko fuss? Not one bit.',
-  'Koko sings, “No worries, I’m cool as a cloud.”',
-  'Koko naps in the rocket line. Zzz. Now they’re last.',
-  'Clunk! The rocket ride breaks. “No worries, I’m cool as a cloud.”',
-  'Koko’s ice cream falls. Splat! “No worries, I’m cool as a cloud.”',
-  '{name} gets soggy and grumpy. “This day is the WORST!”',
-  'Koko says, “Breathe, then sing.” {name} sings, “Cool as a cloud!”',
-  'The rain stops. Out comes the sun, and a big rainbow!',
-  'The rocket is fixed. And now {name} and Koko are first in line!',
-  'Up, up goes the rainbow rocket ride. Whee!',
-  'At the top, they sing the song together. Then Koko falls asleep.',
+  'Koko the koala takes {name} to the Space Fair. It has games and a rocket ride! Koko yawns. He’s always a little sleepy.',
+  'Then, plip, plop, it rains! Is Koko mad? No. Not one bit.',
+  'Koko just smiles. He has a song for bad days. “No worries, I’m cool as a cloud.”',
+  'They wait in line for the rocket ride. But Koko falls asleep! Zzz. Everyone goes around them. Now they’re last.',
+  'Clunk! The rocket ride breaks. Is Koko mad? No. “No worries, I’m cool as a cloud.”',
+  'Koko gets an ice cream. Oh no! Splat! It falls on the grass. “No worries, I’m cool as a cloud.”',
+  'But {name} is wet and very grumpy. {name} stomps in a puddle. “This is the WORST day!”',
+  '“Take a big breath,” says Koko. “Now sing my song.” So {name} sings, “No worries, I’m cool as a cloud!” That feels better.',
+  'Then the rain stops. Out comes the sun. And look! There’s a big rainbow over the fair!',
+  'The rocket ride is fixed too! Everyone else went home in the rain. So now {name} and Koko are first in line!',
+  'Three, two, one! Up, up, up goes the rocket! Round and round. Whee!',
+  'At the top, they sing the song together. “We’re cool as a cloud!” Then Koko falls asleep. Zzz!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

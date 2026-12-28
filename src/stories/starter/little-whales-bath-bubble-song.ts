@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Little whale Wavey is too excited to sleep. Hic! Hiccups!',
-  '“Bloop, bloop, bubble up! Goodnight, goodnight!” Say it with Wavey!',
-  '“Goodnight, coral!” Wiggle your fingers like coral. Wiggle, wiggle.',
-  '“Goodnight, crabs!” Click your fingers. “We were ASLEEP,” say the crabs.',
-  '“Goodnight, seals.” Clap slowly, like flippers. Clap… clap… yawn.',
-  'FREEZE! Shh. A turtle is sleeping in the seagrass. Tiptoe-swim.',
-  'The songs get slower, and Wavey’s hiccups float away.',
-  'Up in the house by the bay, {name} hums the bubble song.',
-  'Wavey blows one last bubble, the biggest and slowest of all.',
-  'Up, up it floats, all the way to {name}’s window.',
-  'Pop! A tiny whisper: “Goodnight, {name}.” “Goodnight, Wavey.”',
-  'Bloop… bloop… bubble up… goodnight. Everyone is fast asleep.',
+  'This is Wavey, a little whale in the sea. It’s bedtime. But Wavey is too excited to sleep! Wavey has the hiccups. Hic!',
+  'So Wavey sings a bubble song. It helps Wavey get sleepy. Sing it too! “Bloop, bloop, bubble up! Goodnight, goodnight!”',
+  'First, Wavey says goodnight to the coral. Coral lives in the sea, and it waves in the water. Wiggle your fingers like coral!',
+  'Next, Wavey says goodnight to the crabs. Click your fingers like a crab! “We were ASLEEP,” say the crabs. Oops!',
+  'Now Wavey sings slower. “Goodnight, seals.” Clap slowly, like a seal. Clap… clap… The seals yawn.',
+  'Shh! Stop! Don’t move. A turtle is asleep in the sea grass. Let’s swim past it very, very quietly.',
+  'Each song is slower than the last one. Now Wavey feels calm. And look! The hiccups are all gone!',
+  '{name} lives in a house by the sea. {name} is getting ready for bed, and sings the bubble song too.',
+  'Wavey hears {name} singing! So Wavey blows one last bubble for {name}. It’s the biggest one of all.',
+  'Up, up, up it goes. It floats out of the sea, and all the way to {name}’s window.',
+  'Pop! The bubble has a whisper inside. “Goodnight, {name}.” “Goodnight, Wavey,” says {name}.',
+  'Wavey snuggles up to Mama Whale. {name} snuggles up in bed. Bloop… bloop… bubble up… goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Guatemala, people make kites as big as houses!',
-  'The kites are made of bright paper glued on wood.',
-  'Ana makes her own little kite to fly.',
-  'Up it goes… then flop! It falls down.',
-  'She tries again. Flop! It spins and falls.',
-  'The wind is strong, and everyone is flying kites.',
-  '“My kite won’t fly,” says Ana sadly.',
-  '{name} sees the big kites have long tails. Ana’s has none!',
-  'They make a long paper tail. Up goes the kite!',
-  'It flies high and steady over the hill.',
-  '“Hello, Grandpa,” Ana whispers to the sky.',
-  'Lumi is covered in paper scraps, like a kite!',
+  '{name} and Lumi visit Ana in Guatemala. On this day, people make kites as big as houses! They fly kites to remember people who have died.',
+  'The kites are made of wood and lots of bright paper. Ana’s family is making a big one with a sun on it.',
+  'Ana makes a little kite too. She misses her grandpa. “My kite will go up in the sky and say hello to him,” she says.',
+  'Ana runs with her kite. Up it goes! Then flop! It falls down.',
+  'She tries again. It spins round and round. Flop! It falls down again.',
+  'The wind is blowing. All the other kites are up in the sky!',
+  '“My kite won’t fly,” says Ana. “Grandpa won’t get my hello.” She is sad.',
+  '{name} looks up at the other kites. They all have long tails. But Ana’s kite has no tail!',
+  '“A tail keeps it from spinning!” says {name}. They make a long tail out of paper. Ana runs. Up goes the kite!',
+  'It doesn’t spin now. It flies high up over the hill.',
+  '“Hello, Grandpa,” whispers Ana. She feels warm inside.',
+  'Then the wind blows bits of paper all over Lumi. Now Lumi looks like a kite too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,7 +42,7 @@ const step3: PageTexts = [
   'The wind is strong, and the sky is full of colorful kites. Only Ana’s is on the ground.',
   '“My kite won’t fly,” says Ana sadly. “Grandpa won’t get my hello.”',
   'Then {name} notices something small. The flying kites all have long, wiggly tails. Ana’s little kite has no tail at all!',
-  'They tie paper scraps from the giant kite into a long tail. Ana runs once more, and up goes the kite, steady and straight!',
+  'A tail keeps a kite from spinning! They tie paper scraps from the giant kite into a long tail. Ana runs once more, and up goes the kite!',
   'The little kite flies high over the hill, its tail dancing in the wind, right next to all the others.',
   '“Hello, Grandpa,” Ana whispers to the sky, smiling. Remembering makes her feel warm inside.',
   'Then a gust blows the leftover paper scraps everywhere. Lumi is covered from ears to tail, like a little fox-shaped kite!',

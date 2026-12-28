@@ -228,7 +228,7 @@
   },
   "purse": {
     "of": "Little purse",
-    "hues": [250, 340],
+    "hues": [215, 350],
     "colors": {
       "Pink": "#F58FBE",
       "Mint": "#8FD8B8",
@@ -289,6 +289,24 @@
     "colors": {
       "Cherry": "#C9343F",
       "Galaxy": "galaxy"
+    }
+  },
+  "boba": {
+    "held": true,
+    "hues": [318, 28],
+    "colors": {
+      "Taro": "#B79AD9",
+      "Matcha": "#A3C278",
+      "Brown sugar": "#C99B6C",
+      "Galaxy": "galaxy"
+    }
+  },
+  "juiceBox": {
+    "held": true,
+    "hues": [8, 56],
+    "colors": {
+      "Apple": "#D94B4B",
+      "Blueberry": "#6C7FD8"
     }
   }
 }

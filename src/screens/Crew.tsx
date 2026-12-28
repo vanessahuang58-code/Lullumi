@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { CompanionsBox } from '@/crew/CompanionsBox';
 import { FriendArt, HaloMat } from '@/crew/FriendArt';
 import {
   crewPlaces,
@@ -51,6 +52,8 @@ export function Crew() {
           </Inline>
         </Glass>
 
+        <CompanionsBox />
+
         <View style={styles.poster}>
           <GlowHeading level="1" size="xl" style={[styles.light, styles.center]}>
             Meet our companions!
@@ -95,8 +98,7 @@ export function Crew() {
         ) : null}
         <Glass>
           <Text role="caption" style={styles.center}>
-            Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
-            Service, Eosin-Y, Adam Cuerden, Hü, and Benchill and Shizhao (CC BY 3.0).
+            Eagle and owl sounds: US National Park Service, from Wikimedia Commons.
           </Text>
         </Glass>
       </Stack>

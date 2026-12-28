@@ -1,9 +1,11 @@
-import { useController } from '@data-client/react';
+import { useController, useSuspense } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useSignedIn } from '@/account/useSignedIn';
+import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { brand } from '@/theme/palette';
 
 import { saveModeSettings } from './settings';
@@ -39,16 +41,34 @@ export function MusicButton() {
 /**
  * Opens Settings, which starts with a question for grown-ups. Only for a
  * family with an account, to keep a visitor's first look simple: they find
- * Settings at the foot of the front page.
+ * Settings at the foot of the front page. A dot asks for a look when the story
+ * maker has left notes that need one.
  */
 export function SettingsButton() {
   if (!useSignedIn()) return null;
   return (
+    <Suspense fallback={<Gear />}>
+      <GearWithAlert />
+    </Suspense>
+  );
+}
+
+function GearWithAlert() {
+  return <Gear alert={needsGrownUp(useSuspense(getSafetyLog))} />;
+}
+
+function Gear({ alert = false }: { readonly alert?: boolean }) {
+  return (
     <Link href="/grown-ups" asChild>
-      <Pressable accessibilityRole="link" accessibilityLabel="Settings" style={styles.button}>
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={alert ? 'Settings: new notes to read' : 'Settings'}
+        style={styles.button}
+      >
         <Text style={styles.gear} accessible={false}>
           {gear}
         </Text>
+        {alert && <View style={styles.alert} />}
       </Pressable>
     </Link>
   );
@@ -79,6 +99,16 @@ const styles = StyleSheet.create({
   },
   note: { color: brand.moonlight, fontSize: 27, lineHeight: 32 },
   gear: { color: brand.moonlight, fontSize: 25, lineHeight: 32 },
+  alert: {
+    position: 'absolute',
+    top: -1,
+    right: -1,
+    width: 13,
+    height: 13,
+    borderRadius: 7,
+    backgroundColor: brand.moonlight,
+    boxShadow: `0 0 0 2px ${brand.violet}, 0 0 8px ${brand.silverGlow}`,
+  },
   slash: {
     position: 'absolute',
     width: 34,

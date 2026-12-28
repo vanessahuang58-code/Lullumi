@@ -2,8 +2,14 @@ import { a11yState, Button, Dialog, Inline, Stack, Text, useTheme } from '@react
 import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
-import { isNewWord, noteFor, soundParts, tokens } from '@/reading/words';
+import { isNewWord, noteFor, partInWord, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
+
+/** On the web only; the iPhone app's pages don't follow the words yet. */
+function bringIntoView(word: unknown) {
+  if (typeof HTMLElement === 'undefined' || !(word instanceof HTMLElement)) return;
+  word.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+}
 
 /**
  * A page's words, big enough to read together. With word help on, each word
@@ -18,6 +24,7 @@ export function PageWords({
   saved,
   glowing,
   turn = false,
+  follow = false,
   secondary = false,
 }: {
   readonly text: string;
@@ -29,6 +36,8 @@ export function PageWords({
   /** One flag per word, true for the words heard so far. */
   readonly glowing?: readonly boolean[] | undefined;
   readonly turn?: boolean;
+  /** Scrolls the page so the glowing words can be seen, as on a laptop where the picture fills it. */
+  readonly follow?: boolean;
   /** For the line an answer added: read softer, in italics. */
   readonly secondary?: boolean;
 }) {
@@ -57,6 +66,8 @@ export function PageWords({
           <Words key={at}>
             {space}
             <Words
+              // The first glowing word gets the ref, so each new glow scrolls once.
+              ref={follow && lit && glowing[at - 1] !== true ? bringIntoView : undefined}
               style={style}
               {...(press && {
                 accessibilityRole: 'button' as const,
@@ -125,7 +136,7 @@ export function WordCard({
               tone="accent"
               variant="soft"
               size="lg"
-              onPress={() => say(parts.join(', '), { slow: true })}
+              onPress={() => say(spoken, { slow: true })}
             >
               🐢 Say it slowly
             </Button>
@@ -174,7 +185,7 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
       variant="outline"
       size="lg"
       accessibilityLabel={`Hear ${part}`}
-      onPress={() => say(part, { slow: true })}
+      onPress={() => say(part, { slow: true, recorded: partInWord(parts, at) })}
     >
       {part}
     </Button>

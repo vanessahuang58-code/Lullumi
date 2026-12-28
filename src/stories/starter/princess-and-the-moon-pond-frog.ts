@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Princess Marigold, {name} and Lumi play with a glowing star-ball.',
-  'Plop! The ball falls into the deep moon pond. Marigold cries.',
-  'A little frog pops up. “I’ll get it, if you promise to be my friend.”',
-  '“I promise!” says Marigold. But when she gets the ball, she runs away.',
-  'At supper time, there’s a knock at the door. It’s the frog!',
-  'The King says, “A promise is a promise.” Marigold frowns.',
-  '{name} whispers, “How would you feel if a friend forgot you?”',
-  'So Marigold shares her supper. The frog catches peas in the air!',
-  'Then they all play hopping games. Ribbit! Marigold laughs and laughs.',
-  'At bedtime, Marigold says, “I’m sorry I ran away. You’re my friend.”',
-  'Sparkle! The frog turns into a prince! “A kept promise broke my spell!”',
-  'Now they play by the moon pond every day. Goodnight!',
+  'Princess Marigold, {name} and Lumi play catch by a pond. Their ball is made of starlight, so it glows!',
+  'Oops! The ball bounces too high. Plop! It falls into the deep pond. Marigold starts to cry.',
+  'A little frog pops up. “I can get your ball,” he says. “But you have to promise to be my friend and share your dinner with me.”',
+  '“I promise!” says Marigold. So the frog dives down and gets the ball. But Marigold takes it and runs away! She forgets all about her promise.',
+  'That night, they are eating dinner in the castle. Knock, knock! Who is at the door? It’s the frog! “Princess, you promised!”',
+  'The King says, “A promise is a promise. You have to do what you said.” But Marigold makes a face. “He’s all wet!”',
+  '{name} whispers, “How would you feel if a friend forgot about you?” Marigold thinks. She would feel sad.',
+  'So Marigold lets the frog sit at the table and shares her dinner. He is funny! He catches peas in the air with his long tongue!',
+  'After dinner, the frog shows them how to hop like frogs. Ribbit! Marigold laughs and laughs.',
+  'At bedtime, Marigold says to the frog, “I’m sorry I ran away. You really are my friend.”',
+  'Sparkle! The frog turns into a prince! “A magic spell made me a frog,” he says. “You kept your promise, and that broke the spell!”',
+  'Now they all play by the pond every day. And Marigold always keeps her promises. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Princess Marigold, {name} and Lumi the fox play catch by the moon pond with a glowing star-ball.',
+  'Princess Marigold, {name} and Lumi the fox play catch by the moon pond with a glowing star-ball. The ball is made of starlight.',
   'Oops! The ball bounces too high, and plop! It sinks into the deep moon pond. Marigold starts to cry.',
   'A little green frog pops up. “I can fetch your ball, if you promise to be my friend and share your supper.”',
-  '“I promise!” says Marigold quickly. The frog dives and brings it back. But Marigold grabs it and runs off.',
+  '“I promise!” says Marigold quickly. The frog dives and brings it back. But Marigold grabs it and runs off. She forgets all about her promise.',
   'That night, at supper, there’s a knock at the castle door. Knock, knock! “Princess, you promised!” It’s the frog.',
-  'The King says, “A promise is a promise.” But Marigold frowns. “He’s wet and slimy!”',
-  '{name} whispers, “How would you feel if a friend forgot all about you?” Marigold thinks about that.',
+  'The King says, “A promise is a promise. You have to do what you said.” But Marigold frowns. “He’s wet and slimy!”',
+  '{name} whispers, “How would you feel if a friend forgot all about you?” Marigold thinks about that. She would feel very sad.',
   'So she lets the frog sit at the table and shares her supper. He catches peas in the air with his long tongue!',
   'After supper, the frog teaches everyone to hop and sing croaky songs. Ribbit! Marigold laughs until her crown falls off.',
   'At bedtime, Marigold reads the frog a story. “I’m sorry I ran away,” she says. “You really are my friend.”',
-  'Sparkle! The frog turns into a prince! “I was under a spell,” he says. “A kept promise broke it!”',
+  'Sparkle! The frog turns into a prince! “I was under a spell,” he says. “You kept your promise, and that broke it!”',
   'Now they play by the moon pond every day, and Marigold always keeps her promises. Goodnight!',
 ];
 

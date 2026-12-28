@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In the Philippines, star lanterns glow for Christmas!',
-  'Paolo and Lolo make one with sticks and paper.',
-  '“Let’s make it a little bigger!” says Paolo.',
-  'Bigger! Now it’s taller than Paolo!',
-  'Bigger! Now it touches the ceiling!',
-  'They carry it to the door. Stuck!',
-  '“Our star can’t shine for anyone!” says Paolo.',
-  '{name} sees the strings tying each point.',
-  'Untie the points! Carry them! Tie them again!',
-  'The big star shines in the mango tree!',
-  '“Maligayang Pasko!” Merry Christmas!',
-  '“Next year, a small one,” says Paolo. “Maybe.”',
+  '{name} and Lumi are in the Philippines. It is almost Christmas! Every window has a lantern that looks like a star.',
+  'Paolo and his grandpa, Lolo, are making a star lantern. They use long sticks and bright paper. They tie on each point of the star with string.',
+  '“Let’s make it a little bigger!” says Paolo. So they get longer sticks.',
+  '“Let’s make it a little bigger!” he says again. Now the star is taller than Paolo!',
+  '“Bigger!” says Paolo. Now the star is so big that it touches the ceiling!',
+  'They want to hang it outside. But the star is too big to go out the door! It’s stuck!',
+  '“Nobody will see our star if it’s stuck in here!” says Paolo sadly.',
+  '{name} looks closely at the star. Each point is tied on with string. And you can untie string!',
+  'So they untie the five points and carry them out one by one. Outside, they tie the star back together!',
+  'They hang the big star in a tree. It shines so bright that the whole street can see it!',
+  '“Maligayang Pasko!” everyone says. That means “Merry Christmas!”',
+  '“Next year, let’s make a small one,” says Lolo. Paolo smiles. “Okay. Maybe just a little bigger than small!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

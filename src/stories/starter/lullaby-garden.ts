@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The flowers sing lullabies every night.',
-  'But tonight the garden is too quiet.',
-  'The wind blew their song notes away.',
-  '{name} finds a note in the brook.',
-  'A note hides in the owl’s tree.',
-  'A note sings with the crickets.',
-  'The song still has a gap in it.',
-  '{name} hums the missing note. Hmmm.',
-  'The flowers sing the whole lullaby.',
-  'The owl, crickets and brook sleep.',
-  'Lumi and Dream curl up, sleepy.',
-  'The song hums {name} to sleep. Goodnight.',
+  'There is a garden where the flowers sing. They sing a sleepy song every night.',
+  'But tonight it’s quiet. The flowers aren’t singing.',
+  '“The wind blew our song away,” say the flowers. The notes from the song are all over the garden! {name}, Lumi and Dream go to find them.',
+  '{name} finds a glowing note in the water. It goes gurgle, gurgle.',
+  'Lumi finds a note in the owl’s tree. It goes hoo, hoo.',
+  'Dream finds a note in the grass. It goes chirp, chirp.',
+  'The flowers try to sing. But one note is still missing.',
+  '{name} listens, and then hums very softly. Hmmm. That’s the missing note!',
+  'Now the flowers can sing the whole lullaby.',
+  'The owl goes to sleep. The crickets go to sleep.',
+  'Lumi and Dream curl up. They are so sleepy.',
+  'The song floats to {name}’s window. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

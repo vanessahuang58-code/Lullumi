@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import { startingLook } from '@/avatar/look';
 import { accessories, freeHairColors, hairColors, kidLayers, kids } from '@/avatar/options';
 import { bagFor, pieceFor } from '@/avatar/pieces';
-import { prizeHair, prizeThemes } from '@/avatar/prizeItems';
+import { prizeHair, prizeOutfits, prizeThemes } from '@/avatar/prizeItems';
 import { library } from '@/stories/library';
 
 import {
@@ -11,10 +11,13 @@ import {
   booksPerPrize,
   boxCount,
   fillBoxes,
+  nextToOpen,
   ownAccessories,
   ownHairColors,
+  ownOutfits,
   Prizes,
   prizeKey,
+  prizesLeft,
   wearPrize,
 } from './prizes';
 import { themedBooks, themeOf } from './themes';
@@ -67,7 +70,7 @@ describe('the mystery boxes', () => {
     const bald = { ...girl, hairStyle: kidLayers.girl.hair.indexOf('Bald') };
     const won: string[] = [];
     for (let boxes; (boxes = fillBoxes('books', { themes: prizeThemes, won }, bald))[0];) {
-      expect(boxes.every((prize) => prize.kind === 'accessory')).toBe(true);
+      expect(boxes.some((prize) => prize.kind === 'hair')).toBe(false);
       won.push(prizeKey(boxes[0]));
     }
   });
@@ -90,6 +93,15 @@ describe('prizes', () => {
     }
   });
 
+  it('stop offering boxes once a child has won everything', () => {
+    const all = { ...none, themes: prizeThemes };
+    const won = prizesLeft('books', all, girl).map(prizeKey);
+    const waiting = ['books', 'sea'] as const;
+    expect(nextToOpen({ ...all, waiting, won: won.slice(1) }, girl)).toBe('books');
+    expect(nextToOpen({ ...all, waiting, won }, girl)).toBeUndefined();
+    expect(nextToOpen(all, girl)).toBeUndefined();
+  });
+
   it('show in the builder only once won', () => {
     const hat = accessories.findIndex((a) => a.name === 'Witch hat');
     expect(ownAccessories('girl', [])).not.toContain(hat);
@@ -106,6 +118,24 @@ describe('prizes', () => {
     expect(wearPrize(wearing, hat)).toBe(wearing);
     const { name } = prizeHair[0]!;
     expect(wearPrize(girl, { kind: 'hair', name }).hairColor).toBe(freeHairColors);
+  });
+
+  it('can be a whole outfit, for the kid it was painted for', () => {
+    const marked = kids.flatMap((kid) =>
+      kidLayers[kid].outfits.flatMap(({ from, name }) => (from === 'prize' ? [name] : [])),
+    );
+    expect(new Set(prizeOutfits.map(({ name }) => name))).toEqual(new Set(marked));
+
+    const gown = { kind: 'outfit', name: 'Ocean gown' } as const;
+    const index = kidLayers.girl.outfits.findIndex(({ name }) => name === gown.name);
+    expect(ownOutfits('girl', [])).not.toContain(index);
+    expect(ownOutfits('girl', [prizeKey(gown)])[0]).toBe(index);
+    expect(wearPrize(girl, gown).outfit).toBe(index);
+
+    const offered = (kid: 'girl' | 'boy') =>
+      prizesLeft('sea', none, startingLook(kid)).map(({ name }) => name);
+    expect(offered('girl')).toContain(gown.name);
+    expect(offered('boy')).not.toContain(gown.name);
   });
 
   it('keep only what makes sense from the device', () => {

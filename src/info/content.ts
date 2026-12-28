@@ -1,3 +1,5 @@
+import type { Mood } from '@/stories/catalog';
+
 /** The words on the pages about Lullumi. First drafts: change them here. */
 
 /** The first things a new parent asks: these are on the front page too. */
@@ -5,7 +7,7 @@ export const firstQuestions = [
   {
     question: 'Who is Lullumi for?',
     answer:
-      'Children ages 2 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
+      'Children ages 3 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
   },
   {
     question: 'What does it cost?',
@@ -16,6 +18,9 @@ export const firstQuestions = [
     answer: 'Any phone, tablet or computer with a web browser.',
   },
 ] as const;
+
+/** Where parents write to us. */
+export const supportEmail = 'support@lullumi.app';
 
 /** Every question on the Contact page. */
 export const questions = [
@@ -49,7 +54,7 @@ export const questions = [
 /** The first words on the front page. */
 export const welcome = {
   headline: 'Stories where your child is the hero',
-  line: 'Calm, read-along adventures for ages 2 to 8, for bedtime and for big afternoons.',
+  line: 'Calm, read-along adventures for ages 3 to 8, for bedtime and for big afternoons.',
 } as const;
 
 /** The front page's three steps of how a story works. */
@@ -126,21 +131,33 @@ export const world = {
   bedtime: {
     title: 'The galaxy at night',
     text: 'Quiet stars, soft light and gentle stories that end with goodnight.',
-    picture: 'A soft violet galaxy full of glowing stars.',
+    picture:
+      'A girl and a wolf pup in glass helmets float through a violet galaxy, reaching for a star.',
   },
   daytime: {
     title: 'The castle in the clouds',
     text: 'Morning comes, the castle wakes up, and big adventures begin.',
-    picture: 'A castle above pink and gold clouds in the morning.',
+    picture:
+      'A boy climbs a beanstalk above the clouds and Lumi the fox leaps toward him, with a castle and a rainbow behind them.',
   },
 } as const;
 
 /**
  * Books whose pictures show the hero a visitor makes, in the front page's order.
- * The first has its own page to make the hero on.
+ * The first has its own page to make the hero on. The boldest looks come next, each unlike
+ * the one before it.
  */
 export const starringBooks: readonly string[] = [
   'sock-monster-who-wanted-a-pair',
+  'hush-goes-the-wheat',
+  'mermaid-who-lost-her-voice',
+  'easter-egg-mystery',
+  'why-do-we-sleep',
+  'robot-who-couldnt-follow-instructions',
+  'great-jelly-wobble',
+  'haunted-house-pumpkin-street',
+  'moonmoths-lost-lullaby',
+  'captain-whiskers',
   'great-galaxy-bubble',
   'dinosaur-who-ate-the-homework',
   'collected-clouds',
@@ -153,14 +170,34 @@ export const starringBooks: readonly string[] = [
   'journey-of-a-raindrop',
 ];
 
-/** Books that show what Lullumi's stories are like, by their ids in the library. */
-export const exampleBooks: readonly string[] = [
-  'night-the-stars-fell-down',
-  'collected-clouds',
-  'forest-that-forgot-to-glow',
-  'moon-who-lost-her-slippers',
-  'secret-tunnel-under-the-garden',
-  'dinosaur-who-ate-the-homework',
-  'haunted-house-pumpkin-street',
-  'cloud-that-followed-lumi',
-];
+/** Each half of our world's shelf, in order: painted books that look different from their neighbors. */
+export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
+  bedtime: [
+    'forest-that-forgot-to-glow',
+    'night-the-stars-fell-down',
+    'moon-who-lost-her-slippers',
+    'cloud-that-followed-lumi',
+    'mermaid-who-lost-her-voice',
+    'ten-moons-sleeping',
+    'rapunzel-and-the-comet-tower',
+    'hazel-hears-a-tiny-something',
+    'moon-garden-tea-party',
+    'does-a-penguin-wear-pajamas',
+    'somebody-took-the-moons-spoon',
+    'slowest-boat-in-the-world',
+  ],
+  daytime: [
+    'haunted-house-pumpkin-street',
+    'dinosaur-who-ate-the-homework',
+    'collected-clouds',
+    'secret-tunnel-under-the-garden',
+    'jack-and-the-starstalk',
+    'rocket-that-forgot-how-to-land',
+    'kite-that-pulled-us-across-the-sea',
+    'quiet-fox-knows-where-the-acorn-is',
+    'who-else-fits-in-the-teacup-boat',
+    'hats-on-a-hippo',
+    'camel-and-the-moving-oasis',
+    'secret-garden-kingdom',
+  ],
+};

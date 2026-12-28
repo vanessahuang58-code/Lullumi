@@ -19,17 +19,17 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Hello. I am Bernadette, a banana. Perfectly yellow. You’re welcome.',
-  'I live in {name}’s fruit bowl. I am scared of spots.',
-  'Then I looked in a shiny spoon. A brown spot. AAAH!',
-  'In the fridge, it was cold and dark. I’d stay yellow forever!',
-  'Bad idea. In the fridge, bananas turn brown faster. Look!',
-  '{name} opened the fridge for milk. “Don’t look at me!”',
-  '{name} said, “Let’s take a big banana breath. In… and out.”',
-  '“Brown spots are sugar spots,” said {name}. “They mean sweet.”',
-  '“Bakers love spotty bananas most,” said {name}. Me? Loved?',
-  '{name} made banana bread. I sat on top. Basically, a cake!',
-  'At Gran’s party, everyone cheered for the cake. And for me.',
-  'Now I count my spots in the spoon. Forty-seven! Come on, forty-eight.',
+  'I live in {name}’s fruit bowl. I am scared of one thing. Brown spots! I don’t want any on me.',
+  'Then I looked at myself in a shiny spoon. I saw a brown spot. It was on ME. AAAH!',
+  'In the fridge, it was cold and dark. “No more spots can find me here,” I said. “I will stay yellow forever!”',
+  'That was a bad idea. The cold makes a banana’s skin turn brown faster. Soon I was brown all over!',
+  '{name} opened the fridge to get some milk, and there I was. “Don’t look at me!” I cried.',
+  'I was so upset. {name} said, “Let’s take a big banana breath. Breathe in… and breathe out.” That helped.',
+  '“Brown spots are sugar spots,” said {name}. “They mean a banana is getting sweet.”',
+  '“Bakers love spotty bananas the most,” said {name}. “They make the best banana bread.” Me? Loved?',
+  '{name} made banana bread with some other bananas. I got to sit on the very top, like a cake decoration!',
+  'We took it to Gran’s party. Everyone cheered for the banana bread. And they cheered for me!',
+  'Now I like my spots. I count them in the spoon every day. Forty-seven! I can’t wait for forty-eight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

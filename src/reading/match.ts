@@ -68,7 +68,7 @@ function sameWord(expected: string, said: string): boolean {
 }
 
 /** How many letters must change, be added or be removed to turn one word into the other. */
-function editDistance(a: string, b: string): number {
+export function editDistance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const next = [i];

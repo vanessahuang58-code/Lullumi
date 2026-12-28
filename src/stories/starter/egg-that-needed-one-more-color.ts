@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Ukraine, in spring, families make beautiful painted eggs.',
-  'They draw with wax, then dip the egg in colors.',
-  'Oksana makes an egg with Babusia, her grandma.',
-  'Dip in yellow! Then orange! Her egg needs more colors!',
-  'Dip in red! Then one more color… the egg gets darker!',
-  'Now the egg is all black. Oh no!',
-  '“I ruined it,” says Oksana sadly.',
-  '{name} sees the wax lines are still shiny on the egg.',
-  'Babusia warms the egg and wipes the wax away. Wow!',
-  'Yellow, orange, red and black stars and flowers appear!',
-  'Oksana’s egg is the most beautiful of all.',
-  'Lumi’s paws are yellow from a little puddle of dye!',
+  '{name} and Lumi visit Oksana in Ukraine. It’s spring, and families here paint pretty eggs.',
+  'First you draw on the egg with wax. Then you dip the egg in color. The color can’t get under the wax!',
+  'Oksana makes her first egg with Grandma. She draws a star on it with wax.',
+  'Dip! Now the egg is yellow. She draws flowers with more wax. Dip! Now it’s orange. “It needs one more color!” says Oksana.',
+  'Dip! Now it’s red. “One more color!” Dip! The egg gets darker and darker.',
+  'Now the whole egg is black! She can’t see her star. She can’t see her flowers!',
+  '“I ruined it,” says Oksana. She starts to cry.',
+  '{name} looks closely. The wax is still on the egg! It’s shiny and bumpy.',
+  'Grandma holds the egg near a candle. The wax gets warm and soft, and she wipes it off. Wow!',
+  'The colors were hiding under the wax! There’s the star! There are the flowers, yellow and orange and red!',
+  '“It’s the prettiest egg of all,” says Grandma.',
+  'Lumi stepped in the yellow color. Now there are yellow paw prints all over the floor!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

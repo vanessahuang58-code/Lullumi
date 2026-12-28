@@ -8,10 +8,11 @@ import Animated, { css } from 'react-native-reanimated';
 import heavenly from '@/assets/sounds/prize.mp3';
 import { closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
-import { getAvatarLook, saveAvatarLook } from '@/avatar/look';
-import { accessories, type Kid } from '@/avatar/options';
+import { getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
+import { accessories, skinTones } from '@/avatar/options';
 import { pieceFor } from '@/avatar/pieces';
 import type { PrizeTheme } from '@/avatar/prizeItems';
+import { AccessoryAlone } from '@/avatar/swatches';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import type { Language } from '@/language/language';
@@ -19,11 +20,13 @@ import { getModeSettings } from '@/modes/settings';
 import { brand, reward, storybook } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { Stars } from '@/ui/Twinkle';
 
 import {
   boxCount,
   fillBoxes,
   getPrizes,
+  nextToOpen,
   wearPrize,
   winPrize,
   type Prize,
@@ -85,11 +88,10 @@ export function MysteryPrize({
   /** What goes round the boxes, so nothing is drawn when none waits. */
   readonly frame?: (present: ReactNode) => ReactNode;
 }) {
-  const { waiting } = useSuspense(getPrizes);
+  const reason = nextToOpen(useSuspense(getPrizes), useSuspense(getAvatarLook));
   /** The prize being opened, kept while its box is open though it no longer waits. */
   const [opened, setOpened] = useState(0);
   const [open, setOpen] = useState(false);
-  const [reason] = waiting;
   if (!open && !reason) return otherwise;
   return frame(
     <Boxes
@@ -97,7 +99,6 @@ export function MysteryPrize({
       reason={reason ?? 'books'}
       words={words}
       language={language}
-      otherwise={otherwise}
       onOpen={() => setOpen(true)}
       onAnother={
         open && reason
@@ -115,14 +116,12 @@ function Boxes({
   reason: given,
   words,
   language,
-  otherwise,
   onOpen,
   onAnother,
 }: {
   readonly reason: Reason;
   readonly words: PrizeWords;
   readonly language: Language | undefined;
-  readonly otherwise: ReactNode;
   readonly onOpen: () => void;
   /** Goes on to the next prize waiting, if there is one. */
   readonly onAnother: (() => void) | undefined;
@@ -140,11 +139,8 @@ function Boxes({
   }));
   const [won, setWon] = useState<Prize>();
   const [worn, setWorn] = useState(false);
-  // Every prize is already won: nothing is left to put in the boxes.
-  if (prizes.length === 0) return otherwise;
 
   if (won) {
-    const wearing = wearPrize(look, won);
     return (
       <Stack gap="4" align="center" style={styles.full}>
         <Inline gap="3" align="center" justify="center" wrap="nowrap">
@@ -160,12 +156,8 @@ function Boxes({
         </Inline>
         <Animated.View style={[styles.reveal, !still && moving.popIn]}>
           <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
-          <KidWindow
-            look={wearing}
-            parts="all"
-            view={revealView(look.kid, won)}
-            size={{ w: revealSize, h: revealSize }}
-          />
+          <Stars places={sparkles} still={still} />
+          <PrizePicture prize={won} look={look} />
         </Animated.View>
         <Inline gap="3" justify="center" wrap="wrap">
           {!look.made ? (
@@ -182,7 +174,7 @@ function Boxes({
               disabled={worn}
               onPress={() => {
                 setWorn(true);
-                void ctrl.fetch(saveAvatarLook, wearing);
+                void ctrl.fetch(saveAvatarLook, wearPrize(look, won));
               }}
             >
               {worn ? words.wearing : words.wear}
@@ -254,18 +246,48 @@ function Boxes({
   );
 }
 
-const revealSize = 230;
+/** Small lights around a prize, which slowly come and go behind it. */
+const sparkles = [
+  { left: 11, top: 58, size: 20 },
+  { left: 45, top: 22, size: 16 },
+  { left: 90, top: 46, size: 15 },
+  { left: 57, top: 40, size: 11 },
+  { left: 85, top: 83, size: 22 },
+  { left: 22, top: 88, size: 13 },
+  { left: 40, top: 52, size: 9 },
+  { left: 10, top: 14, size: 12 },
+] as const;
 
-/** Where to look on each kid to see a prize: bags hang low, the rest is by the face. */
-function revealView(kid: Kid, { name }: Prize) {
-  const bag = accessories.some((a) => a.name === name && a.place === 'bag');
-  return closeUp[bag ? 'bag' : 'head'][kid];
+const revealSize = { w: 230, h: 230 } as const;
+
+/** What was won: an accessory by itself (Vanessa, 12-27), hair or an outfit on the child's character. */
+function PrizePicture({ prize, look }: { readonly prize: Prize; readonly look: LookValues }) {
+  if (prize.kind === 'accessory')
+    return (
+      <View style={styles.picture}>
+        <AccessoryAlone
+          accessory={accessories.find((a) => a.name === prize.name)!}
+          kid={look.kid}
+          skin={skinTones[look.skin]![1]}
+          size={revealSize}
+        />
+      </View>
+    );
+  return (
+    <KidWindow
+      look={wearPrize(look, prize)}
+      parts="all"
+      // Hair by the face, an outfit whole.
+      view={closeUp[prize.kind === 'hair' ? 'head' : 'whole'][look.kid]}
+      size={revealSize}
+    />
+  );
 }
 
 const bows = ['bow:Blue', 'bow:Red', 'bow:Purple'] as const;
 
 /** A wrapped present with the builder's painted bow on its lid. */
-function GiftBox({ index }: { readonly index: number }) {
+export function GiftBox({ index }: { readonly index: number }) {
   const bow = pieceFor(bows[index % bows.length]!, 'girl')!;
   return (
     <View style={styles.gift} aria-hidden>
@@ -311,6 +333,7 @@ const shining = css.keyframes({
 });
 
 const styles = StyleSheet.create({
+  picture: { width: revealSize.w, height: revealSize.h },
   full: { width: '100%' },
   center: { textAlign: 'center' },
   shrink: { flexShrink: 1 },

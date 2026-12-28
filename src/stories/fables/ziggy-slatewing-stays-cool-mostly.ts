@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Ziggy the jackdaw. His scarf is SO long!',
-  'Down swoops a big eagle. She lifts a giant pumpkin!',
-  'Ziggy hums, “I can do that. No flap, no fuss.”',
-  'Ziggy tries a turnip. He trips on his scarf. Flump!',
-  'He tries a cabbage. It rolls into the pond. SPLASH!',
-  'Ziggy sees a fluffy cloud. No! It is Clancy the ram.',
-  'Ziggy flaps. Clancy is ticklish! He runs and runs!',
-  'Round and round goes the scarf. Now Ziggy is stuck!',
-  'The eagle pulls and pulls. Clancy is too heavy!',
-  '{name} spots one red thread poking out of the wool.',
-  'The scarf unwinds and unwinds. Ziggy is free at last!',
-  'The twins ask, “What bird are you?” “A jackdaw!”',
-  'The sheep ran off! Ziggy copies Effie’s call. They come home!',
-  'Gran knits a new scarf. Still long! “No flap, no fuss.”',
+  '{name} is on a farm. Here’s Ziggy. He’s a black bird called a jackdaw. He has a very, very long scarf!',
+  'Down comes a big eagle. She picks up a giant pumpkin, and she flies away with it!',
+  '“I can do that,” says Ziggy. He sings, “No flap, no fuss!” That means it’s easy. But is it?',
+  'He tries to pick up a turnip. It’s too heavy! Then he trips on his scarf. Flump! “No flap, no fuss.”',
+  'He tries a cabbage. It rolls down the hill, and Ziggy rolls too! SPLASH! They land in the pond.',
+  'Then he sees a fluffy cloud on the grass. “Clouds aren’t heavy!” But it’s not a cloud. It’s a ram named Clancy! He’s a big sheep.',
+  'Ziggy flaps and flaps. It tickles! Clancy laughs, and he runs all around the field with Ziggy on his back.',
+  'The long scarf goes around and around, into Clancy’s wool. Now Ziggy is stuck!',
+  'The eagle comes back to help. “I’ll pick him up!” She pulls and pulls. But even she can’t lift Clancy!',
+  '{name} sees a bit of red thread in the white wool. It’s the end of Ziggy’s scarf! Pull it, and it will come out!',
+  'The scarf comes out, more and more. Pop! Ziggy is free! But now his scarf is so tiny.',
+  'Two little children look at him. “What kind of bird are you?” they ask. “Are you an eagle?” “No,” says Ziggy. “I’m a jackdaw!”',
+  'Oh no, the sheep ran away! But jackdaws can copy voices. Ziggy calls just like the farmer. “Come by!” And they all come home!',
+  'Now Ziggy has a new scarf, made from Clancy’s wool. It’s still too long! “No flap, no fuss. I like being me.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

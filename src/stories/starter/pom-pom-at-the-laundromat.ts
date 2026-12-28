@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Laundry day! {name} drags the big bag. Hmm. The bag wiggles.',
-  'Ding-a-ling! The laundromat has rows and rows of round windows.',
-  'Pom-Pom pops out of the bag, hugging a sock. Whirl, whirl! Ooooh!',
-  'Boing! Onto the table. Mr. Ferdinand’s towel swan flops. Oops.',
-  'In the washer, a stripy sock waves round and round. A friend!',
-  'Bubbles spill out. Pom-Pom bounces in the suds. Pop, pop, pop!',
-  '{name} scoops the clothes into the dryer. Pom-Pom is hiding in them, hugging the sock!',
-  '{name} looks under chairs and in baskets. Where’s Pom-Pom?',
-  'Round and round in the dryer window: a sock… and a wave!',
-  '“Stop!” Mr. Ferdinand opens the door. Out pops Pom-Pom, twice as fluffy!',
-  'Socks stick all over! Everybody laughs, even Mr. Ferdinand.',
-  'At home, under the bed: Pom-Pom’s nest of every lost sock!',
+  'It’s laundry day! {name} has a big bag of dirty clothes. That’s funny. The bag is wiggling! What’s in there?',
+  'They go to the laundromat. It’s a place with lots of big washing machines. Each one has a round window.',
+  'Out of the bag pops Pom-Pom, the little fuzzy ball! Pom-Pom loves socks. Pom-Pom came along to be with them! Ooooh!',
+  'Boing! Pom-Pom lands on a table. Mr. Ferdinand folds his towels to look like swans. Oops! One swan falls over.',
+  'Pom-Pom looks in the washing machine. A red sock goes round and round. It looks like it’s waving! Pom-Pom waves back.',
+  'Uh-oh! There’s too much soap! Bubbles come out all over the floor. Pom-Pom bounces in them. Pop, pop, pop!',
+  'The clothes are clean. {name} puts them all in the dryer. But Pom-Pom is in there too, hugging the red sock! {name} doesn’t know!',
+  '{name} looks under the chairs. {name} looks in the baskets. Where’s Pom-Pom?',
+  'Then {name} looks in the dryer window. A sock goes round and round. And somebody fuzzy waves!',
+  '“Stop!” says {name}. Mr. Ferdinand opens the door. Out comes Pom-Pom! The warm air made Pom-Pom twice as fluffy!',
+  'There are socks stuck all over Pom-Pom! Everybody laughs. Even Mr. Ferdinand!',
+  'At home, {name} looks under the bed. There’s Pom-Pom’s little nest. It’s made of all the socks that {name} ever lost!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -38,7 +38,7 @@ const step3: PageTexts = [
   'Ding-a-ling! The Bubble Bucket Laundromat has rows and rows of washing machines, each with a round glass window.',
   'Out of the bag pops Pom-Pom, hugging one of {name}’s socks. Pom-Pom loves socks. Whirl, whirl go the machines. Ooooh!',
   'Boing! Pom-Pom lands on the folding table. Mr. Ferdinand folds towels into swans. One swan flops. Oops.',
-  'Inside the washer, a red stripy sock swirls round and round, waving. Pom-Pom waves back. A new friend!',
+  'Inside the washer, a red stripy sock swirls round and round, as if it’s waving. Pom-Pom waves back. A new friend!',
   'Uh-oh. Too much soap. Bubbles foam out of the door! Pom-Pom bounces through the suds. Pop, pop, POP!',
   'Washing’s done. {name} scoops everything into the dryer. But Pom-Pom is hidden in the bundle, hugging the stripy sock! Click.',
   '{name} looks under the chairs, in the baskets, behind the soap. No Pom-Pom! Where could Pom-Pom be?',

@@ -19,11 +19,12 @@ from pathlib import Path
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # One picture per process is faster.
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from witch_hat import shape
 
 root = Path(__file__).resolve().parents[2]
 pieces = root / "assets/avatar/pieces"
+kids = root / "assets/avatar/kids"
 out = root / "assets/avatar/prizes"
 recipes = json.loads((Path(__file__).parent / "prize-colors.json").read_text())
 
@@ -72,6 +73,8 @@ def hsv(rgb):
 
 def cover(rgb, recipe):
     """How much of each pixel takes the new colour, from 0 to 1."""
+    if "mask" in recipe:
+        return recipe["mask"]
     hue, saturation, value = hsv(rgb)
     hues = recipe["hues"]
     if hues == "all":
@@ -84,6 +87,8 @@ def cover(rgb, recipe):
         into = (hue - start) % 360
         edge = np.minimum(into, span - into)
         part = np.where(into <= span, smooth(edge, 0, 12), 0)
+        if recipe.get("held"):  # A drink: its clear cup, dark pearls and ink stay as painted.
+            return part * smooth(value, 0.45, 0.65) * smooth(saturation, 0.05, 0.2)
         # Near-grey and near-black pixels have no real hue: ink and shadow go with the cloth.
         # `inkOnly` keeps pale grey as painted, for a garment beside another colour.
         grey = 1 - smooth(saturation * value, 0.03, 0.09)
@@ -138,6 +143,19 @@ def stars(shape):
     return np.clip(light, 0, 1)
 
 
+def dye_held(sheet, recipe, color):
+    """A thing in a hand: only the last of its four frames shows it, with the hand's shade."""
+    height = sheet.height // 4
+    skin, thing = (
+        sheet.crop((0, i * height, sheet.width, (i + 1) * height)) for i in (2, 3)
+    )
+    dyed = dye(thing, recipe, color)
+    dyed.paste(thing, (0, 0), skin.getchannel("A"))
+    sheet = sheet.copy()
+    sheet.paste(dyed, (0, 3 * height))
+    return sheet
+
+
 def dye(image, recipe, color):
     pixels = np.asarray(image).astype(float) / 255
     rgb, alpha = pixels[..., :3], pixels[..., 3]
@@ -166,12 +184,81 @@ def dye(image, recipe, color):
     return Image.fromarray((painted * 255 + 0.5).astype("uint8"), "RGBA")
 
 
+# How each material takes the light when a prize is shown large: how round it looks, how
+# bright it shines and how much the glow warms it from below. Cloth and fur are the rest.
+cloth = (0.55, 0.12, 0.5)
+materials = {
+    **dict.fromkeys(["crown", "royal", "tiara", "star", "heart", "starNecklace"], (1, 1, 0.8)),
+    **dict.fromkeys(["handbag", "headphones", "butterfly"], (0.8, 0.5, 0.55)),
+    "purse": (0.6, 0.15, 0.4),
+    **dict.fromkeys(["bow", "bowtie", "velvet", "topHat", "knot"], (0.65, 0.28, 0.5)),
+}
+
+
+def polish(image, material):
+    """Light from the top left, night-violet shadows and a warm edge, over the painting."""
+    depth, shine, warmth = material
+    # The light spreads a little past the edge while it is worked out.
+    room = 40
+    big = Image.new("RGBA", (image.width + 2 * room, image.height + 2 * room))
+    big.paste(image, (room, room))
+    pixels = np.asarray(big).astype(float) / 255
+    rgb, alpha = pixels[..., :3], pixels[..., 3]
+    solid = Image.fromarray((alpha * 255).astype("uint8"))
+
+    def soft(picture, reach):
+        return np.asarray(picture.filter(ImageFilter.GaussianBlur(reach))).astype(float) / 255
+
+    # A blurred cut-out slopes like a rounded thing: which way it slopes catches the light.
+    lit = np.zeros_like(alpha)
+    for reach, part in ((5, 0.3), (12, 0.35), (28, 0.35)):
+        down, across = np.gradient(soft(solid, reach) * reach)
+        lit += part * (across * 0.6 + down * 0.8) * 2.5
+    light = rgb @ (0.3, 0.59, 0.11)
+    # Ink stays ink, and a soft shadow stays a shadow.
+    ink = 0.28 if shine == 1 else 0.1
+    fill = smooth(light, ink, ink + 0.22) * smooth(alpha, 0.6, 0.95)
+    violet, cream, gold = np.array([(74, 48, 130), (255, 248, 226), (255, 190, 92)]) / 255
+    shade = (np.clip(-lit, 0, 0.8) * depth * fill)[..., None]
+    rgb = rgb * (1 - shade) + rgb * (violet * 0.75 + 0.1) * shade
+    raised = (np.clip(lit, 0, 0.7) * depth * 0.55 * fill)[..., None]
+    rgb = 1 - (1 - rgb) * (1 - cream * raised)
+    # The painting's own light places shine out.
+    own = Image.fromarray((np.clip(light, 0, 1) * alpha * 255).astype("uint8"))
+    around = soft(own, 22) / np.maximum(soft(solid, 22), 0.05)
+    gleam = smooth(light - around, 0.04, 0.26) * smooth(lit, -0.25, 0.25) * shine * fill
+    rgb = 1 - (1 - rgb) * (1 - cream * gleam[..., None] * 0.75)
+    if shine == 1:
+        # Metal mirrors what is round it: a dark band, then a bright one next to it.
+        down, across = np.gradient(soft(solid, 7) * 7 + soft(own, 4) * 5)
+        turned = (across * 0.6 + down * 0.8) * 2.5
+
+        def band(middle, wide):
+            return np.exp(-(((turned - middle) / wide) ** 2)) * fill
+
+        rgb = rgb * (1 - (1 - violet * 0.9) * (band(-0.3, 0.16) * 0.55)[..., None])
+        rgb = 1 - (1 - rgb) * (1 - cream * (band(0.42, 0.2) * 0.8)[..., None])
+    # The gold glow behind it comes round the lower right edge.
+    edge = np.clip(1 - soft(solid, 7), 0, 0.5) * 2 * np.clip(-lit * 3, 0, 1) * fill * warmth
+    rgb = 1 - (1 - rgb) * (1 - gold * edge[..., None] * 0.8)
+    done = np.concatenate([np.clip(rgb, 0, 1), alpha[..., None]], -1)
+    whole = Image.fromarray((done * 255 + 0.5).astype("uint8"), "RGBA")
+    return whole.crop((room, room, room + image.width, room + image.height))
+
+
 def paint(job):
     source, kid, recipe, color, file = job
     image = Image.open(source).convert("RGBA")
+    if source.name == file.name:  # alone.py painted it in this colour already.
+        image.save(file, quality=90, method=6)
+        return
+    if kid == "alone":
+        material = materials.get(file.name.split("-")[1], cloth)
+        polish(dye(image, recipe, color), material).save(file, quality=88, method=6)
+        return
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
-    dye(image, recipe, color).save(file, quality=88, method=4)
+    (dye_held if source.stem.startswith("held-") else dye)(image, recipe, color).save(file, quality=88, method=4)
 
 
 # Each new light: hues in degrees, from its brightest part to its darkest, how much
@@ -232,7 +319,7 @@ def glow_art(pool):
                         for hair in layers[kid]["hair"]
                     ]
                     art[key][kid] = [
-                        add(f, light, color, 6) if f.exists() else "undefined" for f in styles
+                        add(f, light, color, 7) if f.exists() else "undefined" for f in styles
                     ]
     crown = {
         color: (
@@ -272,36 +359,51 @@ def slug(name):
 
 def main():
     out.mkdir(parents=True, exist_ok=True)
-    art, jobs = {}, []
+    art, alone, jobs = {}, {}, []
     for frame, recipe in recipes.items():
         # The witch's hat is the Midnight hat with a new point.
         base = "midnight" if frame == "witch" else frame
         for name, color in recipe["colors"].items():
             for piece in [frame, *([recipe["with"]] if "with" in recipe else [])]:
                 painted = base if piece == frame else piece
-                sources = {
-                    kid: pieces / f"{kid}-{painted}.webp"
-                    for kid in ("girl", "boy")
-                    if (pieces / f"{kid}-{painted}.webp").exists()
-                } or {"both": pieces / f"{piece}.webp"}
+                if recipe.get("held"):
+                    sources = {kid: kids / kid / f"held-{frame}.webp" for kid in ("girl", "boy")}
+                else:
+                    sources = {
+                        kid: pieces / f"{kid}-{painted}.webp"
+                        for kid in ("girl", "boy")
+                        if (pieces / f"{kid}-{painted}.webp").exists()
+                    } or {"both": pieces / f"{piece}.webp"}
+                    # The boy's bags hang from his closed fist, painted into the sheet.
+                    if (fist := kids / "boy" / f"held-{frame}.webp").exists():
+                        sources = {"girl": pieces / f"{piece}.webp", "boy": fist}
                 for kid, source in sources.items():
                     file = f"{kid}-{piece}-{slug(name)}.webp"
                     jobs.append((source, kid, recipe, color, out / file))
                     art.setdefault(f"{piece}:{name}", {})[kid] = file
+            # Its picture off the child, where it has one of its own (alone.py).
+            if (source := pieces / f"alone-{frame}.webp").exists():
+                file = f"alone-{frame}-{slug(name)}.webp"
+                source = pieces / file if (pieces / file).exists() else source
+                jobs.append((source, "alone", recipe, color, out / file))
+                alone[f"{frame}:{name}"] = file
     with ProcessPoolExecutor() as pool:
         list(pool.map(paint, jobs))
         glow_art(pool)
     imports, entries = [], []
+
+    def imported(file):
+        words = file[:-5].split("-")
+        variable = words[0] + "".join(w[0].upper() + w[1:] for w in words[1:])
+        imports.append(f"import {variable} from '@/assets/avatar/prizes/{file}';")
+        return variable
+
     for key, files in art.items():
-        named = {}
-        for kid, file in files.items():
-            words = file[:-5].split("-")
-            variable = words[0] + "".join(w[0].upper() + w[1:] for w in words[1:])
-            imports.append(f"import {variable} from '@/assets/avatar/prizes/{file}';")
-            named[kid] = variable
+        named = {kid: imported(file) for kid, file in files.items()}
         if "both" in named:
             named = {"girl": named["both"], "boy": named["both"]}
         entries.append(f"  '{key}': {{ {', '.join(f'{k}: {v}' for k, v in named.items())} }},")
+    alones = [f"  '{key}': {imported(file)},\n" for key, file in alone.items()]
     fits = json.loads((root / "src/avatar/pieces.json").read_text())["midnight"]
     boxes = []
     for kid, (x, y, w, h) in fits.items():
@@ -316,6 +418,10 @@ def main():
         + "export const prizeArt: Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>> = {\n"
         + "\n".join(entries)
         + "\n};\n\n"
+        + "/** The ones with a picture of their own for showing off the child. */\n"
+        + "export const alonePrizeArt: Readonly<Record<string, number>> = {\n"
+        + "".join(alones)
+        + "};\n\n"
         + "/** Where the witch's hat sits on each kid. */\n"
         + "export const witchFit: Readonly<Record<Kid, readonly [number, number, number, number]>> = {\n"
         + "".join(boxes)

@@ -10,6 +10,8 @@ import {
   type WordStretch,
 } from '@/words/grades';
 
+import { answerAsked, lowerFirst } from './answerAsked';
+
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
   readonly backToShelf: string;
@@ -26,8 +28,15 @@ export interface ReaderWords {
   readonly startOver: string;
   /** Another book waits to be finished before this one opens. */
   readonly finishFirst: string;
+  /** The same with a few books waiting, to pick one from. */
+  readonly finishOneFirst: string;
+  readonly whichOne: string;
   readonly waitsAt: (title: string, page: number) => string;
   readonly letThemSwap: string;
+  /** For the grown-up: which of the books waiting to leave unfinished. */
+  readonly whichToSwap: string;
+  /** The heart that keeps a book in the child's own library. */
+  readonly keepInMyLibrary: string;
   readonly openTheBook: string;
   readonly pageOf: (page: number, pages: number) => string;
   readonly backAPage: string;
@@ -65,6 +74,8 @@ export interface ReaderWords {
   readonly shelf: string;
   readonly readAloud: string;
   readonly goalStar: string;
+  /** For a star that comes in place of a present, once every present is won. */
+  readonly bookStar: string;
   readonly claw: ClawWords;
   readonly prize: PrizeWords;
   /** At bedtime, when a mystery prize was earned. */
@@ -73,13 +84,6 @@ export interface ReaderWords {
   /** Said when a word that isn't for stories vanishes from the name box. */
   readonly tuckedAway: string;
 }
-
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^[A-ZÁÉÍÓÚÑ](?=[a-záéíóúñ ])/, (first) => first.toLowerCase());
-
-/** An answer read as a question, unless it already ends in its own ! or ?. */
-const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
 
 const en: ReaderWords = {
   backToShelf: 'Back to the shelf',
@@ -94,8 +98,12 @@ const en: ReaderWords = {
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
   finishFirst: 'Let’s finish this one first!',
+  finishOneFirst: 'Let’s finish one first!',
+  whichOne: 'Which story shall we go back to?',
   waitsAt: (title, page) => `${title} saved your spot on page ${page}. What happens next?`,
   letThemSwap: 'Not the right book? A grown-up can swap it',
+  whichToSwap: 'Which book should go back on the shelf?',
+  keepInMyLibrary: 'Keep it in My Library',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
   backAPage: 'Back a page',
@@ -113,7 +121,7 @@ const en: ReaderWords = {
   storySoFar: 'The story so far',
   readItToMe: 'Read it to me',
   stopReading: 'Stop reading',
-  answerAsked: (label, index) => asked(index === 0 ? label : `Or ${lowerFirst(label)}`),
+  answerAsked,
   journey: (name) => `What a journey, ${name}! Keep going, or save your place and say goodnight?`,
   keepGoing: '📖 Keep going',
   saveMyPlace: '🔖 Save my place',
@@ -131,6 +139,7 @@ const en: ReaderWords = {
   shelf: '📚 Back to the shelf',
   readAloud: 'Read this page out loud',
   goalStar: '⭐ You reached a goal, so you won a star!',
+  bookStar: '⭐ You have every present, so you won a star!',
   claw: {
     pickACapsule: '🕹️ Pick a capsule to see who is on your new sticker!',
     capsule: (number) => `Capsule ${number}`,
@@ -164,8 +173,12 @@ const es: ReaderWords = {
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
   finishFirst: '¡Primero terminemos este!',
+  finishOneFirst: '¡Primero terminemos uno!',
+  whichOne: '¿A qué cuento volvemos?',
   waitsAt: (title, page) => `${title} te guardó el lugar en la página ${page}. ¿Qué pasará ahora?`,
   letThemSwap: '¿No es el libro ideal? Un adulto puede cambiarlo',
+  whichToSwap: '¿Qué libro vuelve al estante?',
+  keepInMyLibrary: 'Guardar en mi biblioteca',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
   backAPage: 'Página anterior',
@@ -206,6 +219,7 @@ const es: ReaderWords = {
   shelf: '📚 Volver al librero',
   readAloud: 'Leer esta página en voz alta',
   goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
+  bookStar: '⭐ ¡Ya tienes todos los regalos, así que ganaste una estrella!',
   claw: {
     pickACapsule: '🕹️ ¡Elige una cápsula para ver quién sale en tu calcomanía!',
     capsule: (number) => `Cápsula ${number}`,
@@ -258,8 +272,12 @@ const zh: ReaderWords = {
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
   finishFirst: '我们先把这本读完吧！',
+  finishOneFirst: '我们先读完一本吧！',
+  whichOne: '想接着读哪一个故事呢？',
   waitsAt: (title, page) => `《${title}》帮你留好了位置，在第${page}页。接下来会发生什么呢？`,
   letThemSwap: '这本不合适？请大人帮你换一本',
+  whichToSwap: '把哪一本放回书架？',
+  keepInMyLibrary: '放进我的书架',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,
   backAPage: '上一页',
@@ -295,6 +313,7 @@ const zh: ReaderWords = {
   shelf: '📚 回到书架',
   readAloud: '大声读这一页',
   goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
+  bookStar: '⭐ 你已经有了所有的礼物，所以得到一颗星星！',
   claw: {
     pickACapsule: '🕹️ 选一个扭蛋，看看新贴纸上是谁！',
     capsule: (number) => `扭蛋${number}`,

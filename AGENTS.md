@@ -30,6 +30,9 @@ need a check on a device.
 - **Books that star the visitor's child** (`src/heroes/`): the hero is made before the cover, and each
   picture is stacked from pieces in `assets/heroes/`. `scripts/heroes/README.md` says how a book gets
   them; repainting such a book's page means making its pieces again.
+- **The storyteller's recordings** come from `.github/workflows/narration.yml`. `record.py pack`
+  (`scripts/narration/`) adds their sentences to `public/narration/`, and publishing stores the
+  sound on Cloudflare (`scripts/upload-voice.mjs`).
 - **iOS**: every push to `main` builds on EAS once the `EXPO_TOKEN` secret exists.
 - **Router**: `asyncRoutes` off, typed routes and the React Compiler on. Navigation runs in
   transitions, set in `src/navigation.ts`, which `index.ts` imports before the router loads.

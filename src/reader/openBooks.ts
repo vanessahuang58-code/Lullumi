@@ -1,0 +1,32 @@
+import { useSuspense } from '@data-client/react';
+import type { Href } from 'expo-router';
+
+import { allStories, type Story } from '@/stories/catalog';
+import { onShelf } from '@/stories/MadeShelf';
+import { getMadeStories } from '@/storyMaker/endpoints';
+
+import { getOpenBooks } from './settings';
+
+/** A book the child is partway through. */
+export interface LeftBook extends Story {
+  /** The page to go on from, counted from 1. */
+  readonly page: number;
+  /** Opens the book at that page. */
+  readonly href: Href;
+  readonly optional: boolean;
+}
+
+/** The books the child is partway through, the last one read first. */
+export function useOpenBooks(): readonly LeftBook[] {
+  const { books } = useSuspense(getOpenBooks);
+  const madeStories = useSuspense(getMadeStories);
+  return books.flatMap(({ book, page, optional }) => {
+    const made = madeStories.find(({ id }) => id === book);
+    const story = made ? onShelf(made) : allStories.find(({ id }) => id === book);
+    if (!story) return [];
+    const href: Href = made
+      ? { pathname: '/make', params: { story: book, resume: '1' } }
+      : { pathname: '/read', params: { book, resume: '1' } };
+    return [{ ...story, page: page + 1, optional, href }];
+  });
+}

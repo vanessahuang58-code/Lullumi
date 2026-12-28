@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Kneel down close, {name}. There’s a garden inside the dollhouse.',
-  'The fairy flowers used to sparkle. Now they are grey and droopy.',
-  'Hob the mole talks to them every day. “Drizzle again,” he grumbles.',
-  '“They need music, sunshine and someone to talk to them,” says Hob.',
-  'You look up. A tall stack of books is hiding the window.',
-  'Sunshine pours in, warm as toast. The flowers lift their heads.',
-  'You tell the flowers about good things. Puddles. Pancakes. Friends.',
-  'One tiny bellcup gives a tiny flicker.',
-  'Then you sing, {name}, soft and warm, like a hug.',
-  'The garden twinkles back, flower by flower, all over!',
-  'Hob hums too, very badly. The flowers twinkle anyway.',
-  'Tonight, the little garden glows, because of you.',
+  'Come close, {name}. Look in the window of this dollhouse. There’s a tiny garden inside!',
+  'Fairy flowers grow here. They used to sparkle. But now they’re grey, and their heads hang down.',
+  'Hob the mole takes care of the flowers. He talks to them every day. But he only says grumpy things. “It’s going to rain again.”',
+  '“The flowers need three things,” says Hob. “They need music. They need sunshine. And they need someone to talk to them.”',
+  'You look up, {name}. There’s a big stack of books in front of the window. The sun can’t get in!',
+  'Now the sun shines in! It’s so warm. The flowers lift their heads. But they don’t sparkle yet.',
+  'So you talk to them. You don’t say grumpy things. You tell them about good things, like puddles and pancakes and friends.',
+  'Look! One tiny flower starts to sparkle. It’s just a little bit. What else do they need? Music!',
+  'So you sing to them, {name}. Your voice is soft and warm, like a hug.',
+  'It works! One flower sparkles. Then another. Then all of them! The whole garden is full of light!',
+  'Hob hums along too. He’s not very good at it! But the flowers like it anyway.',
+  'Tonight, the little garden glows in the dark. You did that, {name}, with your kind voice.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

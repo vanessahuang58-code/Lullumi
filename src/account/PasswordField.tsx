@@ -33,6 +33,8 @@ export function PasswordField({
         autoCapitalize="none"
         autoCorrect={false}
         autoComplete={isNew ? 'new-password' : 'current-password'}
+        textContentType={isNew ? 'newPassword' : 'password'}
+        nativeID={`${id}-box`}
       />
     </Stack>
   );

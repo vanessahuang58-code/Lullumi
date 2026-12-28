@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Cosmo Bleatley is a cool little goat. Chew, chew, think it through!',
-  'Cosmo carries a pie. He stops to chew. The herd goes on.',
-  'Plop! Sunglasses in the stream! Now a frog sits on them.',
-  '{name} walks with Cosmo. The tall bracken rustles. Rustle, rustle!',
-  'Out steps Lupkin, a wolf in a tiny hat. “That pie is MINE!”',
-  'Cosmo just chews. {name} spots a dusty squeezebox on Lupkin’s back.',
-  '“Play us a tune first?” asks Cosmo. Nobody ever asks Lupkin!',
-  'Wheeze, honk, oompah! Cosmo dances. {name} claps. The frog taps.',
-  'Lupkin plays louder and louder. Squeak goes his boot. Squeak-oompah!',
-  'Two farm sheepdogs hear the music. Up they run!',
-  '“WOOF!” Lupkin yelps and runs away, squeaking all the way.',
-  '“Not a piper!” grumbles Lupkin. “I showed off and forgot my plan!”',
-  '“Good tune!” says Cosmo. {name} says, “Come play at the picnic!”',
-  'Lupkin plays. Goats dance. Sheepdogs dance. Grandma dances with the frog!',
-  'Lupkin gets pie. Cosmo chews. Chew, chew, think it through!',
+  'Cosmo Bleatley is a cool little goat. When he has a problem, he chews and thinks. “Chew, chew, think it through!”',
+  'Cosmo is taking a pie to a picnic. He stops to chew a flower. The other goats go on without him.',
+  'Plop! His sunglasses fall in the stream. He gets them out, and now a frog is sitting on them! Cosmo doesn’t mind.',
+  '{name} walks with Cosmo and the frog. The path goes through tall plants. Rustle, rustle! Is someone in there?',
+  'Out steps Lupkin, a wolf in a tiny hat. “Give me that pie!” he says. “That pie is MINE!”',
+  'Cosmo isn’t scared. He just chews and thinks. {name} sees a squeezebox on Lupkin’s back. You squeeze it to play music.',
+  '“Will you play us a song first?” asks Cosmo. Lupkin is surprised. Nobody ever asks him to play!',
+  'Wheeze, honk, oompah! Lupkin plays his squeezebox. Cosmo dances. {name} claps. The frog taps one tiny foot.',
+  'Lupkin loves this! He plays louder and louder. He stomps his squeaky boot too. Squeak-oompah!',
+  'The music is so loud that two dogs at the farm hear it. Their job is to keep wolves away. Up they run!',
+  '“WOOF!” bark the dogs. Lupkin yelps and runs away to hide. His boot squeaks all the way.',
+  '“Oh no,” says Lupkin. “I came to take the pie. But I was busy showing off, and I forgot!”',
+  '“Your song was good!” calls Cosmo. {name} says, “Come and play at the picnic! Then you can have some pie.”',
+  'So Lupkin plays at the picnic. The goats dance. The dogs dance. Grandma dances with the frog!',
+  'Now Lupkin gets some pie, and he didn’t have to take it. Cosmo chews. “Chew, chew, think it through!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

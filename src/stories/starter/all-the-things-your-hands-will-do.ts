@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Look at your hands, {name}. Lumi looks too. Ten fingers!',
-  'Your hands will build towers, tall and wobbly and brave.',
-  'Your hands will pat a dog’s soft ears. Thump goes the tail.',
-  'Your hands will plant a seed in the dark, warm dirt.',
-  'Your hands will paint a sky that nobody has seen.',
-  'Your hands will tie a bow. Lumi tries too. A knot!',
-  'Your hands will hold a baby’s hand, so tiny and new.',
-  'Your hands will help a friend up who fell down.',
-  'Some days your hands will shake. They will hold on anyway.',
-  'And every night, your hands will wave to the stars.',
-  'Lumi puts a soft paw next to your hand. So small, so much.',
-  'Now put your hands together, {name}. Look. A heart.',
+  'Look at your hands, {name}. Lumi looks too. You have ten fingers! Do you know all the things your hands will do?',
+  'Your hands will make towers out of blocks. Some will fall down. Then your hands will make them again.',
+  'Your hands will pat a dog on its soft ears. The dog will be so happy! Its tail will go thump, thump.',
+  'Your hands will put a little seed in the ground. One day it will grow into something big.',
+  'Your hands will paint a sky. It can be purple. It can have three moons! You can make any sky you want.',
+  'Your hands will learn to tie a bow. It’s hard at first. Lumi tries too, and makes a knot!',
+  'Your hands will hold a baby’s hand. The baby’s fingers are so tiny. They will hold on to you.',
+  'One day a friend will fall down. Your hands will help your friend get up.',
+  'Some days you will be scared, and your hands will shake. But they will hold on anyway. That’s brave.',
+  'And every night, your hands will wave to the stars. Goodnight, stars!',
+  'Lumi puts a soft paw next to your hand. Your hand is so small. But it can do so much!',
+  'Now put your two hands together, {name}. Bend your fingers and touch your thumbs. Look! You made a heart.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -2,9 +2,10 @@
 // splits them, as a JSON list for record.py:
 //   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 
+import { answerAsked } from '../../src/reader/answerAsked.ts';
 import { sentences } from '../../src/reading/recorded.ts';
 
 // The app's files import each other without `.ts`.
@@ -15,8 +16,10 @@ registerHooks({
 });
 const { echoBits, echoSizes } = await import('../../src/reading/echo.ts');
 
-/** The books the storyteller has recorded. */
-const books = [
+const root = `${import.meta.dirname}/../..`;
+
+/** The books the storyteller has recorded: the Start here ones, and all with painted pages. */
+const books = new Set([
   'haunted-house-pumpkin-street',
   'whale-with-the-hiccups',
   'forest-that-forgot-to-glow',
@@ -30,7 +33,9 @@ const books = [
   'collected-clouds',
   'mermaid-who-lost-her-voice',
   'fox-cub-who-followed-the-moon',
-];
+  'moonmoths-lost-lullaby',
+  ...Object.keys(JSON.parse(readFileSync(`${root}/src/reader/paintedPages.json`, 'utf8'))),
+]);
 
 /** The books recorded in little bits too, for "Repeat after me". */
 const echoBooks = ['fox-cub-who-followed-the-moon'];
@@ -38,13 +43,17 @@ const echoBooks = ['fox-cub-who-followed-the-moon'];
 const [out, ...more] = process.argv.slice(2);
 const lines = [];
 for (const id of books) {
-  const { default: story } = await import(`../../src/stories/starter/${id}.ts`);
+  const [file] = globSync(`src/stories/{starter,starter/*,fables}/${id}.ts`, { cwd: root });
+  const { default: story } = await import(`${root}/${file}`);
   // The cover's speaker, and the ending's.
   lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])
-    lines.push(ask, ...options.map((option) => option.line));
+    lines.push(
+      ask,
+      ...options.flatMap(({ label, line }, index) => [answerAsked(label, index), line]),
+    );
   if (!echoBooks.includes(id)) continue;
   const said = Object.values(story.text).flatMap((levels) => Object.values(levels).flat());
   // An answer's line is repeated with the page it opens.

@@ -19,17 +19,17 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Pebble is a little purple dragon. Big dragons blow fire. Pebble blows bubbles! {name} thinks they are great.',
-  'Tonight is the Lantern Festival. Grandpa Ember says, “Pebble, you will light the first lantern!” Gulp.',
-  'Pebble puffs at a candle. Out come bubbles. Pop, pop, pop!',
-  'He puffs harder. A big bubble floats up with Grandpa Ember inside! “Put me down!”',
-  'Then Pebble gets the hiccups. Hic! Bubble! Hic! Bubble! The cave is full of bubbles!',
+  'Tonight is the Lantern Festival. Lanterns are lit with fire. Grandpa Ember says, “Pebble, you will light the first one!” Gulp. Pebble can’t blow fire!',
+  'Pebble tries to light a candle. He puffs. But only bubbles come out. Pop, pop, pop! The candle stays dark.',
+  'He puffs harder. Out comes a huge bubble. It goes right around Grandpa Ember and lifts him up! “Put me down!”',
+  'Pebble puffs so much that he gets hiccups. Hic! Bubble! Hic! Bubble! Now the cave is full of bubbles!',
   'Pebble sits on a rock. “I am the only dragon who can’t make fire.”',
-  'That night, the festival begins. Then, drip, drop, SPLASH! A big rainstorm!',
-  'The big dragons blow fire at the lanterns. Fizzle! The rain puts out every flame.',
-  '{name} remembers Grandpa, dry inside the bubble. “Pebble! Blow a giant bubble over everyone!”',
-  'BLOOOP! A giant bubble covers the whole festival. The rain bounces off. Plink, plink!',
-  'Inside, the dragons light the lanterns. The bubble glows pink and gold. So pretty!',
-  'Now Pebble is the Umbrella Dragon. And bath time is the best time of all!',
+  'That night, everyone comes to see the lanterns. Then, drip, drop, SPLASH! It starts to rain very hard!',
+  'The big dragons blow fire to light the lanterns. Fizzle! The rain puts out every flame. No one can light them now.',
+  '{name} thinks about Grandpa in the bubble. Nothing could get in! “Pebble! Blow a giant bubble over everyone, to keep us dry!”',
+  'BLOOOP! Pebble blows a giant bubble. It covers everyone, like a big, clear roof. The rain bounces off. Plink, plink!',
+  'It is dry inside the bubble. Now the big dragons can light the lanterns. The bubble glows pink and gold. So pretty!',
+  'Everyone thanks Pebble. Now he has a new name: the Umbrella Dragon! And his bubbles make bath time the best time of all!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

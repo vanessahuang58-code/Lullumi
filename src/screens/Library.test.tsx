@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
@@ -11,6 +11,12 @@ import { Library } from './Library';
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
+
+let mockSignedIn = false;
+jest.mock('@/account/useSignedIn', () => ({
+  ...jest.requireActual<object>('@/account/useSignedIn'),
+  useSignedIn: () => mockSignedIn,
+}));
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -33,7 +39,10 @@ function renderLibrary(mood?: string) {
 
 describe('Library', () => {
   // Auto would follow the clock, and at night the shelf opens on bedtime stories.
-  beforeEach(() => save('mode-settings', { choice: 'day' }));
+  beforeEach(() => {
+    save('mode-settings', { choice: 'day' });
+    mockSignedIn = false;
+  });
 
   it('shows every story on the shelf', () => {
     renderLibrary();
@@ -123,6 +132,21 @@ describe('Library', () => {
       renderLibrary('bedtime');
       expect(await screen.findByLabelText('✨ Stories You Made, 1 story')).toBeTruthy();
       expect(screen.queryByText('The Sock Parade')).toBeNull();
+    });
+  });
+
+  it.each([
+    ['night', 'bedtime', 'daytime'],
+    ['day', 'daytime', 'bedtime'],
+  ] as const)('gives a signed-in family only the books of the %s', async (choice, mood, asked) => {
+    save('mode-settings', { choice });
+    mockSignedIn = true;
+    renderLibrary(asked);
+    const awake = stories.filter((s) => s.mood === mood);
+    await act(async () => {});
+    await waitFor(() => {
+      expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(awake.length);
+      expect(screen.queryByRole('radio')).toBeNull();
     });
   });
 

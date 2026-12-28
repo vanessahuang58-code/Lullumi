@@ -8,11 +8,13 @@ import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
 import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { getAvatarLook, type LookValues } from '@/avatar/look';
-import { accessories } from '@/avatar/options';
+import { accessories, skinTones } from '@/avatar/options';
+import { alonePrizeArt } from '@/avatar/prizeArt';
+import { AccessoryAlone } from '@/avatar/swatches';
 import { pretendStars } from '@/goals/goals';
-import { prizeKey } from '@/prizes/prizes';
-import { itemsFor, wearItem, type ShopItem } from '@/shop/shop';
-import { TryOn } from '@/shop/TryOn';
+import { prizeKey, wearPrize } from '@/prizes/prizes';
+import { byDesign, getShop, itemsFor, priceNow, type ShopItem } from '@/shop/shop';
+import { shopChoice, TryOn } from '@/shop/TryOn';
 import { useOwn } from '@/shop/useOwn';
 import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
@@ -25,6 +27,7 @@ import { PillTabs } from '@/ui/PillTabs';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
 import { useHydrated } from '@/ui/useHydrated';
+import { useInFront } from '@/ui/useInFront';
 import { Waiting } from '@/ui/Waiting';
 
 /** The Lumi shop: things for the child's character, traded for the stars reading gives. */
@@ -56,7 +59,7 @@ const shelves = [
     has: (item: ShopItem) => item.kind === 'accessory' && !isMagic(item),
   },
   { name: 'Magic hair', has: isMagic },
-  { name: 'Outfits', has: (item: ShopItem) => item.kind === 'outfit' },
+  { name: 'Clothes', has: ({ kind }: ShopItem) => kind === 'outfit' || kind === 'shoes' },
 ] as const;
 
 const hello = 'Welcome to my shop!';
@@ -67,9 +70,15 @@ function ShopPage() {
   const window = useWindowDimensions();
   const look = useSuspense(getAvatarLook);
   const own = useOwn();
+  const { bought } = useSuspense(getShop);
   const [shelf, setShelf] = useState(0);
   const [trying, setTrying] = useState<ShopItem>();
-  const items = itemsFor(look).filter(shelves[shelf]!.has);
+  const had = useOwnedBefore(own);
+  const items = itemsFor(look).filter(
+    (item) => shelves[shelf]!.has(item) && !had.includes(prizeKey(item)),
+  );
+  const stands = byDesign(items);
+  const stand = trying && stands.find((colors) => colors.includes(trying));
   const tall = window.height > window.width;
   const columns = window.width >= 860 ? 4 : window.width >= 600 ? 3 : 2;
 
@@ -88,7 +97,10 @@ function ShopPage() {
               <Text role="headingLg" style={paintedTitle} accessibilityRole="header" aria-level={1}>
                 Lumi shop
               </Text>
-              <StarJar />
+              {/* Trying something on shows a count of its own, in front. */}
+              <View style={trying && styles.away}>
+                <StarJar />
+              </View>
             </View>
             <LumiHello hello={hello} line={line} />
             <PillTabs
@@ -97,20 +109,37 @@ function ShopPage() {
               picked={shelf}
               onPick={setShelf}
             />
+            {items.length === 0 ? (
+              <View style={styles.empty}>
+                <Text style={styles.itemName}>
+                  You have everything from this shelf that fits your character! It is all in your
+                  closet.
+                </Text>
+              </View>
+            ) : null}
             <View style={styles.items}>
-              {items.map((item) => (
-                <ItemCard
-                  key={prizeKey(item)}
-                  width={`${100 / columns}%`}
-                  item={item}
-                  look={look}
-                  owned={own.includes(prizeKey(item))}
-                  onTry={() => setTrying(item)}
-                />
-              ))}
+              {stands.map((colors) => {
+                // One they just got shows as theirs.
+                const item = colors.find((one) => own.includes(prizeKey(one))) ?? colors[0]!;
+                return (
+                  <ItemCard
+                    key={item.design ?? prizeKey(item)}
+                    width={`${100 / columns}%`}
+                    item={item}
+                    price={priceNow(item, bought)}
+                    colors={colors.length}
+                    look={look}
+                    owned={own.includes(prizeKey(item))}
+                    onTry={() => setTrying(item)}
+                  />
+                );
+              })}
             </View>
             <View style={styles.links}>
               <SparkLink href="/library">📖 Find a book</SparkLink>
+              <SparkLink soft href="/avatar">
+                👕 My closet
+              </SparkLink>
               <SparkLink soft href="/goals">
                 🎯 My goals
               </SparkLink>
@@ -124,9 +153,9 @@ function ShopPage() {
         </SkyPage>
         {trying ? (
           <TryOn
-            key={prizeKey(trying)}
             item={trying}
-            owned={own.includes(prizeKey(trying))}
+            colors={stand ?? [trying]}
+            onPick={setTrying}
             onClose={() => setTrying(undefined)}
           />
         ) : null}
@@ -135,30 +164,50 @@ function ShopPage() {
   );
 }
 
+/**
+ * What the child had when they came in. Something they get now stays on its shelf,
+ * marked as theirs, until they leave the shop; then only their closet has it.
+ */
+function useOwnedBefore(own: readonly string[]): readonly string[] {
+  const [had, setHad] = useState(own);
+  // Another page can open over this one and leave it waiting underneath.
+  useInFront(() => setHad(own));
+  return had;
+}
+
 function ItemCard({
   item,
+  price,
+  colors,
   look,
   owned,
   width,
   onTry,
 }: {
   readonly item: ShopItem;
+  readonly price: number;
+  /** How many colours it comes in. */
+  readonly colors: number;
   readonly look: LookValues;
   readonly owned: boolean;
   readonly width: `${number}%`;
   readonly onTry: () => void;
 }) {
-  const { name, price } = item;
+  const name = item.design ? capital(item.design) : item.name;
+  const choice = colors > 1 ? `, ${colors} colors` : '';
   return (
     <View style={[styles.place, { width }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={owned ? `${name}, yours` : `${name}, ${price} stars`}
+        accessibilityLabel={`${name}${choice}, ${owned ? 'yours' : `${price} stars`}`}
         onPress={onTry}
         style={({ pressed }) => [styles.card, owned && styles.cardOwned, pressed && styles.pressed]}
       >
-        <View style={styles.picture}>{pictureOf(item, look).render(pictureSize)}</View>
-        <Text style={styles.itemName}>{name}</Text>
+        <View style={styles.picture}>{pictureOf(item, look)}</View>
+        <View>
+          <Text style={styles.itemName}>{name}</Text>
+          {colors > 1 ? <Text style={styles.colors}>{`${colors} colors`}</Text> : null}
+        </View>
         {owned ? (
           <Text style={styles.price}>Yours ✓</Text>
         ) : (
@@ -172,25 +221,43 @@ function ItemCard({
   );
 }
 
+const capital = (words: string) => words[0]!.toUpperCase() + words.slice(1);
+
 const pictureSize = { w: 132, h: 118 };
 
 /** The thing on its own, or on the child's own character when that shows it best. */
 function pictureOf(item: ShopItem, look: LookValues) {
   const { kind, name } = item;
-  if (kind === 'accessory')
-    return accessoryChoice(
-      look,
-      accessories.findIndex((a) => a.name === name),
+  if (kind === 'accessory') {
+    const a = accessories.findIndex((one) => one.name === name);
+    const accessory = accessories[a]!;
+    // Its own large picture is crisper than the piece the character wears.
+    return alonePrizeArt[accessory.frame] ? (
+      <AccessoryAlone
+        accessory={accessory}
+        kid={look.kid}
+        skin={skinTones[look.skin]![1]}
+        size={pictureSize}
+      />
+    ) : (
+      accessoryChoice(look, a).render(pictureSize)
     );
-  return kind === 'hair'
-    ? kidOption(name, wearItem(look, item), 'head', closeUp.hair[look.kid])
-    : kidOption(name, wearItem(look, item), 'clothes', closeUp.set[look.kid]);
+  }
+  if (kind === 'shoes') return shopChoice(look, item).render(pictureSize);
+  const worn = wearPrize(look, item);
+  const choice =
+    kind === 'hair'
+      ? kidOption(name, worn, 'head', closeUp.hair[look.kid])
+      : kidOption(name, worn, 'clothes', closeUp.set[look.kid]);
+  return choice.render(pictureSize);
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: reward.haze },
   column: { width: '100%', maxWidth: 820, alignSelf: 'center', gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  away: { opacity: 0 },
+  empty: { padding: 24, borderRadius: 26, backgroundColor: reward.light },
   items: { flexDirection: 'row', flexWrap: 'wrap', margin: -8 },
   place: { padding: 8 },
   card: {
@@ -220,6 +287,13 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     textAlign: 'center',
     color: schemeSurfaces.light.textPrimary,
+  },
+  colors: {
+    fontFamily: playful,
+    fontSize: 14,
+    lineHeight: 18,
+    textAlign: 'center',
+    color: schemeSurfaces.light.textSecondary,
   },
   priceRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 'auto' },
   price: {

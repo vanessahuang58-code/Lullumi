@@ -1,6 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, getOpenBook, pageWaits, ReaderSettings, savePlace } from './settings';
+import {
+  Bookmark,
+  getOpenBooks,
+  letGoOfOpenBook,
+  nameSoundOf,
+  pageWaits,
+  ReaderSettings,
+  savePlace,
+} from './settings';
 import { pagesBeforeRest } from './steps';
 
 describe('Bookmark', () => {
@@ -33,19 +41,39 @@ describe('Bookmark', () => {
 });
 
 describe('savePlace', () => {
-  const left = { picks: [], optional: false };
-  const waiting = async () => (await getOpenBook()).book;
-
-  it('keeps a book waiting until that book is finished', async () => {
+  it('keeps each book open until it is finished, the last one read first', async () => {
+    const left = { picks: [], optional: false };
     await savePlace({ ...left, id: 'a', page: 3 });
-    expect(await waiting()).toBe('a');
-    // Neither a reread nor finishing another book takes its place.
     await savePlace({ ...left, id: 'b', page: 2, optional: true });
-    await savePlace({ ...left, id: 'b', page: 0, optional: true });
-    expect(await waiting()).toBe('a');
+    await savePlace({ ...left, id: 'a', page: 4 });
+    const [a, b] = [
+      { book: 'a', page: 4, optional: false },
+      { book: 'b', page: 2, optional: true },
+    ];
+    expect((await getOpenBooks()).books).toEqual([a, b]);
     await savePlace({ ...left, id: 'a', page: 0 });
-    expect(await waiting()).toBe('');
+    expect((await getOpenBooks()).books).toEqual([b]);
+    await letGoOfOpenBook({ book: 'b' });
+    expect((await getOpenBooks()).books).toEqual([]);
   });
+});
+
+describe('how to say the name', () => {
+  const nameSound = { name: 'Lia', sound: 'leah' };
+
+  it('is kept for the name it was picked for, and no other', () => {
+    expect(ReaderSettings.process({ name: 'Lia', nameSound }).nameSound).toEqual(nameSound);
+    expect(nameSoundOf({ name: ' Lia ', nameSound })).toBe('leah');
+    expect(nameSoundOf({ name: 'Liam', nameSound })).toBeUndefined();
+    expect(nameSoundOf({ name: 'Lia', nameSound: null })).toBeUndefined();
+  });
+
+  it.each(['leah', { name: 'Lia' }, { name: 'Lia', sound: '../x' }, null])(
+    'drops a saved value that is not one (%j)',
+    (saved) => {
+      expect(ReaderSettings.process({ nameSound: saved } as never)).not.toHaveProperty('nameSound');
+    },
+  );
 });
 
 describe('ReaderSettings', () => {

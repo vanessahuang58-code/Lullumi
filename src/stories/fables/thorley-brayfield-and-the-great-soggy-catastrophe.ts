@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hush, {name}. The sun is going down over Lantern Fen.',
-  'Thorley the donkey carries baskets of glow-moss. Ding goes his bell.',
-  '“Oh, woe! A burr! The Terrible Prickle Disaster!” says Thorley.',
-  'He is so busy moaning, he slips. SPLASH! Into the pond!',
-  '“The Worst Thing That Has Ever Happened to a Donkey!”',
-  '{name} runs to the edge. “Hold on, Thorley!”',
-  'But look. The water only reaches his knees. Ribbit?',
-  'Madame Plinka the frog blinks. “All this fuss for a little wet?”',
-  '“We live in the wet every day, dear. And still we sing.”',
-  'Thorley goes quiet. “But my glow-moss is soggy now.”',
-  'Then {name} sees it. The soggy moss is glowing brighter!',
-  '“Glow-moss loves water!” croak the frogs. “Now we can see!”',
-  'Thorley puts a glowing tuft on every lily pad. Glow, glow.',
-  '“A Small Damp Tail,” says Thorley, and he laughs. Ding!',
-  'The fen shines like stars on the ground. The frogs sing softly.',
-  'Brave like the frogs, {name}, and loved like the moon. Goodnight.',
+  'Hush, {name}. The sun is going down over the pond. Soon it will be dark.',
+  'Here comes Thorley the donkey. Ding goes the bell on his tail. He has baskets of moss, a soft green plant. This moss glows! He uses it to light the path at night.',
+  'Thorley makes a big fuss about little things. A tiny prickle sticks to him. “Oh, woe!” he says. “It’s The Terrible Prickle Disaster!”',
+  'He is so busy making a fuss that he doesn’t look where he is going. He slips. SPLASH! He falls into the pond!',
+  '“Help!” cries Thorley. “This is The Worst Thing That Has Ever Happened to a Donkey!”',
+  '{name} runs to the pond to help. “Hold on, Thorley!”',
+  'But look! The water isn’t deep at all. It only comes up to his knees! Then some frogs peek out. Ribbit?',
+  'An old frog named Plinka looks at Thorley. “All this fuss,” she says, “just because you got a little wet?”',
+  '“We are frogs,” she says. “We get wet every day, dear. And we still sing!”',
+  'Thorley gets quiet. “But my moss got wet too,” he says. “What if it won’t glow? Then the path will be dark.”',
+  'Then {name} sees something. The wet moss isn’t dark. It is glowing brighter than before!',
+  '“This moss loves water!” say the frogs. “The water makes it glow. And we get lost in the dark. Now we can see!”',
+  'So Thorley puts some glowing moss on every lily pad. Glow, glow, glow! Now the frogs won’t get lost.',
+  'A drop of water falls off his tail. He doesn’t make a big fuss this time. “It’s just A Small Wet Tail,” says Thorley, and he laughs. Ding!',
+  'The whole pond shines, like stars on the ground. Thorley lies down on some warm hay. The frogs sing softly.',
+  'You are brave like the frogs, {name}. A little splash is just a little splash. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

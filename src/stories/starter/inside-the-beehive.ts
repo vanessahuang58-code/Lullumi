@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A bee sprinkles pollen. {name} shrinks!',
-  'The hive has rooms with six sides.',
-  'The queen bee lays tiny eggs.',
-  'Bees sip nectar from flowers.',
-  'Pollen sticks to their fuzzy legs.',
-  'A bee dances to show where flowers are!',
-  'Bees fan their wings to make honey.',
-  'They close the honey with a wax lid.',
-  'Buzz! That’s their wings, flapping fast!',
-  '{name} grows big and plants flowers for bees.',
+  'Professor Bumble the bee sprinkles magic pollen, a yellow flower dust, on {name}. {name} shrinks! Now {name} is as small as a bee.',
+  'They fly into the hive. That is the bees’ house. It has lots of little rooms made of wax. Each room has six sides.',
+  'This is the queen bee. She is the mother of the hive. She lays tiny eggs, and the eggs turn into baby bees.',
+  'The bees fly out to the flowers. Inside each flower is a sweet juice called nectar. The bees sip it up.',
+  'Yellow pollen sticks to their fuzzy legs. The bees carry it from flower to flower. That helps plants grow fruit!',
+  'One bee found some very good flowers. She comes home and does a wiggly dance. The dance tells the other bees where to go!',
+  'The bees put the nectar in the little wax rooms. They fan it with their wings to dry it. It gets thick and sticky. Now it’s honey!',
+  'The honey is done. The bees put a wax lid on top to keep it safe. It’s like the lid on a jar.',
+  'Buzz! What makes that sound? It is their wings! They flap so fast that they buzz.',
+  '{name} grows big again and plants some flowers. They are a thank-you present for the bees.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

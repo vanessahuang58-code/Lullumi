@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Gloopsworth, the best honey pot on the moon, {name}.',
-  'I lean to show my best side. Everyone says, “Ooh!”',
-  'Today everyone looks at the jam jars. So I lean more.',
-  'I lean too far. TIP! My honey spills out. Gloop.',
-  'Bzzz! Dibsy Zizzleby and her cousins fly in, in stripy socks.',
-  '“Just one sip,” says Dibsy. She lands. Mmm!',
-  'The cousins land too. “Just one more sip!”',
-  'They slurp and slurp. Everyone loves me! Hooray!',
-  '“Gloopsworth,” says Dibsy. “We can’t lift our feet.” Stuck!',
-  'They wiggle and buzz. The more they wiggle, the more they stick.',
-  '{name} asks, “What makes honey runny?” Warm things do!',
-  'The honey gets warm and runny. Pop! Pop! Feet come free!',
-  'The flies fly off with bare feet. Their socks stay stuck.',
-  '“Next time, one sip, then go,” says Dibsy. I will stop leaning.',
-  'Now each fly brings a spoon. One sip. Buzz! Bye!',
-  'And everyone stops to look at the honey pot with socks. Gloop.',
+  'Hello, {name}! I’m Gloopsworth. I’m a pot full of honey. I’m the best honey pot at the market on the moon!',
+  'I love it when people look at me. So I lean over a little, to show my best side. “Ooh!” they say.',
+  'But today they’re all looking at the jam! Nobody says “ooh” to me. So I lean over some more.',
+  'Oh no, I lean too far! Wobble… TIP! I fall on my side. My honey runs out on the table. Gloop.',
+  'Bzzz! Here comes Dibsy the fly with her five cousins. They all have little socks on their feet!',
+  '“I’ll take just one sip,” says Dibsy. She lands on my honey. “Mmm! You’re so yummy, Gloopsworth!”',
+  '“Just one more sip!” The cousins land in the honey too. Now it’s all over their little socks.',
+  'They eat and eat. Slurp, slurp! They like me more than the jam! This is my best day ever!',
+  'Then Dibsy says, “Um, Gloopsworth? We can’t pick up our feet!” Oh no! They’re stuck in my honey!',
+  'They wiggle and they buzz. But honey is so sticky! When they wiggle, they just get more stuck.',
+  'I feel bad. I don’t want them to be stuck. “How can we make the honey runny?” asks {name}. “Make it warm!”',
+  'So we warm it up. Now my honey is soft and runny. Pop! Pop! Their feet come out!',
+  'But their socks don’t come out! The flies fly off with bare feet. The little socks are still stuck to me.',
+  '“Next time, we’ll take one sip, and then we’ll go,” says Dibsy. “And I won’t lean over anymore,” I say.',
+  'Now the flies come to see me with little spoons. They don’t land on me. One sip each. Buzz! Bye!',
+  'The socks are still on my tummy. They look so pretty! Everyone stops to look. “Ooh! A honey pot with socks on!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

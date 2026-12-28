@@ -1,3 +1,8 @@
+import girlStarEarrings from '@/assets/avatar/pieces/girl-starEarrings.webp';
+import boyStarEarrings from '@/assets/avatar/pieces/boy-starEarrings.webp';
+import girlHoopEarrings from '@/assets/avatar/pieces/girl-hoopEarrings.webp';
+import boyHoopEarrings from '@/assets/avatar/pieces/boy-hoopEarrings.webp';
+import boyStudEarring from '@/assets/avatar/pieces/boy-studEarring.webp';
 import boyBlackBeanie from '@/assets/avatar/pieces/boy-blackBeanie.webp';
 import boyDino from '@/assets/avatar/pieces/boy-dino.webp';
 import boyBackCap from '@/assets/avatar/pieces/boy-backCap.webp';
@@ -64,6 +69,8 @@ import boyTopHat from '@/assets/avatar/pieces/boy-topHat.webp';
 import boyUnicorn from '@/assets/avatar/pieces/boy-unicorn.webp';
 import boyVelvet from '@/assets/avatar/pieces/boy-velvet.webp';
 import boyWreath from '@/assets/avatar/pieces/boy-wreath.webp';
+import boyWizardHat from '@/assets/avatar/pieces/boy-wizardHat.webp';
+import boyWizardHatBehind from '@/assets/avatar/pieces/boy-wizardHatBehind.webp';
 import energy from '@/assets/avatar/pieces/energy.webp';
 import energyStar from '@/assets/avatar/pieces/energyStar.webp';
 import girlAntlers from '@/assets/avatar/pieces/girl-antlers.webp';
@@ -105,12 +112,18 @@ import girlTopHat from '@/assets/avatar/pieces/girl-topHat.webp';
 import girlUnicorn from '@/assets/avatar/pieces/girl-unicorn.webp';
 import girlVelvet from '@/assets/avatar/pieces/girl-velvet.webp';
 import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
+import girlWizardHat from '@/assets/avatar/pieces/girl-wizardHat.webp';
+import girlWizardHatBehind from '@/assets/avatar/pieces/girl-wizardHatBehind.webp';
 import handbag from '@/assets/avatar/pieces/handbag.webp';
 import purse from '@/assets/avatar/pieces/purse.webp';
 
 import { glowPieces } from './glowArt';
 import type { Kid } from './options';
 import piecesJson from './pieces.json';
+import { shopArt } from './shopArt';
+import shopPiecesJson from './shop-pieces.json';
+import { shopWorn } from './shopWorn';
+import shopWornJson from './shop-worn.json';
 import { prizeArt, witchFit } from './prizeArt';
 
 type Box = readonly [x: number, y: number, w: number, h: number];
@@ -121,7 +134,7 @@ export interface Piece {
   readonly box: Box;
   /**
    * Outfits and hairstyles it is worn another way with, by name: a hood over it,
-   * or a band stretched over an Afro. Each has its own frame, in this order, after
+   * a necklace inside a collar, or a band stretched over an Afro. Each has its own frame, in this order, after
    * the plain one.
    */
   readonly under?: readonly string[];
@@ -129,6 +142,10 @@ export interface Piece {
   readonly lift?: Readonly<Record<string, number>>;
   /** Where it sits instead on each hairstyle, when its size follows the hair. */
   readonly by?: Readonly<Record<string, Box>>;
+  /** Where a light shines on it in each frame, as shares of its width and height. */
+  readonly glint?: readonly (readonly [number, number])[];
+  /** How far it is turned about its middle, in degrees. */
+  readonly turn?: number;
 }
 
 /** Each kid's own picture of a painted accessory, by the accessory's frame. */
@@ -166,6 +183,8 @@ const sources = {
   bandana: { girl: girlBandana, boy: boyBandana },
   explorer: { girl: girlExplorer, boy: boyExplorer },
   explorerBehind: { girl: girlExplorerBehind, boy: boyExplorerBehind },
+  wizardHat: { girl: girlWizardHat, boy: boyWizardHat },
+  wizardHatBehind: { girl: girlWizardHatBehind, boy: boyWizardHatBehind },
   cowboy: { girl: girlCowboy, boy: boyCowboy },
   cowboyBehind: { girl: girlCowboyBehind, boy: boyCowboyBehind },
   pirate: { girl: girlPirate, boy: boyPirate },
@@ -179,6 +198,9 @@ const sources = {
   scarfBehind: { girl: girlScarfBehind, boy: boyScarfBehind },
   slim: { girl: girlSlim, boy: boySlim },
   star: { girl: girlStar, boy: boyStar },
+  starEarrings: { girl: girlStarEarrings, boy: boyStarEarrings },
+  hoopEarrings: { girl: girlHoopEarrings, boy: boyHoopEarrings },
+  studEarring: { boy: boyStudEarring },
   starNecklace: { girl: girlStarNecklace, boy: boyStarNecklace },
   straw: { girl: girlStraw, boy: boyStraw },
   strawBehind: { girl: girlStrawBehind, boy: boyStrawBehind },
@@ -192,23 +214,47 @@ const sources = {
 } as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;
 
 interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
-  readonly under?: readonly string[];
+  /** The same for both kids, or a list each when it is fitted to every top. */
+  readonly under?: readonly string[] | Readonly<Partial<Record<Kid, readonly string[]>>>;
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
+  readonly glint?: Readonly<Partial<Record<Kid, Piece['glint']>>>;
 }
 const { bags: bagBoxes, ...freeFits } = piecesJson;
-const fits = { ...freeFits, witch: witchFit };
+const fits = { ...freeFits, ...shopWornJson, witch: witchFit };
 
 /** The free piece a prize or the shop recolours: "beanie" for "beanie:Red". */
 const plain = (name: string) => name.split(':')[0]!;
+
+interface ShopFit extends Readonly<
+  Record<Kid, readonly [x: number, y: number, w: number, h: number, turn: number]>
+> {
+  readonly lift?: Readonly<Record<Kid, Readonly<Record<string, number>>>>;
+}
+/** The square-tile beret is the plain one in other cloth. */
+const shopFits = { ...shopPiecesJson, tileBeret: shopPiecesJson.beret } as unknown as Readonly<
+  Record<string, ShopFit>
+>;
+
+/** Something painted for the shop ("beret:Pink"). Both kids wear the same picture, each in its own place. */
+function shopPieceFor(name: string, kid: Kid): Piece | undefined {
+  const frame = plain(name);
+  // The inside of a hat lies just where the hat does.
+  const fit = shopFits[frame] ?? shopFits[frame.replace('Behind', '')];
+  if (!fit) return undefined;
+  const [x, y, w, h, turn] = fit[kid];
+  return { source: shopArt[name]!, box: [x, y, w, h], turn, lift: fit.lift?.[kid] };
+}
 
 /**
  * A painted accessory on a kid. A prize ("beanie:Red") is the same piece from
  * its own picture, so it sits just as the free one does.
  */
 export function pieceFor(name: string, kid: Kid): Piece | undefined {
+  if (name in shopArt) return shopPieceFor(name, kid);
   const source =
     glowPieces[name] ??
+    shopWorn[name]?.[kid] ??
     (
       (name.includes(':') ? prizeArt : sources) as Readonly<
         Record<string, Readonly<Partial<Record<Kid, number>>>>
@@ -219,8 +265,14 @@ export function pieceFor(name: string, kid: Kid): Piece | undefined {
     under,
     lift,
     by,
+    glint,
   } = (fits as unknown as Readonly<Record<string, Fit>>)[plain(name)] ?? {};
-  return source && box ? { source, box, under, lift: lift?.[kid], by: by?.[kid] } : undefined;
+  const own = Array.isArray(under)
+    ? under
+    : (under as Partial<Record<Kid, readonly string[]>>)?.[kid];
+  return source && box
+    ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid], glint: glint?.[kid] }
+    : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */

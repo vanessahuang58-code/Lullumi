@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { heldThing, strapOver, topHolding } from './holding';
 import { kidSheets } from './kid-sheets';
+import { shopShoeArt } from './shopShoes';
 import {
   AvatarLook,
   lookFromSaved,
@@ -15,7 +16,7 @@ import {
   wearOutfit,
   type LookValues,
 } from './look';
-import { fitted } from './art';
+import { fitted, petLayerSheets } from './art';
 import {
   type Accessory,
   accessories,
@@ -23,7 +24,8 @@ import {
   bottomWith,
   clothPatterns,
   companions,
-  freeOutfits,
+  cutOf,
+  freeShoes,
   kidLayers,
   kids,
   markingsFor,
@@ -43,7 +45,7 @@ const starClip = named('Star clip');
 
 describe('accessories', () => {
   it('wears one in each place, keeping the last picked', () => {
-    expect(wearOnePerPlace([crown, star, tiara])).toEqual([tiara, star]);
+    expect(wearOnePerPlace([crown, star, tiara])).toEqual([star, tiara]);
   });
 
   it('swaps out the one already in that place', () => {
@@ -51,7 +53,18 @@ describe('accessories', () => {
   });
 
   it('swaps a hat for a clip, since both go on the head', () => {
-    expect(toggleAccessory([crown, star], starClip)).toEqual([starClip, star]);
+    expect(toggleAccessory([crown, star], starClip)).toEqual([star, starClip]);
+  });
+
+  it('leaves a hand free under wings, but not under a guitar, which is on the back too', () => {
+    const [wings, balloon, guitar] = [
+      'Ember red dragon wings',
+      'Sky blue happy balloon',
+      'Guitar',
+    ].map((name) => accessories.findIndex((a) => a.name === name)) as [number, number, number];
+    expect(wearOnePerPlace([wings, balloon])).toEqual([wings, balloon]);
+    expect(wearOnePerPlace([wings, balloon, guitar])).toEqual([guitar]);
+    expect(wearOnePerPlace([guitar, wings])).toEqual([wings]);
   });
 
   it('takes one off when picked again', () => {
@@ -121,7 +134,9 @@ describe('kid layers', () => {
     for (const kid of kids) {
       expect(kidSheets[kid].hair).toHaveLength(kidLayers[kid].hair.length);
       expect(kidSheets[kid].hairUnderHat).toHaveLength(kidLayers[kid].hair.length);
-      expect(kidSheets[kid].tops).toHaveLength(freeOutfits(kid));
+      expect(kidSheets[kid].tops).toHaveLength(
+        kidLayers[kid].outfits.filter(({ like }) => !like).length,
+      );
       expect(kidSheets[kid].bottoms).toHaveLength(kidLayers[kid].bottoms.length);
     }
   });
@@ -135,6 +150,13 @@ describe('hair under a hat', () => {
     for (const kid of kids)
       for (const style of kidLayers[kid].hair.keys())
         expect(kidLayers[kid].hair[styleUnderHat(kid, style)]).toBeDefined();
+  });
+
+  it('is all inside a bonnet or durag', () => {
+    for (const kid of kids) {
+      const { hair } = kidLayers[kid];
+      expect(hair[styleUnderHat(kid, hair.indexOf('Afro'), true)]).toBe('Bald');
+    }
   });
 });
 
@@ -169,6 +191,13 @@ describe('outfits', () => {
   });
 });
 
+it('dresses a boy saved in the ripped jeans in his plain ones', () => {
+  const { pants } = AvatarLook.process(
+    lookFromSaved({ kid: 'boy', outfit: 'Polo shirt', pants: 'Skinny jeans' }),
+  );
+  expect(kidLayers.boy.bottoms[pants!]?.name).toBe('Straight jeans');
+});
+
 describe('worn accessories', () => {
   it('have a drawing for every worn piece', () => {
     for (const { sheet, frame, back } of accessories as readonly Accessory[])
@@ -192,6 +221,14 @@ describe('surprise', () => {
         expect(outfit.accessories).toEqual(look.accessories);
         expect(AvatarLook.process(outfit)).toMatchObject(outfit);
       }
+  });
+
+  it('never gives away a shop or prize outfit', () => {
+    for (const kid of kids)
+      kidLayers[kid].outfits.forEach((_, outfit) => {
+        const got = surprise({ ...startingLook(kid), outfit }, 'outfit', () => 0.999).outfit;
+        expect(kidLayers[kid].outfits[got]!.from).toBeUndefined();
+      });
   });
 });
 
@@ -303,11 +340,18 @@ describe('a closed hand', () => {
   it('has every top to go with it', () => {
     for (const kid of kids)
       for (const outfit of kidLayers[kid].outfits.keys())
-        expect(topHolding(kid, outfit)).toMatchObject({
-          sheet: expect.anything(),
-          pattern: expect.anything(),
-          box: expect.any(Array),
-        });
+        for (const raised of [false, true])
+          expect(topHolding(kid, outfit, raised)).toMatchObject({
+            sheet: expect.anything(),
+            pattern: expect.anything(),
+            box: expect.any(Array),
+          });
+  });
+
+  it('goes up to the shoulder in every top, drawn for it', () => {
+    for (const kid of kids)
+      for (const outfit of kidLayers[kid].outfits.keys())
+        expect(topHolding(kid, outfit, true).box).not.toEqual(topHolding(kid, outfit).box);
   });
 
   it('holds one thing at a time', () => {
@@ -333,6 +377,9 @@ describe('painted accessories', () => {
         const { sheet, frame, back }: Accessory = accessories[a]!;
         if (sheet === 'held') expect(bagFor(frame)).toBeDefined();
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
+        // A bag in the boy's fist has a sheet with his hand in it, which hers has not.
+        if (sheet === 'held' && kid === 'boy')
+          expect(heldThing('boy', frame)!.source).not.toBe(bagFor(frame)!.source);
         if (sheet === 'strap') {
           expect(pieceFor(frame, kid)).toBeDefined();
           for (const outfit of kidLayers[kid].outfits.keys()) {
@@ -361,6 +408,34 @@ describe('painted accessories', () => {
       }
   });
 
+  it('have a picture on each kid for every piece and colour', () => {
+    for (const { sheet, frame, only } of accessories as readonly Accessory[])
+      for (const kid of kids)
+        if (sheet === 'piece' && (only ?? kid) === kid)
+          expect([frame, kid, pieceFor(frame, kid)?.source]).toEqual([
+            frame,
+            kid,
+            expect.anything(),
+          ]);
+  });
+
+  it('hang the star necklace its own way on every top, with its light on the star', () => {
+    for (const kid of kids) {
+      const { under = [], glint = [] } = pieceFor('shiningStar:Gold', kid)!;
+      // The first top wears the plain frame.
+      expect(kidLayers[kid].outfits.slice(1).map(({ name }) => name)).toEqual(
+        expect.arrayContaining([...under]),
+      );
+      expect(glint).toHaveLength(under.length + 1);
+      for (const [x, y] of glint) {
+        expect(x).toBeGreaterThan(0);
+        expect(x).toBeLessThan(1);
+        expect(y).toBeGreaterThan(0);
+        expect(y).toBeLessThan(1);
+      }
+    }
+  });
+
   it('put a clip on a soft band when there is no hair to hold it', () => {
     for (const kid of kids) {
       expect(pieceFor('slim', kid)).toBeDefined();
@@ -383,7 +458,9 @@ describe('shoes', () => {
   it('have a sheet for each style, and every outfit names one of them', () => {
     for (const kid of kids) {
       const { shoeStyles, outfits } = kidLayers[kid];
-      expect(kidSheets[kid].shoes).toHaveLength(shoeStyles.length);
+      expect(kidSheets[kid].shoes).toHaveLength(freeShoes(kid).length);
+      for (const { sold } of shoeStyles)
+        if (sold) expect(shopShoeArt[sold.art]?.[kid]).toBeDefined();
       for (const { shoes } of outfits)
         if (shoes) expect(shoeStyles.map((s) => s.name)).toContain(shoes);
     }
@@ -415,6 +492,15 @@ describe('companion dress-up', () => {
   it('dresses painted friends in whole outfits, with no separate body things', () => {
     expect(thingsFor(fox, 'body')).toEqual(['None']);
     expect(thingsFor(fox, 'head')).toContain('Cozy beanie');
+  });
+
+  it('has markings, eye colours and lashes painted for each friend in every outfit', () => {
+    for (const [i] of companions.entries()) {
+      const cut = cutOf(i);
+      if (!cut) continue;
+      expect(petLayerSheets[cut]).toHaveLength(thingsFor(i, 'head').length);
+      expect(markingsFor(i).length).toBeGreaterThan(1);
+    }
   });
 
   it("saves markings and worn things by name, among that friend's own", () => {

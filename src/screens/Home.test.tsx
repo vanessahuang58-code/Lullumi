@@ -65,13 +65,11 @@ describe('Home', () => {
     await renderHome();
     expect(screen.queryByRole('link', { name: /^Keep reading/ })).toBeNull();
     cleanup();
-    save('open-book', { book: 'night-bakery', optional: false });
-    save('bookmark:night-bakery', { id: 'night-bakery', page: 3, picks: [] });
+    save('open-books', [{ book: 'night-bakery', page: 3, optional: false }]);
     await renderHome();
     const link = await screen.findByRole('link', { name: /^Keep reading .*, page 4 of / });
     expect(link.getAttribute('href')).toBe('/read?book=night-bakery&resume=1');
-    forget('open-book');
-    forget('bookmark:night-bakery');
+    forget('open-books');
   });
 
   it('offers two vibes and shows stories only once one is picked', async () => {

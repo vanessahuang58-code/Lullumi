@@ -21,6 +21,8 @@ export const closeUp = {
   head: { girl: [-14, -110, 372], boy: [-22, -96, 372] },
   /** The same without the room for a tall hat. */
   low: { girl: [4, -62, 336], boy: [-4, -46, 336] },
+  /** From the face down to the ends of a boa. */
+  neck: { girl: [54, 24, 296], boy: [6, 82, 354] },
   bag: { girl: [30, 190, 330], boy: [-10, 242, 390] },
   whole: { girl: [-90, -14, 590], boy: [-190, -14, 750] },
   smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
@@ -47,6 +49,7 @@ export function accessoryChoice(look: LookValues, a: number): Option {
   // A glow shows best around the kid's own head.
   if (sheet === 'hair' || vapor) return kidOption(name, wearing, 'all', closeUp.magic[look.kid]);
   // Worn on the back, so only the kid shows what it is.
-  if (place === 'bag' && back) return kidOption(name, wearing, 'all', closeUp.back[look.kid]);
+  if (sheet === 'piece' && place === 'bag' && back)
+    return kidOption(name, wearing, 'all', closeUp.back[look.kid]);
   return accessoryOption(accessory, look.kid, skinTones[look.skin]![1]);
 }

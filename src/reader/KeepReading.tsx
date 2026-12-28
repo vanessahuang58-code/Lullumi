@@ -8,13 +8,13 @@ import { GlowHeading } from '@/ui/GlowHeading';
 import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
-import { useOpenBook } from './openBook';
+import { useOpenBooks } from './openBooks';
 import { readerWords } from './readerWords';
 
 // The home page and library are in English, like the titles on them.
 const copy = readerWords.en;
 
-/** The book the child is partway through, a tap away from its page; nothing when there is none. */
+/** The book the child read last and hasn't finished, a tap away from its page; nothing when there is none. */
 export function KeepReading() {
   // What is saved is only known once the page is running.
   if (!useHydrated()) return null;
@@ -26,7 +26,7 @@ export function KeepReading() {
 }
 
 function LeftOff() {
-  const book = useOpenBook();
+  const [book] = useOpenBooks();
   if (!book) return null;
   return (
     <Link href={book.href} asChild>

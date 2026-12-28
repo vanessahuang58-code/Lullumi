@@ -4,9 +4,10 @@ import type { Language } from '@/language/language';
 
 import {
   clipsPlaying,
+  loadMs,
+  partsOf,
   playClips,
-  recordingsFor,
-  recordingsPending,
+  prepareNarration,
   stopClips,
 } from './recordedVoice';
 import { tokens } from './words';
@@ -16,45 +17,58 @@ export { narrateAs } from './recordedVoice';
 /**
  * Says words out loud: with Lullumi's recorded storyteller when the words
  * were recorded (see `recorded.ts`), else with the device's own voice. Both
- * are free, and nothing leaves the device. `slow` stretches each sound, for
- * sounding a word out, and always uses the device's voice. The recordings are in
- * English, so words in another `language` use the device's voice for it.
+ * are free, and nothing leaves the device. `slow` says them more slowly,
+ * for a word a child is learning. The recordings are in English, so words in
+ * another `language` use the device's voice for it.
  * Returns how to stop these words, which leaves any said after them alone.
  */
 export function say(
   text: string,
-  { slow = false, language = 'en', onDone }: SayOptions = {},
+  { slow = false, language = 'en', recorded = text, onDone }: SayOptions = {},
 ): () => void {
   hush();
   const turn = ++sayings;
   const stop = () => {
     if (turn === sayings) hush();
   };
-  const deviceOnly = slow || language !== 'en';
+  const deviceOnly = language !== 'en';
+  const pending = deviceOnly ? undefined : prepareNarration(recorded);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
+  if (pending) ends?.wait(loadMs);
   const speak = (voice?: string) => {
-    // Other words, or a hush, came while the recordings were still on their way.
-    if (turn !== sayings) return;
-    const withDevice = (voice?: string) =>
-      Speech.speak(text, {
-        language: voiceCodes[language],
-        voice,
-        rate: slow ? 0.5 : 0.85,
-        pitch: 1.05,
-        onDone: ends?.onDone,
-        onError: ends?.onError,
-        onStopped: ends?.onStopped,
-      });
-    const clips = deviceOnly ? undefined : recordingsFor(text);
-    if (clips === undefined) withDevice(voice);
-    else {
-      // A recording that can't be fetched or played leaves the words to the device.
-      playClips(clips, {
-        onDone: ends?.onDone,
-        onError: () => withDevice(),
-        onTalking: ends?.stillTalking,
-      });
-    }
+    // Without a recording, the device says the words, not the name they are recorded under.
+    const parts = deviceOnly
+      ? [{ words: text }]
+      : partsOf(recorded).map((part) => (recorded === text ? part : { ...part, words: text }));
+    const sayFrom = (at: number) => {
+      // Other words, or a hush, came while the recordings loaded or the last part was said.
+      if (turn !== sayings) return;
+      const part = parts[at];
+      if (part === undefined) return ends?.onDone();
+      const next = () => sayFrom(at + 1);
+      const withDevice = () =>
+        Speech.speak(part.words, {
+          language: voiceCodes[language],
+          voice,
+          rate: slow ? 0.5 : 0.85,
+          pitch: 1.05,
+          onDone: next,
+          onError: next,
+          onStopped: ends?.onStopped,
+        });
+      if (part.clips === undefined) withDevice();
+      else {
+        ends?.wait(loadMs);
+        playClips(part.clips, {
+          speed: slow ? slowSpeed : 1,
+          onDone: next,
+          // Recordings that can't be fetched or played leave these words to the device.
+          onError: withDevice,
+          onTalking: () => ends?.wait(),
+        });
+      }
+    };
+    sayFrom(0);
   };
   if (language !== 'en') {
     const known = deviceVoices.get(language);
@@ -68,11 +82,19 @@ export function say(
     }
     return stop;
   }
-  const pending = deviceOnly ? undefined : recordingsPending();
   if (pending === undefined) speak();
-  else void pending.then(() => speak());
+  else {
+    void pending.then(() => {
+      if (turn !== sayings) return;
+      ends?.wait();
+      speak();
+    });
+  }
   return stop;
 }
+
+/** How fast a recording plays when words are said slowly. */
+const slowSpeed = 0.7;
 
 /** The device's voice for each language. */
 const voiceCodes: Readonly<Record<Language, string>> = { en: 'en-US', es: 'es-US', zh: 'zh-CN' };
@@ -144,17 +166,19 @@ function endOnce(onDone: (how: SayEnd) => void, longestMs: number) {
   };
   const cut = () => end('cut');
   cutCurrent = cut;
-  const silentAfter = () => setTimeout(() => end('said'), longestMs);
-  let silent = silentAfter();
+  let silent = setTimeout(() => end('said'), longestMs);
   return {
     onDone: () => end('said'),
     onError: () => end('said'),
     onStopped: cut,
-    /** Starts the wait over: a recording that plays on shows the voice is not silent. */
-    stillTalking: () => {
+    /**
+     * Starts the wait for a silent voice over, `more` longer while words load: a
+     * recording that plays on shows the voice is not silent.
+     */
+    wait: (more = 0) => {
       if (ended) return;
       clearTimeout(silent);
-      silent = silentAfter();
+      silent = setTimeout(() => end('said'), longestMs + more);
     },
   };
 }
@@ -166,6 +190,8 @@ export interface SayOptions {
   readonly slow?: boolean;
   /** The language of the words; English when left out. */
   readonly language?: Language;
+  /** What the words are recorded under, if not the words themselves: see `partInWord`. */
+  readonly recorded?: string;
   /** Called once when the voice stops: always, even if the device never reports. */
   readonly onDone?: (how: SayEnd) => void;
 }

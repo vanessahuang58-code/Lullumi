@@ -50,6 +50,9 @@ export const brand = {
   dayVeil: 'rgba(251, 248, 255, 0.62)',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The dashboard's panes of dark glass, and the dark that lets its galaxy shine. */
+  nightGlass: 'linear-gradient(180deg, rgba(58, 44, 130, 0.92), rgba(30, 22, 84, 0.94))',
+  goldEdge: 'rgba(255, 214, 140, 0.75)',
   /** The music button's dark glass. */
   noteGlass: 'rgba(52, 42, 116, 0.86)',
   /** Behind the row that stays at the top of a page. */
@@ -121,10 +124,19 @@ export const reward = {
   cheer: 'rgba(42, 32, 104, 0.92)',
   /** The golden light behind something just won. */
   prizeLight:
-    'radial-gradient(circle at 50% 46%, #fff3c4 0%, #ffd97a 30%, rgba(246, 176, 74, 0.6) 55%, rgba(246, 176, 74, 0) 82%)',
+    'radial-gradient(circle at 50% 46%, #ffeeb0 0%, #f7c862 20%, rgba(224, 150, 58, 0.72) 44%, rgba(190, 116, 52, 0.32) 66%, rgba(160, 90, 60, 0) 88%)',
   /** What shows before the softened painting loads. */
   haze: '#b9a5d8',
 } as const;
+
+/** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
+export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
+  Pink: ['#ff8fb8', '#ff5d9e', '#ffc2da', '#ffffff', '#ffc93c'],
+  Blue: ['#67a9f0', '#3b82e0', '#b5dbff', '#ffffff', '#ffc93c'],
+  Purple: ['#a98ae8', '#7f57d6', '#d9c8ff', '#ffffff', '#ff8fb8'],
+  Gold: ['#ffc93c', '#f0a51f', '#ffe9a3', '#ffffff', '#ff9d5c'],
+  Rainbow: ['#ff8fb8', '#ffc93c', '#67a9f0', '#8fd8b8', '#a98ae8', '#ff9d5c'],
+};
 
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
@@ -214,4 +226,12 @@ export const paper = {
   /** The dashed frame a child draws in. */
   frame: '#9a94b8',
   shadow: 'rgba(20, 16, 48, 0.25)',
+} as const;
+
+/** The confetti and the glowing cheers when a character is finished. */
+export const party = {
+  papers: [brand.honey, brand.peach, '#ff8fb8', '#8fd6ff', '#b7a4ff', '#9be8c4', '#fff6e3'],
+  pink: '#ffb0cf',
+  blue: '#a5e3ff',
+  mint: '#b5f0d3',
 } as const;

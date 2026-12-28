@@ -14,6 +14,7 @@ import {
   freckles,
   freeHairColors,
   freeOutfits,
+  freeShoes,
   hairColors,
   heights,
   kidLayers,
@@ -29,6 +30,7 @@ import {
   skinTones,
   smiles,
   type Kid,
+  type Place,
 } from './options';
 
 /** Every pick in the character builder, as an index into its list of options. */
@@ -272,23 +274,25 @@ export function surprise(
   const any = (count: number) => Math.floor(random() * count);
   /** Another choice than the one picked now. */
   const other = (count: number, now: number) => (now + 1 + any(count - 1)) % count;
-  const layers = kidLayers[look.kid];
+  const { hair } = kidLayers[look.kid];
   if (page === 'features')
     return {
       ...look,
-      hairStyle: other(layers.hair.length, look.hairStyle),
+      hairStyle: other(hair.length, look.hairStyle),
       hairColor: other(freeHairColors, look.hairColor),
       eye: other(eyeColors.length, look.eye),
     };
   // Mostly plain cloth, so a pattern is a treat.
   const pattern = (count: number) => (random() < 0.35 ? any(count) : 0);
-  const outfit = other(freeOutfits(look.kid), look.outfit);
+  const free = freeOutfits(look.kid);
+  const outfit = free[other(free.length, free.indexOf(look.outfit))]!;
   const loose = looseBottoms(look.kid);
+  const shoes = freeShoes(look.kid);
   return {
     ...look,
     outfit,
     pants: random() < 0.6 ? matchFor(look.kid, outfit) : loose[any(loose.length)]!,
-    shoeStyle: any(layers.shoeStyles.length),
+    shoeStyle: shoes[any(shoes.length)]!,
     topColor: any(clothColors.length),
     top: pattern(clothPatterns.length),
     bottomColor: any(clothColors.length),
@@ -298,11 +302,28 @@ export function surprise(
   };
 }
 
+/** The look with bare legs, so no hem hides the tops of boots. */
+export function bareLegged(look: LookValues): LookValues {
+  const { outfits, bottoms } = kidLayers[look.kid];
+  const outfit = outfits.findIndex((o) => bottoms.some((b) => b.bare && b.name === o.bottom));
+  return { ...look, outfit, pants: bottoms.findIndex((b) => b.name === outfits[outfit]?.bottom) };
+}
+
+/** Every place an accessory takes. */
+const placesOf = (a: number): readonly Place[] => {
+  const { place, onBack } = accessories[a]!;
+  return onBack ? [place, 'back'] : [place];
+};
+
 /** Keeps the last accessory picked in each place. */
 export function wearOnePerPlace(worn: readonly number[]): number[] {
-  const byPlace = new Map<string, number>();
-  for (const a of worn) byPlace.set(accessories[a]!.place, a);
-  return [...byPlace.values()];
+  return worn.reduce<number[]>(
+    (kept, a) => [
+      ...kept.filter((k) => !placesOf(k).some((place) => placesOf(a).includes(place))),
+      a,
+    ],
+    [],
+  );
 }
 
 /** Puts an accessory on, swapping out the one in its place, or takes it off if worn. */
@@ -440,12 +461,15 @@ const oldOutfits: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     'Button jacket': 'Suit jacket',
   },
 };
+/** Bottoms no longer offered, and the closest one now. */
+const oldBottoms: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
+  girl: {},
+  boy: { 'Skinny jeans': 'Straight jeans' },
+};
 const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
   girl: {
     Classic: 'Star sneakers',
-    'Canvas sneakers': 'Star sneakers',
     Trainers: 'Chunky sneakers',
-    'Slip-ons': 'Star sneakers',
     'Black strap shoes': 'Bow flats',
     'Cream strap shoes': 'Bow flats',
     'Bow boots': 'Fluffy boots',
@@ -454,7 +478,6 @@ const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
     Classic: 'White sneakers',
     Trainers: 'Running shoes',
     'Dress shoes': 'Loafers',
-    'Slip-ons': 'Loafers',
     'Fluffy boots': 'Adventure boots',
     'Space boots': 'Adventure boots',
   },
@@ -534,6 +557,7 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
     own(
       'pants',
       kidLayers[kid].bottoms.map((b) => b.name),
+      oldBottoms[kid],
     );
     own(
       'shoeStyle',

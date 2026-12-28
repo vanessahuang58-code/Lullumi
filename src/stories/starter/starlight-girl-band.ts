@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Nova, Dream and {name} make a band for the Galaxy Song Festival!',
-  'Dream plays drums. Nova plays keytar. {name} sings! But their shirts are plain.',
-  '“One, two, ready, GO!” Dream bangs the flowerpot drums. Stomp, stomp!',
-  'Nova plays the keytar. But it goes “Mrow! Mrrrow!” Cat sounds!',
-  '{name} finds a tiny switch. It says CAT. Flip it to STAR!',
-  'Festival night! A big stage, a big crowd, lots of glow sticks. Wiggle!',
-  'They start to sing, and then… click! The lights go out. FREEZE!',
-  'It is so dark. But {name} looks down. The shirt stars are glowing!',
-  '{name} sings in the dark: “We shine where we stand!”',
-  'Everyone holds up glow sticks. The whole park glows like stars!',
-  'The big lights come back on. “Off, please!” shouts the crowd.',
-  'At the very end, the keytar goes “Mrow!” Everyone mrows back!',
+  'Nova the cat, Dream the bunny and {name} make a band! They will play at a big show on Saturday night.',
+  'Dream plays the drums. Nova plays the keytar. That’s a piano that you hold like a guitar! {name} sings. But their shirts are so plain!',
+  'Now they play! “One, two, ready, GO!” Dream bangs on her drums. Bang, bang, BANG! Stomp, stomp!',
+  'Nova plays her keytar. But it goes, “Mrow! Mrrrow!” It sounds just like a cat! What’s wrong with it?',
+  '{name} finds a little switch on it. It says CAT! Nova’s tail must have bumped it. {name} flips it to MUSIC. Now it sounds right!',
+  'It’s Saturday night! There’s a big stage. There are so many people, and they all have glow sticks! Wiggle!',
+  'The band starts to sing. Then, click! All the lights go out! They stop playing. FREEZE!',
+  'It’s so dark. Nobody can see! But {name} looks down. The stars on their shirts are glowing!',
+  'So {name} keeps singing in the dark. “We are the Starlight Band! We shine where we stand!”',
+  '“Hold up your glow sticks!” says {name}. Everyone holds them up. Now the whole park looks like a sky full of stars!',
+  'Then the big lights come back on. “Turn them off!” everyone shouts. They liked it better in the dark!',
+  'At the end, Nova’s tail bumps the switch again. “Mrow!” goes the keytar. “MROW!” everyone sings back!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

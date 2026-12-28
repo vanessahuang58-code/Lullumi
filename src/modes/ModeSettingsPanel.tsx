@@ -5,11 +5,12 @@ import { Choices } from '@/ui/Choices';
 import { SettingLabel, SettingSwitch } from '@/ui/InfoTip';
 
 import { modeChoiceText, useModeChoice } from './useModeChoice';
-import { clockHour, nightHours } from './time';
+import { clockHour, hoursRange, type DayHours } from './time';
 import {
   modeChoices,
   nightInteractions,
   storiesPerNightRange,
+  unfinishedBooksChoices,
   type NightInteraction,
 } from './settings';
 
@@ -34,8 +35,27 @@ export function ModeSettingsPanel() {
           options={modeChoices.map((value) => ({ value, text: modeChoiceText[value] }))}
           value={settings.choice}
           onChange={choose}
-          about={`Auto turns to Night at ${clockHour(nightHours.from)} and back to Day at ${clockHour(nightHours.to)}.`}
+          about={`Auto turns to Night at ${clockHour(settings.nightFrom)} and back to Day at ${clockHour(settings.dayFrom)}.`}
         />
+      </Card>
+
+      <Card padding="4" radius="lg">
+        <Stack gap="4">
+          <StartTime
+            label="🌙 Night starts at"
+            about="From then on, only bedtime stories open from your child's planet. Daytime sleeps."
+            which="nightFrom"
+            at={settings.nightFrom}
+            onChange={update}
+          />
+          <StartTime
+            label="☀️ Day starts at"
+            about="From then on, daytime stories open again and Nighttime sleeps."
+            which="dayFrom"
+            at={settings.dayFrom}
+            onChange={update}
+          />
+        </Stack>
       </Card>
 
       <Card padding="4" radius="lg">
@@ -85,18 +105,29 @@ export function ModeSettingsPanel() {
       </Card>
 
       <Card padding="4" radius="lg">
+        <Choices
+          label="🔖 Unfinished books at a time"
+          options={unfinishedBooksChoices.map((value) => ({
+            value: String(value),
+            text: value === null ? 'No limit' : String(value),
+          }))}
+          value={String(settings.unfinishedBooks)}
+          onChange={(picked) =>
+            update({
+              unfinishedBooks: unfinishedBooksChoices.find((value) => String(value) === picked),
+            })
+          }
+          about="Then your child finishes one before opening another new book. Bedtime and daytime books count separately. Books they finished before always open, and you can swap one out."
+        />
+      </Card>
+
+      <Card padding="4" radius="lg">
         <Stack gap="4">
           <SettingSwitch
             label="🔊 Read daytime books aloud"
             about="The storyteller reads each page as it opens. Bedtime books always do. Turn it off to read together yourselves; the speaker button still reads a page."
             checked={settings.readByDay}
             onChange={(readByDay) => update({ readByDay })}
-          />
-          <SettingSwitch
-            label="🔖 Finish one book first"
-            about="A child who leaves a book partway finishes it before opening another new one. Books they finished before always open, and you can let them swap."
-            checked={settings.finishFirst}
-            onChange={(finishFirst) => update({ finishFirst })}
           />
           <SettingSwitch
             label="🎵 Background music"
@@ -129,6 +160,55 @@ export function ModeSettingsPanel() {
   );
 }
 
+/** Half an hour at a time. */
+const step = 0.5;
+
+/** When Night or Day starts, moved earlier or later. */
+function StartTime({
+  label,
+  about,
+  which,
+  at,
+  onChange,
+}: {
+  readonly label: string;
+  readonly about: string;
+  readonly which: keyof DayHours;
+  readonly at: number;
+  readonly onChange: (hours: Partial<DayHours>) => void;
+}) {
+  const { min, max } = hoursRange[which];
+  return (
+    <Inline justify="between" align="center" gap="3" wrap="wrap">
+      <SettingLabel label={label} about={about} nativeID={which} />
+      <Inline gap="2" align="center" wrap="nowrap">
+        <Button
+          tone="accent"
+          variant="soft"
+          accessibilityLabel={which === 'nightFrom' ? 'Night earlier' : 'Day earlier'}
+          disabled={at <= min}
+          onPress={() => onChange({ [which]: at - step })}
+        >
+          −
+        </Button>
+        <Text role="headingLg" accessibilityLabelledBy={which} style={styles.time}>
+          {clockHour(at)}
+        </Text>
+        <Button
+          tone="accent"
+          variant="soft"
+          accessibilityLabel={which === 'nightFrom' ? 'Night later' : 'Day later'}
+          disabled={at >= max}
+          onPress={() => onChange({ [which]: at + step })}
+        >
+          +
+        </Button>
+      </Inline>
+    </Inline>
+  );
+}
+
 const styles = StyleSheet.create({
+  time: { minWidth: 104, textAlign: 'center' },
   count: { minWidth: 32, textAlign: 'center' },
 });

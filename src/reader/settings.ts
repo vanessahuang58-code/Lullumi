@@ -33,11 +33,34 @@ export function pageWaits(often: ReadAloudOften, page: number): boolean {
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
 
+/** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
+export interface NameSound {
+  readonly name: string;
+  readonly sound: string;
+}
+
+const isNameSound = (value: unknown): value is NameSound =>
+  typeof value === 'object' &&
+  value !== null &&
+  typeof (value as NameSound).name === 'string' &&
+  typeof (value as NameSound).sound === 'string' &&
+  /^[a-z]+$/.test((value as NameSound).sound);
+
+/** The recorded name to say for the child's, if a grown-up picked one for the name as it is now. */
+export function nameSoundOf({
+  name,
+  nameSound,
+}: Pick<ReaderSettings, 'name' | 'nameSound'>): string | undefined {
+  return nameSound?.name === name.trim() ? nameSound.sound : undefined;
+}
+
 /** Who the hero is, how the words read, and the grown-up's reading help: set once, used by every book. */
 export class ReaderSettings extends Entity {
   readonly id = 'reader';
   /** The child's name, which the story uses wherever it says `{name}`. */
   readonly name: string = '';
+  /** The recorded name that sounds like the child's, where a grown-up picked how to say it. */
+  readonly nameSound: NameSound | null = null;
   /** The child's school grade, which picks how hard a book's words are. */
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
@@ -77,6 +100,7 @@ export class ReaderSettings extends Entity {
       // A name saved before the name box kept blocked words out.
       name:
         typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
+      ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
@@ -114,6 +138,7 @@ function gradeSavedBefore({ age, level }: SavedBefore): SchoolGrade | undefined 
 export type ReaderSettingsValues = Pick<
   ReaderSettings,
   | 'name'
+  | 'nameSound'
   | 'grade'
   | 'words'
   | 'wordHelp'
@@ -142,7 +167,7 @@ export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings>;
 type SavedSettings = ReaderSettingsValues & Pick<ReaderSettings, 'sameHelp'>;
 
 /** The child's part of the settings, which setup asks for. */
-export type ChildSettings = Pick<ReaderSettings, 'name' | 'grade' | 'words'>;
+export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' | 'words'>;
 
 const settingsName = 'reader-settings';
 
@@ -228,58 +253,67 @@ export const getBookmark = new Endpoint(async ({ book }: { book: string }) => sa
   name: 'getBookmark',
 });
 
-/** The one book a child is partway through, which waits to be finished; `book` is '' for none. */
-export class OpenBook extends Entity {
-  readonly id = 'open';
-  readonly book: string = '';
+/** A book the child is partway through. */
+export interface OpenBook {
+  /** The book's id. */
+  readonly book: string;
+  /** The page to go on from, as in its bookmark. */
+  readonly page: number;
   /** A book read before, or one a family without an account is trying: it never keeps other books shut. */
-  readonly optional: boolean = false;
+  readonly optional: boolean;
+}
 
-  static override key = 'OpenBook';
+/** The books a child is partway through, the last one read first. */
+export class OpenBooks extends Entity {
+  readonly id = 'open';
+  readonly books: readonly OpenBook[] = [];
 
-  static override process(input: Partial<OpenBook>): Partial<OpenBook> {
+  static override key = 'OpenBooks';
+
+  static override process(input: Partial<OpenBooks>): Partial<OpenBooks> {
+    const books = Array.isArray(input.books) ? (input.books as readonly Partial<OpenBook>[]) : [];
     return {
       id: 'open',
-      book: typeof input.book === 'string' ? input.book : '',
-      optional: input.optional === true,
+      books: books.flatMap(({ book, page, optional }) =>
+        typeof book === 'string' && Number.isInteger(page) && page! > 0
+          ? [{ book, page: page!, optional: optional === true }]
+          : [],
+      ),
     };
   }
 }
 
-const openBookName = 'open-book';
-type OpenBookValues = Pick<OpenBook, 'book' | 'optional'>;
-const noBook: OpenBookValues = { book: '', optional: false };
-const savedOpenBook = () => ({ ...noBook, ...loadSaved<OpenBookValues>(openBookName) });
+const openBooksName = 'open-books';
+const savedOpenBooks = () =>
+  OpenBooks.process({ books: loadSaved<readonly OpenBook[]>(openBooksName) }).books!;
 
-export const getOpenBook = new Endpoint(async () => ({ id: 'open', ...savedOpenBook() }), {
-  schema: OpenBook,
-  name: 'getOpenBook',
+function saveOpenBooks(books: readonly OpenBook[]) {
+  save(openBooksName, books);
+  return { id: 'open', books };
+}
+
+export const getOpenBooks = new Endpoint(async () => ({ id: 'open', books: savedOpenBooks() }), {
+  schema: OpenBooks,
+  name: 'getOpenBooks',
 });
 
-/**
- * Saves the place in a book, which makes it the open one; back at page 0 it is
- * open no more. An optional book never takes the place of a book that waits.
- */
+/** Saves the place in a book, which makes it an open one; back at page 0 it is open no more. */
 export const savePlace = new Endpoint(
   async ({ optional, ...bookmark }: BookmarkValues & Pick<OpenBook, 'optional'>) => {
     save(bookmarkName(bookmark.id), bookmark);
-    const before = savedOpenBook();
-    const waits = before.book !== '' && before.book !== bookmark.id;
-    let open = before;
-    if (bookmark.page > 0) {
-      if (!(optional && waits)) open = { book: bookmark.id, optional };
-    } else if (!waits) open = noBook;
-    save(openBookName, open);
-    return { bookmark, open: { id: 'open', ...open } };
+    const others = savedOpenBooks().filter(({ book }) => book !== bookmark.id);
+    const { id: book, page } = bookmark;
+    return {
+      bookmark,
+      open: saveOpenBooks(page > 0 ? [{ book, page, optional }, ...others] : others),
+    };
   },
-  { schema: { bookmark: Bookmark, open: OpenBook }, name: 'savePlace', sideEffect: true },
+  { schema: { bookmark: Bookmark, open: OpenBooks }, name: 'savePlace', sideEffect: true },
 );
 
-/** A grown-up lets the child open another book. The place in the one left is kept. */
+/** A grown-up lets the child leave a book unfinished. The place in it is kept. */
 export const letGoOfOpenBook = new Endpoint(
-  async () => {
-    save(openBookName, noBook);
-    return { id: 'open', ...noBook };
-  },
-  { schema: OpenBook, name: 'letGoOfOpenBook', sideEffect: true },
+  async ({ book }: Pick<OpenBook, 'book'>) =>
+    saveOpenBooks(savedOpenBooks().filter((open) => open.book !== book)),
+  { schema: OpenBooks, name: 'letGoOfOpenBook', sideEffect: true },
 );
