@@ -632,7 +632,7 @@ function planPages({
 
   const [first, second, third] = pickScenes({
     premise,
-    where: sceneWhere[recipe.kind],
+    where,
     night,
     isMystery,
     picker,

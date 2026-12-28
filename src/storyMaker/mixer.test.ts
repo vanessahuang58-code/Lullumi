@@ -98,10 +98,11 @@ describe('the Story mixer', () => {
   });
 
   it('keeps a long book’s small adventures where the story is', () => {
-    const ids = (kind: StoryKind) =>
-      Array.from({ length: 30 }, (_, s) => make({ kind, length: 'long', seed: 900 + s })).flatMap(
-        ({ entry }) =>
-          entry.keys.filter((k) => k.startsWith('scene:')).map((k) => k.slice('scene:'.length)),
+    const ids = (kind: StoryKind, idea = '') =>
+      Array.from({ length: 30 }, (_, s) =>
+        make({ kind, idea, length: 'long', seed: 900 + s }),
+      ).flatMap(({ entry }) =>
+        entry.keys.filter((k) => k.startsWith('scene:')).map((k) => k.slice('scene:'.length)),
       );
     const where = (id: string) => scenes.find((scene) => scene.id === id)!.where;
     expect(ids('galaxy').map(where)).not.toContain('outdoors');
@@ -109,6 +110,10 @@ describe('the Story mixer', () => {
     expect(ids('bedtime').map(where)).not.toContain('outdoors');
     for (const kind of ['silly', 'teamwork', 'mystery'] as const) {
       expect(ids(kind).map(where)).not.toContain('cozy');
+      // A place in space has space adventures, whatever the kind.
+      const inSpace = ids(kind, 'a cat on the rings of saturn').map(where);
+      expect(inSpace).toContain('space');
+      expect(inSpace).not.toContain('outdoors');
     }
   });
 

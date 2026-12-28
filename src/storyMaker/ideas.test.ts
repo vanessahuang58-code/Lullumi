@@ -192,6 +192,9 @@ describe('what a child’s idea may bring into a story', () => {
     for (const [text, thing] of [
       ['a firetruck', 'fire truck'],
       ['a ball', 'ball'],
+      ['a sandwich', 'sandwiches'],
+      ['a hamburger', 'burgers'],
+      ['a plane', 'airplane'],
     ] as const) {
       expect(readIdea(text, dictionary).heard).toEqual([thing]);
     }

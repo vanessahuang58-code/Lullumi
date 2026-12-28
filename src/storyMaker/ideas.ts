@@ -220,6 +220,7 @@ const sameAs: Readonly<Record<string, string>> = {
   plane: 'airplane',
   firetruck: 'fire truck',
   hamburger: 'burgers',
+  sandwich: 'sandwiches',
 };
 
 /** Every ingredient by its lowercase name (and without a final "s"), built once. */
