@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Boom-chicka-boom! Welcome to the DINO DISCO, {name}!',
-  'Here’s the rule. Everyone shows a move. Everyone copies. Show us your move!',
-  'Stella the stegosaurus spins. Her plates whistle. Wheee! Everybody spin!',
-  'Percy the pterodactyl flaps. Whoosh! Everybody flap!',
-  'Tricia the triceratops bops her horns. Bop, bop! Everybody bop!',
-  'Now it’s Theo the T-Rex. “Sorry, excuse me.” But his arms are too tiny!',
-  '“Sorry,” says Theo. “I don’t have a move.” He twiddles his tiny fingers.',
-  '{name} sees the twiddle. “Theo! That’s a move!”',
-  'Elbows in, fingers wiggle, feet shuffle. It’s the Tiny Arm Shuffle!',
-  'Now the whole disco copies Theo! Even sleepy DJ Bonbon!',
-  'FREEZE! Everyone freezes like a fossil. Then… DANCE!',
-  '“Sorry… I mean, THANK YOU!” says Theo, and shuffles all night.',
+  'Boom-chicka-boom! Welcome to the DINO DISCO, {name}! It’s a big party where dinosaurs dance.',
+  'Here’s how it works. One dinosaur does a dance move. Then everyone copies it! “Show us your move!”',
+  'First is Stella. She’s a stegosaurus. She spins round and round. Wheee! Everybody spin!',
+  'Next is Percy. He’s a dinosaur who can fly. He flaps his big wings. Whoosh! Everybody flap!',
+  'Next is Tricia. She has three horns on her head. She bops them up and down. Bop, bop! Everybody bop!',
+  'Now it’s Theo the T-Rex. He tries to flap. He tries to clap. But he can’t! His arms are too tiny!',
+  '“I’m sorry,” says Theo. “I don’t have a move.” He’s shy, so he wiggles his tiny fingers.',
+  '{name} sees Theo’s fingers wiggle. “Theo! Look at your fingers! That IS a move!”',
+  'Tuck in your arms. Wiggle your fingers. Shuffle your feet. {name} calls it the Tiny Arm Shuffle!',
+  'Theo does his move. And now ALL the dinosaurs copy Theo! Tuck, wiggle, shuffle!',
+  'FREEZE! Everyone stops and stands very still. Wait for it… Now DANCE!',
+  '“Thank you, {name}!” says Theo. He has a move of his own! He dances the Tiny Arm Shuffle all night long.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

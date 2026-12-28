@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Guard the Glowmelon, Thudlow. Open only for MOONBEAM and our tune. Love, Ma.”',
-  'A parcel with a bow! “Have a nap. Your best friend!!!”',
-  '“Thank you for the bow. I will NOT nap. Thudlow.”',
-  'A squeaky duck! “Go and squeak it far away!”',
-  '“The more presents you send, the more I wonder why.”',
-  'A cushion and a lullaby. Thudlow yawns. His eyes droop…',
-  '“Nearly! But I see a bushy tail behind the wheelbarrow.”',
-  'A new note: “It’s me, Ma. MOONBEAM. Open up!”',
-  '{name} looks closely. Purple ink? Ma writes in pencil!',
-  'Thudlow writes: “If you are Ma, whistle our tune.”',
-  'Pfff… pfft… honk. “I have a cold. Just open!”',
-  '“Ma always does BOTH. The door stays shut!”',
-  'The real Ma comes home, whistling. The sneak trips on the ribbons!',
-  '“Sorry. I only wanted to taste a Glowmelon. Lucan.”',
-  '“Next time, just ask,” writes Ma. “Bring a spoon.”',
-  'Melon for everyone! “Thank you, {name}. Your FRIEND, Thudlow.”',
+  'Thudlow is a big guard dog. {name} is helping him today. There’s a note from Ma. “Don’t open the door for anyone! I’ll say MOONBEAM and whistle our song.”',
+  'Here’s a box with a big bow! “Dear Dog, Here’s a treat! Now take a nap. From your best friend!!!” Hmm. Who sent it?',
+  'Thudlow writes back. “Thank you for the bow. But I will NOT nap. I have to guard Ma’s melon.”',
+  'Here’s another box. It’s a toy duck! “Go and play with it, very far away! From your best friend!!!”',
+  '“You keep giving me presents,” writes Thudlow. “Why? I think you want something!”',
+  'Here’s a soft pillow and a music box. It plays a sleepy song. Thudlow yawns. His eyes start to close…',
+  'Thudlow wakes up! “That was close!” he writes. “And I can see you! There’s a fluffy tail behind that cart!”',
+  'Now here’s a new note. “It’s me, Ma! MOONBEAM! Open the door! From your best friend, Ma.”',
+  '“Wait!” says {name}. “This note is in purple pen. Ma always writes with a pencil!” Is it really Ma?',
+  'Thudlow knows what to do. He writes, “If you’re really Ma, whistle our tune.”',
+  'Pfff… pfft… honk! That’s not a tune! “I have a cold,” says the note. “Just open the door!”',
+  '“Ma says the word AND she whistles,” writes Thudlow. “You can’t whistle. So you’re not Ma. The door stays shut!”',
+  'Here comes the real Ma! She’s whistling their tune. The sneaky one runs away and trips on the bows! It’s a fox!',
+  'The fox writes a note. “I’m sorry. I tried to trick you. I just wanted to taste the melon. From Lucan.”',
+  '“Next time, just ask me,” writes Ma. “Come to the fair with us, and bring a spoon!”',
+  'They all eat the melon at the fair. Yum! “Thank you, {name},” writes Thudlow. “You’re my REAL friend.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

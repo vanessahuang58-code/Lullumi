@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sleeps over at the windmill. “Bedtime,” says Grandma.',
-  '“The moon is rock,” says Grandma. “Cheese!” says Cheddar. Grandma can’t whisper. Her whisper is LOUD!',
-  '“Why do you think it’s cheese?” asks {name}.',
-  '“I’ll tell you,” says Grandma. “I’ll tell it!” says Cheddar.',
-  'When Cheddar was tiny, he could not sleep.',
-  'Grandma took him up to the round window.',
-  'The moon came up behind a big cheese!',
-  'Baby Cheddar pointed. His first word was “Cheese!”',
-  '“So we named you Cheddar,” says Grandma.',
-  '“Grandpa thought the stars were sugar,” says Grandma.',
-  'Grandma finds Grandpa’s old telescope.',
-  'The moon has holes. “Holey cheese!” says Cheddar.',
-  'Grandma gives them seed cake. Cheddar loves it.',
-  '“Rock.” “Cheese.” They both laugh.',
-  'Grandma tucks in {name} and Cheddar.',
-  '“Cheese,” whispers Cheddar. “Rock,” whispers Grandma. Goodnight! An owl outside hoots back!',
+  '{name} is sleeping at Cheddar’s house. Cheddar is a little mouse. He lives in a windmill with his grandma. “It’s bedtime,” says Grandma.',
+  '“The moon is made of cheese!” says Cheddar. “No, it’s made of rock,” says Grandma. Then she whispers it. But Grandma can’t whisper! Her whisper is so LOUD! “ROCK!”',
+  '{name} laughs. “Why do you think it’s cheese?” {name} asks Cheddar.',
+  '“I know why,” says Grandma. “I’ll tell you the story.” “I’ll tell it!” says Cheddar. “You were a baby,” says Grandma. “You don’t remember!” So Grandma tells it.',
+  'When Cheddar was a tiny baby, he couldn’t sleep one night. He cried and cried.',
+  'So Grandma picked him up and took him to the top of the windmill. They looked out of the little round window.',
+  'They could see a house. A big, round cheese was sitting in its window. Then the moon came up right behind the cheese! It made the cheese glow!',
+  'Baby Cheddar stopped crying. He pointed at it. And he said his very first word. “Cheese!” He thought the moon was cheese!',
+  '“Cheddar is a kind of cheese,” says Grandma. “So that’s what we named you!” “Oh!” says Cheddar. “I didn’t know that!”',
+  '“Your grandpa was just like you,” says Grandma. “He thought the stars were made of sugar!”',
+  'Grandma opens a big box. Grandpa’s old telescope is inside! You look in it to see things that are very far away. “This is for you,” she says.',
+  'They look at the moon. It’s full of round holes. “Cheese has holes too!” says Cheddar. “I told you! It’s cheese!”',
+  'Now it’s time for a snack. Grandma made a cake with seeds and berries. Yum! Mice love seeds. Cheddar eats three pieces!',
+  '“It’s okay if we don’t think the same thing,” says Grandma. “We still love each other.” “Rock,” says Cheddar. “Cheese,” says Grandma. They both laugh.',
+  'Grandma tucks {name} and Cheddar into bed, next to the round window. The moon shines in.',
+  '“Cheese,” whispers Cheddar. “ROCK,” whispers Grandma. It’s so loud that an owl far away hears it. Hoo! Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

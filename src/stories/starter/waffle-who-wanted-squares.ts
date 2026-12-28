@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is everything about waffles. Rule one: waffles LOVE squares.',
-  'Waffles have sixteen square pockets for keeping square treasures.',
-  'Waffles love square windows, square tiles and checkerboards.',
-  'This is Wilbur. Wilbur lives at {name}’s house. One pocket is empty.',
-  'Most important rule: NEVER put a waffle on a round plate. Never!',
-  'Grandpa can’t find his glasses. He squints. “Plate, please!”',
-  'Grandpa pops Wilbur on it. Wilbur wobbles. Wilbur ROLLS!',
-  'Out of the kitchen, out the dog flap, down Crumpet Lane!',
-  'Through the park, past the swings, toward the duck pond!',
-  '{name} remembers rule one. Squares! And a napkin is a square!',
-  '{name} lays the napkin down. Wilbur sees it and flops. Phew!',
-  'Grandpa’s glasses were on his head. They are square. Uh-oh.',
+  'Do you know about waffles? Here’s the first rule. Waffles LOVE squares!',
+  'A waffle is full of little square pockets. It likes to keep square things in them, like a stamp or a button.',
+  'Waffles love square windows. They love square tiles on the floor. They love anything that’s square!',
+  'This is Wilbur. He’s a waffle, and he lives at {name}’s house. All his pockets are full but one. He wants one more square!',
+  'Here’s the most important rule. NEVER put a waffle on a round plate! Round plates make waffles roll away!',
+  'It’s time for breakfast. Grandpa can’t find his glasses, so he can’t see very well. “Please give me a plate,” he says.',
+  'Grandpa puts Wilbur on the round plate. Uh-oh! Wilbur wobbles. Then he tips up like a wheel. And he ROLLS away!',
+  'Wilbur rolls out of the kitchen. He rolls out of the dog’s little door. He rolls all the way down the street!',
+  'He rolls through the park and past the swings. Oh no! He’s going to roll right into the duck pond!',
+  'Then {name} remembers the first rule. Waffles love squares! {name} has a napkin from breakfast. And a napkin is a square!',
+  '{name} puts the napkin down on the grass. Wilbur sees the square and stops rolling. Flop! He lies down on it. Phew! He’s safe.',
+  'Then Grandpa finds his glasses. They were on his head! And look, the glasses are square. Wilbur can’t stop looking at them. Uh-oh!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

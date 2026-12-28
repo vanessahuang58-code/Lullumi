@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Today I’m jumping off the high board!” says Lumi.',
-  'Lumi climbs up, tells a joke, and climbs back down.',
-  'Lumi climbs up, tells another joke, and climbs down again.',
-  'The third time, Lumi just climbs down. No joke.',
-  '“Lumi, are you telling jokes because you’re scared?” “…Maybe.”',
-  '“It’s okay to wait,” says {name}. They eat orange slices.',
-  '{name} shows a trick: breathe, count to three, say “surprise!”',
-  'They try it in the shallow end. Plop! It works!',
-  'Lumi climbs up again. No jokes this time.',
-  'Breathe. One, two, three. “A surprise, not a scary!” JUMP!',
-  'A tiny splash. Lumi pops up with the biggest grin!',
-  '“Again!” says Lumi. {name} laughs. Even the lifeguard laughs.',
+  '{name} and Lumi are at the pool. “Today I will jump off the high board!” says Lumi. It’s very high up!',
+  'Lumi goes up the ladder and looks down. Then Lumi tells a joke. Everyone laughs. And Lumi goes back down the ladder!',
+  'Lumi goes up again. Lumi tells one more joke. And Lumi goes back down again!',
+  'The next time, Lumi doesn’t tell a joke. Lumi just goes back down.',
+  '“Lumi, are you scared?” asks {name}. “Is that why you tell jokes?” Lumi looks down. “…Maybe.”',
+  '“It’s okay to be scared,” says {name}. “You don’t have to jump today.” They sit and eat some oranges.',
+  '“But I want to jump,” says Lumi. So {name} shows Lumi a trick. “Take a big breath. Count to three. Then say, ‘This isn’t scary. It’s a surprise!’”',
+  'They try it first where the water isn’t deep. One, two, three! Plop! It works!',
+  'Lumi goes up the high ladder again. No jokes this time.',
+  'A big breath. One, two, three. “This isn’t scary. It’s a surprise!” And Lumi JUMPS!',
+  'Plip! It’s a tiny splash. Lumi pops up with a big smile. Lumi did it!',
+  '“Again!” says Lumi. And {name} laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

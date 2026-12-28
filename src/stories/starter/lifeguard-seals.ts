@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At Sunny Cove, three seals sit on the red lifeguard tower. Arf!',
-  '{name} gets a whistle. “Seal Safety Says: swim between the flags!”',
-  'A beach ball floats away, and a girl runs after it. Toot-toot!',
-  '“Let it go and tell a lifeguard!” Doodle zooms out and brings it back.',
-  'Uh-oh! The waves are creeping up to the twins’ sandcastle.',
-  '“Build up high, where the sand is dry!” Everyone builds a new castle.',
-  'Doodle sees something shiny in the dunes. It’s a turtle shell!',
-  'A sleepy sea turtle needs to get to the sea, but people crowd around.',
-  '“Seal Safety Says: give turtles space!” Everyone steps back.',
-  '{name} and the seals make a smooth path lined with shells.',
-  'Plod, plod, plod. The turtle reaches the waves. Splash! Off she swims.',
-  'At sunset, {name} blows three toots. Toot-toot-toot! All clear!',
+  'Three seals sit up high at the beach. They are Skipper, Toots and Doodle. They’re lifeguards! They keep everyone safe. Arf!',
+  'They give {name} a whistle. {name} can be a lifeguard too! “Seal Safety Says: swim between the flags!” That’s where the seals can see you.',
+  'A beach ball blows out into the sea. A little girl runs after it. That’s not safe! Toot-toot!',
+  '“Seal Safety Says: let the ball go, and tell a lifeguard!” The girl stops. Doodle swims out and gets the ball for her.',
+  'Uh-oh! The twins made a sandcastle. But the waves are getting closer and closer. They will wash it away!',
+  '“Seal Safety Says: build up high, where the sand is dry!” So they all make a new castle, far from the waves.',
+  'Doodle loves shiny things. Now Doodle sees something shiny in the grass. Is it a toy? No! It’s a turtle’s shell!',
+  'It’s Hattie, a big sea turtle. She wants to go back to the sea. But there are too many people around her. She’s scared to move.',
+  '“Seal Safety Says: give turtles space!” So everyone takes big steps back.',
+  '{name} and the seals make a path in the sand for her. They put shells on both sides. It goes right down to the water.',
+  'The turtle walks down the path, very slowly. Plod, plod, plod. Splash! She’s in the sea! Off she swims.',
+  'The sun goes down. {name} blows the whistle three times. Toot-toot-toot! That means everyone is safe.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

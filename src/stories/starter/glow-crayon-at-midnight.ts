@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is midnight. Everyone sleeps, but not {name}.',
-  'Under the pillow is a crayon that draws with light!',
-  '“Slowly,” whispers {name}. Together, they draw a moon.',
-  'Then a glowing path, out the window and over the roofs.',
-  'The path ends at a quiet sea. {name} draws a boat.',
-  'The crayon draws stars in the water. One… two… three.',
-  'A big, sleepy whale comes up. It yawns a long hum.',
-  'The whale carries the boat home, humming softly.',
-  'The lines get softer and softer, like whispers.',
-  'At the window, {name} draws a bed and climbs in.',
-  'The crayon draws the covers up, slowly, to the chin.',
-  'The glow goes small. Goodnight, whale. Goodnight, {name}.',
+  'It’s the middle of the night. Everyone is asleep. Only {name} is awake.',
+  'There’s a magic crayon under the pillow. It draws with light! Zig! Zag! It draws much too fast.',
+  '“Slowly,” whispers {name}. {name} holds the crayon, and they draw a moon. The moon lights up the room.',
+  'Then they draw a path made of light. It goes out the window and over the roofs. {name} walks on it.',
+  'The path stops at a quiet sea. {name} draws a little boat to ride in.',
+  'The crayon draws stars in the water. One… two… three. It’s getting slower now.',
+  'Then they draw a big whale. The whale is sleepy too. It yawns, and the yawn sounds like a soft song.',
+  '{name} and the boat ride home on the whale’s back. The whale hums all the way.',
+  'Now the crayon is getting tired. Its light is very, very soft.',
+  'They’re home. {name} draws one more thing. It’s a big, soft bed! And {name} climbs in.',
+  'The crayon draws a blanket, all by itself. It goes slowly up to {name}’s chin.',
+  'The crayon lies down on the pillow. Its light gets small. Goodnight, whale. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

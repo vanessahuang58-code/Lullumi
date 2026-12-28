@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Mexico, before Christmas, neighbors walk with candles and sing.',
-  'They knock on a door. “Come in!” says Abuela.',
-  'A big star piñata hangs in the yard. Diego holds the stick.',
-  'Bonk! Diego hits the piñata. It swings, but nothing falls out.',
-  'Everyone takes a turn. Bonk, bonk, bonk! It just spins.',
-  'The punch is cooling down, and everyone is tired.',
-  '“We’ll never get the candy,” says Diego.',
-  '{name} sees one gold ribbon hanging under the star.',
-  '{name} gives it a pull. Candy and oranges rain down!',
-  'Everyone shares the treats and sips warm fruit punch.',
-  '“Sometimes a gentle pull works best,” says Abuela.',
-  'Lumi pokes in a head and walks around like a star!',
+  '{name} and Lumi visit Diego in Mexico. It’s almost Christmas. At night, the neighbors walk down the street with candles and sing. It’s called a procession.',
+  'They knock on doors and ask to come in. It’s part of the song! At the last house, Diego’s grandma opens the door. “Come in!”',
+  'There’s a big paper star in the yard. It’s a piñata, and it’s full of candy! You hit it with a stick to get the candy out.',
+  'Diego hits it. Bonk! It swings up high. But no candy comes out.',
+  'Everyone tries. Bonk, bonk, bonk! The star just spins.',
+  'They try for a long time. Now everyone is tired. But the star is still closed.',
+  '“We’ll never get the candy,” says Diego. He sits down.',
+  '{name} looks under the star. It has lots of pink ribbons. But one ribbon is gold!',
+  '{name} pulls the gold ribbon. Pop! A little door opens! Candy and oranges fall down like rain!',
+  'Everyone shares the candy. They have a warm fruit drink too.',
+  '“You don’t always have to hit hard,” says Grandma. “Sometimes a little pull is best.”',
+  'Then Lumi puts the empty star on like a hat and walks around in it! Everyone cheers.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

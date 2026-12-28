@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Today is Huxley the garbage truck’s birthday. Nobody said a word.',
-  'Lift, tip, crunch, beep! Huxley straightens every wonky bin. “Hmph.”',
-  'But {name} knows about the birthday. And {name} has a plan.',
-  'At number one, Huxley finds a birthday message inside the lid. “For me?”',
-  'At number seven, a balloon! Pudding the cat is guarding it.',
-  'At number twelve, a drawing of Huxley wearing a crown!',
-  'Huxley’s headlights go a little misty. “Hmph. Just dust.”',
-  'Lift, tip, crunch, beep, all the way down Larkspur Street.',
-  'Back at the depot, the big gates are shut. Honk?',
-  'The gates swing open. “SURPRISE!” shout {name} and all the neighbors!',
-  '“I thought nobody knew,” says Huxley. “We always know,” says {name}.',
-  'Huxley lines up all his presents, very neatly. Beep beep hooray!',
+  'Huxley is a garbage truck. Today is his birthday! But nobody said happy birthday to him.',
+  'He goes to work. Lift, tip, crunch, beep! He empties the bins, and he puts them back in a neat row.',
+  'But {name} knows it’s his birthday. And {name} has a secret plan!',
+  'Huxley opens the first bin. There’s a note in the lid. It says, “HAPPY BIRTHDAY, HUXLEY!” “Is this for me?” he asks.',
+  'At the next house, there’s a red balloon on the bin. Pudding the cat is there too.',
+  'At the next house, there’s a picture in the lid. It’s Huxley, and he’s wearing a crown!',
+  'Huxley’s eyes get a little wet. “It’s just dust,” he says.',
+  'Lift, tip, crunch, beep! Every bin on the street has something for him!',
+  'Then he drives back to the garage where he sleeps. The big gates are shut. That’s funny. They are always open. Honk?',
+  'The gates open. “SURPRISE!” {name} and all the neighbors are there! And there’s a cake!',
+  '“I thought nobody knew,” says Huxley. “We all knew,” says {name}. “You help us every day.”',
+  'Huxley puts his presents in a neat row. This is the best birthday ever! Beep beep hooray!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

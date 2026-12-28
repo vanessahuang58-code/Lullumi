@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} minds the goats. Little Pipsy will not stop. BOING!',
-  'Boing, boing! Off she goes with the picnic basket. Oops!',
-  'Grimble the wolf jumps out. SNATCH! “My snacks now!”',
-  'Pipsy says, “Okay. But first, play a tune for my dance?”',
-  'Grimble loves his flute. TOOOOT! Pipsy dances. Tippy-tap, BOING!',
-  '“Again!” TOOT, TOOT! Pipsy dances right on his foot.',
-  '{name} hears the toot. “Pogo! Truffle! Follow that toot!” Woof!',
-  'Grimble plays with his eyes shut. He does not hear paws.',
-  'WOOF! WOOF! “EEP!” Grimble drops the basket and runs up a tree!',
-  '“I am a snatcher, not a tooter! I should not have stopped!”',
-  '{name} finds Pipsy and the basket. A grumpy wolf sulks in the tree.',
-  'Grimble sniffs. “For me? Not snatched?” “Shared,” says {name}.',
-  'Picnic time! Toot, says the flute. Boing, says Pipsy. Woof!',
+  '{name} is taking care of some goats on a hill. Pipsy is the smallest goat, and she can’t stop jumping. BOING! BOING!',
+  'Boing, boing, boing! Oops! The picnic basket gets stuck on her horns. She jumps right into the woods with it!',
+  'Grimble the wolf jumps out. SNATCH! He grabs the basket. “These are my snacks now!” he says.',
+  'Pipsy sees that he has a flute. She thinks of a trick. “Okay,” she says. “But can you play a song first, so I can dance?”',
+  'Grimble loves to play his flute! He plays it very loud. TOOOOT! Pipsy dances. Tippy-tap, BOING!',
+  '“Play it again!” says Pipsy. TOOT, TOOT, TOOOT! She wants somebody to hear it. She dances on his foot. Ow!',
+  'Up on the hill, {name} hears the flute. “Something’s wrong! Come on, dogs! Run to that sound!” Woof!',
+  'Grimble plays with his eyes shut. He’s so loud that he can’t hear the dogs coming.',
+  'WOOF! WOOF! “EEP!” Grimble drops the basket, and he runs up a tree!',
+  '“I should have run away with the snacks,” says Grimble. “But I stopped to show off!”',
+  '{name} gives Pipsy a big hug. The basket is safe too. But there’s a sad wolf up in the tree.',
+  '{name} holds up some food for him. “Is it for me?” asks Grimble. “Yes,” says {name}. “We like to share. You don’t have to grab.”',
+  'Now they all have a picnic together! Grimble plays his flute. Toot! Pipsy dances. Boing! The dogs sing too. Woof!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Sukkot! Eli’s family built a little hut.',
-  'The roof is made of leafy branches.',
-  'They eat dinner in the hut. Smell the lemon!',
-  'Tonight they will sleep in the hut!',
-  'But Lumi put on too many leaves. No stars!',
-  'Rustle, rustle! Something is outside!',
-  'Eli pulls his sleeping bag up high.',
-  '{name} sees a little nose by the apples.',
-  'It’s a hedgehog, eating a fallen apple!',
-  'Lumi moves one branch. Stars peek through!',
-  'They count the stars through the leaves.',
-  'The hedgehog snores like a tiny whistle.',
+  'It’s a holiday called Sukkot. Eli’s family built a little hut in the garden. {name} and Lumi come to stay.',
+  'The roof is made of branches with leaves. It has little holes in it, so you can see the stars!',
+  'They eat dinner in the hut. Grandpa shows them a bumpy yellow fruit. It smells like a lemon.',
+  'Tonight, Eli, {name} and Lumi will sleep out here! They get in their sleeping bags.',
+  'But Lumi put too many leaves on the roof. Now it covers the holes, and they can’t see the stars!',
+  'Rustle, rustle! Something is moving outside in the dark!',
+  '“What’s that?” whispers Eli. He hides in his sleeping bag.',
+  '{name} looks out. There’s a tiny nose down by the apples. Sniff, sniff!',
+  'It’s just a little hedgehog! It’s eating an apple that fell down. It isn’t scary at all!',
+  'Then Lumi moves a branch off the roof. Now there’s a hole. And there are the stars!',
+  'They lie down and count the stars. One, two, three…',
+  'The hedgehog goes to sleep by the door. It snores like a tiny whistle. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

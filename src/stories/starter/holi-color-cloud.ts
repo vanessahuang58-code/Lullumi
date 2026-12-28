@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Asha invites {name} to Holi.',
-  'There are bowls of bright color powder.',
-  'Everyone throws colors. Happy Holi!',
-  'A big grey cloud drifts over.',
-  'Rumble! Will rain wash the colors away?',
-  'The cloud is sad. It’s only grey.',
-  '{name} sees the cloud wants to play.',
-  'Everyone throws colors up to the cloud!',
-  'Whoosh! Pink, yellow, green and blue!',
-  'The cloud rains soft, colorful drops.',
-  'Everyone dances in the colorful rain.',
-  'Now the cloud comes back every Holi.',
+  'It’s spring! Asha asks {name}, Lumi and Dream to come to Holi. It’s a party full of colors!',
+  'There are bowls of soft, bright powder: pink, green, yellow and blue. You throw it in the air!',
+  'Everyone throws the colors and laughs. “Happy Holi!” Now Lumi is pink, and Dream is green!',
+  'Then a big grey cloud comes. Rumble!',
+  'Oh no! If it rains, it will wash the colors away!',
+  '“You are all so colorful,” says the cloud. “And I’m just grey. Nobody plays with me.”',
+  '“The cloud isn’t mad,” says {name}. “It’s sad. It wants to play with us!”',
+  'So everyone throws lots of color, way up high, all over the cloud!',
+  'Whoosh! Now the cloud is pink, yellow, green and blue! It giggles!',
+  'Then it rains. But now the rain is colorful too!',
+  'Everyone dances in the colorful rain. The cloud dances too!',
+  'And now the cloud comes back every spring to play at Holi.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

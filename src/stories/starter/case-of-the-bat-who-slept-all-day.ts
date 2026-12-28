@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Dream knock at the apple barn. “Flit! Come and play!” “Zzzz.”',
-  'Every day, Flit the bat sleeps. Why? A case for detectives!',
-  'Dream’s guess: “Flit is sick!” She packs a wagon with EVERYTHING.',
-  'Clue one: Flit hangs upside down, wrapped in her wings.',
-  'Clue two: the wagon squeaks. Flit mumbles, “Not my morning yet…”',
-  'Clue three: Farmer Petunia says, “Flit wakes up at sunset.”',
-  '“Flit isn’t sick,” says {name}. “Flit’s morning is our night!”',
-  '“Then let’s play when Flit wakes up,” says {name}.',
-  'Sunset! Flit wakes, stretches and flaps out into the pink sky.',
-  'Flit squeaks and listens for echoes. Zoom! No bumps!',
-  'Case closed! Now they play every evening, at sunset.',
-  'In the morning, Flit yawns, “Goodnight!” Dream tries hanging upside down. Flop!',
+  'Flit is a bat. She lives in a barn. {name} and Dream the bunny want to play with her. “Flit! Come and play!” “Zzzz.” She’s asleep.',
+  'They come back the next day. “Zzzz.” And the next day. “Zzzz.” Why does Flit sleep all day? {name} and Dream will be detectives and find out!',
+  '“I think Flit is sick,” says Dream. So she fills a wagon with soup and blankets to help her feel better.',
+  'They look for clues. Here’s the first one. Flit sleeps upside down! Her wings are wrapped around her like a blanket. That’s how bats sleep.',
+  'Here’s another clue. The wagon squeaks, and Flit wakes up a little. “It’s not my morning yet,” she says.',
+  'Here’s the last clue. Farmer Petunia tells them, “Flit always wakes up when the sun goes down.”',
+  '“Now I know!” says {name}. “Flit isn’t sick! Bats sleep in the day, and they wake up at night. Our night is her morning!”',
+  '“So let’s play at sunset, when the sun goes down,” says {name}. “Then we will all be awake!”',
+  'The sun goes down. The sky is pink. Flit wakes up! She stretches her wings and flies out of the barn.',
+  'How does Flit fly in the dark? She squeaks! The sound bounces off the trees and comes back to her ears. So she knows where the trees are!',
+  'The detectives did it! Now the three friends play every day when the sun goes down.',
+  'Then the sun comes up, and Flit goes to sleep. Dream tries to sleep upside down too. Flop! Bunnies can’t do that!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} and Dream the bunny knock on the door of Petunia’s apple barn. “Flit! Come and play!” From the rafters: “Zzzz.”',
-  'The next day: “Zzzz.” And the next: “Zzzz.” Every day, Flit the bat sleeps. A case for detectives!',
+  'The next day: “Zzzz.” And the next: “Zzzz.” Every single day, Flit the bat sleeps. But why? It’s a case for two good detectives!',
   'Dream has a guess. “Poor Flit must be sick!” She piles a wagon with a blanket, a thermometer and three bowls of soup.',
-  'Clue number one: Flit hangs upside down from a beam, wrapped up in her wings like a tiny umbrella.',
+  'Clue number one: Flit hangs upside down from a beam, wrapped up in her wings like a tiny umbrella. That’s how bats sleep.',
   'Clue number two: the wagon wheel squeaks. Flit opens one eye and mumbles, “Five more minutes. It’s not my morning yet.”',
-  'Clue number three: under the beam, there are little moth wings. And Farmer Petunia says, “Flit wakes up at sunset.”',
-  '{name} puts the clues together. “Flit isn’t sick! Bats are nocturnal. Flit’s morning is our evening. They sleep all day!”',
+  'Clue number three: under the beam, there are little moth wings, left over from dinner. And Farmer Petunia says, “Flit always wakes up at sunset.”',
+  '{name} puts the clues together. “Flit isn’t sick! Bats are nocturnal. That means they sleep all day and wake up at night. Flit’s morning is our evening!”',
   '“Our day is Flit’s night,” says {name}. “So let’s play at sunset, when we’re both awake!”',
   'Sunset. The sky goes pink. Flit unwraps, stretches and flaps out of the barn. Bats are the only furry animals that fly!',
-  '{name} shouts “Hello!” at the barn wall. “Hello!” comes back: an echo! Flit uses echoes to zoom between trees.',
-  'Case closed! Every evening, when the sun goes down, the three friends play together in the orchard.',
+  '{name} shouts “Hello!” at the barn wall. “Hello!” comes back: an echo! Flit squeaks and listens for echoes, so she can zoom between trees in the dark.',
+  'Case closed! Now, every evening when the sun goes down, the three friends meet in the orchard and play together.',
   'At sunrise Flit yawns, “Goodnight!” Dream tries sleeping upside down in the apple tree. Flop! Not for bunnies.',
 ];
 

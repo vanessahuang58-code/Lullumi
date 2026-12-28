@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here’s what you need to know about Ignatius the mole. He’s fussy.',
-  'Ignatius loves three things: tunnels, tidiness and BIG words.',
-  'He keeps his words in jars. MAGNIFICENT. GARGANTUAN. SCRUMPTIOUS.',
-  'The big rule: never keep a word in a jar too long!',
-  'But Ignatius never opens his jars. The words get dusty.',
-  'Tamsin the vole thinks GARGANTUAN is a cheese. “Hmph!” says Ignatius.',
-  'Nobody understands his jars. Ignatius has no words left for himself.',
-  '{name} spots the tiniest jar. Its lid is loose!',
-  'Pop! MINUSCULE means very, very tiny. “Like that ant!” says {name}.',
-  'One jar at a time, they let the words out. GARGANTUAN means enormous!',
-  'Soon the meadow uses big words for tiny things. “A scrumptious seed!”',
-  'The jars are empty. Ignatius is happy. Well, flabbergasted.',
+  'This is Ignatius. He’s a mole. He lives under the ground. He likes everything to be just so.',
+  'Ignatius loves big, long words. The bigger, the better! He doesn’t like small words. Hmph!',
+  'He keeps his big words in jars! There’s one word in every jar. There’s MAGNIFICENT. There’s GARGANTUAN. There’s SCRUMPTIOUS.',
+  'But there’s a rule about words. You have to use them! If nobody uses a word, everyone forgets what it means.',
+  'Ignatius never opens his jars. “My words are too special,” he says. So the words get dusty.',
+  'His friends don’t know the words. Tamsin the vole thinks GARGANTUAN is a kind of cheese! “Hmph!” says Ignatius.',
+  'Ignatius is lonely. But he can’t tell anyone. All his best words are shut up in jars!',
+  'Then {name} sees the tiniest jar of all. Its lid is loose!',
+  'Pop! Out comes the word MINUSCULE. “It means very, very tiny,” says Ignatius. “Like that ant!” says {name}. That’s right!',
+  'They open the jars one by one. Ignatius tells what each word means. MAGNIFICENT means great. GARGANTUAN means very, very big!',
+  'Soon all the animals use the big words. “This seed is SCRUMPTIOUS!” says Tamsin. That means it’s very yummy!',
+  'Now the jars are empty, and Ignatius has lots of friends to talk to. He’s FLABBERGASTED! That means very, very surprised.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

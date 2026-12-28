@@ -83,7 +83,7 @@ export default {
         '{name} tiptoes into the garden to look. Under a bush is a silver slipper. A little hedgehog is asleep inside it!',
         '“It’s so warm in here,” says the hedgehog. So {name} gives him a fuzzy sock to sleep in. He likes it! Now {name} can take the slipper.',
         'The other slipper is in the pond. A frog is using it as a boat! {name} finds him a big leaf to float on, and he gives back the slipper.',
-        'Now {name} has both slippers. But the moon is so far up! So she sends down a long, shiny moonbeam, like a string made of light.',
+        'Now {name} has both slippers. But the moon is so far up! So the moon sends down a long, shiny moonbeam, like a string of light.',
         '{name} hangs the slippers on the moonbeam, and up they float! The moon puts them on and wiggles her toes. “Ahhh.” The stars start to yawn.',
         'The moon pulls a cloud over her like a blanket. “Thank you, {name}. Sweet dreams.” Now everyone has cozy toes, and everyone can sleep.',
       ],
