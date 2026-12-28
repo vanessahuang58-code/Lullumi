@@ -74,6 +74,7 @@
 "It takes all of them, and Professor Pebble too, to heave it onto the cart.": ["03f0ef2c65d66d49fac64f79cef05f0b"],
 "It was the rule.": ["eb6633940cad4ced9c7ba0b9b465900f"],
 "It’s a wet pinecone.": ["47bc78219109d7b2177195401342f127"],
+"It’s bigger.": ["2a9793c51c4ead688df2bd808f1e1ba8"],
 "It’s his favorite thing in the world.": ["7e0418822813edee8d4c737248c193fe"],
 "It’s parade day in Muddleby, with drums and balloons and a brass band in red.": ["193753bf77cf7e33b2861d963a7de32b"],
 "It’s the biggest sneeze the desert has ever heard.": ["50870e7e0f24c67328a29b5115a639b2"],
@@ -87,6 +88,8 @@
 "Lumi yawns the biggest yawn in the whole world, so wide that a passing bee almost flies in.": ["0ecc7787566e03e5ae66455140ed2484"],
 "More cushions.": ["f9117d02a560a00a97af9ff0e96213f3"],
 "NEVER by day.": ["5d856e747bf4c742e4ab55125d3eb4ee"],
+"Nearly crying.": ["c0e3aeaeedf1a463540aae7e95bca67f"],
+"No clap.": ["c9f9a2915f8eab7caf01e7d6338d0ba2"],
 "No fur!": ["6f854d8edcd8c8cc2b4938e1b4e43893"],
 "Noor glows every night.": ["e1d6696f11d5c6f30ed88bdb84443899"],
 "Not if it’s a spaceship first!": ["95cd23aa02d2e3b955443104729c34dd"],
@@ -117,6 +120,7 @@
 "So Quimby squeezes through the gate for a tour.": ["8a780a5d26c5a4cd8fe102006cce0f48"],
 "So he roars and roars, all day.": ["e802335dcf04957aa2fbf56c2ac794fd"],
 "So the lion gets the hill!": ["dd3a9f013d17946ecce5654893aee959"],
+"So they each pick a raindrop at the top of the little back window, and the first drop to the bottom wins.": ["89a1358c65769ed54f5c4680fdbc15b5"],
 "Soft cloud sheep say, “Baa!”": ["cf2b23d243957a976202d2f81c6bf8d3"],
 "Soon there are fat orange pumpkins, crunchy carrots and sunflowers taller than an elephant.": ["ce4838e9a41b76c9eb5f5315977fb038"],
 "Sprinkles in Dad’s ears!": ["f0115499483b2b830f9243fb432c01d5"],
@@ -267,6 +271,7 @@
 "“The storm is a big problem,” says Bramley.": ["6fd41b71a5ae67da2c94b4bb8b96852f"],
 "“They’re for the Moon Supper,” she says.": ["2b5ba52d09666752eaf28737ba8e1096"],
 "“When you share good luck, it gets bigger.”": ["6364167b7dcfc8e0dc238369c329ef47"],
+"“Why does Stretch have to get small?” says {name}.": ["925b643894456e8a54294c49da8fd0e2", 0.02, "{name}."],
 "“You sing the Night Song with me.”": ["919999532383071e0215673541e4d029"],
 "": []
 }

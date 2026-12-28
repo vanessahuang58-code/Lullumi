@@ -194,6 +194,7 @@
 "twitch": ["70ef2536671a0e1d6b195f37f78ce197"],
 "win[dow]panes": ["4d4e3896862e4c4d38d389912936203a"],
 "{name} and Storm are her adventure friends.": ["{name}", 0.02, "59b81a83abb573d53442d50082407c38"],
+"{name} doesn’t.": ["{name}", 0.02, "1c78882dc7ee152b300b459f1c35d4c6"],
 "{name} finds one last piece of chalk.": ["{name}", 0.02, "6e84eab34d93544985e85b22cd84f649"],
 "{name} grabs a picture book for the trip to the shop.": ["{name}", 0.02, "e1ddb396181bb8d81e31e572f494e453"],
 "{name} opens it and reads very softly, so as not to startle anyone: “Float, little planet, gentle and slow.”": ["{name}", 0.02, "fc6e1e3e4b0738bd34420b40c6ee2ebd"],

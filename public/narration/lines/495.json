@@ -247,6 +247,7 @@
 "“Sit right there, please,” says Grizel.": ["cc347ff3c4163c8c32ce512be196c313"],
 "“Sleep also helps your body fix little scrapes and bruises, and it helps you fight off germs,” says Luna.": ["17d6caa3123aed3fceb90b3398fa6865"],
 "“Sorry, Mr Frog,” says Sefton.": ["694dc45b8e4f303679401cfb6c8e840d"],
+"“That’s all,” says {name}.": ["df1d2306474f00b59cb7485cefd1cbdc", 0.02, "{name}."],
 "“The New Year begins at the exact moment that spring begins,” says Grandma.": ["eeb49c8410f7196d25e48ec369d79048"],
 "“What if Humbug falls?” whispers {name}, looking at the hard, lumpy ground under the apple tree.": ["9f8f344b130bd1569a850be6f41276b1", 0.02, "{name}", 0.15, "db2aaac98856303ee371f67e4216011e"],
 "“Whoever gets that cloak off wins,” says Bellows, and he takes a big breath.": ["a29ca7c9c2ec5770d054384f95817c96"],

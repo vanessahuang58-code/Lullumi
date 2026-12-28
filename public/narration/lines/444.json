@@ -48,6 +48,7 @@
 "Her job is to keep the mice off the buns.": ["876e14c54be43b88480fbc3a039da6b8"],
 "Here is {name}, holding a lantern.": ["fe5d4c6f036a2c7f90119a6b0253ec88", 0.02, "{name}", 0.15, "33b7c0604156b1f152ed7801cc463282"],
 "He’s back in his mud.": ["c6183366133d3d47d738cf517c343765"],
+"He’s ever so bendy.": ["f1a947f30fe1415391ca0c333ae4a72e"],
 "Hi, Wimsy!": ["de04b9e7af212732547010d79680e1f4"],
 "Hopwell plays one soft song.": ["db2d5e0ab6647f787350dbea89510dc0"],
 "How should {name} and Marzipan get up to the weathervane: the attic stairs, or the bakery ladder?": ["a9390eeb6c4682e90013b79b5f7cf868", 0.02, "{name}", 0.02, "8f2f79f1b9f98d17110368ca0b89de33"],
@@ -67,6 +68,7 @@
 "Lumi is very, very curious.": ["1bb285ce9c7276d7de248f3ed9995199"],
 "Lumi pops up with the biggest grin!": ["19a9e6cf318709d43fe76b5497f12a3d"],
 "Marisol unrolls a big sheet of paper.": ["75dd448fb5b94c54915d9cb1da19e95b"],
+"Merlin opens his big book.": ["cca8ccb69f6c97b5791c9247e134b45c"],
 "Mote carries one feather.": ["31efa79a85b03431af766c49c5b962b9"],
 "Mungo sneezes again.": ["aa34269a2acd1ecdd005128adcc9ae6b"],
 "My lid won’t open!": ["ebf398cd99b131fa39909d629b463fe8"],
@@ -252,5 +254,6 @@
 "“While I’m gone, listen for the farmer.": ["bd623c3ebf853c0d9f2cddf63df9bfb4"],
 "“Who comes by, {name}?”": ["934e0756b52a780de66801c97cc5eb01", 0.15, "{name}."],
 "“With a hundred teeth!”": ["2da6c94361bd4ea523673c3d193c4791"],
+"“You’re a very smart tree,” says {name}.": ["83efe6c3c3d7a9241418b6d149a61b10", 0.02, "{name}."],
 "": []
 }

@@ -1,6 +1,7 @@
 {
 "A cat in a picture winks at them!": ["e70bbfce1e81949c63a62f1460305020"],
 "A little boy picks one up and tucks it proudly in his hair!": ["1fce0834f1ffc5ef66e836229ba54033"],
+"A passport is a book that proves who you are when you go to another country.": ["5e4f22635f7df6ee4aebf31db3104c24"],
 "A play, {name}!": ["ad7eb2c191e21931f85fa2cde734bc9d", 0.15, "{name}."],
 "A sad little man.": ["c7ae7227e0563222df289278cdf375d9"],
 "About sheep?": ["aebfb276d712ad0a7d7c240dbf6b567c"],
@@ -12,6 +13,7 @@
 "And Lumi has somehow left floury paw prints all over the table, all over the rolling pins and right on the end of Simran’s nose.": ["28395dcb94eebef1974480be3894c68f"],
 "And Mother Holle gives Lotte her spindle back too.": ["ddfab1b1a29b2e2c6a296b614f0132b9"],
 "And only drop it from very low.": ["764f243a85e506f0dc0a6407181e7fd6"],
+"And that’s not luck.”": ["45adc203642eb4c5fc4be86bd0b15f13"],
 "And the next time it rains, {name} looks very closely at every raindrop.": ["28b603e9eb4fd69e6951a3bdcf868044", 0.15, "{name}", 0.02, "5a6161e507e5b1e1716dd7de7757e875"],
 "At the Acorn Club, nobody listens to the cake recipe, and the result is a salt cake!": ["dedff5e14b4016b8c92d705cbd162892"],
 "At the big smile?": ["dc6ed4c3ce753e2f2635f55ed45f11dc"],

@@ -1,5 +1,6 @@
 {
 "A green stripe!": ["02b003b6ef99df77d9067d05935ac7b6"],
+"A leaf comes down.": ["f0ef00a2586f5f2eefe407cecdc2b031"],
 "A little boy giggles and holds out his plate.": ["fb5461d15801a7a792caba7cb110355e"],
 "A long, orange vegetable.": ["ed21bfa25ceb"],
 "A mole lives next door, deep under the ground.": ["8f66a1ec4d4f12bd82addb83d2affe38"],
@@ -183,6 +184,7 @@
 "{name} adds two pink wings, soft as petals.": ["{name}", 0.02, "9d2a576dd1b7b7998028db532cc7d68e"],
 "{name} and Jingle ride a sled through a snowy village.": ["{name}", 0.02, "2a1c036be0e90744cb2a289a081733ff"],
 "{name} blows a toy horn.": ["{name}", 0.04, "0e091c52391955d07397062db12a539b"],
+"{name} doesn’t rush over, and doesn’t say a word.": ["{name}", 0.02, "fbaf06b92eb61be2b7de213c53f3324d"],
 "{name} helps Pablo build a flamingo costume with a long neck and stilts for the Bird Beauty Contest.": ["{name}", 0.02, "09bac4045680"],
 "{name} hides the beach balls under a big blanket.": ["{name}", 0.02, "cfa276a689b0a8a60da774e12e2c1736"],
 "{name} looks over the edge and sees a giant head.": ["{name}", 0.02, "84f47a56fc7c939f3ff0cd62579606e5"],

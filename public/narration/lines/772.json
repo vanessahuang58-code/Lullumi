@@ -5,6 +5,7 @@
 "About two hundred and fifty years ago, in a village in England, a girl named Jane Austen was born.": ["a234f157c7005eb985bc35cbf975d898"],
 "After many years, they found a new home in a city called Konya.": ["345e1ef41473557ed27403a1865d9eb3"],
 "All the other sheep lie down too.": ["f2aef184a62b5d0ceef08abca76451c9"],
+"And everybody cheers and cheers.": ["30574a8c28ec1d798d95e108b1df4b8d"],
 "And nobody can have dessert!": ["3ef1c93d52ddd1949888de8deb99704b"],
 "And on the pillow, one more note: “Goodnight, {name}.": ["aec71583ac02b343a39ac0ab0817af9d", 0.15, "{name}."],
 "And one tiny, sleepy “…hee-haw” floats into the dark.": ["b31d73feb92f1a926287b3be9d966b03"],
@@ -23,6 +24,7 @@
 "But tonight, she goes HIC!": ["f17fc7d011fd"],
 "Clip-clop, clip-clop, off to the Show they all go.": ["a7fa6d754c64100836d00bd929ed3db7"],
 "Coach Luna helps {name} practice every day.": ["fa100632b6b86c97126deaf4122aa407", 0.02, "{name}", 0.03, "2d624c677db073b991c9b71f68220de4"],
+"Coo-coo, Mimi.": ["364c1724f3a6343a0c5de0d57cb805e0"],
 "Dancing backwards!": ["412399a03f61e92ac6d4e6831d8aa263"],
 "Did I miss it again?”": ["592d99d70f95289c31b568819ddaf545"],
 "Do you see that sprout down there?”": ["acd4d75b0d1b71aeade91eb7d0fe5b13"],
@@ -48,6 +50,7 @@
 "Here is my sign: NO TURNING.": ["ba2671f62c48f3096b4f445dc5044940"],
 "His antlers stick out every time.": ["b70911840ae548ee67aa2356741dbaec"],
 "Hop! goes the frog.": ["e3c47e6bcb4f51ee23e0c24a62d6442c"],
+"How I steer?": ["a2ee3f78ceaa42815a04b5b0f4d62862"],
 "How should {name} mark home on the map: with a big red X, or a drawing of the blue door?": ["e353bedefa31620f3f004b6c8bc22adc", 0.02, "{name}", 0.02, "91987aed9f71475a0ad60f16f07e9932"],
 "Hubert on drums?": ["36150e8500ed16c21734c5d2154b9f30"],
 "Hush now, oak tree.": ["fe4dc39c34144216c6e549247c2213b7"],
@@ -246,5 +249,6 @@
 "“With silver sails, a band and a cake as big as a whale!”": ["92c8f061eabb0a86057f24ce7aa799f1"],
 "“YES!” say the mice.": ["7d1b9ca7303c3ddb548b415dbded1d15"],
 "“You grew and you were kind,” he says.": ["33a4f9be2d499b631d08645b06929b0f"],
+"…One?": ["dee274341d0b1b7b14c5e88937745260"],
 "": []
 }

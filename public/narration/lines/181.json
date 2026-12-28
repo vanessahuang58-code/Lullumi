@@ -224,6 +224,7 @@
 "“A BIRD!” yells Edwina Weasel.": ["8c759358e16076e3c18f852c09ab91cc"],
 "“Absolutely nothing.”": ["4c61e17eb0e467a086a107e8de188094"],
 "“And what have you got now?”": ["510b1da5c29760aaa4ad42133c182731"],
+"“Because there’s always another game,” says {name}.": ["5fe35d88e8b709ae1a282b2667fe92ca", 0.02, "{name}."],
 "“Cheese!” says Cheddar.": ["7dfaeaeef66fbabf80a066aad8c5fa67"],
 "“Clouds are light,” he says.": ["de5cf4b46d453d6039622307230808ed"],
 "“Fluffy on the inside,” says Uncle.": ["953f3bb28e2ddd7de890e4c27392167c"],

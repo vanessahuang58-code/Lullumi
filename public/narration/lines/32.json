@@ -179,6 +179,7 @@
 "terra[cot]ta": ["ca02c1328206bad4d963e518d1072ea7"],
 "vroooom": ["4bfe8fc4aa1f1ed8ee56c2da089cef49"],
 "wi[pe]out": ["e42f6cf69e0f9f632cafda9bfc1a12eb"],
+"{name} finds Pip and Rory.": ["{name}", 0.02, "1a467b71d4c3809bebf7a0ca877cb2c3"],
 "{name} gently helps Scrimshaw wriggle out of the wool.": ["{name}", 0.02, "eb33015871bd93d6f92ffca8271c90cf"],
 "{name} giggles.": ["{name}", 0.02, "9a9f2ef92185"],
 "{name} is Honey Hollypot.": ["{name}", 0.02, "c8e016547d07c460236b11282ec70b14"],

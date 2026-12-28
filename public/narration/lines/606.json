@@ -21,6 +21,7 @@
 "Can balance on anything.": ["05590094f0fa"],
 "Captain Luna!": ["f640a98c6553218e239ba6c27b271046"],
 "Cedric says, “Pretty please, with sprinkles on top?”": ["56aa3f142d98a9d96cdc43075ba014ee"],
+"Cheese, mostly.": ["d65091275117dd8364c3073cf249aa21"],
 "Clue number two: Loretta’s fur is a little bit green.": ["f65a71e604fa3aad6e13b302ff9e2e6d"],
 "DOVECOTE SUPPER RULES.": ["f8d2c13a4285d23a0aa85482a43d4b3b"],
 "Dab! goes the brush as Mimi rolls through, and now she has a stripe of blue!": ["5e3cb3b6235418c0b470fb6f69c4f369"],
@@ -79,6 +80,7 @@
 "Just the right size!": ["f176723fb0f4156136621f7904023d2e"],
 "Long sticks, short sticks, bendy sticks.": ["b73b63d44bed83292aabef7b4ac32b48"],
 "Marisol’s pencil is lost!": ["d542afbd6c151b261ba162964354dbe5"],
+"Merlin the eagle has a tall purple hat, a cape with a star on it, and a Big Book of Plans that is nearly as big as he is.": ["ddeb1c114118b1a0389df4b307b70262"],
 "Moxley owns seven gold star-coins.": ["277e1332c0bb7ff6fb91581368d5574f"],
 "Mr Pinchquill, whose own quills are ironed very neatly, writes on his clipboard.": ["2b09404477c8c3a098a5b6491f58e2da"],
 "My friend {name} is helping me write.": ["71a1ac6c19a8bb272e14ce2508714cc4", 0.02, "{name}", 0.05, "7610a827a372daca2adb12e38cbb489f"],
@@ -234,6 +236,7 @@
 "“Tip three.": ["b6417c65886bfe603ceab7a31708c68e"],
 "“Water is always wet!” says Burr.": ["e9350d6c4dfdc097ae4431b3f8542bcd"],
 "“When the sun warms the air, it rises,” says Mrs. Adeyemi, “and cooler air rushes in to fill the space.": ["49045b18c039855cab32ef0bf3db4b57"],
+"“Who else can win?”": ["fb684840ee2055fb04266bbbaabca937"],
 "“Your room’s getting roomy,” says {name}, “and terribly buttony too!”": ["bfdfe577f129134c9810652dc7fe646d", 0.02, "{name}", 0.27, "e5ef4ee4d5d85d242986b3ca14d450a7"],
 "“…It did.”": ["803a2409de90c61a5ae455406ccabf07"],
 "": []

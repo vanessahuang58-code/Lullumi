@@ -26,6 +26,7 @@
 "But this morning, the Golden Cheese Wheel is missing from its velvet cushion!": ["67ce7bd5f73085cd12bc66dbc147d998"],
 "But when {name} and Rosie Rabbit look around, every single egg is gone!": ["e4b0010477ed7f1f599033e7a3ef74a4", 0.02, "{name}", 0.02, "abf9e191ead67ffc1525cda4daaccd38"],
 "By the gate, Queen Grandma stops to smell the roses.": ["80198d9ebf2dfb9cd71f0e01c7aae0a4"],
+"Climb it and see!": ["2823e99b8f14ccf3b48ecca86ae6a53f"],
 "Clue two is green stuff on her fur.": ["71bf60473516076617132b90fd69bf92"],
 "Cousin Fennywig, who is fifteen, very tall and in charge for the whole Saturday, nods very seriously.": ["62c2f5aa496a52af0bbb26e0f2337df2"],
 "Crumbs fly everywhere.": ["88c4917ad08d56035c2841161291f279"],
@@ -115,6 +116,7 @@
 "Out rolled the roller skate.": ["7cdcbed069e0ed2f1c6c28dea5f06eaa"],
 "Owl hoots into the jar.": ["5210b72c343be7d31932f13aa7188bf5"],
 "Parcel three: a velvet cushion and a music box that plays a soft lullaby.": ["eb15f36e7f9fe1feb1178d47077dbe36"],
+"Red, gold and blue lights shine on the ice.": ["1428c5fef88b99ff2013ba9dc5d831ca"],
 "Reefs need warm, clean water to stay healthy.": ["9255d382551d206239eb8d0bafc4dac4"],
 "Sad crow.": ["2958a2789bd3ce5a38c24e2ce53678fc"],
 "Safe and snug.": ["ad622a2b4512c4b58da5fd1ff789bd5e"],
@@ -166,6 +168,7 @@
 "This is an oyster.": ["7a76bceb81270edf442ad4cbd11c9099"],
 "This time he admires his knees.": ["ec29b35591f4a7fa9f7e5f589677f354"],
 "This time she spreads them out.": ["71f850aa9c430e67ccc94964fac309f6"],
+"Tsetseg has.": ["fbbd40af669d10e29ca4cd0107b8dfba"],
 "What should {name} play at the party: the big drum, or the jingly bells?": ["199d41a892879cd656f525a4ec9a00b8", 0.02, "{name}", 0.02, "de8c1281eac39f7a04227cda6690c405"],
 "Whatever you do, don’t leave your burrow!”": ["e60a7ff1c8e817999728ec515bcac35d"],
 "When the moon is big and bright, its light can make one too.": ["00847dddbd68248c4a2a633716d947eb"],
@@ -264,6 +267,7 @@
 "“We will,” {name} promises, and really means it.": ["fa250a42d6a16846eda8d20bc9068a5f", 0.02, "{name}", 0.02, "1dd1b5685aa6ab8060e0add1bbd6d171"],
 "“What a dull, dull, dreary day.”": ["dfe7c44a991e0da44c420d381ec9be40"],
 "“Why gobble?”": ["df6e44811c7ceb5d9320261a1fde3dab"],
+"“You could just ask me,” says Duck.": ["384fbc0125669c7983cda73c16374b3e"],
 "“Your Altitude!”": ["fdc44fa326c004abcac9f2f9247c8d21"],
 "": []
 }

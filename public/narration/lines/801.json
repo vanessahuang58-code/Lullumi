@@ -1,6 +1,7 @@
 {
 "A long whistle?": ["20cf3433f9daa4e0fb9e293d47f3886f"],
 "And Teddy too, all dressed in spots: red spots, pink spots, polka dots, a spot on each ear, a spot on the nose!": ["637be9216d062869b4b3d5b319f5757f"],
+"And don’t stop!": ["4812f9e70519195868ec677d8b330926"],
 "And down, down, down he comes, gently.": ["8fcbd063ebe6b731c1d838ec22677a57"],
 "And he’s so polite!": ["141311c3a37d2425783da938112a34ab"],
 "And the bubble stops growing.": ["e7c8847234bb96fc2139a0ed9d384961"],
@@ -160,6 +161,7 @@
 "Up on a grassy hill, {name} and the bots wait for evening.": ["805df50bde5688eeb9a49a06bd9e99cd", 0.15, "{name}", 0.02, "ac34ea1c9c09d3c531fff3728137893f"],
 "WE found it!": ["cddda3aeda0c268e9bfad4acb4546edb"],
 "Walter peers into the shining bowl for {name}, for a long, long time.": ["fd8e65716dff1bba3737351866c62a78", 0.02, "{name}", 0.15, "9795dce666dda50c864485c1a13e63f3"],
+"Watch it.": ["d3896c0664be68b8d633ac4bf2456141"],
 "We don’t know how!": ["38729cb8a0ad14439c02b659547246da"],
 "What should {name} sprinkle for the birds first: sunflower seeds or crumbly oats?": ["2c57f272c117dd11f6014fc815b234ec", 0.02, "{name}", 0.02, "1a5381a0aa1874eeb1de266785d16c74"],
 "When Bolt gets excited, pop!": ["95056730dfba4813d816cd8f8486610f"],

@@ -232,6 +232,7 @@
 "“For setting the beast loose!": ["eb936c38c15d7f6857679d8237ac391d"],
 "“Ha-honk!”": ["1bdfe813aa8a157c5b8c23c90e33b4db"],
 "“Hold on tight, crew!” cries Captain Quack.": ["2bee12eb9c1d429147c749d173f5e1c9"],
+"“I don’t know lots of things,” says {name}.": ["fbc22dcdc324e71470e60f24ff682a31", 0.02, "{name}."],
 "“I shall NOT squash you!”": ["f88f5362b3b2d7106f99af52790937ec"],
 "“I'm scared.”": ["abd67382e228"],
 "“If he swapped Glimmett,” they whisper, “he’ll swap us next!”": ["e6335b297064c67d953c9d86e1fbd491"],

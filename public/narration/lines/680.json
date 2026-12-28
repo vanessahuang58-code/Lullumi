@@ -212,6 +212,7 @@
 "whiskerdew": ["cd24d494f51a6bcbf30e9eebcd547fbf"],
 "wimsy’s": ["8cf86958ee708e56d25979bf8df228d1"],
 "zibberty": ["d9eb70aa3a6ffac43febc0db8947f64f"],
+"{name} comes, too, and stands close by, but it’s Rascal who does the talking.": ["{name}", 0.03, "3781a3deed9e75b6fa6edf9f8103ac3d"],
 "{name} goes to the dune.": ["{name}", 0.02, "3c61dda0a68e779349029a5cbdf96969"],
 "{name} has an idea: the dove takes the top branches, Mr Clatterpan the low ones.": ["{name}", 0.02, "458252283f9defbb961a7df5063fe0f9"],
 "{name} holds out a lunchbox.": ["{name}", 0.02, "0ea4ad06d91c461d58320964140a7512"],
