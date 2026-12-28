@@ -137,6 +137,15 @@ export function fillBoxes(
   return boxes;
 }
 
+/** Why the next box waits, or undefined when none does or this child has won everything. */
+export function nextToOpen(
+  prizes: Pick<PrizeValues, 'themes' | 'waiting' | 'won'>,
+  look: LookValues,
+): Reason | undefined {
+  const [reason] = prizes.waiting;
+  return reason && prizesLeft(reason, prizes, look).length > 0 ? reason : undefined;
+}
+
 /** The look with a prize put on. */
 export function wearPrize(look: LookValues, { kind, name }: Prize): LookValues {
   if (kind === 'hair') return { ...look, hairColor: hairColors.findIndex(([n]) => n === name) };

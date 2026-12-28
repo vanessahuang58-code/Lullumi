@@ -11,6 +11,7 @@ import {
   booksPerPrize,
   boxCount,
   fillBoxes,
+  nextToOpen,
   ownAccessories,
   ownHairColors,
   ownOutfits,
@@ -89,6 +90,15 @@ describe('prizes', () => {
         for (const name of back ? [frame, back] : [frame])
           expect(pieceFor(name, kid)).toBeDefined();
     }
+  });
+
+  it('stop offering boxes once a child has won everything', () => {
+    const all = { ...none, themes: prizeThemes };
+    const won = prizesLeft('books', all, girl).map(prizeKey);
+    const waiting = ['books', 'sea'] as const;
+    expect(nextToOpen({ ...all, waiting, won: won.slice(1) }, girl)).toBe('books');
+    expect(nextToOpen({ ...all, waiting, won }, girl)).toBeUndefined();
+    expect(nextToOpen(all, girl)).toBeUndefined();
   });
 
   it('show in the builder only once won', () => {
