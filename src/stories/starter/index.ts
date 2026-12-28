@@ -260,6 +260,7 @@ import marigoldPath from './marigold-path';
 import marshmallowsInTheCocoaSea from './marshmallows-in-the-cocoa-sea';
 import meatballWhoSailedThroughVenice from './meatball-who-sailed-through-venice';
 import mellowMooseMissingHat from './mellow-moose-missing-hat';
+import merlinIsNotLost from './merlin-is-not-lost';
 import mermaidBathroom from './mermaid-bathroom';
 import mermaidSleepover from './mermaid-sleepover';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
@@ -305,6 +306,7 @@ import ninjaWhoWasTooLoud from './ninja-who-was-too-loud';
 import noJobTooTiny from './no-job-too-tiny';
 import nobodyFixedIt from './nobody-fixed-it';
 import nothingToDoMachine from './nothing-to-do-machine';
+import novaDoesNotFall from './nova-does-not-fall';
 import numberNineFeltTooBig from './number-nine-felt-too-big';
 import octopusWhoDidTooMuch from './octopus-who-did-too-much';
 import ohNoWheresMyDreidel from './oh-no-wheres-my-dreidel';
@@ -361,6 +363,7 @@ import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import rainyDayRestaurant from './rainy-day-restaurant';
 import rakhiThatRolledAway from './rakhi-that-rolled-away';
 import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
+import rascalNeverLoses from './rascal-never-loses';
 import recessOnTheMoon from './recess-on-the-moon';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
 import retiredCircusWalrus from './retired-circus-walrus';
@@ -432,6 +435,7 @@ import steamrollerWhoRolledTooSlow from './steamroller-who-rolled-too-slow';
 import steelDrumThatPlayedBackwards from './steel-drum-that-played-backwards';
 import stickerCritterWhoHatched from './sticker-critter-who-hatched';
 import stickerForListening from './sticker-for-listening';
+import stretchIsNotATree from './stretch-is-not-a-tree';
 import superPetsForADay from './super-pets-for-a-day';
 import superSnackSquad from './super-snack-squad';
 import superSneeze from './super-sneeze';
@@ -1026,6 +1030,10 @@ export const starterStories: readonly StarterStory[] = [
   braveLittleSamosa,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
+  merlinIsNotLost,
+  novaDoesNotFall,
+  rascalNeverLoses,
+  stretchIsNotATree,
   ...worldBooks,
   ...friendsBooks,
   cinderella,
