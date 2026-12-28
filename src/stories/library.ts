@@ -2181,7 +2181,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'fairytales',
     blurb:
-      'Isla finds a silver coat on the beach and hides it. That night a girl with sea-dark eyes knocks at the door, looking for something she has lost. She becomes Isla’s best friend, and {name} and Luna begin to guess who she really is.',
+      'Isla finds a silver coat on the beach and hides it. That night a girl with sea-dark eyes knocks at the door, looking for something she has lost. She becomes Isla’s best friend, and {name} begins to guess who she really is.',
     pages: 18,
     load: () => import('./starter/girl-who-came-in-with-the-tide'),
   },
@@ -2201,7 +2201,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fairytales',
     blurb:
-      'Deep in a moonlit wood stands a house made of candy, and every bite makes you forget a little bit of home. When Hansel can’t remember his own sister, Gretel and {name} have to be cleverer than Madam Treacle.',
+      'Deep in a moonlit wood stands a house made of candy, and every bite makes you forget a little bit of home. When Hansel can’t remember his own sister, Gretel and {name} have to be cleverer than the candy lady.',
     pages: 20,
     load: () => import('./starter/hansel-gretel-and-the-forgetting-house'),
   },
