@@ -46,7 +46,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Today is the big spring show at school. {name} is going to dance as a sunflower, with Lumi the fox as a bumblebee and Dream the bunny as a raindrop. Everyone’s families are coming.',
   'Backstage, {name}’s tummy starts to feel funny. Flutter, flutter, flutter. “It feels like I have butterflies in my tummy,” {name} whispers. Lumi nods. “That’s called nerves.”',
-  '{name} opens wide to sing a warm-up song. “La la…” Out flies a bright yellow butterfly! Then a blue one, and an orange one, and a purple one with spots!',
+  '{name} opens wide to sing a warm-up song. Aaah! Out flies a bright yellow butterfly! Then a blue one, and an orange one, and a purple one with spots!',
   'Soon there are butterflies everywhere backstage. They land on the curtains, they tap on the piano keys and they sit in a row on the teacher’s glasses. “Goodness!” she says.',
   'Lumi tries to catch them in a magician’s top hat. But it’s no use. Every time Lumi catches one butterfly, two more flutter out of {name}’s tummy and fly away!',
   'Then a big swirl of butterflies picks Dream up by her long ears and floats her all the way up to the ceiling. “Wheee… oh dear… help!” squeaks Dream, dangling like a balloon.',
@@ -60,7 +60,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Today is the big spring show at school. {name} is going to dance as a sunflower, with Lumi the fox as a buzzy bumblebee and Dream the bunny as a raindrop. All the families are coming, and the hall is already filling up.',
   'Backstage, {name}’s tummy starts to feel funny. Flutter, flutter, flutter. “It feels like I have butterflies in my tummy,” {name} whispers. Lumi nods wisely. “That’s called nerves. Everyone gets them.”',
-  '{name} opens wide to sing a little warm-up song. “La la la…” And out flies a bright yellow butterfly! Then a blue one, then an orange one, then a purple one with silver spots!',
+  '{name} opens wide to sing a little warm-up song. Aaaaah! And out flies a bright yellow butterfly! Then a blue one, then an orange one, then a purple one with silver spots!',
   'Soon there are butterflies everywhere backstage. They land on the velvet curtains, they tap-dance on the piano keys and they sit in a neat row along the teacher’s glasses. “Goodness gracious!” she says, peering through wings.',
   'Lumi tries to catch them in a magician’s top hat. But it’s no use at all. Every time Lumi catches one butterfly, two more flutter out of {name}’s tummy and fly off in different directions!',
   'Then a big swirl of butterflies picks Dream up by her long ears and floats her all the way up to the ceiling. “Wheee… oh dear… somebody help!” squeaks Dream, dangling up there like a fluffy balloon.',
@@ -74,7 +74,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Today is the big spring show at school. {name} is going to dance as a sunflower, with Lumi the fox as a buzzy bumblebee and Dream the bunny as a shiny raindrop. All the families are coming, and the hall is already filling up with chattering grown-ups and squeaky chairs.',
   'Backstage, {name}’s tummy starts to feel funny. Flutter, flutter, flutter. “It feels like I have butterflies in my tummy,” {name} whispers. Lumi nods wisely, antennae bobbing. “That’s called nerves. Everyone gets them, even grown-ups.”',
-  '{name} opens wide to sing a little warm-up song. “La la la…” And out flies a bright yellow butterfly! Then a blue one, then an orange one, then a purple one with silver spots, then a tiny green one no bigger than a fingernail!',
+  '{name} opens wide to sing a little warm-up song. Aaaaah! And out flies a bright yellow butterfly! Then a blue one, then an orange one, then a purple one with silver spots, then a tiny green one no bigger than a fingernail!',
   'Soon there are butterflies everywhere backstage. They land on the red velvet curtains, they tap-dance on the piano keys and they sit in a neat row along the teacher’s glasses. “Goodness gracious me!” she says, peering out through a fluttering wall of wings.',
   'Lumi tries to catch them in a magician’s top hat, leaping and swooping. But it’s no use at all. Every time Lumi catches one butterfly, two more flutter out of {name}’s tummy and fly off in completely different directions!',
   'Then a big swirl of butterflies picks Dream up by her long ears and floats her all the way up to the ceiling, past the lights. “Wheee… oh dear… somebody help!” squeaks Dream, dangling up there like a fluffy white balloon.',

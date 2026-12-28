@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'How to get ALL the nuts out of a jar. A guide by Chomperton, for {name}.',
-  'Step one: find the jar. Mrs. Slowsworth the sloth says, “Please… only… take…”',
-  'Step two: fill your cheeks first. Twelve nuts! Now Chomperton can only say, “Mmf.”',
-  'Step three: put your paw in the jar. Grab lots. Grab MORE.',
-  'Step four: pull your paw out. It will not come out. STUCK!',
-  'Step five: ask {name} to hold the jar. Pull! Pull! Still stuck.',
-  'Step six: wiggle. Oops! The jar rolls out the door, with Chomperton!',
-  'Roll, roll, roll, down Comet Hill, all the way to the pond.',
-  'Chomperton sees a chipmunk in the water with a bigger jar. “MINE!” PLOP! His cheek nuts fall in.',
-  '{name} says, “Chomperton, let go of half the nuts!” “HALF?!”',
-  'Chomperton opens his paw a little. Pop! His paw slides right out!',
-  'He takes a few nuts. Then a few more. “Oh,” he says. “It works!”',
-  'The ducks dive and bring back his cheek nuts. Chomperton shares with them.',
-  'New guide. Step one: take a few. Step two: come back tomorrow. Step three: share.',
-  'Mrs. Slowsworth arrives at last. “…a few at a time, dears.” Crunch, {name}!',
+  'This book is by Chomperton. He’s a chipmunk. It tells {name} how to get ALL the nuts out of a jar!',
+  'Step one: find the jar. Mrs. Slowsworth the sloth wants to tell him something. “Please… only… take…” But she’s so slow! He doesn’t wait.',
+  'Step two: put nuts in your cheeks first. He puts in twelve! Now his mouth is so full that he can only say “Mmf.”',
+  'Step three: put your paw in the jar. Grab lots of nuts. Now grab even MORE! Hold them all very tight.',
+  'Step four: pull your paw out. But it won’t come out! His paw is too full of nuts. He’s STUCK!',
+  'Step five: ask {name} to hold the jar. Chomperton pulls and pulls. Heave! Ho! But he’s still stuck.',
+  'Step six: wiggle. Wiggle, wiggle! Oops! The jar rolls out the door, and Chomperton rolls out with it!',
+  'Roll, roll, roll! Bump, bump! They go down a big hill, all the way to a pond.',
+  'Chomperton looks in the water. He sees a chipmunk with a jar! It’s just him, but he doesn’t know. “MINE!” he shouts. PLOP! The nuts fall out of his mouth!',
+  '“Your paw is too full,” says {name}. “Let go of half the nuts, and it will come out.” “HALF?” says Chomperton.',
+  'So he opens his paw, and some nuts fall out. Pop! His paw comes right out! He’s free!',
+  'He takes out a few nuts. Then he takes a few more. “Oh! I can get them all if I take a few at a time!”',
+  'The ducks go under the water, and they find the nuts he dropped. So Chomperton shares his nuts with them, and with {name} too.',
+  'Now he makes a new book. Step one: take a few nuts. Step two: come back tomorrow and get a few more. Step three: share!',
+  'Here comes Mrs. Slowsworth at last. “…a few… at a time… dears,” she says. That’s what she wanted to tell him! Crunch, crunch, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hopgood the yak minds ten goats. “Chop-chop!” {name} helps count them.',
-  'On Monday, Hopgood paints the gate with glow paint.',
-  'Nibbleworth the goat is late. “Chop-chop!” Flick! Paint hits her horn!',
-  '“Don’t tell Farmer Oakapple!” Nibbleworth says, “I won’t. My horn will.”',
-  'On Tuesday, Hopgood puts a woolly hat on the horn. It still glows.',
-  'On Wednesday, he hides it with mud. Nibbleworth licks it off.',
-  'On Thursday, he hides it with daisies. Nibbleworth eats them.',
-  'On Friday, she hides behind the haystack. The glow pops over the top.',
-  'On Saturday night, Hopgood can’t sleep. Farmer Oakapple comes tomorrow!',
-  '{name} says, “Hiding it only makes it shine more.”',
-  'On Sunday, Farmer Oakapple the tortoise walks up, very slowly.',
-  'Hopgood runs to meet her. “I did it. I was rushing.”',
-  'She laughs. “So that’s the little star on the hill!”',
-  '“Thank you for telling me. Now slow down,” she says.',
-  'That night, Hopgood counts slowly. One… two… all ten.',
-  'The glow fades to a twinkle. Goodnight, goats. Goodnight, {name}.',
+  'Hopgood is a yak. He takes care of ten goats. He always wants to go fast. “Hurry, hurry!” {name} helps him count them.',
+  'On Monday, Hopgood paints the gate. This paint glows in the dark! Nine goats walk in. Where’s number ten?',
+  'It’s Nibbleworth! She’s slow. “Hurry, hurry!” says Hopgood. He waves his brush. Flick! Paint lands on her horn! Now it glows.',
+  '“Don’t tell Farmer Oakapple!” says Hopgood. “I won’t tell,” says the goat. “But she’ll see my horn!” It will glow for seven nights.',
+  'On Tuesday, Hopgood puts a hat on the horn. But the light shines right through it!',
+  'On Wednesday, he puts mud on it. But the goat likes mud. She licks it all off!',
+  'On Thursday, he puts flowers on it. But the goat likes flowers too. She eats them all up!',
+  'On Friday, she hides behind some hay. But the light shines over the top. Everyone comes to look!',
+  'On Saturday night, Hopgood can’t sleep. Farmer Oakapple comes tomorrow! What will she say?',
+  '“When we hide it, it just shines more,” says {name}. “Why don’t we tell her?”',
+  'On Sunday, here comes Farmer Oakapple. She’s a tortoise, so she walks very, very slowly.',
+  'Hopgood can’t wait. He runs down to her. “I did it! I was in a hurry, and I got paint on Nibbleworth!”',
+  'The farmer looks at the horn. Then she laughs! “I saw a light on the hill. I thought it was a star!”',
+  '“Thank you for telling me,” she says. “Next time, tell me right away. And slow down a little!”',
+  'That night, Hopgood doesn’t hurry the goats. He waits for them. One… two… three… all ten!',
+  'The light on the horn gets smaller and smaller. Now it’s gone. Goodnight, goats. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

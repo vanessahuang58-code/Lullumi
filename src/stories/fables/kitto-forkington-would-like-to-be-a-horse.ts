@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Look, Ondine! A stripy sock!” says Kitto the kite. “Mm.”',
-  'Over at the stables, a horse goes NEIGH! Everyone claps.',
-  '“I want to neigh too!” says Kitto. “You’re a kite.”',
-  '“{name}, will you help me practise?” asks Kitto.',
-  '“NEEEIGH!” Kitto practises all day. “Mm,” says Ondine.',
-  'Kitto makes a horse mane out of socks!',
-  'Song time. Kitto opens his beak… “NEIGH!” Oh no.',
-  '“My singing is gone,” says Kitto. “I forgot to be me.”',
-  'Kitto sighs, and out comes a whistle. Wee-oo! {name} hears it.',
-  '“That’s your real sound,” says Ondine. “Wee-oo,” says Kitto.',
-  'Ondine hums low. Kitto whistles high. The ducklings yawn.',
-  '“Goodnight, Ondine. Goodnight, {name}.” “Wee-oo.”',
+  'Kitto is a bird called a kite. He likes to find things. “Look, Ondine! A sock!” Ondine is a duck. “Mm,” she says.',
+  'There are horses next to the lake. A big horse goes NEIGH! All the people clap for him.',
+  '“I want to neigh too!” says Kitto. “But you’re a bird,” says Ondine. “You sing with me every night.”',
+  'Kitto sees {name}. “Can you help me be a horse?” he asks. “Oh dear,” says Ondine.',
+  '“NEEEIGH!” Kitto does it all day long. “It’s almost time for our song,” says Ondine. “One more!” he says.',
+  'Horses have long hair on their necks. So Kitto makes some out of socks! “Am I a horse?” he asks.',
+  'Time to sing the Night Song to the baby ducks! Kitto opens his mouth… “NEIGH!” They all wake up.',
+  '“I can’t sing anymore!” says Kitto. “I wanted to be a horse. Now I forgot how to be me.”',
+  'He’s so sad that he sighs. A little whistle comes out. Wee-oo! {name} hears it. “Do that again!”',
+  '“Wee-oo,” whistles Kitto. “That’s your own sound,” says Ondine. “Nobody else can do that.”',
+  'So they sing together. She sings low, and he sings high. Hmmm, wee-oo. The baby ducks fall asleep.',
+  'Kitto puts his head on a sock. “I like being a bird,” he says. “Goodnight, Ondine. Goodnight, {name}.” “Wee-oo.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

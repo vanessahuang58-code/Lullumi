@@ -6,8 +6,6 @@ import {
   Bookmark,
   bookLookOf,
   nameSoundOf,
-  pageRestMs,
-  pageWaits,
   ReaderSettings,
   saveReaderSettings,
 } from './settings';
@@ -100,11 +98,12 @@ describe('ReaderSettings', () => {
   });
 
   it('keeps how to repeat after the storyteller, and drops answers it does not know', () => {
-    const echo = { echoSize: 'one', echoWait: 'longer', echoAsked: true } as const;
+    const echo = { echoWait: 'longer', echoExplained: true } as const;
     expect(ReaderSettings.process(echo)).toEqual({ id: 'reader', name: '', ...echo });
-    expect(ReaderSettings.process({ echoSize: 'all', echoWait: 9, echoAsked: 1 } as never)).toEqual(
-      { id: 'reader', name: '' },
-    );
+    expect(ReaderSettings.process({ echoWait: 9, echoExplained: 1 } as never)).toEqual({
+      id: 'reader',
+      name: '',
+    });
   });
 
   it('drops easier or harder words a grade has no version for', () => {
@@ -135,18 +134,15 @@ describe('ReaderSettings', () => {
         autopilot: false,
         wordLevel: '2',
         feltInARow: 'many',
-        readAloud: 'every',
-        readAloudWhat: 'sometimes' as never,
-        passLevel: 'close',
-        readAloudAtBedtime: 'yes' as never,
+        pageWait: 'sometimes' as never,
+        echoWait: 'longer',
       } as never),
     ).toEqual({
       id: 'reader',
       name: 'Arya',
       autopilot: false,
       wordLevel: '2',
-      readAloud: 'every',
-      passLevel: 'close',
+      echoWait: 'longer',
     });
   });
 });
@@ -161,35 +157,10 @@ describe('saveReaderSettings', () => {
   });
 });
 
-describe('pageWaits', () => {
-  it('waits on every third page turn for "Sometimes" and every one for "Every page"', () => {
-    expect([0, 1, 2, 3, 4].map((turn) => pageWaits('some', turn))).toEqual([
-      false,
-      true,
-      false,
-      false,
-      true,
-    ]);
-    expect(pageWaits('every', 0)).toBe(true);
-    expect(pageWaits('off', 1)).toBe(false);
-  });
-});
-
-describe('pageRestMs', () => {
-  it('rests a short page a little and a long page a little more, within bounds', () => {
-    expect(pageRestMs('normal', 5)).toBe(1000);
-    expect(pageRestMs('normal', 50)).toBe(2000);
-    expect(pageRestMs('normal', 400)).toBe(3000);
-    expect(pageRestMs('short', 50)).toBe(1000);
-    expect(pageRestMs('short', 400)).toBe(1500);
-  });
-
-  it('does not rest when the grown-up turns it off', () => {
-    expect(pageRestMs('off', 200)).toBe(0);
-  });
-
-  it('keeps a saved choice it knows and drops one it does not', () => {
-    expect(ReaderSettings.process({ pageRest: 'short' }).pageRest).toBe('short');
-    expect(ReaderSettings.process({ pageRest: 'long' as never }).pageRest).toBeUndefined();
+describe('pageWait', () => {
+  it('is on until a grown-up turns it off', () => {
+    expect(new ReaderSettings().pageWait).toBe(true);
+    expect(ReaderSettings.process({ pageWait: false }).pageWait).toBe(false);
+    expect(ReaderSettings.process({ pageWait: 'no' as never })).not.toHaveProperty('pageWait');
   });
 });

@@ -15,7 +15,10 @@ import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ChangePassword } from '@/account/ChangePassword';
+import { isTrying } from '@/account/accounts';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
+import { daysVisited, getVisits } from '@/account/visits';
+import { useToday } from '@/family/days';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
@@ -31,11 +34,9 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { sourcesOf } from '@/facts/sourcesOf';
-import { ParentControls } from './ParentControls';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { BookLookSettings } from '@/reader/BookLookSettings';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
-import { RepeatAfterMeSettings } from '@/reader/RepeatAfterMe';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -44,7 +45,9 @@ import {
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { getTopics } from '@/storyMaker/endpoints';
-import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
+import { planInWords, storyPlan } from '@/storyMaker/plan';
+import { starsToLight, withExtra } from '@/storyMaker/stars';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -61,7 +64,7 @@ const confirmMs = 4000;
 
 /**
  * Settings, for grown-ups: the parent's account, the child's name, grade and
- * character, how books look, reading help, Repeat after me, the books' language, Day and Night,
+ * character, how books look, reading help, the books' language, Day and Night,
  * how many new stories a day, safety notes from the story maker, and where true facts come from,
  * behind a quick question a young child can't answer.
  */
@@ -69,25 +72,33 @@ export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   return (
-    <SkyPage wide>
+    <SkyPage>
       <Screen.Screen options={{ title: 'Settings' }} />
-      {open ? (
-        <Suspense fallback={<Waiting text={opening} />}>
-          <ParentControls />
-        </Suspense>
-      ) : (
-        <Glass>
-          <Stack gap="5">
-            <PageTitle replace>Parent controls</PageTitle>
-            {/* The question is random, so it waits for the page to run. */}
-            {hydrated ? (
-              <GrownUpQuestion onPass={() => setOpen(true)} />
-            ) : (
-              <Waiting text={opening} />
-            )}
-          </Stack>
-        </Glass>
-      )}
+      <Glass>
+        <Stack gap="5">
+          <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
+          {/* The question is random, so it waits for the page to run. */}
+          {!hydrated ? (
+            <Waiting text={opening} />
+          ) : open ? (
+            <Suspense fallback={<Waiting text={opening} />}>
+              <Stack gap="6">
+                <YourAccount />
+                <YourChild />
+                <BookLooks />
+                <ReadingHelp />
+                <BookLanguage />
+                <DayAndNight />
+                <StoriesPerDay />
+                <SafetyNotes />
+                <FactSources />
+              </Stack>
+            </Suspense>
+          ) : (
+            <GrownUpQuestion onPass={() => setOpen(true)} />
+          )}
+        </Stack>
+      </Glass>
     </SkyPage>
   );
 }
@@ -359,22 +370,6 @@ function ReadingHelp() {
   );
 }
 
-function RepeatAfterMe() {
-  const ctrl = useController();
-  const settings = useSuspense(getReaderSettings);
-  return (
-    <Stack gap="3">
-      <GlowHeading level="2" size="md">
-        Repeat after me
-      </GlowHeading>
-      <RepeatAfterMeSettings
-        settings={settings}
-        onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
-      />
-    </Stack>
-  );
-}
-
 function DayAndNight() {
   return (
     <Stack gap="3">
@@ -386,12 +381,18 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay =
-  'How many new stories your child can make each day. Reading them again is always unlimited.';
+const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited. Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.`;
 
 function StoriesPerDay() {
   const ctrl = useController();
   const limit = useSuspense(getDailyLimit);
+  const on = useToday();
+  const account = useSuspense(getAccount);
+  const plan = storyPlan(account, on);
+  const days = daysVisited(useSuspense(getVisits), on);
+  const mostToday = withExtra(plan.most, days);
+  const highestPick = plan.most + 1;
+  const trying = isTrying(account.signedIn);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -402,28 +403,33 @@ function StoriesPerDay() {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
       </Tooltip.Root>
-      <Inline
-        gap="2"
-        wrap="wrap"
-        accessibilityRole="radiogroup"
-        accessibilityLabel="New stories each day"
-      >
-        {dailyLimits.map((perDay) => {
-          const selected = perDay === limit.perDay;
-          return (
-            <Button
-              key={perDay ?? 'none'}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
-            >
-              {perDay ?? 'No limit'}
-            </Button>
-          );
-        })}
-      </Inline>
+      <Text role="body">
+        {trying ? 'The first story is free. A free account makes more.' : planInWords(plan)}
+      </Text>
+      {trying ? null : (
+        <>
+          <Text role="body" testID="made-today">
+            Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
+          </Text>
+          <Text role="body" testID="days-visited">
+            Days with Lullumi: {days}
+          </Text>
+          <Choices
+            label="At most in one day, with the extra story"
+            options={Array.from({ length: highestPick }, (_, i) => ({
+              value: `${i + 1}`,
+              text: `${i + 1}`,
+            }))}
+            value={`${perDayWithin(limit, highestPick)}`}
+            // The highest is no pick, so it follows the plan when that changes.
+            onChange={(picked) =>
+              void ctrl.fetch(setPerDay, {
+                perDay: Number(picked) === highestPick ? null : Number(picked),
+              })
+            }
+          />
+        </>
+      )}
     </Stack>
   );
 }

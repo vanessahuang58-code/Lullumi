@@ -1,3 +1,3 @@
-import { LearnBook } from '@/screens/LearnBook';
+import { Learn } from '@/screens/Learn';
 
-export default LearnBook;
+export default Learn;

@@ -24,11 +24,12 @@ export interface Story {
 
 /**
  * A story's blurb for the shelf, which is for grown-ups choosing, before a hero is named.
- * One that opens with "your child" still starts with a capital.
+ * A sentence that opens with "your child" still starts with a capital.
  */
 export function shelfBlurb(blurb: string): string {
-  const text = withName(blurb, 'your child');
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return withName(blurb, 'your child').replace(/(^|[.!?]\s+)([a-z])/g, (start) =>
+    start.toUpperCase(),
+  );
 }
 
 /**

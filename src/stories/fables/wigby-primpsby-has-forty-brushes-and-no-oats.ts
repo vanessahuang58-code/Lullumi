@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the stable, under the moon. Here is {name}, with a lantern.',
-  'Here is Haverly, a big horse with fluffy white feet.',
-  'Here is Wigby the ferret. He has forty brushes!',
-  'Here is soft Susan. Swish. Here is prickly Bristlebert. Scritch.',
-  'Here are the ribbons for the parade. Braid, braid, braid.',
-  'Here is a rumble. Grrrumble. “Thunder?” asks Wigby. No!',
-  'Here is one more bow. And one more. Rumble, rumble.',
-  'Here is the oat bucket. {name} peeks in. Empty!',
-  'Wigby swapped the oats for ribbons. “Shiny horses win!”',
-  'Haverly whispers, “Brush me less. Feed me more, please.”',
-  'Wigby’s whiskers droop. “I wanted you to look loved.”',
-  'Here is the moth with her cart. Ribbons back, oats back!',
-  'Here is the bucket, full. Crunch, crunch, slow and sleepy.',
-  'Goodnight, ribbons. Goodnight, forty brushes. Goodnight, lantern.',
-  'Goodnight, Wigby. Goodnight, Haverly, warm and full. Goodnight, {name}.',
+  'It’s night. Here’s a little house for a horse. And here’s {name}, with a light.',
+  'Here’s Haverly. She’s a big horse with fluffy white feet. Tomorrow she’ll walk in a parade!',
+  'Here’s Wigby. He’s a ferret, and he takes care of her. He has forty brushes! They all have names.',
+  'Here’s Susan, a soft brush for her nose. Swish. Here’s Bristlebert, a hard brush for her tail. Scritch.',
+  'Here are ribbons to braid into Haverly’s hair. Wigby wants her to look so pretty for the parade!',
+  'Here’s a noise. Grrrumble. “Is it going to rain?” asks Wigby. No, it isn’t that. So what is it?',
+  'Here’s one more bow. And one more after that. But the noise gets louder. Rumble, rumble!',
+  'Here’s the bucket for Haverly’s food. She eats oats. {name} looks in. It’s empty! So that’s her tummy going grrrumble!',
+  'Where did the oats go? Wigby gave them away to get the ribbons! “Shiny horses win,” he whispers.',
+  '“I’m so hungry, Wigby,” Haverly whispers. “Please brush me less, and feed me more.”',
+  'Wigby is sad. “I just wanted to show that I love you,” he says. “Supper shows that too,” says {name}.',
+  'Here’s the moth who sells ribbons. They give the ribbons back to her, and she gives the oats back!',
+  'Here’s the bucket, and now it’s full. Crunch, crunch. Haverly eats and eats. That’s much better!',
+  'Goodnight, ribbons. Goodnight, forty brushes. Goodnight, little light. Goodnight, moon.',
+  'Goodnight, Wigby. Goodnight, Haverly. Now you’re warm and full. Goodnight, {name}. Shh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

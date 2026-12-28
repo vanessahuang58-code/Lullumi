@@ -184,6 +184,35 @@ export const teamwork: Recipe = {
       leansOn: ['instrument', 'friend'],
     },
     {
+      id: 'first-day',
+      troubles: ['creature', 'fear', 'event'],
+      titles: ['{friend} Goes to Work', 'The Very First Day'],
+      blurb: 'It is a new friend’s first day at work, and their tummy is full of butterflies.',
+      problem: 'the first-day jitters',
+      goal: 'help {friend} feel ready for work',
+      fixed: '{friend} walked right in, said a big hello, and had the best first day ever',
+      trigger: line(
+        '{friend} was scared to go to work.',
+        '{friend} was hiding behind a mailbox, holding a tiny lunch box. “It is my first day at work,” {friend} whispered, “and I am too scared to go in!”',
+      ),
+      grow: [
+        line(
+          '{friend} tried. Oh no!',
+          '{friend} took one brave step to the door, then four quick steps back. “What if I say hello to a coat by mistake?” said {friend}.',
+        ),
+        line(
+          'It was almost time!',
+          'The big clock said it was almost time to start. {friend} put the tiny lunch box on like a hat and hoped nobody could see.',
+        ),
+      ],
+      clever: line(
+        'Let’s practice!',
+        '“Let’s play work first!” said {name}. {name} was the boss, {buddy} was the door, and {friend} practiced walking in until it felt easy.',
+      ),
+      words: ['work', 'job', 'scared', 'first', 'nervous', 'afraid', 'boss', 'office'],
+      leansOn: ['friend'],
+    },
+    {
       id: 'new-kid',
       troubles: ['creature', 'fear', 'rival'],
       titles: ['The New Friend in Town', 'Room for One More'],

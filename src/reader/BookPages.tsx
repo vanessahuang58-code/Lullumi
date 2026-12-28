@@ -9,7 +9,6 @@ import { cssSize } from '@/ui/wide';
 import type { Picture } from './books';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
-import type { EchoGlow } from './RepeatAfterMe';
 import type { BookLook } from './settings';
 import { PageWords } from './WordHelp';
 
@@ -51,7 +50,6 @@ export function BookPages({
   look,
   night,
   onWord,
-  glow,
   markNewWords,
   saved,
 }: {
@@ -60,8 +58,6 @@ export function BookPages({
   readonly night: boolean;
   /** Opens a tapped word's card; leave out when word help is off. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
-  /** The words being repeated, counted over all the words shown. */
-  readonly glow: EchoGlow | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;
 }) {
@@ -79,14 +75,10 @@ export function BookPages({
 
   const beside = look === 'chapter' || (look === 'open' && pages.length === 1);
 
-  let counted = 0;
   const words = pages.map(({ label, line, text }) => (
     <Stack key={label} gap="4">
       {[line, text].map((part, i) => {
         if (part === undefined) return null;
-        const start = counted;
-        const all = tokens(part);
-        counted += all.length;
         return (
           <PageWords
             key={i}
@@ -94,9 +86,6 @@ export function BookPages({
             onWord={onWord}
             markNewWords={markNewWords}
             saved={saved}
-            glowing={glow && all.map((_, at) => at + start >= glow.from && at + start < glow.to)}
-            turn={glow?.turn}
-            follow
             secondary={i === 0}
             big={beside}
           />
@@ -107,14 +96,21 @@ export function BookPages({
 
   if (look === 'picture') {
     return (
-      <Stack gap="4">
-        {paintings}
-        {words}
-      </Stack>
+      <View style={styles.under}>
+        <View
+          style={[
+            styles.painting,
+            { maxWidth: paintingWidth(pages, leastPainting, lettersInWideLine) },
+          ]}
+        >
+          {paintings}
+        </View>
+        <View>{words}</View>
+      </View>
     );
   }
   if (beside) {
-    const half = [styles.side, styles.besideSide, { maxWidth: sideWidth() }];
+    const half = [styles.side, styles.besideSide, { maxWidth: paintingWidth([], leastBeside) }];
     return (
       <View style={[styles.sides, styles.beside]}>
         <View style={half}>{paintings[0]}</View>
@@ -122,12 +118,11 @@ export function BookPages({
       </View>
     );
   }
-  const longest = Math.max(...pages.map(({ line = '', text }) => line.length + text.length));
   return (
     <View style={styles.sides}>
       {pages.map(({ label }, i) => (
-        <View key={label} style={[styles.side, { maxWidth: sideWidth(longest) }]}>
-          {paintings[i]}
+        <View key={label} style={[styles.side, { maxWidth: paintingWidth(pages, leastSide) }]}>
+          <View style={[styles.painting, { maxWidth: paintingWidth(pages) }]}>{paintings[i]}</View>
           {words[i]}
         </View>
       ))}
@@ -137,20 +132,43 @@ export function BookPages({
 
 /** The space above and below a painting that the page's edges and the buttons take. */
 const aroundPainting = 190;
-const lettersInLine = 36;
+/** How many letters fit in a line under a painting that shares the screen with another page's. */
+const lettersInLine = 42;
+/** The same in a picture book, whose words are as wide as the page. */
+const lettersInWideLine = 64;
 const lineHeight = 34;
+/** However low the window, a painting is at least this wide. */
+const leastPainting = 300;
+/** Words get a column at least this wide, when the screen has it: beside a painting, and under one. */
+const leastBeside = 360;
+const leastSide = 480;
+/** Above each paragraph under a painting. */
+const gap = 16;
 
 /**
- * How wide one side of the book gets. Its square painting is as tall as it is
- * wide, so on a low window it leaves room for this many letters under it. The
- * iPhone and iPad app's screens are tall enough.
+ * How wide a painting gets, or the column that holds it: at least `least`. The
+ * painting is square, so on a low window it leaves room for `wordsUnder`, those
+ * of the page with the most. The iPhone and iPad app's screens are tall enough.
  */
-function sideWidth(lettersBelow = 0) {
-  const below = Math.ceil(lettersBelow / lettersInLine) * lineHeight;
-  return cssSize(`max(360px, 100vh - ${aroundPainting + below}px)`, '100%' as const);
+function paintingWidth(
+  wordsUnder: readonly WordsOnPage[] = [],
+  least = leastPainting,
+  inLine = lettersInLine,
+) {
+  const heights = wordsUnder.map(({ line, text }) =>
+    [line, text].reduce(
+      (height, part) =>
+        part ? height + gap + Math.ceil(part.length / inLine) * lineHeight : height,
+      0,
+    ),
+  );
+  const under = Math.max(0, ...heights);
+  return cssSize(`max(${least}px, 100vh - ${aroundPainting + under}px)`, '100%' as const);
 }
 
 const styles = StyleSheet.create({
+  under: { alignItems: 'center', gap },
+  painting: { width: '100%', alignSelf: 'center' },
   sides: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -162,7 +180,7 @@ const styles = StyleSheet.create({
   // right, under the music button, but first when they wrap.
   beside: { flexDirection: 'row-reverse', alignItems: 'center' },
   // Two of these fit beside each other on a tablet, and wrap under each other on a phone.
-  side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap: 16 },
+  side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap },
   // An upright tablet has room for the painting above the words.
   besideSide: { flexBasis: 420 },
 });

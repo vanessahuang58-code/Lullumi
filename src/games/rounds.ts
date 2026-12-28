@@ -14,11 +14,15 @@ export interface PickQuestion<T> {
   readonly choices: readonly T[];
 }
 
-/** A round of pick-one questions: each answer from `pool` once, with other items as the wrong choices. */
+/**
+ * A round of pick-one questions: each answer from `pool` once, with other items as
+ * the wrong choices, and items from `more` when the pool is too small for that.
+ */
 function pickRound<T>(
   pool: readonly T[],
   choiceCount: number,
   random: Random,
+  more: readonly T[] = [],
 ): readonly PickQuestion<T>[] {
   return shuffle(pool, random)
     .slice(0, roundLength)
@@ -27,10 +31,13 @@ function pickRound<T>(
       choices: shuffle(
         [
           answer,
-          ...shuffle(
-            pool.filter((item) => item !== answer),
-            random,
-          ).slice(0, choiceCount - 1),
+          ...[
+            ...shuffle(
+              pool.filter((item) => item !== answer),
+              random,
+            ),
+            ...more,
+          ].slice(0, choiceCount - 1),
         ],
         random,
       ),
@@ -106,15 +113,20 @@ export interface WordMeaning {
 /** A "Meaning match" question: pick the meaning of `answer.word` among `choices`. */
 export type MeaningQuestion = PickQuestion<WordMeaning>;
 
-/** A round of "Meaning match": words from the child's practice pool, with their story meanings. */
+/** Everyday words whose meanings fill up the choices when a short list of words has too few. */
+const everydayWords = ['blanket', 'whisper', 'garden', 'lantern'];
+
+/** A round of "Meaning match": words from a pool, with their story meanings. */
 export function meaningRound(
   pool: readonly string[],
   random: Random = Math.random,
 ): readonly MeaningQuestion[] {
-  const withMeanings = pool
-    .filter((word) => Object.hasOwn(meanings, word))
-    .map((word) => ({ word, meaning: meanings[word]! }));
-  return pickRound(withMeanings, meaningChoices, random);
+  const withMeanings = (words: readonly string[]) =>
+    words
+      .filter((word) => Object.hasOwn(meanings, word))
+      .map((word) => ({ word, meaning: meanings[word]! }));
+  const others = everydayWords.filter((word) => !pool.includes(word));
+  return pickRound(withMeanings(pool), meaningChoices, random, withMeanings(others));
 }
 
 /**

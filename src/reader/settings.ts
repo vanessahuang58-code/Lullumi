@@ -1,8 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
 import type { Feel } from '@/reading/vocab';
-import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
-import { passLevels, type PassLevel } from '@/reading/match';
+import { echoWaits, type EchoWait } from '@/reading/echo';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
   ageGroups,
@@ -12,6 +11,7 @@ import {
 } from '@/stories/starter/types';
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
+import { bookLengths, type BookLength } from '@/storyMaker/types';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 import { grow } from './autopilot';
@@ -20,18 +20,6 @@ const defaultGrade: SchoolGrade = 'K';
 
 /** The longest name a child can type. */
 export const nameMaxLength = 24;
-
-/** How often a page waits for the child to read it aloud before the next one opens. */
-export const readAloudOften = ['off', 'some', 'every'] as const;
-export type ReadAloudOften = (typeof readAloudOften)[number];
-
-/**
- * Whether a page turn (counted from 0) waits for reading aloud: "Sometimes" is
- * every third one, whether it shows one page or two.
- */
-export function pageWaits(often: ReadAloudOften, turn: number): boolean {
-  return often === 'every' || (often === 'some' && turn % 3 === 1);
-}
 
 /**
  * How a grown-up wants books to look: one page at a time, two side by side with
@@ -52,30 +40,13 @@ export function bookLookOf({
 const openFrom = schoolGrades.indexOf('3');
 
 /**
- * How long a bedtime page rests once the narrator has read it, before the next
- * one opens: a short page rests a little, a long one a little more, so a child
- * can't flip through but isn't kept waiting either.
+ * How long every page stays before the next one can open, by day and at bedtime,
+ * so a child can't flip through a book.
  */
-export const pageRests = ['short', 'normal', 'off'] as const;
-export type PageRest = (typeof pageRests)[number];
+const pageWait = 5000;
 
-/** Per word, and the shortest and longest rest, for each choice. */
-const restMs: Readonly<Record<PageRest, readonly [perWord: number, least: number, most: number]>> =
-  {
-    short: [20, 500, 1500],
-    normal: [40, 1000, 3000],
-    off: [0, 0, 0],
-  };
-
-/** How long a page with this many words rests after the narrator, in milliseconds. */
-export function pageRestMs(rest: PageRest, words: number): number {
-  const [perWord, least, most] = restMs[rest];
-  return Math.min(most, Math.max(least, words * perWord));
-}
-
-/** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
-export const readAloudWhat = ['word', 'page'] as const;
-export type ReadAloudWhat = (typeof readAloudWhat)[number];
+/** How long a page waits, in milliseconds, with the wait on or off. */
+export const pageWaitMs = (on: boolean): number => (on ? pageWait : 0);
 
 /** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
 export interface NameSound {
@@ -117,18 +88,14 @@ export class ReaderSettings extends Entity {
   readonly feltInARow: number = 0;
   /** How books look, once a grown-up picks; until then it goes by the grade. */
   readonly bookLook: BookLook | null = null;
-  readonly readAloud: ReadAloudOften = 'off';
-  readonly readAloudWhat: ReadAloudWhat = 'page';
-  readonly passLevel: PassLevel = 'try';
-  /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
-  readonly readAloudAtBedtime: boolean = false;
-  /** How long a bedtime page rests after the narrator before the next one opens. */
-  readonly pageRest: PageRest = 'normal';
-  /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
-  readonly echoSize: EchoSize = 'few';
+  /** A page waits a few seconds before the next one opens, by day and at bedtime. */
+  readonly pageWait: boolean = true;
+  /** Learning with a book: how long the child has to say each bit back. */
   readonly echoWait: EchoWait = 'normal';
-  /** Whether those two were asked already: they are asked once, then kept for every book. */
-  readonly echoAsked: boolean = false;
+  /** Whether the child was told how repeating goes, which happens once. */
+  readonly echoExplained: boolean = false;
+  /** How long the books this family makes are. */
+  readonly bookLength: BookLength = 'medium';
 
   static override key = 'ReaderSettings';
 
@@ -155,16 +122,10 @@ export class ReaderSettings extends Entity {
       ...(typeof input.autopilot === 'boolean' && { autopilot: input.autopilot }),
       ...(Number.isInteger(input.feltInARow) && { feltInARow: input.feltInARow }),
       ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
-      ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
-      ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
-      ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
-      ...(typeof input.readAloudAtBedtime === 'boolean' && {
-        readAloudAtBedtime: input.readAloudAtBedtime,
-      }),
-      ...(pageRests.includes(input.pageRest!) && { pageRest: input.pageRest }),
-      ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
+      ...(typeof input.pageWait === 'boolean' && { pageWait: input.pageWait }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
-      ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
+      ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
+      ...(bookLengths.includes(input.bookLength!) && { bookLength: input.bookLength }),
     };
   }
 }
@@ -195,20 +156,10 @@ export type ReaderSettingsValues = Pick<
   | 'autopilot'
   | 'feltInARow'
   | 'bookLook'
-  | 'readAloud'
-  | 'readAloudWhat'
-  | 'passLevel'
-  | 'readAloudAtBedtime'
-  | 'pageRest'
-  | 'echoSize'
+  | 'pageWait'
   | 'echoWait'
-  | 'echoAsked'
->;
-
-/** The choices in the reading help box. */
-export type ReadingHelpValues = Omit<
-  ReaderSettingsValues,
-  keyof ChildSettings | 'bookLook' | 'wordLevel' | 'autopilot' | 'feltInARow'
+  | 'echoExplained'
+  | 'bookLength'
 >;
 
 /** The child's part of the settings, which setup asks for. */

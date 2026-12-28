@@ -3,7 +3,7 @@ import type { PageTexts, StarterStory } from '../starter/types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Hush, {name}. Stars.',
-  'La, la… HOOOWL!',
+  'Soft, soft… HOOOWL!',
   'CLANG-A-LANG! “Hush, wolf!”',
   'Poor Mabbott. Alone.',
   'BANG! TOOT! CLANG!',
@@ -12,24 +12,24 @@ const step1: PageTexts = [
   'Oh! Two faces.',
   'Oh! Sorry, Mabbott.',
   'A sock for the bell.',
-  'La, la… hoo.',
+  'Soft, soft… hoo.',
   'Goodnight, {name}.',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hush, {name}. You are on Cowslip Hill, where the stars come close.',
-  'Mabbott the wolf sings to the moon. La, la… HOOOWL!',
-  'CLANG-A-LANG! Marjolaine rings her big bell. “No howling, wolf!”',
-  'Mabbott sings alone now. {name} thinks the songs are lovely.',
-  'One night, the cottage is noisy. BANG! TOOT! CLANG! A party!',
-  '{name} and Mabbott peek in. Stomp! Shout! The lambs wake up.',
-  'Mabbott whispers, “If I did that, what a fuss!”',
-  'The music stops. Two faces peek out.',
-  '“Oh,” says Marjolaine. “We shushed you, but we are loud too.”',
-  'The lambs cannot sleep. Absalom puts a sock on the bell.',
-  'Mabbott sings softly. La, la… hoo. Everyone yawns.',
-  'Goodnight, lambs. Goodnight, Mabbott. Goodnight, {name}.',
+  'Shh, {name}. You’re on a hill at night. You can see so many stars from here!',
+  'This is Mabbott. He’s a wolf who sings to the moon. He starts off soft and low. But then he goes HOOOWL!',
+  'CLANG! Marjolaine and her brother take care of sheep on the hill. Marjolaine rings a big bell. “You’re too loud, wolf! Go away!”',
+  'So Mabbott goes far away to sing. He’s all alone. But {name} can hear him, and it sounds so pretty.',
+  'One night, there’s a lot of noise. BANG! TOOT! CLANG! It’s not Mabbott! The shepherds are having a party in Marjolaine’s cottage.',
+  '{name} and Mabbott look in the window. They all stomp and shout in there! It’s so loud that the lambs wake up.',
+  '“They tell me to be quiet,” says Mabbott. “But they’re louder than me!” He’s not mad. He just doesn’t get it.',
+  'The music stops. The door opens. Marjolaine and her brother look out.',
+  '{name} points at the lambs. They’re all awake! “Oh,” says Marjolaine. “We told you to be quiet, and then we were loud. We’re sorry, Mabbott!”',
+  'The lambs can’t go back to sleep. So her brother puts a sock on the bell. “Mabbott, will you sing to them?” he asks.',
+  'Mabbott sings very softly. Hoo, hoo… hoo. No big howl this time! All the lambs yawn.',
+  'Now the lambs are asleep. Goodnight, lambs. Goodnight, Mabbott. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

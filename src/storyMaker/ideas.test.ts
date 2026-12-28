@@ -179,4 +179,34 @@ describe('what a child’s idea may bring into a story', () => {
     expect(idea.foods).toContain('lasagna');
     expect(readIdea('a mermaid', dictionary).friend?.kind).toBe('mermaid');
   });
+
+  it('knows the animals and foods young children say most', () => {
+    for (const friend of ['elephant', 'hippo', 'fox', 'panda', 'bee', 'princess', 'superhero']) {
+      expect(readIdea(`a ${friend} named Bo`, dictionary).friend?.kind).toBe(friend);
+    }
+    expect(readIdea('a cookie, cheese and noodles', dictionary).foods).toEqual([
+      'cookies',
+      'cheese',
+      'noodles',
+    ]);
+    for (const [text, thing] of [
+      ['a firetruck', 'fire truck'],
+      ['a ball', 'ball'],
+      ['a sandwich', 'sandwiches'],
+      ['a hamburger', 'burgers'],
+      ['a plane', 'airplane'],
+    ] as const) {
+      expect(readIdea(text, dictionary).heard).toEqual([thing]);
+    }
+  });
+
+  it('keeps how a thing looks, and a food said in two words', () => {
+    const idea = readIdea('a tiny red bus, a shiny blue kite and blueberry pancakes', dictionary);
+    expect(idea.rides).toEqual(['tiny red bus']);
+    expect([...idea.things, ...idea.toys]).toEqual(['shiny blue kite']);
+    expect(idea.foods).toEqual(['blueberry pancakes']);
+    const list = 'blueberry, pancakes and blueberry pancakes';
+    expect(readIdea(list, dictionary).foods).toHaveLength(3);
+    expect(readIdea('a big red apple', dictionary).foods).toEqual(['big red apple']);
+  });
 });

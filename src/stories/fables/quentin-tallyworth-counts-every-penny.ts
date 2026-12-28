@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Quentin the fox sniffs. Marlowe the lion lifts. {name} helps!',
-  'Sniff, sniff. “There!” Marlowe lifts. AAH-HUMPH-CHOO! Quentin tumbles.',
-  'Monday: Marlowe gets three pennies. Quentin gets one. Hmm.',
-  'Tuesday: Marlowe gets six pennies. Quentin gets two. HMM!',
-  'Wednesday: Quentin counts everything. Marlowe fills a secret jar.',
-  'Thursday: “I can lift too! Then ALL the pennies are mine!”',
-  'Quentin lifts a pea. A plum. A melon… FLOP!',
-  'Friday: “Take tomorrow off, Marlowe.” “Mmph. Why?”',
-  'Saturday: Quentin sneaks out to the giant Grandmelon.',
-  'Push! Roll! Quentin is stuck in a sticky net!',
-  '{name} finds Quentin. “Um. Help, please?” says Quentin.',
-  'Marlowe comes. AAH-HUMPH-CHOO! The sticky net flies away!',
-  '“I wanted more pennies,” says Quentin. Marlowe opens the jar.',
-  'Sunday is Quentin’s birthday! Big heavy boots, from Marlowe!',
-  '“I sniff. You lift. We need both of us!”',
-  'Monday: CHOO! Quentin stays put. The tally board flies away!',
+  '{name} helps two friends who sell melons. Quentin is a small fox. Marlowe is a big lion. He sneezes a lot!',
+  'Quentin sniffs to find a good melon. Then Marlowe lifts it. AAH-HUMPH-CHOO! The sneeze blows Quentin over!',
+  'It’s Monday. They sell a melon. Marlowe gets three pennies. Quentin just gets one. “Hmm,” he says.',
+  'It’s Tuesday. Marlowe gets six pennies. Quentin gets two. “That’s not fair!” he thinks. He writes it down.',
+  'It’s Wednesday. Quentin counts all of Marlowe’s pennies. But Marlowe puts them in a secret jar. Why?',
+  'It’s Thursday. Quentin has an idea. “I can sniff AND lift! Then I’ll get ALL the pennies!”',
+  'So he tries it. He can lift a pea. He can lift a plum. He tries a melon. FLOP! It falls on him.',
+  'It’s Friday. “You can stay home tomorrow, Marlowe,” says Quentin. “Why?” asks Marlowe. Quentin won’t say.',
+  'It’s Saturday. Quentin goes out all alone. He finds the biggest melon ever! There’s a sticky net on it.',
+  'He pushes and pushes. The melon rolls back on his tail! Now he’s stuck in the sticky net.',
+  '{name} finds Quentin there. He can’t get out! “Um,” says Quentin. “Can you help me, please?”',
+  'Here comes Marlowe. The flowers tickle his nose. AAH-HUMPH-CHOO! His sneeze blows the net away!',
+  '“I’m sorry,” says Quentin. “I wanted more pennies than you.” Marlowe gets out his secret jar.',
+  'It’s Sunday, and it’s Quentin’s birthday! Marlowe used his pennies to buy him a present. It’s big, heavy boots!',
+  '“Now I can’t blow you over!” says Marlowe. “I sniff, and you lift,” says Quentin. “We need both of us!”',
+  'It’s Monday. CHOO! Quentin doesn’t fall over! But the list of pennies blows away. “Good,” he says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Marguerite make a blanket cave. “Let’s pretend!”',
-  'A deer called Leapwell hops by. Her eyes are shut tight.',
-  'HONK! HONK! The Goose Choir is practising. So loud!',
-  'Leapwell runs away, eyes shut. “Look!” calls Marguerite.',
-  'BONK! Leapwell runs into a dark cave and bumps a nose.',
-  'It’s a lion! “Oh no! I ran from geese into a lion!”',
-  '“I’m hiding from the geese too,” grumbles Grumbelow the lion.',
-  '{name} whispers, “Shh. Let’s all keep very still.”',
-  '{name} looks with eyes open. “The geese just want to sing!”',
-  '“Could you sing softly, please?” asks {name}. The geese nod.',
-  'Honk… honk… shh. The geese sing a soft lullaby.',
-  '“Next time, I’ll look first,” says Leapwell. “Good,” yawns the lion.',
-  'The lion shares his warm blanket. Everyone yawns.',
-  'Back home, Marguerite tucks {name} in. “Eyes open to run.”',
-  '“And eyes shut for sleeping.” Goodnight, {name}.',
+  '{name} and Marguerite, the babysitter, make a cave out of blankets. “Let’s play pretend!” says Marguerite. “Then it’s bedtime.”',
+  'They pretend it’s a wood. A deer hops by with her eyes shut! “I run faster like this!” says Leapwell.',
+  'HONK! HONK! What’s that? Some geese are singing. It’s so loud that Leapwell jumps!',
+  'She runs away from them with her eyes shut. “Look where you’re going!” calls Marguerite.',
+  'BONK! Leapwell runs into a dark cave. She hits something big and soft. “OUCH!” it says. “My nose!”',
+  'It’s a lion! “Oh no!” says Leapwell. “I ran away from some geese, and I ran into a LION!”',
+  '“I don’t like those geese,” says the lion. “They’re too loud. I came in here so I could sleep.”',
+  '“Is the lion mad?” asks {name}. “No, just sleepy,” says Marguerite. “Shh,” says {name}. “Let’s be very still.”',
+  '{name} looks out with eyes open. The geese aren’t scary. They just want to sing!',
+  '“Can you please sing softly?” asks {name}. “Someone wants to sleep.” “Yes,” say the geese.',
+  'Honk… honk… shh. Now they sing a soft bedtime song. It’s so nice!',
+  '“Next time, I’ll open my eyes when I run,” says Leapwell. “Good,” says the lion.',
+  'The lion lies down. Leapwell lies down too. Soon they’re both asleep.',
+  'Now they’re done pretending. The cave is just blankets. Marguerite puts {name} to bed.',
+  '“Eyes open to run,” says {name}. “Eyes shut to sleep.” Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

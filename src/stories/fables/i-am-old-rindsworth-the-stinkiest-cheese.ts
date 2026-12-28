@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Old Rindsworth, the stinkiest cheese on Pomander Row. Phew!',
-  'Haldor the capybara makes cheese. {name} helps stir the milk.',
-  'A new neighbour moves in: Lady Nosegay, a very fancy cat.',
-  'She sniffs. “WHAT is THAT?” Me, I say. Nobody hears cheese.',
-  '“Move away!” she says. Haldor smiles. “Next week. After this batch.”',
-  'Psssht! Psssht! She sprays perfume everywhere. The postman sneezes. Achoo!',
-  'Next week: “Next week.” Lady Nosegay carries sweet peas under her nose.',
-  'Week three. Fewer squirts. Her grumbles get shorter. “Cheese. Hmph.”',
-  'Week four. She comes to grumble and stays for tea.',
-  '{name} asks, “Can you still smell Rindsworth?” Sniff. “Smell what?”',
-  'Smell WHAT? I am Rindsworth! I can be smelled from the moon!',
-  'Then the batch is done. We move away, up the hill.',
-  'That night, Pomander Row smells of nothing. Lady Nosegay cannot sleep.',
-  'Knock, knock! “Please come back,” says Lady Nosegay. “It’s too fresh!”',
-  'We move back. She puts a slice of me on her windowsill.',
-  'Now she hardly notices me. And that, {name}, is just right.',
+  'I’m Old Rindsworth. I’m a cheese, and I’m the stinkiest one here! You can smell me from the moon. Phew!',
+  'I live in a cheese shop. Haldor makes the cheese. He’s a capybara, a big, calm animal. {name} helps him stir the milk.',
+  'Somebody new moves in next door. It’s Lady Nosegay. She’s a very fancy cat.',
+  'She sniffs the air. “WHAT is THAT smell?” “It’s me!” I say. But people can’t hear cheese talk.',
+  '“Your shop stinks! Move away!” she says. Haldor smiles. “I will, next week. I have to finish this cheese.”',
+  'Psssht! Psssht! She sprays perfume all over, so that it smells like flowers. It makes the mailman sneeze. Achoo!',
+  'The next week, Haldor says, “Next week.” So she holds flowers under her nose all day long.',
+  'Two more weeks go by. She doesn’t spray so much now. She’s getting used to my smell! “Cheese. Hmph.”',
+  'The next week, she comes over to say that it stinks. But she stays to have tea with Haldor!',
+  '“Can you still smell Rindsworth?” asks {name}. Sniff, sniff. “Smell what?” says Lady Nosegay. She can’t smell me anymore!',
+  'Smell WHAT? I’m Rindsworth! They can smell me from the moon! Now I’m mad.',
+  'Then the cheese is done. So Haldor keeps his promise. We move away, up the hill.',
+  'That night, there’s no cheese smell on her street. It smells like nothing at all! Lady Nosegay can’t sleep.',
+  'Knock, knock! She came up the hill to see us. “Please come back!” she says. “I miss you. I even miss the smell!”',
+  'So we move back. She puts a bit of me by her window. Sniff. “Ah,” she says. “It smells like home.”',
+  'Now she’s so used to me that she forgets I’m here. That’s nice, {name}. It means that we’re friends.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
