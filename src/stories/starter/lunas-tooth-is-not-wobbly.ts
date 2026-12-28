@@ -148,7 +148,7 @@ export default {
     'The blanket in golden lamplight, one tiny white tooth resting on the tip of Luna’s paw. She looks at it with wonder, mouth a little open, showing a small gap. The child, close beside her, holds still and waits, watching her face.',
     'Luna looks into a small round hand mirror that the child holds. One tear runs down her nose, and she is smiling. In the mirror, in the gap, there is a tiny white edge of new tooth. The child holds her paw with the other hand.',
     'The windowsill in moonlight. Luna tucks the tooth into its tiny bed, under the blue cloth with the silver star. Her face is tender and calm, no longer afraid. The child, elbows on the sill, looks on. A big soft moon outside.',
-    'The rug beside the window, in a patch of moonlight. Luna, nose up, in the middle of a howl, with a curl of cut-paper air whistling through her gap; her eyes are wide with delight and surprise. The child, half way to looking under the bed, turns around, laughing.',
+    'The window, with a patch of moonlight on the bare floor. Luna, nose up, in the middle of a howl, with a curl of cut-paper air whistling through her gap; her eyes are wide with delight and surprise. The child, half way to looking under the bed, turns around, laughing.',
     'The dark, quiet bedroom, lamp very low. The child asleep in bed with a peaceful face; Luna curled at the foot, nose on her tail, asleep and smiling with a small gap. On the windowsill, the moon shines on the smallest bed in the world.',
   ],
   text: {
