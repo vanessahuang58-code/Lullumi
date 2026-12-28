@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Bolivia, there’s a fair full of tiny, tiny things.',
-  'People buy tiny things for big wishes: houses, cars, books!',
-  'Wara buys a tiny sugar bakery for her mamá’s wish.',
-  'Oops! Wara drops it in the busy crowd.',
-  'They look everywhere. Every stall has tiny things!',
-  'At noon, the wishes get blessed. It’s almost noon!',
-  '“My tiny bakery is gone,” says Wara.',
-  '{name} sees a line of little ants marching.',
-  'They follow the ants. There’s the sugar bakery!',
-  'At noon, flower petals fall on all the wishes.',
+  'There is a special fair in Bolivia. Everything there is tiny! It all fits in your hand.',
+  'People buy a tiny thing to make a big wish. Do you wish for a house? Buy a tiny house! Do you wish for a car? Buy a tiny car!',
+  'Wara’s mamá wishes for a bigger bakery. So Wara buys her a tiny bakery. It is made of sugar.',
+  'The fair is very busy. Bump! Somebody bumps into Wara. Oops! She drops the tiny bakery, and it rolls away.',
+  'They look everywhere for it. But everything at the fair is tiny! It is so hard to find one tiny bakery.',
+  'At noon, the big bell will ring, and people will bless all the wishes. Wara needs her bakery by then. It’s almost noon!',
+  '“My tiny bakery is gone,” says Wara. She is very sad. “Now Mamá can’t have her wish.”',
+  'Then {name} looks down. Little ants are walking in a line. Ants love sugar! Where are they going?',
+  'They follow the ants. The ants go right to the sugar bakery! They are eating one corner. Wara picks it up just in time.',
+  'Dong! It’s noon! Flower petals fall down on all the tiny things. That is how the wishes are blessed.',
   '“I hope Mamá’s bakery grows big,” says Wara.',
-  'Lumi picks a tiny bag of treats and wags hopefully!',
+  'Then Lumi trots up with a tiny bag of treats. What is Lumi’s big wish? A great big bag of treats!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

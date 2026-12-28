@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Kwanzaa! Zuri’s family celebrates for seven days.',
-  'Zuri shows {name} the seven candles: red, black and green.',
-  'Tonight it’s time for the red candle. But it’s gone!',
-  'They look under the mat and in the fruit bowl.',
-  'Lumi looks in the cup. No candle!',
-  'Aunties and uncles arrive with food. Everyone looks!',
-  '“We can’t light tonight’s candle!” says Zuri.',
-  '{name} sees red scribbles on Jabari’s picture.',
-  'Jabari used the candle as a crayon! It still works!',
-  'They light the candles. “Kuumba!” everyone says.',
-  'Then there’s a big feast, with drums and dancing!',
-  'Jabari gives Lumi a red drawing of Lumi!',
+  'It’s Kwanzaa! For seven days, Zuri’s family gets together. They celebrate their African American family and their history.',
+  'Zuri shows {name} seven candles in a holder. They are red, black and green. Each night, the family lights one more candle.',
+  'Tonight they need to light the next red candle. Zuri goes to get it. But it’s gone!',
+  'They look for the candle. They look under the mat. They look in the fruit bowl. It isn’t there!',
+  'Lumi looks inside the big cup, and then sniffs under the sofa. Achoo! Lots of dust, but no candle!',
+  'Aunties and uncles come in with food for the big dinner. Now everyone helps to look.',
+  '“The dinner is starting,” says Zuri sadly. “And we can’t light tonight’s candle!”',
+  'Then {name} sees Zuri’s little brother, Jabari. He has made a picture, with red lines all over it. What did he draw with?',
+  'It was the red candle! Candles are made of wax, just like crayons. Jabari thought it was a crayon! It is a bit shorter now, but it will still light.',
+  'They light the candles. “Kuumba!” everyone says. That means making new things. Jabari made a new picture, so he did kuumba too!',
+  'Then they have a big dinner, with drums and dancing!',
+  'Jabari has a present for Lumi. It’s a drawing of Lumi, made with the red candle!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

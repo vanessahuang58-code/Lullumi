@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Naadam, a summer festival in Mongolia!',
-  'Saraa will ride her horse, Tsetseg, in a race.',
-  'The riders sing to their horses. “Giingoo!”',
-  'The race starts! The horses gallop away!',
-  'But Tsetseg stops to munch some flowers.',
-  'Munch, munch. The others are far away.',
-  '“Please run, Tsetseg!” says Saraa.',
-  '{name} remembers how Tsetseg loves the song.',
-  'Everyone sings “Giingoo!” Tsetseg gallops!',
-  'She comes last, and gets a special song!',
-  'They eat crispy meat pies. Yum!',
-  'Tsetseg munches the flowers on Lumi’s head!',
+  'It’s Naadam! That is a big summer festival in a country called Mongolia. It has games and races.',
+  'Children ride horses in the big race. Saraa will ride her horse, Tsetseg.',
+  'The riders sing a special song to their horses. “Giingoo!” Tsetseg’s ears pop straight up. She loves that song!',
+  'Ready, go! The race starts, and all the horses gallop away.',
+  'But Tsetseg loves flowers, and there are flowers in the grass. She stops to eat some!',
+  'Munch, munch! Tsetseg eats more flowers. The other horses are far away now.',
+  '“Please run, Tsetseg!” says Saraa. But Tsetseg just eats.',
+  '{name} thinks hard. What does Tsetseg love even more than flowers? The song! It made her ears pop up.',
+  'So everyone sings as loud as they can. “Giingoo!” Tsetseg’s ears pop up, and off she gallops!',
+  'Tsetseg comes in last. But that’s okay! Here, the last horse gets its own funny song, to wish it good luck.',
+  'After the race, everyone eats hot, crispy meat pies. Yum!',
+  'Now Lumi has a crown made of yellow flowers. Munch! Oh, Tsetseg! She ate it right off Lumi’s head!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

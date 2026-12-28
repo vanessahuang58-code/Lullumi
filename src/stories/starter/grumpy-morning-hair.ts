@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} wakes up grumpy.',
-  '{name}’s hair is grumpy too! It has a frown!',
-  'The hair won’t let the brush in. Grr!',
-  'The hair grabs the cereal. Crunch!',
-  'More grumpy, more hair! It grows and grows!',
-  'Birds build a nest in the giant hair!',
-  'The hair is too big for the bus door!',
-  'Lumi says, “Make a silly face!”',
-  '{name} laughs. The hair turns soft and curly!',
-  'A baby bird peeps, “Good morning!”',
+  '{name} wakes up grumpy. The sun is too bright. The socks are too itchy. Hmph!',
+  '{name} looks in the mirror. {name}’s hair is grumpy too! It has a little face with a big frown!',
+  'Lumi tries to brush the hair. But the grumpy hair grabs the brush and throws it out the window! Grr!',
+  '{name} sits down to eat. The hair reaches out and takes the cereal! Crunch, crunch!',
+  'That makes {name} even more grumpy. And when {name} gets grumpy, the hair grows! It gets bigger and bigger!',
+  'Now the hair is as big as a bush. Some birds think it is a tree! They build a nest in it, and Dream the bunny gets lost in there!',
+  'It’s time for the bus. But the hair is too big! {name} can’t fit through the bus door!',
+  '{name} wants to cry. “Grumpy makes it grow,” says Lumi. “Let’s try silly!” Lumi makes a very silly face.',
+  '{name} laughs and laughs. The more {name} laughs, the softer the hair gets! Now it is small and curly. It isn’t grumpy at all!',
+  'It turned into a good day after all. Dream pops out of the curls. Then a baby bird peeks out too. “Good morning!” it peeps.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -33,13 +33,13 @@ const step3: PageTexts = [
   '{name} wakes up on the wrong side of the bed. Everything feels grumpy: the socks, the sun, everything.',
   'In the mirror, {name}’s hair is sticking up everywhere. And it has a grumpy little face! “Hmph!” it says.',
   'Lumi the fox tries to brush it. The hair grabs the brush and throws it out of the window! Grr!',
-  'At breakfast, the hair snatches the cereal and crunches it. “No milk!” it grumbles.',
-  'Every time {name} feels grumpy, the hair grows bigger and wilder, like a giant fuzzy bush!',
-  'A family of birds flies in and builds a nest on top. Dream the bunny gets lost in it!',
-  'At the bus stop, the hair is so big it won’t fit through the bus door. Stuck!',
-  '{name} wants to cry. Then Lumi pulls the silliest face ever. Cross-eyes, tongue out, ears flat!',
-  '{name} laughs and laughs. And with every laugh, the hair goes soft and bouncy and curly. Boing!',
-  'The bad morning becomes a good day. Then, from the nest, a baby bird pops out and peeps, “Good morning!”',
+  'At breakfast, the hair snatches the cereal and crunches it. “No milk!” it grumbles, spraying crumbs.',
+  'Every time {name} feels grumpy, the hair grows bigger and wilder, like a giant fuzzy bush! The grumpy feeling is making it grow!',
+  'A family of birds flies in. They think it’s a tree, so they build a nest on top. Dream the bunny gets lost in there!',
+  'At the bus stop, the hair is so big that {name} can’t fit through the bus door. Stuck!',
+  '{name} wants to cry. Then Lumi pulls the silliest face ever. Cross-eyes, tongue out, ears flat! “Let’s try silly!”',
+  '{name} laughs and laughs. And with every laugh, the hair goes soft and bouncy and curly, until it isn’t grumpy at all. Boing!',
+  'The bad morning becomes a good day after all. Dream pops out of the curls. Then, from the nest, a baby bird hatches and peeps, “Good morning!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

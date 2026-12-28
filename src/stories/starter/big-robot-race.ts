@@ -20,16 +20,16 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} and Nova build a robot called Bolt, from a toaster and roller skates.',
   'Gizmo the raccoon has a shiny robot called Turbotron. It is very fast.',
-  'Bolt is wobbly. When Bolt gets excited, pop! Out comes toast.',
+  'Bolt is wobbly. Bolt is part toaster, so when Bolt gets excited, pop! Out comes toast.',
   'Race day on the moon! Ready, set, GO! Turbotron zooms ahead.',
-  'Bolt chugs and bumps over moon rocks. Pop, pop, toast!',
-  'Then Turbotron gets stuck in a crater. Its wheel falls off! Gizmo is sad.',
-  '{name} stops. “We have a spare wheel! Let’s help.”',
-  'They fix the wheel together. Gizmo says, “Thank you!”',
-  'They race to the end. Turbotron wins by a nose!',
+  'Bolt is slow. Bolt bumps over the moon rocks. Every bump makes more toast. Pop, pop, toast!',
+  'Then Turbotron gets stuck in a crater, a big hole in the moon. Its wheel falls off! Gizmo is sad.',
+  '{name} stops the race for Bolt. “We have an extra wheel! Let’s help Gizmo.”',
+  'They put the new wheel on together. Twist, twist, click! “You stopped for me?” says Gizmo. “Thank you!”',
+  'Off they go again, side by side! It is very close. Turbotron wins by just a tiny bit!',
   '{name} feels sad, but says, “Well done, Gizmo! You were so fast!”',
-  'Gizmo says, “I couldn’t finish without you.” They share the toast.',
-  'Now Gizmo and {name} build a new robot together. Hooray!',
+  '“I couldn’t finish without you,” says Gizmo. So they stand on the stage together and share Bolt’s toast.',
+  'Now Gizmo and {name} build a new robot together. It is part Bolt and part Turbotron. Hooray!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

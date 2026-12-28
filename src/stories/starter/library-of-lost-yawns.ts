@@ -78,14 +78,14 @@ export default {
     },
     '4-5': {
       simple: [
-        'It’s bedtime, but {name} can’t yawn! “I think your yawn got lost,” whispers Teddy.',
+        'It’s bedtime, but {name} can’t yawn! {name} opens wide, but nothing comes out. “I think your yawn got lost,” whispers Teddy.',
         'A little paper moth taps on the window. “Lost yawns go up to the clouds,” it says. “Follow me!”',
         'Up in the clouds is a library full of glass jars. Inside every jar floats a yawn!',
         'The librarian is an old owl called Mrs. Hush. “Shhh,” she says. “Look on the shelves.”',
         '{name} and Teddy find a big hippo yawn, a tiny baby yawn and a smoky dragon yawn. But not {name}’s.',
-        'Teddy points to the top shelf. There is a jar with {name}’s name on it! The yawn inside is asleep.',
-        '{name} opens the jar gently. Yaaawn! Mrs. Hush yawns too, and so do all the jars.',
-        'The moth carries {name} and Teddy home to bed. One more cozy yawn. Shhh. Goodnight.',
+        'Teddy points to the top shelf. There is a jar with {name}’s name on it! Inside, {name}’s yawn is fast asleep.',
+        '{name} opens the jar gently, and out comes the yawn. Yaaawn! When one person yawns, everyone yawns. Mrs. Hush yawns, and so do all the jars!',
+        'Now {name} is sleepy at last. The moth carries {name} and Teddy home to bed. One more cozy yawn. Shhh. Goodnight.',
       ],
       harder: [
         'It’s bedtime, but {name} can’t yawn. {name} opens wide and tries, but nothing comes out! “Your yawn got lost,” whispers Teddy.',

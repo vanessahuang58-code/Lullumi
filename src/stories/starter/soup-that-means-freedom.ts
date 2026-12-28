@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Haiti, on New Year’s Day, everyone eats pumpkin soup.',
-  'Long ago, this soup was only for some people. Now it’s for everyone!',
-  'Nadège carries a big pot of soup on a bright, bumpy bus.',
-  'Bump! The lid jumps up. Clink!',
-  'Bump, bump! A goat sniffs the pot. Everyone holds on!',
-  'There’s a big, bumpy hill coming.',
-  '“The soup will spill,” says Nadège.',
-  '{name} sees Nadège’s scarf with long ends.',
-  'They tie the scarf over the lid. Bump! It stays!',
-  'Nadège shares a little soup with everyone on the bus.',
-  'At Grand-mère’s house, they all eat soup together.',
-  'Lumi licks a bowl so clean that it shines!',
+  '{name} and Lumi are in a country called Haiti. It is New Year’s Day. Today, everyone in Haiti eats orange pumpkin soup.',
+  'Long ago, many people here were not free. They were not allowed to eat this soup. Then they won their freedom, and everyone ate it together. So this soup means “We are free!”',
+  'This is Nadège. She has a big pot of soup for her grandma. She is taking it on a bus that is painted in bright colors.',
+  'Bump! The road is bumpy. The lid of the pot jumps up. Clink! The soup nearly spills!',
+  'Bump, bump! A goat sticks its head in to smell the soup. Everyone on the bus helps hold the lid down!',
+  'Now there’s a big hill, and it’s even more bumpy!',
+  '“The soup will spill,” says Nadège. “There won’t be any left for Grandma!”',
+  'Then {name} looks at the scarf on Nadège’s head. It has long ends. You could tie them around something!',
+  'They put the scarf over the lid and tie it under the pot. Bump, bump! The lid stays on!',
+  'The soup smells so good! Nadège gives a little cup to everyone on the bus.',
+  'They get to Grandma’s house, and there is still lots of soup. They all sit down and eat it together. “Freedom is for everyone,” says Grandma, “so we share.”',
+  'Lumi loves the soup. Lumi licks the bowl so clean that it shines!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -40,7 +40,7 @@ const step3: PageTexts = [
   'Bump! The tap-tap hits a bump in the road. The lid jumps up. Clink! The soup sloshes.',
   'Bump, bump! A goat pokes its head in to sniff the soup, and everyone on the bus grabs the lid to hold it on!',
   'And ahead, the road goes up a big, bumpy hill.',
-  '“The soup will spill before we get there,” says Nadège.',
+  '“The soup will spill before we get there,” says Nadège. “There won’t be any left for Grand-mère!”',
   'Then {name} notices something small. Nadège’s bright headscarf has long ends, just like the cloth Grand-mère ties round her pots.',
   'They tie the scarf over the lid in a tight knot. Bump, bump, bump! The lid stays on!',
   'The soup smells so good that everyone on the bus sniffs. So Nadège shares a little cup with each of them. “Happy Freedom Day!”',
