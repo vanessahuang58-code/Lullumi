@@ -58,7 +58,7 @@ export function IdeaBox({
   return (
     <Stack gap="2">
       {starter && spark ? (
-        <SparkCard starter={starter} spark={spark} />
+        <SparkCard starter={starter} picked={spark} />
       ) : (
         <Button
           variant="soft"
@@ -108,46 +108,72 @@ export function IdeaBox({
   );
 }
 
-/** A little idea to build on, with a few chances to switch it. */
+/** The little ideas seen so far, one picked to build on, with a few chances to ask for another. */
 function SparkCard({
-  starter: { switchesLeft, switchSpark, closeSpark },
-  spark,
+  starter: { sparks, pickSpark, sparksLeft, anotherSpark, closeSpark },
+  picked,
 }: {
   readonly starter: StoryStarter;
-  readonly spark: Spark;
+  readonly picked: Spark;
 }) {
   const byDay = useByDay();
   return (
     <ByDay>
-      <Card padding="4" radius="lg" style={byDay && styles.mist} testID="spark">
-        <Stack gap="3">
-          <Inline gap="3" align="center" wrap="nowrap">
-            <ReadToMe size="small" text={spark.text} label="Read the story starter to me" />
-            <Text role="body" style={styles.shrink}>
-              {spark.text}
-            </Text>
-          </Inline>
-          <Inline gap="2" align="center" wrap="wrap">
-            <Button
-              variant="soft"
-              tone="accent"
-              size="sm"
-              disabled={switchesLeft === 0}
-              onPress={switchSpark}
-            >
-              {`🔄 Switch it (${switchesLeft} left)`}
-            </Button>
-            {switchesLeft === 0 ? (
-              <InfoTip label="About: Switch it">
-                That was the last one! Build on it together, or tell Lumi your own idea.
-              </InfoTip>
-            ) : null}
-            <Button variant="ghost" tone="accent" size="sm" onPress={closeSpark}>
-              ✏️ Use my own idea
-            </Button>
-          </Inline>
-        </Stack>
-      </Card>
+      <Stack gap="3" testID="sparks">
+        {sparks.length > 1 ? <Text role="label">Which one do you like best?</Text> : null}
+        <View
+          style={styles.sparks}
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Story starters"
+        >
+          {sparks.map((spark) => {
+            const selected = spark === picked;
+            return (
+              <Inline key={spark.premise} gap="3" align="center" wrap="nowrap">
+                <ReadToMe size="small" text={spark.text} label="Read the story starter to me" />
+                <Card
+                  interactive="true"
+                  padding="4"
+                  radius="lg"
+                  style={[
+                    styles.spark,
+                    byDay && styles.mist,
+                    selected && styles.selected,
+                    byDay && selected && styles.pickedByDay,
+                  ]}
+                  accessibilityRole="radio"
+                  accessibilityLabel={spark.text}
+                  {...a11yState({ checked: selected })}
+                  onPress={() => pickSpark(spark)}
+                  testID={selected ? 'spark' : undefined}
+                >
+                  <Text role="body">{spark.text}</Text>
+                </Card>
+              </Inline>
+            );
+          })}
+        </View>
+        <Inline gap="2" align="center" wrap="wrap">
+          <Button
+            variant="soft"
+            tone="accent"
+            size="sm"
+            disabled={sparksLeft === 0}
+            onPress={anotherSpark}
+          >
+            {`🔄 Try another one (${sparksLeft} left)`}
+          </Button>
+          {sparksLeft === 0 ? (
+            <InfoTip label="About: Try another one">
+              That was the last one! Pick your favorite and build on it together, or tell Lumi your
+              own idea.
+            </InfoTip>
+          ) : null}
+          <Button variant="ghost" tone="accent" size="sm" onPress={closeSpark}>
+            ✏️ Use my own idea
+          </Button>
+        </Inline>
+      </Stack>
     </ByDay>
   );
 }
@@ -405,6 +431,8 @@ export function StoryStopCard({
 }
 
 const styles = StyleSheet.create({
+  sparks: { gap: 10 },
+  spark: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
   lengths: { flexDirection: 'row', gap: 8 },

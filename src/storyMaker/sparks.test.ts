@@ -54,14 +54,19 @@ describe('sparks', () => {
 
   it('come in the picked kind, and not twice while others are left', () => {
     for (const kind of storyKinds) {
-      const seen: string[] = [];
+      const seen: Spark[] = [];
       for (let i = 0; i < 6; i++) {
         const spark = newSpark(kind, seen);
         expect(spark.kind).toBe(kind);
-        expect(seen).not.toContain(spark.premise);
-        seen.push(spark.premise);
+        seen.push(spark);
       }
-      expect(newSpark(kind, seen).premise).not.toBe(seen.at(-1));
+      const different = (values: readonly (string | undefined)[]) =>
+        new Set(values.filter(Boolean)).size === values.filter(Boolean).length;
+      expect(different(seen.map((s) => s.premise))).toBe(true);
+      // Easy to tell apart side by side.
+      expect(different(seen.map((s) => s.friend?.name))).toBe(true);
+      expect(different(seen.map((s) => s.friend?.kind))).toBe(true);
+      expect(newSpark(kind, seen).premise).not.toBe(seen.at(-1)?.premise);
     }
   });
 });

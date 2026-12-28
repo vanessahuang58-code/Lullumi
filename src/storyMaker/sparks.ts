@@ -268,13 +268,32 @@ const slotWords: Readonly<Record<Slot, readonly string[]>> = {
 
 const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)]!;
 
-/** A new spark, of the `kind` when one is picked, on a plot not in `seen` while any is left. */
-export function newSpark(kind: StoryKind | undefined, seen: readonly string[]): Spark {
+/** One of the items that isn't in `had`, or any when all are. */
+const pickNew = <T>(items: readonly T[], had: readonly (T | undefined)[]): T => {
+  const left = items.filter((item) => !had.includes(item));
+  return pick(left.length ? left : items);
+};
+
+/**
+ * A new spark, of the `kind` when one is picked, on a plot not in `seen` while
+ * any is left. Its friend is a new one too, so sparks side by side aren't
+ * about three animals who are all named Bean.
+ */
+export function newSpark(kind: StoryKind | undefined, seen: readonly Spark[]): Spark {
   const ofKind = allSparks.filter((s) => !kind || s.kind === kind);
-  const fresh = ofKind.filter((s) => !seen.includes(s.premise));
-  const others = ofKind.filter((s) => s.premise !== seen.at(-1));
+  const fresh = ofKind.filter((s) => !seen.some((had) => had.premise === s.premise));
+  const others = ofKind.filter((s) => s.premise !== seen.at(-1)?.premise);
   const { words, kind: storyKind, premise } = pick(fresh.length ? fresh : others);
-  const friend = { kind: pick(friendKinds), name: pick(names) };
+  const friend = {
+    kind: pickNew(
+      friendKinds,
+      seen.map((s) => s.friend?.kind),
+    ),
+    name: pickNew(
+      names,
+      seen.map((s) => s.friend?.name),
+    ),
+  };
   const cast: { -readonly [slot in Slot]?: string } = {};
   const text = words
     .replaceAll('{friend}', `${withArticle(friend.kind)} named ${friend.name}`)
@@ -287,5 +306,5 @@ export function newSpark(kind: StoryKind | undefined, seen: readonly string[]): 
   return { premise, kind: storyKind, text, ...cast, ...(storyKind !== 'mystery' && { friend }) };
 }
 
-/** How many times a family may switch a spark for another, before they use one or think of their own. */
-export const sparkSwitches = 8;
+/** How many more sparks a family may ask for after the first, before they use one or think of their own. */
+export const moreSparks = 5;

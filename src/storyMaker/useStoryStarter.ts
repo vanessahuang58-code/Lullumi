@@ -13,7 +13,7 @@ import { stretchedGrade } from '@/words/grades';
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
-import { newSpark, sparkSwitches, type Spark } from './sparks';
+import { newSpark, moreSparks, type Spark } from './sparks';
 import { extraStories, starsInWords, withExtra } from './stars';
 import type { BookLength, StoryKind } from './types';
 
@@ -39,11 +39,12 @@ export function useStoryStarter() {
   const most = withExtra(plan.most, days);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
-  // The sparks seen since the last story, newest last; closing one keeps it for later.
+  // The sparks seen since the last story, newest last, to compare; closing them keeps them.
   const [sparks, setSparks] = useState<readonly Spark[]>([]);
+  const [pickedSpark, setPickedSpark] = useState<Spark | undefined>(undefined);
   const [sparkOpen, setSparkOpen] = useState(false);
-  const spark = sparkOpen ? sparks.at(-1) : undefined;
-  const switchesLeft = sparkSwitches - Math.max(0, sparks.length - 1);
+  const spark = sparkOpen ? pickedSpark : undefined;
+  const sparksLeft = moreSparks - Math.max(0, sparks.length - 1);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
@@ -74,8 +75,9 @@ export function useStoryStarter() {
         grade: stretchedGrade(settings.grade, settings.words),
       });
       if (from) {
-        // It is told: the next story starts with an empty box and all its switches.
+        // It is told: the next story starts with an empty box and all its tries.
         setSparks([]);
+        setPickedSpark(undefined);
         setSparkOpen(false);
         kindWords.startOver();
       }
@@ -94,10 +96,11 @@ export function useStoryStarter() {
     }
   }
 
-  function switchSpark() {
-    if (switchesLeft === 0) return;
-    const seen = sparks.map((s) => s.premise);
-    setSparks([...sparks, newSpark(kind, seen)]);
+  function anotherSpark() {
+    if (sparksLeft === 0) return;
+    const next = newSpark(kind, sparks);
+    setSparks([...sparks, next]);
+    setPickedSpark(next);
   }
 
   const left = storiesLeft(limit, { on, most });
@@ -124,16 +127,22 @@ export function useStoryStarter() {
     pickLength: (bookLength: BookLength) => void ctrl.fetch(saveReaderSettings, { bookLength }),
     /** The little idea the family is building on, if they asked for one. */
     spark,
-    /** How many more times they may switch it. */
-    switchesLeft,
-    /** Shows a spark: the one they closed, or their first. */
+    /** Every one they have seen for this story, newest last, to compare. */
+    sparks,
+    pickSpark: setPickedSpark,
+    /** How many more they may ask for. */
+    sparksLeft,
+    /** Shows the sparks: the ones they closed, or their first. */
     openSpark: () => {
-      const last = sparks.at(-1);
-      // A kind picked since then asks for a starter of that kind.
-      if (!last || (kind && last.kind !== kind)) switchSpark();
+      // A kind picked since then asks for a starter of that kind: one they had, or a new one.
+      if (!pickedSpark || (kind && pickedSpark.kind !== kind)) {
+        const had = sparks.filter((s) => s.kind === kind).at(-1);
+        if (had) setPickedSpark(had);
+        else anotherSpark();
+      }
       setSparkOpen(true);
     },
-    switchSpark,
+    anotherSpark,
     closeSpark: () => setSparkOpen(false),
     making,
     failed: status === 'failed',

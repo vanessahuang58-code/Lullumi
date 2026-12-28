@@ -201,21 +201,28 @@ describe('MakeStory story starters', () => {
   const shown = () => screen.getByTestId('spark').textContent;
   const button = (name: RegExp) => screen.getByRole('button', { name });
 
-  it('gives a little idea to build on, switched eight times at most', async () => {
+  it('gives a little idea to build on, and five more at most, all kept to compare', async () => {
     await renderForm();
     fireEvent.click(button(/Get a story starter/));
     expect(screen.getByText('What would you add?')).toBeTruthy();
     // The starter has its own kind.
     expect(screen.queryByRole('radiogroup', { name: 'Kind of story' })).toBeNull();
-    for (let left = 8; left > 0; left--) {
+    const first = shown();
+    for (let left = 5; left > 0; left--) {
       const before = shown();
-      fireEvent.click(button(new RegExp(`Switch it \\(${left} left\\)`)));
+      fireEvent.click(button(new RegExp(`Try another one \\(${left} left\\)`)));
       expect(shown()).not.toBe(before);
     }
-    expect((button(/Switch it \(0 left\)/) as HTMLButtonElement).disabled).toBe(true);
-    expect(button(/About: Switch it/)).toBeTruthy();
+    expect((button(/Try another one \(0 left\)/) as HTMLButtonElement).disabled).toBe(true);
+    expect(button(/About: Try another one/)).toBeTruthy();
 
-    // Closing and opening again brings the same one back, not more switches.
+    // Every one is still there, and an earlier one can be picked.
+    const all = screen.getAllByRole('radio').filter((r) => r.closest('[data-testid="sparks"]'));
+    expect(all).toHaveLength(6);
+    fireEvent.click(all[0]!);
+    expect(shown()).toBe(first);
+
+    // Closing and opening again brings the same pick back, not more tries.
     const last = shown();
     fireEvent.click(button(/Use my own idea/));
     expect(screen.queryByTestId('spark')).toBeNull();
@@ -232,9 +239,9 @@ describe('MakeStory story starters', () => {
       fireEvent.click(button(/Get a story starter/));
       fireEvent.click(button(/Use my own idea/));
     }
-    // The first came free; each new kind used a switch.
+    // The first came free; each new kind used a try.
     fireEvent.click(button(/Get a story starter/));
-    expect(button(/Switch it \(6 left\)/)).toBeTruthy();
+    expect(button(/Try another one \(3 left\)/)).toBeTruthy();
   });
 
   it('makes the book as long as picked, and keeps the pick', async () => {
