@@ -5,17 +5,17 @@ import { Link, Stack as Screen } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import bookCover from '@/assets/books/fox-cub-who-followed-the-moon/page-01.webp';
 import { getArcade, saveArcade } from '@/games/arcade';
 import { gradeLabel, grades, type Grade } from '@/games/content';
 import { games, type GameInfo } from '@/games/games';
+import { paintedPages } from '@/reader/paintedPages';
 import { mightHear } from '@/reading/listen';
 import { getVocab, saveVocab, startLevel, vocabValues } from '@/reading/vocab';
+import { icyLine, storybook } from '@/theme/palette';
 import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
-import { icyLine, storybook } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
@@ -84,6 +84,7 @@ function Machines() {
   );
 }
 
+const foxCover = paintedPages.get('fox-cub-who-followed-the-moon')![0]!;
 const learnBlurb = 'Pick a book and learn its words!';
 
 /** The way into learning with a book, bigger than the games: it holds the whole library. */
@@ -99,7 +100,7 @@ function LearnCard() {
             style={StyleSheet.flatten([styles.machine, styles.learn])}
           >
             <Inline gap="4" align="center" wrap="nowrap">
-              <Image source={bookCover} contentFit="cover" alt="" style={styles.cover} />
+              <Image source={foxCover} contentFit="cover" alt="" style={styles.cover} />
               <Stack gap="1" style={styles.shrink}>
                 <Heading level="2" size="sm">
                   📖 Learn with a book
