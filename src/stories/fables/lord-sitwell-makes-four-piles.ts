@@ -21,7 +21,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'This is Lord Sitwell. He’s a lion. He likes to sit on things. Even your chair, {name}!',
-  'A cow, a goat and a sheep want some plums. But the plums are at the very top of the tree.',
+  'A cow, a goat and a sheep want plums. But they’re at the top of the tree. They need a ladder!',
   '“I’ll help you,” says Lord Sitwell. “We’ll be a team!” They all look at {name}. Is that a good idea?',
   'The goat climbs up. The sheep catches the plums. The cow carries them. Lord Sitwell just sits. “I’m helping,” he says.',
   'Soon there’s a big pile of plums. They’re purple and shiny. Yum!',

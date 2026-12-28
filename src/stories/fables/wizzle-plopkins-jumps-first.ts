@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Two pots float by. Clonkers is big, and he’s made of metal. Tabitha is little, and she’s made of clay.',
   '“Float next to me!” says Clonkers. “No, thank you,” says Tabitha. “If you bump me, I’ll break!”',
   'The frogs ride on the pots. Clonkers wants a hug. BONK! “Not so close, please!” says Tabitha.',
-  'So now they don’t float so close. They float down to a well. That’s a deep hole with water in it.',
+  'So now they don’t float so close. They float down to a well. That’s a deep hole with water in it, and a crank on top.',
   '“WATER!” yells Wizzle. “ZIBBLE-ZOO! Here I go!” He wants to jump right in!',
   '“STOP! Look first!” says Thurlow. “It’s so deep! How will we get out again?”',
   'But Clonkers doesn’t look. “ME FIRST!” he yells. And he jumps right in!',

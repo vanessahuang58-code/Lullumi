@@ -22,7 +22,7 @@ const step2: PageTexts = [
   '{name} is at the pond with Minnow. Minnow is a little animal who loves to swim. Splash! “Just one more splash!”',
   'The Professor is a tall bird with long legs. She draws a rule on her board. “Stay where the water isn’t deep!”',
   'But two moons shine on the water, and they’re so pretty. Minnow swims out to them. One more splash! One more!',
-  'Now Minnow is too far out, and so tired. Minnow holds on to a log and sings, “Hold on tight, breathe in slow!”',
+  'Now Minnow is too far out, and so tired. Minnow holds on to a spinning log and sings, “Hold on tight, breathe in slow!”',
   '“Help!” calls Minnow. The Professor walks to the side of the pond. She looks out at Minnow.',
   'But she doesn’t help! She draws a picture. “Here’s what you did wrong,” she says. “You went too far!”',
   'The log goes around and around. “Please help me first, Professor!” calls Minnow. “You can tell me what I did wrong later!”',

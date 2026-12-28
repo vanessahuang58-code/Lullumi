@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'PEEP! The whistle scares the hens. One jumps on Orson’s head! He’s not mad. “Moo-ve along.”',
   'Now it rains hard, right on him. He’s so wet! He’s still not mad. “Free bath! Moo-ve along.”',
   'Orson has flowers on his horn. A goat comes and eats them. Munch! He’s still not mad. “Moo-ve along.”',
-  'They come to a stone wall. There’s a small gap to walk through. But Orson’s horns are so big! How will he fit?',
+  'They come to a stone wall. It has a small gap, called the Squeezegap. But Orson’s horns are so big! How will he fit?',
   'PEEP! “I know!” says Junebug. “Run at it! Hold your breath! Go backwards!” “Mm,” says Orson.',
   '“Look, I’ll show you!” She runs at the gap. Bump! She misses it, and she falls in the hay.',
   'Orson turns his head to the side. One horn goes in first. Then the other one. Step, step. He’s through!',

@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Wimsy’s a mouse, and she lives by a pond. She bakes buns for {name}. Of her friends, she’s so fond!',
+  'Wimsy’s a mouse, and she lives by a pond, near {name}’s green hill. Of her friends, she’s so fond!',
   'Along hops a frog. He has string that is red. “Let’s be friends!” says the frog, and he nods his green head.',
   'He ties up his toe to her tail, nice and tight. Now where the frog goes, she must go, day and night!',
   'Hop! goes the frog. He won’t wait. He won’t slow! And poor little Wimsy goes bump, bump! “Oh, no!”',

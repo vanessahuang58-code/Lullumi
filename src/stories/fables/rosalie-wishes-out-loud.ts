@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'She picks up all the dirty clothes. “Ugh! I wish someone would take me far away from this mess!”',
   'Knock, knock! It’s a heron on roller skates. “I’m from the Wish Post!” he says. When he goes STAMP, a wish comes true!',
   '“Take me away?” says Rosalie. “Oh no! I didn’t mean it! Can you just help me carry this?” So he helps her.',
-  'Mabli comes over with Baby Fergal. “I want a wish too!” she says. “I wish Fergal would grow up fast!” STAMP!',
+  'Mabli from next door brings Baby Fergal. “I want a wish too! I wish Fergal would grow up fast!” STAMP!',
   'Oh no! Fergal is still a baby. But now he has a big beard! “Goo,” he says.',
   '“My turn!” says Rosalie. “I wish everything I touch would follow me! Then I can clean up fast!” STAMP!',
   'She touches a sock. It follows her! Then a spoon, the cat and a cushion! They make a long conga line.',

@@ -22,7 +22,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} helps at the bakery. What a nice treat! There are zibbleberry buns, and they’re so good to eat!',
-  'Old Sneddon’s a weasel. He keeps the mice out. But his old knees go creak! Then the mice run about!',
+  'Old Sneddon’s a weasel. He keeps the mice out. His knees creak! “I’ll hide and I’ll trick them, no doubt!”',
   'He rolls in the flour, and curls up in a ball. He looks like a dumpling. Not a weasel at all!',
   'Here’s little Titch. He’s a mouse, and he’s sweet. He’s scared of the rooster. But that dumpling looks neat!',
   'Three mice hop on top. “Oh, it’s squishy!” they squeak. Plop! Into Sneddon’s basket! They can’t even peek.',

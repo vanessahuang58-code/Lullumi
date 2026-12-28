@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Rule one: Pretzel loves socks. He loves stripy ones and spotty ones. He even wears one like a scarf!',
   'Rule two: Pretzel is sneaky. He walks on his toes, very quietly. SNAFFLE! That means he took a sock!',
   'Now everyone’s socks are gone, and they’re mad. Rule three: never, ever give a sneaky dog a bell!',
-  'But Mrs. Puddifoot puts a bell on him. Jingle-jingle! Now they can all hear him come. “Hide your socks!”',
+  'But Mrs. Puddifoot from next door puts a bell on him. Jingle-jingle! Now they can all hear him come. “Hide your socks!”',
   'Pretzel doesn’t know what the bell is for. “Only the best dogs get a bell,” he says. “I must be special!”',
   'He walks down the street with his nose up. Jingle-jingle! Everyone looks at him. “They love me!” he says.',
   'He goes to the market. Jingle-jingle! Everyone runs home. “They’re going to tell their friends about me,” says Pretzel.',

@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'Sebastiano opens his tail very wide. Wrenna can hide behind it, and sing!',
   '{name} picks the sock and leaves off the tail. Sebastiano gives Wrenna the last of his honey.',
   'The lights shine. The tail shines too. And Wrenna sings! Nobody can see her, so she isn’t shy.',
-  'They all win together! “I’m sorry I was mean,” he tells the grey bird. “I just had to be me.”',
+  'They all win together! “I’m sorry I was mean,” Sebastiano tells the grey bird. “I just had to be me.”',
   'Here’s his new book! Step one: be you. Step two: find some friends, and let them be them.',
 ];
 

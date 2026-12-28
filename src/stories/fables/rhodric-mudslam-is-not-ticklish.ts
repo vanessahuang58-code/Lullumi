@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Oh no! There’s a FLEA on me! It’s a tiny, tiny bug. {name}, do something, quick!',
   'Now it’s in my ear! Hee hee! We need the referee. She’s the boss of the match. Help me shout! REFEREE!',
   'Here comes Gunhilda the yak. She walks down four hundred steps! “What’s wrong?” she asks. “There’s a flea,” I say.',
-  'But now the flea hides. She can’t see it. So she walks all the way back up. It WAS big, {name}!',
+  'But now the flea hides. She can’t see it. So she walks all the way back up. It WAS there, {name}!',
   'It’s back! Shout again, {name}! REFEREE! She walks all the way down again. Now she’s so tired. Puff, puff!',
   '“Call me for BIG problems,” she says. “If I come for every flea, I get too tired. You can fix the little ones.”',
   'Fix it by MYSELF? Fine! I jump on the flea. Roll! Flop! I miss, and I fall on my bottom.',
