@@ -233,7 +233,6 @@ import lifeguardSeals from './lifeguard-seals';
 import lighthouseThatHummed from './lighthouse-that-hummed';
 import lionWhoHatedLosing from './lion-who-hated-losing';
 import littleBoatThatKeptFloatingBack from './little-boat-that-kept-floating-back';
-import littleKangaroosFirstDay from './little-kangaroos-first-day';
 import littleLampDiwali from './little-lamp-diwali';
 import littlePuffinsFirstFish from './little-puffins-first-fish';
 import littleRedAndTheKindWolf from './little-red-and-the-kind-wolf';
@@ -627,7 +626,6 @@ export const starterStories: readonly StarterStory[] = [
   islandThatWasATurtle,
   giraffeWhoFeltTooTall,
   lionWhoHatedLosing,
-  littleKangaroosFirstDay,
   mouseAndTheNewBaby,
   elephantWhoForgotToSaySorry,
   octopusWhoDidTooMuch,

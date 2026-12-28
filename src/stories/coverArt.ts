@@ -323,7 +323,6 @@ import coverLifeguardSeals from '@/assets/covers/lifeguard-seals.webp';
 import coverLighthouseThatHummed from '@/assets/covers/lighthouse-that-hummed.webp';
 import coverLionAndMouse from '@/assets/covers/lion-and-mouse.webp';
 import coverLionWhoHatedLosing from '@/assets/covers/lion-who-hated-losing.webp';
-import coverLittleKangaroosFirstDay from '@/assets/covers/little-kangaroos-first-day.webp';
 import coverLittleMiceIsThatAnApron from '@/assets/covers/little-mice-is-that-an-apron.webp';
 import coverLittlePuffinsFirstFish from '@/assets/covers/little-puffins-first-fish.webp';
 import coverLittleWhalesBathBubbleSong from '@/assets/covers/little-whales-bath-bubble-song.webp';
@@ -1001,7 +1000,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lighthouse-that-hummed': coverLighthouseThatHummed,
   'lion-and-mouse': coverLionAndMouse,
   'lion-who-hated-losing': coverLionWhoHatedLosing,
-  'little-kangaroos-first-day': coverLittleKangaroosFirstDay,
   'little-mice-is-that-an-apron': coverLittleMiceIsThatAnApron,
   'little-puffins-first-fish': coverLittlePuffinsFirstFish,
   'little-whales-bath-bubble-song': coverLittleWhalesBathBubbleSong,

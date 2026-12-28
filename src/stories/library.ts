@@ -1056,16 +1056,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/lion-who-hated-losing'),
   },
   {
-    id: 'little-kangaroos-first-day',
-    title: 'The Little Kangaroo’s First Day',
-    mood: 'daytime',
-    genre: 'feelings',
-    blurb:
-      'It’s Kip the joey’s very first day at Bush School, and his tummy is full of butterflies. At the gate, he dives straight back into Mum’s pouch. “I don’t want to go!”',
-    pages: 12,
-    load: () => import('./starter/little-kangaroos-first-day'),
-  },
-  {
     id: 'mouse-and-the-new-baby',
     title: 'The Mouse and the New Baby',
     mood: 'daytime',
