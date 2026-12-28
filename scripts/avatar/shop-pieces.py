@@ -48,7 +48,9 @@ def dyed(image, recipe, colors, parts=None):
         area = area * (1 - area_of(image, recipe["except"])[..., None])
     for hues, color in zip(recipe["parts"], colors):
         if hues in ("r", "g"):
-            part = {"hues": "all"} if parts is None else {"mask": parts["rg".index(hues)]}
+            part = {"hues": "all", "inkOnly": recipe.get("inkOnly", False)}
+            if parts is not None:
+                part = {"mask": parts["rg".index(hues)]}
         else:
             part = {"hues": hues, "inkOnly": recipe.get("inkOnly", False)}
         if not (prizes.cover(start[..., :3] / 255, part)[start[..., 3] > 230] > 0.8).any():
