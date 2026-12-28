@@ -556,11 +556,13 @@ describe('Reader', () => {
     const resting = screen.getByLabelText('Next page, in a moment');
     expect(resting.textContent).toContain('🌑');
     fireEvent.click(resting);
-    expect(back().hasAttribute('disabled') || back().getAttribute('aria-disabled')).toBeTruthy();
+    // Still on the first page, which has nothing to go back to.
+    expect(back().getAttribute('aria-disabled')).toBe('true');
     act(() => jest.advanceTimersByTime(3000));
     next();
     // The new page rests too, then a page already rested turns freely.
     expect(await screen.findByLabelText('Next page, in a moment')).toBeTruthy();
+    expect(back().getAttribute('aria-disabled')).not.toBe('true');
     fireEvent.click(back());
     expect(screen.getByLabelText('Next page')).toBeTruthy();
   });
