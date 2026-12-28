@@ -80,6 +80,8 @@ export interface ShopDesign {
   readonly place: 'head' | 'neck' | 'ears' | 'back' | 'bag';
   /** Whether the kid's hand closes around it. */
   readonly held?: true;
+  /** Whether that arm goes up, to hold it on the shoulder. */
+  readonly raised?: true;
   /** Whether it has a part behind the kid. A hat always has. */
   readonly back?: true;
   /** Whether all of it is behind the kid. */
@@ -368,6 +370,14 @@ export const shopDesigns: readonly ShopDesign[] = [
     back: true,
     price: 30,
     colors: ['Sky blue', 'Cotton candy pink', 'Starry night', 'Mint green', 'Lavender'],
+  },
+  {
+    name: 'boombox',
+    frame: 'boombox',
+    ...inHand,
+    raised: true,
+    price: 30,
+    colors: ['Classic silver', 'Bubblegum pink', 'Electric blue', 'Sunny yellow', 'Mint green'],
   },
   {
     name: 'happy balloon',

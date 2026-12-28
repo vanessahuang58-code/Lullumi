@@ -30,7 +30,7 @@ import { PrintSetup } from '@/print/PrintSetup';
 import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
-import { getPrizes, prizesLeft } from '@/prizes/prizes';
+import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
 import { earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -203,8 +203,7 @@ function BookFlow({
   const goals = useSuspense(getGoals);
   const prizes = useSuspense(getPrizes);
   const avatar = useSuspense(getAvatarLook);
-  const [prizeFor] = prizes.waiting;
-  const prizeWaits = !!prizeFor && prizesLeft(prizeFor, prizes, avatar).length > 0;
+  const prizeWaits = nextToOpen(prizes, avatar) !== undefined;
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.
@@ -650,9 +649,14 @@ function BookFlow({
                     )}
                   </>
                 ) : null}
-                {goals.news.some(({ gave }) => gave === 'star') ? (
+                {goals.news.some(({ goal, gave }) => goal !== 'books' && gave === 'star') ? (
                   <Text role="label" style={styles.center}>
                     {copy.goalStar}
+                  </Text>
+                ) : null}
+                {goals.news.some(({ goal }) => goal === 'books') ? (
+                  <Text role="label" style={styles.center}>
+                    {copy.bookStar}
                   </Text>
                 ) : null}
                 {/* One game at a time: a mystery prize takes the claw machine's turn. */}

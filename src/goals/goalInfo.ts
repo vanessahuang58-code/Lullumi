@@ -118,7 +118,8 @@ export interface GoalNow {
 
 const isSmall = (goal: GoalId): goal is SmallGoal => Object.hasOwn(smallGoals, goal);
 
-export function goalNow(now: GoalValues, goal: GoalId, week: string): GoalNow {
+/** A goal as it stands. With no `presents` left to win, a big one gives a star. */
+export function goalNow(now: GoalValues, goal: GoalId, week: string, presents = true): GoalNow {
   if (isSmall(goal)) {
     const of = smallGoals[goal];
     const done = doneThisWeek(now, goal, week);
@@ -130,7 +131,14 @@ export function goalNow(now: GoalValues, goal: GoalId, week: string): GoalNow {
   const done = given >= steps.length;
   const of = steps[Math.min(given, steps.length - 1)]!;
   const at = Math.min(of, now.big[goal] ?? 0);
-  return { goal, title: goalInfo[goal].title(of), at, of, done, gives: 'present' };
+  return {
+    goal,
+    title: goalInfo[goal].title(of),
+    at,
+    of,
+    done,
+    gives: done || presents ? 'present' : 'star',
+  };
 }
 
 /** The goal to go for: the one the child picked while it is still open, else the first open one. */

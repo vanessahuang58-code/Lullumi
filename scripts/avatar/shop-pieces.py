@@ -4,7 +4,10 @@
 
 Each accessory is painted once, in shop-pieces/. Both kids wear the same picture;
 src/avatar/shop-pieces.json says where it sits on each. A recipe names the hues that change,
-part by part, with a colour for each part. A colour that is null is the one it was painted in.
+part by part, with a colour for each part. Where hues alone leave blotches, a part is a letter:
+the red (r) or green (g) of shop-pieces/<name>.parts.webp says which pixels it has (all of them
+where that file is missing). A null colour
+is the one it was painted in.
 Writes assets/avatar/shop/, assets/starring/shop/, src/avatar/shopArt.ts and
 src/reader/shopStickers.ts. Look at every picture after a change.
 """
@@ -36,7 +39,7 @@ def area_of(image, points):
     return np.asarray(mask.filter(ImageFilter.GaussianBlur(1.5))) / 255
 
 
-def dyed(image, recipe, colors):
+def dyed(image, recipe, colors, parts=None):
     """Each part takes its colour from the painting itself, so one never bleeds into the next."""
     start = np.asarray(image).astype(float)
     done = start.copy()
@@ -44,7 +47,12 @@ def dyed(image, recipe, colors):
     if "except" in recipe:
         area = area * (1 - area_of(image, recipe["except"])[..., None])
     for hues, color in zip(recipe["parts"], colors):
-        part = {"hues": hues, "inkOnly": recipe.get("inkOnly", False)}
+        if hues in ("r", "g"):
+            part = {"hues": "all", "inkOnly": recipe.get("inkOnly", False)}
+            if parts is not None:
+                part = {"mask": parts["rg".index(hues)]}
+        else:
+            part = {"hues": hues, "inkOnly": recipe.get("inkOnly", False)}
         if not (prizes.cover(start[..., :3] / 255, part)[start[..., 3] > 230] > 0.8).any():
             continue
         done += (np.asarray(prizes.dye(image, part, color)).astype(float) - start) * area
@@ -107,7 +115,11 @@ def paint(job):
     if "tiles" in recipe:
         image = tiled(image, colors)
     elif colors:
-        image = dyed(image, recipe, colors)
+        letters = source.with_suffix(".parts.webp")
+        parts = None
+        if letters.exists():
+            parts = np.moveaxis(np.asarray(Image.open(letters).convert("RGB")) / 255, -1, 0)
+        image = dyed(image, recipe, colors, parts)
     if lined:
         lining(image, recipe["lined"]).save(lined, quality=80, alpha_quality=90, method=6)
     image.save(file, quality=88, alpha_quality=90, method=6)

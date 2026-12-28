@@ -14,6 +14,11 @@ import aloneBonnetMoonAndStars from '@/assets/avatar/shop-worn/alone-bonnet-moon
 import aloneBonnetRosePink from '@/assets/avatar/shop-worn/alone-bonnet-rose-pink.webp';
 import aloneBonnetRoyalPurple from '@/assets/avatar/shop-worn/alone-bonnet-royal-purple.webp';
 import aloneBonnetRubyRed from '@/assets/avatar/shop-worn/alone-bonnet-ruby-red.webp';
+import aloneBoomboxBubblegumPink from '@/assets/avatar/shop-worn/alone-boombox-bubblegum-pink.webp';
+import aloneBoomboxClassicSilver from '@/assets/avatar/shop-worn/alone-boombox-classic-silver.webp';
+import aloneBoomboxElectricBlue from '@/assets/avatar/shop-worn/alone-boombox-electric-blue.webp';
+import aloneBoomboxMintGreen from '@/assets/avatar/shop-worn/alone-boombox-mint-green.webp';
+import aloneBoomboxSunnyYellow from '@/assets/avatar/shop-worn/alone-boombox-sunny-yellow.webp';
 import aloneCapeBubblegumPink from '@/assets/avatar/shop-worn/alone-cape-bubblegum-pink.webp';
 import aloneCapeEmeraldGreen from '@/assets/avatar/shop-worn/alone-cape-emerald-green.webp';
 import aloneCapeOceanBlue from '@/assets/avatar/shop-worn/alone-cape-ocean-blue.webp';
@@ -89,6 +94,11 @@ import boyBoaPink from '@/assets/avatar/shop-worn/boy-boa-pink.webp';
 import boyBoaPurple from '@/assets/avatar/shop-worn/boy-boa-purple.webp';
 import boyBoaWhite from '@/assets/avatar/shop-worn/boy-boa-white.webp';
 import boyBoaYellow from '@/assets/avatar/shop-worn/boy-boa-yellow.webp';
+import boyBoomboxBubblegumPink from '@/assets/avatar/shop-worn/boy-boombox-bubblegum-pink.webp';
+import boyBoomboxClassicSilver from '@/assets/avatar/shop-worn/boy-boombox-classic-silver.webp';
+import boyBoomboxElectricBlue from '@/assets/avatar/shop-worn/boy-boombox-electric-blue.webp';
+import boyBoomboxMintGreen from '@/assets/avatar/shop-worn/boy-boombox-mint-green.webp';
+import boyBoomboxSunnyYellow from '@/assets/avatar/shop-worn/boy-boombox-sunny-yellow.webp';
 import boyCapeBubblegumPink from '@/assets/avatar/shop-worn/boy-cape-bubblegum-pink.webp';
 import boyCapeEmeraldGreen from '@/assets/avatar/shop-worn/boy-cape-emerald-green.webp';
 import boyCapeOceanBlue from '@/assets/avatar/shop-worn/boy-cape-ocean-blue.webp';
@@ -213,6 +223,11 @@ import girlBonnetbehindMoonAndStars from '@/assets/avatar/shop-worn/girl-bonnetb
 import girlBonnetbehindRosePink from '@/assets/avatar/shop-worn/girl-bonnetbehind-rose-pink.webp';
 import girlBonnetbehindRoyalPurple from '@/assets/avatar/shop-worn/girl-bonnetbehind-royal-purple.webp';
 import girlBonnetbehindRubyRed from '@/assets/avatar/shop-worn/girl-bonnetbehind-ruby-red.webp';
+import girlBoomboxBubblegumPink from '@/assets/avatar/shop-worn/girl-boombox-bubblegum-pink.webp';
+import girlBoomboxClassicSilver from '@/assets/avatar/shop-worn/girl-boombox-classic-silver.webp';
+import girlBoomboxElectricBlue from '@/assets/avatar/shop-worn/girl-boombox-electric-blue.webp';
+import girlBoomboxMintGreen from '@/assets/avatar/shop-worn/girl-boombox-mint-green.webp';
+import girlBoomboxSunnyYellow from '@/assets/avatar/shop-worn/girl-boombox-sunny-yellow.webp';
 import girlCapeBubblegumPink from '@/assets/avatar/shop-worn/girl-cape-bubblegum-pink.webp';
 import girlCapeEmeraldGreen from '@/assets/avatar/shop-worn/girl-cape-emerald-green.webp';
 import girlCapeOceanBlue from '@/assets/avatar/shop-worn/girl-cape-ocean-blue.webp';
@@ -376,6 +391,11 @@ export const shopWorn: Readonly<Record<string, Readonly<Partial<Record<Kid, numb
     boy: boyQuiverbehindMidnightBlue,
   },
   'quiverOver:Midnight blue': { girl: girlQuiveroverMidnightBlue },
+  'boombox:Classic silver': { girl: girlBoomboxClassicSilver, boy: boyBoomboxClassicSilver },
+  'boombox:Bubblegum pink': { girl: girlBoomboxBubblegumPink, boy: boyBoomboxBubblegumPink },
+  'boombox:Electric blue': { girl: girlBoomboxElectricBlue, boy: boyBoomboxElectricBlue },
+  'boombox:Sunny yellow': { girl: girlBoomboxSunnyYellow, boy: boyBoomboxSunnyYellow },
+  'boombox:Mint green': { girl: girlBoomboxMintGreen, boy: boyBoomboxMintGreen },
   'umbrella:Sky blue': { girl: girlUmbrellaSkyBlue, boy: boyUmbrellaSkyBlue },
   'umbrellaBehind:Sky blue': { girl: girlUmbrellabehindSkyBlue, boy: boyUmbrellabehindSkyBlue },
   'umbrella:Cotton candy pink': {
@@ -503,6 +523,11 @@ export const shopWornAlone: Readonly<Record<string, number>> = {
   'quiver:Rose pink': aloneQuiverRosePink,
   'quiver:Leaf green': aloneQuiverLeafGreen,
   'quiver:Midnight blue': aloneQuiverMidnightBlue,
+  'boombox:Classic silver': aloneBoomboxClassicSilver,
+  'boombox:Bubblegum pink': aloneBoomboxBubblegumPink,
+  'boombox:Electric blue': aloneBoomboxElectricBlue,
+  'boombox:Sunny yellow': aloneBoomboxSunnyYellow,
+  'boombox:Mint green': aloneBoomboxMintGreen,
   'umbrella:Sky blue': aloneUmbrellaSkyBlue,
   'umbrella:Cotton candy pink': aloneUmbrellaCottonCandyPink,
   'umbrella:Starry night': aloneUmbrellaStarryNight,
