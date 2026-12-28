@@ -115,6 +115,17 @@ describe('GrownUps', () => {
     }
   });
 
+  it('lets a grown-up pick how books look, starting from the grade', async () => {
+    save('reader-settings', { name: 'Mia', grade: '4' });
+    renderPage();
+    answer('36');
+    const open = await screen.findByRole('radio', { name: /^Open book.*our pick$/ });
+    expect(open.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(screen.getByRole('radio', { name: /^Chapter book/ }));
+    await waitFor(() => expect(open.getAttribute('aria-checked')).toBe('false'));
+    expect(loadSaved('reader-settings')).toMatchObject({ grade: '4', bookLook: 'chapter' });
+  });
+
   it('lets a grown-up pick the books’ language', async () => {
     renderPage();
     answer('36');
@@ -135,14 +146,17 @@ describe('GrownUps', () => {
     expect(nasa!.getAttribute('href')).toMatch(/^https:\/\/.*nasa\.gov/);
   });
 
-  it('changes the reading help, and books’ covers still don’t ask about it', async () => {
-    save('reader-settings', { name: 'Mia', sameHelp: 2 });
+  it('changes the reading help, starting from our pick', async () => {
+    save('reader-settings', { name: 'Mia' });
     renderPage();
     answer('36');
-    fireEvent.click(await screen.findByRole('radio', { name: 'Every page' }));
-    await waitFor(() =>
-      expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every', sameHelp: 2 }),
-    );
+    expect(
+      (await screen.findByRole('radio', { name: 'Normal ⭐ our pick' })).getAttribute(
+        'aria-checked',
+      ),
+    ).toBe('true');
+    fireEvent.click(screen.getByRole('radio', { name: 'Short' }));
+    await waitFor(() => expect(loadSaved('reader-settings')).toMatchObject({ pageRest: 'short' }));
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {

@@ -35,13 +35,12 @@ import {
 } from '@/safety/safetyNotes';
 import { sourcesOf } from '@/facts/sourcesOf';
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { BookLookSettings } from '@/reader/BookLookSettings';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
-import { RepeatAfterMeSettings } from '@/reader/RepeatAfterMe';
 import {
   getReaderSettings,
   nameMaxLength,
   saveReaderSettings,
-  saveReadingHelp,
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
@@ -65,9 +64,9 @@ const confirmMs = 4000;
 
 /**
  * Settings, for grown-ups: the parent's account, the child's name, grade and
- * character, reading help, Repeat after me, the books' language, Day and Night, how many new
- * stories a day, safety notes from the story maker, and where true facts come from, behind a quick
- * question a young child can't answer.
+ * character, how books look, reading help, the books' language, Day and Night,
+ * how many new stories a day, safety notes from the story maker, and where true facts come from,
+ * behind a quick question a young child can't answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
@@ -86,8 +85,8 @@ export function GrownUps() {
               <Stack gap="6">
                 <YourAccount />
                 <YourChild />
+                <BookLooks />
                 <ReadingHelp />
-                <RepeatAfterMe />
                 <BookLanguage />
                 <DayAndNight />
                 <StoriesPerDay />
@@ -348,6 +347,17 @@ function YourChild() {
   );
 }
 
+function BookLooks() {
+  const ctrl = useController();
+  const settings = useSuspense(getReaderSettings);
+  return (
+    <BookLookSettings
+      settings={settings}
+      onChange={(bookLook) => void ctrl.fetch(saveReaderSettings, { bookLook })}
+    />
+  );
+}
+
 /** The same choices a book's cover asks for until they settle. Each saves as it is picked. */
 function ReadingHelp() {
   const ctrl = useController();
@@ -355,24 +365,8 @@ function ReadingHelp() {
   return (
     <ReadingHelpSettings
       settings={settings}
-      onChange={(changes) => void ctrl.fetch(saveReadingHelp, changes)}
+      onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
     />
-  );
-}
-
-function RepeatAfterMe() {
-  const ctrl = useController();
-  const settings = useSuspense(getReaderSettings);
-  return (
-    <Stack gap="3">
-      <GlowHeading level="2" size="md">
-        Repeat after me
-      </GlowHeading>
-      <RepeatAfterMeSettings
-        settings={settings}
-        onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
-      />
-    </Stack>
   );
 }
 

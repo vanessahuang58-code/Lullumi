@@ -210,6 +210,7 @@
 "pull[ing]": ["5f3d23c8c5bb73f027351198d6282d08"],
 "quillabeth": ["c149bc1d495f90fba87753c3f2ff8d0e"],
 "roundness": ["ef60d4fd890246eb26dfdb62ec91b4af"],
+"says {name}.": ["42624f8c0e36", 0.02, "{name}."],
 "sigh[ing]": ["5f3d23c8c5bb73f027351198d6282d08"],
 "task": ["2510b4ce881f334c08b76da169222d07"],
 "toot-too": ["66776cebf199ec711197aec1aabfb908"],

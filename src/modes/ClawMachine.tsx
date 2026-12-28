@@ -1,4 +1,3 @@
-import { useController } from '@data-client/react';
 import { Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
@@ -7,7 +6,6 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-na
 import { findFriend } from '@/crew/friends';
 import { shuffle } from '@/games/shuffle';
 import { stickerArt, stickerFriends, type StickerFriend } from '@/stickers/art';
-import { chooseFriend } from '@/stickers/stickers';
 import { brand, modeColors } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 
@@ -41,10 +39,16 @@ type Phase =
 /**
  * The galaxy claw machine: a little game after every finished book. The child
  * taps a capsule, the claw slides over, drops, and lifts it out. Every grab
- * wins: the friend inside is on the child's new sticker. No coins, no tries to run out of.
+ * wins the friend inside. No coins, no tries to run out of.
  */
-export function ClawMachine({ words }: { readonly words: ClawWords }) {
-  const ctrl = useController();
+export function ClawMachine({
+  words,
+  onWon,
+}: {
+  readonly words: ClawWords;
+  /** The claw let go of the friend it caught. */
+  readonly onWon: (friend: StickerFriend) => void;
+}) {
   const reduced = useReducedMotion();
   const [prizes] = useState(() => shuffle(stickerFriends).slice(0, capsuleCount));
   const [phase, setPhase] = useState<Phase>({ at: 'ready' });
@@ -65,7 +69,7 @@ export function ClawMachine({ words }: { readonly words: ClawWords }) {
     if (phase.at !== 'ready') return;
     const win = () => {
       setPhase({ at: 'won', slot });
-      void ctrl.fetch(chooseFriend, prizes[slot]!);
+      onWon(prizes[slot]!);
     };
     if (reduced) {
       win();

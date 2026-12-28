@@ -130,18 +130,19 @@ export function printedPages(
   const shown = new Set<Picture>();
   for (const step of bookSteps(story, { rest: false, questions: Infinity })) {
     switch (step.kind) {
-      case 'page': {
-        const picture = pictures[step.page];
-        const fresh = picture !== undefined && !shown.has(picture);
-        if (picture !== undefined) shown.add(picture);
-        pages.push({
-          kind: 'page',
-          number: step.page + 1,
-          picture: fresh ? picture : undefined,
-          text: texts[step.page]!,
-        });
+      case 'page':
+        for (const page of step.pages) {
+          const picture = pictures[page];
+          const fresh = picture !== undefined && !shown.has(picture);
+          if (picture !== undefined) shown.add(picture);
+          pages.push({
+            kind: 'page',
+            number: page + 1,
+            picture: fresh ? picture : undefined,
+            text: texts[page]!,
+          });
+        }
         break;
-      }
       case 'choice': {
         const moment = story.choices![step.choice]!;
         pages.push({
