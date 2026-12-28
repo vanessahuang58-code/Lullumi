@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Hobnella. She’s a hippo on the moon. She sings, “Morning, my clock! Morning, my rug! Morning, all!”',
+  'This is Hobnella. She’s a hippo on the moon. She says, “Morning, my clock! Morning, my rug! Morning, all!”',
   'But now she can’t see so well. She says “Good morning” to a mop! She thinks it’s the mailman.',
   '{name} sees a sign. “Doctor Fiddlesnatch fixes eyes!” “Come quick!” says Hobnella. “I’ll pay you with honey!”',
   'The doctor is a pack rat, and he hums a tune. He puts drops in her eyes. Plip! He puts lettuce on top. Plop! “Keep your eyes shut!” he says.',
@@ -44,7 +44,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On Zibblewick Moon, down Flumpety Lane, Hobnella the hippo sings morning again: “Morning, Bonkle my clock! Morning, Wumpus my rug!”',
+  'On Zibblewick Moon, down Flumpety Lane, Hobnella the hippo calls good morning again: “Morning, Bonkle my clock! Morning, Wumpus my rug!”',
   'But her big eyes have gone foggly and blurred. She said “Morning, dear postman!” to a mop. How absurd!',
   '{name} spots a sign: “FIDDLESNATCH FIXES EYES!” Hobnella calls, “Come quick! A jar of moon-honey is your prize!”',
   'In hums Doctor Fiddlesnatch, a pack rat. “Diddle-dee! Drops go plip. Lettuce goes plop. Eyes shut, now, for me!”',

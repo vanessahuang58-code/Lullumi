@@ -47,7 +47,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Here is Magnolia Grabbity, a crow in a spotty apron. {name} watches Magnolia count. Everything she finds is lucky!',
-  'On Monday, Magnolia finds one red sock on a washing line. “Lucky me!” she sings, and chalks one mark.',
+  'On Monday, Magnolia finds one red sock on a washing line. “Lucky me!” she says, and chalks one mark.',
   'On Tuesday, she finds two woolly mittens on Mole’s gate. “Lucky, lucky me!” Mole’s paws are a bit chilly.',
   'On Wednesday, she finds three wooden spoons on Badger’s windowsill. Badger has to stir his cake mix with a carrot.',
   'On Thursday, she finds four marbles in the grass. The hedgehog twins are still looking under every leaf.',
@@ -69,7 +69,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'This is Magnolia Grabbity, a glossy crow in a spotty apron. A chalk board on her nest counts her lucky things. “Anything lying about is a gift from the sky!” Magnolia tells {name}.',
-  'On Monday, Magnolia finds one red sock dangling from a washing line. “Lucky me!” she sings, and chalks one mark. Over the hedge, somebody is hopping about with one cold foot.',
+  'On Monday, Magnolia finds one red sock dangling from a washing line. “Lucky me!” she says, and chalks one mark. Over the hedge, somebody is hopping about with one cold foot.',
   'On Tuesday, she finds two woolly mittens hanging on Mole’s garden gate. “Lucky, lucky me!” Two marks. Mole comes out to dig his carrots and blows on his chilly paws.',
   'On Wednesday, she finds three wooden spoons drying on Badger’s bakery windowsill. Three marks! Badger has to stir his cake mix with a carrot. It does not go well.',
   'On Thursday, she finds four marbles rolling in the grass. Four marks! The hedgehog twins search under every leaf and every dandelion, and one twin gets leaves stuck all over his prickles.',
@@ -91,7 +91,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'This is Magnolia Grabbity, a glossy black crow in a spotty apron, with a chalk board nailed to her nest for counting lucky things. “Anything lying about is a gift from the sky!” Magnolia tells {name}. “Watch this week.”',
-  'On Monday, Magnolia finds one red sock dangling from a washing line. “Lucky me!” she sings, and chalks one neat mark on her board. Over the hedge, somebody is hopping about on one cold foot.',
+  'On Monday, Magnolia finds one red sock dangling from a washing line. “Lucky me!” she says, and chalks one neat mark on her board. Over the hedge, somebody is hopping about on one cold foot.',
   'On Tuesday, she finds two woolly mittens hanging on Mole’s garden gate. “Lucky, lucky me!” Two marks. A little later, Mole comes out to dig his carrots and blows and blows on his chilly pink paws.',
   'On Wednesday, she finds three wooden spoons drying on the windowsill of Badger’s bakery. Three marks! Inside, Badger has to stir his cake mix with a carrot. It does not go well. There is batter on the ceiling.',
   'On Thursday, she finds four marbles rolling through the grass. Four marks! The hedgehog twins search under every leaf and every dandelion, and one twin ends up wearing six leaves on his prickles like a leafy coat.',
@@ -113,7 +113,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'This is Magnolia Grabbity, a glossy black crow in a spotty apron, who lives on Puddlemoss Hill under a planet with a ring round its middle. A chalk board is nailed to her nest for counting lucky things. “Anything lying about is a gift from the sky!” Magnolia tells {name}.',
-  'On Monday, Magnolia finds one red sock dangling from a washing line. “Lucky me!” she sings, and chalks one neat mark on her board. Over the hedge, somebody is hopping about on one bare, chilly foot, muttering about socks.',
+  'On Monday, Magnolia finds one red sock dangling from a washing line. “Lucky me!” she says, and chalks one neat mark on her board. Over the hedge, somebody is hopping about on one bare, chilly foot, muttering about socks.',
   'On Tuesday, she finds two woolly mittens hanging on Mole’s garden gate. “Lucky, lucky me!” Two marks. A little later, Mole comes out to dig up his breakfast carrots and has to blow and blow on his cold pink paws.',
   'On Wednesday, she finds three wooden spoons drying on the windowsill of Badger’s bakery. Three marks! Inside, Badger has to stir his cake mix with a carrot. It does not go well. There is batter on the ceiling, and some on Badger.',
   'On Thursday, she finds four marbles rolling through the grass. Four marks! The hedgehog twins search under every leaf and every dandelion on the hill, and one twin ends up wearing so many leaves on his prickles that he looks like a small walking bush.',

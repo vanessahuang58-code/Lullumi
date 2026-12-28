@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'BOING! Up hops the Swapperoo, stripy and bright: “Swappity-swoppity, flippity-flop! Off to a brand-new job you hop!”',
   'Now Doodle hauls tiles for Mr Clonkworth the bear, clinkety-clonkety, up Rooftop Row, stair after stair.',
   '“Too heavy! Too dusty! One dry biscuit for tea!” Five grumbles! Four hooves! “Swap me again! Swap me!”',
-  '“Swappity-swoppity, flippity-flop!” sings the Swapperoo, waving a ticket. “To Madame Pongeline’s Perfume Shop!”',
+  '“Swappity-swoppity, flippity-flop!” says the Swapperoo, waving a ticket. “To Madame Pongeline’s Perfume Shop!”',
   'Madame Pongeline the skunk makes Eau de Old Sock and Whiffle-Pong Number Nine. PSSHT! Phew-wee! What a stinkety pong!',
   '“Too whiffy! Too stinkety! Even the flies hold their noses!” Doodle sniffles. “I miss Granny. And her carrots. And her roses.”',
   '“No take-backs!” says the Swapperoo. But {name} has an idea. “What if Granny wants Doodle back? Let’s tiptoe up and have a peek over here!”',

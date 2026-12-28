@@ -24,12 +24,12 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Lou, {name}. He’s a mouse, and he never gets mad or scared. He sings, “Easy, breezy, no big deal!”',
+  'This is Lou, {name}. He’s a mouse, and he never gets mad or scared. He says, “Easy, breezy, no big deal!”',
   'Lou plays a tiny harp. SPROING! A string breaks. “No big deal,” he says. “I just need one long hair to fix it.”',
   'Sir Roderick is a very big bull. When he’s mad, he counts to ten to calm down. But he never gets past seven!',
   'Today is the farm show. {name} combs the bull’s long tail. “Can I have one hair?” asks Lou. The bull isn’t listening. “Mm-hm,” he says.',
   'So Lou pulls out one hair. Ow! “Who did that?” Roderick starts to count. “One, two… seven…” PLINK! goes the harp. “THAT’S IT!”',
-  'Roderick runs after Lou, all over the farm! Lou isn’t scared. He just sings, “Easy, breezy, no big deal!”',
+  'Roderick runs after Lou, all over the farm! Lou isn’t scared. He just says, “Easy, breezy, no big deal!”',
   'Zip! Lou goes into a tiny hole in a stone wall. A mouse can fit in there. A bull can’t!',
   'BONK! Roderick hits the wall with his head. But it’s made of stone. It doesn’t move at all.',
   'BONK! BONK! He hits it again and again. He won so many ribbons, and they all fall off! Now he’s dizzy.',
@@ -41,17 +41,17 @@ const step2: PageTexts = [
   'Roderick is all dusty, and his ribbons are gone. The show is starting! Lou brushes him off. “No big deal,” says Lou.',
   'At the show, Lou plays his harp. Everyone claps! “That’s MY hair on that harp!” says Roderick. He’s so proud.',
   '“I’m so big, and Lou is so small,” says Roderick. “But he helped me! Being big isn’t everything.”',
-  'Now they’re friends. They lie in the sun, and {name} sings with them. “Easy, breezy, no big deal!”',
+  'Now they’re friends. They lie in the sun, and {name} says it with them. “Easy, breezy, no big deal!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Meet Lou Breezeby, the calmest mouse at Moonmeadow Farm, {name}. He lies in a sunbeam and sings, “Easy, breezy, no big deal!”',
+  'Meet Lou Breezeby, the calmest mouse at Moonmeadow Farm, {name}. He lies in a sunbeam and says, “Easy, breezy, no big deal!”',
   'Plink, plink… SPROING! The string on his wishbone harp snaps. Lou shrugs. “No big deal. I just need one long, strong hair.”',
   'Over by the barn stands Sir Roderick Rosette, the biggest bull on the farm. When he’s cross, he counts to ten. He never gets past seven.',
   'Today is the Moonmeadow Show. {name} is combing Roderick’s long tail tassel. Lou strolls up. “Mind if I borrow one hair?” “Mm-hm,” says Roderick, not listening.',
   'Tweak! “WHO PLUCKED ME?” Roderick starts counting. “One, two, three, four, five, six, seven…” PLINK! goes the new string. “THAT’S IT!”',
-  'Roderick thunders after Lou, past the hens and through the puddles. Lou flip-flops along, singing, “Easy, breezy, no big deal!”',
+  'Roderick thunders after Lou, past the hens and through the puddles. Lou flip-flops along, saying, “Easy, breezy, no big deal!”',
   'Zip! Lou slips into a tiny hole in the old stone wall, just the right size for a mouse. Not for a bull.',
   'BONK! Roderick butts the wall with his big hard head. The wall does not move. “One, two…” BONK!',
   'BONK! BONK! BONK! Prize ribbons fly off in every direction. Roderick sits down, puffed out and dizzy.',
@@ -63,17 +63,17 @@ const step3: PageTexts = [
   'Roderick is dusty and lopsided, with no ribbons left. The show bell rings. Lou dusts him off. “No big deal.”',
   'At the show, Lou plays his wishbone harp, and everyone claps. “That’s MY hair making that music!” Roderick tells the judges.',
   '“I’m the biggest bull here,” Roderick tells {name}, “and that tiny mouse beat me twice. Big isn’t everything. Ten is nice, though.”',
-  'Lou and Roderick lie in the sunbeam together, and {name} sings along: “Easy, breezy, no big deal!”',
+  'Lou and Roderick lie in the sunbeam together, and {name} says it too: “Easy, breezy, no big deal!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Meet Lou Breezeby, {name}, the calmest mouse at Moonmeadow Farm. He wears flip-flops made of sunflower seeds, lies in a sunbeam all day and sings, “Easy, breezy, no big deal!”',
+  'Meet Lou Breezeby, {name}, the calmest mouse at Moonmeadow Farm. He wears flip-flops made of sunflower seeds, lies in a sunbeam all day and says, “Easy, breezy, no big deal!”',
   'Plink, plink, plink… SPROING! The string on his little wishbone harp snaps right in the middle of his song. Lou just shrugs. “No big deal. I just need one long, strong hair.”',
   'Over by the barn stands Sir Roderick Rosette, the biggest bull on the farm, covered in prize ribbons. When he gets cross, he counts to ten to calm down. He has never once got past seven.',
   'Today is the Moonmeadow Show, and {name} is the show helper, combing Roderick’s long tail tassel. Lou strolls up. “Mind if I borrow one hair?” “Mm-hm,” says Roderick, admiring himself in a bucket.',
   'Tweak! “WHO PLUCKED ME?” bellows Roderick. He starts counting. “One, two, three, four, five, six, seven…” PLINK! goes the shiny new harp string. “THAT’S IT!”',
-  'Roderick thunders after Lou, scattering the hens and splashing through every puddle. Lou flip-flops along just ahead, not even hurrying much, singing, “Easy, breezy, no big deal!”',
+  'Roderick thunders after Lou, scattering the hens and splashing through every puddle. Lou flip-flops along just ahead, not even hurrying much, saying, “Easy, breezy, no big deal!”',
   'Zip! Lou slips into a tiny hole in the old stone wall, exactly the right size for a mouse and exactly the wrong size for a bull. He settles in. It’s rather cosy.',
   'BONK! Roderick butts the wall with his big hard head. The wall does not move one bit. “One, two, three…” he counts, and then he forgets and goes BONK! again.',
   'BONK! BONK! BONK! Prize ribbons fly off in every direction. Roderick isn’t hurt, but he is puffed out and dizzy, so he sits down with a thump in the dust.',
@@ -85,17 +85,17 @@ const step4: PageTexts = [
   'Roderick is dusty and lopsided, with a crooked tassel and no ribbons left at all. Then the show bell rings. Lou dusts him off with his tail. “Easy, breezy. No big deal.”',
   'At the show, Roderick doesn’t win Grandest Bull. But Lou plays his wishbone harp, everyone claps, and Roderick tells the judges proudly, “That’s MY hair making that music!”',
   '“I’m the biggest bull at Moonmeadow,” Roderick tells {name}, “and that tiny mouse beat me twice: once in the wall, and once by helping. Big isn’t everything. Ten is nice, though.”',
-  'Now Lou and Roderick lie in the sunbeam together, the bull with two seed flip-flops balanced on his hooves. {name} sings along: “Easy, breezy, no big deal!”',
+  'Now Lou and Roderick lie in the sunbeam together, the bull with two seed flip-flops balanced on his hooves. {name} says it too: “Easy, breezy, no big deal!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Meet Lou Breezeby, {name}, the calmest mouse at Moonmeadow Farm. He wears flip-flops made of sunflower seeds, lies in a sunbeam all day long and sings, “Easy, breezy, no big deal!”',
+  'Meet Lou Breezeby, {name}, the calmest mouse at Moonmeadow Farm. He wears flip-flops made of sunflower seeds, lies in a sunbeam all day long and says, “Easy, breezy, no big deal!”',
   'Plink, plink, plink… SPROING! The string on his little wishbone harp snaps right in the middle of his favourite song. Lou just shrugs. “No big deal. I only need one long, strong hair.”',
   'Over by the red barn stands Sir Roderick Rosette, the biggest bull on the farm, covered all over in prize ribbons. When he gets cross, he counts to ten to calm down. He has never once got past seven.',
   'Today is the Moonmeadow Show, and {name} is the show helper, combing Roderick’s long tail tassel till it shines. Lou strolls up. “Mind if I borrow one hair?” “Mm-hm,” says Roderick, admiring himself in a bucket.',
   'Tweak! “WHO PLUCKED ME?” bellows Roderick. He starts counting through his teeth. “One, two, three, four, five, six, seven…” PLINK! goes the shiny new harp string. “THAT’S IT!”',
-  'Roderick thunders after Lou, scattering the hens and splashing through every single puddle. Lou flip-flops along just ahead, not even hurrying much, singing, “Easy, breezy, no big deal!”',
+  'Roderick thunders after Lou, scattering the hens and splashing through every single puddle. Lou flip-flops along just ahead, not even hurrying much, saying, “Easy, breezy, no big deal!”',
   'Zip! Lou slips into a tiny hole in the old stone wall, exactly the right size for a mouse and exactly the wrong size for a bull. He settles in and puts his feet up. It’s rather cosy.',
   'BONK! Roderick butts the wall with his big hard head. The wall does not move one bit. “One, two, three, four…” he counts, and then he loses track and goes BONK! again.',
   'BONK! BONK! BONK! Prize ribbons fly off in every direction, and one lands on a surprised hen. Roderick isn’t hurt, but he’s puffed out and dizzy, so he sits down with a thump.',
@@ -107,17 +107,17 @@ const step5: PageTexts = [
   'Roderick is dusty and lopsided, with a crooked tassel and not a single ribbon left. Then the show bell rings. Lou dusts him off with the tip of his tail. “Easy, breezy. No big deal.”',
   'At the show, Roderick doesn’t win Grandest Bull. But Lou plays his wishbone harp on the stage, everyone claps along, and Roderick tells the judges proudly, “That’s MY hair making that music!”',
   '“I’m the biggest bull at Moonmeadow,” Roderick tells {name}, “and that tiny mouse beat me twice: once by hiding, and once by helping. Big isn’t everything. Ten is very nice, though.”',
-  'Now Lou and Roderick lie in the sunbeam together, the bull with two seed flip-flops balanced on his enormous hooves. {name} sings along, and so does a hen: “Easy, breezy, no big deal!”',
+  'Now Lou and Roderick lie in the sunbeam together, the bull with two seed flip-flops balanced on his enormous hooves. {name} says it along with them, and so does a hen: “Easy, breezy, no big deal!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Meet Lou Breezeby, {name}, the calmest mouse at Moonmeadow Farm, where the hay is gold and the moon comes up early. He wears flip-flops made of sunflower seeds, lies in a sunbeam all day long and sings, “Easy, breezy, no big deal!”',
+  'Meet Lou Breezeby, {name}, the calmest mouse at Moonmeadow Farm, where the hay is gold and the moon comes up early. He wears flip-flops made of sunflower seeds, lies in a sunbeam all day long and says, “Easy, breezy, no big deal!”',
   'Plink, plink, plink… SPROING! The string on his little wishbone harp snaps right in the middle of his very favourite song. Lou doesn’t fuss. He just shrugs. “No big deal. All I need is one long, strong, shiny hair.”',
   'Over by the red barn stands Sir Roderick Rosette, the biggest bull on the whole farm, covered from horns to hooves in prize ribbons that jingle when he walks. When he gets cross, he counts to ten to calm down. He has never once got past seven.',
   'Today is the Moonmeadow Show, and {name} is the official show helper, combing Roderick’s long tail tassel until it gleams. Lou strolls up. “Mind if I borrow one hair?” “Mm-hm,” says Roderick, admiring his reflection in a water bucket.',
   'Tweak! “WHO PLUCKED ME?” bellows Roderick, so loudly the weathervane spins. He starts counting through gritted teeth. “One, two, three, four, five, six, seven…” PLINK! goes the shiny new harp string. “THAT’S IT!”',
-  'Roderick thunders after Lou, scattering the hens and splashing through every single puddle in the farmyard. Lou flip-flops along just ahead, not even hurrying very much, singing, “Easy, breezy, no big deal!”',
+  'Roderick thunders after Lou, scattering the hens and splashing through every single puddle in the farmyard. Lou flip-flops along just ahead, not even hurrying very much, saying, “Easy, breezy, no big deal!”',
   'Zip! Lou slips into a tiny hole in the old stone wall, exactly the right size for a mouse and exactly the wrong size for a bull. He settles in, leans back and puts his feet up. It’s actually rather cosy in there.',
   'BONK! Roderick butts the wall with his big, hard head. The wall does not move one single bit. “One, two, three, four…” he counts, trying to be calm, and then he loses track completely and goes BONK! again.',
   'BONK! BONK! BONK! Prize ribbons fly off in every direction, and one lands on a very surprised hen, who keeps it. Roderick isn’t hurt, but he’s puffed out and dizzy, so he sits down in the dust with an enormous thump.',
@@ -129,7 +129,7 @@ const step6: PageTexts = [
   'Roderick is dusty and lopsided, with a crooked tassel and not a single ribbon left on him. Then, right on time, the show bell rings. Lou dusts him off with the tip of his tail. “Easy, breezy. Honestly, no big deal.”',
   'At the show, Roderick doesn’t win Grandest Bull for the first time ever. But Lou plays his wishbone harp on the stage, the whole crowd claps along, and Roderick tells the judges proudly, “That’s MY hair making that music, you know!”',
   '“I’m the biggest bull at Moonmeadow,” Roderick admits to {name}, “and that tiny mouse beat me twice: once by hiding, and once by helping when I was rude. Being big isn’t everything. Ten is very nice, though. I may go there more often.”',
-  'Now Lou and Roderick lie in the sunbeam together every afternoon, the bull with two sunflower-seed flip-flops balanced on his enormous hooves. {name} sings along, and so does the hen in the ribbon: “Easy, breezy, no big deal!”',
+  'Now Lou and Roderick lie in the sunbeam together every afternoon, the bull with two sunflower-seed flip-flops balanced on his enormous hooves. {name} says it along with them, and so does the hen in the ribbon: “Easy, breezy, no big deal!”',
 ];
 
 export default {

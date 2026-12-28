@@ -172,12 +172,12 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'What should {name} sing while pushing: a counting song, or a silly bear song?',
+      ask: 'What should {name} do while pushing: a counting rhyme, or a silly bear song?',
       options: [
         {
           icon: '🔢',
-          label: 'A counting song',
-          line: '{name} sings, “One swing, two swings, three swings, wheee!” and everyone joins in.',
+          label: 'A counting rhyme',
+          line: '{name} says, “One swing, two swings, three swings, wheee!” and everyone joins in.',
         },
         {
           icon: '🐻',

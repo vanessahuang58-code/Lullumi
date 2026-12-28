@@ -12,7 +12,7 @@ const step1: PageTexts = [
   '“No, thank you!”',
   'Yaaawn. Sleepy wolf?',
   'Promise? Promise!',
-  'La-la… shhh…',
+  'Soft now… shhh…',
   'SNORRRK! SHHHH!',
 ];
 
@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'Winsome looks out of the window. “I like it in here!” she says. “I don’t want to be your pillow!”',
   'Yaaawn! {name} looks at me. “Ludlow, are you mean, or are you just very, very tired?” I’m just tired.',
   'Here comes Madam Shushworth. “Here’s a library card for books, Ludlow,” she says. “But no running after lambs! And you have to whisper.”',
-  'She shows Winsome how to sing softly. La-la-la. It’s so nice and quiet now. My eyes start to close.',
+  'She shows Winsome how to sing softly, as soft as wool. It’s so nice and quiet now. My eyes start to close.',
   'Now I’m asleep at last! But I snore. SNORRRK! “SHHHH!” says Madam Shushworth. Close the book softly, {name}. Goodnight.',
 ];
 
@@ -44,14 +44,14 @@ const step3: PageTexts = [
   'Winsome peeps out of the window. “I’d rather be shushed a hundred times in here than be your pillow out there!”',
   'I am not sulking. Yaaawn! But {name} looks at my baggy eyes and asks, “Ludlow, are you just very tired?” … Yes.',
   'Out comes Madam Shushworth, very slowly. “A card for a wolf? Only if you promise. No chasing. Whispers only.”',
-  'In the Quiet Corner, Madam Shushworth teaches Winsome to sing softly. La-la-laaa. My heavy eyes close at last.',
+  'In the Quiet Corner, Madam Shushworth teaches Winsome to sing softly, as soft as wool. My heavy eyes close at last.',
   'Psst, {name}, it’s Winsome now. Ludlow is snoring. SNORRRK! “SHHHHH!” says Madam Shushworth. Close the book softly.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Psst. Yes, YOU, {name}. Look at me, not the pictures. I’m Ludlow the wolf. See these droopy bags under my eyes? I have not slept for nine whole nights.',
-  'It’s her fault. Winsome the lamb sings on Thistledown Hill all night. BAAA-LA-LAAA! My pillow is full of lumpy pinecones. And look at her curly wool. So soft…',
+  'It’s her fault. Winsome the lamb sings on Thistledown Hill all night. BAAA! BAAA! BAAA! My pillow is full of lumpy pinecones. And look at her curly wool. So soft…',
   'So she can be my pillow. Forever. Simple! I run after her, but I trip on my dressing-gown belt. Oops! She runs straight into the library.',
   'Now read the sign, {name}. NO GROWLING. NO HOWLING. NO WOLVES WITHOUT A LIBRARY CARD. And I have no card. Hmph. But you do, don’t you?',
   'So go in, {name}, and tell that lamb it’s dangerous in there. Madam Shushworth the librarian’s SHUSH can blow your ears inside out! Tell her to come out.',
@@ -60,14 +60,14 @@ const step4: PageTexts = [
   'Winsome peeps out of the window, curls still flat. “Ludlow, I would rather be shushed a hundred times in here,” she says, “than be your pillow out there!”',
   'I am not sulking. Yaaawn. I am not yawning either. But {name} looks at my baggy eyes and my lumpy pillow, and asks, “Ludlow… are you just very tired?”',
   'Out comes Madam Shushworth, very slowly, because she is a tortoise. “A card for a wolf?” she says. “Only if you promise. No chasing. Whispers only.” I promise.',
-  'In the Quiet Corner, on a squashy beanbag, Madam Shushworth teaches Winsome to sing softly. La-la-laaa… It is lovely. And my baggy eyes close at last.',
+  'In the Quiet Corner, on a squashy beanbag, Madam Shushworth teaches Winsome to sing as softly as a feather. It is lovely. And my baggy eyes close at last.',
   'Psst, {name}, it’s me, Winsome. Ludlow is fast asleep. Listen. SNORRRRK! “SHHHHHH!” goes Madam Shushworth. Ha! Now HE is getting shushed. Close the book very softly.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Psst. Yes, YOU, {name}. Stop looking at the pictures and look at me. I am Ludlow Bagsworth, a wolf. See these droopy purple bags under my eyes? I have not slept one wink for nine nights.',
-  'It is all her fault. Winsome Bleatwell the lamb sings on Thistledown Hill all night long. BAAA-LA-LAAA! My pillow is stuffed with lumpy pinecones. Ouch. And look at her curly wool. So soft…',
+  'It is all her fault. Winsome Bleatwell the lamb sings on Thistledown Hill all night long. BAAA! BAAA! BAAA! My pillow is stuffed with lumpy pinecones. Ouch. And look at her curly wool. So soft…',
   'So I will simply take her home to be my pillow. Forever. Easy! I run after her, but I trip on my own dressing-gown belt. Oops! And she runs straight into the Moonbrook Library.',
   'Now read that sign on the door, {name}. NO GROWLING. NO HOWLING. NO WOLVES WITHOUT A LIBRARY CARD. And I do not have a card. Hmph. But you have one, don’t you? Good.',
   'So go in, {name}, and tell that lamb it is very dangerous in there. Madam Shushworth the librarian has a SHUSH so enormous it can blow your ears inside out! Tell her to come out.',
@@ -76,14 +76,14 @@ const step5: PageTexts = [
   'Winsome peeps out of the round window, curls still flat. “Ludlow,” she says, “a shush is a small trouble. Being your pillow forever is a big one. I’d rather be shushed a hundred times!”',
   'I am not sulking. Yaaawn. And I am not yawning, either. But {name} looks at my baggy eyes, my lumpy pillow and my dangly belt, and asks gently, “Ludlow, are you just very tired?” … Yes.',
   'Out comes Madam Shushworth, very slowly, because she is a tortoise the size of a bathtub. “A library card for a wolf?” she says. “Only if you promise. No chasing. Whispers only.” I promise.',
-  'In the Quiet Corner, on a squashy beanbag, Madam Shushworth teaches Winsome to sing softly, for the first time ever. La-la-laaa… It is the loveliest song. My baggy eyes close, at last…',
+  'In the Quiet Corner, on a squashy beanbag, Madam Shushworth teaches Winsome to sing softly, for the first time ever, as softly as a feather. It is the loveliest song. My baggy eyes close, at last…',
   'Psst, {name}, it’s me, Winsome. Ludlow is fast asleep at last. Listen. SNORRRRRK! “SHHHHHH!” goes Madam Shushworth. Ha! Now the wolf is getting shushed. So please, close this book very softly.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Psst. Yes, YOU, {name}. Stop looking at the pictures and look at me. I am Ludlow Bagsworth, a wolf in a stripy dressing gown. See these droopy purple bags under my eyes? I have not slept one wink for nine nights.',
-  'It is all her fault. Winsome Bleatwell the lamb practises singing on Thistledown Hill all night long. BAAA-LA-LAAA! She cannot do anything quietly. My pillow is stuffed with lumpy pinecones. And look at her curly wool. So soft…',
+  'It is all her fault. Winsome Bleatwell the lamb practises singing on Thistledown Hill all night long. BAAA! BAAA! BAAA! She cannot do anything quietly. My pillow is stuffed with lumpy pinecones. And look at her curly wool. So soft…',
   'So I will simply take her home to be my pillow. Forever and ever. Easy-peasy! I run after her, but I trip over my own dangly dressing-gown belt. Oops! And she scampers into the Moonbrook Library, where the books glow.',
   'Now read that sign on the door, {name}. Out loud. NO GROWLING. NO HOWLING. NO WOLVES WITHOUT A LIBRARY CARD. And I have no card, because I keep losing them in my dressing-gown pockets. Hmph. But you have one. Good.',
   'So tiptoe in, {name}, and warn that lamb that it is terribly dangerous in there. Madam Shushworth the librarian is a tortoise as big as a bathtub, and her SHUSH can blow your ears inside out! Tell her to come out.',
@@ -92,7 +92,7 @@ const step6: PageTexts = [
   'Winsome peeps out of the round library window, curls still squashed flat. “Ludlow,” she says, as quietly as a lamb can, which is not very, “a shush is a little trouble. Being your pillow forever is a big one. I’ll stay right here!”',
   'I am not sulking. Yaaaawn. And I am certainly not yawning. But {name} looks carefully at my baggy purple eyes, my lumpy pinecone pillow and my dangly belt. “Ludlow, are you just very, very tired?” … Yes. Extremely.',
   'Out comes Madam Shushworth, very slowly, because she is a tortoise the size of a bathtub. “A library card for a wolf?” she says. “Only if you promise. No chasing lambs. No growling. Whispers only.” I promise. Paw on heart. STAMP.',
-  'In the Quiet Corner, on the squashiest beanbag in the galaxy, Madam Shushworth teaches Winsome to sing softly, for the very first time ever. La-la-laaa… It is the loveliest, smallest song. My baggy eyes begin to close, at long last…',
+  'In the Quiet Corner, on the squashiest beanbag in the galaxy, Madam Shushworth teaches Winsome to sing softly, for the very first time ever, as softly as a feather landing. It is the loveliest, smallest song. My baggy eyes begin to close, at long last…',
   'Psst, {name}, it’s me, Winsome, because Ludlow is fast asleep, smiling into a pillow that is not me. Listen. SNORRRRRK! “SHHHHHHH!” goes Madam Shushworth. Ha! Now the wolf is getting shushed. So please, close this book very softly.',
 ];
 

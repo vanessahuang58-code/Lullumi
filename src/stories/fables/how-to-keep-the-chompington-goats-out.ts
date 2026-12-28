@@ -152,8 +152,8 @@ export default {
       options: [
         {
           icon: '🎶',
-          label: 'Sing a song',
-          line: '{name} sings, “Goats, goats, come and eat with us!”',
+          label: 'Call them over',
+          line: '{name} calls, “Goats, goats, come and eat with us!”',
         },
         {
           icon: '🪧',
