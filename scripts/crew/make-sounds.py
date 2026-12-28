@@ -1,8 +1,9 @@
 """Makes the crew's tap sounds in assets/crew/sounds/ (one short, soft .mp3 per friend).
 
-Real recordings (public domain or CC BY, see assets/crew/sounds/CREDITS.md) are trimmed
+Real recordings (public domain, see assets/crew/sounds/CREDITS.md) are trimmed
 from the original files, downloaded into a folder given as the first argument. Animals
-with no free recording get a sound drawn here from plain tones and noise.
+with no free recording get a sound drawn here from plain tones and noise. Most
+friends' voices come from scripts/crew/make-voices.py.
 
     python3 scripts/crew/make-sounds.py /path/to/downloads
 """
@@ -18,15 +19,8 @@ OUT = Path(__file__).resolve().parents[2] / 'assets/crew/sounds'
 
 # friend id -> (downloaded file, start seconds, length seconds)
 RECORDINGS = {
-    'lumi': ('Fennec_Singing.ogg', 4.4, 1.3),
-    'luna': ('Wolf_howls.ogg', 0.0, 2.2),
-    'nova': ("Whiskers'_purr_edit.ogg", 2.3, 1.6),
-    'barnaby': ('Bear_growl.ogg', 0.2, 0.9),
     'merlin': ('Bald_Eagle_Yellowstone_National_Park.ogg', 0.0, 1.6),
-    'rory': ('Lion_raring-sound1TamilNadu178.ogg', 0.4, 1.3),
     'hazel': ('Barred_Owl,_Yellowstone_National_Park.oga', 1.8, 1.2),
-    'pip': ('Little_Penguin_(Eudyptula_minor).ogg', 0.6, 1.3),
-    'opal': ('Wiehern.ogg', 0.0, 1.7),
 }
 
 
@@ -94,28 +88,19 @@ def mix(*parts):
 
 
 DRAWN = {
-    # Mice, red pandas and otters squeak and chirp.
+    # A mouse, a red panda and an otter squeak and chirp.
     'cheddar': lambda: mix(squeak(2600, 3400, 0.09), silence(0.07), squeak(2800, 3800, 0.12)),
     'maple': lambda: mix(squeak(1800, 2600, 0.18), silence(0.05), squeak(2000, 2900, 0.14)),
     'homer': lambda: mix(*[mix(squeak(1500 + 150 * i, 2200 + 150 * i, 0.07), silence(0.04)) for i in range(4)]),
-    'rascal': lambda: mix(*[mix(squeak(1200, 1500, 0.05), silence(0.03)) for i in range(6)]),
-    # A bunny bounce: two soft boings.
-    'dream': lambda: mix(chirp(220, 520, 0.22, 0.6) * env(int(RATE * 0.22), 0.005, 0.1), silence(0.06), chirp(260, 600, 0.2, 0.6) * env(int(RATE * 0.2), 0.005, 0.1)),
-    # Wings fluttering: quick soft whooshes.
-    'moonmoths': lambda: mix(*[puff(0.06, 1800, i) for i in range(10)]) * 0.9,
     # Bubbles for the water friends with no free recording.
     'braille': lambda: mix(bubble(500), silence(0.05), bubble(650), silence(0.08), bubble(560)),
     'mimi': lambda: mix(bubble(300, 0.18), silence(0.12), bubble(380, 0.15)),
     'hypa': lambda: mix(*[mix(silence(0.01), noise(0.004, i) * 0.6) for i in range(12)], silence(0.05), chirp(3000, 5200, 0.25, 0.5) * env(int(RATE * 0.25), 0.01, 0.1), chirp(5200, 3600, 0.2) * env(int(RATE * 0.2), 0.01, 0.1)),
     'nori': lambda: mix(chirp(900, 1500, 0.35, 0.5) * env(int(RATE * 0.35), 0.03, 0.15), silence(0.05), bubble(420)),
-    # A happy little panda munch, a snuffly hedgehog, a sleepy koala.
+    # A happy little panda munch.
     'mochi': lambda: mix(*[mix(puff(0.05, 3000, i) * 0.8, silence(0.07)) for i in range(4)]),
-    'bramble': lambda: mix(*[mix(puff(0.09, 900 + 100 * i, i), silence(0.06)) for i in range(4)]),
-    'gumdrop': lambda: puff(1.0, 400, 3) * 1.4,
-    # A giraffe's soft hum, a dinosaur's friendly stomps, a dragon's puff of smoke.
-    'stretch': lambda: (np.sin(2 * np.pi * 120 * t(0.9)) + 0.5 * np.sin(2 * np.pi * 240 * t(0.9))) * env(int(RATE * 0.9), 0.1, 0.3) * 0.6,
+    # A dinosaur's friendly stomps.
     'tiny': lambda: mix(lowpass(noise(0.18, 4), 150) * np.exp(-12 * t(0.18)) * 4, silence(0.15), lowpass(noise(0.18, 5), 150) * np.exp(-12 * t(0.18)) * 4),
-    'fizz': lambda: mix(puff(0.5, 1200, 6), bell(1568, 0.5, 6) * 0.3),
     # A firefly's twinkle.
     'lulu': lambda: mix(bell(2093, 0.18, 10), bell(2637, 0.18, 10), bell(3136, 0.5, 6)),
 }

@@ -136,11 +136,11 @@ export type Move = keyof typeof moves;
 
 /** How each kind of animal moves when tapped, and the sound word it says. */
 export const animalMoves: Readonly<Record<string, { move: Move; says: string }>> = {
-  Fox: { move: 'swish', says: 'Yip yip!' },
+  Fox: { move: 'swish', says: 'Brr-ip!' },
   'Wolf pup': { move: 'swish', says: 'Awoo!' },
-  Bunny: { move: 'boing', says: 'Boing!' },
-  Cat: { move: 'swish', says: 'Mrrow!' },
-  Moonmoths: { move: 'flap', says: 'Flutter!' },
+  Bunny: { move: 'boing', says: 'Boo-ip!' },
+  Cat: { move: 'swish', says: 'Mew!' },
+  Moonmoths: { move: 'flap', says: 'Ooo-ooo-ooo!' },
   Bear: { move: 'waddle', says: 'Grrr-hug!' },
   Mouse: { move: 'scurry', says: 'Squeak!' },
   Axolotl: { move: 'scurry', says: 'Blub blub!' },
@@ -150,18 +150,18 @@ export const animalMoves: Readonly<Record<string, { move: Move; says: string }>>
   Lion: { move: 'swish', says: 'Rawr!' },
   Owl: { move: 'flap', says: 'Hoo hoo!' },
   Otter: { move: 'splash', says: 'Splish!' },
-  Penguin: { move: 'waddle', says: 'Honk!' },
+  Penguin: { move: 'waddle', says: 'Wenk wenk!' },
   'Red panda': { move: 'swish', says: 'Squee!' },
   Panda: { move: 'waddle', says: 'Munch!' },
   Turtle: { move: 'waddle', says: 'Slow and steady!' },
-  Hedgehog: { move: 'scurry', says: 'Snuffle!' },
+  Hedgehog: { move: 'scurry', says: 'Mip mip!' },
   Koala: { move: 'waddle', says: 'Yawn!' },
   Firefly: { move: 'glow', says: 'Zzzip!' },
   Dolphin: { move: 'splash', says: 'Eee-eee!' },
   Narwhal: { move: 'splash', says: 'Toot!' },
   Dinosaur: { move: 'waddle', says: 'Stomp!' },
   Dragon: { move: 'flap', says: 'Puff!' },
-  Unicorn: { move: 'prance', says: 'Neigh!' },
+  Unicorn: { move: 'prance', says: 'Hee hee hee!' },
 };
 
 /** The animal's own move and sound word; a hop for any animal not listed. */
