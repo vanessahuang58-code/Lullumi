@@ -217,7 +217,9 @@ export function Hero({
             <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
           ) : null,
         )}
-        {strap ? <PieceOn look={look} name={strap.frame} /> : null}
+        {strap && !(clothes && kidLayers[kid].outfits[look.outfit]!.full) ? (
+          <PieceOn look={look} name={strap.frame} />
+        ) : null}
         <Raised by={face.up}>
           {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
         </Raised>
@@ -226,7 +228,7 @@ export function Hero({
             look={look}
             bag={worn.find((a) => a.sheet === 'held' && a !== hand)}
             hand={hand}
-            strap={strap !== undefined}
+            strap={strap?.frame}
           />
         ) : null}
         {painted.map((a) =>
@@ -448,8 +450,8 @@ function Clothes({
   readonly look: LookValues;
   readonly bag: Accessory | undefined;
   readonly hand: Accessory | undefined;
-  /** Whether a guitar's strap lies over the top. */
-  readonly strap: boolean;
+  /** A guitar whose strap lies over the top. */
+  readonly strap: string | undefined;
 }) {
   const { outfits, bottoms, shoeStyles, legs: legBox, grip } = kidLayers[look.kid];
   const sheets = kidSheets[look.kid];
@@ -508,6 +510,7 @@ function Clothes({
         </PastCuff>
       ) : null}
       {bag ? <Bag name={bag.frame} kid={look.kid} grip={grip} /> : null}
+      {strap && outfit.full ? <PieceOn look={look} name={strap} /> : null}
       {strap ? <Frame {...strapOver(look.kid, look.outfit)} index={0} count={1} /> : null}
     </>
   );
@@ -602,7 +605,7 @@ function Cloth({
   );
 }
 
-/** The shoes with the leg going into them; `under` keeps tall ones below a trouser hem. */
+/** The shoes with the leg going into them; `under` keeps tall boots and frilly socks below a trouser hem. */
 function Shoes({
   look,
   skin,
@@ -612,10 +615,10 @@ function Shoes({
   readonly skin: string;
   readonly under: boolean;
 }) {
-  const { box, boots } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
+  const { box, boots, socks } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
   const sheet = kidSheets[look.kid].shoes[look.shoeStyle]!;
-  const copies = boots ? 2 : 1;
-  const offset = boots && under ? shoeFrame.count : 0;
+  const copies = boots || socks ? 2 : 1;
+  const offset = copies === 2 && under ? shoeFrame.count : 0;
   return (
     <>
       <Frame

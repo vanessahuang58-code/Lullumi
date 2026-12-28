@@ -5,7 +5,7 @@ export const firstQuestions = [
   {
     question: 'Who is Lullumi for?',
     answer:
-      'Children ages 2 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
+      'Children ages 3 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
   },
   {
     question: 'What does it cost?',
@@ -52,7 +52,7 @@ export const questions = [
 /** The first words on the front page. */
 export const welcome = {
   headline: 'Stories where your child is the hero',
-  line: 'Calm, read-along adventures for ages 2 to 8, for bedtime and for big afternoons.',
+  line: 'Calm, read-along adventures for ages 3 to 8, for bedtime and for big afternoons.',
 } as const;
 
 /** The front page's three steps of how a story works. */
