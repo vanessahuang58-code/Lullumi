@@ -165,6 +165,12 @@ ${[-140, -60, 30, 140].map((x) => `<circle cx="${x}" cy="70" r="24" fill="${p.ba
   car: (p, o) =>
     `<g filter="url(#ink)"><path d="M-160,40 C-160,-10 -120,-20 -80,-24 L-40,-80 H60 L100,-24 C140,-20 170,0 170,40 Z" fill="${p.fill(o.color ?? '#e05a5a')}" ${ink(4)}/><path d="M-30,-66 H50 L80,-26 H-60Z" fill="#bfe3ff" ${ink(3)}/>${[-100, 110].map((x) => `<circle cx="${x}" cy="44" r="${o.big ? 54 : 32}" fill="${p.ball('#3a3266')}" ${ink(4)}/><circle cx="${x}" cy="44" r="${o.big ? 18 : 12}" fill="#c8c8d8"/>`).join('')}${o.face ? happy(p, 0, { size: 0.7, x: 120, gap: 14, mouth: 'smile' }) : ''}</g>`,
 
+  iceCreamVan: (p) =>
+    `<g filter="url(#ink)"><path d="M-170,60 V-90 Q-170,-110 -150,-110 H90 L150,-40 Q174,-34 174,0 V60Z" fill="${p.fill('#fffaf0')}" ${ink(4)}/><path d="M84,-92 L132,-38 H84Z" fill="#bfe3ff" ${ink(3)}/><rect x="-130" y="-70" width="130" height="66" rx="8" fill="#ffd9e4" ${ink(3)}/><path d="M-142,-74 H12 L22,-46 H-152Z" fill="#ff9ec0" ${ink(3)}/><path d="M-20,-110 C10,-116 50,-112 74,-104 C78,-70 70,-40 66,-6 C64,10 52,8 50,-8 L46,-30 L40,30 C38,44 24,42 22,28 L18,-20 L8,4 C2,14 -8,8 -8,-4 C-8,-40 -20,-70 -20,-110Z" fill="#8a4fd0" ${ink(3)}/>${[-100, 100].map((x) => `<circle cx="${x}" cy="62" r="32" fill="${p.ball('#3a3266')}" ${ink(4)}/><circle cx="${x}" cy="62" r="12" fill="#c8c8d8"/>`).join('')}<g transform="translate(-90,-180) scale(0.55)">${objects.icecream(p, {})}</g></g>`,
+
+  germ: (p) =>
+    `<g filter="url(#ink)">${Array.from({ length: 11 }, (_, i) => `<g transform="rotate(${i * 32.7 + 98})"><path d="M0,-100 V-138" fill="none" ${ink(11)}/><circle cy="-142" r="15" fill="${p.ball('#a6dc6a')}" ${ink(3.5)}/></g>`).join('')}<circle r="112" fill="${p.ball('#a6dc6a')}" ${ink(4)}/><circle cx="-70" cy="52" r="12" fill="#7fbf4a" opacity="0.6"/><circle cx="72" cy="60" r="15" fill="#7fbf4a" opacity="0.6"/><ellipse cx="0" cy="-82" rx="124" ry="24" fill="${p.fill('#ffe3a0')}" ${ink(4)}/><path d="M-66,-88 C-62,-164 62,-164 66,-88 C30,-76 -30,-76 -66,-88Z" fill="${p.fill('#ffe3a0')}" ${ink(4)}/><path d="M-66,-92 C-30,-80 30,-80 66,-92 L64,-112 C30,-100 -30,-100 -64,-112Z" fill="#ff7a6a" ${ink(3)}/>${happy(p, 0, { size: 1.3 })}</g>`,
+
   digger: (
     p,
     o,

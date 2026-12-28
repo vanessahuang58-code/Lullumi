@@ -5046,6 +5046,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'why-did-you-move-here',
+    title: 'Why Did You Move Here?',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'A new girl sits on a box beside a moving truck. Together, {name} and Dream the bunny go door to door to fill a welcome basket, and every neighbor has a different story to tell about how they came to live there.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/why-did-you-move-here'),
+  },
+  {
     id: 'passport-with-no-stamps',
     title: 'The Passport With No Stamps',
     mood: 'daytime',
@@ -5054,6 +5064,56 @@ export const library: readonly LibraryEntry[] = [
       'A brand-new passport is stuck in a drawer with a roll of tape, and all it wants is one stamp. Then {name} takes it on a trip, and the first border goes beep.',
     pages: 16,
     load: () => import('./starter/how-the-world-works/passport-with-no-stamps'),
+  },
+  {
+    id: 'what-if-there-were-no-rules',
+    title: 'What If There Were No Rules?',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'Nova the cat is quite sure that rules are not for cats. So {name} takes her to a pretend town without any, where breakfast is ice cream, and where a very large dog is about to sit on her blanket.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/what-if-there-were-no-rules'),
+  },
+  {
+    id: 'ladybug-law',
+    title: 'The Ladybug Law',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'A ladybug tells {name} the true story of the second graders who got a real law passed, with a petition, a yellow bus and homemade wings. Is it a law yet? Not yet!',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/ladybug-law'),
+  },
+  {
+    id: 'case-of-the-purple-van',
+    title: 'The Case of the Purple Van',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'There’s purple paint all over Mrs. Okafor’s ice cream van, and Mr. Dill next door says that the wind did it. Only {name} saw what happened, so {name} is going to court to tell the truth.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/case-of-the-purple-van'),
+  },
+  {
+    id: 'how-to-buy-a-cheese',
+    title: 'How to Buy a Cheese',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'Cheddar the mouse wants the giant cheese in the shop window, and all he has is an umbrella. With {name}’s help, his plan goes from swapping to shells, coins, banks and a very full jar.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/how-to-buy-a-cheese'),
+  },
+  {
+    id: 'gus-the-germ-goes-on-vacation',
+    title: 'Gus the Germ Goes on Vacation',
+    mood: 'daytime',
+    genre: 'howWorldWorks',
+    blurb:
+      'Gus the cold germ is on vacation in a lovely warm nose, and he writes home every day. But {name} rests, drinks soup and washes with soap, so it’s turning into the worst trip ever. A funny book for a sick day.',
+    pages: 16,
+    load: () => import('./starter/how-the-world-works/gus-the-germ-goes-on-vacation'),
   },
   {
     id: 'how-lumis-tail-learned-to-glow',
