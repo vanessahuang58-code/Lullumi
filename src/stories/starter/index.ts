@@ -392,6 +392,7 @@ import secretTunnelUnderTheGarden from './secret-tunnel-under-the-garden';
 import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import seedsThatHitchhike from './seeds-that-hitchhike';
 import sevenDaysOfSnacksForASnail from './seven-days-of-snacks-for-a-snail';
+import sharkAteTheFlute from './shark-ate-the-flute';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import sheepWithASqueakyBeep from './sheep-with-a-squeaky-beep';
 import shoemakerAndTheStarElves from './shoemaker-and-the-star-elves';
@@ -850,6 +851,7 @@ export const starterStories: readonly StarterStory[] = [
   bestByFriday,
   weAreNotBabies,
   greatToastini,
+  sharkAteTheFlute,
   moreCakePleaseLoveYourTooth,
   iDontLikeKids,
   dumplingWhoGotBored,
