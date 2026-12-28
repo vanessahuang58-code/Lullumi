@@ -3331,7 +3331,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'feelings',
     blurb:
-      'Dream the bunny labels everything, especially her five glowing feelings jars, until one dandelion sneeze swirls them into a muddy rainbow. {name} sings the sorting song and names each feeling, one by one.',
+      'Dream the bunny labels everything, especially her five glowing feelings jars, until one dandelion sneeze swirls them into a muddy rainbow. {name} says the sorting rhyme and names each feeling, one by one.',
     pages: 12,
     load: () => import('./starter/feelings-jar-mix-up'),
   },

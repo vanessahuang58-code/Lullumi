@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'Soon the grumbles are bouncing all around them. Rumble, rumble, rumble!',
   'The grumbles are so loud that the canyon shakes! Little rocks start to roll down the walls!',
   '“Shh!” says {name}. “The echo says what we say. If we grumble, it grumbles too. Let’s say something nice!”',
-  '“Thank you, sun!” calls {name}. “Thank you, sun!” sings the echo. This time it sounds soft and happy, and the rocks stop rolling.',
+  '“Thank you, sun!” calls {name}. “Thank you, sun!” says the echo. This time it sounds soft and happy, and the rocks stop rolling.',
   'They all call out more thank-yous. It’s like magic! Every time the echo says thank you, a flower opens on the rocks!',
   '“Thank you, echo!” calls Lumi. This time, the echo doesn’t copy. It says, “YOU’RE WELCOME!”',
 ];
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'Soon grumbles are bouncing all around the canyon, getting bigger and bigger. Rumble, rumble!',
   'The grumbles are so loud that the canyon starts to shake. Little rocks wobble and roll down the walls. Clatter, clatter!',
   '{name} puts a finger to {name}’s lips. “Shh! The echo copies everything we say. Let’s say something nice.”',
-  '“Thank you, sun, for being warm!” calls {name}. “THANK YOU, SUN!” sings the echo, gently. And the rocks stop rolling.',
+  '“Thank you, sun, for being warm!” calls {name}. “THANK YOU, SUN!” says the echo, gently. And the rocks stop rolling.',
   'Everyone calls out thank-yous. With each one, a flower blooms on the red rocks, until the canyon is full of color!',
   '“Thank you, echo!” calls Lumi. And the echo answers, all by itself: “YOU’RE WELCOME!”',
 ];

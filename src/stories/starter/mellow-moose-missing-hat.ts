@@ -19,12 +19,12 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Mellow Moose wakes up. Every night, he hangs his red hat on a branch. But now the hat is gone!',
-  'He does not stomp or shout. He chews on a twig, because chewing helps him think. He sings, “Hats come back.”',
+  'He does not stomp or shout. He chews on a twig, because chewing helps him think. He says, “Hats come back.”',
   'The hat isn’t there. Did it fall in the pond? Moose puts his whole head in the water to look. No hat!',
   'Moose asks Beaver, “Did you take my hat?” “No,” says Beaver. “I build my house with sticks, not hats!”',
   'Then {name} finds a bit of red thread on a bush. It came from the hat! It’s a clue.',
   'There is one more red thread, and one more! They follow the threads into the woods. Moose hums, “Hats come back.”',
-  'Bonk! A pinecone falls on his nose. Moose isn’t mad. He just smiles and sings, “Hats come back.”',
+  'Bonk! A pinecone falls on his nose. Moose isn’t mad. He just smiles and says, “Hats come back.”',
   'The red threads stop at a very tall tree. There is something red way up at the top!',
   '{name} looks up. It’s a bird’s nest, and it is red and woolly. It’s Moose’s hat!',
   'There are three blue eggs in the hat. A robin peeks out. “I’m sorry,” she says. “It was so soft and warm for my eggs.”',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Mellow Moose wakes up by Hollow Pond and reaches for his red woolly hat, the one with the nibbled edge. The branch is empty!',
-  'Moose does not stomp or shout. He chews a twig, the way he does when he thinks, and sings, “Hats come back, no need to fuss.”',
+  'Moose does not stomp or shout. He chews a twig, the way he does when he thinks, and says, “Hats come back, no need to fuss.”',
   'No hat anywhere. So Moose dips his whole head into the pond, just in case. Moose are very good swimmers.',
   '“Beaver, did you take my hat?” Moose asks calmly. “Not me,” says Dabney. “I build my house with sticks and mud.”',
   'Then {name} spots something on a thorny bush: a curly red thread with nibbled ends. Moose chews his hat when he thinks. A clue!',
@@ -45,13 +45,13 @@ const step3: PageTexts = [
   'There, in the branches, is a round nest. It is red and woolly, and it looks a lot like a hat!',
   'Inside sit three sky-blue eggs. A robin named Pippa peeks out. “I’m sorry,” she says. “It was so soft and warm.”',
   '“Birds line nests with soft things to keep eggs cozy,” says {name}. Moose nods. “Keep it until your babies hatch.”',
-  'So Moose wears a big maple leaf instead. He thinks about Pippa, and chews, and thinks. By lunch, the leaf hat is gone. “Hats come back,” he sings.',
+  'So Moose wears a big maple leaf instead. He thinks about Pippa, and chews, and thinks. By lunch, the leaf hat is gone. “Hats come back,” he says.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Every morning, Mellow Moose wakes up by Hollow Pond and reaches for his red woolly hat on the low branch. One edge is nibbled, because Moose chews his hat when he thinks. But this morning, the branch is empty. His hat is gone!',
-  'Some moose might stomp. Some moose might shout. Not Mellow Moose. He chews a twig, takes a slow breath and sings, “Hats come back, hats come back, no need to fuss.”',
+  'Some moose might stomp. Some moose might shout. Not Mellow Moose. He chews a twig, takes a slow breath and says, “Hats come back, hats come back, no need to fuss.”',
   'No hat at all. So Moose dips his whole head under the water, just in case. Moose are very good swimmers, and they can even eat plants from the bottom of a pond.',
   '“Beaver, did you take my hat?” Moose asks in his calmest voice. “Not me,” says Dabney, slapping her flat tail. “I build my house with sticks and mud, not hats.”',
   'Then {name} spots something caught on a thorny bush: a curly red thread with soggy, nibbled ends. “A clue!” says {name}. Moose looks a bit sheepish. “I may have chewed it loose.”',
@@ -61,13 +61,13 @@ const step4: PageTexts = [
   'There, in the branches, is a round little nest. It is red and woolly and stretchy, and it looks a lot like a certain missing hat!',
   'Inside sit three sky-blue eggs. A robin named Pippa peeks over the edge. “I’m so sorry,” she chirps. “I needed something soft and warm, and it was just hanging there.”',
   '“Birds line their nests with soft things to keep their eggs cozy,” {name} explains. Moose thinks slowly, then nods. “Keep it, Pippa. Just until your babies hatch.”',
-  'So Mellow Moose wears a big maple leaf instead. He thinks about the eggs, and chews while he thinks. By lunchtime, the leaf hat is gone. “Hats come back,” he sings. “Leaves grow back.”',
+  'So Mellow Moose wears a big maple leaf instead. He thinks about the eggs, and chews while he thinks. By lunchtime, the leaf hat is gone. “Hats come back,” he says. “Leaves grow back.”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Every morning, Mellow Moose wakes up by Hollow Pond, stretches his long legs and reaches for his red woolly hat on the low branch. One edge is nibbled, because Moose chews his hat when he thinks. This morning, the branch is bare. His hat is gone!',
-  'Some moose might stomp. Some moose might bellow. Not Mellow Moose. He chews a twig, takes one long, slow breath and sings, “Hats come back, hats come back, no need to fuss.”',
+  'Some moose might stomp. Some moose might bellow. Not Mellow Moose. He chews a twig, takes one long, slow breath and says, “Hats come back, hats come back, no need to fuss.”',
   'No hat at all. So Moose dips his whole head under the water, just in case. Moose are excellent swimmers, and they can even munch soft plants from the bottom of a pond. Still no hat.',
   '“Beaver, did you borrow my hat?” Moose asks in his calmest voice. “Not me,” says Dabney, slapping her flat tail on the water. “I build my lodge with sticks and mud. Hats would float away.”',
   'Then {name} spots something snagged on a thorny bush: a curly red thread with soggy, nibbled ends. “A clue!” whispers {name}. Moose looks a bit sheepish. “I may have chewed that loose. A very calm clue.”',
@@ -77,13 +77,13 @@ const step5: PageTexts = [
   'There, wedged in the branches, is a round little nest. It is red and woolly and stretchy, with a pompom on one side, and it looks a lot like a certain missing hat!',
   'Inside sit three sky-blue eggs. A robin named Pippa peeks over the edge. “I’m so sorry,” she chirps. “I needed something soft and warm for my eggs, and it was just hanging there.”',
   '“Lots of birds line their nests with soft things, like moss and feathers, to keep their eggs cozy,” {name} explains. Moose thinks about it slowly. Then he nods. “Keep it, Pippa. Just until your babies hatch.”',
-  'So Mellow Moose wears a big maple leaf instead. He thinks about the eggs, and he chews while he thinks, and by lunchtime the leaf hat is gone. “Hats come back,” he sings. “And leaves grow back.”',
+  'So Mellow Moose wears a big maple leaf instead. He thinks about the eggs, and he chews while he thinks, and by lunchtime the leaf hat is gone. “Hats come back,” he says. “And leaves grow back.”',
 ];
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
   'Every morning, Mellow Moose wakes up by Hollow Pond, stretches his long, knobbly legs and reaches for his red woolly hat, which always hangs on the same low branch. One edge is nibbled, because Moose chews his hat when he thinks. But this morning, the branch is bare. His hat is gone!',
-  'Some moose might stomp. Some moose might bellow so loudly that the ducks fly off. Not Mellow Moose. He chews a twig, takes one long, slow breath and sings, “Hats come back, hats come back, no need to fuss.”',
+  'Some moose might stomp. Some moose might bellow so loudly that the ducks fly off. Not Mellow Moose. He chews a twig, takes one long, slow breath and says, “Hats come back, hats come back, no need to fuss.”',
   'No hat at all. So Moose dips his whole head under the water, just in case. Moose are excellent swimmers, and they can even munch soft plants from the bottom of a pond. He comes up wearing a lily pad, but still no hat.',
   '“Beaver, did you happen to borrow my hat?” Moose asks in his calmest, politest voice. “Not me,” says Dabney, slapping her flat tail on the water. “I build my lodge with sticks and mud. A hat would just float away.”',
   'Then {name} spots something snagged on a thorny bush: one curly red thread with soggy, nibbled ends. “A clue!” whispers {name}. Moose peers at it and looks a bit sheepish. “I may have chewed that loose. Still. A very calm clue.”',
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   'There, wedged snugly in the branches, is a round little nest. It is red and woolly and stretchy, with a fluffy pompom on one side, and it looks a lot like a certain missing hat!',
   'Inside sit three sky-blue eggs. A robin named Pippa peeks over the edge and fluffs her feathers. “I’m so sorry,” she chirps. “I needed something soft and warm for my eggs, and it was just hanging there.”',
   '“Lots of birds line their nests with soft things, like moss and feathers and fluff, to keep their eggs cozy,” {name} explains. Moose thinks about it, slowly, the way he thinks about everything. Then he nods. “Keep it, Pippa. Just until your babies hatch.”',
-  'So Mellow Moose wears a big maple leaf instead. He thinks about the eggs, and he chews while he thinks, and by lunchtime the leaf hat is completely gone. “Hats come back,” he sings, “when they are good and ready. And leaves grow back.”',
+  'So Mellow Moose wears a big maple leaf instead. He thinks about the eggs, and he chews while he thinks, and by lunchtime the leaf hat is completely gone. “Hats come back,” he says, “when they are good and ready. And leaves grow back.”',
 ];
 
 export default {
