@@ -2,7 +2,7 @@ import type { PageTexts, StarterStory } from './types';
 
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
-  'La-loo, la-loo!',
+  'Dream loves to sing!',
   'A show! Oh no.',
   'Dream freezes. Brrr.',
   'Smell. Blow. Better.',
@@ -11,7 +11,7 @@ const step1: PageTexts = [
   'Juggle! Tap, tap!',
   'Dream’s turn. Freeze!',
   'There’s {name}!',
-  'La-loo, la-loo!',
+  'And Dream sings!',
   'Clap, clap, CLAP!',
   'Next time, two friends.',
 ];

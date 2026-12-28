@@ -148,7 +148,7 @@ export default {
     },
     {
       afterPage: 9,
-      ask: 'How should {name} cheer for Sir Algernon: clap and cheer, or say the rhyme along?',
+      ask: 'How should {name} cheer for Sir Algernon: clap and cheer, or join in the rhyme?',
       options: [
         {
           icon: '👏',

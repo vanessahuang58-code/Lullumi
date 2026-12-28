@@ -152,8 +152,8 @@ export default {
       options: [
         {
           icon: '🎵',
-          label: 'A soft hum-hum',
-          line: 'Hum-hum, hum-hum, soft and low.',
+          label: 'A low, slow one',
+          line: '{name} hums a slow song, soft and low.',
         },
         {
           icon: '🌙',
