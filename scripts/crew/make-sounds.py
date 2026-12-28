@@ -1,9 +1,9 @@
-"""Makes the crew's tap sounds in assets/crew/sounds/ (one short, soft .mp3 per friend).
+"""Makes the crew's tap sounds that scripts/crew/make-voices.py doesn't: short, soft .mp3s
+in assets/crew/sounds/.
 
-Real recordings (public domain, see assets/crew/sounds/CREDITS.md) are trimmed
-from the original files, downloaded into a folder given as the first argument. Animals
-with no free recording get a sound drawn here from plain tones and noise. Most
-friends' voices come from scripts/crew/make-voices.py.
+Real recordings (public domain, see assets/crew/sounds/CREDITS.md) are trimmed from the
+original files, downloaded into a folder given as the first argument. The rest are drawn
+here from plain tones and noise.
 
     python3 scripts/crew/make-sounds.py /path/to/downloads
 """
