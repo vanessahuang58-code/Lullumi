@@ -22,6 +22,12 @@ interface GoalInfo {
   readonly href: string;
 }
 
+/** Reading out loud happens in learning mode, so story books stay restful. */
+const readOutLoud = {
+  how: 'Pick a book to learn with, then read it out loud.',
+  go: '🎤 Learn with a book',
+  href: '/learn',
+} as const;
 const findABook = { go: '📖 Find a book', href: '/library' } as const;
 
 export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
@@ -53,8 +59,7 @@ export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
   aloud: {
     friend: 'rory',
     title: () => 'Read a book out loud',
-    how: 'Tap the microphone in a book, and read the page.',
-    ...findABook,
+    ...readOutLoud,
   },
   story: {
     friend: 'cheddar',
@@ -67,8 +72,7 @@ export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
     friend: 'barnaby',
     title: (count) =>
       count === 1 ? 'Read your first book out loud' : `Read ${count} books out loud`,
-    how: 'Tap the microphone in a book, and read the page.',
-    ...findABook,
+    ...readOutLoud,
   },
   animals: {
     friend: 'stretch',

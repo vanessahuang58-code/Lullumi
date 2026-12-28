@@ -48,7 +48,11 @@ export function LearnDone({
             </Text>
             <ReadToMe size="small" text={words.earned[earned]} />
           </Inline>
-          {earned === 'tryAloud' ? null : <SparkLink href="/stickers">{words.open}</SparkLink>}
+          {earned === 'tryAloud' ? null : (
+            <Inline justify="center">
+              <SparkLink href="/stickers">{words.open}</SparkLink>
+            </Inline>
+          )}
           <Inline gap="3" justify="center" wrap="wrap">
             {next ? (
               <Button

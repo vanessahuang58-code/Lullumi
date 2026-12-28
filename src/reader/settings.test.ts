@@ -1,13 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import {
-  Bookmark,
-  bookLookOf,
-  nameSoundOf,
-  pageRestMs,
-  pageWaits,
-  ReaderSettings,
-} from './settings';
+import { Bookmark, bookLookOf, nameSoundOf, pageRestMs, ReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -130,32 +123,15 @@ describe('ReaderSettings', () => {
       ReaderSettings.process({
         name: 'Arya',
         wordHelp: false,
-        readAloud: 'every',
         readAloudWhat: 'sometimes' as never,
         passLevel: 'close',
-        readAloudAtBedtime: 'yes' as never,
       }),
     ).toEqual({
       id: 'reader',
       name: 'Arya',
       wordHelp: false,
-      readAloud: 'every',
       passLevel: 'close',
     });
-  });
-});
-
-describe('pageWaits', () => {
-  it('waits on every third page turn for "Sometimes" and every one for "Every page"', () => {
-    expect([0, 1, 2, 3, 4].map((turn) => pageWaits('some', turn))).toEqual([
-      false,
-      true,
-      false,
-      false,
-      true,
-    ]);
-    expect(pageWaits('every', 0)).toBe(true);
-    expect(pageWaits('off', 1)).toBe(false);
   });
 });
 

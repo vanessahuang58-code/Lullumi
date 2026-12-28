@@ -35,8 +35,6 @@ export interface ReaderWords {
   readonly nextSoon: string;
   /** The next-page button while the narrator still reads. */
   readonly listenFirst: string;
-  /** The next-page button while the page waits for the child to read it. */
-  readonly readAloudFirst: string;
   readonly readThisPage: string;
   /** Says who the hero is and the grade the words fit, once both are set. */
   readonly starring: (name: string, grade: SchoolGrade) => string;
@@ -63,7 +61,8 @@ export interface ReaderWords {
   readonly forGrownUps: (lesson: string) => string;
   readonly readAgain: string;
   readonly shelf: string;
-  readonly readAloud: string;
+  /** Opens the book in learning mode, to read it out loud. */
+  readonly learnIt: string;
   readonly goalStar: string;
   /** For a star that comes in place of a present, once every present is won. */
   readonly bookStar: string;
@@ -95,7 +94,6 @@ const en: ReaderWords = {
   nextPage: 'Next page',
   nextSoon: 'Next page, in a moment',
   listenFirst: 'Listen to this page: the next one opens after it',
-  readAloudFirst: 'Read this page aloud to open the next one',
   readThisPage: 'Read this page to me',
   starring: (name, grade) => {
     const label = schoolGradeLabels[grade];
@@ -122,7 +120,7 @@ const en: ReaderWords = {
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
-  readAloud: 'Read this page out loud',
+  learnIt: '🎤 Read it out loud',
   goalStar: '⭐ You reached a goal, so you won a star!',
   bookStar: '⭐ You have every present, so you won a star!',
   claw: {
@@ -164,7 +162,6 @@ const es: ReaderWords = {
   nextPage: 'Página siguiente',
   nextSoon: 'Página siguiente, en un momento',
   listenFirst: 'Escucha esta página: la siguiente se abre después',
-  readAloudFirst: 'Lee esta página en voz alta para abrir la siguiente',
   readThisPage: 'Léeme esta página',
   starring: (name, grade) =>
     `⭐ Protagonista: ${name} · ${es.grades[grade]}${/^\d/.test(grade) ? ' grado' : ''}`,
@@ -196,7 +193,7 @@ const es: ReaderWords = {
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
   shelf: '📚 Volver al librero',
-  readAloud: 'Leer esta página en voz alta',
+  learnIt: '🎤 Leerlo en voz alta',
   goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
   bookStar: '⭐ ¡Ya tienes todos los regalos, así que ganaste una estrella!',
   claw: {
@@ -257,7 +254,6 @@ const zh: ReaderWords = {
   nextPage: '下一页',
   nextSoon: '下一页，马上就好',
   listenFirst: '先听完这一页，下一页就会打开',
-  readAloudFirst: '大声读完这一页，下一页就会打开',
   readThisPage: '给我读这一页',
   starring: (name, grade) => `⭐ 主角：${name} · ${zh.grades[grade]}`,
   change: '修改',
@@ -284,7 +280,7 @@ const zh: ReaderWords = {
   forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',
   shelf: '📚 回到书架',
-  readAloud: '大声读这一页',
+  learnIt: '🎤 大声读一读',
   goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
   bookStar: '⭐ 你已经有了所有的礼物，所以得到一颗星星！',
   claw: {

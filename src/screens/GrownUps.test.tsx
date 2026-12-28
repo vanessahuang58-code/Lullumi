@@ -99,10 +99,12 @@ describe('GrownUps', () => {
     renderPage();
     answer('36');
     expect(
-      (await screen.findByRole('radio', { name: 'Off ⭐ our pick' })).getAttribute('aria-checked'),
+      (await screen.findByRole('radio', { name: 'Normal ⭐ our pick' })).getAttribute(
+        'aria-checked',
+      ),
     ).toBe('true');
-    fireEvent.click(screen.getByRole('radio', { name: 'Every page' }));
-    await waitFor(() => expect(loadSaved('reader-settings')).toMatchObject({ readAloud: 'every' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Short' }));
+    await waitFor(() => expect(loadSaved('reader-settings')).toMatchObject({ pageRest: 'short' }));
   });
 
   it('shows the notes, with where to get help after a worry, and marks them seen', async () => {

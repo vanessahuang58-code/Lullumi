@@ -136,13 +136,6 @@ async function pastHero() {
   if (next) fireEvent.click(next);
 }
 
-/** Has the child read every page aloud, as a grown-up sets it in Settings. */
-async function readEveryPage() {
-  await act(async () => {
-    await saveElsewhere({ readAloud: 'every' });
-  });
-}
-
 async function openInSpanish(name: string) {
   fireEvent.change(await screen.findByPlaceholderText('Nombre del niño o la niña'), {
     target: { value: name },
@@ -296,7 +289,7 @@ describe('Reader', () => {
     await pastHero();
     const open = await screen.findByRole('button', { name: /Open the book/ });
     await act(async () => {
-      await saveElsewhere({ grade: '2', wordHelp: false, readAloud: 'some' });
+      await saveElsewhere({ grade: '2', wordHelp: false });
     });
     fireEvent.click(open);
     await screen.findByRole('button', { name: 'Next page' });
@@ -304,7 +297,6 @@ describe('Reader', () => {
       name: 'Mia',
       grade: '2',
       wordHelp: false,
-      readAloud: 'some',
     });
   });
 
@@ -577,34 +569,11 @@ describe('Reader', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
   });
 
-  it('waits for the page to be read aloud when a grown-up asks for it', async () => {
+  it('never stops a page for a read-aloud turn: reading is for relaxing', async () => {
     renderReader('collected-clouds');
-    await nameHero('Arya');
-    await readEveryPage();
-    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Read this page aloud to open the next one' }),
-    );
-    // This browser can't listen on its own, so a grown-up says when the child has read.
-    fireEvent.click(await screen.findByRole('button', { name: /We read it!/ }));
-    fireEvent.click(await screen.findByRole('button', { name: /Next page →/ }));
-    expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
-
-    // A page read once turns freely after that.
-    fireEvent.click(screen.getByRole('button', { name: 'Back a page' }));
+    await openAs('Arya');
+    expect(screen.queryByRole('button', { name: 'Read this page out loud' })).toBeNull();
     next();
-    expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
-  });
-
-  it('always lets the child skip the read-aloud turn', async () => {
-    renderReader('collected-clouds');
-    await nameHero('Arya');
-    await readEveryPage();
-    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Read this page aloud to open the next one' }),
-    );
-    fireEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
     expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
   });
 
@@ -818,6 +787,14 @@ describe('Reader', () => {
       renderReader('dinosaur-who-ate-the-homework');
       expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
     });
+  });
+
+  it('sends a child who knows a book by heart to read it out loud in learning mode', async () => {
+    save('stickers', { stickers: [], reads: { 'collected-clouds': 3 } });
+    renderReader('collected-clouds');
+    await readThrough();
+    const link = await screen.findByRole('link', { name: /Read it out loud/ });
+    expect(link.getAttribute('href')).toBe('/learn?book=collected-clouds');
   });
 
   it('saves a tapped word to the word stars, where it shows with a star', async () => {

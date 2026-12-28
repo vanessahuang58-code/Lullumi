@@ -18,18 +18,6 @@ const defaultGrade: SchoolGrade = 'K';
 /** The longest name a child can type. */
 export const nameMaxLength = 24;
 
-/** How often a page waits for the child to read it aloud before the next one opens. */
-export const readAloudOften = ['off', 'some', 'every'] as const;
-export type ReadAloudOften = (typeof readAloudOften)[number];
-
-/**
- * Whether a page turn (counted from 0) waits for reading aloud: "Sometimes" is
- * every third one, whether it shows one page or two.
- */
-export function pageWaits(often: ReadAloudOften, turn: number): boolean {
-  return often === 'every' || (often === 'some' && turn % 3 === 1);
-}
-
 /**
  * How a grown-up wants books to look: one page at a time, two side by side with
  * both pictures, or the words of two pages with one picture.
@@ -71,7 +59,7 @@ export function pageRestMs(rest: PageRest, words: number): number {
   return Math.min(most, Math.max(least, words * perWord));
 }
 
-/** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
+/** What the child reads aloud when practicing: the page's trickiest word, or the whole page. */
 export const readAloudWhat = ['word', 'page'] as const;
 export type ReadAloudWhat = (typeof readAloudWhat)[number];
 
@@ -113,11 +101,8 @@ export class ReaderSettings extends Entity {
   readonly wordHelp: boolean = true;
   /** A soft dotted line under words that may be new. */
   readonly markNewWords: boolean = true;
-  readonly readAloud: ReadAloudOften = 'off';
   readonly readAloudWhat: ReadAloudWhat = 'page';
   readonly passLevel: PassLevel = 'try';
-  /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
-  readonly readAloudAtBedtime: boolean = false;
   /** How long a page rests before the next one opens, by day and at bedtime. */
   readonly pageRest: PageRest = 'normal';
   /** Learning with a book: how long the child has to say each bit back. */
@@ -149,12 +134,8 @@ export class ReaderSettings extends Entity {
       ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
       ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
-      ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
       ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
       ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
-      ...(typeof input.readAloudAtBedtime === 'boolean' && {
-        readAloudAtBedtime: input.readAloudAtBedtime,
-      }),
       ...(pageRests.includes(input.pageRest!) && { pageRest: input.pageRest }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
       ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
@@ -187,10 +168,8 @@ export type ReaderSettingsValues = Pick<
   | 'bookLook'
   | 'wordHelp'
   | 'markNewWords'
-  | 'readAloud'
   | 'readAloudWhat'
   | 'passLevel'
-  | 'readAloudAtBedtime'
   | 'pageRest'
   | 'echoWait'
   | 'echoExplained'
