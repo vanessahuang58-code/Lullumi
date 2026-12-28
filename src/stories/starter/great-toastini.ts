@@ -128,7 +128,7 @@ export default {
   voice: 'repeat-predict',
   touches: ['silly-food', 'star-on-stage', 'shout-along'],
   blurb:
-    'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. {name} runs the show, and everyone guesses before each splat.',
+    'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. This time, {name} runs the show, and everyone guesses before each splat.',
   lesson: 'Trying again counts, and some tricks need a friend.',
   artStyle:
     'An old-time circus poster come to life: bold hand-printed shapes in tomato red, mustard gold, cream and deep navy, with slightly off-register ink, worn paper creases, swirly borders, star bursts and big circus lettering. Strong spotlights and long shadows turn a kitchen table into a grand ring. Toastini is a golden slice of toast with a pat of shiny butter on his front, a red napkin cape and a twirly waxed mustache. The Peas sit in a tiny front row, Jam is a tearful red jar, Egg wears a cup like an armchair. Nova the cat is sleek purple with yellow eyes, perfectly calm. {name} wears a ringmaster’s paper hat.',

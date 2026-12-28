@@ -3171,7 +3171,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. {name} runs the show, and everyone guesses before each splat.',
+      'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. This time, {name} runs the show, and everyone guesses before each splat.',
     pages: 16,
     load: () => import('./starter/great-toastini'),
   },
