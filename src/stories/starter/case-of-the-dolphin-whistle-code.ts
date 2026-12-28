@@ -7,7 +7,7 @@ const step1: PageTexts = [
   'A secret code?',
   'Up, swoop, down, up.',
   'Pfoosh! A dolphin!',
-  'Not a fish! Really!',
+  'Breathes air! Not a fish!',
   'A baby. All alone.',
   'Its name! Mum?',
   'Whistle your name!',

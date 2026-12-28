@@ -40,7 +40,7 @@ const step2: PageTexts = [
   'Boing… boing… plip! The egg lands right in the hat! It didn’t break! “WHAT A CATCH!” shouts Mr. Pumphrey.',
   '“How did you do it?” asks the principal. {name} tells everyone. “The vinegar made bubbles on the shell, just like in the volcano! It took the whole shell away. But there’s a thin skin inside, and that stays.”',
   'But why does a bounce get smaller? They try it with a ball. They put tape on the wall to show how high it goes. High, lower, lower, lower, stop! Each bounce uses up some of the ball’s push.',
-  'Do you want to make one too? Ask a grown-up to help. Put an egg in a jar. Cover it with vinegar. Wait two days. Then wash it softly. Don’t eat it! And only drop it from very low.',
+  'Do you want to make one too? Ask a grown-up to help. Put an egg in a jar. Cover it with vinegar. Wait two days. Then wash it softly. Don’t eat it! Wash your hands after. And only drop it from very low.',
   'The principal gives {name} a blue ribbon. It says, “The Bounciest Science!” Hooray!',
 ];
 
@@ -62,7 +62,7 @@ const step3: PageTexts = [
   'Boing… boing… plip. The egg lands softly in the hat, right between the cherries. “WHAT A CATCH!” yells Mr. Pumphrey.',
   '“How does it work?” asks the principal. {name} takes the microphone. “The shell is a bit like chalk. Vinegar turns it into bubbles, just like in the volcano! After two days, only the stretchy skin inside is left.”',
   'Why do bounces get smaller? They test it with a ball, and mark each bounce on the wall with tape. High. Lower. Lower. Stop. Every time it hits the floor, the ball loses a little of its energy.',
-  '{name} has made a poster, so everyone can try it with a grown-up. One: put an egg in a jar. Two: cover it with vinegar. Three: wait two days. Four: rinse it gently. Don’t eat it, and drop it only from very low down!',
+  '{name} has made a poster, so everyone can try it with a grown-up. One: put an egg in a jar. Two: cover it with vinegar. Three: wait two days. Four: rinse it gently. Don’t eat it, wash your hands after, and drop it only from very low down!',
   'The principal pins a blue ribbon on the table: Bounciest Science. And Mr. Pumphrey commentates the slime cleanup.',
 ];
 

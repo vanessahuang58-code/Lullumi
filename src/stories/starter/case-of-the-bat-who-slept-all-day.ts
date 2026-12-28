@@ -40,7 +40,7 @@ const step2: PageTexts = [
   'Swoop! Flit eats a bug. Then another one! She can eat hundreds of bugs in one night. Farmer Petunia is happy. Now the bugs won’t eat her apples!',
   'Look, more bats! It’s Flit’s family. A baby bat is called a pup. It holds on to its mom and drinks milk, just like a puppy does.',
   'The detectives did it! Now the three friends play every day when the sun goes down.',
-  '{name} and Dream make something for Flit’s family. It’s a bat house! It’s a flat wooden box, way up high. Now more bats have a safe place to sleep.',
+  '{name} and Dream make something for Flit’s family. It’s a bat house! It’s a flat wooden box, way up high. Now more bats have a safe place to sleep. We can look, but we don’t touch!',
   'Then the sun comes up, and Flit goes to sleep. Dream tries to sleep upside down too. Flop! Bunnies can’t do that!',
 ];
 
@@ -62,7 +62,7 @@ const step3: PageTexts = [
   'Flit swoops. Chomp! There goes a moth. A bat can eat hundreds of bugs in one night. “She’s my best helper,” says Farmer Petunia. “Those bugs would eat my apples!”',
   'Out of the barn roof come more bats, ten, twenty, thirty! It’s Flit’s family. One has a baby holding on tight. A baby bat is called a pup, and it drinks milk from its mother.',
   'Case closed! Now, every evening when the sun goes down, the three friends meet in the orchard and play together.',
-  '{name} and Dream even help Petunia build a bat house. It’s a tall, thin wooden box with a gap at the bottom. Up it goes, high on the sunny wall, so more bats have a safe place to sleep.',
+  '{name} and Dream even help Petunia build a bat house. It’s a tall, thin wooden box with a gap at the bottom. Up it goes, high on the sunny wall, so more bats have a safe place to sleep. “Look, but don’t touch,” says Petunia.',
   'At sunrise Flit yawns, “Goodnight!” Dream tries sleeping upside down in the apple tree. Flop! Not for bunnies.',
 ];
 
