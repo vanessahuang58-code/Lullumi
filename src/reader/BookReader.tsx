@@ -642,7 +642,16 @@ function BookFlow({
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
-            <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
+            <Suspense fallback={null}>
+              {english ? (
+                <HowItFelt
+                  bookText={steps
+                    .flatMap((each) => (each.kind === 'page' ? [pageWords(each.pages)] : []))
+                    .join(' ')}
+                  name={name}
+                />
+              ) : null}
+            </Suspense>
             {night ? (
               // Bedtime ends calmly: the boxes wait on the home page for the day.
               <Inline gap="3" align="center" justify="center" wrap="nowrap">

@@ -4,7 +4,7 @@ import { loadSaved, save } from '@/storage/device';
 
 import { meanings, storyNames } from './meanings';
 import type { SavedWord } from './wordBank';
-import { baseWord, isSightWord, soundParts, tokens } from './words';
+import { baseWord, isNameWord, isSightWord, soundParts, tokens } from './words';
 
 /**
  * The child's words: every word with a meaning they met in a book they read,
@@ -30,6 +30,9 @@ export const askEvery = 1;
 
 /** Practice words Lumi picks for the word stars after the first "How was that book?". */
 export const starterCount = 10;
+
+/** The most words a book that felt too hard adds to the word stars. */
+export const hardWordCount = 5;
 
 export class Vocab extends Entity {
   readonly id = 'vocab';
@@ -253,4 +256,22 @@ export function starterWords(
     room,
   );
   return [...bank, ...picked.map((word) => ({ word, met: 0 }))];
+}
+
+/**
+ * The word stars after a book felt too hard: up to `hardWordCount` of its
+ * hardest words above `level` go first, so they come back to practice.
+ */
+export function withHardWords(
+  bank: readonly SavedWord[],
+  bookText: string,
+  { level, name }: { readonly level: number; readonly name: string },
+): readonly SavedWord[] {
+  const { met } = meetPage({ met: [], booksRead: 0, askedAt: 0, level, wins: 0 }, bookText);
+  const saved = new Set(bank.map((entry) => entry.word));
+  const hard = met
+    .filter(({ word }) => !saved.has(word) && !isNameWord(word, name) && difficulty(word) > level)
+    .sort((a, b) => difficulty(b.word) - difficulty(a.word))
+    .slice(0, hardWordCount);
+  return [...hard.map(({ word }) => ({ word, met: 0 })), ...bank];
 }

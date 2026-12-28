@@ -16,12 +16,12 @@ jest.mock('expo-router', () => ({
 
 const fresh: VocabValues = { met: [], booksRead: 0, askedAt: 0, level: null, wins: 0 };
 
-function renderIt() {
+function renderIt(bookText = '') {
   return render(
     <DataProvider>
       <ThemeRoot>
         <Suspense fallback={null}>
-          <HowItFelt />
+          <HowItFelt bookText={bookText} name="Mia" />
         </Suspense>
       </ThemeRoot>
     </DataProvider>,
@@ -45,7 +45,7 @@ describe('HowItFelt', () => {
       const vocab = loadSaved<VocabValues>('vocab')!;
       save('vocab', { ...vocab, booksRead: vocab.booksRead + 1 });
       const { unmount } = renderIt();
-      fireEvent.click(await screen.findByRole('button', { name: 'Easy' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Too easy' }));
       await act(async () => {});
       unmount();
     }
@@ -63,13 +63,26 @@ describe('HowItFelt', () => {
     save('vocab', { ...read, booksRead: 2 });
     save('arcade', { grade: 2, stars: 0 });
     renderIt();
-    fireEvent.click(await screen.findByRole('button', { name: 'Easy' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Too easy' }));
     await act(async () => {});
     const vocab = loadSaved<VocabValues>('vocab')!;
     expect(vocab.askedAt).toBe(2);
     expect(vocab.level).toBe(3);
     const bank = loadSaved<{ words: { word: string }[] }>('word-bank')!.words;
     expect(bank.length).toBeGreaterThan(0);
-    expect(await screen.findByText(/Lumi picked \d+ words/)).toBeTruthy();
+    expect(await screen.findByText(/Lumi saved \d+ words/)).toBeTruthy();
+  });
+
+  it('a book that was too hard saves its hardest words and eases the level', async () => {
+    save('vocab', { ...fresh, booksRead: 2, askedAt: 1, level: 1 });
+    save('word-bank', { words: [{ word: 'rabbit', met: 2 }] });
+    renderIt('The cat and the rabbit saw a lantern in the meadow.');
+    fireEvent.click(await screen.findByRole('button', { name: 'Too hard' }));
+    await act(async () => {});
+    expect(loadSaved<VocabValues>('vocab')!.level).toBe(0);
+    const words = loadSaved<{ words: { word: string }[] }>('word-bank')!.words.map((w) => w.word);
+    expect(words).toEqual(expect.arrayContaining(['lantern', 'meadow', 'rabbit']));
+    expect(words).not.toContain('cat');
+    expect(words.filter((word) => word === 'rabbit')).toHaveLength(1);
   });
 });

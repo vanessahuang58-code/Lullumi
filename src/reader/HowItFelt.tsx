@@ -11,7 +11,9 @@ import {
   getVocab,
   saveVocab,
   starterWords,
+  levelOf,
   vocabValues,
+  withHardWords,
   type Feel,
 } from '@/reading/vocab';
 import { getWordBank, saveWordBank } from '@/reading/wordBank';
@@ -21,9 +23,9 @@ import { growReader } from './settings';
 
 const question = 'How was that book?';
 const faces: readonly { readonly how: Feel; readonly icon: string; readonly label: string }[] = [
-  { how: 'easy', icon: '😌', label: 'Easy' },
+  { how: 'easy', icon: '😌', label: 'Too easy' },
   { how: 'right', icon: '🙂', label: 'Just right' },
-  { how: 'tricky', icon: '😅', label: 'Tricky' },
+  { how: 'tricky', icon: '😅', label: 'Too hard' },
 ];
 
 /**
@@ -31,9 +33,16 @@ const faces: readonly { readonly how: Feel; readonly icon: string; readonly labe
  * moves the level of the words the games quiz, and through Autopilot, slowly,
  * how hard the words in books are.
  * The first answer also fills the word stars with practice words from the
- * child's books.
+ * child's books, and a book that was too hard adds its hardest words.
  */
-export function HowItFelt() {
+export function HowItFelt({
+  bookText,
+  name,
+}: {
+  /** The words of the pages just read. */
+  readonly bookText: string;
+  readonly name: string;
+}) {
   const vocab = useSuspense(getVocab);
   const { words: bank } = useSuspense(getWordBank);
   const { grade } = useSuspense(getArcade);
@@ -46,7 +55,7 @@ export function HowItFelt() {
       <Stack gap="3" align="center">
         <Text role="body" style={styles.center} accessibilityLiveRegion="polite">
           {added > 0
-            ? `Thank you! Lumi picked ${added} words from your books to practice. ⭐`
+            ? `Thank you! Lumi saved ${added} ${added === 1 ? 'word' : 'words'} from your books to practice. ⭐`
             : 'Thank you! Your games will fit just right.'}
         </Text>
         {added > 0 ? (
@@ -66,12 +75,12 @@ export function HowItFelt() {
     const next = feel(vocabValues(vocab), grade, how);
     void ctrl.fetch(saveVocab, next);
     void ctrl.fetch(growReader, how);
-    if (!first) {
-      setAdded(0);
-      return;
-    }
+    const kept =
+      how === 'tricky'
+        ? withHardWords(bank, bookText, { level: levelOf(vocab, grade), name })
+        : bank;
     // The first answer gives the child practice words, even if they never save one.
-    const filled = starterWords(next, grade, bank);
+    const filled = first ? starterWords(next, grade, kept) : kept;
     if (filled.length > bank.length) void ctrl.fetch(saveWordBank, filled);
     setAdded(filled.length - bank.length);
   }
