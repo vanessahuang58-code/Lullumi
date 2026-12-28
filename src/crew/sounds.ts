@@ -31,8 +31,8 @@ import tiny from '@/assets/crew/sounds/tiny.mp3';
 import { loadSaved, save } from '@/storage/device';
 
 /**
- * Each friend's short, soft sound when tapped: real recordings where a free one
- * exists, drawn ones for the rest (see assets/crew/sounds/CREDITS.md).
+ * Each friend's short, soft sound when tapped (how they are made:
+ * assets/crew/sounds/CREDITS.md).
  */
 export const crewSounds: Readonly<Record<string, number>> = {
   barnaby,
