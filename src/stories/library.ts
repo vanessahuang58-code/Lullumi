@@ -908,7 +908,7 @@ export const library: readonly LibraryEntry[] = [
   {
     id: 'rainbow-who-lost-her-colors',
     title: 'The Rainbow Who Lost Her Colors',
-    mood: 'daytime',
+    mood: 'bedtime',
     genre: 'magic',
     blurb:
       'After the storm, the rainbow comes out all grey. The wind shook her colors off, and they’ve splashed all over the land. So you grab buckets and giant paintbrushes and set off to scoop them up.',
@@ -1168,7 +1168,7 @@ export const library: readonly LibraryEntry[] = [
   {
     id: 'earth-day-garden',
     title: 'The Earth Day Garden',
-    mood: 'daytime',
+    mood: 'bedtime',
     genre: 'seasons',
     blurb:
       'For Earth Day. The empty lot on the corner is grey, dusty and full of litter, and a lonely bee can’t find a single flower. Then you spot one tiny dandelion growing in a crack.',
