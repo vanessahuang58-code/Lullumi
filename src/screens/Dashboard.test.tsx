@@ -75,6 +75,17 @@ describe('Dashboard', () => {
     cleanup();
     await open('dashboard');
     expect(screen.queryByRole('link', { name: '🔖 Keep reading' })).toBeNull();
+    // Back after a while away.
+    const now = jest.spyOn(Date, 'now');
+    const away = jest.spyOn(document, 'visibilityState', 'get');
+    away.mockReturnValue('hidden');
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    now.mockReturnValue(Date.now() + 31 * 60_000);
+    away.mockReturnValue('visible');
+    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    expect(screen.getByRole('link', { name: '🔖 Keep reading' })).toBeTruthy();
+    now.mockRestore();
+    away.mockRestore();
     forget('open-books');
     forget('mode-settings');
   });

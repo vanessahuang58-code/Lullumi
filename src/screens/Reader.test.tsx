@@ -510,6 +510,15 @@ describe('Reader', () => {
       expect(loadSaved('open-books')).toEqual([stars]);
     });
 
+    it('lets go of the old place when a book is started over', async () => {
+      save('open-books', [stars]);
+      save(`bookmark:${stars.book}`, { id: stars.book, page: 3, picks: [] });
+      save('reader-settings', { name: 'Arya' });
+      renderReader(stars.book);
+      fireEvent.click(await screen.findByRole('button', { name: /Start over/ }));
+      expect(loadSaved('open-books')).toEqual([]);
+    });
+
     it('still opens the books that are waiting', async () => {
       save('open-books', [stars, poppy]);
       renderReader(stars.book);

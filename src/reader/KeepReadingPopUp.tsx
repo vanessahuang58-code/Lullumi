@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Dialog, Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -41,12 +41,13 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
   useEffect(() => {
     offered = true;
   }, []);
+  const offerAgain = useEffectEvent(() => setOpen(book !== undefined));
   useEffect(() => {
     let leftAt: number | undefined;
     const watching = AppState.addEventListener('change', (state) => {
       if (state !== 'active') leftAt ??= Date.now();
       else {
-        if (leftAt !== undefined && Date.now() - leftAt >= awayMs) setOpen(true);
+        if (leftAt !== undefined && Date.now() - leftAt >= awayMs) offerAgain();
         leftAt = undefined;
       }
     });

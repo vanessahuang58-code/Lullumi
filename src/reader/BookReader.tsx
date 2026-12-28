@@ -321,6 +321,9 @@ function BookFlow({
     setHeardSteps(new Set());
     setReadingAlong(modes.readByDay);
     setPlace({ at: 'step', step: from });
+    // Starting over lets go of the old place.
+    if (from === 0 && bookmark.page > 0)
+      void ctrl.fetch(savePlace, { id: story.id, page: 0, picks: [], optional });
     keepPlace(from, start.picks);
   }
 
