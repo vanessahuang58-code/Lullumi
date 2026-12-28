@@ -47,6 +47,19 @@ export const galaxyStars: readonly GalaxyStar[] = (() => {
   return stars;
 })();
 
+/** How far a child has come through the Lumiverse: stories read, of how many, and the next one to read. */
+export function journey(read: readonly string[]): {
+  readonly done: number;
+  readonly of: number;
+  readonly next: GalaxyStar | undefined;
+} {
+  return {
+    done: galaxyStars.filter((star) => read.includes(star.story)).length,
+    of: galaxyStars.length,
+    next: galaxyStars.find((star) => star.ready && !read.includes(star.story)),
+  };
+}
+
 const galaxyBooks = new Set(galaxyStars.map((star) => star.story));
 
 /** The companion stories this child has read to the end, saved on the device. */
@@ -95,9 +108,13 @@ export const tilt = 0.62;
  * Where each story planet sits in the galaxy swirl (Vanessa, 12-27), as
  * fractions of a square, with its size: story 1 at the outer end, the path
  * winding in toward the glowing middle, the planets evenly spaced along it
- * and a little smaller the further in they are.
+ * and a little smaller the further in they are. `squash` is how flat the
+ * swirl looks, its height over its width.
  */
-export function swirlSpots(count: number): readonly { x: number; y: number; size: number }[] {
+export function swirlSpots(
+  count: number,
+  squash: number = tilt,
+): readonly { x: number; y: number; size: number }[] {
   const outer = 0.45;
   const inner = 0.13;
   const turns = 2.1;
@@ -113,7 +130,7 @@ export function swirlSpots(count: number): readonly { x: number; y: number; size
       const prev = points[i - 1]!;
       s += Math.hypot(
         r * Math.cos(a) - prev.r * Math.cos(prev.a),
-        (r * Math.sin(a) - prev.r * Math.sin(prev.a)) * tilt,
+        (r * Math.sin(a) - prev.r * Math.sin(prev.a)) * squash,
       );
     }
     points.push({ r, a, s });
@@ -127,7 +144,7 @@ export function swirlSpots(count: number): readonly { x: number; y: number; size
     const near = Math.sin(p.a);
     return {
       x: 0.5 + p.r * Math.cos(p.a),
-      y: 0.5 + p.r * near * tilt,
+      y: 0.5 + p.r * near * squash,
       size: (0.82 + 0.3 * near * (p.r / outer)) * (1 - 0.25 * ((outer - p.r) / (outer - inner))),
     };
   });

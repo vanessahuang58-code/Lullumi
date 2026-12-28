@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { galaxyStars, swirlSpots } from '@/crew/storyGalaxy';
+import { galaxyStars, journey, swirlSpots } from '@/crew/storyGalaxy';
 
 describe('the Lumiverse', () => {
   it('has one planet per companion story, each once', () => {
@@ -25,5 +25,13 @@ describe('the Lumiverse', () => {
     }
     const reach = (s: { x: number; y: number }) => Math.hypot(s.x - 0.5, s.y - 0.5);
     expect(reach(spots[0]!)).toBeGreaterThan(reach(spots[spots.length - 1]!));
+  });
+
+  it('counts the journey and finds the next story to read', () => {
+    const first = galaxyStars.find((star) => star.ready)!;
+    expect(journey([])).toEqual({ done: 0, of: galaxyStars.length, next: first });
+    const after = journey([first.story]);
+    expect(after.done).toBe(1);
+    expect(after.next?.story).not.toBe(first.story);
   });
 });

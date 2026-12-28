@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -14,8 +14,16 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import swirl from '@/assets/crew/lumiverse-swirl.webp';
 
 import { crewPictures } from './friends';
+import { getAvatarLook } from '@/avatar/look';
 import { MyHero } from '@/avatar/MyHero';
-import { galaxyStars, getStoriesRead, swirlSpots, tilt, type GalaxyStar } from './storyGalaxy';
+import {
+  galaxyStars,
+  getStoriesRead,
+  journey,
+  swirlSpots,
+  tilt,
+  type GalaxyStar,
+} from './storyGalaxy';
 
 const why =
   'Every Lullumi child has friends by their side. Our companions step into the stories with your child, cheer them on, and help when things get tricky.';
@@ -69,7 +77,7 @@ const gold = '#ffd36b';
  * the next story is bigger, ringed, with a play button, and the child's own
  * avatar flies toward it in a clear bubble helmet with that story's friend
  * (Lumi alone for a child who hasn't made one). Stories not painted yet wait
- * dim and locked. Tapping a planet zooms into it and opens the book.
+ * dimmer and don't open. Tapping a planet zooms into it and opens the book.
  */
 export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps) {
   const { read } = useSuspense(getStoriesRead);
@@ -77,11 +85,24 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
   const still = useReducedMotion();
   const [room, setRoom] = useState({ width: 340, height: 0 });
   const [zoom, setZoom] = useState<number | null>(null);
-  const spots = swirlSpots(galaxyStars.length);
+  const [hovered, setHovered] = useState<number | null>(null);
+  // The book opening after the zoom; called off if the galaxy leaves the screen first.
+  const opening = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(opening.current), []);
   const width = room.width;
+  // Filling a box, the swirl takes the box's shape: rounder in a tall phone
+  // box, flatter in a wide laptop one, so the planets can be as big as fits.
+  // A narrow phone column gets a rounder swirl with more room for the planets.
+  const squash =
+    fill && room.height > 0
+      ? Math.min(1.1, Math.max(0.45, room.height / width - 0.12))
+      : width < 500
+        ? 1
+        : tilt;
+  const spots = swirlSpots(galaxyStars.length, squash);
   // The galaxy's own size: as wide as its parent, or as big as fits when it fills it.
-  const across0 = fill ? Math.min(width, room.height / (tilt + 0.12)) : width;
-  const galaxyHeight = across0 * (tilt + 0.12);
+  const across0 = fill ? Math.min(width, room.height / (squash + 0.12)) : width;
+  const galaxyHeight = across0 * (squash + 0.12);
   const height = fill ? room.height : galaxyHeight;
   const offsetX = (width - across0) / 2;
   const offsetY = (height - galaxyHeight) / 2;
@@ -90,11 +111,17 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
     top: offsetY + (spot.y - 0.5) * across0 + galaxyHeight / 2,
   });
   const swirlSize = across0 * 1.05;
-  const lit = galaxyStars.filter((star) => read.includes(star.story)).length;
-  const next = galaxyStars.findIndex((star) => star.ready && !read.includes(star.story));
-  const unit = Math.min(fill ? 88 : 64, across0 * 0.12);
-  const across = (i: number) => Math.round(unit * spots[i]!.size * (i === next ? 1.45 : 1));
-  const label = zoom ?? (next >= 0 ? next : null);
+  const { done: lit, next: nextStar } = journey(read);
+  const next = nextStar ? galaxyStars.indexOf(nextStar) : -1;
+  // Filling a box, planets stay big enough for a child's finger (44 px or more).
+  const unit = fill
+    ? Math.min(96, Math.max(54, across0 * 0.15))
+    : Math.min(60, Math.max(40, across0 * 0.13));
+  // Nearer planets a little bigger, but none too small to tap.
+  const across = (i: number) =>
+    Math.round(unit * (0.7 + 0.3 * spots[i]!.size) * (i === next ? 1.45 : 1));
+  // A page that shows the next story's name itself (bare) gets names only on hover or focus.
+  const label = zoom ?? hovered ?? (bare || next < 0 ? null : next);
 
   function open(i: number) {
     const story = galaxyStars[i]!.story;
@@ -104,13 +131,14 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
       return;
     }
     setZoom(i);
-    setTimeout(go, ZOOM_SECONDS * 1000);
+    opening.current = setTimeout(go, ZOOM_SECONDS * 1000);
   }
 
   const focus = zoom === null ? null : at(spots[zoom]!);
   return (
-    <View style={[styles.galaxyColumn, fill && styles.filling]}>
+    <View style={[styles.galaxyColumn, fill ? styles.filling : styles.capped]}>
       <View
+        testID="lumiverse"
         style={[styles.galaxyWindow, fill ? styles.filling : { height }]}
         onLayout={(e) =>
           setRoom({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })
@@ -150,7 +178,7 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
                 height: swirlSize,
                 left: offsetX + across0 / 2 - swirlSize / 2,
                 top: offsetY + galaxyHeight / 2 - swirlSize / 2,
-                transform: [{ scaleY: tilt }],
+                transform: [{ scaleY: squash }],
               }}
             >
               <Animated.View style={[StyleSheet.absoluteFill, !still && swirlMotion.turning]}>
@@ -220,6 +248,7 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
                 isNext={i === next}
                 disabled={zoom !== null}
                 onPress={() => open(i)}
+                onPoint={(on) => setHovered((was) => (on ? i : was === i ? null : was))}
               />
             ))}
           {next >= 0 && zoom === null && (
@@ -314,6 +343,7 @@ function Planet({
   isNext,
   disabled,
   onPress,
+  onPoint,
 }: {
   star: GalaxyStar;
   size: number;
@@ -322,6 +352,8 @@ function Planet({
   isNext: boolean;
   disabled: boolean;
   onPress: () => void;
+  /** Pointed at with a mouse or keyboard focus, or no longer. */
+  onPoint: (on: boolean) => void;
 }) {
   const badge = Math.max(12, Math.round(d * 0.34));
   return (
@@ -332,6 +364,10 @@ function Planet({
       }
       disabled={!star.ready || disabled}
       onPress={onPress}
+      onHoverIn={() => onPoint(true)}
+      onHoverOut={() => onPoint(false)}
+      onFocus={() => onPoint(true)}
+      onBlur={() => onPoint(false)}
       style={[
         styles.spot,
         { width: d, height: d, left: place.left - d / 2, top: place.top - d / 2 },
@@ -383,11 +419,6 @@ function Planet({
           <Text style={[styles.badgeMark, { fontSize: d * 0.17 }]}>▶</Text>
         </View>
       )}
-      {!star.ready && (
-        <Text pointerEvents="none" style={[styles.lock, { fontSize: Math.max(8, d * 0.26) }]}>
-          🔒
-        </Text>
-      )}
     </Pressable>
   );
 }
@@ -418,6 +449,8 @@ function Flyer({
   const left = fromLeft ? target.left - gap - kidWidth - 4 : target.left + gap + 4;
   const top = Math.min(Math.max(target.top - size * 0.6, 2), height - size - 2);
   const friendSize = size * 0.5;
+  // Without a character of their own, Lumi flies in the helmet: no second Lumi beside.
+  const withFriend = useSuspense(getAvatarLook).made || friend !== 'lumi';
   return (
     <>
       {[0.25, 0.5, 0.75, 1].map((t) => (
@@ -434,24 +467,26 @@ function Flyer({
           ]}
         />
       ))}
-      <Image
-        source={crewPictures[friend]}
-        contentFit="contain"
-        accessible={false}
-        style={[
-          pictureStyles.guide,
-          {
-            width: friendSize,
-            height: friendSize,
-            left: Math.min(
-              Math.max(fromLeft ? left - friendSize * 0.8 : left + kidWidth * 0.8, 0),
-              width - friendSize,
-            ),
-            top: top + size * 0.45,
-            transform: [{ scaleX: fromLeft ? 1 : -1 }],
-          },
-        ]}
-      />
+      {withFriend && (
+        <Image
+          source={crewPictures[friend]}
+          contentFit="contain"
+          accessible={false}
+          style={[
+            pictureStyles.guide,
+            {
+              width: friendSize,
+              height: friendSize,
+              left: Math.min(
+                Math.max(fromLeft ? left - friendSize * 0.8 : left + kidWidth * 0.8, 0),
+                width - friendSize,
+              ),
+              top: top + size * 0.45,
+              transform: [{ scaleX: fromLeft ? 1 : -1 }],
+            },
+          ]}
+        />
+      )}
       <View
         pointerEvents="none"
         style={[
@@ -521,8 +556,9 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 28px 4px ${brand.lightLineGlow}`,
   },
   words: { flexGrow: 1, flexBasis: 300, maxWidth: 520, gap: 12 },
-  galaxyColumn: { flexGrow: 1, flexBasis: 300, maxWidth: 560, gap: 8 },
-  filling: { flex: 1, maxWidth: undefined, alignSelf: 'stretch' },
+  galaxyColumn: { flexGrow: 1, flexBasis: 300, gap: 8 },
+  capped: { maxWidth: 560 },
+  filling: { flex: 1, alignSelf: 'stretch' },
   galaxyWindow: { width: '100%', overflow: 'hidden', borderRadius: 20 },
 
   sparkle: {
@@ -606,7 +642,6 @@ const styles = StyleSheet.create({
     borderColor: gold,
   },
   badgeMark: { color: gold, fontWeight: '800', lineHeight: undefined },
-  lock: { position: 'absolute', bottom: '8%' },
   progress: {
     gap: 6,
     paddingHorizontal: 14,
