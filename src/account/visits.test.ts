@@ -12,6 +12,8 @@ describe('countVisit', () => {
     for (const on of ['2027-1-30', '2027-1-31', '2027-1-31', '2027-2-9'])
       counts.push((await countVisit({ on })).days);
     expect(counts).toEqual([1, 2, 2, 3]);
+    // The clock goes back a day, as on a trip west.
+    await countVisit({ on: '2027-2-8' });
     expect(savedVisits()).toEqual({ day: '2027-2-9', days: 3 });
   });
 });

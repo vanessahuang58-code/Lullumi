@@ -41,7 +41,7 @@ import {
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
-import { extraStories, starsToLight } from '@/storyMaker/stars';
+import { starsToLight, withExtra } from '@/storyMaker/stars';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -325,8 +325,7 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay =
-  'How many new stories your child can make each day. Reading them again is always unlimited.';
+const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited. Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.`;
 
 function StoriesPerDay() {
   const ctrl = useController();
@@ -335,7 +334,7 @@ function StoriesPerDay() {
   const account = useSuspense(getAccount);
   const plan = storyPlan(account, on);
   const days = daysVisited(useSuspense(getVisits), on);
-  const mostToday = plan.most + extraStories(days);
+  const mostToday = withExtra(plan.most, days);
   const highestPick = plan.most + 1;
   const trying = isTrying(account.signedIn);
   return (
@@ -357,10 +356,10 @@ function StoriesPerDay() {
             Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
           </Text>
           <Text role="body" testID="days-visited">
-            Days with Lullumi: {days}. Every {starsToLight}th day makes 1 extra story.
+            Days with Lullumi: {days}
           </Text>
           <Choices
-            label="At most in one day"
+            label="At most in one day, with the extra story"
             options={Array.from({ length: highestPick }, (_, i) => ({
               value: `${i + 1}`,
               text: `${i + 1}`,

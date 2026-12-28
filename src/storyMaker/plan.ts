@@ -1,5 +1,5 @@
 import type { Account } from '@/account/session';
-import { dayOf } from '@/family/days';
+import { dayNumber, dayOf } from '@/family/days';
 
 /** What a family can be on. Nothing sells the paid plan yet. */
 export type Plan = 'free' | 'paid';
@@ -22,12 +22,6 @@ export interface StoryPlan {
   readonly most: number;
   /** The last day a new account makes more, such as "January 9", while that lasts. */
   readonly welcomeThrough?: string;
-}
-
-/** A day named as `dayOf` does, as a count of days, so days can be added and compared. */
-function dayNumber(day: string): number {
-  const [year = NaN, month = NaN, date = NaN] = day.split('-').map(Number);
-  return Date.UTC(year, month - 1, date) / 86_400_000;
 }
 
 const monthAndDay = new Intl.DateTimeFormat('en-US', {

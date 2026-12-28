@@ -1,5 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { dayNumber } from '@/family/days';
 import { loadSaved, save } from '@/storage/device';
 
 /** The days a signed-in family opened Lullumi. One count per device for now. */
@@ -31,7 +32,10 @@ export function savedVisits(): VisitValues {
 
 /** Days visited with the day `on`, whether that is counted yet or not. */
 export const daysVisited = ({ day, days }: VisitValues, on: string) =>
-  day === on ? days : days + 1;
+  isCounted(day, on) ? days : days + 1;
+
+/** An earlier day is counted too: a trip west can bring the same date twice. */
+const isCounted = (last: string, on: string) => dayNumber(last) >= dayNumber(on);
 
 export const getVisits = new Endpoint(async () => ({ id: 'visits', ...savedVisits() }), {
   schema: Visits,
@@ -41,7 +45,8 @@ export const getVisits = new Endpoint(async () => ({ id: 'visits', ...savedVisit
 /** Counts a visit on the day `on`, once however often it is asked. */
 export const countVisit = new Endpoint(
   async ({ on }: { on: string }) => {
-    const visits = { day: on, days: daysVisited(savedVisits(), on) };
+    const saved = savedVisits();
+    const visits = isCounted(saved.day, on) ? saved : { day: on, days: saved.days + 1 };
     save(visitsName, visits);
     return { id: 'visits', ...visits };
   },

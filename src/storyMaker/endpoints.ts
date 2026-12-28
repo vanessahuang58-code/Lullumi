@@ -11,7 +11,7 @@ import { forget, loadSaved, save } from '@/storage/device';
 
 import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import { storyPlan } from './plan';
-import { extraStories } from './stars';
+import { withExtra } from './stars';
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
@@ -128,8 +128,8 @@ export const makeStory = new Endpoint(
     const trying = isTrying(account.signedIn);
     const isLeft = () => {
       const on = today();
-      const extra = extraStories(daysVisited(savedVisits(), on));
-      return storyIsLeft({ on, trying, most: storyPlan(account, on).most + extra });
+      const most = withExtra(storyPlan(account, on).most, daysVisited(savedVisits(), on));
+      return storyIsLeft({ on, trying, most });
     };
     if (!isLeft()) throw new NoStoryLeftError();
     const made = await makeSafely(input);

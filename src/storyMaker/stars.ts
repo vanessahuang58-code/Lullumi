@@ -4,6 +4,9 @@ export const starsToLight = 5;
 /** The extra new stories made on the day that is the `days`th with Lullumi. */
 export const extraStories = (days: number) => (days % starsToLight === 0 ? 1 : 0);
 
+/** New stories on that day, when the plan makes `most`. */
+export const withExtra = (most: number, days: number) => most + extraStories(days);
+
 /** How many stars are lit, for the child. Lit stars stay through missed days; a new set follows each full one. */
 export function starsInWords(days: number): string {
   if (extraStories(days))

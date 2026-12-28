@@ -5,6 +5,12 @@ export function dayOf(time: Date): string {
   return `${time.getFullYear()}-${time.getMonth() + 1}-${time.getDate()}`;
 }
 
+/** A day named as `dayOf` does, as a count of days, so days can be added and compared. */
+export function dayNumber(day: string): number {
+  const [year = NaN, month = NaN, date = NaN] = day.split('-').map(Number);
+  return Date.UTC(year, month - 1, date) / 86_400_000;
+}
+
 export const today = () => dayOf(new Date());
 
 /** How often an open page checks whether a new day has begun. */

@@ -13,7 +13,7 @@ import { stretchedGrade } from '@/words/grades';
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
-import { extraStories, starsInWords } from './stars';
+import { extraStories, starsInWords, withExtra } from './stars';
 import type { StoryKind } from './types';
 
 /** Why no story can be started right now. */
@@ -35,7 +35,7 @@ export function useStoryStarter() {
   const trying = isTrying(account.signedIn);
   const plan = storyPlan(account, on);
   const days = daysVisited(useSuspense(getVisits), on);
-  const most = plan.most + extraStories(days);
+  const most = withExtra(plan.most, days);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
