@@ -8,10 +8,10 @@ import night from '@/assets/brand/sky/night.webp';
 import { MyBubble } from '@/account/MyBubble';
 import { accountsReady, getAccount, type Account } from '@/account/session';
 import { Lumiverse } from '@/crew/CompanionsBox';
+import { getStoriesRead, journey } from '@/crew/storyGalaxy';
 import { pane } from '@/dashboard/pane';
 import { dashboard } from '@/dashboard/places';
 import { PlaceTabs } from '@/dashboard/PlaceTabs';
-import { useNextStory } from '@/dashboard/useNextStory';
 import { checkGoals } from '@/goals/goals';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
@@ -124,7 +124,7 @@ function Stars() {
 
 function UpNext() {
   const wide = useWide();
-  const { next } = useNextStory();
+  const { next } = journey(useSuspense(getStoriesRead).read);
   const title = next ? next.title : 'You read them all!';
   const line = next ? 'Up next' : 'Pick a book from the library';
   return (
@@ -149,7 +149,7 @@ function UpNext() {
 
 function Progress() {
   const wide = useWide();
-  const { done, of } = useNextStory();
+  const { done, of } = journey(useSuspense(getStoriesRead).read);
   return (
     <View style={[pane, styles.pill, styles.progress, wide && styles.wideProgress]}>
       <View style={styles.progressWords}>
