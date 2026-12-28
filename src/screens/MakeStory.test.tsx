@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/storyMaker/dailyLimit';
@@ -11,9 +11,10 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { MakeStory } from './MakeStory';
 
 // So these don't change when the real plans' numbers do.
+let mockPlan: { most: number; firstWeekThrough?: string } = { most: 3 };
 jest.mock('@/storyMaker/plan', () => ({
-  storiesPerDay: {},
-  storyPlan: () => ({ most: 3 }),
+  ...jest.requireActual<object>('@/storyMaker/plan'),
+  storyPlan: () => mockPlan,
 }));
 
 const mockPush = jest.fn();
@@ -108,6 +109,21 @@ describe('MakeStory safety', () => {
 
 describe('MakeStory daily limit', () => {
   const made = (n: number) => save('story-limit', { perDay: 3, day: dayOf(new Date()), made: n });
+
+  it('says when the first week’s extra stories end, unless a grown-up picked fewer', async () => {
+    mockPlan = { most: 2, firstWeekThrough: 'March 4' };
+    try {
+      save('story-limit', { perDay: null, day: '', made: 0 });
+      await renderForm();
+      expect(screen.getByTestId('first-week').textContent).toContain('through March 4, then');
+      cleanup();
+      save('story-limit', { perDay: 1, day: '', made: 0 });
+      await renderForm();
+      expect(screen.queryByTestId('first-week')).toBeNull();
+    } finally {
+      mockPlan = { most: 3 };
+    }
+  });
 
   it('opens the last story of the day and counts it', async () => {
     made(2);

@@ -77,6 +77,15 @@ export function storiesLeft(
   return Math.max(0, perDayWithin(limit, most) - madeOn(limit, on));
 }
 
+/** What decides, beside the saved count, whether a story may be made. */
+interface StoryDay {
+  readonly on: string;
+  /** New stories the family's plan makes that day. */
+  readonly most: number;
+  /** Whether the family is trying Lullumi before signing up. */
+  readonly trying: boolean;
+}
+
 /**
  * Why no new story may be made on the day `on`, if so. A family `trying`
  * Lullumi before signing up gets one free story, ever: `day` is empty only
@@ -84,14 +93,14 @@ export function storiesLeft(
  */
 export function whyNoStory(
   limit: DailyLimitValues,
-  { on, most, trying }: { readonly on: string; readonly most: number; readonly trying: boolean },
+  { on, most, trying }: StoryDay,
 ): 'sign-up' | 'all-made' | undefined {
   if (trying && limit.day !== '') return 'sign-up';
   return storiesLeft(limit, { on, most }) === 0 ? 'all-made' : undefined;
 }
 
 /** Whether a new story may be made, by what is saved now. */
-export function storyIsLeft(by: Parameters<typeof whyNoStory>[1]): boolean {
+export function storyIsLeft(by: StoryDay): boolean {
   return whyNoStory(savedLimit(), by) === undefined;
 }
 

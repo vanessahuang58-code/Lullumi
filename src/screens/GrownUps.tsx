@@ -321,16 +321,24 @@ function DayAndNight() {
   );
 }
 
+const aboutPerDay =
+  'How many new stories your child can make each day. Reading them again is always unlimited.';
+
 function StoriesPerDay() {
   const ctrl = useController();
   const limit = useSuspense(getDailyLimit);
   const plan = storyPlan(useSuspense(getAccount), useToday());
   return (
     <Stack gap="3">
-      <GlowHeading level="2" size="md">
-        New stories each day
-      </GlowHeading>
-      <Text role="body">{planInWords(plan)} Reading stories again is always unlimited.</Text>
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
+          <GlowHeading level="2" size="md">
+            New stories each day ⓘ
+          </GlowHeading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
+      </Tooltip.Root>
+      <Text role="body">{planInWords(plan)}</Text>
       {plan.most > 1 ? (
         <Choices
           label="Let your child make"
