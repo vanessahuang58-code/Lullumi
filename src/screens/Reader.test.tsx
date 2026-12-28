@@ -519,6 +519,8 @@ describe('Reader', () => {
     expect(nextButton().textContent).toContain('🎧');
     finishSaying();
     expect(nextButton().textContent).toContain('🌑');
+    act(() => jest.advanceTimersByTime(700));
+    expect(nextButton().textContent).toMatch(/[🌒🌓🌔]/u);
     act(() => jest.advanceTimersByTime(3000));
     expect(screen.getByLabelText('Next page')).toBeTruthy();
   });

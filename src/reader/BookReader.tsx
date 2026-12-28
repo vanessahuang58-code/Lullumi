@@ -39,7 +39,7 @@ import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
-import { spokenWord } from '@/reading/words';
+import { spokenWord, tokens } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
@@ -146,25 +146,22 @@ const moonPhases = ['🌑', '🌒', '🌓', '🌔', '🌕'] as const;
 
 /**
  * The moon for a rest that began `since` (ms) and lasts `ms`: a new phase
- * each fifth of the way, full at the end. Nothing while no page rests.
+ * each fifth of the way, full at the end. On its own, so only it redraws.
  */
-function useRestMoon(rest: { readonly since: number; readonly ms: number } | undefined) {
+function RestMoon({ since, ms }: { readonly since: number; readonly ms: number }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    if (rest === undefined) return;
     const tick = setInterval(
       () => {
         const time = Date.now();
         setNow(time);
-        if (time >= rest.since + rest.ms) clearInterval(tick);
+        if (time >= since + ms) clearInterval(tick);
       },
-      Math.max(100, rest.ms / moonPhases.length),
+      Math.max(100, ms / moonPhases.length),
     );
     return () => clearInterval(tick);
-  }, [rest]);
-  if (rest === undefined) return undefined;
-  const done = rest.ms > 0 ? (now - rest.since) / rest.ms : 1;
-  const phase = Math.floor(done * moonPhases.length);
+  }, [since, ms]);
+  const phase = Math.floor(((now - since) / ms) * moonPhases.length);
   return moonPhases[Math.min(moonPhases.length - 1, Math.max(0, phase))];
 }
 
@@ -265,7 +262,6 @@ function BookFlow({
   const [heardSteps, setHeardSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: the page whose narrator finished, resting before the next one opens. */
   const [resting, setResting] = useState<{ at: number; since: number; ms: number }>();
-  const restMoon = useRestMoon(resting);
   /** Night: times the child asked to hear the page again. */
   const [replay, setReplay] = useState(0);
 
@@ -315,6 +311,7 @@ function BookFlow({
   /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
     setPlace({ at: 'step', step });
+    setResting(undefined);
     if (steps[step]?.kind === 'end') finishBook();
   }
 
@@ -572,8 +569,7 @@ function BookFlow({
   const hearing =
     night && narration !== undefined && next !== undefined && !heardSteps.has(current);
   const restingHere = hearing && resting?.at === current;
-  const moon = restingHere ? restMoon : undefined;
-  const restMs = pageRestMs(hero.pageRest, currentText?.split(/\s+/).filter(Boolean).length ?? 0);
+  const restMs = pageRestMs(hero.pageRest, tokens(currentText ?? '').length);
 
   // What is showing and what comes after it, with `{name}` still in place.
   const soon = shown
@@ -832,7 +828,7 @@ function BookFlow({
           onPress={() => next !== undefined && turnTo(next)}
           style={glow}
         >
-          {hearing ? (moon ?? '🎧') : locked ? '🔒' : '→'}
+          {restingHere ? <RestMoon {...resting} /> : hearing ? '🎧' : locked ? '🔒' : '→'}
         </Button>
       </Inline>
       <WordCard
@@ -927,7 +923,7 @@ function Narrator({
 }) {
   const read = useEffectEvent(onRead);
   const startRest = useEffectEvent(() => {
-    onResting(rest);
+    if (rest > 0) onResting(rest);
     return rest;
   });
   // Before the reading below, so its words come as they should at this time of day.
