@@ -10,6 +10,8 @@ import { GlowHeading } from '@/ui/GlowHeading';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
 
+import swirl from '@/assets/crew/lumiverse-swirl.webp';
+
 import { crewPictures } from './friends';
 import { MyHero } from '@/avatar/MyHero';
 import { galaxyStars, getStoriesRead, swirlSpots, tilt, type GalaxyStar } from './storyGalaxy';
@@ -62,27 +64,34 @@ const gold = '#ffd36b';
 /**
  * The Lumiverse (Vanessa, 12-27): one glass bubble planet per companion story,
  * with the story's picture inside, on a tilted swirl from the outside in toward
- * a glowing middle. Read stories glow gold with a check and light the trail;
+ * a glowing middle. Read stories glow gold with a star badge and light the line;
  * the next story is bigger, ringed, with a play button, and the child's own
  * avatar flies toward it in a clear bubble helmet with that story's friend
  * (Lumi alone for a child who hasn't made one). Stories not painted yet wait
  * dim and locked. Tapping a planet zooms into it and opens the book.
  */
-export function Lumiverse() {
+export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps) {
   const { read } = useSuspense(getStoriesRead);
   const router = useRouter();
   const still = useReducedMotion();
-  const [width, setWidth] = useState(340);
+  const [room, setRoom] = useState({ width: 340, height: 0 });
   const [zoom, setZoom] = useState<number | null>(null);
   const spots = swirlSpots(galaxyStars.length);
-  const height = width * (tilt + 0.12);
+  const width = room.width;
+  // The galaxy's own size: as wide as its parent, or as big as fits when it fills it.
+  const across0 = fill ? Math.min(width, room.height / (tilt + 0.12)) : width;
+  const galaxyHeight = across0 * (tilt + 0.12);
+  const height = fill ? room.height : galaxyHeight;
+  const offsetX = (width - across0) / 2;
+  const offsetY = (height - galaxyHeight) / 2;
   const at = (spot: { x: number; y: number }) => ({
-    left: spot.x * width,
-    top: (spot.y - 0.5) * width + height / 2,
+    left: offsetX + spot.x * across0,
+    top: offsetY + (spot.y - 0.5) * across0 + galaxyHeight / 2,
   });
+  const swirlSize = across0 * 1.05;
   const lit = galaxyStars.filter((star) => read.includes(star.story)).length;
   const next = galaxyStars.findIndex((star) => star.ready && !read.includes(star.story));
-  const unit = Math.min(64, width * 0.12);
+  const unit = Math.min(fill ? 88 : 64, across0 * 0.12);
   const across = (i: number) => Math.round(unit * spots[i]!.size * (i === next ? 1.45 : 1));
   const label = zoom ?? (next >= 0 ? next : null);
 
@@ -99,10 +108,12 @@ export function Lumiverse() {
 
   const focus = zoom === null ? null : at(spots[zoom]!);
   return (
-    <View style={styles.galaxyColumn}>
+    <View style={[styles.galaxyColumn, fill && styles.filling]}>
       <View
-        style={[styles.galaxyWindow, { height }]}
-        onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+        style={[styles.galaxyWindow, fill ? styles.filling : { height }]}
+        onLayout={(e) =>
+          setRoom({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })
+        }
         accessibilityLabel={`The Lumiverse: ${lit} of ${galaxyStars.length} companion stories read`}
       >
         <Animated.View
@@ -115,29 +126,84 @@ export function Lumiverse() {
             },
           ]}
         >
-          <View pointerEvents="none" style={styles.haze} />
-          <View pointerEvents="none" style={styles.armOne} />
-          <View pointerEvents="none" style={styles.armTwo} />
-          <View pointerEvents="none" style={styles.core} />
-          {/* The sparkly path from one story to the next, gold where it's been read. */}
+          {galaxy ? (
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                width: across0 * 0.6,
+                height: galaxyHeight,
+                left: offsetX + across0 * 0.2,
+                top: offsetY,
+              }}
+            >
+              {galaxy}
+            </View>
+          ) : (
+            /* The spiral, tipped back like the planets, slowly turning. */
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                width: swirlSize,
+                height: swirlSize,
+                left: offsetX + across0 / 2 - swirlSize / 2,
+                top: offsetY + galaxyHeight / 2 - swirlSize / 2,
+                transform: [{ scaleY: tilt }],
+              }}
+            >
+              <Animated.View style={[StyleSheet.absoluteFill, !still && swirlMotion.turning]}>
+                <Image
+                  source={swirl}
+                  contentFit="contain"
+                  accessible={false}
+                  style={StyleSheet.absoluteFill}
+                />
+              </Animated.View>
+            </View>
+          )}
+          {/* A thin line of light from one story to the next, with a little star
+              halfway; gold where the story before it has been read. */}
           {spots.slice(1).map((spot, i) => {
             const from = at(spots[i]!);
             const to = at(spot);
             const done = read.includes(galaxyStars[i]!.story);
-            return [0.2, 0.35, 0.5, 0.65, 0.8].map((t) => (
-              <View
-                key={`${i}-${t}`}
-                pointerEvents="none"
-                style={[
-                  styles.trail,
-                  done && styles.trailLit,
-                  {
-                    left: from.left + (to.left - from.left) * t - 2,
-                    top: from.top + (to.top - from.top) * t - 2,
-                  },
-                ]}
-              />
-            ));
+            const length = Math.hypot(to.left - from.left, to.top - from.top);
+            const angle = Math.atan2(to.top - from.top, to.left - from.left);
+            const midX = (from.left + to.left) / 2;
+            const midY = (from.top + to.top) / 2;
+            const twinkle = Math.max(8, unit * 0.22);
+            return (
+              <View key={i} pointerEvents="none" style={StyleSheet.absoluteFill}>
+                <View
+                  style={[
+                    styles.line,
+                    done && styles.lineLit,
+                    {
+                      left: midX - length / 2,
+                      top: midY - 1,
+                      width: length,
+                      transform: [{ rotate: `${angle}rad` }],
+                    },
+                  ]}
+                />
+                <Text
+                  style={[
+                    styles.lineStar,
+                    done && styles.lineStarLit,
+                    {
+                      left: midX - twinkle / 2,
+                      top: midY - twinkle * 0.62,
+                      width: twinkle,
+                      fontSize: twinkle,
+                      lineHeight: twinkle * 1.2,
+                    },
+                  ]}
+                >
+                  ✦
+                </Text>
+              </View>
+            );
           })}
           {galaxyStars
             .map((star, i) => ({ star, i, spot: spots[i]! }))
@@ -200,26 +266,43 @@ export function Lumiverse() {
           </View>
         )}
       </View>
-      <View
-        style={styles.progress}
-        accessibilityLabel={`Story progress: ${lit} of ${galaxyStars.length}`}
-      >
-        <View style={styles.progressWords}>
-          <Text role="caption" style={styles.light}>
-            Story progress
-          </Text>
-          <Text role="caption" style={styles.light}>{`${lit} / ${galaxyStars.length}`}</Text>
+      {!bare && (
+        <View
+          style={styles.progress}
+          accessibilityLabel={`Story progress: ${lit} of ${galaxyStars.length}`}
+        >
+          <View style={styles.progressWords}>
+            <Text role="caption" style={styles.light}>
+              Story progress
+            </Text>
+            <Text role="caption" style={styles.light}>{`${lit} / ${galaxyStars.length}`}</Text>
+          </View>
+          <View style={styles.progressTrack}>
+            <View
+              style={[styles.progressFill, { width: `${(lit / galaxyStars.length) * 100}%` }]}
+            />
+          </View>
         </View>
-        <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: `${(lit / galaxyStars.length) * 100}%` }]} />
-        </View>
-      </View>
-      <Text role="caption" style={[styles.light, styles.center]}>
-        Tap a planet to zoom into its story.
-      </Text>
+      )}
+      {!bare && (
+        <Text role="caption" style={[styles.light, styles.center]}>
+          Tap a planet to zoom into its story.
+        </Text>
+      )}
     </View>
   );
 }
+
+interface LumiverseProps {
+  /** Take both width and height from the parent, with the galaxy centred in it. */
+  readonly fill?: boolean;
+  /** Leave out the progress bar and the tap hint, for a page that shows its own. */
+  readonly bare?: boolean;
+  /** A turning galaxy to show in the middle in place of the painted spiral, given a box 60% as wide. */
+  readonly galaxy?: React.ReactNode;
+}
+
+/** The Lumiverse spiral, painted by scripts/crew/lumiverse-swirl.py. */
 
 /** One story: a glass bubble with the story's picture inside. */
 function Planet({
@@ -273,7 +356,8 @@ function Planet({
           accessible={false}
           style={[
             StyleSheet.absoluteFill,
-            { opacity: done || isNext ? 1 : star.ready ? 0.7 : 0.35 },
+            !(done || isNext) && styles.faded,
+            !star.ready && styles.waiting,
           ]}
         />
         <View pointerEvents="none" style={styles.glass} />
@@ -281,9 +365,13 @@ function Planet({
       {done && (
         <View
           pointerEvents="none"
-          style={[styles.badge, styles.check, { width: badge, height: badge, borderRadius: badge }]}
+          style={[
+            styles.badge,
+            styles.starBadge,
+            { width: badge, height: badge, borderRadius: badge },
+          ]}
         >
-          <Text style={[styles.badgeMark, { fontSize: badge * 0.62 }]}>✓</Text>
+          <Text style={[styles.starMark, { fontSize: badge * 0.66 }]}>★</Text>
         </View>
       )}
       {isNext && (
@@ -433,65 +521,9 @@ const styles = StyleSheet.create({
   },
   words: { flexGrow: 1, flexBasis: 300, maxWidth: 520, gap: 12 },
   galaxyColumn: { flexGrow: 1, flexBasis: 300, maxWidth: 560, gap: 8 },
+  filling: { flex: 1, maxWidth: undefined, alignSelf: 'stretch' },
   galaxyWindow: { width: '100%', overflow: 'hidden', borderRadius: 20 },
-  haze: {
-    position: 'absolute',
-    top: '4%',
-    bottom: '4%',
-    left: '4%',
-    right: '4%',
-    borderRadius: '50%',
-    backgroundColor: 'rgba(130, 100, 255, 0.2)',
-    filter: 'blur(26px)',
-  },
-  // Two soft swirl arms behind the planets.
-  armOne: {
-    position: 'absolute',
-    top: '14%',
-    bottom: '30%',
-    left: '10%',
-    right: '24%',
-    borderRadius: '50%',
-    borderWidth: 10,
-    borderColor: 'rgba(200, 160, 255, 0.16)',
-    borderBottomColor: 'transparent',
-    borderRightColor: 'transparent',
-    filter: 'blur(6px)',
-    transform: [{ rotate: '-20deg' }],
-  },
-  armTwo: {
-    position: 'absolute',
-    top: '28%',
-    bottom: '12%',
-    left: '26%',
-    right: '8%',
-    borderRadius: '50%',
-    borderWidth: 10,
-    borderColor: 'rgba(160, 200, 255, 0.14)',
-    borderTopColor: 'transparent',
-    borderLeftColor: 'transparent',
-    filter: 'blur(6px)',
-    transform: [{ rotate: '-20deg' }],
-  },
-  core: {
-    position: 'absolute',
-    top: '40%',
-    bottom: '40%',
-    left: '40%',
-    right: '40%',
-    borderRadius: '50%',
-    backgroundColor: 'rgba(255, 240, 210, 0.9)',
-    boxShadow: '0 0 40px 18px rgba(255, 220, 170, 0.5), 0 0 90px 40px rgba(170, 130, 255, 0.35)',
-    filter: 'blur(4px)',
-  },
-  trail: {
-    position: 'absolute',
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(235, 240, 255, 0.25)',
-  },
-  trailLit: { backgroundColor: '#ffe9b8', boxShadow: `0 0 6px 1px ${gold}` },
+
   sparkle: {
     position: 'absolute',
     width: 4,
@@ -542,12 +574,28 @@ const styles = StyleSheet.create({
   },
   badge: {
     position: 'absolute',
-    right: '-6%',
-    bottom: '-2%',
+    bottom: '-14%',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  check: { backgroundColor: '#2a1d5c', borderWidth: 2, borderColor: gold },
+  starBadge: {
+    backgroundColor: '#f6b93b',
+    borderWidth: 2,
+    borderColor: '#fff0b8',
+    boxShadow: `0 0 10px 2px rgba(255, 200, 80, 0.8)`,
+  },
+  starMark: { color: '#fff6d8', fontWeight: '800' },
+  // Stories still ahead: grey glass over a faded picture.
+  faded: { opacity: 0.75, filter: 'grayscale(0.75) brightness(0.85)' },
+  waiting: { opacity: 0.4 },
+  line: {
+    position: 'absolute',
+    height: 2,
+    backgroundColor: 'rgba(210, 200, 255, 0.35)',
+  },
+  lineLit: { backgroundColor: '#ffe3a0', boxShadow: `0 0 6px 1px ${gold}` },
+  lineStar: { position: 'absolute', textAlign: 'center', color: 'rgba(230, 225, 255, 0.6)' },
+  lineStarLit: { color: '#fff3cf', textShadowColor: gold, textShadowRadius: 6 },
   play: {
     position: 'absolute',
     alignItems: 'center',
@@ -594,6 +642,18 @@ const styles = StyleSheet.create({
 
 const pictureStyles = StyleSheet.create({
   guide: { position: 'absolute', filter: 'drop-shadow(0 3px 4px rgba(10, 6, 30, 0.5))' },
+});
+
+const swirlMotion = css.create({
+  turning: {
+    animationName: css.keyframes({
+      '0%': { transform: [{ rotate: '0deg' }] },
+      '100%': { transform: [{ rotate: '-360deg' }] },
+    }),
+    animationDuration: '240s',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+  },
 });
 
 const zoomMotion = css.create({
