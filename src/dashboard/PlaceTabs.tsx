@@ -7,6 +7,7 @@ import { Image } from '@/ui/Image';
 import { LightsUp } from '@/ui/LightsUp';
 import { fluid } from '@/ui/wide';
 
+import { pane } from './pane';
 import { dashboard, places } from './places';
 
 /** Everything a child can go to, in one row: at the top on a laptop, at the bottom on a phone. */
@@ -15,7 +16,7 @@ export function PlaceTabs({ wide }: { readonly wide: boolean }) {
     <View
       role="navigation"
       aria-label="Where to go"
-      style={[styles.row, wide ? styles.wideRow : styles.phoneRow]}
+      style={[pane, styles.row, wide ? styles.wideRow : styles.phoneRow]}
     >
       {places.map(({ href, icon, title, short }) => {
         const here = href === dashboard;
@@ -55,10 +56,6 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     padding: 5,
-    borderWidth: 1.5,
-    borderColor: brand.silverEdge,
-    backgroundImage: brand.nightGlass,
-    boxShadow: `0 0 22px ${brand.violetGlow}`,
   },
   wideRow: { borderRadius: 44, gap: 2 },
   phoneRow: { borderRadius: 26, width: '100%', maxWidth: 560, alignSelf: 'center' },

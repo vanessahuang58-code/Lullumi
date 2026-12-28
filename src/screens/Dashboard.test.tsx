@@ -4,6 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { places } from '@/dashboard/places';
+import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Dashboard } from './Dashboard';
@@ -76,6 +77,13 @@ describe('Dashboard', () => {
         .getAttribute('href'),
     ).toContain(second!.story);
     expect(screen.getByText(`1 of ${galaxyStars.length}`)).toBeTruthy();
+  });
+
+  it('puts a dot on Settings when the story maker left a note for a grown-up', async () => {
+    await noteSafety({ kind: 'worry', place: 'idea', said: 'I am scared', words: ['scared'] });
+    mockSession = { user: parent };
+    await open('dashboard');
+    expect(screen.getByRole('link', { name: 'Settings: new notes to read' })).toBeTruthy();
   });
 
   it('sends visitors to the front page', async () => {

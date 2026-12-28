@@ -1,11 +1,11 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useDLE, useSuspense } from '@data-client/react';
+import { useSuspense } from '@data-client/react';
 import { Link, Redirect } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { getAccount } from '@/account/session';
 import { SignUpButton } from '@/account/SignUpButton';
+import { useKnownAccount } from '@/account/useSignedIn';
 import { dashboard } from '@/dashboard/places';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
@@ -37,9 +37,7 @@ const shelfPeek = 12;
  * family that is logged in goes to its dashboard instead.
  */
 export function Home() {
-  // The build can't read a saved login, so the first render doesn't ask.
-  const hydrated = useHydrated();
-  const account = useDLE(getAccount, ...(hydrated ? [] : [null])).data;
+  const account = useKnownAccount();
   return account?.signedIn && account.consented ? <Redirect href={dashboard} /> : <FrontPage />;
 }
 

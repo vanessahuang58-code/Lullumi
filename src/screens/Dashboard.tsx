@@ -8,6 +8,7 @@ import night from '@/assets/brand/sky/night.webp';
 import { MyBubble } from '@/account/MyBubble';
 import { accountsReady, getAccount, type Account } from '@/account/session';
 import { Lumiverse } from '@/crew/CompanionsBox';
+import { pane } from '@/dashboard/pane';
 import { dashboard } from '@/dashboard/places';
 import { PlaceTabs } from '@/dashboard/PlaceTabs';
 import { useNextStory } from '@/dashboard/useNextStory';
@@ -127,7 +128,7 @@ function UpNext() {
   const title = next ? next.title : 'You read them all!';
   const line = next ? 'Up next' : 'Pick a book from the library';
   return (
-    <View style={[styles.pill, styles.upNext, wide && styles.wideUpNext]}>
+    <View style={[pane, styles.pill, styles.upNext, wide && styles.wideUpNext]}>
       <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
       <Link href={next ? { pathname: '/read', params: { book: next.story } } : '/library'} asChild>
         <Pressable accessibilityRole="link" style={styles.upNextWords}>
@@ -150,7 +151,7 @@ function Progress() {
   const wide = useWide();
   const { done, of } = useNextStory();
   return (
-    <View style={[styles.pill, styles.progress, wide && styles.wideProgress]}>
+    <View style={[pane, styles.pill, styles.progress, wide && styles.wideProgress]}>
       <View style={styles.progressWords}>
         <Text style={styles.big}>The Lumiverse</Text>
         <Text style={styles.big}>{`${done} of ${of}`}</Text>
@@ -193,10 +194,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexShrink: 1,
     borderRadius: 40,
-    borderWidth: 1.5,
-    borderColor: brand.silverEdge,
-    backgroundImage: brand.nightGlass,
-    boxShadow: `0 0 22px ${brand.violetGlow}`,
   },
   upNext: {
     flexBasis: 300,
