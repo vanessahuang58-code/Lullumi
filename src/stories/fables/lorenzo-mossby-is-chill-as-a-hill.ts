@@ -19,9 +19,9 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Meet Lorenzo, {name}! He’s a big deer. He never gets mad. He just sings, “Chill as a hill!” That means he’s calm.',
+  'Meet Lorenzo, {name}! He’s a big deer. He never gets mad. He just says, “Chill as a hill!” That means he’s calm.',
   'Lorenzo falls when he’s dancing, and he hurts his foot. The doctor says, “Rest at home.” His home is a field of clover. That’s his food too!',
-  'Eight rabbits come to see him. They sing him a song. Then they eat some of his clover! “Have some!” he sings.',
+  'Eight rabbits come to see him. They sing him a song. Then they eat some of his clover! “Have some!” he says.',
   'Next, a goat comes. She reads him a poem. Then she eats the poem! And she eats his clover too. “Chill as a hill.”',
   'Then two geese come to talk to him. Honk, honk! They eat his clover too. Munch, munch. There’s not much left now!',
   'Nurse Purrkins the cat comes to look at his foot. She eats up all his clover cakes! “Chill as… a hill,” says Lorenzo.',
@@ -31,14 +31,14 @@ const step2: PageTexts = [
   '“Oops!” they say. “You never told us that you minded! We’re sorry.” “I’m not mad,” says Lorenzo. “But I’m so hungry.”',
   'They all run home. Then they come back with carrots for him, and with seeds. They plant them, so his clover will grow again!',
   '“Thank you, Dibs,” says Lorenzo. “You helped me every day.” He hangs her tiny cup on his horns.',
-  'Now his foot is better, and he can dance! Someone wants to hang a kite on him. “No, thanks!” he sings.',
+  'Now his foot is better, and he can dance! Someone wants to hang a kite on him. “No, thanks!” he says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow. Everyone hangs things on his antlers. He just sings, “Chill as a hill.”',
+  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow. Everyone hangs things on his antlers. He just says, “Chill as a hill.”',
   'At the barn dance, Lorenzo twirls, slips in a puddle and twists his ankle. “Rest in your clover patch for a week,” says Doctor Heron.',
-  'Then eight rabbit cousins come to cheer him up. They sing a song and munch a ring of clover. “Help yourselves,” sings Lorenzo.',
+  'Then eight rabbit cousins come to cheer him up. They sing a song and munch a ring of clover. “Help yourselves,” says Lorenzo.',
   'Next, Nanette the goat reads him a poem. Then she eats the poem. Then she eats more clover. “Chill as a hill.”',
   'Then two gossipy geese waddle over. “Honk! Have you heard?” Munch, munch. The clover gets smaller and smaller.',
   'Nurse Purrkins the cat arrives in a white apron. “Say ahh,” she purrs, and gobbles his clover cakes. “Chill as… a hill.”',
@@ -48,58 +48,58 @@ const step3: PageTexts = [
   'Everyone freezes. “Oops,” say the rabbits. “We thought you didn’t mind,” says the goat. “I’m chill,” says Lorenzo. “But I’m hungry.”',
   'The visitors hurry home. They come back with carrots, fresh hay and a bag of clover seeds, and they plant them together.',
   '“Thank you, Dibs,” says Lorenzo. “You brought me something every single day.” He hangs her tiny thimble on his antler, in the best spot.',
-  'A week later, Lorenzo dances again, and everyone brings a dish. Someone tries to hang a kite on him. “No, thanks,” he sings. “Chill as a hill.”',
+  'A week later, Lorenzo dances again, and everyone brings a dish. Someone tries to hang a kite on him. “No, thanks,” he says. “Chill as a hill.”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow. Everyone hangs things on his big antlers: a kite, a bird feeder, somebody’s socks. Lorenzo doesn’t mind. He just sings, “Chill as a hill.”',
+  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow. Everyone hangs things on his big antlers: a kite, a bird feeder, somebody’s socks. Lorenzo doesn’t mind. He just says, “Chill as a hill.”',
   'At the barn dance, Lorenzo does a fancy twirl, slips in a puddle and twists his ankle. Doctor Heron wraps it up. “Rest in your clover patch for a week, and eat lots of clover.”',
-  'The next morning, eight rabbit cousins hop over to cheer him up. They sing him a get-well song, and while they sing, they munch a ring of his clover. “Help yourselves,” sings Lorenzo.',
+  'The next morning, eight rabbit cousins hop over to cheer him up. They sing him a get-well song, and while they sing, they munch a ring of his clover. “Help yourselves,” says Lorenzo.',
   'Next, Nanette the goat reads him a poem she wrote. Then she eats the poem. Then she eats a big patch of clover, for dessert. Lorenzo smiles. “Chill as a hill.”',
   'Then two gossipy geese waddle over. “Honk! Have you heard the news?” They talk all afternoon. Munch, munch, honk, munch. The clover patch gets smaller and smaller.',
   'Then Nurse Purrkins the cat arrives in a crisp white apron. “Say ahh,” she purrs, and while he says ahh, she gobbles up his whole tin of clover cakes. “Chill as… a hill.”',
-  'Soon there is no clover left at all. Not one leaf. Not one flower. Lorenzo’s tummy goes GRRRUMBLE, louder than a tractor. He tries to sing. “Chill as a… hmm.”',
+  'Soon there is no clover left at all. Not one leaf. Not one flower. Lorenzo’s tummy goes GRRRUMBLE, louder than a tractor. He tries to say it. “Chill as a… hmm.”',
   '{name} notices something. Every visitor came with empty paws and left with full cheeks. Only Dibs the tiny mole brought something: a thimble of cool water, every day. “Lorenzo, who brought YOU anything?”',
   'Just then, Nurse Purrkins comes back, licking her whiskers. “And how are we feeling today, dear?” Lorenzo stays very calm. “I’ll feel much better,” he says, “when everyone stops eating my patch.”',
   'Everyone freezes. “Oops,” say the eight rabbits. “We thought you didn’t mind,” says the goat. Lorenzo nods. “I’m chill. But chill doesn’t mean you can take everything. And I’m really hungry.”',
   'The visitors hurry home, and this time they come back with presents: carrots, fresh hay, a poem nobody eats, and a big bag of clover seeds. They plant them together.',
   '“Thank you, Dibs,” says Lorenzo. “You were the real friend. You brought me something every single day, and took nothing.” He hangs her tiny thimble on his antler, in the very best spot.',
-  'A week later, Lorenzo’s ankle is better. At the barn dance, everyone brings a dish to share. Someone tries to hang a kite on him. “No, thanks,” he sings, smiling. “Chill as a hill.”',
+  'A week later, Lorenzo’s ankle is better. At the barn dance, everyone brings a dish to share. Someone tries to hang a kite on him. “No, thanks,” he says, smiling. “Chill as a hill.”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow, under a big ringed planet. Everyone hangs things on his wide antlers: a kite, a bird feeder, somebody’s socks. Lorenzo never minds. He just sings, “Chill as a hill.”',
+  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow, under a big ringed planet. Everyone hangs things on his wide antlers: a kite, a bird feeder, somebody’s socks. Lorenzo never minds. He just says, “Chill as a hill.”',
   'At the barn dance, Lorenzo does a fancy twirl, slips in a puddle and twists his ankle. Doctor Heron wraps it in a stripy bandage. “Rest in your clover patch for one week, and eat lots and lots of clover.”',
-  'The very next morning, eight rabbit cousins hop over to cheer him up. They sing him a get-well song in eight different keys, and while they sing, they munch a ring of his clover. “Help yourselves,” sings Lorenzo.',
+  'The very next morning, eight rabbit cousins hop over to cheer him up. They sing him a get-well song in eight different keys, and while they sing, they munch a ring of his clover. “Help yourselves,” says Lorenzo.',
   'Next, Nanette the goat reads him a long poem she wrote about ankles. Then she eats the poem. Then she eats a big patch of clover, for dessert. Lorenzo just smiles. “Chill as a hill.”',
   'Then two gossipy geese waddle over. “Honk! Have you heard the news? Have you heard the OTHER news?” They talk all afternoon. Munch, munch, honk, munch. The clover patch gets smaller and smaller.',
   'Then Nurse Purrkins the cat arrives in a crisp white apron. “Say ahh,” she purrs, peering into his mouth, and while he says ahh, she gobbles up his whole tin of clover cakes. “Chill as… a hill.”',
-  'Soon there is no clover left at all. Not one leaf. Not one little pink flower. Lorenzo’s tummy goes GRRRUMBLE, louder than a tractor going uphill. He tries to sing. “Chill as a… hmm.”',
+  'Soon there is no clover left at all. Not one leaf. Not one little pink flower. Lorenzo’s tummy goes GRRRUMBLE, louder than a tractor going uphill. He tries to say it. “Chill as a… hmm.”',
   '{name} notices something. Every visitor came with empty paws and left with full cheeks. Only Dibs the tiny mole brought something: a thimble of cool water, every single day. “Lorenzo,” asks {name}, “who brought YOU anything?”',
   'Just then, Nurse Purrkins comes back, licking crumbs off her whiskers. “And how are we feeling today, dear?” Lorenzo stays very, very calm. “I’ll feel much better,” he says, “when everyone stops eating my patch.”',
   'Everyone freezes. “Oops,” say all eight rabbits. “We thought you didn’t mind,” says the goat. Lorenzo nods. “I’m chill. But chill doesn’t mean you can take everything. And I’m really, really hungry.”',
   'The visitors hurry home, and this time they come back with presents: crunchy carrots, fresh sweet hay, a poem that nobody eats, and a big bag of clover seeds. They all plant the seeds together.',
   '“Thank you, Dibs,” says Lorenzo. “You were the real friend all along. You brought me something every single day, and you never took a thing.” He hangs her tiny thimble on his antler, in the very best spot.',
-  'A week later, Lorenzo’s ankle is mended. At the next barn dance, everyone brings a dish to share. Someone tries to hang a kite on his antlers. “No, thanks,” he sings, smiling. “Chill as a hill.”',
+  'A week later, Lorenzo’s ankle is mended. At the next barn dance, everyone brings a dish to share. Someone tries to hang a kite on his antlers. “No, thanks,” he says, smiling. “Chill as a hill.”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow, under a big ringed planet that spins in the sky like a plate. Everyone hangs things on his wide antlers: a kite, a bird feeder, somebody’s socks. Lorenzo never minds. He just sings, “Chill as a hill, la-la-lee.”',
+  'Meet Lorenzo Mossby, {name}, the calmest stag in Clover Hollow, under a big ringed planet that spins in the sky like a plate. Everyone hangs things on his wide antlers: a kite, a bird feeder, somebody’s socks. Lorenzo never minds. He just says, “Chill as a hill, that’s me.”',
   'At the Saturday barn dance, Lorenzo does a fancy twirl, slips in a puddle and twists his ankle. Doctor Heron wraps it in a stripy bandage and peers over her spectacles. “Rest in your clover patch for one whole week, and eat lots and lots of clover.”',
-  'The very next morning, eight rabbit cousins hop over to cheer him up. They sing him a get-well song in eight different keys, all at once, and while they sing, they munch a neat ring of his clover. “Help yourselves,” sings Lorenzo. “Chill as a hill.”',
+  'The very next morning, eight rabbit cousins hop over to cheer him up. They sing him a get-well song in eight different keys, all at once, and while they sing, they munch a neat ring of his clover. “Help yourselves,” says Lorenzo. “Chill as a hill.”',
   'Next, Nanette the goat reads him a long, long poem she wrote about ankles. Then she eats the poem, page by page. Then she eats a big patch of clover, for dessert. Lorenzo just smiles his easy smile. “Chill as a hill.”',
   'Then two gossipy geese waddle over. “Honk! Have you heard the news? Have you heard the OTHER news?” They talk all afternoon, without stopping for breath. Munch, munch, honk, munch. The clover patch gets smaller, and smaller, and smaller.',
   'Then Nurse Purrkins the cat arrives in a crisp white apron, carrying a tiny bag. “Say ahh,” she purrs, peering into his mouth, and while he says ahh, she gobbles up his whole tin of clover cakes, crumbs and all. “Chill as… a hill.”',
-  'Soon there is no clover left at all. Not one leaf. Not one little pink flower. Just bare brown earth. Lorenzo’s tummy goes GRRRUMBLE, louder than a tractor going uphill. He tries to sing. “Chill as a… hmm. Chill as a… rumble.”',
+  'Soon there is no clover left at all. Not one leaf. Not one little pink flower. Just bare brown earth. Lorenzo’s tummy goes GRRRUMBLE, louder than a tractor going uphill. He tries to say it. “Chill as a… hmm. Chill as a… rumble.”',
   '{name} notices something. Every visitor came with empty paws and left with full cheeks. Only Dibs the tiny mole brought something: a thimble of cool water from the stream, every single day, without a word. “Lorenzo,” asks {name}, “who brought YOU anything?”',
   'Just then, Nurse Purrkins comes back, licking crumbs off her whiskers. “And how are we feeling today, dear?” Lorenzo thinks about it. Then he stays very, very calm. “I’ll feel much better,” he says, “when everyone stops eating my patch.”',
   'Everyone freezes. “Oops,” say all eight rabbits at once. “We thought you didn’t mind,” says the goat. Lorenzo nods slowly. “I’m chill. I’m always chill. But chill doesn’t mean you can take everything. And I’m really, really hungry.”',
   'The visitors hurry home, a bit pink in the ears, and this time they come back with presents: crunchy carrots, fresh sweet hay, a poem that nobody eats, and a big bag of clover seeds. They all plant the seeds together, in neat rows.',
   '“Thank you, Dibs,” says Lorenzo. “You were the real friend all along. You brought me something every single day, and you never took a thing.” Dibs turns pink. He hangs her tiny thimble on his antler, in the very best spot, right at the top.',
-  'A week later, Lorenzo’s ankle is mended and the clover is sprouting. At the next barn dance, everyone brings a dish to share. Someone tries to hang a kite on his antlers. “No, thanks,” he sings, smiling his easy smile. “Chill as a hill, la-la-lee.”',
+  'A week later, Lorenzo’s ankle is mended and the clover is sprouting. At the next barn dance, everyone brings a dish to share. Someone tries to hang a kite on his antlers. “No, thanks,” he says, smiling his easy smile. “Chill as a hill, that’s me.”',
 ];
 
 export default {

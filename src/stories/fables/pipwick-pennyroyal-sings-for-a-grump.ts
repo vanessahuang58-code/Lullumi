@@ -56,7 +56,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'In Fernhallow Wood, Pipwick the partridge sings with glee: “I’m the best singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be.”',
+  'In Fernhallow Wood, Pipwick the partridge sings out with glee: “I’m the best singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be.”',
   'In a cave lies a bear who is wide awake. Ottoway grumbles, “For goodness’ sake! Forty-eleven sheep… that’s not right! I can’t sleep a wink tonight!”',
   'He hears Pipwick singing, so loud and so clear. “A singer! Just what I need here!” SWISH goes his net, and, oh yes, Pipwick is caught in a feathery mess.',
   '“Sing me to sleep every night,” says the bear. “Every night?” squeaks Pipwick. “That isn’t fair!” He wriggles with all of his might, but the net holds him tight.',
@@ -156,7 +156,7 @@ export default {
       afterPage: 11,
       ask: 'How should {name} join in the lullaby: hum it or whisper it?',
       options: [
-        { icon: '🎵', label: 'Hum it', line: 'Hmm-hmm-hmm…' },
+        { icon: '🎵', label: 'Hum it', line: 'Hmm… so soft, and so sleepy.' },
         { icon: '🤫', label: 'Whisper it', line: 'Psst-psst-psst…' },
       ],
     },

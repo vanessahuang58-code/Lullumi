@@ -4221,7 +4221,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'Little {name} has a brand-new potty, Nana has a song for it, and Teddy, Duck and Lumi all want a pretend turn. There’s an accident that’s totally okay, and one very big, very proud parade.',
+      'Little {name} has a brand-new potty, Nana has a rhyme for it, and Teddy, Duck and Lumi all want a pretend turn. There’s an accident that’s totally okay, and one very big, very proud parade.',
     pages: 12,
     load: () => import('./starter/potty-party-parade'),
   },
@@ -5590,7 +5590,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'A huge bull who is scared of thunder shelters in the tidiest cave on the hill, and its goat would like him OUT, please, poke, poke. Bramley has a little song for big feelings. It turns out somebody else needs it too.',
+      'A huge bull who is scared of thunder shelters in the tidiest cave on the hill, and its goat would like him OUT, please, poke, poke. Bramley has a little rhyme for big feelings. It turns out somebody else needs it too.',
     pages: 15,
     load: () => import('./fables/bramley-meadowbulk-waits-out-the-weather'),
   },
@@ -5850,7 +5850,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Old Grumbleby Fluster piles forty teapots on Dahlia the donkey and never says thank you. So when the drums come over the hill and he begs her to run, Dahlia has just one answer. Sing it with {name}: Hee-haw, NO!',
+      'Old Grumbleby Fluster piles forty teapots on Dahlia the donkey and never says thank you. So when the drums come over the hill and he begs her to run, Dahlia has just one answer. Say it with {name}: Hee-haw, NO!',
     pages: 13,
     load: () => import('./fables/dahlia-trotalong-will-not-budge'),
   },
@@ -6410,7 +6410,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Fusswell Prickleby judges Making Day with his nose stuck to a magnifying glass, and everything has something wrong with it. PRICKLE! Until he tries making something himself, and {name} teaches him the ouchy-words song.',
+      'Fusswell Prickleby judges Making Day with his nose stuck to a magnifying glass, and everything has something wrong with it. PRICKLE! Until he tries making something himself, and {name} teaches him the ouchy-words rhyme.',
     pages: 13,
     load: () => import('./fables/fusswell-prickleby-finds-something-wrong'),
   },
@@ -8350,7 +8350,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Ravelston the hawk catches tiny Trilla in a game of Catch and Keep, but his tail twitches whenever something bigger strolls by. Luckily {name} knows a song for that.',
+      'Ravelston the hawk catches tiny Trilla in a game of Catch and Keep, but his tail twitches whenever something bigger strolls by. Luckily {name} knows a rhyme for that.',
     pages: 17,
     load: () => import('./fables/ravelston-talonby-wants-the-bigger-one'),
   },
@@ -8610,7 +8610,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesCareful',
     blurb:
-      'Farmer Gordy never waits, so he ate the winter larder in a week. Now he’s snowed in and swapping the hens for pie, the goats for cake and the oxen for trifle. His dogs have a wobbly feeling about who’s next, and {name} reminds them of the last line of their song.',
+      'Farmer Gordy never waits, so he ate the winter larder in a week. Now he’s snowed in and swapping the hens for pie, the goats for cake and the oxen for trifle. His dogs have a wobbly feeling about who’s next, and {name} reminds them of the last line of their rhyme.',
     pages: 13,
     load: () => import('./fables/skerry-and-spud-have-a-wobbly-feeling'),
   },

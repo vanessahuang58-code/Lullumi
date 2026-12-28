@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sits by a pond. The frogs are so happy. They sing, “Hop, hop, splash!” Can you hop too?',
+  '{name} sits by a pond. The frogs are so happy. They croak, “Hop, hop, splash!” Can you hop too?',
   'Sir Gulpwell is a frog with a paper crown. “We need a king to tell us what to do!” Clap, clap! Stomp, stomp! “We want a KING!”',
   'Nimbella is a cloud who takes care of the pond. “Are you sure?” she asks. “YES!” So she drops a big log in the water. SPLOOSH!',
   'The log is the king! It doesn’t do anything. It just floats. The frogs can sleep on it. “This king is boring!” says Gulpwell.',
@@ -42,7 +42,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond sing, “Hop, hop, splash!” {name} hops along on the bank. Hop with them!',
+  'Under three moons, the frogs of Plopwater Pond croak, “Hop, hop, splash!” {name} hops along on the bank. Hop with them!',
   'Sir Gulpwell wears a paper crown that slips over his eyes. “Every pond needs a king!” Clap, clap! Stomp, stomp! “We want a KING!”',
   'Nimbella the Weather Keeper, a big cloud in yellow boots, sighs a little drizzle. “Are you sure?” “YES!” Down falls a log. SPLOOSH!',
   'The log has moss and a mushroom like a tiny hat. It does nothing at all. The frogs sunbathe on it. “Boring!” says Gulpwell.',
@@ -62,7 +62,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond are singing, “Hop, hop, splash!” {name} hops along on the muddy bank. Everybody hop! Hop, hop, splash! What a happy pond.',
+  'Under three moons, the frogs of Plopwater Pond are croaking, “Hop, hop, splash!” {name} hops along on the muddy bank. Everybody hop! Hop, hop, splash! What a happy pond.',
   'But Sir Gulpwell Puddlesby, who wears a paper crown that keeps slipping over his eyes, is grumbling. “Every pond needs a king!” Clap, clap! Stomp, stomp! “We want a KING!” Clap and stomp with them!',
   'Up above floats Nimbella the Weather Keeper, a big kind cloud in yellow rain boots, knitting a rainbow. She sighs a little drizzle. “Are you sure?” “YES!” So down falls a king: a log. SPLOOSH!',
   'The log has soft green moss and a mushroom like a tiny hat. It does nothing at all. The frogs sunbathe on it, nap on it and dive off it. “Boring!” says Gulpwell.',
@@ -82,7 +82,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond are singing, “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green plates. Everybody hop! Hop, hop, splash! What a happy pond.',
+  'Under three moons, the frogs of Plopwater Pond are croaking, “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green plates. Everybody hop! Hop, hop, splash! What a happy pond.',
   'But Sir Gulpwell Puddlesby, who made his own paper crown and it keeps slipping over his eyes, is grumbling. “Every proper pond has a king!” Clap, clap! Stomp, stomp! “We want a KING!” Clap and stomp along!',
   'High above floats Nimbella the Weather Keeper, a big kind cloud in yellow rain boots, knitting a rainbow. She sighs a little drizzle. “Are you quite sure?” “YES!” So down falls a king: a great big log. SPLOOSH!',
   'The log has soft green moss and a mushroom on top like a tiny hat. It does nothing at all. The frogs sunbathe on it, nap on it and dive off it. “A king who does nothing? Boring!” says Gulpwell.',
