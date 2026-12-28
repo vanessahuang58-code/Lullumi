@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ludovica the kangaroo is the referee today. {name} holds the flag.',
-  'A wobbly sack race! Prickle, prickle! TWEET! Ludovica writes a note.',
-  '“My muffin is gone!” cries Fosdyke the rabbit. “Careless!” says Ludovica.',
-  'Fluffbun’s pies are fast. Mrs Truffleberry’s pies are slow. They argue!',
-  'Prickle, prickle! Two notes! Swish goes the big tail. A pie flies.',
-  'TWEET! Ludovica spins. Her tail knocks the lemonade over. SPLOSH!',
-  '“Who did that?” says Ludovica. Everyone looks at her.',
-  '{name} sees crumbs. “Ludovica, what is in your back basket?”',
-  'Ludovica spins to look. The basket spins too! Round and round!',
-  'Out come the muffin, the pie, the ball and the bunting!',
-  'Ludovica reads her notes. “Oh. They are all about me.”',
-  'TWEET! “Foul on me! Sorry, everyone!” The bakers bake together.',
-  'Now the tail has a bell. Jingle! Picnic time with {name}!',
+  'It’s play day on the moon. Ludovica the kangaroo makes sure that everyone follows the rules. {name} holds the flag.',
+  'She has a big basket on her back. A rabbit steps over the line. TWEET! She blows her whistle, and she writes it down.',
+  'She turns, and her big tail swings. It hits Fosdyke the rabbit’s muffin right into her basket! “My muffin is gone!” he says. “Be careful!” she says.',
+  'Fluffbun the dog makes fast pies. Mrs Truffleberry the pig makes slow pies. “I’m first!” “Yours aren’t cooked!”',
+  'TWEET! Ludovica writes that down too. Swish goes her tail! A pie flies into her basket. She doesn’t see it.',
+  'TWEET! She turns to point at someone. Her tail hits the lemonade table. SPLOSH! It all spills!',
+  '“Who did that?” she shouts. They all look at her. “Don’t look at me!” she says. “I do everything right!”',
+  '{name} sees some crumbs behind Ludovica. “What’s in the basket on your back?”',
+  'She turns around to look. But the basket is on her back, so it turns too! Around and around she goes!',
+  'Now the basket is off. Out come a muffin, a pie and a ball! “Oh no,” says Ludovica. “My tail did that!”',
+  'She reads her notes. “Not careful. Messy. Not looking.” Oh! “It’s all about me!” she says.',
+  'TWEET! She blows the whistle at herself. “I’m sorry, everyone!” Now the two bakers bake pies together.',
+  'Now her tail has a bell on it. Jingle! So she knows when it moves. They all have a picnic with {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

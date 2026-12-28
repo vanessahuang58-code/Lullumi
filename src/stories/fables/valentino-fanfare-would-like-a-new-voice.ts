@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello, {name}. I’m Valentino. Look at my tail. Say “Ooooh!”',
-  'In my echo grotto, I sing so grandly. AAAH-ah-ah-ah!',
-  'Outside I sing… MAY-AWWW! Don’t cover your ears!',
-  'Mimsy the nightingale sings so sweetly. I swoon. Not fair!',
-  'Warblinda the moose keeps everyone’s gifts. Tell Warblinda, {name}!',
-  'We can swap for one day. Say it loud: “Fizzle-feather, wobble-song!”',
-  'POP! I have Mimsy’s voice. Mimsy has my tail!',
-  'I sing beautifully. Nobody looks. They all stare at Mimsy.',
-  'Mimsy’s new tail is stuck in the hedge. She’s so sad.',
-  'Say it backwards, {name}! “Song-wobble, feather-fizzle!” POP!',
-  'I spread my tail like a curtain. Mimsy sings behind it.',
-  'Everybody cheers! I bow. Mimsy peeks out and smiles.',
-  'My tail is my gift. I’m happy. Mostly. AAAH-ah-ah!',
+  'Hello, {name}! I’m Valentino. I’m a peacock. I have the biggest, prettiest tail! Look at it, and say “Ooooh!”',
+  'I love to sing too. I sing in my cave. It makes my voice sound so nice! AAAH-ah-ah-ah!',
+  'Then I sing outside. MAY-AWWW! Oh no! It sounds so bad out here. Don’t cover your ears!',
+  'Mimsy is a tiny brown bird. She sings so well! I want to sing like that too. It’s not fair!',
+  'Warblinda is a moose who does magic. She gave us all our gifts. “Your gift is your tail,” says Warblinda. But I want to swap!',
+  'We can swap for one day! Mimsy gets my tail, and I get her voice. Say the magic words, {name}! “Fizzle-feather, wobble-song!”',
+  'POP! Now I have her voice, and her little brown tail. And Mimsy has my big tail!',
+  'I sing so well! But they all look at Mimsy’s big tail.',
+  'Mimsy is shy. She doesn’t like it when they look at her. And now the tail is stuck in a hedge!',
+  'We have to swap back! Say it backwards, {name}! “Song-wobble, feather-fizzle!” POP! Now I’m me again. Phew!',
+  '{name} has an idea. I hold up my tail, and Mimsy hides behind it. Now she can sing!',
+  'Everyone cheers for us! I bow. Mimsy looks out from behind my tail, and she smiles.',
+  'My gift is my tail. Mimsy’s gift is her voice. That’s fine with me! Well, almost. AAAH-ah-ah!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

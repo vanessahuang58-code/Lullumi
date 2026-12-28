@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sir Algernon is very polite. He bows to everyone, even cabbages.',
-  'His curly wig slips. Pink cheeks! “Have a little… HIDE!”',
-  'Wig on backwards! {name} thinks Granny’s song ends differently.',
-  'On the narrow bridge: “After you!” “No, after YOU!”',
-  'Both knights bow at once. BONK! Their heads bump.',
-  'KER-SPLASH! Into the brook! The curly wig flies away.',
-  'Everyone stares at his shiny head. Pink cheeks! Hot ears!',
-  '{name} asks, “What does Granny’s song REALLY say at the end?”',
-  '“Have a little LAUGH, why not!” Ho ho ho! Everyone laughs too.',
-  'Dame Honoria laughs. “Next time, I’ll step back first!”',
-  'The wig lands on a sheep. She wins Finest Curls!',
-  'Sir Algernon bows low. Nothing falls off! Laugh, why not!',
+  'Sir Algernon is a knight. He has no fur on his head, so he wears a big, curly wig. That’s pretend hair! He bows to everyone.',
+  'He bows to the baker, and his wig slips down! His face goes pink. He sings his granny’s song. “Have a little… HIDE!” So he hides in a barrel.',
+  'He bows again. Now his wig is on backwards! So he hides again. “I don’t think that’s how the song ends,” says {name}.',
+  'He comes to a tiny bridge. Dame Honoria the goat is on it too. She’s a knight. “You go first!” “No, YOU go first!” So nobody goes!',
+  'Then they both step up, and they both bow at the same time. BONK! They bump heads!',
+  'KER-SPLASH! They both fall in the water. It’s not deep. The wind blows his wig away!',
+  'Now everyone can see his head. It’s so shiny! His face is pink, and his ears are hot. He wants to hide.',
+  '“Wait!” says {name}. “How does Granny’s song REALLY end?” Sir Algernon thinks and thinks.',
+  '“Now I know! It’s ‘Have a little LAUGH, why not!’” So he laughs. He doesn’t have to hide. Now everyone laughs with him.',
+  'Dame Honoria laughs too. “Next time, you can go first!” she says. “No, YOU can go first!” he says. Ha!',
+  'Where did the wig go? It landed on a sheep! She wins a prize for the best curls. “You can keep it,” says Sir Algernon.',
+  'Sir Algernon bows to {name}, very low. Nothing falls off! And if he feels silly, he sings, “Have a little laugh, why not!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

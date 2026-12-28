@@ -34,7 +34,7 @@ const step2: PageTexts = [
   'They buzz all around his ears. It tickles! Ottokar runs. He trips on the belt of his robe.',
   'SPLOSH! He falls into the puddle with the moon in it. Now he’s all wet.',
   '“It was just one little bump,” says Ottokar. “But I got mad, and I made it so much worse.”',
-  '{name} holds up the light. “Look at the little bee! Her eyes are shut. Zumi was flying in her sleep!”',
+  '{name} holds up the light. “Look at the little bee! Her name is Zumi, and her eyes are shut. She was flying in her sleep!”',
   '“I’m sorry, bees,” says Ottokar softly. “I’m sorry, Zumi.” Now the buzzing gets quiet.',
   'Zumi lands on his nose again. This time, he isn’t mad. “Goodnight, Zumi,” he whispers.',
   'Hmmm. The bees hum him a soft song. It’s so nice! Nobody ever sang to him at bedtime before.',

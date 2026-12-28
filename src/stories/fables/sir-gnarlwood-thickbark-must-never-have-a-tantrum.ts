@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is everything about oaks, {name}. Meet Sir Gnarlwood Thickbark.',
-  'Rule one: oaks love standing still. Very, very still.',
-  'Rule two: oaks love counting acorns. Four thousand and twelve!',
-  'Rule three: an oak must NEVER have a tantrum.',
-  'Two beavers need one old branch to make a bridge.',
-  '“NO!” says Sir Gnarlwood. “That branch is mine!”',
-  'The beavers chomp. CLONK! The bark is too hard.',
-  'Sir Gnarlwood has a tantrum. He flings twigs everywhere!',
-  '{name} spots a crack in the branch. The twigs fit!',
-  'Tap, tap, tap. CREAK! The old branch drops across the river.',
-  '“My own twigs did it!” groans Sir Gnarlwood.',
-  'But now he can see the whole village. Everyone waves.',
-  'New rule: oaks may have visitors. On Tuesdays. Maybe.',
+  'Hi, {name}! This is Sir Gnarlwood. He’s an oak, a big old tree. He’s very grumpy. Here are the rules about oaks.',
+  'Rule one: oaks love to stand still. He’s been standing here for three hundred years! He likes it.',
+  'Rule two: oaks love acorns. He has four thousand and twelve of them! He counts them every day.',
+  'Rule three is the BIG one. An oak must NEVER have a tantrum! If he gets too mad, he throws his twigs.',
+  'Here come two beavers. The river washed their bridge away. They need one old branch to make a new one.',
+  '“Please, may we have that branch?” they ask. There aren’t even any leaves on it. “NO!” he says. “It’s MINE!”',
+  'The beavers try to bite it off. CLONK! It’s too hard for their teeth. “Ha!” says Sir Gnarlwood.',
+  'Now he’s so mad that he has a tantrum! He shakes and shakes. Twigs fly all over!',
+  '{name} picks up a twig. There’s a crack in the old branch. “Look! The twigs fit in the crack!”',
+  'They tap the twigs in. Tap, tap, tap! The crack gets bigger. CREAK! The branch falls across the river. Now it’s a bridge!',
+  '“Those were MY twigs!” says Sir Gnarlwood. “I threw them, so I did this to myself!” That’s why oaks must never have a tantrum.',
+  'But look! The branch was in his way. Now he can see the whole town! Everyone waves to him. He likes that.',
+  'So he makes a new rule. People can see him on Tuesdays. And {name} can come any day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

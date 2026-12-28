@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rodney the meerkat has lots of badges. Jangle! {name} carries Rodney’s map.',
-  '“I’ll find a lion! Well, its footprints.” Footprint, who made you?',
-  'Quack! A duck made me! “Pah! I’m not scared of lions!”',
-  'Snuffle! A hedgehog made me! “I’d tickle a lion’s chin!”',
-  'Slap! A beaver made me! Ermintrude the beaver is chewing logs.',
-  '“Seen lion footprints?” “Better. I’ll show you the lion himself.”',
-  'Rattle, rattle, go the badges. “No! Just footprints, please!”',
-  '{name} looks behind them. Big footprints! Footprint, who made you?',
-  'A lion made me! Mewford the lion says, “Hello?” in a tiny voice.',
-  'Rodney shakes. {name} asks, “What would a brave explorer do?”',
-  'Rodney takes off his badges. Quiet. “H-hello,” he says.',
-  'His new badge says: Said Hello Anyway. A lion and a friend!',
+  'Rodney is a meerkat, a small furry animal. He says he’s so brave! He made lots of badges for himself. {name} has the map.',
+  '“I’m going to find a lion!” he says. “Well, just its footprints.” Here’s one! Footprint, who made you?',
+  'Quack! It was a duck! “I’m not scared of lions,” says Rodney. “I’d roar at one!”',
+  'Here’s one more. Footprint, who made you? Snuffle! It was a hedgehog! “I’d tickle a lion!” says Rodney.',
+  'Here’s a big, flat one. Who made you? Slap! It was a beaver! Her name is Ermintrude.',
+  '“Did you see any lion footprints?” asks Rodney. “Even better!” she says. “I can show you the lion!”',
+  'Now Rodney shakes, and his badges go rattle, rattle! “No, no! I just want footprints!”',
+  '{name} looks back. There are big footprints behind them! Footprint, who made you?',
+  'It was a LION! His name is Mewford. He’s big, but he’s shy. “Hello?” he says in a tiny voice.',
+  'Rodney hides. “What would a brave explorer do?” asks {name}. Rodney thinks about it.',
+  'He takes off all his badges. He’s still scared. But he walks up to the lion. “H-hello,” he says.',
+  'That was brave! So he gets one real badge. It says: HE SAID HELLO. And now he has a new friend!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
