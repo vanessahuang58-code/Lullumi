@@ -11,10 +11,18 @@ Look down, {name}.`,
 and Lottie is smiling, she’s smiling indeed!
 “And why does she always?” Her mouth’s made that way.
 It curves at the ends, so she smiles every day.`,
+  `“Is she a fish?” No, a fish hasn’t feet,
+and Lottie has four of them, tiny and neat,
+a tail that is long, and skin soft as can be.
+She’s called salamander. She’s lovely to see.`,
   `Her friends are a frog, and his name’s Beto. He
 tells jokes when he’s nervous. (He’s nervous of me.)
 And Florence the snail is her other best mate.
 And Florence is always, but always, too late.`,
+  `It’s lunchtime. She waits there, as still as a stone,
+down deep in the weed, on the bottom, alone.
+Then, open! So fast that the water goes in,
+and in goes a worm. And then GULP! And a grin.`,
   `Bump! goes a boat pole. It pushes away
 the log where she hides at the end of each day.
 It floats down the water. It’s going. It’s gone.
@@ -43,16 +51,36 @@ I’m smiling AND sad.” So she tried it, that way.
 It’s better to say it. It helped, just to say.`,
   `She told all her friends. Beto started a joke,
 and stopped it. “Oh, Lottie. I’m sorry,” he croaked.
-“We’ll help you.” And Lottie went up for some air.
-(She’s got lungs as well as those gills. She’s a pair!)`,
-  `They found a new place, where the flower roots hang,
-all tangled and cozy, for all of the gang.
-“I’m smiling AND happy.” And in, through the gate,
-comes Florence. “What’s happened?” (I told you. She’s late.)`,
-  `One petal comes down from the boat, turning round,
-and lands like a roof, with a very small sound.
-“And why do you always look little?” I say.
-“Ask me tomorrow,” says Lottie. “Okay?”
+“We none of us noticed. But now that we do,
+we’ll look for a log with you. One that is new.”`,
+  `But first, up she swims, for a gulp of the air.
+Her gills can take air from the water down there,
+and lungs are for air from the top of the pool.
+So Lottie has both of them. Isn’t that cool?`,
+  `So then they all search. Beto finds, on the ground,
+a flowerpot, old, and it’s empty, and round.
+She backs herself in. But her tail’s sticking out.
+“Too small,” Lottie says, and she wriggles about.`,
+  `You point to the lily pads. “How about those?”
+But sunshine comes through them, right down to her nose.
+She hasn’t got eyelids to shut, so the light
+is no good for Lottie. She likes it like night.`,
+  `They looked, and they looked. And then, just up ahead,
+the roots hang right down from a big garden bed,
+all tangled, and cozy, and shady, and dim.
+There’s room there for Lottie to hide, and to swim.`,
+  `“Who made it, this garden?” Some farmers, who came
+so long, long ago that we don’t know a name.
+They piled mud and plants, till an island stood high,
+and food grows there still, under Mexico’s sky.`,
+  `Not many wild ones are left here today.
+The water got dirty. But now, so they’ll stay,
+the farmers and scientists make them clean spots.
+You scoop out a bottle. And that helps them lots.`,
+  `“I’m smiling AND happy,” says Lottie, and curls
+down into the roots, with her gills in their swirls.
+Then in, through the roots, as if they were a gate,
+comes Florence. “What’s happened?” (I told you. She’s late.)
 
 Adiós, {name}!`,
 ] satisfies PageTexts;

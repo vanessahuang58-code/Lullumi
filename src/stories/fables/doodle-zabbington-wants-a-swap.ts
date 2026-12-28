@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Doodle the donkey works for Granny Kettlecress. Up at dawn!',
-  '“Too early! Too wormy! Only three carrots!” Doodle grumbles.',
-  'BOING! The Swapperoo hops up. “Swappity-swoo! A new job!”',
-  'Now Doodle carries clinkety-clonkety tiles for Mr Clonkworth.',
-  '“Too heavy! Too dusty! One dry biscuit!” Swap again!',
-  '“Swappity-swoo!” The Swapperoo sends Doodle to Madame Pongeline.',
-  'She makes perfume. PSSHT! Phew-wee! It smells like old socks!',
-  '“Too whiffy! I miss Granny!” sniffs Doodle. Even the flies agree.',
-  '“No take-backs,” says the Swapperoo. {name} says, “Let’s peek!”',
-  'In Granny’s garden is a giant carrot. “For Doodle.”',
-  'Granny was growing it all along! “Doodle! I missed you!”',
-  '{name} and Doodle pull. Heave-ho! POP! Carrot for everyone!',
-  'Doodle counts good things. Too many for four hooves!',
+  'Doodle the donkey works on a farm on a hill. “Get up!” Granny calls to him. He yawns and sits still.',
+  '“It’s too early!” he grumbles. “It’s too far! It’s too wet! And three little carrots is all that I get!”',
+  'BOING! Here’s the Swapperoo! “Swappity-swoo! I can swap you your job for a job that is new!”',
+  'Now Doodle has tiles on his back, and they clonk! He takes them upstairs for a bear. Clonk, clonk, clonk!',
+  '“Too heavy!” he grumbles. “Too dusty for me! And one little biscuit is all that I see!”',
+  '“Swappity-swoo!” says the Swapperoo. “Hop! I’ll send you to work in a nice perfume shop!”',
+  'A skunk makes the perfume. PSSHT! Oh no, pew! It smells like old socks, and it smells like old stew!',
+  '“Too stinky!” says Doodle. He starts to feel sad. “I want to see Granny! Her farm wasn’t bad!”',
+  '“You can’t swap it back!” says the Swapperoo. “No!” “Let’s see if she wants him,” says {name}. “Let’s go!”',
+  'They look in her garden. And what do they see? A carrot that’s nearly as big as a tree!',
+  'It says, “This is for Doodle.” She grew it for him! “I missed you!” says Granny. And Doodle runs in!',
+  'They all pull the carrot. They pull, pull, and… POP! They fall in the cabbages, plippity-plop!',
+  '“I’ve got lots of good things!” says Doodle. “Let’s see! There’s Granny! And carrots! And {name}! And me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -44,7 +44,7 @@ const step3: PageTexts = [
   '“Swappity-swoppity, flippity-flop!” sings the Swapperoo, waving a ticket. “To Madame Pongeline’s Perfume Shop!”',
   'Madame Pongeline the skunk makes Eau de Old Sock and Whiffle-Pong Number Nine. PSSHT! Phew-wee! What a stinkety pong!',
   '“Too whiffy! Too stinkety! Even the flies hold their noses!” Doodle sniffles. “I miss Granny. And her carrots. And her roses.”',
-  '“No take-backs!” says the Swapperoo. But {name} has an idea. “What if Granny wants Doodle back? Let’s peek over here!”',
+  '“No take-backs!” says the Swapperoo. But {name} has an idea. “What if Granny wants Doodle back? Let’s tiptoe up and have a peek over here!”',
   'Over the wall, in the cabbagey bed, grows a carrot as big as a sofa! Its tag says, “For Doodle. Happy birthday.”',
   '“Doodle!” cries Granny. “I missed you so!” And the Swapperoo beams, “Swap-backs are fine, if they want you. Off you go!”',
   'Heave-ho, heave-ho… POP! Out flies the carrot, and Doodle and {name} tumble into the cabbages. Carrot for everyone!',

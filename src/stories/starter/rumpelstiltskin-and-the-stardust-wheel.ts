@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The miller tells the king a big fib. “My daughter Marigold can spin straw into gold!” She can’t!',
-  'The greedy king locks Marigold in a room full of straw. {name} and Lumi climb in to keep her company.',
-  'POP! A little man in a pointy hat appears. He takes her necklace and spins the straw into gold!',
-  'The king wants more! A bigger room. The little man takes her ring and spins again.',
-  'The king wants even more! Marigold has nothing left. “Then guess my name in three days,” says the little man, “or come to my mountain forever!”',
-  'Day one. “Is your name Bob? Fred? Sparkle?” “No, no, NO!” he laughs.',
-  'Day two. “Is it Muffinpants? Twinkletoes?” “NO!” He laughs and laughs.',
-  'That night, {name} and Lumi follow his footprints. He dances by a fire and sings his name!',
-  'Day three. Marigold smiles. “Is your name… Rumpelstiltskin?”',
-  'The little man stomps so hard, his hat falls off. Then he sits down and sniffles. “I’m lonely.”',
-  '“Stay and be our friend,” says Marigold. The king shares his gold with the whole town.',
-  'Now Rumpelstiltskin teaches spinning. And everyone knows his name. Hooray!',
+  'A man tells the king something that isn’t true. “My daughter Marigold can turn straw into gold!” But she can’t! Marigold is {name} and Lumi’s friend.',
+  'The king wants lots of gold. He locks Marigold in a room full of straw. {name} and Lumi climb in the window to be with her.',
+  'POP! A little man in a pointy hat is there! “Give me your necklace, and I’ll help,” he says. He spins the straw on a magic wheel. Now it’s gold!',
+  'But the king wants more! He gives Marigold even more straw. The little man comes back. This time she gives him her ring, and he makes more gold.',
+  'The king still wants more! But Marigold has nothing left to give. “Then guess my name in three days,” says the little man. “If you can’t, you have to come and live on my mountain forever!”',
+  'On day one, she guesses. “Is your name Bob? Fred? Sparkle?” “No, no, NO!” he laughs.',
+  'On day two, she guesses funny names. “Is it Muffinpants? Twinkletoes?” “NO!” He laughs and laughs.',
+  'That night, {name} and Lumi follow his footprints into the woods. He is dancing by a fire. He sings, “Nobody knows my name is Rumpelstiltskin!” Now they know!',
+  'They tell Marigold. On day three, she smiles. “Is your name… Rumpelstiltskin?”',
+  'She’s right! The little man stomps so hard that his hat falls off. Then he sits down and cries. “I’m lonely,” he says. “Nobody ever asked my name before.”',
+  '“Stay and be our friend,” says Marigold. And the king isn’t greedy now. He shares his gold with the whole town.',
+  'Now Rumpelstiltskin has a school where he teaches spinning. Everyone knows his name, and he has lots of friends!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   'POP! A little man in a pointy hat appears. “What will you give me if I spin it for you?” Marigold gives him her necklace. Whirr, whirr, whirr! By morning, the straw is gold!',
   'But the king wants more. He puts Marigold in a bigger room with more straw. The little man comes back, and she gives him her ring. Whirr, whirr! Gold again!',
   'The king wants even more! Marigold has nothing left to give. “Then guess my name in three days,” says the little man, “or you must come to my mountain and spin for me forever!”',
-  'On the first day, Marigold guesses. “Is your name Bob? Fred? Sparkle?” “No, no, NO!” he laughs, and pops away.',
+  'On the first day, Marigold guesses and guesses. “Is your name Bob? Fred? Sparkle?” “No, no, NO!” he laughs, and he pops away again.',
   'On the second day, she tries funny names. “Is it Twinkletoes? Muffinpants? Spindlewhiskers?” “NO!” he giggles. “You’ll never guess!”',
   'That night, {name} and Lumi follow his glittery footprints into the woods. He is dancing around a little fire, singing, “Nobody knows that Rumpelstiltskin is me!”',
   'On the third day, the little man rubs his hands. “Well? What is my name?” Marigold smiles. “Is your name… Rumpelstiltskin?”',

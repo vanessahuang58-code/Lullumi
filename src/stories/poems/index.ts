@@ -402,7 +402,6 @@ export const poems: Readonly<Record<string, () => Promise<{ readonly default: Pa
   'why-do-we-sleep': () => import('./why-do-we-sleep'),
   'why-is-the-sky-blue-ask-the-bots': () => import('./why-is-the-sky-blue-ask-the-bots'),
   'why-why-wren': () => import('./why-why-wren'),
-  'wiggle-your-wings-little-moth': () => import('./wiggle-your-wings-little-moth'),
   'wind-who-collected-whistles': () => import('./wind-who-collected-whistles'),
   'wise-good-luck-dumpling': () => import('./wise-good-luck-dumpling'),
   'wizards-runaway-hat': () => import('./wizards-runaway-hat'),

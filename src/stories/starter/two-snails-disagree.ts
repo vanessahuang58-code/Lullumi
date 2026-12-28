@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Over the rock is fastest,” said Pim. “Around it,” said Poppet.',
-  '“Let’s race to the strawberry!” “{name} can be the judge.”',
-  '“Ready… steady… go.” Pim went up. Poppet went round. Slowly.',
-  'One hour later. “Is it next week yet?” “No,” said {name}.',
-  '“Hello, beetle. Hello, daisy,” said Poppet, stopping to chat.',
-  'Pim’s backpack was heavy, so Pim ate the spare raisin.',
-  '“Poppet! How is around?” “Round! How is over?” “Up!”',
-  'Pim saw the whole garden. Poppet saw a ladybird’s seven spots.',
-  'Pim slid down the rock. Poppet’s daisy pointed the way.',
-  'They climbed the strawberry and met at the top. Same time!',
-  '“It’s a tie!” said {name}. “The strawberry is the best part.”',
-  '“How shall we go home?” “Over.” “Around.” Oh, snails.',
+  'Pim and Poppet are snails. They see a big red strawberry. But there’s a rock in the way. “Let’s go over it,” said Pim. “No, let’s go around it,” said Poppet.',
+  'Which way is faster? “Let’s race!” they said. “{name} can tell us who wins.”',
+  '“Ready… steady… go.” Pim went over the rock. Poppet went around the rock. Snails are very, very slow.',
+  'An hour went by. “Is it next week yet?” asked Pim. “No,” said {name}.',
+  'Poppet stopped to talk. “Hello, beetle. Hello, daisy.” Poppet likes to say hello.',
+  'Pim had a tiny bag of snacks. It was too heavy. So Pim ate a raisin, and then it wasn’t so heavy!',
+  '“Poppet!” called Pim. “How is it going around?” “It’s good!” called Poppet. “How is it going over?” “It’s good, too!”',
+  'Pim got to the top of the rock and saw the whole garden. Down below, Poppet saw a tiny bug with seven spots.',
+  'Pim slid down the rock. Poppet’s friend, the daisy, showed Poppet the way.',
+  'Pim climbed up one side of the strawberry. Poppet climbed up the other side. They got to the top at the same time!',
+  '“You both win!” said {name}. They all ate some strawberry. Yum!',
+  '“Now let’s go home,” said Pim. “Over the rock!” “No, around it!” said Poppet. Oh, snails!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

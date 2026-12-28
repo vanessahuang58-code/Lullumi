@@ -19,25 +19,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ursula the crow has a tart. “Hmph. MY tart.”',
-  '“Magnificent slug!” says Orlando the fox. The slug goes pink.',
-  'GRRRUMBLE! Orlando’s tummy is very hungry. {name} hears it too.',
-  '“Glossy feathers!” says Orlando. Ursula fluffs up, pleased.',
-  '“You sing like a nightingale!” “Mm-mm,” says Ursula, beak full.',
-  '“Orlando wants your tart,” whispers {name}. “Mm,” says Ursula.',
-  '“Sing one note, please!” Nobody ever asked Ursula to sing.',
-  '“CAAAAAW!” Like a rusty gate! Down falls the tart!',
-  'Safe! “You just wanted my tart!” says Ursula.',
-  '“Yes,” says Orlando. “I’m hungry.” “Did you try asking?”',
-  'Orlando asks properly. “May I please have a piece?”',
-  'They share. “Your singing is croaky… but I liked it.”',
-  'A soft, croaky lullaby. “Goodnight, {name}.” “Hmph. Goodnight.”',
+  '{name} sits by a tree. Ursula the crow sits in it with a tart. That’s a little pie. A fox walks up. “Hmph! MY tart!” she says.',
+  '“What a great moon!” says Orlando the fox. “What a great slug!” The slug, Slimbert, turns pink. “You say that about everything,” says Ursula.',
+  'GRRRUMBLE! “What was that?” asks Ursula. It’s Orlando’s tummy! He’s so hungry.',
+  '“What pretty feathers you have!” says Orlando. Nobody says nice things to Ursula. She feels so good!',
+  '“I hear that you sing so well!” says Orlando. She can’t answer. Her mouth is full of tart. “Mm-mm.”',
+  '“He just wants your tart,” whispers {name}. “He told the slug nice things too!” “Mm,” says Ursula.',
+  '“Please sing for me!” says Orlando. Nobody ever asked her to sing before! She really wants to.',
+  'So she opens her mouth. “CAAAAAW!” It sounds awful! And the tart falls out! Down, down it goes. {name} runs to get it.',
+  '{name} catches it! It’s safe! “You said nice things just to get my tart!” says Ursula.',
+  '“Yes,” says Orlando. He’s sad. “I had no supper. I didn’t think you would share.” “Did you ask me?” “No.”',
+  '“Then ask her nicely,” says {name}. So he does. “Ursula, may I please have some of your tart?” “Yes, you may!”',
+  'So they share it. “You don’t really sing well,” says Orlando. “But I liked it!” That’s the truth this time.',
+  'Ursula sings them a soft bedtime song. Caw, caw. “Goodnight, {name},” says Orlando. “Hmph! Goodnight,” says Ursula.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Ursula the crow has a blackberry tart for bedtime. A fox strolls up. “Evening, Ursula.” “Hmph. It’s MY tart.”',
-  '“Magnificent moons!” says Orlando the fox. “Magnificent slug!” The slug goes pink. “You say that about everything,” says Ursula.',
+  '“Magnificent moons!” says Orlando the fox. “Magnificent slug!” Slimbert the slug goes pink. “You say that about everything,” says Ursula.',
   'GRRRUMBLE. “Thunder?” asks Ursula. “My tummy,” says Orlando. {name}, on the bench below, thinks Orlando missed supper.',
   '“Your feathers are so glossy!” “They stick up like a broom.” “A glossy broom!” Ursula fluffs. Nobody says nice things to her.',
   '“I heard you humming,” says Orlando. “Like a nightingale!” Ursula’s beak is full of tart. “Mm-mm,” she says. (It was her.)',

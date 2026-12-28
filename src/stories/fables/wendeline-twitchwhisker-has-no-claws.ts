@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Wendeline, a little hare with very long ears.',
-  'The lions take all the shade and all the water. Hot!',
-  'Wendeline must make a speech. Ears up, breathe slow, wait and see!',
-  'Wendeline talks too fast! {name} whispers, “Slower.” “Turns for everyone!”',
-  'Lord Mufflemane yawns. “Nice words. But where are your claws?”',
-  'The hares hop away, ears drooping. “We are too small.”',
-  'At the pond, the frogs jump away. PLOP! PLOP! PLOP!',
-  '“They’re scared of us!” Ears up, breathe slow, wait and see!',
-  'Oh no! The pool is drying up. The lions roar. No water.',
-  'Wendeline’s long ears hear something. Drip… gurgle… under the ground!',
-  'Dig, dig, dig! The hares and frogs all dig together.',
-  'SPLOOSH! Cool water bubbles up and fills the pool!',
-  'Lord Mufflemane says, “You showed us. Turns for everyone.”',
-  'Now the lion feels small. Wendeline teaches him the song.',
-  'Everyone shares the shade and the water, turn by turn.',
-  '{name} and Wendeline sing, “There’s something big in little me!”',
+  '{name} meets Wendeline. She’s a little hare. Her ears are so long that she ties them in a bow!',
+  'It’s very hot. But the lions won’t share! They take all the shade, and all the water in the pool.',
+  'The hares want Wendeline to go up on the Talking Rock and talk to the lions. She’s scared. She sings, “Ears up, breathe slow, wait and see!”',
+  'She talks much too fast! “Slower,” whispers {name}. So she tries again. “Everyone… gets… a turn.”',
+  'The biggest lion yawns. “That’s nice,” he says. “But you have no claws. You can’t make us share!”',
+  'The hares hop away. They’re so sad. “We’re too small,” says Wendeline. “We can’t do anything.”',
+  'They hop by a pond. PLOP! PLOP! All the frogs jump in the water. They’re scared!',
+  '“They’re scared of US?” asks Wendeline. “You look big to them!” says {name}. That makes her feel brave.',
+  'It gets even hotter. Now the pool dries up! The lions roar at it. But there’s no more water.',
+  'Wendeline’s long ears hear something. Drip… gurgle… “There’s water under the ground!” she says.',
+  'Dig, dig, dig! The hares dig fast. The frogs show them where the ground is wet.',
+  'SPLOOSH! Up comes the cool water! Now the pool is full again. The lions can’t believe it!',
+  '“You’re small, but you did what we couldn’t do,” says the big lion. “Everyone gets a turn!”',
+  'Now the lion feels small. So Wendeline teaches him her song. “Ears up, breathe slow, wait and see!”',
+  'Now they all share the shade and the water. The lions even fan the hares with their tails!',
+  '{name} and Wendeline sing a new song. “I’m so little, but I can do big things!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

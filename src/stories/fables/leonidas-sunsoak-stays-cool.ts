@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Leonidas the lion is a lifeguard. {name} builds a castle.',
-  '“Easy, breezy!” he sings. BZZZ! Here comes Spiff the gnat.',
-  '“I challenge you, Lion!” says Spiff. “Cool,” says Leonidas.',
-  'Bzzz! Bzzz! Spiff buzzes in his ears. “Easy, breezy.”',
-  'Spiff lands in the sun cream. Squelch! Then, slippery plop!',
-  'Leonidas fixes his flip-flops. Spiff takes the chair. “I WIN!”',
-  '“Champion of EVERYTHING!” shouts Spiff, zooming round and round.',
-  'Spiff polishes his trophy. He does not look. Uh-oh!',
-  'Splat! Spiff is stuck in a sticky spider hammock!',
-  '{name} shouts, “Leonidas! Your sun cream is slippery!”',
-  'A dab of cream, and Spiff slides right out. Wheee!',
-  '“One win is not everything,” says Spiff. “Easy, breezy!”',
+  'Leonidas the lion is a lifeguard. That means he keeps everyone safe at the beach. {name} makes a sandcastle.',
+  '“Easy, breezy!” sings Leonidas. He’s never mad. BZZZ! Here comes Spiff. He’s a tiny bug with a prize.',
+  '“I can beat you, Lion!” says Spiff. “If I win, I get your chair!” “Cool,” says Leonidas.',
+  'Bzzz! Bzzz! Spiff buzzes in his ears. But Leonidas doesn’t get mad. “Easy, breezy.”',
+  'Leonidas has sun cream on his nose. Spiff lands in it. Squelch! It’s so slippery that he slides off!',
+  'Leonidas gets down to fix his shoes. Spiff sits in his chair! “I WIN!” he shouts.',
+  '“I’m the best at EVERYTHING!” Spiff flies around and around the beach.',
+  'He looks at his shiny prize. He doesn’t look where he’s going. Watch out, Spiff!',
+  'Splat! He flies into a spider’s bed. It’s made of sticky string! “If I pull him out, it will rip,” says the spider.',
+  '“I know!” says {name}. “Leonidas, your sun cream is slippery! Spiff slid right off your nose!”',
+  'So Leonidas puts some on the sticky string. Wheee! Spiff slides right out! And the bed didn’t rip.',
+  '“I’m not the best at everything,” says Spiff. “Thank you!” Now he works with Leonidas. “Easy, breezy!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

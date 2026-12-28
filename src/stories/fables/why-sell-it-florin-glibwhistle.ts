@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'DING-DING! “No job too small, Tinker Lane helps all!”',
-  'Roll call! Mole, tortoise, hummingbird, and {name}, Chief Noticer!',
-  '“Emergency!” Brisa the hedgehog is spending all her savings!',
-  'Florin the weasel holds up a grinning stone gnome.',
-  '“Gold every Tuesday!” Wink. “Sweeter berries!” Wink, wink.',
-  'Brisa’s wagon wheel goes clunk-clunk-wobble. She opens her jar.',
-  '“STOP!” Every hat blows off. Inchley measures. Too slow!',
-  '{name} notices dust on the gnome. Lots of dust!',
-  '{name} asks, “If it’s lucky, why sell it?” Florin stops winking.',
-  '“It’s slow. My roof leaks. I need money today.”',
-  '“Too good to be true? Ask a question first!”',
-  '“No job too small!” The crew fixes Florin’s leaky roof.',
-  'Brisa buys a real wheel. Clunk-clunk becomes smooth whirr!',
-  'Florin’s new sign: NOT LUCKY. VERY GOOD DOORSTOP.',
-  'Every berry sold! “No job too small, Tinker Lane helps all!”',
+  'DING-DING! There’s a team at the market. They help everyone! They say, “No job too small! Tinker Lane helps all!”',
+  'Here they are! A loud mole is the Captain. Then a tortoise, and a hummingbird. And {name}, the Chief Noticer!',
+  '“Help! Come quick!” says the hummingbird. “Brisa is going to spend all her money!” Brisa is a little hedgehog.',
+  'Florin is a weasel. He sells things. Today he has a little stone man with a big smile.',
+  '“This is a lucky gnome!” he tells Brisa. “He’ll bring you gold every Tuesday!” Wink, wink.',
+  'Brisa was saving for a new wheel. The old one on her wagon goes clunk-clunk. But gold would be nice! She opens her jar.',
+  '“STOP!” yells the Captain. He’s so loud that all the hats blow off! But Brisa still wants the gnome.',
+  '{name} looks at the gnome. It has so much dust on it! So nobody has wanted it for a long time.',
+  '“If it brings you gold,” asks {name}, “why do you want to sell it?” Now Florin stops winking.',
+  '“It doesn’t bring gold,” he says. “My roof has a hole in it. I need money to fix it.”',
+  'Brisa shuts her jar. “If it sounds too good to be true,” says the Captain, “ask a question first!”',
+  '“No job too small!” they all say. So they fix Florin’s roof.',
+  'Now Brisa buys a new wheel for her wagon. It’s so smooth! Then she sells berries next to Florin.',
+  'Florin makes a new sign for the gnome. NOT LUCKY. BUT IT CAN HOLD A DOOR OPEN! Now that’s true.',
+  'Someone buys the gnome! And Brisa sells all her berries. “No job too small!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

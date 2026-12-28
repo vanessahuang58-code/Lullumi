@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A pink shell washes up at {name}’s feet. Inside is a card: “Come to my sleepover! Love, Coral the mermaid.”',
-  '{name}, Dream and Nova blow into the shell. Bubble helmets grow on their heads! Down they dive.',
-  'Coral waves from her shell house. Her little sister Pearl waves too. “Welcome!”',
-  'Coral shows them her house. Going up in a bubble! Bloop! Nova’s helmet gets foggy.',
+  '{name}, Dream and Nova the cat are at the beach. {name} finds a pink shell with a card in it. “Come to my sleepover! Love, Coral the mermaid.”',
+  'They blow into the shell. It’s magic! Big bubbles grow around their heads, so they can breathe under the water. Down they go!',
+  'Coral lives in a house made of a shell. She waves to them. Her little sister Pearl waves too. “Welcome!”',
+  'Coral shows them her house. There are no stairs. You ride up in a bubble! Bloop! Nova’s helmet gets foggy.',
   'They eat seaweed popcorn. They paint their nails with sea glitter. Nova paints her claws!',
-  'They have a pillow fight with soft sea sponges. Squish! Jellyfish nightlights glow pink and blue.',
-  'Time to brush teeth! The bubble helmets fill up with foam. “Mmmf!” says {name}.',
-  'Then it’s story time, and lights out. Everyone snuggles into clam-shell beds.',
-  'SNOOORE! The whole shell house shakes! Little Pearl cries. “I can’t sleep!”',
-  'They swim outside. It’s old Barnaby the whale, asleep on his back, snoring loudly!',
-  '“Barnaby?” says Coral. A seahorse blows a tiny trumpet. Toot! He doesn’t wake up.',
-  'They try seaweed earmuffs. No. They tickle him with a feather. He snores louder!',
-  '{name} remembers Grandpa. “When Grandpa rolls on his side, he stops snoring!” Everyone pushes. Heave! Barnaby rolls over. Quiet!',
-  'They push a big, soft sponge behind him. {name} tucks him in. Goodnight, Barnaby!',
+  'They have a pillow fight with soft sponges. Squish! Then the jellyfish light up, pink and blue. They are the night lights!',
+  'Time to brush their teeth! But they still have bubbles on their heads, so the bubbles fill up with foam. “Mmmf!” says {name}.',
+  'Then they have a story. The lights go out. Everyone snuggles into beds made of shells.',
+  'SNOOORE! What’s that? It’s so loud that the whole house shakes! Little Pearl cries. “I can’t sleep!”',
+  'They swim out to look. It’s Barnaby, a big old whale! He’s asleep on his back, and he’s snoring!',
+  '“Barnaby?” says Coral. A seahorse blows a tiny trumpet. Toot! But Barnaby doesn’t wake up.',
+  'They try to cover their ears. It’s still too loud. They tickle him with a feather. Now he snores even louder!',
+  '“Grandpa snores when he sleeps on his back,” says {name}. “When he rolls on his side, he stops!” So everyone pushes Barnaby. Heave! He rolls on his side. Now it’s quiet!',
+  'They put a big, soft sponge behind him so he won’t roll back. Goodnight, Barnaby!',
   'Back inside, Pearl is fast asleep. Everyone snuggles down under the jellyfish lights.',
-  'In the morning, Barnaby sings a sorry song. Coral gives {name} a pearl. “Come back soon!”',
+  'In the morning, Barnaby sings a song to say sorry. Coral gives {name} a shiny pearl. “Come back soon!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

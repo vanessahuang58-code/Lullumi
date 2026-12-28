@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sasha the spider is tiny and small. She knits hats for snails, one and all.',
-  '“Too tiny!” laugh Moose, Goose and Hare. Nervous Sasha knits. Click-click! There!',
-  'Down comes the rain. Up comes the river. Away goes the bridge with a quiver!',
-  'Moose, Goose and Hare are stuck on the far side. The river is fast and wide.',
-  'All that nervous knitting made a scarf so long! “I can help,” says Sasha. Moose snorts.',
-  'The wind lifts the scarf to a pine. “Spin it, knit it, one more line!”',
-  '{name} holds the light so Sasha can see. Knit one, knit two, knit three!',
-  'All night long, by the lantern’s shine. “Spin it, knit it, one more line!”',
-  'Sasha is sleepy. {name} sings the chant, and she knits some more.',
-  'Morning comes, golden and new. A lace bridge, shining with dew!',
-  'Hare, then Goose, then Moose. Not one knot is loose!',
-  '“Sorry,” says Moose. “Small is strong!” He gets antler warmers, all winter long.',
+  'Sasha the spider is tiny and small. She knits little hats for the snails, one and all.',
+  '“You’re too tiny to help!” laugh Moose, Goose and Hare. Sasha is sad, so she knits in her chair. Click-click!',
+  'Then down comes the rain, and the river gets high. It washes the bridge away. Bridge, goodbye!',
+  'Now Moose, Goose and Hare are on the far side. They can’t get back home. The river’s too wide!',
+  'But Sasha’s long scarf is as long as can be! “I can make you a bridge!” she says. “Just you wait and see!”',
+  'The wind blows the scarf across to a pine. It sticks there! “Spin it, knit it, one more line!”',
+  'It’s dark, so {name} holds a light. Now Sasha can see. She runs on the scarf and knits one, two, three!',
+  'She knits more and more by the lantern’s bright shine. “Spin it, knit it, one more line!”',
+  'Sasha gets sleepy. Her legs are all sore. But {name} sings the song, so she knits a bit more.',
+  'The sun comes up, golden and new. There’s a bridge made of yarn, all shiny with dew!',
+  'First Hare comes across, and then Goose, and then Moose. It holds them all up! Not one knot is loose!',
+  '“I’m sorry,” says Moose. “You are small, but you’re strong!” She knits him warm socks for his antlers, so long!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

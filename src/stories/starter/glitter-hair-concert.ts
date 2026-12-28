@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At the Glitter Hair Concert, {name} gets a free sparkly comb.',
-  'Coco Curl the poodle sings, and her hair goes POOF!',
-  'First song! The lion’s mane grows big. He checks his mirror. Grow!',
-  'Second song! The mane and the sheep’s wool grow and grow.',
-  'Third song! The mane, the wool, and Grandma Opal’s tall bun!',
-  'Fourth song! The mane, the wool, the bun, and {name}’s curls!',
-  'Everybody dances. Swish, swoosh! All the hair tangles. FREEZE!',
-  '“Louder!” says the lion. Oh no, more hair! Then the drums stop.',
-  '{name} hums a soft, slow song on the comb. Hmmm, hmmm.',
-  'The hair goes soft. Over, under, over. The biggest braid ever!',
-  'The braid makes a jump rope! Everybody jumps! One, two, three!',
-  'Grandma Opal keeps her tall bun. Now birds live in it! “Lovely!”',
+  '{name} and Grandma Opal go to a big show. A lion and a sheep come too. Everyone gets a sparkly comb! It’s called the Glitter Hair Concert.',
+  'Coco Curl is a poodle who sings. Her songs are magic! They make hair grow! She sings, and her hair goes POOF!',
+  'Coco sings the first song. The lion’s hair gets bigger and bigger! Grow, hair, grow!',
+  'Coco sings the next song, but louder. Now the lion’s hair AND the sheep’s wool grow and grow!',
+  'The next song is even louder. Now Grandma’s hair grows too! Her bun is as tall as a lamp!',
+  'The next song is the LOUDEST of all! Now the lion, the sheep, Grandma AND {name} all have giant hair!',
+  'Everybody dances. Swish! Swoosh! Oh no! All that hair gets twisted into one big knot! They’re all stuck together! FREEZE!',
+  '“Play it louder!” says the lion. That makes the hair grow MORE! Then the music stops, and so does the hair. Now {name} knows what to do!',
+  '{name} hums a soft, slow song on the comb. Hmmm, hmmm. If loud songs make hair grow, a soft song will make it rest.',
+  'It works! Now the hair is soft and easy to move. They all help to make it into one giant braid. Over, under, over!',
+  'The braid is so long that it’s a jump rope! Everybody jumps! One, two, three!',
+  'Grandma likes her tall hair, so she keeps it. In the morning, there are birds living in it! “Lovely!” says Grandma.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

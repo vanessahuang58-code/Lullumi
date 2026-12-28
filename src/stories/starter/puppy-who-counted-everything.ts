@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tally the puppy counts everything. “One nose!” says Tally. Woof!',
-  'Tally brings {name} two shoes. “One nose, two shoes!”',
-  'Under the rug: three bones. “One nose, two shoes, three bones!”',
-  'Grandpa naps. “Four snores!” Snore, snore, snore, snore.',
-  'Outside, Tally jumps in five puddles. Splash, splash, splash, splash, SPLASH!',
-  'At the park, six pigeons peck at crumbs. “Six!” barks Tally.',
-  'Then a bubble man blows bubbles. Ninety-nine, one hundred, MORE!',
-  'Tally loses count. His ears droop. “I lost them all.”',
-  '{name} sits down with Tally. “Some things are just for fun.”',
-  'Pop! Jump! Tally chases bubbles and doesn’t count one.',
-  'At home, one star comes out. Tally looks at {name}.',
-  'They count stars together, slow and happy. One… two… three…',
+  'Tally is a puppy who loves to count. He looks down at his nose. “One nose!” says Tally. Woof!',
+  'He brings {name} some shoes. “Two shoes! One nose, two shoes!”',
+  'He finds some bones under the rug. “Three bones! One nose, two shoes, three bones!”',
+  'Grandpa is asleep in his chair. Snore, snore, snore, snore. “Four snores!” whispers Tally.',
+  'They go out. Tally jumps in the puddles. Splash, splash, splash, splash, SPLASH! “Five puddles!”',
+  'They go to the park. Some birds are eating crumbs. “Six birds!” says Tally.',
+  'Then a man blows bubbles. There are so many! Tally counts and counts. Ninety-nine, one hundred, and MORE!',
+  'There are too many. Tally forgets what number comes next! He is sad. “I lost count,” he says.',
+  '{name} sits down with him. “You don’t have to count everything,” says {name}. “Some things are just for fun.”',
+  'So Tally jumps and pops the bubbles. Pop! Pop! He doesn’t count them at all. And he has so much fun!',
+  'They go home. It’s night. One star comes out. “Can we count the stars?” asks Tally.',
+  'They lie down and count the stars together. One… two… three… And if they lose count, that’s okay.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

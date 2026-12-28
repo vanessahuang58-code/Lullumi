@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Mum, when is Waffles’ birthday?” “Today. He’s three.” “THREE?”',
-  '“He needs a party!” says {name}. “He’s a dog,” says Mum.',
-  'The dog cake is orange and mushy, with sausage candles.',
-  '{name} hangs dog biscuits on string. Biscuit bunting!',
-  'Pin the tail on the cat? Madam Biscotti says no. Hiss!',
-  'Then the bubble machine! Waffles snaps and spins and crashes.',
-  'Everyone joins in, very loudly. Waffles hides under the table.',
-  'But when {name} lies on the floor, his tail goes thump.',
-  '“A floor party!” whispers {name}. Everyone lies down.',
-  'Waffles creeps out and rolls over. Belly rubs for the birthday dog!',
-  'Then Waffles sees the bunting. Jump! Crunch, crunch, crunch!',
-  'Happiest dog ever. Madam Biscotti watches from the fridge.',
+  '“Mum, when is Waffles’ birthday?” asks {name}. Waffles is their dog. “It’s today!” says Mum. “He’s three!”',
+  '“He needs a party!” says {name}. “But he’s a dog,” says Mum. “He won’t know what it is.” “He will now!” says {name}.',
+  'They make a cake that dogs can eat. It’s orange and mushy. It has sausages on top for candles!',
+  '{name} puts dog biscuits on a long string and hangs them up. How pretty!',
+  'It’s time for a game. {name} wants to pin a tail on the cat! But Madam Biscotti the cat says no. Hiss! She jumps up on the fridge.',
+  'Next, they make lots of bubbles! Waffles jumps at them. He spins around and bumps into a chair!',
+  'Now everyone sings! They’re so loud! Waffles doesn’t like loud sounds. He hides under the table.',
+  'Oh no! {name} lies down on the floor to look at him. Thump, thump! His tail is wagging! He likes it when {name} is down there with him.',
+  '“Let’s have the party on the floor!” whispers {name}. So everyone lies down on the floor. Now they sing very softly.',
+  'Waffles comes out. He rolls over so they can rub his belly. Happy birthday, Waffles!',
+  'Then Waffles sees the dog biscuits on the string. Jump! Crunch, crunch, crunch! He eats them all!',
+  'Waffles falls asleep in his party hat. He’s the happiest dog ever! Madam Biscotti looks down from the fridge. Will she want a party too?',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

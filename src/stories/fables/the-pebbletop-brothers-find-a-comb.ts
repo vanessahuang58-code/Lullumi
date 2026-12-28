@@ -21,26 +21,26 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Two tortoise brothers polish their smooth heads. Ninety-nine rubs!',
-  'Monday. On the sand: a golden comb with ten teeth!',
-  '“Mine!” says Pettigrew, very slowly. “…Mine!” says Dimbleby, slower.',
-  'Tuesday. They draw a line in the sand. Still arguing.',
-  'Wednesday. “Snap it in half?” “NO! Not Lady Glimmerteeth!”',
-  'Thursday. They hold one end each all day. No lunch.',
-  'Friday. They hide it, lose it, and dig till dark.',
-  'Saturday. Rain. Two grumpy, soggy tortoises. Six days!',
-  'Sunday. {name} comes down the beach. “What’s that?”',
-  '“What will you comb?” asks {name}. Pat, pat. No hair!',
-  'The brothers laugh and laugh. “Six days, zero hairs!”',
-  '“Who needs a comb?” Tuffet the pony, all in knots!',
-  'Gently, they comb out seaweed, a sock and a crab.',
-  'Tuffet swishes her mane. She gives them some beeswax.',
-  'Rub, rub, shine. “Goodnight, brothers.” “Goodnight, {name}.”',
+  'Dimbleby and Pettigrew are old tortoises. They’re brothers. They have no hair! They rub their heads each night to make them shine.',
+  'It’s Monday. They find something in the sand. It’s a gold comb! “I saw it first!” they both say.',
+  '“It’s mine,” says Pettigrew. “No, it’s mine,” says Dimbleby. They talk so slowly that it takes all day!',
+  'It’s Tuesday. They draw a line in the sand. But the comb is right on the line! So they still fight.',
+  'It’s Wednesday. “Let’s break it in half,” says Dimbleby. “NO!” says Pettigrew. He loves that comb.',
+  'It’s Thursday. They both hold on to it all day. Nobody lets go. So nobody gets lunch!',
+  'It’s Friday. They hide the comb in the sand. Then they forget where it is! So they dig all day.',
+  'It’s Saturday. It rains on them. They’re wet, and they’re grumpy. That’s six days now!',
+  'It’s Sunday. Here comes {name}. “Hello! What are you doing?” “We’re watching our comb!”',
+  '“But what will you comb?” asks {name}. They pat their heads. They don’t have any hair!',
+  'They look at each other. Then they laugh and laugh! “We had a fight for six days, and we have no hair!”',
+  '“Who needs a comb?” asks {name}. They all look at Tuffet the pony. Her hair is full of knots!',
+  'So they comb it for her, nice and slow. Out comes some seaweed. Out comes a sock. Out comes a crab!',
+  'Now her hair is so pretty! “Thank you,” she says. She gives them some wax, to make their heads shine.',
+  'That night, they rub their heads. Rub, rub, shine! “Goodnight, brothers.” “Goodnight, {name}.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On Tidewhistle Sands live two old tortoise brothers. Every night they polish their smooth, bald heads. “Ninety-nine rubs,” counts Dimbleby.',
+  'On Tidewhistle Sands live two old tortoise brothers. Every night they polish their smooth, bald heads. “Ninety-nine rubs,” counts Dimbleby. “Shine!” says Pettigrew.',
   'On Monday morning, the brothers find a golden comb in the sand. It has ten shiny teeth. “I saw it first!”',
   '“Mine,” says Pettigrew, very slowly. “…Mine,” says Dimbleby, even slower. Tortoises argue slowly. By then, it’s Monday night.',
   'On Tuesday, they draw a line in the sand. The comb lies right on it. Pettigrew names it Lady Glimmerteeth.',

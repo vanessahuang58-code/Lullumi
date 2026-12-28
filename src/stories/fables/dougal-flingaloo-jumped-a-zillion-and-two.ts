@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'Boing, boing! Dougal is back from his trip! He wears a cape made of postcards, and he likes to brag.',
   '“I jumped over Glumbledoo Gorge!” says Dougal. A gorge is a big, deep gap in the ground. “It was in far-off Zabbadoo!”',
   '“How wide was it?” asks the yak. “Ten tails wide! No, twenty! No, fifty!” The number gets bigger and bigger.',
-  '“A zillion and two!” says Dougal. Then {name} looks at a postcard on his cape. It shows a tiny crack in the ground.',
+  '“A zillion and two!” says Dougal. Then {name} looks at a postcard on Dougal’s cape. It shows a tiny crack in the ground.',
   '“Did anyone see you jump?” asks {name}. “Yes! The bees in Zabbadoo!” But the bees are too far away to ask.',
   '{name} draws lines by the Great Purple Puddle. “This can be the gorge. Show us! Jump it here!”',
   'Now Dougal doesn’t want to. “Um… my socks are new, and the wind is wumbly!”',

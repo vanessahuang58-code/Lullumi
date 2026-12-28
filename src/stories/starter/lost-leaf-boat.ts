@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dot the ladybug loves naps. She naps on a maple leaf.',
-  'The leaf slips into the brook. Away it floats, with Dot!',
-  '{name} and Lumi follow along the bank. Don’t worry, Dot.',
-  'The brook carries Dot past summer grass, gold and warm.',
-  'Down a little waterfall she goes. Splish! Dot sleeps on.',
-  'Into the woods, where the trees are turning red and gold.',
-  'Look how the world changes color, {name}. Summer into fall.',
-  'The leaf boat drifts out into a big, still pond.',
-  'A kind brown duck nudges the leaf to the shore.',
-  'A field mouse holds out a long blade of grass.',
-  'Dot walks onto {name}’s finger. Home they go, slowly.',
-  'At the top of the finger, Dot flies home. Goodbye!',
+  'Dot is a tiny ladybug. She loves to nap. Today she is asleep on a big red leaf.',
+  'Oh! The leaf falls into the water. It floats away like a little boat, with Dot on it! And she’s still asleep!',
+  '{name} and Lumi walk next to the water, so they can watch Dot. Don’t worry, Dot.',
+  'The water takes Dot past the green grass. The sun is warm.',
+  'Then there’s a tiny waterfall. Splish! The leaf goes down it. And Dot? She’s still asleep!',
+  'Now the leaf floats into the woods. The trees are turning red and gold.',
+  'Look, {name}. When you started to walk, it was summer. Now it’s fall!',
+  'The water takes the leaf out into a big, quiet pond. It’s too far to reach! But a brown duck swims in the pond. And a tall bird called a heron stands there on one leg. He looks very serious.',
+  'The kind brown duck swims over. She pushes the leaf with her nose, all the way back to the grass.',
+  'A little mouse holds out a long piece of grass, like a bridge. Dot wakes up. She yawns and walks across it.',
+  'She walks onto {name}’s finger. They all go home, slowly.',
+  'At home, Dot opens her wings and flies away. Goodbye, Dot! She’s going to take a nap.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,8 +41,8 @@ const step3: PageTexts = [
   'Here is a little waterfall, only as tall as you. Splish! Down goes the leaf. And Dot? Still asleep. Of course.',
   'Now the brook runs into the woods. Look up, {name}. The maples are turning: red, orange, gold, like a sky on fire.',
   'Summer is behind you. Fall is all around. And the leaf boat turns slowly, round and round, as if it wants to see it all.',
-  'At last, the brook opens into a wide, still pond. The leaf drifts into the middle, very small on all that water.',
-  'A brown duck paddles over. Gently, gently, she nudges the leaf with her bill, all the way to the grassy shore.',
+  'At last, the brook opens into a wide, still pond. The leaf drifts into the middle, very small on all that water. A brown duck paddles by. A serious heron stands on one leg.',
+  'The brown duck paddles over. Gently, gently, she nudges the leaf with her bill, all the way to the grassy shore.',
   'A field mouse holds out a long blade of grass, like a bridge. Dot wakes, yawns and climbs up. Then she walks onto your finger.',
   'Home you go, slowly, Dot riding on your finger in the sun. Her wings were wet from the brook. Now they are warm and dry.',
   'At your rosebush, Dot climbs to the very tip of your finger, opens her wings, and flies home. And then? She takes a nap.',

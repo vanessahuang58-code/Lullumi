@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Psst, {name}! I’m Hubbard. A farmer might buy me. Say WONDERFUL!',
-  'Tiny Farmer Thimblewhisk looks at my teeth. “I’m SO strong!” I say.',
-  '“I’ll test you in my field,” she says. Easy! Stay close, {name}.',
-  'Left: two busy donkeys. Right: a hammock and buns. Where to?',
-  'Sniff, sniff. My nose goes right. Just one bun, Lounsbury!',
-  'She’s coming! Wiggle the book, {name}, so I look busy!',
-  '“I’ve seen enough,” says the farmer. “You picked the hammock.”',
-  'Hmph. This is your fault, {name}. No. It’s mine.',
-  'Shout SECOND CHANCE! Louder! … “One more hour,” she says.',
-  'This time I go left. Heave and ho, row by row!',
-  'Lounsbury taps his hoof. FLUMP! Out of the hammock he rolls!',
-  '“Look who followed you,” says the farmer. “I’ll take you both!”',
-  'Say it now, {name}. WONDERFUL! Thank you. Not you, Lounsbury.',
+  'Psst, {name}! I’m Hubbard the donkey. I need a job. A farmer is coming to look at me! When she does, say WONDERFUL!',
+  'Here she is. She’s tiny! She looks at my teeth. “I’m SO strong!” I tell her. Now say it! WONDERFUL!',
+  '“You can work in my field today,” she says. “Then I’ll see if I want to keep you.” That’s easy! Stay with me, {name}.',
+  'On the left, two donkey sisters work hard. On the right, a donkey named Lounsbury is lying in a hammock with some buns. Which way?',
+  'Sniff, sniff. My nose can smell the buns! It makes me go right. “Do you want one?” asks Lounsbury. Well, just one!',
+  'Oh no, here comes the farmer! Quick, {name}! Wiggle the book, so it looks like I’m working! Wiggle, wiggle!',
+  'It doesn’t work. “I’ve seen enough,” says the farmer. “There’s a hard worker, and there’s a lazy one. You went to the lazy one.”',
+  'She doesn’t want to keep me. Hmph! It’s your fault, {name}! No, it isn’t. It’s my fault. I’m sorry.',
+  'Please help me! Shout SECOND CHANCE! Louder! “All right,” says the farmer. “One more hour.” But the buns still smell good!',
+  '{name} puts something under my nose, so I can’t smell the buns. Now I go left! I work, and I sing. Heave and ho, row by row!',
+  'Lounsbury hears our song. It’s so good that he taps his foot. FLUMP! He falls out of his hammock! He wants to work too!',
+  '“First you went to him,” says the farmer. “Now look! He came to you. I’ll keep you both!”',
+  'You can say it now, {name}. WONDERFUL! Thank you. That wasn’t for you, Lounsbury! Oh, all right. It was for you too.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

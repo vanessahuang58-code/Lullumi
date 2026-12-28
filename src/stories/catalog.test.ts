@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { paintedPages } from '@/reader/paintedPages';
 
-import { allStories, isIllustrated, onlyIllustratedBooks, stories } from './catalog';
+import { allStories, isIllustrated, onlyIllustratedBooks, shelfBlurb, stories } from './catalog';
 
 describe('stories', () => {
   it('shows a book only once every page has its picture, and loses none', () => {
@@ -18,6 +18,14 @@ describe('stories', () => {
     const first = allStories.slice(0, paintedPages.size);
     expect(first.map((story) => paintedPages.get(story.id)?.[0])).toEqual(
       first.map((story) => story.cover),
+    );
+  });
+});
+
+describe('shelfBlurb', () => {
+  it('starts every sentence with a capital and leaves a pause in one alone', () => {
+    expect(shelfBlurb('Up they go! {name} waves… and {name} hides. {name} naps.')).toBe(
+      'Up they go! Your child waves… and your child hides. Your child naps.',
     );
   });
 });

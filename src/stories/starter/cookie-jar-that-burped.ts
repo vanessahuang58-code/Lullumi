@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} bakes cookies with Grandma.',
-  'Lumi opens the jar. BURRRP!',
-  'Every time, the jar burps louder!',
-  'A burp blows Dream’s ears back!',
-  'Out comes a sock and a duck!',
-  'The dogs howl. The cat hides!',
-  'The jar hops around the kitchen!',
-  'It hops outside. BURRRRP! Apples fall!',
-  '{name} peeks into the jar.',
-  'Grandpa’s lost harmonica is stuck in there!',
-  'Grandpa plays a happy tune.',
-  'Now the jar says, “Excuse me!”',
+  'It’s a rainy day. {name}, Lumi and Dream bake cookies with Grandma.',
+  'They put the cookies in an old jar. Lumi opens it to get one. BURRRP! The jar burps!',
+  'Each time they open the jar, it burps again. And it gets louder!',
+  'BURRRP! This burp is so big that it blows Dream’s ears back!',
+  'The jar burps out a sock and a rubber duck! How did they get in there?',
+  'BURRRP! The dogs howl. The cat hides under the sofa!',
+  'They put a big book on the lid. But the jar hops around the kitchen!',
+  'It hops out to the garden. BURRRRP! Apples fall from the tree!',
+  '{name} looks in the jar. There’s something shiny stuck inside!',
+  'It’s Grandpa’s harmonica! You blow in it to make music. Air blew in it and made the burps!',
+  '{name} pulls it out. Grandpa plays a happy song on it.',
+  'The jar doesn’t burp now. But when you take a cookie, it says, “Excuse me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

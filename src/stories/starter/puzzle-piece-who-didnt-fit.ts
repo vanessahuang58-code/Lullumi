@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} does a big farm puzzle with Grandpa.',
-  'One piece is left. His name is Pip.',
-  'Pip tries the sky. He doesn’t fit.',
-  'Pip squeezes into the barn. Ouch!',
-  'Lumi paints Pip blue. Still no!',
-  'Pip feels sad. He rolls away.',
-  '{name} finds Pip under the sofa.',
-  'Pip has a seashell on him!',
-  'Pip fits in the beach puzzle. Click!',
-  'The cat was sitting on the farm piece!',
+  'It’s a rainy night. {name}, Grandpa, Lumi and Dream make a big puzzle of a farm.',
+  'There is one piece left. It’s a little piece named Pip. “Where do I go?” he asks.',
+  'Pip tries to go in the sky. He doesn’t fit. He’s the wrong shape.',
+  'He tries to go in the barn. He pushes so hard that he bends. Ouch!',
+  'Lumi paints Pip blue, like the sky. He still doesn’t fit!',
+  '“I don’t fit anywhere,” says Pip. He is sad. He rolls away.',
+  '{name} looks and looks. There’s Pip! He’s under the sofa.',
+  '{name} wipes the paint off Pip and looks closely. Pip has a tiny seashell on him! There are no seashells on a farm.',
+  '“You come from the beach puzzle!” says {name}. The beach puzzle has one hole in it. Click! Pip fits!',
+  'But where is the last piece of the farm puzzle? The cat was sitting on it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

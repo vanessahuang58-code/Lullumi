@@ -18,7 +18,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name}, Grandpa, Lumi and Dream are making sandwiches for a picnic.',
   'Grandpa has some new mustard. He squirts it on his sandwich. Squirt! A slice of cheese pops up all by itself! It’s magic mustard!',
-  'Every squirt makes one more thing pop up. Squirt! Pickles! Squirt! Lettuce! The sandwich gets taller and taller!',
+  'Every squirt adds one more layer. Squirt! Pickles! Squirt! Lettuce! The sandwich keeps growing taller and taller!',
   'Now the sandwich won’t stop growing! It gets so tall that it pokes a hole in the roof!',
   'Up and up it goes, past the trees. Now the top is in the clouds!',
   'Some birds make a nest in the lettuce. A plane has to fly around it!',
