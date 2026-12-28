@@ -62,7 +62,7 @@ const step4: PageTexts = [
   'In the Zangaroo Jungle, where two suns shine, lived Zeb Stripesby the tiger, who counted each line. “Forty-two stripes! I’m the floomiest cat! How about THAT?”',
   'But at three every day, from Wobblewump Hill, came a SPLOOSH! and a SPLASH! and a drippity spill! Every parrot got soggy. Who did it? Who?',
   '“I’ll stop it!” roared Zeb. “I will zap it and zonk!” “But who is it?” asked Quizzle the fox. “Is it big?” “Doesn’t matter!” said Zeb with a honk.',
-  'Up the hill marched the tiger, so proud and so loud. “I’m the BIGGEST!” he bellowed, chest puffed like a cloud. Zizzy sang in a tree, and {name} watched, quietly.',
+  'Up the hill marched the tiger, so proud and so loud. “I’m the BIGGEST!” he bellowed, chest puffed like a cloud. Zizzy buzzed in a tree, and {name} watched, quietly.',
   'At the top, Zeb roared, “Come out, I dare!” SPLOOOOSH! came a splash, like a lake from the air! He slid down the hill like a big stripy snail.',
   '“Who did it?” asked Quizzle. “How tall? Did you see?” Zeb dripped. “I saw nothing. But a splash THAT big comes from someone BIG. I won’t go!”',
   'In a terrible fright, he counted his stripes. Did one wash away? “Forty… forty-one… FORTY-TWO!” Whew. {name} passed Zeb a towel. “Still roarsome. ACHOO!”',
@@ -170,7 +170,7 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'How should {name} say hello over the hill: shout “HELLO!” or sing with Zizzy?',
+      ask: 'How should {name} say hello over the hill: shout “HELLO!” or call out with Zizzy?',
       options: [
         {
           icon: '📣',
@@ -179,7 +179,7 @@ export default {
         },
         {
           icon: '🎶',
-          label: 'Sing with Zizzy',
+          label: 'Call with Zizzy',
           line: '{name} and Zizzy called, “Zizzle-zee!” from a safe, dry spot.',
         },
       ],

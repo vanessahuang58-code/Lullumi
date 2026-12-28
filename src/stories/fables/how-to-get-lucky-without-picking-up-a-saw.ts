@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Step 3: ask the statue for work. “Please?” Quack! In comes a duck. “Can you make me a boat?” she asks.',
   'Ludmila measures the duck. Then she does it again. And again! She doesn’t make a boat. The duck just waits.',
   'Step 4: give the statue some presents. Did it work? She looks in her money tin. There’s just one button in it.',
-  'Step 5: sing to the statue. La-la-LAAA! It doesn’t help. And more water drips from the roof.',
+  'Step 5: sing to the statue. It doesn’t help. And more water drips from the roof.',
   'Step 6: ask {name} to try. {name} looks at the statue. There are two little letters on it. L.C.',
   'Step 7: get mad. Stomp! Ludmila trips on her measuring tape. She bumps into the shelf. CRASH!',
   'The statue falls down and breaks open. There are gold coins inside! There’s a note too!',

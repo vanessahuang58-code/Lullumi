@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'Marisol walks down the hill. She puts out one paw, and she stops the bathtub. Phew! The baby frogs are safe.',
   'Kiki helps get all the little ones back. “You have only one,” says the pig. “But what a lion!”',
   '“We’re sorry that we laughed,” says the frog. “All our babies are great,” says Marisol. “One or lots!”',
-  'The ants even give the sandwich back! Then Kiki shows everyone her mom’s rhyme. “Hum-dee-dum, it’s all sunny!”',
+  'The ants even give the sandwich back! Then Kiki shows everyone her mom’s saying. “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -51,7 +51,7 @@ const step3: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, and stops the bathtub with one paw, right at the water’s edge.',
   'Kiki counts the chicks back. {name} gathers piglets and socks. “Only one,” says Mrs. Hogwallop. “But what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson. “Yours are wonderful too,” says Marisol. “It was never about how many.”',
-  'Then the ants bring back the sandwich, and Kiki teaches everyone the rhyme. “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants bring back the sandwich, and Kiki teaches everyone the saying. “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -69,7 +69,7 @@ const step4: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, not hurrying one bit, and stops the bathtub with one paw, right at the water’s edge. Three hundred tadpoles cheer. “Blub!”',
   'Kiki counts the chicks back, calm and slow. {name} gathers piglets and socks. Mrs. Hogwallop blinks. “Only one,” she says softly. “But my word, what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson. Marisol shakes her head. “Yours are all wonderful too. It was never about how many. It’s about how they shine.”',
-  'Then the ants march back with Marisol’s sandwich, and Kiki teaches every little one the rhyme. Eleven piglets, three hundred tadpoles and twenty-two chicks say, “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants march back with Marisol’s sandwich, and Kiki teaches every little one the saying. Eleven piglets, three hundred tadpoles and twenty-two chicks say, “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -87,7 +87,7 @@ const step5: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, not hurrying one little bit, and stops the bathtub with one paw, right at the water’s edge. Three hundred tadpoles cheer at once. “Blub-blub-hooray!”',
   'Kiki counts the chicks back into line, calm and slow, ladybird included. {name} gathers up piglets and socks. Mrs. Hogwallop blinks. “Only one,” she says softly. “But my word, what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson, looking at her toes. Marisol shakes her head. “Yours are all wonderful too. It was never about how many. It’s about how each one shines.”',
-  'Then the ants march back with Marisol’s sandwich, one crumb at a time, and Kiki teaches every little one the rhyme. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird say, “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants march back with Marisol’s sandwich, one crumb at a time, and Kiki teaches every little one the saying. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird say, “Hum-dee-dum, it’s all sunny!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -105,7 +105,7 @@ const step6: PageTexts = [
   'Marisol strolls down the hill, flip-flop, flip-flop, not hurrying one little bit, and stops the bathtub with one paw, right at the water’s edge, without spilling a drop. Three hundred tadpoles cheer at once. “Blub-blub-hooray!”',
   'Kiki counts the chicks back into line, calm and slow, ladybird included. {name} gathers up piglets and socks, matching every pair. Mrs. Hogwallop blinks. “Only one,” she says softly. “But my word, what a lion.”',
   '“We were silly to boast,” says Madame Ribbitson, looking down at her webbed toes. Marisol shakes her head kindly. “Yours are all wonderful too. It was never about how many. It’s about how each one shines.”',
-  'Then the ants march back with Marisol’s sandwich, one crumb at a time, to say sorry, and Kiki teaches every little one the rhyme. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird say, “Hum-dee-dum, it’s all sunny!”',
+  'Then the ants march back with Marisol’s sandwich, one crumb at a time, to say sorry, and Kiki teaches every little one the saying. Eleven piglets, three hundred tadpoles, twenty-two chicks and a ladybird say, “Hum-dee-dum, it’s all sunny!”',
 ];
 
 export default {

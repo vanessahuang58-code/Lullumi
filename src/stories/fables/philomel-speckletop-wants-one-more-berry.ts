@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'So they pour the warm tea on her toes. Splish, splash! Everybody wiggle your toes! Wiggle, wiggle… POP! She’s free!',
   'Philomel flies up to the top of the tree. She’s happy, and she sings so well! “Oh,” says Mister Gripe. “That’s so pretty.”',
   'He cleans all the branches. “I’ll sing for you if you don’t yell,” says Philomel. So he tries a new word. “Please?”',
-  'Now she sings for him, and everyone claps along! “Pick a berry, pop a berry, one, two, THREE! That’s enough berries for me!”',
+  'Now she sings for him. Everyone claps and says, “Pick a berry, pop a berry, one, two, THREE! That’s enough berries for me!”',
   '“Do you want one more berry?” asks Mister Gripe. Everybody shout, “NO, THANK YOU!” Now take a bow, {name}!',
 ];
 

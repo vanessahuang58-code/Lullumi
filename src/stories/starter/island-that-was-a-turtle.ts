@@ -37,7 +37,7 @@ const step2: PageTexts = [
   'Is it the crab in the sandcastle? They look inside. No! The crab is wide awake.',
   '{name} looks over the edge and sees a giant head. Its eyes are closed. The island is a giant turtle, swimming in its sleep!',
   '“I’ll shout to wake it up!” says Lumi. “No,” says {name}. “It might jump, and we would fall off. Let’s be gentle.”',
-  '{name} pats the turtle’s shell and sings softly. “Wake up, sleepy.”',
+  '{name} pats the turtle’s shell and whispers softly. “Wake up, sleepy.”',
   'The turtle opens its eyes. “Oh my! Hello! I slept so long that a tree grew on my back!”',
   '“Can you take us home?” asks {name}. “Yes!” says the turtle. It turns around and swims them safely home.',
   'They get back in their boat. “Are you coming?” they ask the crab. No! The crab likes a house that moves. Bye, crab!',

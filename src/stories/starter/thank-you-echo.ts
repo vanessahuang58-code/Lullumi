@@ -51,7 +51,7 @@ const step4: PageTexts = [
   'Soon grumbles are bouncing all around the canyon, from wall to wall, getting bigger and grumpier. Rumble, rumble, RUMBLE! A grumpy cloud gathers overhead.',
   'The canyon starts to shake. Little rocks wobble and roll down the walls. Clatter, clatter, clatter! A lizard runs for cover. “Uh-oh,” whispers Dream.',
   '{name} puts a finger to {name}’s lips. “Shh! The echo copies everything we say,” {name} whispers. “What if we gave it something nicer to say?”',
-  '{name} takes a breath and calls out, “Thank you, sun, for keeping us warm!” And the echo sings back, softly, “THANK YOU, SUN!” The rocks stop wobbling.',
+  '{name} takes a breath and calls out, “Thank you, sun, for keeping us warm!” And the echo calls back, softly, “THANK YOU, SUN!” The rocks stop wobbling.',
   '“Thank you, river!” “Thank you, shady tree!” “Thank you, friends!” With every thank-you, a flower blooms on the red rocks, until the whole canyon is full of color.',
   'The grumpy cloud floats away. “Thank you, echo!” calls Lumi. There’s a pause. Then the echo answers, all by itself: “YOU’RE VERY WELCOME!”',
 ];
@@ -65,7 +65,7 @@ const step5: PageTexts = [
   'Soon grumbles are bouncing all around the canyon, from wall to wall, growing bigger and grumpier with every bounce. Rumble, rumble, RUMBLE! A small grumpy cloud gathers overhead.',
   'The canyon starts to shake. Little rocks wobble and roll down the walls. Clatter, clatter, clatter! A lizard scurries for cover under a cactus. “Uh-oh,” whispers Dream, holding her ears.',
   '{name} puts a finger to {name}’s lips. “Shh! The echo copies everything we say,” {name} whispers. “We’ve been feeding it grumbles. What if we gave it something nicer to say?”',
-  '{name} takes a deep breath and calls out, “Thank you, sun, for keeping us warm!” And the echo sings back, softly and sweetly, “THANK YOU, SUN!” The rocks stop wobbling.',
+  '{name} takes a deep breath and calls out, “Thank you, sun, for keeping us warm!” And the echo calls back, softly and sweetly, “THANK YOU, SUN!” The rocks stop wobbling.',
   '“Thank you, river!” “Thank you, shady tree!” “Thank you, friends!” With every thank-you, a flower blooms on the red rocks, pink and yellow and blue, until the whole canyon is full of color.',
   'The grumpy cloud floats away, and a cool breeze blows. “Thank you, echo!” calls Lumi. There’s a long pause. Then the echo answers, all by itself: “YOU’RE VERY WELCOME!”',
 ];
@@ -79,7 +79,7 @@ const step6: PageTexts = [
   'Soon grumbles are bouncing all around the canyon, from wall to wall, growing bigger and grumpier with every bounce, like snowballs rolling downhill. Rumble, rumble, RUMBLE! A small, scowling cloud gathers overhead.',
   'The canyon starts to shake. Little rocks wobble and roll down the steep walls. Clatter, clatter, clatter! A lizard scurries for cover under a prickly cactus. “Uh-oh,” whispers Dream, holding her long ears down.',
   '{name} puts a finger to {name}’s lips. “Shh! The echo copies everything we say,” {name} whispers. “We’ve been feeding it grumbles all morning, so it’s full of grumpiness. What if we gave it something nicer to say?”',
-  '{name} takes a deep breath and calls out, “Thank you, sun, for keeping us warm!” And the echo sings back, softly and sweetly, like a choir, “THANK YOU, SUN!” The rocks stop wobbling at once.',
+  '{name} takes a deep breath and calls out, “Thank you, sun, for keeping us warm!” And the echo calls back, softly and sweetly, like a choir, “THANK YOU, SUN!” The rocks stop wobbling at once.',
   '“Thank you, river, for the sparkles!” “Thank you, shady tree!” “Thank you, friends, for coming with me!” With every thank-you, a flower blooms on the red rocks, pink and yellow and blue, until the whole canyon is bursting with color.',
   'The scowling cloud floats away, and a cool breeze blows through the canyon, smelling of flowers. “Thank you, echo!” calls Lumi. There’s a long, long pause. Then the echo answers, all by itself: “YOU’RE VERY WELCOME!”',
 ];

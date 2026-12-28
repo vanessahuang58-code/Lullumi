@@ -44,7 +44,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On Zibblewick Moon, down Flumpety Lane, Hobnella the hippo sings morning again: “Morning, Bonkle my clock! Morning, Wumpus my rug!”',
+  'On Zibblewick Moon, down Flumpety Lane, Hobnella the hippo calls good morning again: “Morning, Bonkle my clock! Morning, Wumpus my rug!”',
   'But her big eyes have gone foggly and blurred. She said “Morning, dear postman!” to a mop. How absurd!',
   '{name} spots a sign: “FIDDLESNATCH FIXES EYES!” Hobnella calls, “Come quick! A jar of moon-honey is your prize!”',
   'In hums Doctor Fiddlesnatch, a pack rat. “Diddle-dee! Drops go plip. Lettuce goes plop. Eyes shut, now, for me!”',

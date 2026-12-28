@@ -37,7 +37,7 @@ const step2: PageTexts = [
   '“You’re small, but you did what we couldn’t do,” says the big lion. “Everyone gets a turn!”',
   'Now the lion feels small. So Wendeline teaches him her rhyme. “Ears up, breathe slow, wait and see!”',
   'Now they all share the shade and the water. The lions even fan the hares with their tails!',
-  '{name} and Wendeline say a new rhyme. “I’m so little, but I can do big things!”',
+  '{name} and Wendeline say a new rhyme. “I’m little, but wait and see! There’s something big in me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

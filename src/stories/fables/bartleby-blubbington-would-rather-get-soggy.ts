@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'Rule four. This is a big one! NEVER put Bartleby and Henrietta in the same boat!',
   'But today is the Pie Fair, and it’s on an island. They both want to go. And Captain Squibb the puffin has only one boat. Uh-oh!',
   'Bartleby sits at the back. Henrietta sits at the front. They won’t look at each other. The boat goes up and down. Creak, creak!',
-  'Henrietta sings a very high note. “MEEEE!” It’s so high that the plug pops out of the boat! POP! Now there’s a hole in it!',
+  'Henrietta sings a very high note. It’s so high that the plug pops out of the boat! POP! Now there’s a hole in it!',
   'Water comes in at the front. That’s where Henrietta sits. “Good!” says Bartleby. “She’ll get wet, and I won’t!”',
   '“I won’t ask HIM to help me!” says Henrietta. She sits in the water. It gets higher and higher.',
   'Then the water gets to the back of the boat. Now Bartleby is wet too! His pie floats away. “Hey! Why am I wet?”',

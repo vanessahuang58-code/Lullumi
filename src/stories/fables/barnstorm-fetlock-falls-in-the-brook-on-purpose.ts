@@ -23,7 +23,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} helps Granny Chalkhorn. She’s a goat. They take things to the market. Barnstorm the donkey carries it all on his back.',
-  'They put a big bag of salt on his back. It’s heavy! Barnstorm sings a sad song about it. “Oh woe!” That means “Poor me!”',
+  'They put a big bag of salt on his back. It’s heavy! Barnstorm makes a big, sad fuss about it. “Oh woe!” That means “Poor me!”',
   'Then they put on a bag of sugar. Now he has sugar and salt! “Oh woe, poor me!”',
   'Then they put on a bag of fizzy candy powder. It’s called sherbet. Sherbet, sugar and salt! “OH WOE!”',
   'They come to a little river. Barnstorm shuts his eyes when he sings, so he doesn’t see a stone. He trips! SPLASH!',
@@ -43,7 +43,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} is helping Granny Chalkhorn the goat take things to the Moon Market. Barnstorm Fetlock the donkey carries everything.',
-  'Barnstorm doesn’t like heavy things, and he sings sad songs about all of them. On goes a big sack of salt. “Oh woe, my load!” says Barnstorm.',
+  'Barnstorm doesn’t like heavy things, and he sings sad songs about all of them. On goes a big sack of salt. “Oh woe, my load!” wails Barnstorm.',
   'On goes a sack of sugar. A sack of sugar and a sack of salt! “Oh woe, my load!”',
   'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!”',
   'At Fizzleford Brook, Barnstorm is singing with his eyes shut, so he doesn’t see the stone. He trips! SPLASH! In he goes, sacks and all!',
@@ -63,9 +63,9 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Granny Chalkhorn the goat sells things at the Moon Market, over Fizzleford Brook. Her shopping list is chalked on her horns. {name} is helping, and so is Barnstorm Fetlock the donkey.',
-  'Barnstorm wears a frilly collar and sings sad songs about everything. On Monday, on goes a sack of salt. “Oh woe, my load!” says Barnstorm. “My poor, poor back!”',
-  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and sings louder. “Oh woe, my load, my terrible load!”',
-  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” says Barnstorm, eyes shut tight, wobbling down the lane.',
+  'Barnstorm wears a frilly collar and sings sad songs about everything. On Monday, on goes a sack of salt. “Oh woe, my load!” wails Barnstorm. “My poor, poor back!”',
+  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and wails louder. “Oh woe, my load, my terrible load!”',
+  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” wails Barnstorm, eyes shut tight, wobbling down the lane.',
   'At Fizzleford Brook, Barnstorm is still singing with his eyes shut. He doesn’t see the slippery stone. Trip, wobble, SPLASH! In he goes, sacks and all.',
   'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade. Barnstorm stands up, and his sacks are as light as feathers. “Oh… JOY!”',
   'On Tuesday: sherbet, sugar, salt. At the brook, Barnstorm does a very grand, very slow faint. “Oh, I fall!” SPLASH. Fizz. Light again. Granny chalks “Hmm” on her horn.',
@@ -83,9 +83,9 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Granny Chalkhorn the goat sells things at the Moon Market, over Fizzleford Brook. Her shopping list is chalked on her curly horns. {name} is helping today, and so is Barnstorm Fetlock the donkey.',
-  'Barnstorm wears a frilly white collar and sings sad songs about absolutely everything. On Monday, on goes a sack of salt. “Oh woe, my load!” says Barnstorm. “My poor, poor back!”',
-  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and sings even louder. “Oh woe, my load, my terrible, terrible load!”',
-  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” says Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane.',
+  'Barnstorm wears a frilly white collar and sings sad songs about absolutely everything. On Monday, on goes a sack of salt. “Oh woe, my load!” wails Barnstorm. “My poor, poor back!”',
+  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and wails even louder. “Oh woe, my load, my terrible, terrible load!”',
+  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” wails Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane.',
   'At Fizzleford Brook, Barnstorm is still singing with his eyes shut. He doesn’t see the slippery green stone. Trip, wobble, SPLASH! In he goes, sacks and all, frilly collar first.',
   'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade, and the brook tastes sweet for a week. Barnstorm stands up. His sacks are light as feathers. “Oh… JOY!”',
   'On Tuesday: sherbet, sugar, salt. At the brook, Barnstorm does a very grand, very slow faint. “Oh, I fall!” SPLASH. Fizz. Light again. Granny Chalkhorn chalks a little “Hmm” on her horn.',
@@ -103,9 +103,9 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Granny Chalkhorn the goat sells things at the Moon Market, just over Fizzleford Brook. She never loses her shopping list, because it’s chalked on her curly horns. {name} is helping today, and so is Barnstorm Fetlock the donkey.',
-  'Barnstorm wears a frilly white collar and sings sad, swooping songs about absolutely everything. On Monday morning, on goes a sack of salt. “Oh woe, my load!” says Barnstorm, as if it weighs a ton. “My poor, poor back!”',
-  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes, lifts his chin and sings even louder. “Oh woe, my load, my terrible, terrible load!” A bird on the fence covers its ears.',
-  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” says Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane towards the brook. {name} runs ahead to warn Barnstorm.',
+  'Barnstorm wears a frilly white collar and sings sad, swooping songs about absolutely everything. On Monday morning, on goes a sack of salt. “Oh woe, my load!” wails Barnstorm, as if it weighs a ton. “My poor, poor back!”',
+  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes, lifts his chin and wails even louder. “Oh woe, my load, my terrible, terrible load!” A bird on the fence covers its ears.',
+  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” wails Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane towards the brook. {name} runs ahead to warn Barnstorm.',
   'Too late! At Fizzleford Brook, Barnstorm is still singing with his eyes shut. He doesn’t see the slippery green stone. Trip, wobble, SPLASH! In he goes, sacks and all, frilly collar first.',
   'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade, and the brook tastes sweet for a week. Barnstorm stands up, dripping. His sacks are as light as feathers. “Oh… JOY!” he says.',
   'On Tuesday: sherbet, sugar, salt. At the brook, Barnstorm does a very grand, very slow faint, like the end of an opera. “Oh, I fall!” SPLASH. Fizz. Light again. Granny Chalkhorn quietly chalks a little “Hmm” on her horn.',

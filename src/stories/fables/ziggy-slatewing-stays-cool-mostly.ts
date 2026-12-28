@@ -22,7 +22,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name} is on a farm. Here’s Ziggy. He’s a black bird called a jackdaw. He has a very, very long scarf!',
   'Down comes a big eagle. She picks up a giant pumpkin, and she flies away with it!',
-  '“I can do that,” says Ziggy. He says, “No flap, no fuss!” That means it’s easy. But is it?',
+  '“I can do that,” says Ziggy. He shrugs. “No flap, no fuss!” That means it’s easy. But is it?',
   'He tries to pick up a turnip. It’s too heavy! Then he trips on his scarf. Flump! “No flap, no fuss.”',
   'He tries a cabbage. It rolls down the hill, and Ziggy rolls too! SPLASH! They land in the pond.',
   'Then he sees a fluffy cloud on the grass. “Clouds aren’t heavy!” But it’s not a cloud. It’s a ram named Clancy! He’s a big sheep.',

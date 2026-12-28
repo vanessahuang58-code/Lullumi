@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'BONG! Three hours are up. Twyla wins! “Good job!” says the judge. “Now come back and do it again every Saturday!” Every Saturday? Oh no!',
   'Twyla goes home and tells Ingmar. He laughs. “Now you know why you didn’t have to work,” he says. “The farmer was saving you for the hard job!”',
   '“Please,” says Twyla to the farmer, “can I plough the field with Ingmar? I want to move!” The farmer smiles and says yes.',
-  'Ploughing is hard work! Puff, puff! But now Twyla can wiggle all she wants. She sings a new song. “Good old ox! We work side by side!”',
+  'Ploughing is hard work! Puff, puff! But now Twyla can wiggle all she wants. She makes up a new song. “Good old ox! We work side by side!”',
   'Ingmar sings too. Plod, plod! Now you do it! Clap, stomp and wiggle, {name}!',
 ];
 
@@ -60,7 +60,7 @@ const step3: PageTexts = [
   'That evening, Ingmar chuckles a low chuckle. “Now you know why you got the easy days. You were saved for the hard part.”',
   '“Please,” says Twyla, “can I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who loves standing still.',
   'Ploughing is hard! Puff, puff! But now Twyla can move all she wants, and her wiggles shake the seeds in. She says, “Proud old ox! Work, work, side by side!”',
-  'And Ingmar sings too, very deep. “Plod, plod!” Clap your hands, stomp your feet and wiggle, {name}! Me too, me too!',
+  'And Ingmar joins in too, very deep. “Plod, plod!” Clap your hands, stomp your feet and wiggle, {name}! Me too, me too!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -81,7 +81,7 @@ const step4: PageTexts = [
   'That evening, Ingmar comes home from the pond, dripping and cool. He chuckles a low, rumbly chuckle. “Now you know why you got all the easy days,” he says. “You were saved for the hard part.”',
   '“Please,” says Twyla, “may I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who adores standing still. Twyla is hitched up right beside Ingmar.',
   'Ploughing is hard! Puff, puff! But Twyla’s wiggles shake the seeds right into the soil. She makes up a new song: “Proud old ox! Work, work, side by side! Me too, me too, I wiggle and I plough!”',
-  'And Old Ingmar, who never sings, sings along in a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph!',
+  'And Old Ingmar, who never joins in, joins in with a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -102,7 +102,7 @@ const step5: PageTexts = [
   'That evening, Ingmar comes home from the pond, dripping and cool and rested. He chuckles a low, rumbly chuckle. “Now you know why you got all the easy days,” he says. “You were being saved for the hard part.”',
   '“Please,” says Twyla, “may I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who adores standing still and has never once wiggled. Twyla is hitched up right beside Ingmar.',
   'Ploughing is hard! Puff, puff! Her legs ache. But Twyla’s wiggles shake the seeds right into the soil. She makes up a new song: “Proud old ox! Work, work, side by side! Me too, me too, I wiggle and I plough!”',
-  'And Old Ingmar, who never, ever sings, sings along in a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! One more time!',
+  'And Old Ingmar, who never, ever joins in, joins in with a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! One more time!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -123,7 +123,7 @@ const step6: PageTexts = [
   'That evening, Ingmar comes home from the pond, dripping and cool and thoroughly rested. He chuckles a low, rumbly chuckle, the first one anybody has heard. “Now you know why you got all the easy days,” he says. “You were being saved for the hard part.”',
   '“Please,” says Twyla, very politely, “may I plough instead?” The farmer smiles and gives the rosette to Mrs Primm, a sheep who adores standing still and has never once wiggled in her life. Twyla is hitched up right beside Ingmar.',
   'Ploughing is hard! Puff, puff! Her legs ache and her bells are muddy. But Twyla’s wiggles shake the seeds right down into the soil. She makes up a new song: “Proud old ox! Work, work, side by side! Me too, me too, I wiggle and I plough!”',
-  'And Old Ingmar, who never, ever sings, sings along in a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! Everybody, one more time, all the way to the end of the row!',
+  'And Old Ingmar, who never, ever joins in, joins in with a voice as deep as a well. “Plod, plod!” Clap your hands, stomp your feet and wiggle, wiggle, {name}! Jingle, jingle! Hmph! Everybody, one more time, all the way to the end of the row!',
 ];
 
 export default {

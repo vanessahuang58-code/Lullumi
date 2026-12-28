@@ -24,7 +24,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Winslow is a mouse. He has no hair, so he wears a fluffy wig. He’s always calm. “Cool as snow,” he says.',
   'Every winter, the mice and the weasels have a snowball fight. The weasels always win. Splat!',
-  'This time, the mice pick three generals. A general is a leader. There’s Winslow. There’s Jitterella. There’s Pomeroy, who sings “Ta-ra, ta-RA!”',
+  'This time, the mice pick three generals. A general is a leader. There’s Winslow. There’s Jitterella. There’s Pomeroy, who hums “Ta-ra, ta-RA!”',
   '“Leaders should be easy to see!” says Pomeroy. So they each put a tall flag on their back.',
   '{name} comes to make snowballs for the mice. “Hurry!” says Jitterella. “We have lots of time,” says Winslow.',
   'Here we go! WHOOSH! The wind blows off Winslow’s wig. It lands right on a weasel’s nose!',
@@ -37,7 +37,7 @@ const step2: PageTexts = [
   '“Mice are so small,” says {name}. “You can go where weasels can’t!” So they dig a tunnel under the snow.',
   'The mice pop up all around the weasels! “Surprise!” The weasels didn’t see them coming!',
   'Nobody loses this time. The mice and the weasels are the same! They all drink cocoa together.',
-  '“It’s good to laugh when silly things happen,” says Winslow. {name} sings it with him. “Cool, cool, cool as snow!”',
+  '“It’s good to laugh when silly things happen,” says Winslow. {name} says it with him. “Cool, cool, cool as snow!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

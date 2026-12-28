@@ -64,7 +64,7 @@ const step4: PageTexts = [
   'On the planet live tiny round creatures called Snoozles, in little nightcaps. Snoozles love to sleep more than anything. But tonight their pillows slide, their blankets twirl, and their beds go spin, spin, spin.',
   '“We’ll help,” says {name}. First, Storm holds the little planet very gently in her big, strong paws. But whirr! It spins right out of them, like a top.',
   'Next, Lumi makes the funniest faces to take the planet’s mind off spinning: a crossed-eyes face, a puffed-cheeks face, a wiggly-nose face. The planet giggles… and spins even faster!',
-  'Then Nova sits very still and sings the softest lullaby. “Hush now, little planet, slow and round…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
+  'Then Nova sits very still and whispers the softest lullaby. “Hush now, little planet, slow and round…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
   'Everyone sighs. But Dream isn’t sighing. She points her long ears at the planet and listens very carefully. Under the whirring, there is a tiny sound: hee-hee-hee. “Something,” says Dream, “is tickling it.”',
   '{name} lies down at the very edge of the cloud and peeks underneath. There, stuck under the planet, is a little golden star, its five points tickling, tickling, tickling. No wonder it can’t stop!',
   'But the planet is very round and very wobbly, and the little star is stuck tight. Every time someone reaches for it, the planet wobbles away.',

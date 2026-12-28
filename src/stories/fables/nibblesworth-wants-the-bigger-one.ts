@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dorrie is a mouse who grows peas. She sings to them. “A pea in peace is fine by me!” That means she’s happy with a little.',
+  'Dorrie is a mouse who grows peas. She talks to them. “A pea in peace is fine by me!” That means she’s happy with a little.',
   'Her friend Nibblesworth came from town. “Come and see my home!” he said. “It’s bigger and better! MORE for me!”',
   '{name} rode the moon bus to town with them. The city was so bright!',
   'They went to a big hotel. The kitchen was full of food! There were huge cheeses and a very tall cake.',
@@ -39,7 +39,7 @@ const step2: PageTexts = [
   'So they went back to her home. There was no robot, and no dog. It was so nice and quiet.',
   'Dorrie made pea soup. There was a big bowl and a small one. He picked the SMALL one! “Yum!” he said.',
   'Now he was happy with a little too. So he said, “A pea in peace is fine by me!”',
-  'They all sang it with {name}. And what about the cheese in the water? The fish ate it!',
+  'They all said it with {name}. And what about the cheese in the water? The fish ate it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -65,7 +65,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'In Peapod Dell lived Dorrie, a mouse rather shy. She named all her peas, and she sang to the sky: “A pea in peace is fine by me!”',
+  'In Peapod Dell lived Dorrie, a mouse rather shy. She named all her peas, and she said to the sky: “A pea in peace is fine by me!”',
   'Then a moon bus brought Nibblesworth, proud as a king, in a sweet-wrapper bow tie. “Peas? Is that the whole thing? Come to town! Bigger! Better! MORE for me!”',
   'They rode the moon bus over craters and hills, with {name} just behind them, sharing the thrills, to Gleamford, the city of towers and light. Oh, what a sight!',
   'At the Hotel Splendorama, where {name} was a guest, was Nibblesworth’s pantry, the grandest and best: cheeses like cushions, and a cake nine layers high! “My, oh my!”',
@@ -80,7 +80,7 @@ const step4: PageTexts = [
   'Dorrie gave him Sir Pea. “It’s little, you see, but it’s real. Come to Peapod Dell with {name} and me!” So the moon bus bumped them home over hills all in bloom.',
   'In Peapod Dell: no WHIRR. In Peapod Dell: no WOOF. Just a cricket, a breeze and a bird on the roof. Nibblesworth listened, and let out a sigh.',
   'Dorrie served up pea soup, in a big bowl and small. Nibblesworth picked the smallest of all! He slurped. “This is better than cake!”',
-  'He took off his bow tie and tied it on Sir Pea, and he sang, nice and loud, so the whole Dell could see: “A pea in peace is fine by me!”',
+  'He took off his bow tie and tied it on Sir Pea, and he said, nice and loud, so the whole Dell could see: “A pea in peace is fine by me!”',
   'So they all shouted, {name} and both mice, loud and free: “A pea in peace is fine by me!” And the cheese in the fountain? The goldfish nibble it all day.',
 ];
 
@@ -101,7 +101,7 @@ const step5: PageTexts = [
   'Dorrie reached in her pocket and gave him Sir Pea. “It’s little, but real, as you see. Come home with me. There’s plenty of room.” So the bus bumped them home over hills in bloom.',
   'In Peapod Dell: no WHIRR. In Peapod Dell: no WOOF. Just a cricket, a breeze and a bird on the roof. Nibblesworth listened to nothing, and let out a sigh.',
   'Dorrie served up pea soup in a big bowl and small. Nibblesworth, guess what? He picked the smallest of all! He slurped and he smiled. “This is better than cake!”',
-  'He took off his bow tie, the sweet-wrapper one, and tied it on Sir Pea like a cape, for fun. And he sang, warm as can be, “A pea in peace is fine by me!”',
+  'He took off his bow tie, the sweet-wrapper one, and tied it on Sir Pea like a cape, for fun. And he said, warm as can be, “A pea in peace is fine by me!”',
   'So they all shouted, {name} and both mice, loud and free: “A pea in peace is fine by me!” And that cheese in the fountain? The goldfish of Gleamford have nibbles all day.',
 ];
 

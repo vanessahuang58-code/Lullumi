@@ -37,7 +37,7 @@ const step2: PageTexts = [
   '“My pick! Thank you!” says the goat, very softly. “I use it to ring the Moonbell. Nobody can sleep until it rings.”',
   'There’s a star on the bell, just like the one on the pick! Rasmus lifts Fritzi up. Tap! DINNNG!',
   'Now everyone on the mountain can sleep. The goats yawn. The birds yawn. Goodnight, mountain.',
-  'The goat gives them soft beds in his cave. “Fritzi AND Rasmus found a pick!” says Fritzi. “…I like this song,” says Rasmus.',
+  'The goat gives them soft beds in his cave. Fritzi calls out her new song: “Fritzi AND Rasmus found a pick!” “…I like this song,” says Rasmus.',
   '“Next time, whatever we find is ours,” says Fritzi. “…And the trouble?” asks Rasmus. “That’s ours too.”',
   '“Goodnight, Rasmus. Goodnight, {name}.” “…Good… night.” Zzz.',
 ];
@@ -58,7 +58,7 @@ const step3: PageTexts = [
   '“My pick! Oh, thank you!” says Brannigan Crag, very softly now. “I need it to ring the Moonbell. Nobody can sleep without it.”',
   '{name} points up at the star on the bell. It matches the handle! Rasmus lifts Fritzi up high. Tap! DINNNG!',
   'The bell sings over the mountain. The marmots yawn. The goats yawn. Even the eagles tuck their heads under their wings.',
-  'Brannigan gives them mossy beds in his cave. Fritzi says, “Fritzi AND Rasmus found a pick!” “…I like this song,” says Rasmus.',
+  'Brannigan gives them mossy beds in his cave. Fritzi calls out her new song: “Fritzi AND Rasmus found a pick!” “…I like this song,” says Rasmus.',
   '“Rasmus? Tomorrow, whatever we find is ours.” “…And whatever trouble?” “Ours too.” “…Good.”',
   '“Goodnight, Rasmus. Goodnight, {name}.” Rasmus takes a long, slow time. “…Good… night…” Zzzzz.',
 ];

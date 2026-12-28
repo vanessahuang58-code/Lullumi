@@ -180,7 +180,7 @@ export default {
     },
     {
       afterPage: 11,
-      ask: 'The Champ is stuck in the web! How should {name} ask the spider for help: with a polite please or a little song?',
+      ask: 'The Champ is stuck in the web! How should {name} ask the spider for help: with a polite please or a little rhyme?',
       options: [
         {
           icon: '🙏',
@@ -189,8 +189,8 @@ export default {
         },
         {
           icon: '🎵',
-          label: 'A little song',
-          line: '“Spider, spider, please let go!” says {name}.',
+          label: 'A little rhyme',
+          line: '“Spider, spider, thread so slow, please, oh please, let Fizzwick go!” says {name}.',
         },
       ],
     },

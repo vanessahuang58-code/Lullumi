@@ -6590,7 +6590,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTruth',
     blurb:
-      'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing say-along with a duck on holiday.',
+      'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing shout-along with a duck on holiday.',
     pages: 15,
     load: () => import('./fables/great-aunt-wavely-did-not-do-it'),
   },
@@ -7626,7 +7626,7 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'minnet-flinderling-and-the-very-loud-bedtime',
-    title: 'Minnet Flinderling and the Very Loud Bedtime (La-LAAA!)',
+    title: 'Minnet Flinderling and the Very Loud Bedtime',
     mood: 'bedtime',
     genre: 'fablesTogether',
     blurb:

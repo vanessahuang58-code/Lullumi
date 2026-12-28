@@ -102,7 +102,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond are singing their favourite song: “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green dinner plates. Everybody hop! Hop, hop, splash! What a happy, noisy pond.',
+  'Under three moons, the frogs of Plopwater Pond are chanting their favourite song: “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green dinner plates. Everybody hop! Hop, hop, splash! What a happy, noisy pond.',
   'But Sir Gulpwell Puddlesby, who made his own paper crown and it keeps slipping over his eyes, is grumbling. “Every proper pond has a king, and we don’t. It’s not fair!” Clap, clap! Stomp, stomp! “We want a KING!” Clap and stomp along!',
   'High above floats Nimbella the Weather Keeper, a big kind cloud in yellow rain boots, knitting a rainbow. She sighs a little drizzle. “Are you quite sure, my dears?” “YES!” So down falls a king: a great big, heavy log. SPLOOSH! Waves everywhere!',
   'The frogs hide under lily pads. But the log has soft green moss and a mushroom on top like a tiny hat, and it does nothing at all. Soon the frogs sunbathe on it, nap on it and dive off it. “A king who does nothing? Boring!” says Gulpwell.',

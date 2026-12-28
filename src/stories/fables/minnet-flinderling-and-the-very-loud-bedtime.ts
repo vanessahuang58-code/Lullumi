@@ -6,7 +6,7 @@ const step1: PageTexts = [
   'Hush Hollow. So still.',
   'Bubble! Pop! Dolphins!',
   'Here come the WHALES!',
-  'Pop! LA-LAAA! Ours!',
+  'Pop! “It’s OURS!”',
   'Nose to nose. Hmph.',
   '“Share?” “No!”',
   'Yawn. Still squabbling.',
@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Look, {name}! This is Minnet. She’s a very tiny fish. When it gets dark, she lights the lanterns in the sea.',
   'This is Hush Hollow. It’s behind a big rock, where the water is warm and still. It’s the best bed in the sea!',
   'Here come the dolphins! They want to sleep there. Bertrand is the first one. When he’s proud, he blows a bubble. Pop!',
-  'Here come the whales! They want to sleep there too. Grandpa Gorbel doesn’t talk. He sings, and he’s so loud! LA-LAAA!',
+  'Here come the whales! They want to sleep there too. Grandpa Gorbel doesn’t talk. He sings, and he’s so loud!',
   '“It’s OUR bed!” says Bertrand. Pop! His bubble tickles Gorbel’s nose. “It’s OUR bed!” says Gorbel. It’s so loud that it hurts their ears.',
   'Now they’re all mad. They look at each other, nose to nose. But behind them, a baby whale and a baby dolphin are playing!',
   'Minnet swims up to them. “Can you please share?” she asks. “You’re just a tiny fish!” they say. “We won’t listen to you!”',
@@ -134,7 +134,7 @@ const step6: PageTexts = [
 
 export default {
   id: 'minnet-flinderling-and-the-very-loud-bedtime',
-  title: 'Minnet Flinderling and the Very Loud Bedtime (La-LAAA!)',
+  title: 'Minnet Flinderling and the Very Loud Bedtime',
   mood: 'bedtime',
   genre: 'fablesTogether',
   voice: 'tender-lyrical',
