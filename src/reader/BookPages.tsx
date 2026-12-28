@@ -105,12 +105,16 @@ export function BookPages({
     </Stack>
   ));
 
+  const longest = Math.max(...pages.map(({ line = '', text }) => line.length + text.length));
+
   if (look === 'picture') {
     return (
-      <Stack gap="4">
-        {paintings}
-        {words}
-      </Stack>
+      <View style={styles.under}>
+        <View style={[styles.painting, { maxWidth: sideWidth(longest, lettersInWideLine) }]}>
+          {paintings}
+        </View>
+        <View>{words}</View>
+      </View>
     );
   }
   if (beside) {
@@ -122,7 +126,6 @@ export function BookPages({
       </View>
     );
   }
-  const longest = Math.max(...pages.map(({ line = '', text }) => line.length + text.length));
   return (
     <View style={styles.sides}>
       {pages.map(({ label }, i) => (
@@ -138,19 +141,26 @@ export function BookPages({
 /** The space above and below a painting that the page's edges and the buttons take. */
 const aroundPainting = 190;
 const lettersInLine = 36;
+/** The words under a picture book's painting are wider than it. */
+const lettersInWideLine = 64;
 const lineHeight = 34;
+/** Between a painting and the words under it. */
+const gap = 16;
 
 /**
  * How wide one side of the book gets. Its square painting is as tall as it is
  * wide, so on a low window it leaves room for this many letters under it. The
  * iPhone and iPad app's screens are tall enough.
  */
-function sideWidth(lettersBelow = 0) {
-  const below = Math.ceil(lettersBelow / lettersInLine) * lineHeight;
+function sideWidth(lettersBelow = 0, inLine = lettersInLine) {
+  const lines = Math.ceil(lettersBelow / inLine);
+  const below = lines && gap + lines * lineHeight;
   return cssSize(`max(360px, 100vh - ${aroundPainting + below}px)`, '100%' as const);
 }
 
 const styles = StyleSheet.create({
+  under: { alignItems: 'center', gap },
+  painting: { width: '100%' },
   sides: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -162,7 +172,7 @@ const styles = StyleSheet.create({
   // right, under the music button, but first when they wrap.
   beside: { flexDirection: 'row-reverse', alignItems: 'center' },
   // Two of these fit beside each other on a tablet, and wrap under each other on a phone.
-  side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap: 16 },
+  side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap },
   // An upright tablet has room for the painting above the words.
   besideSide: { flexBasis: 420 },
 });
