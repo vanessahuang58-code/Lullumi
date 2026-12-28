@@ -132,7 +132,7 @@ export default {
     origin: 'Aesop’s Fables (two fables woven together)',
   },
   blurb:
-    'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Sing, stomp and freeze along with {name} until the frogs remember what they had all along.',
+    'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Croak, stomp and freeze along with {name} until the frogs remember what they had all along.',
   lesson:
     'Notice the good things you already have before you wish them away for something “better”.',
   artStyle:
