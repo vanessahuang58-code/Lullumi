@@ -548,7 +548,7 @@ function BookFlow({
   const hearing =
     night && narration !== undefined && next !== undefined && !heardSteps.has(current);
 
-  // The page showing and the one after it, with `{name}` still in place.
+  // What is showing and what comes after it, with `{name}` still in place.
   const soon = shown
     .slice(current, current + 2)
     .map((step) => {
@@ -708,7 +708,7 @@ function BookFlow({
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
             <Page
               pictureFirst={step.kind === 'page'}
-              wide={step.kind === 'page' && step.pages.length > 1}
+              wide={step.kind === 'page' && step.pages.length > 1 && 'open'}
             >
               {renderStep(step, at)}
             </Page>

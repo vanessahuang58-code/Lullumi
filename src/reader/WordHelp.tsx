@@ -1,5 +1,5 @@
 import { a11yState, Button, Dialog, Inline, Stack, Text, useTheme } from '@reactive/silk-native';
-import { StyleSheet, Text as Words } from 'react-native';
+import { Platform, StyleSheet, Text as Words, type TextStyle } from 'react-native';
 
 import { say } from '@/reading/speech';
 import { isNewWord, noteFor, soundParts, tokens } from '@/reading/words';
@@ -26,6 +26,7 @@ export function PageWords({
   turn = false,
   follow = false,
   secondary = false,
+  roomy = false,
 }: {
   readonly text: string;
   /** Opens a word's card; leave out when word help is off. */
@@ -40,6 +41,8 @@ export function PageWords({
   readonly follow?: boolean;
   /** For the line an answer added: read softer, in italics. */
   readonly secondary?: boolean;
+  /** For words with a side of the screen to themselves: they grow with a big screen. */
+  readonly roomy?: boolean;
 }) {
   const { semantic } = useTheme().theme;
   const { accent, success } = semantic.color.tones;
@@ -48,7 +51,7 @@ export function PageWords({
     <Text
       role="body"
       tone={secondary ? 'secondary' : undefined}
-      style={[styles.words, secondary && styles.line]}
+      style={[styles.words, roomy && roomyWords, secondary && styles.line]}
     >
       {tokens(text).map((token, at) => {
         const lit = glowing?.[at] === true;
@@ -191,6 +194,15 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
     </Button>
   ));
 }
+
+// The browser takes any CSS length where React Native's types want a number.
+const roomyWords: TextStyle | undefined =
+  Platform.OS === 'web'
+    ? {
+        fontSize: 'clamp(22px, min(100vw / 56, (100vh - 190px) / 24), 32px)' as unknown as number,
+        lineHeight: '1.55' as unknown as number,
+      }
+    : undefined;
 
 const styles = StyleSheet.create({
   words: { fontSize: 22, lineHeight: 34 },

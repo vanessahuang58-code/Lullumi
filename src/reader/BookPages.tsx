@@ -20,7 +20,7 @@ const mostWordsInPairs = 60;
  */
 export function fitsInPairs(story: StarterStory, { age, level }: StoryVersion): boolean {
   const pages = story.text[age][level];
-  const words = pages.reduce((count, page) => count + page.split(/\s+/).length, 0);
+  const words = pages.reduce((count, page) => count + tokens(page).length, 0);
   return words <= pages.length * mostWordsInPairs;
 }
 
@@ -92,6 +92,7 @@ export function BookPages({
             turn={glow?.turn}
             follow
             secondary={i === 0}
+            roomy={onePicture && pages.length > 1}
           />
         );
       })}
@@ -107,17 +108,19 @@ export function BookPages({
     );
   }
   if (onePicture) {
+    const side = [styles.chapterSide, { maxWidth: sideWidth(0) }];
     return (
-      <View style={[styles.sides, styles.wordsLeft]}>
-        <View style={styles.side}>{paintings[0]}</View>
-        <View style={styles.side}>{words}</View>
+      <View style={[styles.sides, styles.chapter]}>
+        <View style={side}>{paintings[0]}</View>
+        <View style={side}>{words}</View>
       </View>
     );
   }
+  const longest = Math.max(...pages.map(({ line = '', text }) => line.length + text.length));
   return (
-    <View style={[styles.sides, styles.openBook]}>
+    <View style={styles.sides}>
       {pages.map(({ label }, i) => (
-        <View key={label} style={styles.side}>
+        <View key={label} style={[styles.side, { maxWidth: sideWidth(longest) }]}>
           {paintings[i]}
           {words[i]}
         </View>
@@ -126,18 +129,36 @@ export function BookPages({
   );
 }
 
-/** The app's iPhone and iPad screens are tall enough; a laptop's window may not be. */
-const openWidth = Platform.select<ViewStyle['maxWidth']>({
-  web: 'max(640px, 200vh - 800px)' as `${number}%`,
-  default: '100%',
-});
+/** The space above and below a painting that the page's edges and the buttons take. */
+const aroundPainting = 190;
+const lettersInLine = 36;
+const lineHeight = 34;
+
+/**
+ * How wide one side of the book gets. Its square painting is as tall as it is
+ * wide, so on a low window it leaves room for this many letters under it. The
+ * browser works it out; the app's iPhone and iPad screens are tall enough.
+ */
+function sideWidth(lettersBelow: number): ViewStyle['maxWidth'] {
+  if (Platform.OS !== 'web') return '100%';
+  const below = Math.ceil(lettersBelow / lettersInLine) * lineHeight;
+  // The browser takes any CSS length where React Native's types want a number.
+  return `max(360px, 100vh - ${aroundPainting + below}px)` as `${number}%`;
+}
 
 const styles = StyleSheet.create({
-  sides: { flexDirection: 'row', flexWrap: 'wrap', gap: 32, alignItems: 'flex-start' },
-  // The painting on the right, under the music button, but first when they wrap.
-  wordsLeft: { flexDirection: 'row-reverse' },
-  // Smaller on a low window, so the words under the paintings show without scrolling.
-  openBook: { width: '100%', maxWidth: openWidth, alignSelf: 'center' },
+  sides: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 32,
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+  },
+  // The words level with the middle of the painting. The painting is on the
+  // right, under the music button, but first when they wrap.
+  chapter: { flexDirection: 'row-reverse', alignItems: 'center' },
   // Two of these fit beside each other on a tablet, and wrap under each other on a phone.
   side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap: 16 },
+  // An upright tablet has room for the painting above the words.
+  chapterSide: { flexGrow: 1, flexShrink: 1, flexBasis: 420, minWidth: 0, gap: 16 },
 });

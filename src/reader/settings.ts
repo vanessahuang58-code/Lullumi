@@ -22,9 +22,12 @@ export const nameMaxLength = 24;
 export const readAloudOften = ['off', 'some', 'every'] as const;
 export type ReadAloudOften = (typeof readAloudOften)[number];
 
-/** Whether a page (counted from 0) waits to be read aloud: "Sometimes" is every third page. */
-export function pageWaits(often: ReadAloudOften, page: number): boolean {
-  return often === 'every' || (often === 'some' && page % 3 === 1);
+/**
+ * Whether a page turn (counted from 0) waits for reading aloud: "Sometimes" is
+ * every third one, whether it shows one page or two.
+ */
+export function pageWaits(often: ReadAloudOften, turn: number): boolean {
+  return often === 'every' || (often === 'some' && turn % 3 === 1);
 }
 
 /**

@@ -61,9 +61,9 @@ const confirmMs = 4000;
 
 /**
  * Settings, for grown-ups: the parent's account, the child's name, grade and
- * character, how books look, reading help, Repeat after me, the books' language, Day and Night, how many new
- * stories a day, safety notes from the story maker, and where true facts come from, behind a quick
- * question a young child can't answer.
+ * character, how books look, reading help, Repeat after me, the books' language, Day and Night,
+ * how many new stories a day, safety notes from the story maker, and where true facts come from,
+ * behind a quick question a young child can't answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
