@@ -131,10 +131,10 @@ TENS = ('', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eight
 
 
 def year_words(year):
-    """1899 as "eighteen 99", which the voice would call "one thousand eight hundred ninety-nine"."""
+    """1899 as "18 99", which the voice would call "one thousand eight hundred ninety-nine"."""
     century, rest, decade = year.groups()
     if decade:
-        rest = 'hundreds' if rest == '00' else re.sub('ys$', 'ies', f'{TENS[int(rest[0])]}s')
+        rest = 'hundreds' if rest == '00' else 'tens' if rest == '10' else re.sub('ys$', 'ies', f'{TENS[int(rest[0])]}s')
     elif rest == '00':
         rest = 'hundred'
     elif rest[0] == '0':
@@ -146,9 +146,11 @@ def spoken_text(text):
     """The text as the voice should read it."""
     text = re.sub(r'\bI’M\b', 'I’m', text)
     text = re.sub(r'(?<![\d,.])(1[1-9]|20(?=[1-9]))(\d\d)(s?)\b(?!,\d)', year_words, text)
-    text = re.sub(r'\b(\d+)/(\d+)\b', r'\1 out of \2', text)
+    # Scores, as in "Floating: 10/10."
+    text = re.sub(r'\b(\d+)/(10)\b', r'\1 out of \2', text)
     # Shouted words in capitals would be spelled out.
-    text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
+    text = re.sub(r'\b[A-Z]{2,}\b',
+                  lambda m: m[0] if m[0] in SOUNDS['names'] else m[0].capitalize(), text)
     # The full stop of a title would be a pause: "Mrs. … Crumb".
     text = re.sub(r'\b(Mrs?|Ms|Dr)\.(?=\s)', r'\1', text)
     return text.translate(str.maketrans('’“”', '\'""'))
@@ -309,7 +311,7 @@ def best(text):
                     kept = difflib.SequenceMatcher(None, ''.join(plain(text)), ''.join(
                         plain(' '.join(word for word, _ in left)))).ratio()
                     if len(heard) >= len(plain(text)) and kept > most:
-                        first, most = (sound, heard, same(heard, text)), kept
+                        first, most = (sound, heard, False), kept
                     continue
             else:
                 sound = speak(text, speed)
