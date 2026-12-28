@@ -213,7 +213,7 @@ describe('MakeStory story starters', () => {
       expect(shown()).not.toBe(before);
     }
     expect((button(/Switch it \(0 left\)/) as HTMLButtonElement).disabled).toBe(true);
-    expect(screen.getByText(/That was the last one/)).toBeTruthy();
+    expect(button(/About: Switch it/)).toBeTruthy();
 
     // Closing and opening again brings the same one back, not more switches.
     const last = shown();
@@ -221,6 +221,20 @@ describe('MakeStory story starters', () => {
     expect(screen.queryByTestId('spark')).toBeNull();
     fireEvent.click(button(/Get a story starter/));
     expect(shown()).toBe(last);
+  });
+
+  it('gives one of the kind picked since the last starter', async () => {
+    await renderForm();
+    for (const kind of ['Little mystery', 'Bedtime adventure', 'Big galaxy adventure']) {
+      fireEvent.click(screen.getByRole('radio', { name: new RegExp(kind) }));
+      const before = screen.queryByTestId('spark');
+      expect(before).toBeNull();
+      fireEvent.click(button(/Get a story starter/));
+      fireEvent.click(button(/Use my own idea/));
+    }
+    // The first came free; each new kind used a switch.
+    fireEvent.click(button(/Get a story starter/));
+    expect(button(/Switch it \(6 left\)/)).toBeTruthy();
   });
 
   it('makes the story from the starter and what was added, then starts fresh', async () => {

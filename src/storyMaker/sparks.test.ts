@@ -83,6 +83,19 @@ describe('a story built on a spark', () => {
     expect(text).toMatch(/a unicorn named Pip/i);
   });
 
+  it('tells every thing they add, also beside the starter’s own', () => {
+    const spark: Spark = { ...unicorn, premise: 'heavy-load', thing: 'teapot' };
+    const made = make(
+      spark,
+      'We bring an umbrella, a kite and a drum. She has a red dress, big wings and a hat. We eat pizza',
+    );
+    const text = told(made);
+    for (const added of ['teapot', 'an umbrella', 'kite', 'drum', 'pizza'])
+      expect(text).toContain(added);
+    expect(text).toContain('with a red dress, big wings and a hat');
+    expect(text).toContain('“I love your red dress, big wings and hat,”');
+  });
+
   it('changes who it is about when they ask', () => {
     const text = told(make(unicorn, 'make it a green dragon with big wings'));
     expect(text).toMatch(/a green dragon named Pip with big wings/i);

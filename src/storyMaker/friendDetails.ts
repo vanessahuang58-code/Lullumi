@@ -1,7 +1,7 @@
 import { removeBlocked } from '@/safety/blockedWords';
 
 import { isFriendlyName, saidAbout } from './ideas';
-import { capitalize, withArticle } from './template';
+import { capitalize, readsAsMany, withArticle } from './template';
 
 /** What a family said about how the story's friend looks: "The unicorn is blue and has a red horn." */
 export interface FriendDetails {
@@ -55,7 +55,17 @@ function inOrder(phrase: string): string {
   return [...plain.slice(0, 2), colored.slice(0, 2).join(' and ')].filter(Boolean).join(' ');
 }
 
-const isMany = (word: string) => /s$/.test(word) || ['feet', 'teeth', 'fur', 'hair'].includes(word);
+const isMany = (word: string) =>
+  readsAsMany(word) || ['feet', 'teeth', 'fur', 'hair'].includes(word);
+
+/** What a friend is without its list's own color or size, so a blue "black bear" is a blue bear. */
+export function withoutLook(kind: string): string {
+  const [first, ...others] = kind.split(' ');
+  return others.length && lookWords.includes(first!.toLowerCase()) ? others.join(' ') : kind;
+}
+
+/** How many things a friend has or wears, so its first sentence still reads well. */
+const mostFeatures = 3;
 
 /** How the text says what the friend is: "black bear", or only "bear". */
 function kindIn(text: string, kind: string | undefined): string | undefined {
@@ -97,10 +107,11 @@ export function readDetails(
   const addFeature = (how: string, what: string, count?: string) => {
     const words = [inOrder(how.toLowerCase()), what.toLowerCase()].filter(Boolean).join(' ');
     const counted = count && /two|three|four/i.test(count) ? `${count.toLowerCase()} ` : '';
-    if (features.length < 2 && !features.some((f) => f.endsWith(what.toLowerCase())))
-      features.push(
-        counted ? counted + words : isMany(what.toLowerCase()) ? words : withArticle(words),
-      );
+    if (features.length === mostFeatures || features.some((f) => f.endsWith(what.toLowerCase())))
+      return;
+    features.push(
+      counted ? counted + words : isMany(what.toLowerCase()) ? words : withArticle(words),
+    );
     heard.push(...words.split(' ').filter((w) => w !== 'and'));
   };
 

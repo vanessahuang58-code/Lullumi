@@ -93,6 +93,12 @@ export function useStoryStarter() {
     }
   }
 
+  function switchSpark() {
+    if (switchesLeft === 0) return;
+    const seen = sparks.map((s) => s.premise);
+    setSparks([...sparks, newSpark(kind, seen)]);
+  }
+
   const left = storiesLeft(limit, { on, most });
   // Not when a grown-up's pick leaves no room for the extra story, or once it is made.
   const showStars =
@@ -118,19 +124,12 @@ export function useStoryStarter() {
     switchesLeft,
     /** Shows a spark: the one they closed, or their first. */
     openSpark: () => {
-      if (!sparks.length) setSparks([newSpark(kind, [])]);
+      const last = sparks.at(-1);
+      // A kind picked since then asks for a starter of that kind.
+      if (!last || (kind && last.kind !== kind)) switchSpark();
       setSparkOpen(true);
     },
-    switchSpark: () => {
-      if (switchesLeft > 0)
-        setSparks([
-          ...sparks,
-          newSpark(
-            kind,
-            sparks.map((s) => s.premise),
-          ),
-        ]);
-    },
+    switchSpark,
     closeSpark: () => setSparkOpen(false),
     making,
     failed: status === 'failed',

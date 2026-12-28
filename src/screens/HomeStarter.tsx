@@ -71,7 +71,6 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
           {/* A story starter already has its kind. */}
           {starter?.spark ? null : (
             <>
-              {' '}
               <Button
                 variant="ghost"
                 tone="accent"

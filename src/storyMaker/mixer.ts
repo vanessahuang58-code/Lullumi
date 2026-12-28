@@ -9,7 +9,7 @@ import {
 import { loadDictionary, type Dictionary } from '@/words/dictionary';
 import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
 
-import { lookWords, readDetails, type FriendDetails } from './friendDetails';
+import { readDetails, withoutLook, type FriendDetails } from './friendDetails';
 import { readIdea, isNamedThing, type Idea, type IdeaFriend } from './ideas';
 import {
   decks,
@@ -331,23 +331,31 @@ function withSaid(
   hasExtraFriend: boolean,
 ): readonly PagePlan[] {
   const plot = pages.flatMap((page) => page.lines.map((l) => l.core)).join(' ');
-  const missing = (slot: string, said: readonly string[]) =>
-    said.length > 0 && !plot.includes(`{${slot}`);
-  const brought = (
-    [
-      ['thing', idea.things],
-      ['toy', idea.toys],
-      ['ride', idea.rides],
-      ['instrument', idea.instruments],
-    ] as const
-  ).find(([slot, said]) => missing(slot, said))?.[0];
+  /** What was said for a slot and the plot doesn't tell; the slot's own first one stays a slot. */
+  const untold = (slot: string, said: readonly string[]) =>
+    said.flatMap((text, i) => {
+      if (i > 0) return readsAsMany(text) ? text : withArticle(text);
+      return plot.includes(`{${slot}`) ? [] : `{${slot}}`;
+    });
+  const brought = [
+    ...untold('thing', idea.things),
+    ...untold('toy', idea.toys),
+    ...untold('ride', idea.rides),
+    ...untold('instrument', idea.instruments),
+  ].slice(0, mostBrought);
+  const packed = idea.foods.filter((_, i) => i > 0 || !plot.includes('{food'));
   const first = [
     ...(hasExtraFriend ? [line('{pal} came too!', '{pal} had come along to play, too.')] : []),
-    ...(brought
-      ? [line(`{name} had {${brought}}.`, `{name} had brought along {${brought}}, just in case.`)]
+    ...(brought.length
+      ? [
+          line(
+            `{name} had ${inWords(brought)}.`,
+            `{name} had brought along ${inWords(brought)}, just in case.`,
+          ),
+        ]
       : []),
-    ...(missing('food', idea.foods)
-      ? [line('Yum, {food}!', '{name} had packed some {food} to share.')]
+    ...(packed.length
+      ? [line(`Yum, ${inWords(packed)}!`, `{name} had packed some ${inWords(packed)} to share.`)]
       : []),
   ];
   const last = kindWord(idea.details);
@@ -358,9 +366,15 @@ function withSaid(
   });
 }
 
+/** How many things the child brings along at most, so page 1 stays a page. */
+const mostBrought = 4;
+
+/** "a kite", "a kite and a drum", "a kite, a drum and a teapot". */
+const inWords = (items: readonly string[]) => items.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
 /** What the child says about how the friend looks, near the end. */
 function kindWord(details: FriendDetails | undefined): Line | undefined {
-  const feature = details?.features[0]?.replace(/^an? /, '');
+  const feature = inWords((details?.features ?? []).map((f) => f.replace(/^an? /, '')));
   if (feature)
     return line(
       `“I love your ${feature}!”`,
@@ -911,7 +925,7 @@ function castFriend(
   const name = idea.friend?.name ?? picker.pick(friendNames, (n) => `name:${n}`);
   if (idea.friend?.name) picker.note(`name:${name}`);
   const { look, features = [], about: does } = idea.details ?? {};
-  const has = features.length ? `with ${features.join(' and ')}` : '';
+  const has = features.length ? `with ${inWords(features)}` : '';
   const first = [
     withArticle(look ? `${look} ${withoutLook(kind)}` : kind),
     `named ${name}`,
@@ -919,12 +933,6 @@ function castFriend(
     idea.friend?.about ?? does,
   ];
   return { first: first.filter(Boolean).join(' '), later: name, kind };
-}
-
-/** What a friend is without its list's own color or size, so a blue "black bear" is a blue bear. */
-function withoutLook(kind: string): string {
-  const [first, ...others] = kind.split(' ');
-  return others.length && lookWords.includes(first!.toLowerCase()) ? others.join(' ') : kind;
 }
 
 /** The second friend a family added, by the name they gave or a fresh one. */

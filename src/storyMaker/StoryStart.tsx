@@ -17,9 +17,11 @@ import { StyleSheet, Text as Words, View } from 'react-native';
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
+import { longestSaid } from '@/safety/safetyNotes';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { themes } from '@/theme/themes';
+import { InfoTip } from '@/ui/InfoTip';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
 import { SparkButton } from '@/ui/SparkLink';
@@ -96,7 +98,7 @@ export function IdeaBox({
           }
           accessibilityLabelledBy={label}
           autoComplete="off"
-          maxLength={300}
+          maxLength={longestSaid}
           multiline
           style={byDay && styles.mist}
         />
@@ -125,7 +127,7 @@ function SparkCard({
               {spark.text}
             </Text>
           </Inline>
-          <Inline gap="2" wrap="wrap">
+          <Inline gap="2" align="center" wrap="wrap">
             <Button
               variant="soft"
               tone="accent"
@@ -135,15 +137,15 @@ function SparkCard({
             >
               {`🔄 Switch it (${switchesLeft} left)`}
             </Button>
+            {switchesLeft === 0 ? (
+              <InfoTip label="About: Switch it">
+                That was the last one! Build on it together, or tell Lumi your own idea.
+              </InfoTip>
+            ) : null}
             <Button variant="ghost" tone="accent" size="sm" onPress={closeSpark}>
               ✏️ Use my own idea
             </Button>
           </Inline>
-          {switchesLeft === 0 ? (
-            <Text role="bodySm" tone="secondary">
-              That was the last one! Build on it together, or tell Lumi your own idea.
-            </Text>
-          ) : null}
         </Stack>
       </Card>
     </ByDay>
