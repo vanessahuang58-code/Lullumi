@@ -9,6 +9,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 
 import { Confetti } from './Confetti';
 import type { LookValues } from './look';
+import { nextPose, type PoseName } from './poses';
 import { Stage } from './Stage';
 
 /** What the speaker button says: everything on the screen. Its recording is listed in scripts/narration/app-lines.json. */
@@ -33,6 +34,13 @@ const cheers = {
   ],
 } as const;
 
+/** Cheers that move out of the way of a pose on a narrow screen. */
+const madeRoom: Partial<Record<PoseName, Readonly<Record<string, { x: number; y: number }>>>> = {
+  fist: { 'Wow!': { x: 0.13, y: 0.44 }, 'You\ndid it!': { x: 0.13, y: 0.22 } },
+  sit: { 'You\ndid it!': { x: 0.86, y: 0.21 } },
+  book: { 'You\ndid it!': { x: 0.86, y: 0.21 } },
+};
+
 const popIn = css.keyframes({
   '0%': { opacity: 0, transform: [{ scale: 0.2 }] },
   '60%': { opacity: 1, transform: [{ scale: 1.1 }] },
@@ -46,8 +54,8 @@ const bob = css.keyframes({
 });
 
 /**
- * The finished character's big moment: ta-da! The kid stands on their moonstone
- * with their friend beside them, while confetti flies and cheers
+ * The finished character's big moment: ta-da! The kid strikes a pose on their
+ * moonstone with their friend beside them, while confetti flies and cheers
  * pop up around them. `next` is the button that goes on.
  */
 export function Tada({
@@ -60,11 +68,16 @@ export function Tada({
   readonly onBack: () => void;
 }) {
   const still = useReducedMotion();
+  const [pose] = useState(nextPose);
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const [stage, setStage] = useState({ w: 0, h: 0 });
-  const wide = stage.w > 700;
-  // The big words shrink to fit a tablet, or a phone on its side.
-  const fit = wide ? Math.max(0.55, Math.min(1, stage.w / 1100, stage.h / 560)) : 1;
+  const wide = stage.w > 700 && stage.w > stage.h * 1.15;
+  // The big words shrink for a phone on its side, and the small ones grow on a tablet held upright.
+  const fit = wide
+    ? Math.max(0.55, Math.min(1, stage.w / 1100, stage.h / 560))
+    : Math.max(1, Math.min(1.6, stage.w / 430));
+  // A tablet has room to keep the top ones clear of the title.
+  const down = !wide && fit > 1 ? 0.05 : 0;
   return (
     <View
       style={styles.fill}
@@ -85,9 +98,10 @@ export function Tada({
       >
         {stage.w > 0 ? (
           <>
-            <Stage look={look} {...stage} cheering />
-            {cheers[wide ? 'wide' : 'narrow'].map(({ word, x, y, turn, color, ...cheer }, i) => {
+            <Stage look={look} {...stage} cheering pose={pose} />
+            {cheers[wide ? 'wide' : 'narrow'].map(({ word, turn, color, ...cheer }, i) => {
               const size = cheer.size * fit;
+              const { x, y } = (!wide && madeRoom[pose]?.[word]) || cheer;
               return (
                 <Animated.View
                   key={word}
@@ -96,7 +110,10 @@ export function Tada({
                   aria-hidden
                   style={[
                     styles.cheer,
-                    { left: x * stage.w - cheerWidth / 2, top: Math.max(2, y * stage.h - size) },
+                    {
+                      left: x * stage.w - cheerWidth / 2,
+                      top: Math.max(2, (y + down) * stage.h - size),
+                    },
                     !still && [moving.bob, { animationDelay: `${i * -0.8}s` }],
                   ]}
                 >

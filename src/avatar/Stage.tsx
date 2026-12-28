@@ -10,6 +10,7 @@ import { Companion, type Trick } from './Companion';
 import { Frame, frameFor } from './Frame';
 import { Hero } from './Hero';
 import type { LookValues } from './look';
+import type { PoseName } from './poses';
 import {
   accessories,
   companionLabel,
@@ -89,7 +90,7 @@ export interface Cheer {
  * with a sparkle where the pick changed them. Tapping part of the kid calls
  * `onPart`. With `friendOnly`, the companion stands alone in the middle,
  * bigger, while the child dresses it up. When `cheering`, there is no frame:
- * the kid springs up with an arm in the air, and the friend does its tricks.
+ * the kid springs up in a `pose`, and the friend does its tricks.
  */
 export function Stage({
   look,
@@ -100,6 +101,7 @@ export function Stage({
   cheer,
   onPart,
   cheering = false,
+  pose,
 }: {
   readonly look: LookValues;
   readonly w: number;
@@ -109,6 +111,7 @@ export function Stage({
   readonly cheer?: Cheer;
   readonly onPart?: (part: KidPart) => void;
   readonly cheering?: boolean;
+  readonly pose?: PoseName;
 }) {
   const still = useReducedMotion();
   const [trick, setTrick] = useState<{ kind: Trick; count: number } | null>(null);
@@ -124,7 +127,8 @@ export function Stage({
     : `Your character: a ${kidNames[look.kid].toLowerCase()} with ${hairWords(look)}${companion ? `, and ${companionLabel(companion)}` : ''}`;
   const worn = look.accessories.flatMap((a): readonly Accessory[] => {
     const accessory = accessories[a];
-    return accessory ? [accessory] : [];
+    // In a pose, whatever they hold or carry is put down.
+    return accessory && !(pose && accessory.place === 'bag') ? [accessory] : [];
   });
   // Hair that stands higher than the painting's frame needs room, as a tall hat or flames do.
   const layers = kidLayers[look.kid];
@@ -265,7 +269,7 @@ export function Stage({
                     style={[{ transformOrigin: '50% 100%' }, cheering && !still && rejoicing]}
                   >
                     <Zoom value={view.scale * place.scale}>
-                      <Hero look={look} still={still} />
+                      <Hero look={look} still={still} pose={pose} />
                     </Zoom>
                   </Animated.View>
                 </Animated.View>
