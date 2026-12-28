@@ -158,6 +158,12 @@ describe('Library', () => {
     },
   );
 
+  it('says what will come first while there is nothing of their own', async () => {
+    mockSignedIn = true;
+    renderLibrary();
+    expect(await screen.findByText(/^Books you give a heart/)).toBeTruthy();
+  });
+
   it('puts books given a heart first, for their own time of day', async () => {
     const [day, night] = (['daytime', 'bedtime'] as const).map((mood) =>
       stories.find((s) => s.mood === mood)!,
@@ -167,6 +173,7 @@ describe('Library', () => {
     renderLibrary();
     const row = await screen.findByLabelText('💜 My Favorites, 1 story');
     expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
+    expect(screen.queryByText(/^Books you give a heart/)).toBeNull();
     forget('favorites');
   });
 
