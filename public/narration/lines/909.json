@@ -238,6 +238,7 @@
 "“Clip-clop, clap-clap, up the hill we go!” sings Grumbleby.": ["8ac64c9e0f41f14634b4562ef9de41ca"],
 "“Fair enough,” says Mum.": ["cb5d4bc41e374e5895761d676f7d5c2b"],
 "“Grenville, you are SO white,” says Rufina.": ["8266b00ba6c618f0ad4e8cb37ef75fb6"],
+"“Gus,” says {name}, “have you ever tried one?”": ["846e4aff76bb80b7aab3771c7fb821b2", 0.02, "{name}", 0.15, "02907ef1abe842711f9c21aa136b9340"],
 "“Her words were too sweet,” says {name} kindly, “like ten spoons of sugar in one cup of tea.”": ["3c3cfcc2572023746b4dee934a90c731", 0.02, "{name}", 0.02, "81584808361c5fe268eac1be8b9bc0a0"],
 "“Here, breakfast is called bedtime.": ["aa6f62924d002db0aabadfbe0a4bc58a"],
 "“Homer!": ["cc994b20adc0e5a77f196958c2184697"],
@@ -261,9 +262,11 @@
 "“Stop!” says {name}, and points to a sign: STAY ON THE PATH.": ["5715ce33a2ced91c21d60cf92086890c", 0.02, "{name}", 0.15, "cdab57a1d4234c2d1dd912316920caf5"],
 "“Thank you, Maple!”": ["1c8ca1c1e5ef6677345c9509e7ad7340"],
 "“They fly to all the flowers.": ["7c7601765ecd957aa7b120a459ad086d"],
+"“They work ever so hard.": ["29817180e0e4a70da7069139f463d595"],
 "“Well, now.": ["2a75d2b6ec631f51c3658fe9691e75cf"],
 "“What if she lays ten eggs?": ["6dadddc89177c63c5be35bbc884ef1ee"],
 "“Who is making all this racket?”": ["77aa32751e50042af196fd03d26bfc19"],
 "“YES!": ["4dd8eadd15cf118e702f3261a7e19309"],
+"“You SANG?”": ["ea1dae131ffd55f7d86a84239c2638f0"],
 "": []
 }

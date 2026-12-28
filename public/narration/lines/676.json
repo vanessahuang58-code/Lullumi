@@ -50,6 +50,7 @@
 "He just waits for her.": ["bb74726bba44879cac992569e4ffb7ae"],
 "He looks at it very slowly.": ["0db47ed6514e6fcdffc740c3407e6544"],
 "He sees a harness exactly his size.": ["ef46a6f922bbe5ca13c426c28d47e2aa"],
+"He turns to the right, and it glows.": ["20899511b9da3a061949dba40a941992"],
 "He was still purple, and he loved it.": ["3e740c33be3df1f03446dd63b1b53116"],
 "Hello, Kip!": ["25502e3eb4457eaa6f4c0e2f024c031f"],
 "Her crown has little lights that look just like real candles but are safe and cool, and she has practiced the songs for weeks.": ["4147bfaec0890d0d11bfed156ee79d41"],
@@ -71,6 +72,7 @@
 "It wasn’t funny at all.": ["e7da13adb4f3a794d350fac87cc0bb63"],
 "Its grey wings make the whole day look grey.": ["4d0234363d4bc4571079e28ea426a653"],
 "It’s as wide as the whole road and as deep as a bathtub, with ripples all over it.": ["0840de2b4abec57d73bedb71d896411a"],
+"It’s like that game when you’re looking for something and somebody says, “Warmer, warmer!”": ["fd349bd20e8fc1a9920f6a7110585114"],
 "It’s terribly slippery, so they hold on to each other tightly and take one slow, careful step at a time, not looking down.": ["f55c27d5c32eac891a7afee14c8d64d8"],
 "I’m a fly, and I’m fancy!": ["ad85759b58b61896c03337c59d38246c"],
 "Jasper": ["af33b6750390a8f7021fe80bf582cb8b"],
@@ -171,6 +173,7 @@
 "[cy]ril": ["69e936bd2042e14ffade62a1422b4dc6"],
 "[foun]der": ["31549b9dd7a4c83a90142564f745a56d"],
 "[ha]chirp": ["9151992d0ebd8914bb4b7c1f91009e59"],
+"[han]sel": ["1297167c278924fcbc41a1d463b58285"],
 "[hi]deandseek": ["4d7a91a0eb0771441702a56a87ba6d4f"],
 "[pre]cipitation": ["ed834394b040dd85ee1c37166a95094b"],
 "[pudd]lemere": ["80cb6e656dc728e89f3ec1d7c8ab9c4a"],
@@ -239,6 +242,7 @@
 "“What if we sing both our notes at the very same time?”": ["714ce445a5afbcdc42f4bd69c97a8cd6"],
 "“What will it hatch into?”": ["2e80ceea2b2cfa4da0976a86fe3a10fb"],
 "“Why is this night different from all other nights?”": ["f5a90d54b1c20f8b2c8acdcd31c31e33"],
+"“You were so brave, Harriet,” says {name}.": ["46e33bb4b5364871bb50d1163930624e", 0.02, "{name}."],
 "“You’re not a cat.": ["051b8307422ad29b7f98ebdef30186b0"],
 "": []
 }

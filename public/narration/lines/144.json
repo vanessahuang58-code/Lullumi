@@ -150,6 +150,7 @@
 "This is a guide to getting goats out of a cave, by Hortensio Plinkett, the loudest donkey on Fennel Hill.": ["448494ad283add795d657ec42e0499de"],
 "This is his plan.": ["6d04d44b8289d29c16435c618a08fdc0"],
 "This time it’s definitely real.": ["35cce7f4261b8350b224e940da2189e6"],
+"This time, {name} runs the show, and everyone guesses before each splat.": ["87329c27cb931ef11cabfe24147e58c7", 0.15, "{name}", 0.02, "0910678243fa6b278fc166458a057974"],
 "Three fluffy chicks peep in three tiny voices.": ["adf0fce2f36edfd6a65ff01ec87eccdb"],
 "Tib sits down with a thump, hungry and grumpier than ever.": ["efdd9b8f31efd682f7913699c931a477"],
 "Tiny Smidgely, the smallest mouse of all, has tumbled into the rain barrel in the yard.": ["5101e84ae5a6da8f97612765fa9f30a0"],

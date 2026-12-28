@@ -220,6 +220,7 @@
 "{name} sees red scribbles.": ["{name}", 0.02, "c9184d28335662b64487cb1901979d7a"],
 "{name} tugs and tugs, but the net is far too sticky.": ["{name}", 0.02, "d87796e677f8112f6bb94ffe01e66292"],
 "{name} whispers, “That was the best court ever.”": ["{name}", 0.02, "ee792edec6517cb1091a38f661bd910f"],
+"{name}’s grandpa only says, “Okay.”": ["{name}’s", 0.02, "c7074c1a3583839bd62513b2750f5778"],
 "{name}’s wellie floats off the step and bobs away out to sea.": ["{name}’s", 0.02, "0ba4d41ff2b05764a410966beb549c83"],
 "“Actually,” says Ruben, “this is the best cocoa in the world.”": ["4ba57c7955ddfc7d2ec6e16902f5bd53"],
 "“Ahoy, Captain!”": ["c4871a9e0a10ee55df781d4dda3eaddd"],

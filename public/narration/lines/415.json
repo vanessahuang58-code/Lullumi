@@ -241,5 +241,6 @@
 "“Will you march?”": ["0331d5f9e4d1c0db49dcac2191bfac0a"],
 "“Wings, paws, everybody, GO!”": ["4fbd7b547025500bd4cf924bbcdc71a5"],
 "“Xin nian kuai le!”": ["0e4042bae71e84b2434e58cc4afa9721"],
+"“You’re all working very hard,” says {name}.": ["c268c044405244f2627acdb2c4e69ae3", 0.02, "{name}."],
 "": []
 }

@@ -230,6 +230,7 @@
 "{name} peeks between the reeds at the water’s edge.": ["{name}", 0.04, "84cce5af8a460c4651c178b41534c021"],
 "{name} peeks over the fence.": ["{name}", 0.02, "4e217c08dbbf1ac98e55e75fafd6030d"],
 "{name} sits by Lumi on the towel.": ["{name}", 0.02, "8fe055d844249fc58c712885de946df3"],
+"{name} smiles at me.": ["{name}", 0.02, "8dd121fd3477f6d94ff16296a1351c59"],
 "{name} spots a red thread!": ["{name}", 0.02, "fc8d2f25d401adb3407ebd9a0ed5ed38"],
 "{name} spots the Ferris wheel.": ["{name}", 0.02, "37403bb163ec78466f33f61bb4785f19"],
 "{name} twirls slowly round and round in the warm golden light.": ["{name}", 0.02, "25c27a57fc8466353490c5c2e7b43441"],
@@ -272,6 +273,7 @@
 "“We use a computer now,” says the officer.": ["4bced2c8e83d252364baa978909d026e"],
 "“We want to touch it!”": ["032b7185d9a453cf3b8a6bac5b3152e1"],
 "“Why did they pick ME?” sniffs Dingleby.": ["c874a3342b05514e445037cc1a47299d"],
+"“You just need a bit longer,” says Grandpa Lou, and he tips the three of us back into the pan.": ["d22c16198fd42c197c214e74da3d58ac"],
 "“…Yes,” says Rasmus.": ["2cf92e4aa8eb05ac851b9d8ef30df7c5"],
 "": []
 }

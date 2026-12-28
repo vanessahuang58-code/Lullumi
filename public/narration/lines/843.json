@@ -81,6 +81,7 @@
 "Luna howls again, into the bark horn, as long as her breath will last.": ["e5779888219de4f6662b179c07fd74f3"],
 "Luna the star pup curls up at the end of {name}’s bed.": ["e669f78f7ddbf468230c4a304cb07d55", 0.02, "{name}’s", 0.02, "973859afb84b7227847cb03e106e330e"],
 "Magnolia sighs.": ["f39f67f8c96cf2fd7cf9e22710d57187"],
+"Margo has some words on her top.": ["3dcda20efa482a83d76768082ae9745e"],
 "May we please skate by?”": ["b1a3b8a6be4913e948a4481430019060"],
 "Measure it!": ["fd8ef214ce613eb3d5788203a835815d"],
 "Mrs Adebayo from next door takes the puppies home.": ["d0016f8bc41a05c29862e032d03341e6"],
@@ -184,6 +185,7 @@
 "coil[wor]thy": ["4d41d391d29a5cb5f740ea61bb5ec0bc"],
 "coosworth": ["1bf4b4c2e3c85d4a1a74c3b0736369ca"],
 "dabbs": ["7a60c822b337ecae23dc68d34f7f1bcb"],
+"de[fend]": ["8e3274c1a8f44a2e03da9c2147b584f5"],
 "dimmer": ["341a0b83913b24cb3e8888f1c2c343b2"],
 "e[le]phants": ["adb18ec0787682ddfffff036e9f10e2c"],
 "easter": ["a8b54def5fde07511ef6fcb27e106f06"],
@@ -199,6 +201,7 @@
 "hardly": ["61950a02a5558192937452a3cc3075a5"],
 "hed[ges]": ["2578a26b156cfd71df28f5abb20e475b"],
 "hole": ["e430e16c55c0e427d14835fcaf112231"],
+"hy[pa]tia": ["93f5e76be9eb46925b2f6364ca0a9764"],
 "in[te]resting": ["a7420bad70c0ef689047a0e39283f765"],
 "mmf": ["67c6438a5314f0ae9947d6cd7b831300"],
 "moo[zle]": ["fc6a6888d0cf492c961571ac2deee48d"],
@@ -257,5 +260,6 @@
 "“Well, I love you as big as a whale!” says {name}, throwing both arms wide.": ["405b4436308bc8922368adaa9ac2f099", 0.02, "{name}", 0.15, "a942a59b996f4e7ab53c3086eeed88cc"],
 "“Your first tooth, and my first tooth!”": ["008790cefce4480b4af9069d8f2041a7"],
 "“Your song is so pretty,” says {name}.": ["74b40690cc04b8a859c8a47e08327659", 0.02, "{name}."],
+"“You’re as cold as a stone!": ["725f6bec1cf4bc41cbb4b9702b61fe13"],
 "": []
 }
