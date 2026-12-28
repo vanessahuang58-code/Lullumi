@@ -58,21 +58,23 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
     openPlaces.companions,
   ];
   return (
-    <View testID="lumiverse" style={styles.scene}>
-      {time === 'day' && <Rainbow arch={scene.arch} />}
-      <OnMyPlanet scene={scene} time={time} />
-      {arch.map((place, i) => (
-        <FloatingPlace
-          key={place.title}
-          place={place}
-          time={time}
-          index={i}
-          at={scene.spots[i]!}
-          width={scene.place * (place.only === time ? 1.12 : 1)}
-          wakes={place.only === other ? wakes : undefined}
-          onAsleep={() => showHint(`${place.title} is asleep. It wakes up at ${wakes}!`)}
-        />
-      ))}
+    <View style={styles.scene}>
+      <View testID="lumiverse" style={StyleSheet.absoluteFill}>
+        {time === 'day' && <Rainbow arch={scene.arch} />}
+        <OnMyPlanet scene={scene} time={time} />
+        {arch.map((place, i) => (
+          <FloatingPlace
+            key={place.title}
+            place={place}
+            time={time}
+            index={i}
+            at={scene.spots[i]!}
+            width={scene.place * (place.only === time ? 1.12 : 1)}
+            wakes={place.only === other ? wakes : undefined}
+            onAsleep={() => showHint(`${place.title} is asleep. It wakes up at ${wakes}!`)}
+          />
+        ))}
+      </View>
       <Present scene={scene} />
       <View style={styles.top} pointerEvents="box-none">
         <Name account={account} time={time} />
@@ -179,8 +181,9 @@ const styles = StyleSheet.create({
     fontWeight: 700,
     fontSize: 40,
     lineHeight: 50,
-    padding: 24,
-    margin: -24,
+    // Room for the glow, which the one-line cut would otherwise slice off.
+    padding: 18,
+    margin: -18,
   },
   wideName: { fontSize: 58, lineHeight: 68 },
   leftCorner: { position: 'absolute', left: 18, bottom: 18 },

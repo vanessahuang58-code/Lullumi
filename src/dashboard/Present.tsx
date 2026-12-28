@@ -17,7 +17,9 @@ const box = { width: 88, height: 116 };
 export function Present({ scene }: { readonly scene: Scene }) {
   const still = useReducedMotion();
   const [open, setOpen] = useState(false);
-  if (!usePrizeWaiting()) return null;
+  const waiting = usePrizeWaiting();
+  // Opening the last one leaves the prize on show until the child goes back.
+  if (!waiting && !open) return null;
   if (open)
     return (
       <View style={styles.over}>

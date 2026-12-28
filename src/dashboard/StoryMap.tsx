@@ -32,6 +32,7 @@ import {
   type PlanetState,
   type Spot,
 } from './orbit';
+import { Ring } from './Ring';
 import { pathPicture } from './trail';
 
 /** The companion stories in order, the painted ones first: the rest can't open yet. */
@@ -84,6 +85,8 @@ export function StoryMap({ onOpen }: { readonly onOpen: (star: GalaxyStar) => vo
       : undefined;
 
   function open(i: number) {
+    // Already on the way into a planet.
+    if (zoom) return;
     clearTimeout(timer.current);
     if (states[i] !== 'read' && states[i] !== 'next') {
       setHint(true);
@@ -310,28 +313,11 @@ function Planet({
   );
 }
 
-/** Half of the ring round the next planet: the far half goes behind it, the near half in front. */
-function Ring({ source, size }: { readonly source: number; readonly size: number }) {
-  const width = size * 1.42;
-  return (
-    <Image
-      source={source}
-      accessible={false}
-      style={[
-        styles.spot,
-        styles.ring,
-        { width, height: width * 0.46, left: (size - width) / 2, top: size * 0.3 },
-      ]}
-    />
-  );
-}
-
 const styles = StyleSheet.create({
   window: { flex: 1, minHeight: 380 },
   spot: { position: 'absolute' },
   planet: { flex: 1, borderRadius: 999, overflow: 'hidden' },
   halo: { borderRadius: 999 },
-  ring: { transform: [{ rotate: '-15deg' }] },
   spark: {
     position: 'absolute',
     left: -3,

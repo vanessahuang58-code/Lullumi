@@ -22,6 +22,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 
 import { afloat } from './afloat';
 import { pane } from './pane';
+import { Ring } from './Ring';
 import { Sky } from './Sky';
 
 /** When the child's hand reaches the orb, and when the light is brightest: the book is under it. */
@@ -94,7 +95,7 @@ export function OrbTouch({
       >
         <Animated.View style={[StyleSheet.absoluteFill, motion.orbUp]}>
           <Animated.View style={[styles.round, styles.halo, motion.waking]} />
-          <Ring source={ringFar} radius={radius} />
+          <Ring source={ringFar} size={radius * 2} />
           <View style={[styles.round, styles.orb]}>
             <View style={[StyleSheet.absoluteFill, styles.tipped]}>
               <Animated.View style={[StyleSheet.absoluteFill, motion.turning]}>
@@ -103,7 +104,7 @@ export function OrbTouch({
             </View>
             <Image source={glass} accessible={false} style={StyleSheet.absoluteFill} />
           </View>
-          <Ring source={ringNear} radius={radius} />
+          <Ring source={ringNear} size={radius * 2} />
           {picture !== undefined && (
             <Animated.View
               style={[
@@ -173,25 +174,6 @@ export function OrbTouch({
       />
       <Animated.View pointerEvents="none" style={[styles.light, motion.brightening]} />
     </Animated.View>
-  );
-}
-
-/** Half of the gold ring: the far half goes behind the orb, the near half in front. */
-function Ring({ source, radius }: { readonly source: number; readonly radius: number }) {
-  const width = radius * 2.84;
-  return (
-    <Image
-      source={source}
-      accessible={false}
-      style={{
-        position: 'absolute',
-        width,
-        height: width * 0.46,
-        left: radius - width / 2,
-        top: radius * 0.6,
-        transform: [{ rotate: '-15deg' }],
-      }}
-    />
   );
 }
 

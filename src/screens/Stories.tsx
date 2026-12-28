@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text } from '@reactive/silk-native';
-import { Link } from 'expo-router';
-import { useState } from 'react';
+import { Link, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { getStoriesRead, journey, type GalaxyStar } from '@/crew/storyGalaxy';
@@ -30,6 +30,8 @@ export function Stories() {
 
 function Journey() {
   const [opening, setOpening] = useState<GalaxyStar>();
+  // Back from the book: the planets again, not the intro it was opened from.
+  useFocusEffect(useCallback(() => setOpening(undefined), []));
   const wide = useWide();
   return (
     <View style={styles.whole}>
