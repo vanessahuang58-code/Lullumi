@@ -169,7 +169,7 @@ export default {
     },
     {
       afterPage: 12,
-      ask: 'How should {name} help comb Tuffet’s mane: slow and gentle, or with a combing song?',
+      ask: 'How should {name} help comb Tuffet’s mane: slow and gentle, or with a combing rhyme?',
       options: [
         {
           icon: '🤲',
@@ -178,8 +178,8 @@ export default {
         },
         {
           icon: '🎶',
-          label: 'A combing song',
-          line: '{name} sings a combing song: “Tug, tug, untangle!”',
+          label: 'A combing rhyme',
+          line: '{name} says a combing rhyme: “Tug, tug, untangle!”',
         },
       ],
     },

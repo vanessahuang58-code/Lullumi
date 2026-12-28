@@ -156,12 +156,12 @@ export default {
   choices: [
     {
       afterPage: 5,
-      ask: 'How should {name} cheer Sunny on: sing a growing song, or do a growing dance?',
+      ask: 'How should {name} cheer Sunny on: say a growing rhyme, or do a growing dance?',
       options: [
         {
           icon: '🎵',
-          label: 'A growing song',
-          line: '{name} sings, “Grow, grow, little seed, you’re everything a garden needs!” The soil seems to wiggle.',
+          label: 'A growing rhyme',
+          line: '{name} says, “Grow, grow, little seed, you’re everything a garden needs!” The soil seems to wiggle.',
         },
         {
           icon: '💃',

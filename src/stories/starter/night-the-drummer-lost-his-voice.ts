@@ -59,7 +59,7 @@ const step4: PageTexts = [
   'Windows open all along the street. Sleepy faces peek out in pajamas. “It’s only midnight!” Oh no! Grandpa’s old clock was wrong!',
   'Then {name} notices something small. In the warm lantern light, nobody is cross at all. The whole street is awake, and everyone is smiling and waving.',
   'Auntie Samira hurries down with a warm drink of honey and lemon for Uncle Hassan’s sore throat. The neighbors bring sweets, and the children bring their lanterns.',
-  'Uncle Hassan sips the honey drink, coughs once and then… sings! His voice is back! Everyone sings the old lantern song together: “Wahawi ya wahawi!”',
+  'Uncle Hassan sips the honey drink, coughs once and then… sings! His voice is back! Everyone joins in with the old lantern song, all together: “Wahawi ya wahawi!”',
   'Then everyone goes back to bed. Before sunrise, Uncle Hassan drums and calls every name, right on time. Families eat suhoor: warm beans, bread and sweet dates.',
   'Last of all, Uncle Hassan stops by Laila’s window and calls, “Wake up, Lumi!” But Lumi just keeps on snoring. Ramadan Kareem, {name}!',
 ];
@@ -75,7 +75,7 @@ const step5: PageTexts = [
   'Windows open all along the street. Sleepy faces peek out, in pajamas and nightcaps. “But it’s only midnight!” calls Uncle Karim. Oh no! Grandpa’s old clock was wrong!',
   'Then {name} notices something small. In the warm lantern light, nobody is cross at all. The whole street is awake, and everyone is smiling and waving at the children.',
   'Auntie Samira hurries downstairs with a warm drink of honey and lemon for Uncle Hassan’s sore throat. The neighbors bring plates of sweets, and the children bring their lanterns.',
-  'Uncle Hassan sips the honey drink, coughs once, clears his throat and then… sings! His voice is back! Everyone sings the old Ramadan lantern song together: “Wahawi ya wahawi!”',
+  'Uncle Hassan sips the honey drink, coughs once, clears his throat and then… sings! His voice is back! Everyone joins in with the old Ramadan lantern song, all together: “Wahawi ya wahawi!”',
   'Then everyone goes back to bed. Before sunrise, Uncle Hassan drums and calls every name, right on time. Families sit down for suhoor: warm beans, fresh bread and sweet sticky dates.',
   'Last of all, Uncle Hassan stops beneath Laila’s window and calls, “Wake up, Lumi!” But Lumi just keeps on snoring, curled round a lantern. Ramadan Kareem, {name}!',
 ];
@@ -91,7 +91,7 @@ const step6: PageTexts = [
   'Windows open all along the street. Sleepy faces peek out, in pajamas and nightcaps, blinking at the lanterns. “But it’s only midnight!” calls Uncle Karim, holding up his watch. Oh no! Grandpa’s old clock was wrong!',
   'Then {name} notices something small. In the warm lantern light, nobody is cross at all. The whole street is awake, the stars are out, and everyone is smiling and waving down at the children.',
   'Auntie Samira hurries downstairs with a warm drink of honey and lemon for Uncle Hassan’s sore throat. The baker brings a basket of sweets, and the children bring their lanterns, so the street fills with colored light.',
-  'Uncle Hassan sips the honey drink, coughs once, clears his throat and then… sings! His voice is back! Everyone sings the old Ramadan lantern song together, the one Egyptian children have sung for a very long time: “Wahawi ya wahawi!”',
+  'Uncle Hassan sips the honey drink, coughs once, clears his throat and then… sings! His voice is back! Everyone joins in with the old Ramadan lantern song, all together, the one Egyptian children have sung for a very long time: “Wahawi ya wahawi!”',
   'Then everyone goes back to bed for a while. Before sunrise, Uncle Hassan drums and calls every single name, right on time. Families sit down together for suhoor: warm ful beans, fresh flat bread and sweet sticky dates.',
   'Last of all, Uncle Hassan stops beneath Laila’s window and calls in his big, warm voice, “Wake up, Lumi!” But Lumi just keeps on snoring, curled round a glowing lantern. Ramadan Kareem, {name}!',
 ];

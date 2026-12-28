@@ -10,7 +10,7 @@ const step1: PageTexts = [
   'Sunshine! Warm.',
   'You talk, {name}.',
   'A flicker!',
-  'You sing. La, la.',
+  'You sing, softly.',
   'Twinkle, twinkle, all!',
   'Hob sings too. Creak!',
   'Glow, little garden.',
@@ -147,12 +147,12 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'What should {name} sing to the flowers: a la-la song, or a soft hum?',
+      ask: 'What should {name} sing to the flowers: a happy song, or a soft hum?',
       options: [
         {
           icon: '🎵',
-          label: 'A la-la song',
-          line: '{name} takes a deep breath and picks a la-la song, light as petals.',
+          label: 'A happy song',
+          line: '{name} takes a deep breath and picks a happy song, light as petals.',
         },
         {
           icon: '🎶',

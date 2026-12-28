@@ -75,7 +75,7 @@ const step5: PageTexts = [
   '“The Snorkelope!” says {name}. “That nose is a trumpet! That nose is a flute!” But the Snorkelope only hums, low and slow, like a cello at night: “Hoom.” Not zee. Not even close.',
   'So {name} thinks and thinks. The socks are on the path {name} walked. The jam jar was {name}’s own lunch. And that zee-zee-zoo follows {name} everywhere, every single step of the day.',
   '{name} leans over the Flumph’s shiny pond, which is as still as a spoon, and looks at the reflection of that big floppy hat. Something up there is waving a tiny, sticky hand!',
-  'It’s the Zibble! As small as a jelly bean, with six bare feet and plum jam on its chin, it has been riding on {name}’s hat since breakfast, kicking off a sock every time it felt happy. “Zee-zee-zoo!” it sings.',
+  'It’s the Zibble! As small as a jelly bean, with six bare feet and plum jam on its chin, it has been riding on {name}’s hat since breakfast, kicking off a sock every time it felt happy. “Zee-zee-zoo!” it cheers.',
   'One Flumph, one Snorkelope, one Twelve-Toed Tizz, one Glub, one Bopple, one Zibble. Six! The whole zoo is found! And six teeny socks go back on six teeny feet, left, right, left, right, left, right.',
   'Now the Zibble has a thimble house, with a door and a flag, on top of {name}’s hat. But whenever it’s happy, it kicks off its socks, pop, pop, pop! So the Tizz spends all day counting socks, and has never been happier. Zee-zee-zoo!',
 ];
@@ -91,7 +91,7 @@ const step6: PageTexts = [
   '“The Snorkelope!” says {name}. “That nose is a trumpet! That nose is a flute!” But the Snorkelope only hums, low and slow, like a cello at night: “Hoom.” Not zee. Not even close. And it looks a little bit hurt about the whole idea.',
   'So {name} says sorry, and thinks and thinks. The socks are on the very path {name} walked this morning. The jam jar was {name}’s own lunch. And that zee-zee-zoo follows {name} everywhere, every single step of the day. Hmm.',
   '{name} leans over the Flumph’s shiny pond, which is as still as a spoon, and looks very carefully at the reflection of that big floppy hat with the brim like a pancake. Something up there is waving a tiny, sticky hand!',
-  'It’s the Zibble! As small as a jelly bean, with six bare feet, stripy ears and plum jam on its chin, it has been riding on {name}’s hat since breakfast, kicking off a sock every time it felt happy. “Zee-zee-zoo!” it sings. “What a view!”',
+  'It’s the Zibble! As small as a jelly bean, with six bare feet, stripy ears and plum jam on its chin, it has been riding on {name}’s hat since breakfast, kicking off a sock every time it felt happy. “Zee-zee-zoo!” it cheers. “What a view!”',
   'One Flumph, one Snorkelope, one Twelve-Toed Tizz, one Glub, one Bopple, one Zibble. Six! The whole Zibble-Zabble Zoo is found! And six teeny socks go back on six teeny feet, left, right, left, right, left, right, with a wiggle for luck.',
   'Now the Zibble has a thimble house, with a door and a flag and a jam jar for a pantry, on top of {name}’s hat. But whenever it’s happy, it kicks off its socks, pop, pop, pop! So the Tizz spends all day counting socks, and has never been happier in its life. Zee-zee-zoo!',
 ];

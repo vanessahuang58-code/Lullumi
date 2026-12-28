@@ -60,7 +60,7 @@ const step4: PageTexts = [
   'Then the wind blows, and the tower wobbles. {name} looks around. The flags are all flapping toward the crowd, and everybody in the crowd is squinting in the hot sun.',
   '“Let the breeze take them!” says {name}. Hildy is so worried that her ears are wiggling already, flap, flap, like fans, and off lift the hats, one, two, three, four!',
   'Plop! The tall hat lands on the tall mayor. Plop! The bee hat lands on the beekeeper, and the bees buzz happily home. Plop! A floppy one shades a sleepy baby.',
-  'Now the whole parade is wearing hats, and nobody is squinting at all. “Hats on a hippo! Hats on us all!” the crowd sings. “Hip, hip, hooray for Hildy!”',
+  'Now the whole parade is wearing hats, and nobody is squinting at all. “Hats on a hippo! Hats on us all!” the crowd cheers. “Hip, hip, hooray for Hildy!”',
   'And Hildy keeps the tiniest hat, the one with a single daisy, perched between her ears. Too small? Not for her. It’s just right. And Mister Pompadoo, who has sold every hat, is wearing a teacup. Perfectly straight.',
 ];
 
@@ -76,7 +76,7 @@ const step5: PageTexts = [
   'Then the wind blows, and the whole tower wobbles. {name} looks around. The flags are all flapping toward the crowd, and everybody in the crowd is squinting and shading their eyes in the hot sun.',
   '“Let the breeze take them!” says {name}. Hildy is so worried that her ears are already wiggling, flap, flap, like two little fans, and off lift the hats, one, two, three, four, sailing over Puddle Street.',
   'Plop! The tall hat lands on the tall mayor. Plop! The bee hat lands on the beekeeper, and the bees buzz happily home. Plop! A floppy one shades a sleepy baby in a pram.',
-  'Now the whole parade is wearing hats, the band, the bakers, the grannies, the dogs, and nobody is squinting at all. “Hats on a hippo! Hats on us all!” the crowd sings. “Hooray for Hildy!”',
+  'Now the whole parade is wearing hats, the band, the bakers, the grannies, the dogs, and nobody is squinting at all. “Hats on a hippo! Hats on us all!” the crowd cheers. “Hooray for Hildy!”',
   'And Hildy keeps the tiniest hat, the one with a single daisy, perched between her ears. Too small? Not for her. It’s just right. Mister Pompadoo has sold every hat, so he is wearing a teacup. Perfectly straight.',
 ];
 
@@ -92,7 +92,7 @@ const step6: PageTexts = [
   'Then the wind blows, and the whole tower wobbles. {name} looks around carefully. The flags are all flapping in one direction, toward the crowd. And everybody in the crowd is squinting and shading their eyes in the hot, hot sun.',
   '“Let the breeze take them!” says {name}. “Everyone here needs a hat more than you need eleven!” Hildy is so worried that her ears are already wiggling, flap, flap, like two little fans, and off lift the hats, one, two, three, four, sailing over Puddle Street.',
   'Plop! The tall hat lands on the tall mayor. Plop! The bee hat lands on the beekeeper, and the bees buzz happily home. Plop! A floppy one shades a sleepy baby in a pram. And the goldfish lands, bowl and all, on the fishmonger.',
-  'Now the whole parade is wearing hats, the band, the bakers, the grannies and even the dogs, and nobody is squinting at all. “Hats on a hippo! Hats on us all!” the crowd sings. “Hip, hip, hooray for Hildy, and for {name}!”',
+  'Now the whole parade is wearing hats, the band, the bakers, the grannies and even the dogs, and nobody is squinting at all. “Hats on a hippo! Hats on us all!” the crowd cheers. “Hip, hip, hooray for Hildy, and for {name}!”',
   'And Hildy keeps the tiniest hat, the one with a single daisy, perched between her ears. Too small? Not for her. It’s exactly, perfectly right. As for Mister Pompadoo, he has sold every hat in the shop, so he is wearing a teacup, perfectly straight.',
 ];
 

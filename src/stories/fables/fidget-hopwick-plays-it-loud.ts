@@ -17,7 +17,7 @@ const step1: PageTexts = [
   'Hum… hum…',
   'Sunset. Sorry, sorry.',
   'Hello, {name}. Shh.',
-  'La, la… lovely.',
+  'Soft song… lovely.',
   'Goodnight, teacup.',
   'Goodnight, {name}.',
 ];

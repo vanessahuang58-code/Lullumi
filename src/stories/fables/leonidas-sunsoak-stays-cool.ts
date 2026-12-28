@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Leonidas the lion is a lifeguard. That means he keeps everyone safe at the beach. {name} makes a sandcastle.',
-  '“Easy, breezy!” sings Leonidas. He’s never mad. BZZZ! Here comes Spiff. He’s a tiny bug with a prize.',
+  '“Easy, breezy!” says Leonidas. He’s never mad. BZZZ! Here comes Spiff. He’s a tiny bug with a prize.',
   '“I can beat you, Lion!” says Spiff. “If I win, I get your chair!” “Cool,” says Leonidas.',
   'Bzzz! Bzzz! Spiff buzzes in his ears. But Leonidas doesn’t get mad. “Easy, breezy.”',
   'Leonidas has sun cream on his nose. Spiff lands in it. Squelch! It’s so slippery that he slides off!',
@@ -35,7 +35,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Leonidas the lion is the lifeguard. He has sun cream on his nose and red flip-flops. {name} builds a sandcastle.',
-  '“Easy, breezy, that’s how it goes,” he sings. Then, BZZZ! In zooms Spiff the gnat with a shiny trophy.',
+  '“Easy, breezy, that’s how it goes,” he says. Then, BZZZ! In zooms Spiff the gnat with a shiny trophy.',
   '“Lion, I challenge you! The champion gets your chair!” squeaks Spiff. Leonidas just yawns. “Cool,” he says.',
   'Spiff buzzes in his ears. Bzzz! Bzzz! Leonidas does not swat or roar. “Easy, breezy, that’s how it goes.”',
   'Spiff lands in the sun cream on his nose. Squelch! Then he slides off with a slippery plop. {name} notices.',
@@ -51,7 +51,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'This is Leonidas Sunsoak, lion lifeguard of Driftwood Cove. He has sun cream on his nose and red flip-flops lined up toward the sea. {name} builds a sandcastle below.',
-  'He sings, “Sand in my mane, sun on my nose. Easy, breezy, that’s how it goes.” Then, BZZZ! In zooms Spiff Fizzbang, a gnat with a bottle-cap trophy.',
+  'He says, “Sand in my mane, sun on my nose. Easy, breezy, that’s how it goes.” Then, BZZZ! In zooms Spiff Fizzbang, a gnat with a bottle-cap trophy.',
   '“Lion! I challenge you!” squeaks Spiff. “The champion gets the lifeguard chair!” He polishes his trophy. Leonidas yawns. “Cool,” he says, and keeps watching the waves.',
   'Spiff buzzes in his left ear. Bzzz! He buzzes in his right ear. Bzzz! Leonidas does not swat or roar. He just hums, “Easy, breezy, that’s how it goes.”',
   'So Spiff dives at the lion’s nose and lands in the sun cream. Squelch! He is stuck, then slides free with a slippery plop. {name} notices. Leonidas just sniffs.',
@@ -67,7 +67,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Here is Leonidas Sunsoak, lion lifeguard of Driftwood Cove. He has a whistle, sun cream on his nose and red flip-flops lined up toward the sea. {name} builds a sandcastle below the chair.',
-  'He sings, “Sand in my mane, sun on my nose. Easy, breezy, that’s how it goes.” Then, BZZZ! In zooms Spiff Fizzbang, a gnat with a sweet-wrapper cape and a bottle-cap trophy.',
+  'He says, “Sand in my mane, sun on my nose. Easy, breezy, that’s how it goes.” Then, BZZZ! In zooms Spiff Fizzbang, a gnat with a sweet-wrapper cape and a bottle-cap trophy.',
   '“Lion!” squeaks Spiff. “I challenge you! The champion gets the lifeguard chair!” He polishes his trophy with one wing. Leonidas yawns. “Cool,” he says, and keeps watching the waves.',
   'Spiff buzzes in his left ear. Bzzz! He buzzes in his right ear. Bzzz! Leonidas does not swat. He does not roar. He just hums, “Easy, breezy, that’s how it goes.”',
   'So Spiff dives at the lion’s nose and lands in the sun cream. Squelch! He is stuck, kicking his tiny legs, then slides free with a slippery plop. {name} notices. Leonidas just sniffs.',
@@ -77,13 +77,13 @@ const step5: PageTexts = [
   'Splat! Spiff sticks fast, trophy and all. Out pops Mrs. Gossamy Loopwell, a grumpy spider in eight striped socks. “My best hammock!” she snaps. “It’s sticky till sundown. If I pull, it rips.”',
   'Leonidas strolls over. “No worries,” he hums. Spiff wriggles and squeaks. Then {name} remembers how Spiff slid off the lion’s nose with a slippery plop. “Leonidas! Your sun cream is slippery!”',
   'Leonidas dabs a tiny blob of sun cream on each sticky thread. Spiff slides out, wheee, right into the lion’s paw. The hammock does not rip at all. “Hmph. Clever,” says Mrs. Loopwell.',
-  '“I beat a lion,” says Spiff quietly, “and then a hammock beat me. One win doesn’t make me champion of everything.” Now he is assistant lifeguard. “Easy, breezy,” they sing, “that’s how it goes.”',
+  '“I beat a lion,” says Spiff quietly, “and then a hammock beat me. One win doesn’t make me champion of everything.” Now he is assistant lifeguard. “Easy, breezy,” they say, “that’s how it goes.”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Here is Leonidas Sunsoak, the lion lifeguard of Driftwood Cove. He has a whistle, a white stripe of sun cream on his nose and red flip-flops lined up neatly, pointing at the sea. {name} is building a sandcastle below the tall lifeguard chair.',
-  'He likes to sing his song. “Sand in my mane, sun on my nose. Easy, breezy, that’s how it goes.” Then, BZZZ! A gnat called Spiff Fizzbang zooms in, wearing a sweet-wrapper cape and carrying a gold bottle-cap trophy.',
+  'He likes to say his rhyme. “Sand in my mane, sun on my nose. Easy, breezy, that’s how it goes.” Then, BZZZ! A gnat called Spiff Fizzbang zooms in, wearing a sweet-wrapper cape and carrying a gold bottle-cap trophy.',
   '“Lion!” squeaks Spiff. “I challenge you! Whoever wins is champion, and the champion gets the lifeguard chair!” He polishes his trophy with one wing. Leonidas yawns. “Cool,” he says, and goes back to watching the waves.',
   'Spiff buzzes in his left ear. Bzzz! He buzzes in his right ear. Bzzz! He buzzes up and down his mane. Leonidas does not swat and he does not roar. He just hums, “Easy, breezy, that’s how it goes.”',
   'So Spiff dives at the lion’s nose and lands right in the sun cream. Squelch! He is stuck for a moment, kicking his tiny legs, then slides free with a slippery plop. {name} notices. Leonidas just sniffs.',
@@ -91,9 +91,9 @@ const step6: PageTexts = [
   '“Cool,” says Leonidas, and lies down on a towel. “Easy, breezy.” But Spiff is not easy or breezy at all. “Champion of the lion! Champion of the cove! Champion of EVERYTHING!” he shouts, doing victory laps over the crabs.',
   'He polishes his trophy as he flies. He admires his own face in it. He is not looking where he is going. And between two palm trees hangs Mrs. Loopwell’s brand-new hammock, woven from silky spider thread.',
   'Splat! Spiff flies straight into it and sticks fast, trophy and all. Out pops Mrs. Gossamy Loopwell, a grumpy spider in eight striped socks. “My best hammock!” she snaps. “It stays sticky till sundown. If I pull, it rips.”',
-  'Leonidas strolls over. “No worries,” he says, and hums his song. Spiff is wriggling and squeaking. Then {name} remembers how Spiff slid off the lion’s nose with a slippery plop. “Leonidas! Your sun cream is slippery!”',
+  'Leonidas strolls over. “No worries,” he says. “Easy, breezy, that’s how it goes.” Spiff is wriggling and squeaking. Then {name} remembers how Spiff slid off the lion’s nose with a slippery plop. “Leonidas! Your sun cream is slippery!”',
   'Leonidas dabs a tiny blob of sun cream on each sticky thread. Spiff slides out, wheee, right into the lion’s big paw. The hammock does not rip one bit. Even Mrs. Loopwell almost smiles. “Hmph. Clever,” she says.',
-  '“I beat a lion,” says Spiff quietly, “and then a hammock beat me. One win does not make me champion of everything.” Now he sits on the lion’s nose stripe as assistant lifeguard. “Easy, breezy,” they sing, “that’s how it goes.”',
+  '“I beat a lion,” says Spiff quietly, “and then a hammock beat me. One win does not make me champion of everything.” Now he sits on the lion’s nose stripe as assistant lifeguard. “Easy, breezy,” they say, “that’s how it goes.”',
 ];
 
 export default {
