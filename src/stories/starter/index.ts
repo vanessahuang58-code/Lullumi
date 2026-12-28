@@ -190,6 +190,7 @@ import houseThatWantedPatterns from './house-that-wanted-patterns';
 import houseThatWhispered from './house-that-whispered';
 import howAnimalsTalk from './how-animals-talk';
 import howDoesARainbowGetMade from './how-does-a-rainbow-get-made';
+import { worldBooks } from './how-the-world-works';
 import howToBuildATrapForABirthdayWish from './how-to-build-a-trap-for-a-birthday-wish';
 import howToCatchAFallingStar from './how-to-catch-a-falling-star';
 import howToCatchASnowSprite from './how-to-catch-a-snow-sprite';
@@ -1039,6 +1040,7 @@ export const starterStories: readonly StarterStory[] = [
   braveLittleSamosa,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
+  ...worldBooks,
   ...friendsBooks,
   cinderella,
   ...fableStories,
