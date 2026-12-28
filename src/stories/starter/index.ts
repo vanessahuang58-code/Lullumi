@@ -506,6 +506,10 @@ import yearDayIsCalledNight from './year-day-is-called-night';
 import yellowFlowersOfNewYear from './yellow-flowers-of-new-year';
 import zebraWhoWantedSpots from './zebra-who-wanted-spots';
 import zibbleZabbleZoo from './zibble-zabble-zoo';
+import fishWhoSaidYes from './fish-who-said-yes';
+import girlWhoCameInWithTheTide from './girl-who-came-in-with-the-tide';
+import tinSoldierAndThePaperDancer from './tin-soldier-and-the-paper-dancer';
+import hanselGretelAndTheForgettingHouse from './hansel-gretel-and-the-forgetting-house';
 import { fableStories } from '../fables';
 import type { StarterStory } from './types';
 
@@ -738,6 +742,10 @@ export const starterStories: readonly StarterStory[] = [
   twigTheLittleStarSwan,
   kaguyaTheMoonPrincess,
   weaverGirlAndTheMagpieBridge,
+  fishWhoSaidYes,
+  girlWhoCameInWithTheTide,
+  tinSoldierAndThePaperDancer,
+  hanselGretelAndTheForgettingHouse,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,

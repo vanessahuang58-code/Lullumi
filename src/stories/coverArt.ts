@@ -159,6 +159,7 @@ import coverFindersKeepersSaidFarmerMossbottle from '@/assets/covers/finders-kee
 import coverFireflyAfraidOfTheDark from '@/assets/covers/firefly-afraid-of-the-dark.webp';
 import coverFireflyLanternWalk from '@/assets/covers/firefly-lantern-walk.webp';
 import coverFirstWordsFarmParade from '@/assets/covers/first-words-farm-parade.webp';
+import coverFishWhoSaidYes from '@/assets/covers/fish-who-said-yes.webp';
 import coverFitzgeraldFlintwhiskerNeverWashesUp from '@/assets/covers/fitzgerald-flintwhisker-never-washes-up.webp';
 import coverFitzwilliamSmirkleHasACleverIdea from '@/assets/covers/fitzwilliam-smirkle-has-a-clever-idea.webp';
 import coverFiveLittleFrogsWentToBed from '@/assets/covers/five-little-frogs-went-to-bed.webp';
@@ -183,6 +184,7 @@ import coverGilroyGallivantHasBeenEverywhere from '@/assets/covers/gilroy-galliv
 import coverGingerbreadAstronaut from '@/assets/covers/gingerbread-astronaut.webp';
 import coverGinnyDashwhiskerMustNeverStopForAChat from '@/assets/covers/ginny-dashwhisker-must-never-stop-for-a-chat.webp';
 import coverGiraffeWhoFeltTooTall from '@/assets/covers/giraffe-who-felt-too-tall.webp';
+import coverGirlWhoCameInWithTheTide from '@/assets/covers/girl-who-came-in-with-the-tide.webp';
 import coverGlassFlowerGarden from '@/assets/covers/glass-flower-garden.webp';
 import coverGlitterHairConcert from '@/assets/covers/glitter-hair-concert.webp';
 import coverGlowCrayonAtMidnight from '@/assets/covers/glow-crayon-at-midnight.webp';
@@ -218,6 +220,7 @@ import coverGumdropWillNotEatThat from '@/assets/covers/gumdrop-will-not-eat-tha
 import coverHaircutThatGrewAGarden from '@/assets/covers/haircut-that-grew-a-garden.webp';
 import coverHalloranMewsleyPurrsAtTheWrongMoment from '@/assets/covers/halloran-mewsley-purrs-at-the-wrong-moment.webp';
 import coverHannibalDawnworthyCrowsOneMoreEachDay from '@/assets/covers/hannibal-dawnworthy-crows-one-more-each-day.webp';
+import coverHanselGretelAndTheForgettingHouse from '@/assets/covers/hansel-gretel-and-the-forgetting-house.webp';
 import coverHartleyDashawayAlwaysBringsThingsBack from '@/assets/covers/hartley-dashaway-always-brings-things-back.webp';
 import coverHectorYawnwhiskerIsVeryVeryPoorly from '@/assets/covers/hector-yawnwhisker-is-very-very-poorly.webp';
 import coverHeddaBarleycornGoesToTown from '@/assets/covers/hedda-barleycorn-goes-to-town.webp';
@@ -599,6 +602,7 @@ import coverThurstonHayworthWantsThatStagGone from '@/assets/covers/thurston-hay
 import coverTibbaldPricklemossAndTheWaltzingLion from '@/assets/covers/tibbald-pricklemoss-and-the-waltzing-lion.webp';
 import coverTiddlyGlimmerfinIsJustASprat from '@/assets/covers/tiddly-glimmerfin-is-just-a-sprat.webp';
 import coverTigerTooShyToRoar from '@/assets/covers/tiger-too-shy-to-roar.webp';
+import coverTinSoldierAndThePaperDancer from '@/assets/covers/tin-soldier-and-the-paper-dancer.webp';
 import coverTinyIsNotTiny from '@/assets/covers/tiny-is-not-tiny.webp';
 import coverTippetPepperhoofFloatsOn from '@/assets/covers/tippet-pepperhoof-floats-on.webp';
 import coverTollyMossbrayDoesItToo from '@/assets/covers/tolly-mossbray-does-it-too.webp';
@@ -829,6 +833,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'firefly-afraid-of-the-dark': coverFireflyAfraidOfTheDark,
   'firefly-lantern-walk': coverFireflyLanternWalk,
   'first-words-farm-parade': coverFirstWordsFarmParade,
+  'fish-who-said-yes': coverFishWhoSaidYes,
   'fitzgerald-flintwhisker-never-washes-up': coverFitzgeraldFlintwhiskerNeverWashesUp,
   'fitzwilliam-smirkle-has-a-clever-idea': coverFitzwilliamSmirkleHasACleverIdea,
   'five-little-frogs-went-to-bed': coverFiveLittleFrogsWentToBed,
@@ -855,6 +860,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'gingerbread-astronaut': coverGingerbreadAstronaut,
   'ginny-dashwhisker-must-never-stop-for-a-chat': coverGinnyDashwhiskerMustNeverStopForAChat,
   'giraffe-who-felt-too-tall': coverGiraffeWhoFeltTooTall,
+  'girl-who-came-in-with-the-tide': coverGirlWhoCameInWithTheTide,
   'glass-flower-garden': coverGlassFlowerGarden,
   'glitter-hair-concert': coverGlitterHairConcert,
   'glow-crayon-at-midnight': coverGlowCrayonAtMidnight,
@@ -892,6 +898,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'haircut-that-grew-a-garden': coverHaircutThatGrewAGarden,
   'halloran-mewsley-purrs-at-the-wrong-moment': coverHalloranMewsleyPurrsAtTheWrongMoment,
   'hannibal-dawnworthy-crows-one-more-each-day': coverHannibalDawnworthyCrowsOneMoreEachDay,
+  'hansel-gretel-and-the-forgetting-house': coverHanselGretelAndTheForgettingHouse,
   'hartley-dashaway-always-brings-things-back': coverHartleyDashawayAlwaysBringsThingsBack,
   'hector-yawnwhisker-is-very-very-poorly': coverHectorYawnwhiskerIsVeryVeryPoorly,
   'hedda-barleycorn-goes-to-town': coverHeddaBarleycornGoesToTown,
@@ -1285,6 +1292,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'tibbald-pricklemoss-and-the-waltzing-lion': coverTibbaldPricklemossAndTheWaltzingLion,
   'tiddly-glimmerfin-is-just-a-sprat': coverTiddlyGlimmerfinIsJustASprat,
   'tiger-too-shy-to-roar': coverTigerTooShyToRoar,
+  'tin-soldier-and-the-paper-dancer': coverTinSoldierAndThePaperDancer,
   'tiny-is-not-tiny': coverTinyIsNotTiny,
   'tippet-pepperhoof-floats-on': coverTippetPepperhoofFloatsOn,
   'tolly-mossbray-does-it-too': coverTollyMossbrayDoesItToo,
