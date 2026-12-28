@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Mrs. Quiltsby. She quilts! {name} lives next door.',
-  'Her twins: Bimble, her pumpkin. And Jink. “Jink is fine.”',
-  'She quilts the door, the bananas and the bird bath!',
-  'Rule: NEVER give her star-fluff! She will pad everything.',
-  'Uh-oh. A bat brings a big parcel of star-fluff.',
-  'Bimble gets a puffy suit. He can’t bend his arms!',
-  'Jink climbs the Big Fig. Bimble slides down. Fwump!',
-  '“More padding!” Now Bimble is as round as a ball.',
-  'A breeze! Bimble rolls down the hill. Plop! The pond!',
-  'Jink swings on the vines and pulls Bimble out. Phew!',
-  '{name} asks, “What if Bimble tries with bare paws?”',
-  'Off come the mittens! Bimble climbs all the way up!',
-  '“I fussed too much,” says Mrs. Quiltsby. Big hug!',
-  'Now the star-fluff is a soft mat for trying again.',
+  'This is Mrs. Quiltsby. She’s a monkey, and she makes soft blankets called quilts. {name} lives next door.',
+  'She has two boys. “Bimble is my sweet baby!” she says. “And Jink? Oh, Jink is fine.”',
+  'She puts a soft quilt on everything. She puts one on the door. She even puts them on the bananas!',
+  'Here’s a rule. NEVER give her star-fluff! It’s the puffiest stuff there is. She’ll make everything too puffy!',
+  'Uh-oh! A bat brings a parcel, a big box. {name} reads the label. “STAR-FLUFF!”',
+  'She wants to keep Bimble safe. So she makes him a big puffy suit. Now he can’t even bend his arms!',
+  'The boys go to climb a tree. Jink goes up fast. But Bimble has puffy mittens on. He can’t hold on. Fwump!',
+  '“You need more fluff!” says his mom. Now he’s as round as a ball. You can only see his nose!',
+  'The wind blows, and he rolls away! Down, down the hill he goes. Plop! He lands in the pond.',
+  'Jink can help! He swings on a vine, and he pulls Bimble out. Phew! Now they have to climb up.',
+  'Bimble can’t hold the vine. It slips out of his puffy mittens. “What if he takes them off?” asks {name}.',
+  'So his mom takes them off. Now he can hold on! Bimble climbs all the way up to the top!',
+  '“I kept you so safe that you couldn’t learn,” she tells Bimble. “And I forgot about you, Jink.” She hugs them both.',
+  'Now she puts the star-fluff under the tree. It’s a soft place to fall! Then they can try again.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

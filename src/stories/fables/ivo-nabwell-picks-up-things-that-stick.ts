@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ivo the hedgehog farmer has a field of weeds.',
-  '“Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
-  '“Not me!” says Ivo. Out roll seven peas. Plop!',
-  'Old Moonrake sprinkles her can. Ivo shrinks into an ant!',
-  'Tiny Ivo marches along with the busy ants.',
-  'He takes their seed. “Prickle, prickle, pick-a-pea!”',
-  'But nothing sticks to ants! His pile grows very tall.',
-  '{name} asks, “Ivo, why do you keep taking things?”',
-  '“It’s not my prickles. It’s me. I must change.”',
-  'He gives it all back. “It’s yours, not for me!”',
-  'Ivo plants his very own seed. A bean sprout grows!',
-  'Sprinkle! Ivo is a prickly hedgehog again.',
-  'Now he rolls things back to their owners. Knock, knock!',
-  '“Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
+  'Ivo’s a hedgehog. “Hi, {name}! Hello!” He has a farm, but he never plants, so there’s nothing to grow!',
+  'He rolls on his neighbors’ food. It sticks to his prickles, you see! “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
+  '“Who took our food?” they say. “Not me!” Plop, plop, plop! Peas, a raisin and cake crumbs! They roll till they stop.',
+  'A kind silver hare has some magic to sprinkle. Ivo shrinks! Now he’s an ant, in a twinkle!',
+  'Now Ivo lives with the ants. They work all day. They carry little seeds back home. They like it that way.',
+  'But Ivo takes their seeds! He sings, one, two, three, “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
+  'But ants have no prickles, so nothing sticks at all! He just took it. His pile gets tall.',
+  '“Nothing sticks to you now,” says {name}. “So why do you still take things?” Ivo wishes he knew.',
+  '“It’s not my prickles,” says Ivo. “It’s me. I have to stop. That’s how it must be.”',
+  'He gives it all back. “I’m sorry!” sings he. “Prickle, prickle, pick-a-pea! It’s yours, it’s not for me!”',
+  'Then he plants his own seed. He waters it each day. Up comes a little bean! “Hooray!”',
+  'The hare comes back. “You changed! It’s true!” Sprinkle! He’s a hedgehog again, with his prickles too.',
+  'Now when things stick, he knows what to do. Knock, knock! “I think this belongs to you!”',
+  'Listen, {name}! He sings, happy as can be, “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

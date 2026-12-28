@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Ashby, a thin wolf. This is my tummy. GRROWL.',
-  'Tonight I smell biscuits. A round dog snores on the porch.',
-  'I tiptoe very well. My tummy does not. GRROWL! He wakes.',
-  '“Don’t take my biscuits! Wait for Saturday’s feast! Pies!”',
-  'I love a promise. So I wait. And wait. GRROWL.',
-  'Saturday. The feast is inside. “Wolves not allowed. Sorry!” Oh.',
-  'My tummy growls so loudly that {name} peeks out the window.',
-  'A warm plum pie! I eat it right now. Lesson one!',
-  'Bunberry says, “Live here! A cushion! Bubble baths! Pie every night!”',
-  'Then I see the pink ribbon tying Bunberry to the porch.',
-  '“And no howling,” says Bunberry. I look at the big moon.',
-  '{name} asks, “Swap the moon for a cushion?” “No, thank you!” I say.',
-  'Up the hill we go. Fireflies! Bunberry tries to howl. Aroo-squeak!',
-  'Bunberry yawns. “I like my cushion.” We walk Bunberry home.',
-  'I curl up in my den. My tummy is quiet now.',
-  'Goodnight, Bunberry. Goodnight, {name}. Goodnight, moon. I am home.',
+  'I’m Ashby. I’m a thin wolf, and I’m always hungry. Do you hear that sound? It’s my tummy! GRROWL.',
+  'Tonight I smell something good. It’s dog biscuits! A big, round dog has them. He’s asleep by the door of a farm.',
+  'I walk on my toes so I don’t wake him up. I’m so quiet! But my tummy isn’t. GRROWL! The dog wakes up.',
+  '“Don’t take my biscuits!” says Bunberry the dog. “Wait until Saturday. There’s a big party, with pies! I’ll save one for you.”',
+  'Pie is better than biscuits. So I go home and wait. I wait all week, and I don’t eat. GRROWL!',
+  'Now it’s Saturday! But the party is in the house. “Sorry! Wolves can’t come in,” says Bunberry. Oh.',
+  'I should have had the biscuits. GRROWL! My tummy is so loud that {name} hears it, and looks out the window.',
+  '{name} brings me a warm pie! I don’t wait this time. I eat it right now! Yum!',
+  '“You could live here with me!” says Bunberry. “You’ll get a soft bed, and a bath, and pie every night!” That sounds good!',
+  'Then I see a pink ribbon. One end is on Bunberry, and one end is on a post. He can’t go where he wants to!',
+  '“And you can’t howl here,” says Bunberry. No howling? I look up at the big moon. I love to howl at it.',
+  '“Would you give up the moon for a soft bed?” asks {name}. “No, thank you!” I say. “I’ve never seen the woods at night,” says Bunberry.',
+  'So {name} takes off the ribbon for a little while. Up the hill we go! Bunberry tries to howl. Aroo-squeak!',
+  'Then Bunberry gets sleepy. “That was fun,” he says. “But I like my soft bed.” So we walk him home.',
+  'I go home too. I live in the woods, under the trees. I lie down, and my tummy is quiet. Ahh.',
+  'Bunberry likes his home. I like mine. Goodnight, Bunberry. Goodnight, {name}. Goodnight, moon.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

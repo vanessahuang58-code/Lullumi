@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Now Granny Plum is stuck in the mud! Hurry, hurry! Hic! Hic! Hic! Oh no. My lid won’t open!',
   'I went too fast, and now I’m full of hiccups! Please help me, {name}. Pat my lid softly. Tell me to take a big breath.',
   'Ahhh. Thank you, {name}. My lid is open again! We don’t have to hurry. Now pick one more tool, nice and slow.',
-  'The rubber duck floats in front and shows her where the water isn’t deep. Granny Plum gets out of the mud! And she has a pie!',
+  'The rubber duck floats in front and shows her where the mud isn’t deep. Granny Plum gets out of the mud! And she has a pie!',
   'Look at the silly things I hiccuped out! This one makes whipped cream for the pie. This one plays music. Toot! They help too!',
   'You did such a good job, {name}! You always picked the right tool. Now please don’t close the… Hic!',
 ];

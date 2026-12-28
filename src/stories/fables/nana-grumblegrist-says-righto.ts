@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}, Nana Badger, Scoot and Radishley the donkey go to market. Clip-clop!',
-  'Hens cluck, “Somebody ride!” “Righto!” says Nana. Scoot rides. Wheee!',
-  'Goats bleat, “Shocking! Nana walks?” Swap! Scoot copies them: “Shocking!”',
-  'Ducks quack, “Poor Scoot!” So both ride. Wobble! AH-CHOO!',
-  'Sheep baa, “Poor donkey!” “Righto,” sighs Nana. “We’ll carry Radishley!”',
-  'Heave! Grunt! Radishley sits on the cart, munching a daisy.',
-  'Wobble, wobble on the bridge. AH-CHOO! Tip! SPLOOSH!',
-  'Flour and water make gloop! Everyone shouts different advice.',
-  '{name} asks, “Radishley, what do YOU want?” “Hee-haw! Just walk!”',
-  '“Please everybody, and you please nobody!” laughs Nana. “Ooh, dough!”',
-  'They bake buns for everyone. Mmmf! Mmmf! At last, quiet.',
-  'Home they walk, side by side. “No, thank you!” Clip-clop.',
+  '{name} goes to the market with Nana, little Scoot and Radishley the donkey. They all walk. Clip-clop!',
+  '“That’s silly!” say some hens. “Somebody should ride the donkey!” “Righto!” says Nana. That means yes. So Scoot rides. Wheee!',
+  '“That’s bad!” say some goats. “Nana should ride!” “Righto!” says Nana. So they swap. Now Nana rides, and Scoot walks.',
+  '“Poor Scoot!” say some ducks. “Righto!” So now they both ride. Wobble! That’s heavy for a donkey. AH-CHOO!',
+  '“Poor donkey!” say some sheep. Nana thinks. “Righto! Then we’ll carry the donkey!”',
+  'Heave! They put Radishley up on a cart. It has big bags of flour on it, to make bread. They all push!',
+  'They push the cart over a bridge. Nana sneezes. AH-CHOO! The cart tips over! SPLOOSH! They all fall in the river.',
+  'The flour gets wet too. Now it’s all sticky! And all the animals tell them what to do. They all say different things!',
+  'Nobody asked the donkey! So {name} asks her. “Radishley, what do YOU want?” “Hee-haw! I want us all to walk!”',
+  'Nana laughs. “We tried to make everybody happy. But nobody was!” Then she sniffs the sticky flour. “It’s dough!”',
+  'So they bake buns for everyone. Now the animals’ mouths are full. Mmmf! They can’t tell Nana what to do!',
+  'They all walk home, side by side. “You should…” says a crow. “No, thank you!” says Nana. Clip-clop!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

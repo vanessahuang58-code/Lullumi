@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Ding, ding! Ozzwald rings his bell. “MONSTER!” he shouts. Everyone runs away and hides.',
   'The next night, the big shape comes back. It’s so dark! It eats one little plant. “Excuse me,” it says to a bug.',
   'You listen to it, {name}. HOOOOO! It isn’t a roar. It’s a big, sad sigh! That’s the sound you make when you’re lonely.',
-  'So you take your lantern and walk out on the sand. Now you can see her. She’s a very big camel with long, long eyelashes!',
+  'So you walk out on the sand, and your lantern shines. Now you can see her. She’s a very big camel with long, long eyelashes!',
   '“I’m Dorabella,” she says. “I’m so big that everyone runs away from me. It makes me sad. So I sigh.”',
   'You sit with her, and you count the stars together. She isn’t so lonely now. Her sighs get smaller and smaller.',
   'The others look out to see. “She’s still a monster,” says Ozzwald. “But she has nice eyelashes.”',

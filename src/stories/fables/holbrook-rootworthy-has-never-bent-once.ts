@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Holbrook, the tallest oak. I never, ever bend.',
-  'Every morning: trunk tall, branches level, leaves tidy.',
-  'The reeds by the stream wiggle all day. How silly!',
-  '{name} asks, “Why don’t you bend?” Oaks don’t bend!',
-  'A big wind comes. “Bend, Holbrook!” hum the reeds. No!',
-  'The wind pushes. I push back. Creak!',
-  'I tip, slowly, slowly, across the stream. Splosh.',
-  'The reeds pop back up. I am lying down. Oh.',
-  '“You’re a bridge!” says {name}. Ducklings nap on me.',
-  '“We let the wind go by,” hum the reeds. Oh! And look: new shoots!',
-  'My tiny shoots sway. I try a little wiggle too.',
-  'Soft wind, sleepy ducklings. Goodnight, reeds. Goodnight, {name}.',
+  'My name is Holbrook. I’m an oak tree. I’m the tallest one here, and I stand up so straight! I never, ever bend.',
+  'Every morning, I fix my leaves. I stand up tall. And no squirrels can bounce on me!',
+  'The reeds live by the water. They’re tall, thin plants, like grass. They wiggle all day long. How silly!',
+  '{name} comes to sit by me. “Why don’t you bend like the reeds?” asks {name}. “I’m an oak,” I say. “Oaks don’t bend!”',
+  'That night, a big wind comes. “Bend, Holbrook!” say the reeds. “Then the wind will go over you!” But I say NO!',
+  'The wind pushes me. I push back. The wind pushes harder! Creak! Creak! It hurts, but I won’t bend.',
+  'Oh no! I fall down slowly, right across the water. SPLOSH! But my roots are still in the ground.',
+  'The wind goes away. The reeds bent down, so now they just pop back up. But I’m lying on my side. Oh dear.',
+  'In the morning, {name} walks across me. “You’re a bridge now!” says {name}. Baby ducks sleep on me too.',
+  '“We didn’t fall, because we let the wind go by,” say the reeds. Now I see! And look, I have tiny new shoots! Those are baby branches.',
+  'The reeds sway from side to side. My new shoots sway too. I try a little wiggle. The baby ducks laugh!',
+  'Tonight the wind is soft. I bend a little. It’s nice! The ducks are asleep on me. Goodnight, reeds. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
