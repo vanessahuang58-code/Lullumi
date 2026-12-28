@@ -30,7 +30,7 @@ const step2: PageTexts = [
   'Snip, snip, snip! He cuts a bush. Now it’s shaped like a box. The bush didn’t want to be a box!',
   'Snip! Now a tree is shaped like a ball. Snip! Now one is shaped like a duck. He’s happy.',
   'Snip! Now the big Old Oak is shaped like a teapot. The Old Oak doesn’t say a word.',
-  'Then the Old Oak talks. “He cut us with OUR stick,” he says. “We gave it to him. We didn’t ask why.”',
+  'Then the Old Oak talks. “Everard cut us with OUR stick,” he says. “We gave it to him. We didn’t ask why.”',
   'Now it’s night. The owls fly home. But their beds are gone! Everard cut off the branches where they sleep.',
   '“Everard,” asks {name}, “where will the owls sleep now?” Everard looks at the owls. He doesn’t know.',
   'Everard feels bad. He puts the scissors away. He gives the stick back to the trees. “Next time, we’ll ask first,” they say.',

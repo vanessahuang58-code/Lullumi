@@ -23,7 +23,7 @@ const step2: PageTexts = [
   '“Can I have one bite, please?” asks Tumpy. “LATER!” says Gallantine. “I’ll give you a whole sack after the horse show!”',
   'PFFT! goes Tumpy. The hen wants a ride. The goat wants a ribbon. Gallantine told them “later” too!',
   'Tumpy does a spin for him. “Later,” says Gallantine. Tumpy sings a song for him. Hee-haw! “Later,” says Gallantine.',
-  '{name} counts. He said “later” seven times! “Is one bite a lot?” asks {name}. “No,” says Gallantine. “It’s tiny.”',
+  '{name} counts. Gallantine said “later” seven times! “Is one bite a lot?” asks {name}. “No,” says Gallantine. “It’s tiny.”',
   '“You won’t give me one tiny bite now,” says Tumpy. “So I don’t think you’ll give me a big sack later!” PFFT!',
   'Gallantine walks off. YANK! Oh no! He tied his own tail to the fence! “Help me! Not later! NOW!”',
   'Tumpy comes to help him right away. Nibble, nibble, tug, tug… POP! He’s free!',

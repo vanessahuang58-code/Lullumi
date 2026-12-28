@@ -22,7 +22,7 @@ const step2: PageTexts = [
   'Today they go to the pond to catch a fish. {name} will come later with some sandwiches.',
   'Pebble leans over to look for fish. Plop! Pebble falls in. Pebble is heavy, so Pebble goes down to the bottom. “It’s wet,” says Pebble.',
   'Pinecone looks for Pebble. Plop! Pinecone falls in too. But Pinecone is light, so Pinecone floats on top. “It’s wet here too,” says Pinecone.',
-  'They get out. They put the fishing line in the water. Something is on it! They pull and pull. It’s not a fish. It’s a boot!',
+  'They climb out, onto the dock. They put the fishing line in the water. Something is on it! They pull and pull. It’s not a fish. It’s a boot!',
   'Pinecone sees a cloud in the water. Pinecone scoops it up in a bucket. But it was only a reflection! Now it’s just a bucket of water.',
   'They pull up the line again. It’s a frog! “Please put me back,” says Frog. So they put Frog back. “Thank you.”',
   'They sit down. “We are not good at fishing,” says Pinecone. “No,” says Pebble.',

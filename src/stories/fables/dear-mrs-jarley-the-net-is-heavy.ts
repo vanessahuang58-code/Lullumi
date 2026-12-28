@@ -28,10 +28,10 @@ const step2: PageTexts = [
   'Old Tubbs is on the boat too. He writes a card. “We have not looked in the net yet.” Uh-oh.',
   'Now there’s a big sign. “PLUM PARTY TONIGHT! A band! Jam for everyone!”',
   '“Dear Mrs Jarley, We looked in the net. It’s full of stones! There’s just one plum. I’m so sad. No party. From the Captain.”',
-  '“Dear Captain, Dabbs the gull ate the part of your letter about the party! We didn’t know. The band is playing now!”',
+  '“Dear Captain, Dabbs the gull ate the part that said NO party! So nobody knew. The band is playing now!”',
   '“Dear Captain, Some days are happy, and some days are sad. They take turns. From Tubbs.”',
   '“Dear Captain, Dabbs brought me a stone. It’s flat! If you throw it, it skips on the water! Bring them home! Love, {name}.”',
-  '“Dear everyone, We’re coming home. We have lots of stones and one plum. From the Captain.” She isn’t shouting now.',
+  '“Dear everyone, We’re coming home. We have lots of stones and one plum. From the Captain.” The Captain isn’t shouting now.',
   'There’s a new sign! “STONE PARTY TONIGHT! Come and skip stones! We’ll cut the plum very, very thin and share it.”',
   '“Dear Tubbs, You were right. It was a sad day, and then it was a happy night! Next time, I’ll look in the net first.”',
 ];

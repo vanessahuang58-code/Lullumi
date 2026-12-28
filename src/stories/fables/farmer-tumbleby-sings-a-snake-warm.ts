@@ -41,7 +41,7 @@ const step2: PageTexts = [
   '“You can’t have my kitchen,” says Farmer Tumbleby. “But I won’t let you be cold.” She makes him a warm bed in the shed.',
   'His new bed is in a flowerpot. “Hmph,” says Sylvester. Then he gets in. It’s so warm and soft!',
   'The hens get their blanket back. Everyone eats porridge and sings. Stamp, clap, wiggle!',
-  '“FREEZE!” sings {name}. Sylvester looks out of the shed. “Thank you for my bed,” he says. She was kind, and she was smart too!',
+  '“FREEZE!” sings {name}. Sylvester looks out of the shed. “Thank you for my bed,” he says. Farmer Tumbleby was kind, and she was smart too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

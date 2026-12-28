@@ -32,7 +32,7 @@ const step2: PageTexts = [
   'So the cloud sends a big white goose with a bright light. HONK! HONK! He’s very loud!',
   '“I’m King Honkalot!” he shouts. “Turn on the lights! Nobody can sleep! Swim, swim, swim!”',
   'The toads have to swim all night long. They’re so, so tired. Yawn. Yawn. Yawn.',
-  'An owl hoots, and the goose shakes. {name} sees it! He’s scared of the dark. That’s why he wants the lights on!',
+  'An owl hoots, and the goose shakes. {name} sees it! The goose is scared of the dark. That’s why he wants the lights on!',
   '“Little toads, little toads, what do you want?” asks the cloud. “We want our quiet shoe back!”',
   'But where can the goose go? {name} sees a lighthouse. Its big light is on all night! HONK! The goose loves it. He goes to live there.',
   'King Clog comes back. Fidgetta climbs up on him. “Boring is nice,” she says.',

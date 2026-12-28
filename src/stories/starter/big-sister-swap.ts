@@ -21,7 +21,7 @@ const step2: PageTexts = [
   '{name}’s cousin Leela is eight. When they play, Leela is always the big one. “Let’s swap!” says {name}. “I’ll be the big one today!”',
   'Leela writes a list of rules for the big kid. You take care of the little one. And you let the little one go first. Now {name} is in charge!',
   'Leela pretends to be little. “Me want the blue cup!” she says. So {name} gets it. “No! The RED cup!”',
-  '“Carry me!” says Leela. {name} tries to pick her up. Oof! She’s too big! They fall down onto the beanbag.',
+  '“Carry me!” says Leela. {name} tries to pick her up. Oof! Leela is too big! They fall down onto the beanbag.',
   '“Me want triangles!” says Leela. So {name} cuts her sandwich into triangles. “No! Squares!” {name} sighs. This is hard work!',
   'They go to the park. Little ones go first on the slide. So {name} has to wait. That’s hard too!',
   'But Leela isn’t having fun either. Little ones can’t reach the monkey bars. And nobody listens to them! “It’s hard to be little,” says Leela.',

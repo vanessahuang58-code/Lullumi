@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Now Puni goes across the whole village, like a long white string! She’s stuck to the roof, the gate, the bell and the bridge.',
   '“Oh no,” says Puni. She’s very thin now. “I stretched too far. I’m stuck, and I can’t get back!”',
   '{name} looks at Auntie Hana. She makes mochi all day, and it never sticks to her. Why? Because her hands are wet! Mochi doesn’t stick to wet hands!',
-  '{name}’s hands are wet now. {name} walks along the street and picks Puni up, bit by bit. She doesn’t stick!',
+  '{name}’s hands are wet now. {name} walks along the street and picks Puni up, bit by bit. Puni doesn’t stick!',
   'Then {name} rolls her up into a ball. Roll, roll, roll! Puni is small and round again. She’s so happy!',
   'Grandpa makes a New Year’s treat with two big mochi. Puni sits on the top. She has a little orange for a hat!',
   'Now Grandpa whispers it. “…yoisho.” So Kuro can sleep. “What’s over there?” says Puni. But this time, she just looks. She doesn’t stretch!',

@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'There’s only one little frog now. She’s the smallest one of all. She loves shiny things. She has a shiny bead and a paper star.',
   '“It’s too dark down there,” she whispers. She’s scared to go in the water. “I’ll stay up here.”',
   '{name} looks down at the pond. The big, bright moon is shining in the water! It isn’t so dark now.',
-  '“Look, little frog,” says {name}. She looks down. Ooh! It’s the shiniest thing she has ever seen! She wants to go to it.',
+  '“Look, little frog,” says {name}. The frog looks down. Ooh! It’s the shiniest thing she has ever seen! She wants to go to it.',
   'So she slips into the water, right by the moon. Plink! Now there are no little frogs. They’re all in bed.',
   'Everything is quiet and still. Then the moon sings one last song, just for {name}.',
   '“All the little frogs have gone to bed. Now it’s your turn, sleepy head. Goodnight, {name}. Sleep tight.”',

@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Along comes Old Tortoise. He sees the Hare. “Goodnight,” he says softly, and leaves him right there.',
   'The Fox sees Hare sleeping. He thinks it’s so odd! He walks behind Tortoise. Plod, plod, plod, plod.',
   'Up to the top, with the moon big and round, Tortoise gets there first! He makes not a sound.',
-  'Hare wakes and runs up. He is second! “Oh NO!” He jumps for the grapes. But they’re too high. Too low!',
+  'Hare wakes and runs up. He is second! “Oh NO!” He jumps for the grapes. But he’s still far too low!',
   'Now Hare and the Fox are both mad, and they glower. “Who wants those grapes? I just know that they’re sour!”',
   '{name} says, “I know! We can stand in a stack! Fox gets on Tortoise, and Hare on Fox’s back!”',
   '“Hold on now! Hold steady! Hold on, nice and slow!” Hare reaches the grapes! PLUCK! And down they all go!',

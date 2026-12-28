@@ -74,7 +74,7 @@ export default {
         'The ball is in a palace. There are real stars on the ceiling! The Prince asks Cinderella to dance. Round and round they go, and {name} dances too.',
         'Bong! Bong! The clock says it’s midnight! The magic will stop! Cinderella runs down the steps so fast that one glass shoe falls off.',
         'The Prince wants to find the girl who lost the shoe. So he goes to every house and asks people to try it on. The stepsisters try. But their feet are too big!',
-        '“Let Cinderella try it!” says {name}. She puts her foot in. It fits! And look, she has the other shoe in her pocket! The Prince found her!',
+        '“Let Cinderella try it!” says {name}. Cinderella puts her foot in. It fits! And look, she has the other shoe in her pocket! The Prince found her!',
         'Her stepsisters say they’re sorry, and Cinderella gives them a hug. Everyone has a big party under the stars. Then {name} yawns. Goodnight!',
       ],
       harder: [

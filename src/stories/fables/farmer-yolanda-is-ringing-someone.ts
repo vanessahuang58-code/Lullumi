@@ -29,7 +29,7 @@ const step2: PageTexts = [
   'The chicks start to pack again. “Stop,” says Captain Maudie. “Her cousins are busy. Nothing will happen yet.”',
   'The cousins don’t come. So Yolanda calls some helpers. She waits and waits. Then she falls asleep.',
   '{name} looks at the phone. Where does the cord go? It’s just tied to a sunflower! Nobody can hear her!',
-  '{name} shows Yolanda the flower. She laughs and laughs. “So that’s why nobody came! I’ll cut the wheat MYSELF!”',
+  '{name} shows Yolanda the flower. Yolanda laughs and laughs. “So that’s why nobody came! I’ll cut the wheat MYSELF!”',
   '“She’ll do it herself?” says Captain Maudie. “Then it will really happen. NOW we have to move!”',
   'The chicks carry the twigs. {name} carries the nest. They take it to a safe place.',
   'The next day, Yolanda cuts all the wheat by herself. Clatter, clatter! She’s done by lunch.',
