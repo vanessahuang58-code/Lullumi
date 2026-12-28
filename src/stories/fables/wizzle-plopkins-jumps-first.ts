@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Wizzle jumps first. Thurlow looks first. Hi, {name}!',
-  'Two hot suns shine. The pond goes flumph! All dry.',
-  '{name} and the frogs hop off to the river.',
-  'Two pots float by: big Clonkers and little Tabitha.',
-  '“Float by me!” booms Clonkers. “No, thanks. I might crack!”',
-  'Clonkers floats close for a hug. BONK! Tink! “A hop apart, please!”',
-  'They float all the way to an old, deep well.',
-  '“WATER!” yells Wizzle. “ZIBBLE-ZOO! Here I go!”',
-  '“STOP! Look first! How would we get out?”',
-  '“ME FIRST!” booms Clonkers, and in he jumps!',
-  'SPLOOSH! “Um… how do I get out?”',
-  '{name} winds the squeaky rope. Heave-ho, heave-ho!',
-  'Up comes Clonkers, full of water. “Too deep for me!”',
-  '“Look! Clonkers is a pond we can hop out of!”',
-  'Clonkers waves his lid, a hop apart. “Hi, Tabby!”',
-  'Wizzle looks first. Then… ZIBBLE-ZOO! Splash, {name}!',
+  'Wizzle is a frog. He just jumps! His brother Thurlow looks first. Hi, {name}!',
+  'It’s so hot! There are two suns in the sky. All the water in the pond dries up. Flumph!',
+  'So the frogs have to find a new pond. {name} and the frogs hop down to the river.',
+  'Two pots float by. Clonkers is big, and he’s made of metal. Tabitha is little, and she’s made of clay.',
+  '“Float next to me!” says Clonkers. “No, thank you,” says Tabitha. “If you bump me, I’ll break!”',
+  'The frogs ride on the pots. Clonkers wants a hug. BONK! “Not so close, please!” says Tabitha.',
+  'So now they don’t float so close. They float down to a well. That’s a deep hole with water in it, and a crank on top.',
+  '“WATER!” yells Wizzle. “ZIBBLE-ZOO! Here I go!” He wants to jump right in!',
+  '“STOP! Look first!” says Thurlow. “It’s so deep! How will we get out again?”',
+  'But Clonkers doesn’t look. “ME FIRST!” he yells. And he jumps right in!',
+  'SPLOOSH! “This is nice!” he says. “Um… but how do I get out?”',
+  'They drop a rope down to him. {name} turns the crank, a big handle, to pull him up. Heave-ho!',
+  'Up comes Clonkers! He’s full of water. “That was too deep,” he says. “Next time, I’ll look first.”',
+  '“Look!” says Thurlow. “Clonkers is full of water. He can be our pond! And we can get out!”',
+  'Now the frogs live in Clonkers. “Hi, Tabitha!” he says. She sits by him, but not too close.',
+  'Wizzle looks first this time. It’s not too deep. ZIBBLE-ZOO! SPLASH! Now {name} is all wet!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

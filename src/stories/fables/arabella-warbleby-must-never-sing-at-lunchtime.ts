@@ -3,11 +3,11 @@ import type { PageTexts, StarterStory } from '../starter/types';
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
   'Nightingales sing, {name}!',
-  'Mi-mi-MEEE!',
+  'Up goes her song!',
   'Never by day. NEVER!',
   'Hello, Dashel bat!',
   'Oops! Petals fly.',
-  'Noon song. La la!',
+  'A song at NOON? Uh-oh!',
   'Swish! Caught!',
   'Now? NEVER by day.',
   '“Bit late,” says Dashel.',
@@ -25,7 +25,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name}, do you know what a nightingale is? It’s a little bird that sings very pretty songs. There are some rules about nightingales!',
-  'Rule one. Nightingales love to sing! This is Arabella. She sings every night. Mi-mi-MEEE!',
+  'Rule one. Nightingales love to sing! This is Arabella. She sings every night. Her song goes up and up, like a little kite!',
   'Rule two. This is the biggest rule! A nightingale must NEVER sing in the daytime. Never!',
   'Here comes Dashel the bat. He brings the mail at night. Arabella is in a cage, and he hangs on it. “Why can’t you sing in the daytime?” he asks. Oops! His letters fall out!',
   '“I’ll tell you,” says Arabella. “I write my rules on flower petals, so I won’t forget. One day, the wind blew them all away. So I did forget!”',
@@ -47,7 +47,7 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Here is everything you need to know about nightingales. {name} should listen closely, because there will be rules.',
-  'Rule one: nightingales love to sing. Arabella Warbleby warms up every evening. “Mi-mi-MEEE!” The moths clap their tiny wings.',
+  'Rule one: nightingales love to sing. Arabella Warbleby warms up every evening. Her song goes up and up, like a silver kite. The moths clap their tiny wings.',
   'Rule two, the biggest rule: a nightingale must NEVER sing in the daytime. Never, ever. Not even a hum.',
   'Here comes Dashel Dangleworth, the bat who brings the post at night. He hangs upside down on Arabella’s golden cage. “Why only at night?” he asks, and his letters tumble out.',
   'Arabella sighs. “I write my rules on rose petals, so I won’t forget them. One windy noon, they all blew away. Even the NEVER one.”',
@@ -69,7 +69,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Here is everything you need to know about nightingales. {name} should listen very closely, because there are rules, and nightingales take their rules very, very seriously.',
-  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon at her throat, warms up every evening. “Mi-mi-MEEE!” The moths clap their dusty wings.',
+  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon at her throat, warms up every evening. Her song goes up and up, like a silver kite. The moths clap their dusty wings.',
   'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever. Not a tweet, not a hum, not even a little whistle in the bath.',
   'Here comes Dashel Dangleworth, the night postbat, with a satchel full of moth mail. He hangs upside down on Arabella’s golden cage, and three letters fall out. “Why do you only sing at night?”',
   'Arabella sighs. She writes all her rules on rose petals and keeps them on a string. One windy noon, the whole string blew away. Even the NEVER petal.',
@@ -91,7 +91,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Here is everything you need to know about nightingales. {name} should listen very closely, because there are rules, and nightingales take their rules very, very seriously. More seriously than bedtimes. More seriously than pudding.',
-  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon tied at her throat, warms up every single evening. “Mi-mi-MEEE!” The moths clap their dusty little wings.',
+  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon tied at her throat, warms up every single evening. Her song goes up and up, like a silver kite. The moths clap their dusty little wings.',
   'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever, ever. Not a tweet, not a hum, not even a tiny little whistle in the bath with the door shut.',
   'Here comes Dashel Dangleworth, the night postbat, with a satchel full of moth mail. He hangs upside down on Arabella’s golden cage, and three letters fall out of his satchel. “So why do you only sing at night?”',
   'Arabella sighs. She writes all her rules on rose petals and keeps them on a string, like bunting. But one windy noon, the whole string blew away over the hedge. Even the NEVER petal.',
@@ -113,8 +113,8 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Here is everything you need to know about nightingales. {name} should listen very closely, because there are rules, and nightingales take their rules very, very seriously. More seriously than bedtimes. More seriously than pudding. Possibly more seriously than anybody.',
-  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon tied at her throat, warms up every single evening on the garden wall. “Mi-mi-MEEE!” The moths gather round and clap their dusty little wings.',
-  'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever, ever. Not a tweet, not a hum, not a tra-la-la, not even a tiny little whistle in the bath with the door shut tight.',
+  'Rule one: nightingales love to sing. Arabella Warbleby, a small brown bird with a pink ribbon tied at her throat, warms up every single evening on the garden wall. Her song goes up and up, like a silver kite. The moths gather round and clap their dusty little wings.',
+  'Rule two, the biggest rule of all: a nightingale must NEVER sing in the daytime. Never, ever, ever. Not a tweet, not a hum, not even a tiny little whistle in the bath with the door shut tight.',
   'Here comes Dashel Dangleworth, the night postbat, with a satchel full of moth mail. He hangs upside down on Arabella’s golden cage, as he always does, and three letters fall out of his satchel, as they always do. “So why do you only sing at night?”',
   'Arabella sighs a long, musical sigh. She writes all her rules on rose petals and keeps them strung together like bunting. But one blustery noon, the whole string blew away over the hedge and into the next county. Even the NEVER petal.',
   'So, without her rule to remind her, she forgot, and sang at noon, right over Duchess Grumbleberry’s garden party at Quincewood Hall. Every teacup rattled. Every guest went “Ooooh!” and dropped a scone into the lemonade.',

@@ -22,7 +22,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Bramley is a big, kind bull. {name} and Bramley lie on a hill and look up at the clouds.',
-  'RUMBLE! A storm is coming! Bramley shakes. He sings a song to feel calm. “Big feeling! Breathe in. Breathe out.”',
+  'RUMBLE! A storm is coming! Bramley shakes. He says a rhyme to feel calm. “Big feeling! Breathe in. Breathe out.”',
   'CRACK! Now it’s raining! They run into a cave. There’s a sign that says NO BULLS. Uh-oh!',
   'A goat lives in this cave, and it’s very clean. “OUT!” he says. “You’re a bull, and you’re all muddy!”',
   'The goat pokes Bramley with his broom. Poke, poke! Bramley gets mad. But he breathes in, and he breathes out.',
@@ -31,11 +31,11 @@ const step2: PageTexts = [
   'BOOM! The goat sweeps faster and faster. Sweep, sweep, sweep! But the floor is already clean.',
   '{name} sees that the goat’s broom is shaking. “Are you scared of the storm too?” asks {name}. “NO,” says the goat.',
   'BOOM! The goat jumps right into Bramley’s lap! He WAS scared!',
-  'Bramley sings his song. “Big feeling! Breathe in. Breathe out.” The goat sings it too. Now he stops shaking.',
+  'Bramley says his rhyme. “Big feeling! Breathe in. Breathe out.” The goat says it too. Now he stops shaking.',
   'The storm goes away. Look, a rainbow! “Now,” says Bramley. “Why did you poke me?”',
   '“I’m sorry,” says the goat. “When I’m scared, I poke.” Bramley isn’t mad. He gets scared too.',
   'The goat makes a new sign for his cave. It says BULLS CAN COME IN WHEN IT STORMS!',
-  'The goat sweeps up the puddles. {name} and Bramley sing. The big feeling is gone, and they’re all friends.',
+  'The goat sweeps up the puddles. {name} and Bramley say the rhyme. The big feeling is gone, and they’re all friends.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -50,68 +50,68 @@ const step3: PageTexts = [
   'BOOM! The goat sweeps faster and faster, the same spot, over and over. Sweep-sweep-sweep! He dusts a pebble.',
   '{name} sees the broom shaking. “Are you scared of the thunder too?” “Goats are NOT scared. I’m… tidying.”',
   'BOOM! The goat leaps straight into Bramley’s lap and hides his face in Bramley’s daisy chain.',
-  'Bramley sings softly: “Big feeling, big and loud, breathe it in, a fluffy cloud…” The goat sings too. The broom stops.',
-  'The storm rolls away. A rainbow! Bramley stands up. “Now,” he says. “About those pokes.” The goat gulps.',
+  'Bramley murmurs: “Big feeling, big and loud, breathe it in, a fluffy cloud…” The goat says it too. The broom stops.',
+  'The storm rolls away. A rainbow! Bramley stands up. “Now,” he rumbles. “About those pokes.” The goat gulps.',
   '“You made a hard time harder,” says Bramley. “Sorry,” says Fitch the goat. “I poke when I’m scared.”',
   'Fitch paints a new sign: “PRIVATE. NO MUD. BULLS WELCOME IN STORMS. Please wipe your feet.”',
-  'Outside, Fitch sweeps the puddles. Bramley names a new cloud “Fitch.” {name} sings: “Still here, still me!”',
+  'Outside, Fitch sweeps the puddles. Bramley names a new cloud “Fitch.” {name} cheers: “Still here, still me!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   '{name} and Bramley Meadowbulk lie on Mossy Knuckle Hill, naming the clouds. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Bunwallop. That one’s Lady Wobblechin.”',
-  '“Who’s THAT one?” A huge purple cloud is rolling in. RUMBLE! Bramley’s knees shake. He sings his little song: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
+  '“Who’s THAT one?” A huge purple cloud is rolling in. RUMBLE! Bramley’s knees shake. He whispers his little rhyme: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
   'CRACK! Down comes the rain, splish, splosh. They gallop to a cave in the rocks. A sign by the door says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is very tidy. There are jars labelled “Pebbles: Round” and “Pebbles: Rounder.” A small goat with a broom glares at them. “OUT! You’re muddy! And you’re a BULL!”',
-  'The goat sweeps Bramley’s muddy hooves. Poke, poke, poke goes the broom. Bramley feels cross, hot and prickly. He sings: “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
+  'The goat sweeps Bramley’s muddy hooves. Poke, poke, poke goes the broom. Bramley feels cross, hot and prickly. He mutters: “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
   'Bonk! The goat butts Bramley on the knee. Bramley is so big he could shoo the goat out with one nudge of his nose. But he doesn’t. “Why not?” whispers {name}.',
   '“The storm is a big trouble,” Bramley whispers back. “The goat is a small trouble. When there’s a big trouble outside, small troubles can wait.” He breathes out slowly.',
   'BOOM! The goat sweeps faster and faster. Sweep-sweep-sweep! He sweeps the same spot ten times. He dusts a pebble. He dusts it again. He labels a jar “Jar.”',
   '{name} looks closely. The broom is shaking. “Are you scared of the thunder too?” “Goats are NOT scared,” snaps the goat. “I am simply… tidying. Very, very fast.”',
   'BOOM! The goat leaps straight into Bramley’s lap and hides his face in the daisy chain. Bramley blinks. The goat blinks. Nobody says anything about it.',
-  'Bramley sings softly: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three…” The goat mumbles along. The broom stops shaking.',
-  'At last the storm rolls away. A rainbow arches over the hill. Bramley stands up and shakes off the dust. “Now,” he says. “About those pokes.” The goat gulps.',
+  'Bramley murmurs: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three…” The goat mumbles along. The broom stops shaking.',
+  'At last the storm rolls away. A rainbow arches over the hill. Bramley stands up and shakes off the dust. “Now,” he rumbles. “About those pokes.” The goat gulps.',
   '“I didn’t like them,” says Bramley. “I was having a hard time, and you made it harder.” The goat’s beard droops. “Sorry. I’m Fitch. I poke when I’m scared.”',
   'Fitch paints a brand-new sign: “PRIVATE. NO MUD. BULLS WELCOME IN STORMS. Please wipe your feet.” Then he gives Bramley his very own doormat.',
-  'Outside, Fitch sweeps the puddles, which doesn’t work at all. Bramley names a new little cloud “Fitch.” And {name} sings: “I’m still here, and I’m still me!”',
+  'Outside, Fitch sweeps the puddles, which doesn’t work at all. Bramley names a new little cloud “Fitch.” And {name} cheers: “I’m still here, and I’m still me!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   '{name} and Bramley Meadowbulk lie on Mossy Knuckle Hill, naming the clouds as they drift by. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Bunwallop. That one’s Lady Wobblechin.”',
-  '“Who’s THAT one?” A huge purple cloud is rolling in, and it isn’t friendly. RUMBLE! Bramley’s knees shake. He sings his little song: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
+  '“Who’s THAT one?” A huge purple cloud is rolling in, and it isn’t friendly. RUMBLE! Bramley’s knees shake. He whispers his little rhyme: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
   'CRACK! Down comes the rain, splish, splash, splosh. They gallop to a cave in the rocks as fast as they can. A sign by the door says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is very, very tidy. There are jars labelled “Pebbles: Round” and “Pebbles: Rounder.” A small goat with a broom and a long white beard glares at them. “OUT! You’re muddy! And you’re a BULL!”',
-  'The goat sweeps Bramley’s muddy hooves. Poke, poke, poke goes the broom, right on his toes. Bramley feels cross, hot and prickly inside. He sings: “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
+  'The goat sweeps Bramley’s muddy hooves. Poke, poke, poke goes the broom, right on his toes. Bramley feels cross, hot and prickly inside. He mutters: “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
   'Bonk! The goat butts Bramley right on the knee. Bramley is so big he could shoo the goat out with one nudge of his nose. But he doesn’t. He just stands there, dripping. “Why not?” whispers {name}.',
   '“The storm is a big trouble,” Bramley whispers back. “The goat is a small trouble. When there’s a big trouble outside, small troubles can wait till later.” He breathes out, slow and steady.',
   'BOOM! The goat sweeps faster and faster. Sweep-sweep-sweep! He sweeps the same spot ten times. He dusts a pebble. He dusts it again. He labels a jar “Jar.” Then he labels the label.',
   '{name} looks closely. The broom is shaking, and so are the goat’s knees. “Are you scared of the thunder too?” “Goats are NOT scared,” snaps the goat. “I am simply… tidying. Very, very fast.”',
   'BOOM! The goat leaps straight into Bramley’s lap and hides his face in the daisy chain. Bramley blinks. The goat blinks. Outside, the rain pours. Nobody says anything about it at all.',
-  'Bramley sings softly, just for the goat: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three…” The goat mumbles along. Slowly, the broom stops shaking.',
-  'At last the storm grumbles away over the hills. A rainbow arches over Mossy Knuckle. Bramley stands up and shakes off the dust. “Now,” he says. “About those pokes.” The goat gulps.',
+  'Bramley murmurs, just for the goat: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three…” The goat mumbles along. Slowly, the broom stops shaking.',
+  'At last the storm grumbles away over the hills. A rainbow arches over Mossy Knuckle. Bramley stands up and shakes off the dust. “Now,” he rumbles. “About those pokes.” The goat gulps.',
   '“I didn’t like them,” says Bramley. “I was having a hard time, and you made it even harder.” The goat’s beard droops. “Sorry. I’m Fitch Tidywhisker. I poke when I’m scared.”',
   'Fitch paints a brand-new sign in his neatest letters: “PRIVATE. NO MUD. BULLS WELCOME IN STORMS. Please wipe your feet.” Then he gives Bramley his very own doormat, with a bow.',
-  'Outside, Fitch sweeps the puddles, which doesn’t work at all, but he looks happy. Bramley names a new little cloud “Fitch.” And {name} sings: “I’m still here, and I’m still me!”',
+  'Outside, Fitch sweeps the puddles, which doesn’t work at all, but he looks happy. Bramley names a new little cloud “Fitch.” And {name} cheers: “I’m still here, and I’m still me!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   '{name} and Bramley Meadowbulk lie on their backs on Mossy Knuckle Hill, naming the clouds as they drift by. Bramley is the biggest bull for miles, with a tiny daisy chain round his horns. “That one’s Bunwallop. That one’s Lady Wobblechin. That one’s Toast.”',
-  '“Who’s THAT one?” A huge purple cloud is rolling in, and it doesn’t look friendly at all. RUMBLE! Bramley’s enormous knees shake. He sings his little song: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
+  '“Who’s THAT one?” A huge purple cloud is rolling in, and it doesn’t look friendly at all. RUMBLE! Bramley’s enormous knees shake. He whispers his little rhyme: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.”',
   'CRACK! Down comes the rain, splish, splash, splosh, in great grey sheets. They gallop to a cave in the rocks as fast as they can. A sign by the door says: “PRIVATE. NO MUD. NO BULLS. THIS MEANS YOU.”',
   'Inside, everything is very, very tidy. There are jars labelled “Pebbles: Round” and “Pebbles: Rounder,” and a rug with not one crumb on it. A small goat with a broom and a long white beard glares at them. “OUT! You’re muddy! And you’re a BULL!”',
-  'The goat sweeps Bramley’s muddy hooves, tutting. Poke, poke, poke goes the broom, right on his toes. Bramley feels cross, hot and prickly all over. He sings under his breath: “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
+  'The goat sweeps Bramley’s muddy hooves, tutting. Poke, poke, poke goes the broom, right on his toes. Bramley feels cross, hot and prickly all over. He mutters under his breath: “Big feeling, big and loud, breathe it in, a fluffy cloud…”',
   'Bonk! The goat butts Bramley right on the knee. Bramley is so big that he could shoo the goat out with one nudge of his nose. But he doesn’t. He just stands there, dripping, and breathes. “Why not?” whispers {name}.',
   '“The storm is a big trouble,” Bramley whispers back. “The goat is only a small trouble. When there’s a big trouble outside, small troubles can wait till later. I’ll talk to him when it’s over.” He breathes out, slow and steady.',
   'BOOM! The goat sweeps faster and faster. Sweep-sweep-sweep! He sweeps the same spot ten times. He dusts a pebble. He dusts it again. He labels a jar “Jar.” Then, just to be safe, he labels the label.',
   '{name} looks closely and notices something. The broom is shaking, and so are the goat’s knobbly knees. “Are you scared of the thunder too?” “Goats are NOT scared,” snaps the goat. “I am simply… tidying. Very, very fast.”',
   'BOOM! The goat leaps straight into Bramley’s lap and hides his face in the daisy chain. Bramley blinks. The goat blinks. Outside, the rain pours and pours. Nobody says anything about it at all, which is the polite thing to do.',
-  'Bramley sings softly, just for the goat: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.” The goat mumbles along. Slowly, slowly, the broom stops shaking.',
-  'At last the storm grumbles away over the far hills. A rainbow arches over Mossy Knuckle, and every raindrop glitters. Bramley stands up and shakes off the dust. “Now,” he says, quite calmly. “About those pokes.” The goat gulps.',
+  'Bramley murmurs, just for the goat: “Big feeling, big and loud, breathe it in, a fluffy cloud. Breathe it out, one, two, three. I’m still here, and I’m still me.” The goat mumbles along. Slowly, slowly, the broom stops shaking.',
+  'At last the storm grumbles away over the far hills. A rainbow arches over Mossy Knuckle, and every raindrop glitters. Bramley stands up and shakes off the dust. “Now,” he rumbles, quite calmly. “About those pokes.” The goat gulps.',
   '“I didn’t like them,” says Bramley. “I was having a hard time, and you made it even harder. I only waited because the storm was bigger.” The goat’s beard droops. “Sorry. I’m Fitch Tidywhisker. I poke when I’m scared.”',
   'Fitch paints a brand-new sign in his very neatest letters: “PRIVATE. NO MUD. BULLS WELCOME IN STORMS. Please wipe your feet.” Then, with a little bow, he gives Bramley his very own doormat, labelled “Bramley.”',
-  'Outside in the sunshine, Fitch sweeps the puddles, which doesn’t work at all, but he looks very happy. Bramley names a new little cloud “Fitch.” And {name} sings the song for everyone: “I’m still here, and I’m still me!”',
+  'Outside in the sunshine, Fitch sweeps the puddles, which doesn’t work at all, but he looks very happy. Bramley names a new little cloud “Fitch.” And {name} says the rhyme for everyone: “I’m still here, and I’m still me!”',
 ];
 
 export default {
@@ -123,7 +123,7 @@ export default {
   touches: ['feelings-strategy', 'grumpy-heart'],
   source: { tale: 'The Bull and the Goat', origin: 'Aesop’s Fables (Townsend no. 160)' },
   blurb:
-    'A huge bull who is scared of thunder shelters in the tidiest cave on the hill, and its goat would like him OUT, please, poke, poke. Bramley has a little song for big feelings. It turns out somebody else needs it too.',
+    'A huge bull who is scared of thunder shelters in the tidiest cave on the hill, and its goat would like him OUT, please, poke, poke. Bramley has a little rhyme for big feelings. It turns out somebody else needs it too.',
   lesson:
     'Don’t make a hard time harder for someone. And when you’re having one, a slow breath helps you wait.',
   artStyle:
@@ -174,13 +174,13 @@ export default {
       options: [
         {
           icon: '🎵',
-          label: 'Sing the song',
-          line: '“Sing your song, Bramley,” says {name}.',
+          label: 'Say the rhyme',
+          line: '“Say your rhyme, Bramley,” says {name}.',
         },
         {
           icon: '🤝',
           label: 'Hold a hoof',
-          line: '{name} holds one small hoof, and Bramley begins to sing.',
+          line: '{name} holds one small hoof, and Bramley begins to say his rhyme.',
         },
       ],
     },

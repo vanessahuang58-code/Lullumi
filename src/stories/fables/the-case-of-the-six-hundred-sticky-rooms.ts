@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'SIGN: New honeycomb! Do not lick. From the Bees.',
-  'Dear Bees, That honeycomb is ours. Yours reclining, the Drones.',
-  'Dear Drones, No. We made it. Yours busily, the Bees.',
-  'Dear Bees, I sat on the honey cart. So it is mine… zzz.',
-  'Dear Judge, Please help! {name} is bringing this. From the Bees.',
-  'To all: Come to court at noon. No buzzing. Irritably, the Judge.',
-  'COURT NOTES by {name}: Bees say, “Ours.” Drones say, “Ours.” Judge says, “Bother.”',
-  'Dear Judge, Every little room has six sides. From {name}.',
-  'ORDER: Bees and drones must each build a new honeycomb. The Judge.',
-  'Dear Judge, Yes! We will start now. Yours busily, the Bees.',
-  'Dear Judge, We cannot. It is too sunny. And it is nap time.',
-  'LABEL: One honeycomb, by the Drones. NOTE from {name}: It is a waffle.',
-  'VERDICT: The honeycomb belongs to the bees. They can really build one.',
-  'Dear Bees, Sorry. We did not make it. We make waffles.',
-  'Dear Drones, Sorry accepted. You bake waffles. We bring honey. Yours busily.',
-  'NEW SIGN: Honey Waffles! Tasted by {name}. Closed for naps.',
+  'A SIGN: Look at our new honeycomb! Bees make these little rooms out of wax, and fill them with honey. Do not lick! From the Bees.',
+  'Dear Bees, That honeycomb is OURS! We made it. We’re lying down now. From the Drones. (Drones are bees who don’t work.)',
+  'Dear Drones, No, you didn’t! WE made it, one little room at a time. From the Bees. We’re busy!',
+  'Dear Bees, I sat on the cart when you brought the honey home. So it’s all mine… zzz. From Lord Dozewell, a drone.',
+  'Dear Judge, Please help us! The drones say our honeycomb is theirs. {name} is bringing you this letter. From the Bees.',
+  'To all of you: Come and see me at noon. I’ll say who is right. And no buzzing! From the Judge. I’m grumpy.',
+  '{name} writes it all down. The bees say, “It’s ours.” The drones say, “It’s ours.” The Judge says, “Oh, bother.”',
+  'Dear Judge, I looked at the honeycomb. Each little room has six sides! That’s hard to make. Who can do it? From {name}.',
+  'To all of you: Bees, make a new honeycomb. Drones, you make one too! Then we’ll see who can do it. From the Judge.',
+  'Dear Judge, Yes! We’ll start right now. We’ll be done by Thursday! From the Bees.',
+  'Dear Judge, We can’t do it today. It’s too sunny. And it’s time for our nap. From the Drones.',
+  'A LABEL: Here’s our honeycomb! From the Drones. A NOTE from {name}: I looked at it. It’s just a waffle with jam!',
+  'To all of you: The honeycomb belongs to the bees! They can make one, and the drones can’t. From the Judge.',
+  'Dear Bees, We’re sorry. We didn’t make your honeycomb. We don’t know how! But I can make waffles. From Lord Dozewell.',
+  'Dear Drones, That’s okay! You can make waffles, and we’ll bring the honey. {name} can taste them! From the Bees.',
+  'A NEW SIGN: Waffles with honey! {name} says they’re so good. A NOTE from the Judge: Please send me six!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

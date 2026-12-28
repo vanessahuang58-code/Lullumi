@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} counts days with a jar of pebbles.',
-  'Monday, one pebble. Morris the mole says, “I see the sun!”',
-  'Tuesday, two pebbles. “I see a big bird!” It’s a sock.',
-  'Wednesday, three pebbles. Morris reads a sign. Bump!',
-  'Thursday, four pebbles. “All clear!” A cow walks by. Moo!',
-  'Friday, five pebbles. Bump! The buns roll away.',
-  'Saturday, six pebbles. “What’s this?” asks Mama. “A pebble!”',
-  '“It’s a bun! You forgot to sniff!” says Mama.',
-  '“I can’t really see,” says Morris. “But I can smell!”',
-  'Sunday, seven pebbles. It’s the picnic, and it’s DARK!',
-  '{name} says, “Morris, don’t look. SNIFF!”',
-  'Sniff, sniff! Morris finds little Snibby!',
-  'Seven pebbles! Morris is the Night Sniffer!',
+  'There’s a picnic on Sunday. Morris the mole will look out for everyone there. {name} counts the days with little stones.',
+  'It’s Monday. One stone! Moles can’t see well. But Morris says he can! “I see the sun!” It’s a flower.',
+  'It’s Tuesday. Two stones! “I see a big bird!” says Morris. It’s a sock that’s hung up to dry.',
+  'It’s Wednesday. Three stones! Morris tries to read a sign. Bump! He walks right into a bush.',
+  'It’s Thursday. Four stones! “Nobody is here!” says Morris. A big cow walks right by him. Moo!',
+  'It’s Friday. Five stones! Bump! He knocks over Mama’s buns. They roll away. Now Mama has an idea.',
+  'It’s Saturday. Six stones! Mama puts a warm bun in front of him. “What’s this, Morris?” “It’s a stone!”',
+  '“It’s a bun!” says Mama. “You can’t see it, my love. But you can smell! You forgot to sniff.”',
+  '“I can’t really see,” Morris whispers. “That’s all right,” says Mama. “Your nose can find anything!”',
+  'It’s Sunday. Seven stones! It’s the picnic! But the wind blows out all the lights. Now it’s DARK, and a little bunny named Snibby is lost!',
+  'Nobody can see. But {name} has an idea. “Morris, don’t look. SNIFF!”',
+  'Sniff, sniff! “I smell mud. I smell jam. And I smell a BUNNY!” He finds Snibby asleep in a flowerpot!',
+  'Now Morris has a new job. He’s the Night Sniffer! “I can’t see the stars,” he says. “But I can smell the buns!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

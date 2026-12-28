@@ -60,7 +60,7 @@ const step3: PageTexts = [
   '“Your howl is so lovely,” the lion queen said. “A-ROAR-OOO?” went the lions, who tried it instead.',
   'Home went Gaskin and {name}. His shadow grew long. “It’s big, but I’m me, and that isn’t wrong.”',
   '“Our Lion is back!” “Just Gaskin,” he said. He picked the high berries. Wag… SPLOSH! Soup on his head!',
-  'Then up came the moon, and the pack sang, “AROOO!” Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
+  'Then up came the moon, and the pack howled, “AROOO!” Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -81,7 +81,7 @@ const step4: PageTexts = [
   '“Your howl is so lovely,” the lion queen said. “We can’t do that!” So the lions tried instead. “A-ROAR-OOO?” went the lions. They tried and they tried, till they giggled.',
   'Home went Gaskin and {name} at sunset. His shadow grew long. “It’s big,” Gaskin said, “but I’m me, and that isn’t wrong. Nine paws is just right for a wolf like me.”',
   '“Our Lion is back!” “Just Gaskin,” he said. He picked the high berries. Wag… SPLOSH! Soup on his head! And the pups laughed so hard that they fell in a heap.',
-  'Then up came the moon, and he lifted his snout. “AROOO!” sang the pack, and far off, on the plains, the lions tried too. Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
+  'Then up came the moon, and he lifted his snout. “AROOO!” howled the pack, and far off, on the plains, the lions tried too. Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -102,7 +102,7 @@ const step5: PageTexts = [
   '“Your howl is so lovely,” the lion queen said. “We can’t do that!” So the lions all tried it instead. “A-ROAR-OOO?” went the lions. They tried and they tried, until they rolled over and giggled inside.',
   'Home went Gaskin and {name} at sunset. His shadow grew long. “It’s big,” Gaskin said, “but I’m me, and that isn’t wrong. Nine paws is just right for a wolf like me.”',
   '“Our Lion is back!” “Just Gaskin,” he said. He picked the high berries. Wag… SPLOSH! Soup on his head! And the pups laughed so hard that they fell in a heap, far too happy to sleep.',
-  'Then up came the moon, and he lifted his snout. “AROOO!” sang the pack, and far off, on the plains, the lions tried too: “A-ROAR-OOO!” Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
+  'Then up came the moon, and he lifted his snout. “AROOO!” howled the pack, and far off, on the plains, the lions tried too: “A-ROAR-OOO!” Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
 ];
 
 /** Ages 8-9 at the most challenging level. */
@@ -123,7 +123,7 @@ const step6: PageTexts = [
   '“Your howl is so lovely,” the lion queen said. “We can’t do that!” So the lions all tried it instead. “A-ROAR-OOO?” went the lions. They tried and they tried, until they rolled on their backs and giggled inside. Even the queen did, a little.',
   'Home went Gaskin and {name} at sunset. His shadow grew long. “It’s big,” Gaskin said, “but I’m me, and that isn’t wrong. My shadow can grow and my shadow can shrink, but nine paws is just right for a wolf, I think. Exactly right.”',
   '“Our Lion is back!” “Just Gaskin,” he said. He picked all the high berries. Then his tail wagged with joy. SPLOSH! Soup on his head! And the pups laughed so hard that they fell in a heap, all giggly and berry-faced, far too happy to sleep.',
-  'Then up came the moon, round and silver and bright, and he lifted his snout to the sky. “AROOO!” sang the pack, and far off, on the plains, the lions tried too: “A-ROAR-OOO!” Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
+  'Then up came the moon, round and silver and bright, and he lifted his snout to the sky. “AROOO!” howled the pack, and far off, on the plains, the lions tried too: “A-ROAR-OOO!” Big paws, big ruff, just Gaskin Broadruff, and that’s enough!',
 ];
 
 export default {

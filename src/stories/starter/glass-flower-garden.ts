@@ -7,7 +7,7 @@ const step1: PageTexts = [
   'Dull. Quiet.',
   'Water. Drip.',
   'Polish. Rub.',
-  'Sing. La la.',
+  'Lumi sings softly.',
   'Look up! Leaves.',
   'Lift the ivy.',
   'Sunshine!',
