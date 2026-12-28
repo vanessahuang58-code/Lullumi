@@ -1,6 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Text, useReducedMotion } from '@reactive/silk-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
@@ -9,18 +9,19 @@ import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
 import { FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
-import { dashboard, openPlaces, timePlaces, type Floating } from '@/dashboard/places';
+import { dashboard, library, openPlaces } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
 import { checkGoals } from '@/goals/goals';
-import { getModeSettings } from '@/modes/settings';
-import { clockHour, type TimeOfDay } from '@/modes/time';
+import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
 import { KeepReadingPopUp } from '@/reader/KeepReadingPopUp';
 import { getReaderSettings } from '@/reader/settings';
-import { StickerMeter } from '@/stickers/StickerMeter';
-import { brand, playful, reward } from '@/theme/palette';
+import { StickerRow } from '@/stickers/StickerMeter';
+import { playful } from '@/theme/palette';
 import { useWide } from '@/ui/wide';
+
+const floating = Object.values(openPlaces);
 
 /**
  * Where a family lands once logged in (Vanessa, 12-28): the child and their
@@ -45,34 +46,19 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
   const { width, height } = useWindowDimensions();
   const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
-  const { nightFrom, dayFrom } = useSuspense(getModeSettings);
-  const [hint, showHint] = useHint();
-  const other = time === 'night' ? 'day' : 'night';
-  const wakes = clockHour(other === 'day' ? dayFrom : nightFrom);
-  const arch: readonly Floating[] = [
-    openPlaces.library,
-    openPlaces.make,
-    timePlaces[other],
-    timePlaces[time],
-    openPlaces.games,
-    openPlaces.shop,
-    openPlaces.companions,
-  ];
   return (
     <View style={styles.scene}>
       <View testID="lumiverse" style={StyleSheet.absoluteFill}>
         {time === 'day' && <Rainbow arch={scene.arch} />}
         <OnMyPlanet scene={scene} time={time} />
-        {arch.map((place, i) => (
+        {floating.map((place, i) => (
           <FloatingPlace
             key={place.title}
             place={place}
             time={time}
             index={i}
             at={scene.spots[i]!}
-            width={scene.place * (place.only === time ? 1.12 : 1)}
-            wakes={place.only === other ? wakes : undefined}
-            onAsleep={() => showHint(`${place.title} is asleep. It wakes up at ${wakes}!`)}
+            width={scene.place * (place.href === library ? 1.12 : 1)}
           />
         ))}
       </View>
@@ -85,12 +71,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         style={[styles.foot, meterOverCorners(width) && styles.overCorners]}
         pointerEvents="box-none"
       >
-        {hint && (
-          <View style={styles.hint} pointerEvents="none" accessibilityLiveRegion="polite">
-            <Text style={styles.hintWords}>{hint}</Text>
-          </View>
-        )}
-        <StickerMeter big />
+        <StickerRow />
       </View>
       <View style={styles.leftCorner}>
         <ParentControls />
@@ -101,19 +82,6 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
       <KeepReadingPopUp time={time} />
     </View>
   );
-}
-
-/** Words that show for a moment. */
-function useHint() {
-  const [hint, setHint] = useState<string>();
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  function show(words: string) {
-    clearTimeout(timer.current);
-    setHint(words);
-    timer.current = setTimeout(() => setHint(undefined), 3500);
-  }
-  return [hint, show] as const;
 }
 
 /** Whose planet it is: the child's first name, or until setup has one the email up to the @. */
@@ -201,13 +169,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   overCorners: { paddingBottom: 72 },
-  hint: {
-    paddingVertical: 10,
-    paddingHorizontal: 22,
-    borderRadius: 30,
-    borderWidth: 1.5,
-    borderColor: reward.star,
-    backgroundImage: brand.nightGlass,
-  },
-  hintWords: { fontFamily: playful, fontSize: 18, lineHeight: 24, color: brand.moonlight },
 });

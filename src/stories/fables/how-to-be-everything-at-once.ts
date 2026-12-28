@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Step two: sing. “HONK-SCRAAAWK!” Oh dear! It sounds so bad that {name} covers both ears.',
   'Step three: copy the best singer. That’s Wrenna, a little bird. HONK! It doesn’t work. A leaf sticks to his tail.',
   'Step four: be mean. “You’re as grey as porridge!” he tells Peregrina, a big grey crane. That’s not kind.',
-  'Step five: sing it again! HONK! His tail is so sticky that he picks up a sock!',
+  'Step five: sing again! HONK! His tail is so sticky that he picks up a sock!',
   'The big grey bird flies up to hang lights in the sky. “Step six: fly higher than her!” says Sebastiano.',
   'Flap, flap! But his tail is too heavy, with all that stuff on it. He can’t get up very high.',
   'Step seven: ask for a new gift! There’s an office for that.',

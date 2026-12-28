@@ -2,7 +2,7 @@ import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 
-import type { TimeOfDay } from '@/modes/time';
+import { clockHour, usualHours, type TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { useSignedIn } from '@/account/useSignedIn';
 import {
@@ -15,7 +15,7 @@ import {
   stories,
   type Mood,
 } from '@/stories/catalog';
-import { MadeShelf } from '@/stories/MadeShelf';
+import { OwnShelves } from '@/stories/OwnShelves';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
 import { KeepReading } from '@/reader/KeepReading';
 import { ChoiceChips } from '@/ui/ChoiceChips';
@@ -31,6 +31,9 @@ type Shelf = Mood | 'all';
 /** The books that are awake at each time of day. */
 const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
 
+const timesOfDay = ['day', 'night'] as const;
+const names: Readonly<Record<TimeOfDay, string>> = { day: '☀️ Daytime', night: '🌙 Nighttime' };
+
 const shelves: readonly { value: Shelf; text: string }[] = [
   { value: 'all', text: '📚 All' },
   ...moodList.map((mood) => ({ value: mood, text: moodLabel(mood) })),
@@ -39,7 +42,7 @@ const shelves: readonly { value: Shelf; text: string }[] = [
 /**
  * Every story, one row per genre shelf that scrolls sideways, filtered by kind;
  * the filter lives in the address (`?mood=`). A signed-in family gets the books
- * of the time of day it is.
+ * of the time of day it is, and sees when the others wake up.
  */
 export function Library() {
   const router = useRouter();
@@ -48,6 +51,7 @@ export function Library() {
   const wide = useWide();
   const { mode, settings } = useTimeOfDay();
   const now = useModeOf()(settings?.choice ?? 'auto');
+  const { nightFrom, dayFrom } = settings ?? usualHours;
   const signedIn = useSignedIn() ?? false;
   // At night the shelf opens on bedtime stories; any other shelf is a tap away.
   const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
@@ -58,10 +62,10 @@ export function Library() {
 
   return (
     <SkyPage wide>
-      <Screen.Screen options={{ title: 'My story library' }} />
+      <Screen.Screen options={{ title: 'My Library' }} />
       <Glass daytime={shelf === 'daytime'}>
         <Stack gap="5">
-          <PageTitle>My story library</PageTitle>
+          <PageTitle>My Library</PageTitle>
           <KeepReading />
           <Inline gap="2" wrap="wrap">
             <Link href="/words" asChild>
@@ -76,7 +80,22 @@ export function Library() {
             </Link>
           </Inline>
 
-          {!signedIn && (
+          {signedIn ? (
+            <ChoiceChips
+              label="Books for now"
+              options={timesOfDay.map((time) => ({
+                value: time,
+                text:
+                  time === now
+                    ? names[time]
+                    : `${names[time]} · Zzz… until ${clockHour(time === 'day' ? dayFrom : nightFrom)}`,
+                disabled: time !== now,
+              }))}
+              value={now}
+              size={wide ? 'lg' : 'sm'}
+              onChange={() => {}}
+            />
+          ) : (
             <ChoiceChips
               label="Kind of story"
               options={shelves}
@@ -91,7 +110,7 @@ export function Library() {
           {/* Saved stories are only known once the page is running. */}
           {hydrated ? (
             <Suspense fallback={null}>
-              <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+              <OwnShelves mood={shelf === 'all' ? undefined : shelf} />
             </Suspense>
           ) : null}
 

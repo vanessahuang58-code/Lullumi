@@ -104,22 +104,21 @@ describe('Dashboard', () => {
     expect(screen.getByRole('link', { name: '0 stars. See my goals to win more' })).toBeTruthy();
   });
 
-  it.each([
-    ['night', 'Nighttime', 'bedtime', 'Daytime, asleep until 6 am'],
-    ['day', 'Daytime', 'daytime', 'Nighttime, asleep until 6 pm'],
-  ] as const)(
-    'opens only the books of the time it is (%s)',
-    async (choice, awake, mood, asleep) => {
-      save('mode-settings', { choice });
-      mockPush.mockClear();
-      mockSession = { user: parent };
-      await open('dashboard');
-      fireEvent.click(screen.getByRole('button', { name: asleep }));
-      expect(mockPush).not.toHaveBeenCalled();
-      fireEvent.click(screen.getByRole('link', { name: awake }));
-      expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/library', params: { mood } });
-    },
-  );
+  it('shows the stickers won, and leads to the sticker page', async () => {
+    save('stickers', {
+      stickers: [
+        { friend: 'lumi', gold: false },
+        { friend: 'nova', gold: true },
+      ],
+    });
+    mockSession = { user: parent };
+    await open('dashboard');
+    const row = screen.getByRole('link', {
+      name: '2 of 10 stickers until your next star. Open my stickers',
+    });
+    expect(row.getAttribute('href')).toBe('/stickers');
+    forget('stickers');
+  });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {
     await noteSafety({ kind: 'worry', place: 'idea', said: 'I am scared', words: ['scared'] });

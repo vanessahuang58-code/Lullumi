@@ -127,11 +127,30 @@ def phonemes(text):
     return usual if usual.translate(without_stress) == fixed.translate(without_stress) else fixed
 
 
+TENS = ('', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety')
+
+
+def year_words(year):
+    """1899 as "18 99", which the voice would call "one thousand eight hundred ninety-nine"."""
+    century, rest, decade = year.groups()
+    if decade:
+        rest = 'hundreds' if rest == '00' else 'tens' if rest == '10' else re.sub('ys$', 'ies', f'{TENS[int(rest[0])]}s')
+    elif rest == '00':
+        rest = 'hundred'
+    elif rest[0] == '0':
+        rest = f'oh {rest[1]}'
+    return f'{century} {rest}'
+
+
 def spoken_text(text):
     """The text as the voice should read it."""
     text = re.sub(r'\bI’M\b', 'I’m', text)
+    text = re.sub(r'(?<![\d,.])(1[1-9]|20(?=[1-9]))(\d\d)(s?)\b(?!,\d)', year_words, text)
+    # Scores, as in "Floating: 10/10."
+    text = re.sub(r'\b(\d+)/(10)\b', r'\1 out of \2', text)
     # Shouted words in capitals would be spelled out.
-    text = re.sub(r'\b[A-Z]{2,}\b', lambda m: m[0].capitalize(), text)
+    text = re.sub(r'\b[A-Z]{2,}\b',
+                  lambda m: m[0] if m[0] in SOUNDS['names'] else m[0].capitalize(), text)
     # The full stop of a title would be a pause: "Mrs. … Crumb".
     text = re.sub(r'\b(Mrs?|Ms|Dr)\.(?=\s)', r'\1', text)
     return text.translate(str.maketrans('’“”', '\'""'))
@@ -211,7 +230,10 @@ def say_short(text, speed, around):
     mishears it too. So it is said between two other sentences, and cut out at the pauses.
     """
     lead_in, word_before, lead_out, word_after = around
-    stopped = text if re.search(r'[.!?…]', text) else f'{text}.'
+    # A line that trails off, or ends in a title, would run on into the next sentence.
+    stopped = re.sub(r'…(\W*)$', r'.\1', re.sub(r'\b(Mrs?|Ms|Dr)\.(\W*)$', r'\1,\2', text))
+    if not re.search(r'[.,!?…]\W*$', stopped):
+        stopped += '.'
     sound = speak(f'{lead_in} {stopped} {lead_out}', speed)
     heard = hear(sound)
     words = [''.join(plain(word)) for word, _ in heard]
@@ -224,7 +246,27 @@ def say_short(text, speed, around):
     if len(pauses) < 2:
         return None
     start, end = pauses[0][0], pauses[-1][1]
+    # Without a pause before it the first silence comes later, and its first word would be cut off.
+    if first < last and heard[first][1] < start / SR - 0.12:
+        return None
+    # And without one after it the last silence comes earlier.
+    if first < last and heard[last - 1][1] > end / SR - 0.05:
+        return None
+    said_from, said_to = edges(sound[start:end])
+    if said_to - said_from < SR * max(0.3, 0.045 * len(''.join(plain(text)))):
+        return None
     return sound[start:end], [[word, time - start / SR] for word, time in heard[first:last]]
+
+
+def hear_cut(cut, around):
+    """The words left in a short line's cut, heard between two sentences that have pauses around it."""
+    lead_in, word_before, lead_out, word_after = around
+    quiet = np.zeros(int(SR * 0.35), np.float32)
+    words = hear(np.concatenate([speak(lead_in), quiet, cut, quiet, speak(lead_out)]))
+    said = [''.join(plain(word)) for word, _ in words]
+    if word_before not in said or word_after not in said[said.index(word_before):]:
+        return []
+    return words[said.index(word_before) + 1:len(said) - 1 - said[::-1].index(word_after)]
 
 
 def say_sound(sound, speed):
@@ -249,7 +291,7 @@ def say_sound(sound, speed):
 
 def best(text):
     """The words said so that the recognizer hears exactly them, or else as usual, and what it heard."""
-    first = None
+    first, most = None, -1
     if re.fullmatch(SOUND, text):
         for speed in (SPEED, 0.88, 0.8, 0.92, 0.76, 0.96):
             sound = say_sound(text, speed)
@@ -263,13 +305,26 @@ def best(text):
                 if said is None:
                     continue
                 sound, heard = said
+                # The whole take can be right while the cut lost its first or last word.
+                left = hear_cut(sound, around)
+                if not same(left, text):
+                    kept = difflib.SequenceMatcher(None, ''.join(plain(text)), ''.join(
+                        plain(' '.join(word for word, _ in left)))).ratio()
+                    if len(heard) >= len(plain(text)) and kept > most:
+                        first, most = (sound, heard, False), kept
+                    continue
             else:
                 sound = speak(text, speed)
                 heard = hear(sound)
             if same(heard, text):
                 return sound, heard, True
-            first = first or (sound, heard, False)
-    return first or (speak(text), [], False)
+            # Fewer words than written: the cut may have lost one ("This way!" calls Pat).
+            if len(heard) >= len(plain(text)):
+                first = first or (sound, heard, False)
+    if first:
+        return first
+    sound = speak(text)
+    return sound, hear(sound), False
 
 
 def hushes(sound, start, end):

@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Splash! It’s bath time. Let’s pretend! The yellow soap is a submarine. That’s a boat that goes under the water. {name} is the captain!',
-  '{name} sings a song. “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!”',
+  '{name} says a rhyme. “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!”',
   'Scuttle is a toy crab. He shows the way. But he always swims backwards! They go to {name}’s toes.',
   'Rub-a-dub! The soap washes {name}’s toes. Wiggle them and count them. Ten clean toes!',
   'Next, Scuttle goes backwards to {name}’s knees. {name}’s bent knees make a cave! Rub-a-dub! Now the knees are clean too.',
@@ -29,13 +29,13 @@ const step2: PageTexts = [
   'Scuttle swims backwards and bumps the plug. Pop! Glug, glug! All the water goes down the drain. Bath time is over.',
   '{name} steps out of the tub and onto the soft bath mat.',
   '{name} is warm and dry. The soap goes back in its dish. Scuttle sits on the side of the tub. They will rest now.',
-  '“Rub-a-dub, slow we go,” sings {name}, very softly. And {name} dives into bed. Goodnight, captain.',
+  '“Rub-a-dub, slow we go,” says {name}, very softly. And {name} dives into bed. Goodnight, captain.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Splash! Bath time. The yellow soap is a submarine, and {name} is the captain. Scuttle, the wind-up crab, is the navigator.',
-  'Sing it with {name}: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!”',
+  'Say it with {name}: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!”',
   '“Which way, Scuttle?” Scuttle points forwards, then swims backwards, as always. All the way to the Toe Reef!',
   'Rub-a-dub, wash your toes, little coral toes in a row. The soap submarine sails in and out between them. Wiggle them, count them: ten clean toes!',
   'Scuttle swims backwards again, into the Knee Cave, under {name}’s bent knees. Rub-a-dub! “Knees… knees…” says the echo.',
@@ -51,7 +51,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Splash! Bath time. The bubbles are as high as hills. The yellow soap is a submarine, and {name} is the captain. Scuttle, the little wind-up crab, is the navigator.',
-  'Sing it with {name}, nice and splashy: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!” Toot-toot, says the submarine.',
+  'Say it with {name}, nice and splashy: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!” Toot-toot, says the submarine.',
   '“Which way, Navigator Scuttle?” Scuttle points forwards, then swims backwards, because Scuttle only ever swims backwards. All the way down the tub to the Toe Reef!',
   'Rub-a-dub, wash your toes, little coral toes all in a row. Wiggle them, count them with {name}: one, two, three… ten clean toes! Can you wiggle yours?',
   'Scuttle swims backwards again, bump, into the Knee Cave, under {name}’s bent knees. It’s dark and drippy in there. Rub-a-dub! “Knees… knees… knees…” says the echo.',
@@ -67,7 +67,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Splash! Bath time. The bubbles are as high as hills, and the water is just right. The yellow soap is a submarine, and {name} is the captain. Scuttle, the little wind-up crab, is the navigator.',
-  'Sing it with {name}, nice and splashy: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!” Toot-toot, says the submarine, diving under the foam.',
+  'Say it with {name}, nice and splashy: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!” Toot-toot, says the submarine, diving under the foam.',
   '“Which way, Navigator Scuttle?” Scuttle points forwards, then swims backwards, because Scuttle only ever swims backwards. Click-click-click, all the way down the tub to the Toe Reef!',
   'Rub-a-dub, wash your toes, little coral toes all in a row. Wiggle them, count them with {name}: one, two, three, four… ten clean toes! Can you wiggle yours, too?',
   'Scuttle swims backwards again, bump, into the Knee Cave, under {name}’s bent knees. It’s dark and drippy in there, but cozy. Rub-a-dub! “Knees… knees… knees…” says the echo.',
@@ -83,7 +83,7 @@ const step5: PageTexts = [
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
   'Splash! Bath time. The bubbles are as high as hills, and the water is just right, not too hot and not too cold. The yellow soap is a submarine, and {name} is the captain. Scuttle, the little wind-up crab, is the navigator.',
-  'Sing it with {name}, nice and splashy: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!” Toot-toot, says the submarine, diving under the foam with a little plip.',
+  'Say it with {name}, nice and splashy: “Rub-a-dub, rub-a-dub, down we go! Bubbles on top and bubbles below!” Toot-toot, says the submarine, diving under the foam with a little plip.',
   '“Which way, Navigator Scuttle?” Scuttle points forwards, very sure, then swims backwards, because Scuttle only ever swims backwards. Click-click-click, all the way down the tub to the Toe Reef!',
   'Rub-a-dub, wash your toes, little coral toes all in a row, with tiny bubble fish between them. Wiggle them, count them with {name}: one, two, three, four… ten clean toes! Can you wiggle yours, too?',
   'Scuttle swims backwards again, bump, into the Knee Cave, under {name}’s bent knees. It’s dark and drippy in there, but cozy, like a tent. Rub-a-dub! “Knees… knees… knees…” says the echo, softly.',
