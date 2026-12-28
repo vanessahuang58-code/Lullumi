@@ -571,7 +571,7 @@ function BookFlow({
               label: copy.pageOf(page + 1, pages.length),
               ...wordsOn(page),
             }))}
-            onePicture={bookLook === 'chapter'}
+            look={bookLook}
             night={night}
             onWord={hero.wordHelp && !(at === current && echoing) ? openWord : undefined}
             glow={
@@ -708,7 +708,7 @@ function BookFlow({
           <Pager.Page key={at} value={String(at)} style={styles.fill}>
             <Page
               pictureFirst={step.kind === 'page'}
-              wide={step.kind === 'page' && step.pages.length > 1 && 'open'}
+              wide={step.kind === 'page' && bookLook !== 'picture' && 'open'}
             >
               {renderStep(step, at)}
             </Page>

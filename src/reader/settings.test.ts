@@ -138,8 +138,8 @@ describe('ReaderSettings', () => {
 });
 
 describe('pageWaits', () => {
-  it('waits on every third page for "Sometimes" and every page for "Every page"', () => {
-    expect([0, 1, 2, 3, 4].map((page) => pageWaits('some', page))).toEqual([
+  it('waits on every third page turn for "Sometimes" and every one for "Every page"', () => {
+    expect([0, 1, 2, 3, 4].map((turn) => pageWaits('some', turn))).toEqual([
       false,
       true,
       false,
