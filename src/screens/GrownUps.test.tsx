@@ -56,7 +56,7 @@ describe('GrownUps', () => {
   it('lets a grown-up change how many new stories a day', async () => {
     renderPage();
     answer('36');
-    const row = within(await screen.findByRole('radiogroup', { name: /stories a day/ }));
+    const row = within(await screen.findByRole('radiogroup', { name: 'New stories each day' }));
     const usual = row.getByRole('radio', { name: '3' });
     expect(usual.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(row.getByRole('radio', { name: 'No limit' }));
