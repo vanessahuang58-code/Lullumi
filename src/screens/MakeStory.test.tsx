@@ -10,6 +10,12 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
 
+// So these don't change when the real plans' numbers do.
+jest.mock('@/storyMaker/plan', () => ({
+  storiesPerDay: {},
+  storyPlan: () => ({ most: 3 }),
+}));
+
 const mockPush = jest.fn();
 
 jest.mock('@supabase/supabase-js', () => ({

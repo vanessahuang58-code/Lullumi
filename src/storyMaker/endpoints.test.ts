@@ -3,11 +3,17 @@ import { renderDataHook } from '@data-client/test';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, waitFor } from '@testing-library/react';
 
-import { forget, loadSaved, save } from '@/storage/device';
+import { forget, loadSaved } from '@/storage/device';
 
 import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
+
+// So these don't change when the real plans' numbers do.
+jest.mock('@/storyMaker/plan', () => ({
+  storiesPerDay: {},
+  storyPlan: () => ({ most: 1000 }),
+}));
 
 const signedIn = { user: { email: 'parent@example.com' } };
 let mockSession: typeof signedIn | null = signedIn;
@@ -31,8 +37,8 @@ function madeWith(title: string, n: number): MadeStory {
 }
 
 describe('makeStory', () => {
-  // These make many stories, so without a daily limit unless a test sets one.
-  beforeEach(() => save('story-limit', { perDay: null, day: '', made: 0 }));
+  // These make many stories, so the mocked plan allows plenty unless a test sets a limit.
+  beforeEach(() => forget('story-limit'));
 
   it('never shows a story with a blocked word: it asks again, then gives up', async () => {
     const make = jest.spyOn(storyMaker, 'make');
@@ -91,7 +97,8 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
-  it('makes a family that is trying Lullumi one story, and more once it signs up', async () => {
+  it('makes a family that is trying Lullumi one story, and the whole day’s once it signs up', async () => {
+    await setPerDay({ perDay: 1 });
     const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
     mockSession = null;
     try {
@@ -99,6 +106,7 @@ describe('makeStory', () => {
       await expect(makeStory(input)).rejects.toThrow('No new story');
       mockSession = signedIn;
       await expect(makeStory(input)).resolves.toBeTruthy();
+      await expect(makeStory(input)).rejects.toThrow('No new story');
     } finally {
       mockSession = signedIn;
       make.mockRestore();
@@ -106,7 +114,6 @@ describe('makeStory', () => {
   });
 
   it('gives the last story of the day to only one of two tabs', async () => {
-    forget('story-limit');
     await setPerDay({ perDay: 1 });
     const make = jest.spyOn(storyMaker, 'make');
     make.mockImplementation(async () => madeWith('The kite', 1));
@@ -115,8 +122,8 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
-  it('makes three a day, counting only stories that worked, and more the next day', async () => {
-    forget('story-limit');
+  it('keeps to the day’s limit, counting only stories that worked, and makes more the next day', async () => {
+    await setPerDay({ perDay: 3 });
     const make = jest.spyOn(storyMaker, 'make');
     jest.useFakeTimers({ now: new Date(2026, 11, 24, 20) });
     try {

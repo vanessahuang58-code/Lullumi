@@ -11,7 +11,6 @@ import {
   Text,
   useTheme,
 } from '@reactive/silk-native';
-import { Link } from 'expo-router';
 import { useId, type ReactNode } from 'react';
 import { StyleSheet, Text as Words, View } from 'react-native';
 
@@ -171,6 +170,11 @@ export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
       </Inline>
+      {starter?.firstWeek ? (
+        <Text role="bodySm" tone="secondary" testID="first-week">
+          🎁 {starter.firstWeek}
+        </Text>
+      ) : null}
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap Make my story to try again.
@@ -181,7 +185,6 @@ export function MakeRow({ starter }: { readonly starter?: StoryStarter }) {
 }
 
 function StoriesLeft({ starter: { free, left } }: { readonly starter: StoryStarter }) {
-  if (!free && !Number.isFinite(left)) return null;
   return (
     <Text role="bodySm" tone="secondary" testID="stories-left">
       {free
@@ -235,16 +238,11 @@ export function StoryStopCard({
         <NoticeCard
           spoken
           level={level}
-          heading="🌙 That’s all the new stories for today"
-          text="Lumi will be ready to make more tomorrow. You can read your stories again as many times as you like!"
+          heading="🌙 All done making stories today"
+          text="Come back tomorrow to make a new one with Lumi! You can read your stories again as many times as you like."
         >
           <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
             <LibraryButton />
-            <Link href="/grown-ups" asChild>
-              <Button variant="ghost" tone="neutral" size="lg">
-                🔒 For grown-ups
-              </Button>
-            </Link>
           </Inline>
         </NoticeCard>
       );

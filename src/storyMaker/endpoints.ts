@@ -1,13 +1,14 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
 import { isTrying } from '@/account/accounts';
-import { isSignedIn } from '@/account/session';
+import { getAccount } from '@/account/session';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { forget, loadSaved, save } from '@/storage/device';
 
-import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
+import { countStory, DailyLimit, storyIsLeft, today } from './dailyLimit';
+import { storyPlan } from './plan';
 import type { Habitat } from './ingredients';
 import { blockedIn } from './storyText';
 import {
@@ -58,8 +59,8 @@ const storyName = (id: string) => `made-story:${id}`;
 /** The made stories this device keeps, newest first. */
 const storyListName = 'made-stories';
 /**
- * How many made stories a device keeps (about 20 KB each): a month at the
- * usual three a day. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
+ * How many made stories a device keeps (about 20 KB each): a month or more at
+ * the plans' daily limits. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
  * are let go of to make room.
  */
 export const keptStories = 90;
@@ -120,11 +121,16 @@ class NoStoryLeftError extends Error {
 export const makeStory = new Endpoint(
   async (input: MakeStoryInput) => {
     // Asked before making, so the second check below waits for nothing.
-    const trying = isTrying(await isSignedIn());
-    if (!storyIsLeft(trying)) throw new NoStoryLeftError();
+    const account = await getAccount();
+    const trying = isTrying(account.signedIn);
+    const isLeft = () => {
+      const on = today();
+      return storyIsLeft({ on, trying, most: storyPlan(account, on).most });
+    };
+    if (!isLeft()) throw new NoStoryLeftError();
     const made = await makeSafely(input);
     // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-    if (!storyIsLeft(trying)) throw new NoStoryLeftError();
+    if (!isLeft()) throw new NoStoryLeftError();
     // Read the notebook again: another story may have been made meanwhile.
     save(notebookName, writeInNotebook(savedNotebook(), made.entry));
     const id = newStoryId();
@@ -137,7 +143,7 @@ export const makeStory = new Endpoint(
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);
-    const limit = countStory();
+    const limit = countStory(trying);
     return { made: values, limit, gone };
   },
   {

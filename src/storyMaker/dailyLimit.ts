@@ -3,17 +3,11 @@ import { useSyncExternalStore } from 'react';
 
 import { loadSaved, save } from '@/storage/device';
 
-/** New stories a day a grown-up can pick from; null is no limit. */
-export const dailyLimits = [1, 2, 3, 5, 10, null] as const;
-export type PerDay = (typeof dailyLimits)[number];
-
-/** Until a grown-up picks another. */
-export const usualPerDay = 3 satisfies PerDay;
-
 /** How many new stories a child may make each day, and how many were made. One child per device for now. */
 export class DailyLimit extends Entity {
   readonly id = 'daily-limit';
-  readonly perDay: PerDay = usualPerDay;
+  /** A grown-up's own pick, or null for all the family's plan makes. */
+  readonly perDay: number | null = null;
   /** The day `made` counts, as `dayOf` names it; empty before the first story. */
   readonly day: string = '';
   readonly made: number = 0;
@@ -26,7 +20,7 @@ export class DailyLimit extends Entity {
     const readable = typeof day === 'string' && Number.isInteger(made) && made! >= 0;
     return {
       id: 'daily-limit',
-      perDay: dailyLimits.includes(perDay as PerDay) ? perDay : usualPerDay,
+      perDay: Number.isInteger(perDay) && perDay! > 0 ? perDay : null,
       ...(readable ? { day, made } : { day: '', made: 0 }),
     };
   }
@@ -38,7 +32,7 @@ const limitName = 'story-limit';
 
 function savedLimit(): DailyLimitValues {
   const {
-    perDay = usualPerDay,
+    perDay = null,
     day = '',
     made = 0,
   } = DailyLimit.process({ ...loadSaved<DailyLimitValues>(limitName) });
@@ -56,7 +50,7 @@ export const getDailyLimit = new Endpoint(async () => ({ id: 'daily-limit', ...s
 });
 
 export const setPerDay = new Endpoint(
-  async ({ perDay }: { perDay: PerDay }) => saveLimit({ ...savedLimit(), perDay }),
+  async ({ perDay }: { perDay: number | null }) => saveLimit({ ...savedLimit(), perDay }),
   { schema: DailyLimit, name: 'setPerDay', sideEffect: true },
 );
 
@@ -65,14 +59,22 @@ export function dayOf(time: Date): string {
   return `${time.getFullYear()}-${time.getMonth() + 1}-${time.getDate()}`;
 }
 
-const today = () => dayOf(new Date());
+export const today = () => dayOf(new Date());
 
 /** Stories made on the day `on`: the saved count is of one day only. */
 const madeOn = ({ day, made }: DailyLimitValues, on: string) => (day === on ? made : 0);
 
-/** New stories left on the day `on`: Infinity without a limit. */
-export function storiesLeft(limit: DailyLimitValues, on: string): number {
-  return limit.perDay === null ? Infinity : Math.max(0, limit.perDay - madeOn(limit, on));
+/** New stories a day: the grown-up's pick, never above the `most` their plan makes. */
+export function perDayWithin({ perDay }: Pick<DailyLimit, 'perDay'>, most: number): number {
+  return Math.min(perDay ?? most, most);
+}
+
+/** New stories left on the day `on`, when the plan makes `most`. */
+export function storiesLeft(
+  limit: DailyLimitValues,
+  { on, most }: { readonly on: string; readonly most: number },
+): number {
+  return Math.max(0, perDayWithin(limit, most) - madeOn(limit, on));
 }
 
 /**
@@ -82,22 +84,25 @@ export function storiesLeft(limit: DailyLimitValues, on: string): number {
  */
 export function whyNoStory(
   limit: DailyLimitValues,
-  { on, trying }: { readonly on: string; readonly trying: boolean },
+  { on, most, trying }: { readonly on: string; readonly most: number; readonly trying: boolean },
 ): 'sign-up' | 'all-made' | undefined {
   if (trying && limit.day !== '') return 'sign-up';
-  return storiesLeft(limit, on) === 0 ? 'all-made' : undefined;
+  return storiesLeft(limit, { on, most }) === 0 ? 'all-made' : undefined;
 }
 
-/** Whether a new story may be made, by what is saved now; `trying` as for `whyNoStory`. */
-export function storyIsLeft(trying: boolean): boolean {
-  return whyNoStory(savedLimit(), { on: today(), trying }) === undefined;
+/** Whether a new story may be made, by what is saved now. */
+export function storyIsLeft(by: Parameters<typeof whyNoStory>[1]): boolean {
+  return whyNoStory(savedLimit(), by) === undefined;
 }
 
-/** Counts a story made today. */
-export function countStory() {
+/**
+ * Counts a story made today. A `trying` family's free one only marks the day,
+ * so signing up gives it that day's stories too.
+ */
+export function countStory(trying: boolean) {
   const limit = savedLimit();
   const day = today();
-  return saveLimit({ ...limit, day, made: madeOn(limit, day) + 1 });
+  return saveLimit({ ...limit, day, made: madeOn(limit, day) + (trying ? 0 : 1) });
 }
 
 /** How often an open page checks whether a new day has begun. */

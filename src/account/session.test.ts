@@ -49,7 +49,7 @@ jest.mock('@supabase/supabase-js', () => ({
   },
 }));
 
-const user = { email: 'parent@example.com' };
+const user = { email: 'parent@example.com', created_at: '2027-01-05T09:00:00Z' };
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -66,6 +66,7 @@ describe('who is signed in', () => {
       signedIn: true,
       email: 'parent@example.com',
       consented: false,
+      createdAt: '2027-01-05T09:00:00Z',
     });
   });
 
@@ -84,6 +85,7 @@ describe('signUp', () => {
       signedIn: true,
       email: 'parent@example.com',
       consented: false,
+      createdAt: '2027-01-05T09:00:00Z',
     });
     expect(mockAuth.signUp).toHaveBeenCalledWith({
       email: 'parent@example.com',

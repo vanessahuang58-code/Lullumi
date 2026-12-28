@@ -30,11 +30,19 @@ export class Account extends Entity {
   readonly email: string = '';
   /** Whether the parent has given their OK to the privacy promise. */
   readonly consented: boolean = false;
+  /** When the account was made (ISO time); empty when signed out. */
+  readonly createdAt: string = '';
 
   static override key = 'Account';
 }
 
-const signedOut = { id: 'me', signedIn: false, email: '', consented: false } as const;
+const signedOut = {
+  id: 'me',
+  signedIn: false,
+  email: '',
+  consented: false,
+  createdAt: '',
+} as const;
 
 function fromUser(user: User | null | undefined) {
   return user
@@ -43,6 +51,7 @@ function fromUser(user: User | null | undefined) {
         signedIn: true,
         email: user.email ?? '',
         consented: typeof user.user_metadata?.consentedAt === 'string',
+        createdAt: user.created_at,
       }
     : signedOut;
 }

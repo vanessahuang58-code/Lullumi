@@ -36,7 +36,8 @@ import {
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
-import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { getDailyLimit, perDayWithin, setPerDay, useToday } from '@/storyMaker/dailyLimit';
+import { planInWords, storyPlan } from '@/storyMaker/plan';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -320,44 +321,32 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay =
-  'How many new stories your child can make each day. Reading them again is always unlimited.';
-
 function StoriesPerDay() {
   const ctrl = useController();
   const limit = useSuspense(getDailyLimit);
+  const plan = storyPlan(useSuspense(getAccount), useToday());
   return (
     <Stack gap="3">
-      <Tooltip.Root>
-        <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
-          <GlowHeading level="2" size="md">
-            New stories each day ⓘ
-          </GlowHeading>
-        </Tooltip.Trigger>
-        <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
-      </Tooltip.Root>
-      <Inline
-        gap="2"
-        wrap="wrap"
-        accessibilityRole="radiogroup"
-        accessibilityLabel="New stories each day"
-      >
-        {dailyLimits.map((perDay) => {
-          const selected = perDay === limit.perDay;
-          return (
-            <Button
-              key={perDay ?? 'none'}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
-            >
-              {perDay ?? 'No limit'}
-            </Button>
-          );
-        })}
-      </Inline>
+      <GlowHeading level="2" size="md">
+        New stories each day
+      </GlowHeading>
+      <Text role="body">{planInWords(plan)} Reading stories again is always unlimited.</Text>
+      {plan.most > 1 ? (
+        <Choices
+          label="Let your child make"
+          options={Array.from({ length: plan.most }, (_, i) => ({
+            value: `${i + 1}`,
+            text: `${i + 1}`,
+          }))}
+          value={`${perDayWithin(limit, plan.most)}`}
+          // All the plan makes is no pick, so it follows the plan when that changes.
+          onChange={(picked) =>
+            void ctrl.fetch(setPerDay, {
+              perDay: Number(picked) === plan.most ? null : Number(picked),
+            })
+          }
+        />
+      ) : null}
     </Stack>
   );
 }

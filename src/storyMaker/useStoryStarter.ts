@@ -8,8 +8,9 @@ import { getReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
-import { getDailyLimit, storiesLeft, useToday, whyNoStory } from './dailyLimit';
+import { getDailyLimit, perDayWithin, storiesLeft, useToday, whyNoStory } from './dailyLimit';
 import { makeStory } from './endpoints';
+import { planInWords, storyPlan } from './plan';
 import type { StoryKind } from './types';
 
 /** Why no story can be started right now. */
@@ -27,7 +28,10 @@ export function useStoryStarter() {
   const settings = useSuspense(getReaderSettings);
   const limit = useSuspense(getDailyLimit);
   const on = useToday();
-  const trying = isTrying(useSuspense(getAccount).signedIn);
+  const account = useSuspense(getAccount);
+  const trying = isTrying(account.signedIn);
+  const plan = storyPlan(account, on);
+  const { most } = plan;
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
@@ -75,7 +79,7 @@ export function useStoryStarter() {
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
   else if (kindWords.worry !== undefined) stop = 'worry';
-  else stop = whyNoStory(limit, { on, trying });
+  else stop = whyNoStory(limit, { on, most, trying });
 
   return {
     idea,
@@ -86,8 +90,11 @@ export function useStoryStarter() {
     pickKind: setKind,
     making,
     failed: status === 'failed',
-    /** New stories left today: Infinity without a limit. */
-    left: storiesLeft(limit, on),
+    /** New stories left today. */
+    left: storiesLeft(limit, { on, most }),
+    /** The first week's extra stories and when they end, unless a grown-up picked fewer. */
+    firstWeek:
+      plan.firstWeekThrough && perDayWithin(limit, most) === most ? planInWords(plan) : undefined,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
     /** Set when a story can't be started now; `StoryStopCard` says why. */
