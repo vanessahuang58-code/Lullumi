@@ -1,10 +1,12 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { getStoriesRead, journey } from '@/crew/storyGalaxy';
+import { getStoriesRead, journey, type GalaxyStar } from '@/crew/storyGalaxy';
 import { FamilyPage } from '@/dashboard/FamilyPage';
+import { OrbTouch } from '@/dashboard/OrbTouch';
 import { pane } from '@/dashboard/pane';
 import { dashboard, storyMap } from '@/dashboard/places';
 import { PlaceTabs } from '@/dashboard/PlaceTabs';
@@ -27,36 +29,40 @@ export function Stories() {
 }
 
 function Journey() {
+  const [opening, setOpening] = useState<GalaxyStar>();
   const wide = useWide();
   return (
-    <ScrollView contentContainerStyle={[styles.content, wide && styles.wideContent]}>
-      <View style={styles.top}>
-        <View style={styles.group}>
-          <HomeButton />
-          {wide && <StickerMeter />}
-        </View>
-        {wide && <PlaceTabs wide />}
-        <View style={styles.group}>
-          {wide && <StarCount />}
-          <MusicButton />
-          <SettingsButton />
-        </View>
-        {!wide && (
-          <View style={[styles.group, styles.secondRow]}>
-            <StickerMeter />
-            <StarCount />
+    <View style={styles.whole}>
+      <ScrollView contentContainerStyle={[styles.content, wide && styles.wideContent]}>
+        <View style={styles.top}>
+          <View style={styles.group}>
+            <HomeButton />
+            {wide && <StickerMeter />}
           </View>
-        )}
-      </View>
-      <View style={styles.middle}>
-        <StoryMap />
-      </View>
-      <View style={styles.bottom}>
-        <UpNext />
-        <Progress />
-      </View>
-      {!wide && <PlaceTabs wide={false} />}
-    </ScrollView>
+          {wide && <PlaceTabs wide />}
+          <View style={styles.group}>
+            {wide && <StarCount />}
+            <MusicButton />
+            <SettingsButton />
+          </View>
+          {!wide && (
+            <View style={[styles.group, styles.secondRow]}>
+              <StickerMeter />
+              <StarCount />
+            </View>
+          )}
+        </View>
+        <View style={styles.middle}>
+          <StoryMap onOpen={setOpening} />
+        </View>
+        <View style={styles.bottom}>
+          <UpNext />
+          <Progress />
+        </View>
+        {!wide && <PlaceTabs wide={false} />}
+      </ScrollView>
+      {opening && <OrbTouch star={opening} onClose={() => setOpening(undefined)} />}
+    </View>
   );
 }
 
@@ -119,6 +125,7 @@ function HomeButton() {
 const words = { fontFamily: playful, color: brand.moonlight } as const;
 
 const styles = StyleSheet.create({
+  whole: { flex: 1 },
   // As tall as the window, so the galaxy gets all the room the rest leaves.
   content: { flexGrow: 1, padding: 12, gap: 12 },
   wideContent: { padding: 20 },

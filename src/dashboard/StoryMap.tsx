@@ -1,6 +1,5 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
@@ -43,7 +42,7 @@ export const planets: readonly GalaxyStar[] = [
 
 /** How many after the next one glow with a star: coming up soon. */
 const soon = 4;
-const zoomSeconds = 0.9;
+const zoomSeconds = 0.7;
 const sleepers = [plain, telescope, hills, arch, mountains] as const;
 
 function stateOf(star: GalaxyStar, read: readonly string[], next: GalaxyStar | undefined) {
@@ -59,10 +58,9 @@ function stateOf(star: GalaxyStar, read: readonly string[], next: GalaxyStar | u
  * picked (12-28): gold with a check once read, then the big one to play next,
  * then the sleeping ones with locks. The child flies to the next.
  */
-export function StoryMap() {
+export function StoryMap({ onOpen }: { readonly onOpen: (star: GalaxyStar) => void }) {
   const { read } = useSuspense(getStoriesRead);
   const { next } = journey(read);
-  const router = useRouter();
   const still = useReducedMotion();
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const [zoom, setZoom] = useState<Spot>();
@@ -92,7 +90,10 @@ export function StoryMap() {
       timer.current = setTimeout(() => setHint(false), 3500);
       return;
     }
-    const go = () => router.push({ pathname: '/read', params: { book: stars[i]!.story } });
+    const go = () => {
+      setZoom(undefined);
+      onOpen(stars[i]!);
+    };
     if (still) return go();
     setZoom(layout.spots[i]);
     timer.current = setTimeout(go, zoomSeconds * 1000);
@@ -113,7 +114,7 @@ export function StoryMap() {
             motion.zoomable,
             zoom && {
               transformOrigin: `${zoom.x}px ${zoom.y}px`,
-              transform: [{ scale: 3.4 }],
+              transform: [{ scale: 1.8 }],
             },
           ]}
         >
