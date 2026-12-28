@@ -199,4 +199,12 @@ describe('what a child’s idea may bring into a story', () => {
       expect(readIdea(text, dictionary).heard).toEqual([thing]);
     }
   });
+
+  it('keeps how a thing looks, and a food said in two words', () => {
+    const idea = readIdea('a tiny red bus, a shiny blue kite and blueberry pancakes', dictionary);
+    expect(idea.rides).toEqual(['tiny red bus']);
+    expect([...idea.things, ...idea.toys]).toEqual(['shiny blue kite']);
+    expect(idea.foods).toEqual(['blueberry pancakes']);
+    expect(readIdea('blueberry, pancakes', dictionary).foods).toHaveLength(2);
+  });
 });

@@ -21,8 +21,8 @@ describe('storyPlan', () => {
   it('starts the five days of accounts made before launch on launch day', () => {
     const account = madeOn(2026, 12, 27);
     expect(storyPlan(account, '2026-12-28').most).toBe(welcome);
-    expect(storyPlan(account, '2027-1-9').welcomeThrough).toBe('January 9');
-    expect(storyPlan(account, '2027-1-10')).toEqual({ most: free });
+    expect(storyPlan(account, '2027-1-6').welcomeThrough).toBe('January 6');
+    expect(storyPlan(account, '2027-1-7')).toEqual({ most: free });
   });
 
   it('gives no extra stories without an account or its date', () => {

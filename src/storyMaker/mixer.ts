@@ -30,6 +30,7 @@ import {
   type Skeleton,
   type Twist,
 } from './skeletons';
+import { plainThing } from './looks';
 import { scenes, sceneSlots, sceneWhere, wayBack, type Scene, type SceneWhere } from './scenes';
 import { storyText } from './storyText';
 import {
@@ -971,7 +972,7 @@ function castStory({
     return item.text;
   };
   const named = (text: string): Mention => {
-    const many = listedThings().has(text.toLowerCase()) && readsAsMany(text);
+    const many = listedThings().has(plainThing(text).toLowerCase()) && readsAsMany(text);
     return { first: many ? text : withArticle(text), later: `the ${text}`, kind: text, many };
   };
 
@@ -998,7 +999,14 @@ function castStory({
           kind: mascotKinds[palName],
         },
     friend,
-    thing: named(choose(idea.things, decks.objects, 'thing')),
+    // In the plot where it grows and grows, its size is the plot's to tell.
+    thing: named(
+      choose(
+        premise.id === 'giant-thing' ? idea.things.map(plainThing) : idea.things,
+        decks.objects,
+        'thing',
+      ),
+    ),
     toy: named(choose(idea.toys, toys, 'toy')),
     // Not the friend's own job: "a firefighter named Sam" has no second firefighter.
     helper: named(

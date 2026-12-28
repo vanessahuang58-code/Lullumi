@@ -3,7 +3,8 @@ import { describe, expect, it } from '@jest/globals';
 import { findBlocked } from '@/safety/blockedWords';
 import { isNeverCast } from '@/safety/neverCast';
 
-import { featureWords, lookWords, readDetails } from './friendDetails';
+import { featureWords, readDetails } from './friendDetails';
+import { lookWords } from './looks';
 
 const unicorn = { kind: 'unicorn', name: 'Pip' };
 

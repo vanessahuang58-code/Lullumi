@@ -1,6 +1,7 @@
 import { removeBlocked } from '@/safety/blockedWords';
 
 import { isFriendlyName, saidAbout } from './ideas';
+import { colors, lookWords, sizes, textures } from './looks';
 import { capitalize, readsAsMany, withArticle } from './template';
 
 /** What a family said about how the story's friend looks: "The unicorn is blue and has a red horn." */
@@ -18,18 +19,6 @@ export interface FriendDetails {
   /** The text without what was read here, so a "horn" is not cast as an instrument too. */
   readonly rest: string;
 }
-
-const sizes = 'big little small tiny huge giant tall short long'.split(' ');
-const textures =
-  'fluffy fuzzy furry soft sparkly shiny glittery glowing spotted spotty striped stripy silly sleepy brave shy curly pointy round floppy wiggly magic'.split(
-    ' ',
-  );
-const colors =
-  'red orange yellow green blue purple pink violet teal turquoise gold golden silver brown black white gray grey rainbow'.split(
-    ' ',
-  );
-/** Words that say how a friend looks, in the order they are said: "tiny fluffy blue". */
-export const lookWords: readonly string[] = [...sizes, ...textures, ...colors];
 
 /** What a friend can have or wear. */
 export const featureWords: readonly string[] =

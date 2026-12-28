@@ -4,6 +4,7 @@ import type { Dictionary } from '@/words/dictionary';
 
 import { decks, type DeckName, type Ingredient, type Setting } from './ingredients';
 import givenNamesData from './givenNamesData';
+import { lookBefore } from './looks';
 import { places } from './places';
 import { friendNames } from './recipes/shared';
 import { capitalize } from './template';
@@ -319,6 +320,9 @@ export function isFriendlyName(given: string): boolean {
   return givenNames.has(word);
 }
 
+/** Lists of things a child may say the look of: "a tiny red bus". A friend's look is read apart. */
+const ownsLook: ReadonlySet<DeckName> = new Set(['objects', 'play', 'travel', 'music'] as const);
+
 /**
  * What a child's idea asks for. Blocked words are dropped first. Then the
  * idea's words are matched to the ingredient lists ("baby dragon", "pancakes"),
@@ -362,8 +366,22 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       const run = lower.slice(i, i + length).join(' ');
       const item = findIngredient(run);
       if (item) {
-        found.push({ deck: item.deck, group: item.group, text: item.text, end: i + length - 1 });
-        heard.push(item.text);
+        const last = found.at(-1);
+        const flavor =
+          item.deck === 'foods' && last?.deck === 'foods' && last.end === i - 1
+            ? [tokens[i - 1], tokens[i]].join(' ')
+            : undefined;
+        let text = item.text;
+        if (flavor && original.includes(flavor)) {
+          // "blueberry pancakes" are one food; "blueberry, pancakes" are two.
+          text = `${last!.text} ${item.text}`;
+          found.pop();
+          heard.pop();
+        } else if (ownsLook.has(item.deck)) {
+          text = [lookBefore(lower, i), item.text].filter(Boolean).join(' ');
+        }
+        found.push({ deck: item.deck, group: item.group, text, end: i + length - 1 });
+        heard.push(text);
         i += length - 1;
         matched = true;
       }

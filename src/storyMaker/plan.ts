@@ -14,13 +14,13 @@ export const storiesPerDay = { welcome: 2, free: 1, paid: 3 } as const;
 export const welcomeDays = 5;
 
 /** Launch day: accounts made before it start those days then. */
-const welcomeBegins = '2027-1-5';
+const welcomeBegins = '2027-1-2';
 
 /** What a family's plan makes on one day. */
 export interface StoryPlan {
   /** New stories, before an extra one that visits bring. */
   readonly most: number;
-  /** The last day a new account makes more, such as "January 9", while that lasts. */
+  /** The last day a new account makes more, such as "January 6", while that lasts. */
   readonly welcomeThrough?: string;
 }
 

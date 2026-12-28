@@ -60,6 +60,19 @@ describe('the Story mixer', () => {
     }
   }
 
+  it('keeps every detail of a whale who loves blueberry pancakes and a tiny red bus', () => {
+    const idea = 'A sleepy whale who loves blueberry pancakes and a tiny red bus';
+    for (const kind of storyKinds) {
+      for (let seed = 1; seed < 25; seed++) {
+        const text = make({ kind, idea, seed }).story.text['4-5'].simple.join(' ');
+        expect(text).toContain('tiny red bus');
+        expect(text).toContain('blueberry pancakes');
+        expect(text).toMatch(/a sleepy whale named/i);
+        expect(text).not.toMatch(/who loved blueberry pancakes, who/);
+      }
+    }
+  });
+
   it('makes a ten-page book with two questions when no length is picked', () => {
     for (const kind of storyKinds) {
       const { story } = make({ kind, seed: 3 });
