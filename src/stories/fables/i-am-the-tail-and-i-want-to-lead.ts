@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am the Tail of a millipede. I am always last.',
-  'Head goes first and sees everything. I hear news last.',
-  'Tummy just lies in the middle and gurgles. Blorp!',
-  'Tonight I want to lead us home. “Mm,” says Head.',
-  'I go first, backwards. Bump! Into a thistle. Ow!',
-  'Splash! A puddle. Bonk! A snail’s front door. Oops.',
-  '{name} asks, “Tail, can you see?” Um. I have no eyes.',
-  'I blame Tummy. “Feet, stop walking! No supper for Tummy!”',
-  'The supper leaf is right there. Tummy rumbles. BLORRP.',
-  'Soon all the feet feel wobbly. I feel floppy.',
-  '{name} asks, “What does Tummy do?” “I give everyone wiggle-power.”',
-  'Oh. My wiggle comes from Tummy. Everyone has a job.',
-  '“Sorry, Tummy.” Head leads us to supper. Munch, munch. Warm!',
-  'Head leads us home. I shut the door. Last is useful!',
-  'We curl up in a spiral. Now I’m next to Head!',
-  '“Goodnight, Tail.” Goodnight, Tummy. Goodnight, feet. Goodnight, {name}.',
+  'I’m a tail! I’m at the back of a very long bug with lots and lots of feet. So I’m always last.',
+  'Head is in the front. Head sees everything first! When Head says something, I hear it last.',
+  'Tummy is in the middle. Tummy just lies there and gurgles. Blorp! And Tummy gets all the supper!',
+  'It’s time to walk home. “Tonight I want to go first!” I say. “All right,” says Head.',
+  'So we walk backwards, with me in front. Bump! I walk right into a plant with thorns. Ow!',
+  'Then I walk into a puddle. Splash! Then I hit a snail’s front door. Bonk! Oops!',
+  '“Can you see where you’re going?” asks {name}. Um. No. I’m a tail. I don’t have any eyes!',
+  'I’m mad. So I say it’s Tummy’s fault for being so heavy! “Stop walking, feet! Tummy won’t get any supper!”',
+  'Our supper is right there. It’s a big leaf. But the feet won’t go to it. Tummy goes BLORRP!',
+  'Soon the feet feel wobbly. I feel weak too. I can’t even wiggle! What’s wrong with us?',
+  '“What does Tummy do with the food?” asks {name}. “I give it to everyone,” says Tummy. “It makes them strong.”',
+  'Oh! I need Tummy so that I can wiggle. I need Head to see. We all have a job to do!',
+  '“I’m sorry, Tummy,” I say. So Head takes us to supper. Munch, munch! Now we’re all strong again.',
+  'Then Head takes us home. I’m the last one in. So I can shut the door! That’s my job.',
+  'We curl up to go to sleep, around and around. Now I’m right next to Head!',
+  '“Goodnight, Tail,” says Head. I hear it first! Goodnight, Tummy. Goodnight, feet. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

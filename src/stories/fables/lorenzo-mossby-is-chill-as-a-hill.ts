@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Meet Lorenzo the stag, {name}. He sings, “Chill as a hill!”',
-  'Lorenzo hurts his ankle dancing. He must rest in his clover.',
-  'Eight rabbits visit. They sing… and munch his clover. “Help yourself!”',
-  'A goat reads a poem. Then she eats it. And the clover!',
-  'Two geese come to chat. Honk, honk. Munch, munch.',
-  'Nurse Purrkins the cat checks him. She eats his clover cakes!',
-  'Now the clover is gone. Lorenzo’s tummy rumbles. Grrrumble!',
-  '{name} sees it. Everyone takes. Only Dibs the mole brings water.',
-  '“How are you feeling?” asks the cat. “Better when you stop eating!”',
-  '“Oops!” say the visitors. “We’re sorry, Lorenzo.”',
-  'They come back with carrots, hay and clover seeds to plant.',
-  '“Thank you, Dibs,” says Lorenzo. “You brought me something every day.”',
-  'Lorenzo dances again. Someone hangs a kite on him. “No, thanks!”',
+  'Meet Lorenzo, {name}! He’s a big deer. He never gets mad. He just sings, “Chill as a hill!” That means he’s calm.',
+  'Lorenzo falls when he’s dancing, and he hurts his foot. The doctor says, “Rest at home.” His home is a field of clover. That’s his food too!',
+  'Eight rabbits come to see him. They sing him a song. Then they eat some of his clover! “Have some!” he sings.',
+  'Next, a goat comes. She reads him a poem. Then she eats the poem! And she eats his clover too. “Chill as a hill.”',
+  'Then two geese come to talk to him. Honk, honk! They eat his clover too. Munch, munch. There’s not much left now!',
+  'Nurse Purrkins the cat comes to look at his foot. She eats up all his clover cakes! “Chill as… a hill,” says Lorenzo.',
+  'Now the clover is all gone. There’s nothing left for Lorenzo to eat! His tummy goes GRRRUMBLE!',
+  '{name} sees it. They all came to eat Lorenzo’s food! Only Dibs the mole helped. She’s tiny, and she brings him water.',
+  '“Do you feel better?” asks the cat. Lorenzo is still calm. “I’ll feel better when you all stop eating my food,” he says.',
+  '“Oops!” they say. “You never told us that you minded! We’re sorry.” “I’m not mad,” says Lorenzo. “But I’m so hungry.”',
+  'They all run home. Then they come back with carrots for him, and with seeds. They plant them, so his clover will grow again!',
+  '“Thank you, Dibs,” says Lorenzo. “You helped me every day.” He hangs her tiny cup on his horns.',
+  'Now his foot is better, and he can dance! Someone wants to hang a kite on him. “No, thanks!” he sings.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

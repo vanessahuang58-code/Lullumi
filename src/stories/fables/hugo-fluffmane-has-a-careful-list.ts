@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} pulls a sled with a fox and a big lion.',
-  '“Let’s go to Top Meadow! CHARGE!” says Tatum. Nobody moves.',
-  '“One moment,” says Hugo. “My careful list: be careful!”',
-  'FWUMP! A snowball lands on Hugo’s nose. “…Cold.”',
-  '“Only a snowball!” But who threw it? Nobody is near.',
-  '{name} points. It came from far, far away!',
-  '“If it flew that far, how big is the thrower?”',
-  '“I’m not afraid of ANYTHING!” says Tatum. FWUMP!',
-  '“I changed my speech,” says the snowy lump.',
-  '{name} finds a footprint as big as a bathtub!',
-  '“Maybe our own meadow is nice.” “Very nice.”',
-  '{name} waves hello from far away. Wave, wave!',
-  'Something big and woolly waves back! “Careful AND right.”',
-  'A gentle snowball note: THANK YOU FOR NOT BARGING IN.',
-  '“CHARGE!” {name}, Hugo and Tatum slide down together. Wheee!',
+  'It’s snowing. {name} pulls a sled. There’s a fox and a very big lion on it!',
+  '“Let’s go to the Top Meadow and make it ours!” says Tatum the fox. “CHARGE!” But nobody moves.',
+  '“Wait,” says Hugo the lion. “I have a list. Number one: be careful. Number two: be careful!”',
+  'Up the hill they go. Then a snowball flies over the trees. FWUMP! It hits Hugo on the nose! “Cold,” he says.',
+  '“It’s just a snowball!” says Tatum. “But who threw it?” asks Hugo. There’s nobody here.',
+  '{name} points to a mountain. It’s so far away! The snowball came from there!',
+  '“That’s a long way to throw,” says Hugo. “So how big is the one who threw it?” Hmm. Very big!',
+  '“I’m not scared of ANYTHING!” says Tatum. “I laugh at snowballs!” FWUMP! Now Tatum is all snow.',
+  '“I was wrong,” says Tatum, from under the snow. “I’m scared of the one who throws these!”',
+  '{name} finds a footprint in the snow. It’s as big as a bathtub! They can all stand in it.',
+  '“Someone big lives up there,” says Hugo. “Let’s go back to our own meadow.” “Yes, let’s!” says Tatum.',
+  '“First, let’s be nice and say hello from here,” says {name}. So they all wave at the mountain.',
+  'Something big and furry waves back! It’s next to a snowman as tall as a house. It’s friendly!',
+  'Plop! One more snowball lands, very softly. It has a note. “Thank you for not coming in without asking!”',
+  '“CHARGE!” says Tatum. This time they all go! They slide down the hill to their own meadow. Wheee!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

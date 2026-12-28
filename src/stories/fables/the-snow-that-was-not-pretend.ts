@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Nana play Snow Explorers. “Pretend snow,” says Nana.',
-  'Scritch, scritch! A round boar is filing her tusks. Her name is Gertrude.',
-  'Gertrude has a list. File tusks. Practice digging. Fill snack sacks.',
-  'A fox in a hammock laughs. “No snow! Plenty of time!”',
-  '“I get ready before I need to,” says Gertrude. “Just in case.”',
-  'Percival the fox eats all the honey buns. “Plenty of time,” he yawns.',
-  '{name} sees something in the sky. “Nana! A comet full of snow!”',
-  'FLUMP! Snow everywhere! “That is NOT pretend,” says Nana.',
-  'Gertrude is ready. Dig, dig, dig! She makes a snow tunnel.',
-  'But where is Percival? Just a tail. “Plenty of tiiime…”',
-  '{name} has an idea. Gertrude digs. {name} and Nana pull the rope.',
-  'POP! Out comes Percival, upside down, with snow in his ears.',
-  'Percival gets warm. “Getting ready early is clever,” he says. “Who knew?”',
-  'Percival writes his own list. “One: nap. Two: get ready.”',
-  'At home, {name} and Nana make a list too. Six scarves!',
-  'Next morning: scritch, scritch! Percival is getting ready. Gertrude naps in the hammock.',
+  '{name} and Nana are in the woods. They pretend that they’re walking in the snow. It’s too warm for real snow!',
+  'Scritch, scritch! What’s that? It’s a boar, a big wild pig. She’s making her tusks sharp. Those are her long teeth.',
+  'Her name is Gertrude. She has a list of things to do before the snow comes. “Sharp tusks. Practice digging. Pack snacks.”',
+  'They all have a picnic. Percival the fox lies in a hammock. That’s a bed that hangs from the trees. “There’s no snow!” he laughs. “I have plenty of time!”',
+  '“When the snow comes, it’s too late to get ready,” says Gertrude. “So I get ready now. Just in case.”',
+  'Percival eats up all of the honey buns from the picnic! “Plenty of time,” he says, and he yawns.',
+  '{name} looks up. “Nana! Look at that!” A comet flies over them. It’s like a star with a tail. And its tail is made of snow!',
+  'FLUMP! Now there’s snow all over! It’s up to Nana’s knees. “That is NOT pretend,” says Nana.',
+  'Gertrude is all ready. She digs with her sharp tusks. Dig, dig, dig! She makes a path in the snow.',
+  'But where’s Percival? The snow is on top of him! They can just see his tail. “Plenty of tiiime…” he says.',
+  '{name} has an idea. Gertrude digs the snow away. Then {name} and Nana pull him with a rope. Pull!',
+  'POP! Out comes Percival! He’s upside down, and he has snow in his ears. He’s so cold.',
+  'They help him warm up. “It’s smart to get ready early,” says Percival. “Who knew that?” “Gertrude did,” says Nana.',
+  'So Percival makes his own list. “One: take a nap. Two: get ready. Three: take a nap.”',
+  'Now {name} and Nana are home. They make a list too. “Six scarves. Hot cocoa. One more honey bun, just in case.”',
+  'The next day, Percival is getting ready. Scritch, scritch! He makes his claws sharp. And Gertrude takes a nap in his hammock!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
