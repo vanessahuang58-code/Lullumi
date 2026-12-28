@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} goes to Grandpa’s birthday party.',
-  'Grandpa wears his old dancing pants.',
-  'The music starts. The pants dance by themselves!',
-  'The pants dance Grandpa into the cake!',
-  'The pants jump off and dance away!',
-  'The whole town starts dancing after them!',
-  'The pants dance up the clock tower!',
-  '{name} hears music in the pocket. A music box!',
-  'Lumi climbs up and closes the lid. Click. The pants stop!',
-  'Grandma opens it again. One more dance!',
+  'It’s Grandpa’s birthday party! {name}, Lumi and Dream help hang up the lanterns.',
+  'Grandpa puts on his old, sparkly dancing pants. He hasn’t worn them for a long, long time!',
+  'The music starts. Then the pants start to dance all by themselves! Grandpa’s legs kick and spin, and he can’t make them stop!',
+  'The pants dance him across the grass. They dance him right into his birthday cake! SPLAT!',
+  'Then the pants wiggle off Grandpa. Good thing he has shorts on under them! The pants dance away down the street with nobody in them!',
+  'Everyone runs after the pants. But there is music coming from them. It’s so good that the whole town starts to dance too!',
+  'The pants dance all the way up the tall clock tower! How can anyone stop them now?',
+  '{name} listens. Where is that music coming from? It’s coming from the back pocket! There is a tiny music box in it. The music makes the pants dance!',
+  'Lumi climbs up and closes the music box. Click. The music stops, so the pants stop too. Flop!',
+  'Grandpa puts his pants back on. Then Grandma opens the music box again. “One more dance!” And everyone dances!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

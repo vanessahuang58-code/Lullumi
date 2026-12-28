@@ -54,14 +54,14 @@ export default {
     },
     '4-5': {
       simple: [
-        '{name}’s favorite red button falls into a big flowerpot. When {name} reaches in, whoosh! Everything starts to grow!',
-        'No, {name} is shrinking! Now {name} is as tiny as a ladybug, in a kingdom of mushroom houses and talking butterflies.',
-        'But a giant snail is munching on the royal flower palace! “Please help us,” says the tiny flower queen.',
-        'A brave ladybug knight and a nervous caterpillar join {name}. “We must find the Golden Dewdrop before sunrise!”',
-        'At night, they sail across a puddle on a leaf boat. Fireflies light the way to the tallest sunflower.',
-        'They climb up the stalk. The nervous caterpillar is scared, but stretches up and grabs the glowing dewdrop!',
-        'Plip! The dewdrop falls, and fresh lettuce sprouts for the hungry snail. The snail munches that instead!',
-        'At sunrise, the queen gives {name} the red button. Whoosh! {name} grows big again. “Bye, tiny friends!”',
+        '{name}’s red button falls into a big flowerpot. When {name} reaches in to get it, magic sparkles swirl around. Whoosh! The flowers are getting bigger!',
+        'No, the flowers aren’t growing. {name} is shrinking! Now {name} is as tiny as a ladybug. The mushrooms are houses, and the butterflies can talk!',
+        'But there is trouble here. The tiny queen lives in a palace made of flowers, and a big snail is eating it! “Please help us!” says the queen.',
+        '“We need the Golden Dewdrop,” she says. “It is a magic drop of water. It can grow new food for the snail!” A brave ladybug and a scared little caterpillar go with {name} to find it.',
+        'The dewdrop is on top of the tallest sunflower. At night, they float across a puddle on a leaf. Fireflies light the way.',
+        'They climb up, up, up. The dewdrop is too far away to reach. But a caterpillar can stretch! He is scared, but he stretches out long and gets it!',
+        'They take the dewdrop back. Plip! It drops on the ground, and fresh green lettuce pops up! The snail likes lettuce much better, so it stops eating the palace.',
+        'The sun comes up. The queen gives {name} the red button. {name} holds it. Whoosh! It makes {name} grow big again. “Bye, tiny friends!”',
       ],
       harder: [
         '{name}’s favorite shiny red button falls into a big flowerpot. When {name} reaches in to grab it, sparkles swirl around. Whoosh! The flowers seem to be growing bigger and bigger!',

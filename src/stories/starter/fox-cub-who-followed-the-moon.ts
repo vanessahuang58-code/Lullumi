@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tansy the fox cub always thinks she is being followed.',
-  'Tonight she looks up. There is the moon, round and white.',
-  'Tansy walks across the meadow. And the moon walks too.',
-  'Tansy runs down the lane. And the moon runs too.',
-  'Tansy hides in a hollow log. Peek! The moon finds her.',
-  'Tansy tiptoes backward, very sneaky. And the moon tiptoes too.',
-  'Poor Tansy. Tired paws, a dusty tail, and the moon still there.',
-  'At the garden gate, she meets {name} in pajamas.',
-  '“It follows me too,” says {name}, and walks. The moon walks too!',
-  '“It follows everyone,” says {name}. “It’s a friend, watching over.”',
-  'Tansy trots home. And the moon comes too. She doesn’t mind.',
-  'Tansy curls up, tail on nose. Goodnight, moon. Goodnight, {name}.',
+  'Tansy is a little fox cub. She always thinks that someone is following her.',
+  'Tonight she looks up. There is the moon, round and white. It is shining right at her.',
+  'Tansy walks across the meadow. She looks back. And the moon walks too.',
+  'Tansy runs down the lane, as fast as she can. She looks back. And the moon runs too.',
+  'Tansy hides in a hollow log. She waits and waits. Then she peeks out. The moon has found her!',
+  'Tansy tiptoes backward, very slowly, very sneaky. And the moon tiptoes too.',
+  'Poor Tansy. Her paws are tired. Her tail is dusty. She went such a long way, and the moon is still there.',
+  'She stops at a garden gate. Someone in pajamas is sitting on the step. It is {name}.',
+  '“The moon is following me!” says Tansy. “It follows me too,” says {name}. “Watch.” {name} walks. And the moon walks too!',
+  '“The moon is so far away that it can see all of us,” says {name}. “It isn’t chasing you. It’s a friend, watching over you.”',
+  'So Tansy trots home. She looks back. And the moon comes too. This time, she doesn’t mind.',
+  'Tansy curls up in her bed, with her tail on her nose. The moon watches over her. Goodnight, moon. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

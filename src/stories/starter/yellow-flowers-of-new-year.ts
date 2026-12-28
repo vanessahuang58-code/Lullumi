@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tomorrow is New Year in Ethiopia!',
-  'Yellow daisies bloom for New Year.',
-  'But Selam’s daisies are still shut tight.',
-  'They ask the buds, “Please open!”',
-  'Then it rains again. Drip, drip, drip.',
-  'Grandma makes coffee. And popcorn too!',
-  '“No flowers for New Year,” sighs Selam.',
-  '{name} sees the sun shine on the hill.',
-  'The hill is covered in yellow daisies!',
-  'Selam sings the New Year song!',
-  'Then there’s a big family feast. Yum!',
-  'Lumi rolls in the daisies. Yellow Lumi!',
+  '{name} and Lumi are in Ethiopia with Selam. Here, the new year starts in September, when the rain stops. It’s tomorrow!',
+  'Yellow flowers grow all over the hills at New Year. Children pick them and give them to their families.',
+  'Selam wants to pick some for her grandma. But the flowers in her garden didn’t open yet. They are still little green buds.',
+  '“Please open!” they tell the buds. Lumi blows warm air on them. The buds stay shut.',
+  'Then it rains again. Drip, drip, drip! Lumi gets all wet and shakes. Splat! Now everyone is muddy!',
+  'They go inside. Grandma is making coffee for the grown-ups. There’s popcorn for the kids!',
+  '“We have no flowers for New Year,” says Selam. She looks out at the rain. She is sad.',
+  'Then {name} sees something out the window. The sun is shining on a hill far away. The hill looks yellow!',
+  'They run up the hill. It’s full of yellow flowers! The sun was shining here, so they opened up. Selam picks a big bunch for Grandma.',
+  'The next morning, it’s New Year! Selam and her friends go from house to house and sing the New Year song.',
+  'Then the whole family has a big dinner together. Yum!',
+  'Lumi rolls in the yellow flowers. Now Lumi is yellow too, just like a little lion!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

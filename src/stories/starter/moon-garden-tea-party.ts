@@ -16,22 +16,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} tiptoes into the garden at night.',
-  'White flowers open under the moon!',
-  'Mrs. Prickles the hedgehog is having a tea party.',
-  'She pours warm milk with honey.',
-  'Soft moths flutter in. They are guests too.',
-  'Old Owl comes. He says, “Hoo, hoo.”',
-  'Everyone shares one happy thing from today.',
-  'The guests start to yawn.',
-  'Mrs. Prickles tucks everyone in with petals.',
-  'Goodnight, moon garden. Goodnight.',
+  'It is night, and everyone is asleep. {name}, Lumi and Dream tiptoe out into the garden.',
+  'The moon is bright. Some white flowers sleep all day and open up at night. Look! They are opening now.',
+  'Mrs. Prickles the hedgehog sits at a little table. “Welcome to my tea party,” she whispers.',
+  'She pours warm milk with honey into tiny cups. She has little cakes too.',
+  'Some soft moths fly in. They are guests too! Then a snail comes, very slowly, just in time for cake.',
+  'Old Owl lands on the gate. “Hoo, hoo,” he says. That means, “Good evening, friends.”',
+  '“Let’s each tell one happy thing from today,” says Mrs. Prickles. Everyone thinks and smiles.',
+  'They tell their happy things, one by one. Then the guests start to yawn. It’s getting late.',
+  'Mrs. Prickles gives everyone a soft white petal. She tucks it in around them, like a little blanket.',
+  'The moon glows, and the flowers sway. Goodnight, moon garden. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'When everyone is asleep, {name}, Lumi the fox and Dream the bunny tiptoe out into the garden in their pajamas.',
-  'Under the moon, the night flowers are opening: white moonflowers, sweet jasmine, glowing silver petals.',
+  'Under the moon, the night flowers are opening: white moonflowers, sweet jasmine, glowing silver petals. These flowers sleep all day and wake up at night.',
   'At a toadstool table sits Mrs. Prickles the hedgehog. “Welcome to the Moon Garden Tea Party,” she whispers.',
   'She pours warm milk with honey into acorn cups. There are tiny cakes that twinkle like stars.',
   'Soft, dusty moths flutter in, and a snail arrives very slowly, just in time for cake.',
