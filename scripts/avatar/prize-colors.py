@@ -256,7 +256,7 @@ def paint(job):
         return
     if "-witch-" in file.name:
         image, _ = shape(kid, image)
-    (dye_held if recipe.get("held") else dye)(image, recipe, color).save(file, quality=88, method=4)
+    (dye_held if source.stem.startswith("held-") else dye)(image, recipe, color).save(file, quality=88, method=4)
 
 
 # Each new light: hues in degrees, from its brightest part to its darkest, how much
@@ -372,6 +372,9 @@ def main():
                         for kid in ("girl", "boy")
                         if (pieces / f"{kid}-{painted}.webp").exists()
                     } or {"both": pieces / f"{piece}.webp"}
+                    # The boy's bags hang from his closed fist, painted into the sheet.
+                    if (fist := kids / "boy" / f"held-{frame}.webp").exists():
+                        sources = {"girl": pieces / f"{piece}.webp", "boy": fist}
                 for kid, source in sources.items():
                     file = f"{kid}-{piece}-{slug(name)}.webp"
                     jobs.append((source, kid, recipe, color, out / file))

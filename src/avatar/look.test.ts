@@ -370,6 +370,9 @@ describe('painted accessories', () => {
         const { sheet, frame, back }: Accessory = accessories[a]!;
         if (sheet === 'held') expect(bagFor(frame)).toBeDefined();
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
+        // A bag in the boy's fist has a sheet with his hand in it, which hers has not.
+        if (sheet === 'held' && kid === 'boy')
+          expect(heldThing('boy', frame)!.source).not.toBe(bagFor(frame)!.source);
         if (sheet === 'strap') {
           expect(pieceFor(frame, kid)).toBeDefined();
           for (const outfit of kidLayers[kid].outfits.keys()) {
