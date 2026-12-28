@@ -110,7 +110,7 @@ export default {
         'Tap, tap! A raindrop with a tiny face is at the window. “Come out!” it says. “It’s the Puddle Parade! Get your boots!”',
         'Outside, there’s a parade in the rain! Frogs play drums. Ducks march in yellow raincoats.',
         'The puddles play music when you jump in them! Little puddles go plink. Big puddles go BOOM-SPLOSH!',
-        'The parade goes down the street. More and more animals come. It gets louder and louder!',
+        'The parade goes down the street. More animals come, even snails and a hedgehog! It gets louder!',
         'Then they come to a giant puddle. It’s very deep! The snails and the hedgehog can’t swim. How will they get across?',
         '{name} sees Dream’s umbrella. It’s upside down in the water, and it’s floating like a boat!',
         'So they all turn their umbrellas upside down. The snails and the hedgehog get in, and the frogs push. They sail across!',

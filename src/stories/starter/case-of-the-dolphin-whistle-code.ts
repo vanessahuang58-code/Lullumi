@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'There’s a funny sound by the sea. Wheee-oo-ip! Then again. Wheee-oo-ip! What is it?',
+  'There’s a funny whistle by the sea. Wheee-oo-ip! Then again. Wheee-oo-ip! Who is whistling?',
   '{name} is a detective. Captain Juno is a pelican. That’s a bird with a very big beak. She keeps lots of things in it! They will find out.',
   '“I think it’s a secret code,” says Juno. “Somebody is sending a message!” They look for clues.',
   'Here’s the first clue. The sound is the same every time. It goes up, then down, then up.',

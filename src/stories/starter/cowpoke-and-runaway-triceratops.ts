@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Trix is a baby triceratops. She lives on a big ranch with cowpokes and dinosaurs. She runs after anything that flaps!',
   'A butterfly flies by. Flap, flap! Trix runs after it, right out the gate! Oh no! Now she’s lost!',
-  '{name} is a cowpoke. {name} will go and find her! Lumi comes too, and so does Tumbleweed. He’s a dinosaur who runs very fast.',
+  '{name} is a cowpoke who plays songs on a harmonica. {name} will go and find her! Lumi comes too, and so does Tumbleweed. He’s a dinosaur who runs very fast.',
   'They see little footprints with three toes. Those are Trix’s feet! They follow them. But the dust tickles Tumbleweed’s nose. ACHOO!',
   'They ride into a big, deep canyon. Every sound here bounces off the walls and comes back! ACHOO-choo-choo!',
   'Lumi looks far away with a spyglass. There’s Trix, on the other side of the water! All the sounds scared her.',

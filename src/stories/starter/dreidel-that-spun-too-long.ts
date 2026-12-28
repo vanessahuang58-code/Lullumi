@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'It’s Hanukkah! Grandma Miriam lights the candles. They glow.',
   'She makes potato pancakes called latkes. There are jelly doughnuts, too!',
-  'Now it’s time for a game. {name} holds a little wooden top. It’s called a dreidel.',
+  'Now it’s time for a game. {name} holds a little wooden top. It’s called a dreidel. The prize is chocolate coins!',
   '{name} spins it. Round and round it goes. But it doesn’t stop!',
   'It spins off the table and across the floor! The cat runs after it.',
   'It spins into the kitchen and bumps the pan. Flip! The latkes jump onto the plates!',

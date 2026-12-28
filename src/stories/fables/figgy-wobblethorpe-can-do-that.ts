@@ -22,7 +22,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Figgy. He’s a monkey, and he copies everything he sees! Today he’s on the pier by the sea with {name}.',
+  'This is Figgy. He’s a monkey in heart sunglasses, and he copies everything he sees! Today he’s on the pier by the sea with {name}.',
   '“Figgy, Figgy, what do you see?” “I see a crab! It walks sideways. I can do that!” Sideways, sideways… BONK! OOPS!',
   '“Figgy, Figgy, what do you see?” “I see a pelican! That’s a big bird that scoops up fish. I can do that!” Scoop! OOPS! Yuck, seaweed!',
   '“Figgy, Figgy, what do you see?” “I see a flamingo! It stands on one leg. I can do that!” Wobble… SPLASH! He falls in the water. OOPS!',
@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'The otters hang up the net. They go to eat lunch. “Don’t touch the net!” says Slipsy.',
   '“Figgy, Figgy, what do you see?” “I see a net! I can do that!” “Wait!” says {name}. But Figgy doesn’t wait.',
   'Figgy spins the net round and round, over his head. It goes round and round Figgy too! OOPS! He’s all wrapped up!',
-  'Figgy can’t stop. He rolls and rolls and rolls… SPLASH! He falls into the sea, still in the net!',
+  'Figgy can’t stop. He rolls and rolls and rolls… SPLASH! He falls into the sea, still in the net! His sunglasses fall in too!',
   'Here come the otters! They pull and pull. Heave! Figgy is safe!',
   '“I copied you,” says Figgy. “But I didn’t know how to do it.” “Next time, ask us,” says Slipsy. “We’ll teach you.”',
   'So Figgy asks. The otters show him how to hold it, and he tries and tries. Then he throws it. Swish! He gets one little star!',

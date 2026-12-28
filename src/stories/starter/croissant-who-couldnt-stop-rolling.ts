@@ -21,7 +21,7 @@ const step2: PageTexts = [
   '“Bonjour!” says {name}. That means hello in French. {name} is in a little bakery in Paris. It’s at the very top of a hill.',
   'Bijou is a croissant. That’s a curly roll that drops crumbs all over. She’s in the window. Bump! She falls and rolls right out the door!',
   'Down the steps she rolls! She rolls under a hat, and it lands on her head. It’s called a beret. A croissant in a beret!',
-  'She rolls past some people who are painting. A paintbrush sticks to her! Paintbrush, beret, croissant! Down, down the hill they go!',
+  'She rolls past a painter who is painting a picture. A paintbrush sticks to her! Paintbrush, beret, croissant! Down, down the hill they go!',
   'Here’s a poodle named Pompom. He doesn’t like to walk. “Carry me!” he says, and he jumps on. Poodle, paintbrush, beret, croissant!',
   'A yellow balloon gets stuck on them too. Its string wraps around and around. Balloon, poodle, paintbrush, beret, croissant!',
   'A pigeon wants to eat Bijou’s crumbs, so it hops on! Pigeon, balloon, poodle, paintbrush, beret, croissant!',

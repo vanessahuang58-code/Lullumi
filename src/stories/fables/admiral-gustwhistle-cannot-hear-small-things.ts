@@ -47,7 +47,7 @@ const step3: PageTexts = [
   'On Thimble Meadow, {name} helps Teasel Tumbleclod, a small green beetle in a stripy scarf. They push a big, soft ball of mud and moss. Beetles love to roll things.',
   'Barley Hopsworth, a young hare in very long socks, flies a silver kite. “It’s my birthday, did you know? This was my present!”',
   'Swoop! Admiral Gustwhistle, a huge eagle in a too-big hat, grabs the kite. “An intruder in MY sky!” He thinks it’s a strange bird, and he carries it off to his nest.',
-  '“Please, it’s a kite!” calls Teasel. He just hums, “Hrrm-hm-hmm.” He never listens to small animals. So Teasel sings, “Small and mad? Don’t stomp or shout. Roll it out!” They roll the ball toward his nest.',
+  '“Please, it’s a kite!” calls Teasel. The eagle just hums, “Hrrm-hm-hmm.” He never listens to small animals. So Teasel sings, “Small and mad? Don’t stomp or shout. Roll it out!” They roll the ball toward his nest.',
   'At Gustwhistle Crag stands Sir Daisyhorn, a giant bull with daisies on his horns. “No smalls past this gate!”',
   '“NO,” snorts Daisyhorn. So Teasel climbs up his big face and tickles his nose with a wobbly antenna. “ACHOO!” Now he’s cross. He stomps after her!',
   'Teasel zips into a crack in the old wall, much too small for a bull. Daisyhorn pushes and huffs. Bonk! The wall stays put. “Still here!”',

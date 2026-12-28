@@ -20,7 +20,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   '{name} is up on a cloud. Today, everyone here will make something! {name} is the helper.',
-  'Fusswell is a porcupine, and he looks at what they make. He always finds something wrong! Then his sharp quills go PRICKLE!',
+  'Fusswell is a porcupine. He looks at what they make through a little magnifying glass, so it looks bigger. He always finds something wrong! Then his sharp quills go PRICKLE!',
   'Oskar the moose makes a cow out of cloud. “Her name is Moobelle!” Fusswell looks very close. “Her horns are in the wrong place!” PRICKLE!',
   'That hurts Oskar’s feelings. So he sings a little song. “Ouchy words, I hear you. I breathe in slow, one, two.” Now he feels better.',
   'Granny Otter makes a friend out of bubbles. “He needs a window in his tummy!” says Fusswell. “It’s wrong!” PRICKLE!',

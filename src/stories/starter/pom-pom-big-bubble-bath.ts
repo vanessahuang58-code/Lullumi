@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s bath time! {name} turns on the water. Pom-Pom, the little fuzzy ball, finds a bottle of bubble bath. What does it do?',
-  'You squeeze it! Pom-Pom loves to squeeze things. Squeeze! Squeeze! SQUEEEEZE! Oh no! That’s the whole bottle!',
+  'Pom-Pom loves to squeeze things. So Pom-Pom squeezes the bottle. Squeeze! Squeeze! SQUEEEEZE! Oh no! It all went in the tub!',
   'Now there are bubbles in the tub. There are bubbles on the rubber duck. There are so many bubbles!',
   'There are bubbles in the tub and bubbles on the floor. Then they go out the door! More and more and more!',
   'There are bubbles down the hall. There are bubbles down the stairs. There are bubbles on the chairs!',

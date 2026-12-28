@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} brings the mail! Jolyon is a grasshopper. He writes to the ants. “Dear Ants, I’m floating on a puddle! It’s so fun! 10 out of 10!”',
+  '{name} brings the mail! Jolyon is a grasshopper. He writes a note to the ants. “Dear Ants, I’m floating on a puddle! So fun! 10 out of 10!”',
   'The ants write back. “Dear Jolyon, We’re BUSY. Winter is coming. We need to save seeds to eat. From Edna.”',
   '“Dear Ants, Winter? Boring! 2 out of 10! Today I made up a new hop. You hop, and then you don’t!”',
   '“Dear Ants, I tried to carry one seed. It’s too heavy! 1 out of 10! I’m going back to my puddle.”',

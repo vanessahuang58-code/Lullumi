@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   '{name}’s family is camping in the backyard. “Let’s pretend it’s Mars!” says {name}. Mars is a planet far away in space.',
   'Dad brings three maps and fourteen flashlights. That’s a lot! “Just in case we need them!” says Dad.',
-  'The tent is their rocket ship. “Five, four, three, two, one… blast off!” shouts {name}.',
+  'The tent is their rocket ship. Mum is Mission Control, on a tin-can radio. “Five, four, three, two, one… blast off!” shouts {name}.',
   'They land in the sandbox. Now it’s Mars! “Mars is red because it has rusty dust,” says {name}. {name} puts some rocks in a jar.',
   'It’s an alien! No, wait. It’s Dougal the dog! He has a bucket on his head.',
   '{name} looks up to find the two little moons of Mars. But Dad’s light is too bright! Nobody can see! “Dad! Turn it off!”',

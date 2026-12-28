@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is at a fair with five puppies: Flapjack, Tumbler, Rascal, Hicks and Scruff. They see a big lion lying on the grass! It’s a balloon.',
+  '{name} is at a fair with five puppies: Flapjack, Tumbler, Rascal, Hicks and Scruff. They see a big lion lying flat on the grass! It’s a balloon.',
   '“It’s just a balloon. It can’t hurt me!” says Flapjack. He barks at its nose. “I’m SO brave!”',
   'Then Tumbler pulls its tail, and Flapjack barks at its nose. Woof, woof!',
   'Then Rascal chews on its whiskers, and Tumbler pulls its tail, and Flapjack barks at its nose.',

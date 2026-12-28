@@ -18,9 +18,9 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ta-da! I am a muffin. I’m the best one in the whole bakery! I tell everyone.',
+  'Ta-da! I am a muffin. I’m the best one in the whole bakery! I tell all the other treats.',
   'I have the most blueberries. I have the tallest top. I look at it in the glass all day.',
-  'At night, the bakery is closed, and we all play games. I always win. Ta-da!',
+  'At night, the bakery is closed, and all of us treats play games. I always win. Ta-da!',
   '“Nice dance, Cinnamon Bun,” I say. “But mine is better.” That wasn’t very nice.',
   'Then one night, they all play a game. But nobody asks me to play.',
   '“Ta-da!” I say. Nobody claps. I’m all alone. It’s so quiet.',
