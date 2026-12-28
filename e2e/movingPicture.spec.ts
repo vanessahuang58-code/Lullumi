@@ -7,7 +7,8 @@ test('a drifting painting always fills its frame', async ({ page }) => {
     .filter({ has: page.locator('img') })
     .first();
   await expect(frame).toBeInViewport();
-  // The corners of the frame, seen from the painting: outside it, there is a gap.
+  // The corners of the frame, seen from the painting, which is as big before it
+  // drifts: outside it, there is a gap.
   const furthest = await frame.evaluate((element) => {
     const painting = element.firstElementChild as HTMLElement;
     const [drift] = painting.getAnimations();
@@ -21,14 +22,7 @@ test('a drifting painting always fills its frame', async ({ page }) => {
         drift.currentTime = Number(duration) * share;
         const back = new DOMMatrix(getComputedStyle(painting).transform).inverse();
         return corners.flatMap(({ x, y }) => {
-          const at = back.transformPoint({
-            x: (x * element.clientWidth) / 2,
-            y:
-              (y * element.clientHeight) / 2 +
-              element.clientHeight / 2 -
-              painting.offsetTop -
-              height / 2,
-          });
+          const at = back.transformPoint({ x: (x * width) / 2, y: (y * height) / 2 });
           return [Math.abs(at.x) / (width / 2), Math.abs(at.y) / (height / 2)];
         });
       }),
