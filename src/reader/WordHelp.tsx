@@ -2,7 +2,7 @@ import { a11yState, Button, Dialog, Inline, Stack, Text, useTheme } from '@react
 import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
-import { isNewWord, noteFor, soundParts, tokens } from '@/reading/words';
+import { isNewWord, noteFor, partInWord, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
 
 /** On the web only; the iPhone app's pages don't follow the words yet. */
@@ -185,7 +185,7 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
       variant="outline"
       size="lg"
       accessibilityLabel={`Hear ${part}`}
-      onPress={() => say(part, { slow: true })}
+      onPress={() => say(part, { slow: true, recorded: partInWord(parts, at) })}
     >
       {part}
     </Button>
