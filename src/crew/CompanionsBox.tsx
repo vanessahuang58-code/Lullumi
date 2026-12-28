@@ -1,13 +1,14 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Image } from '@/ui/Image';
+import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import swirl from '@/assets/crew/lumiverse-swirl.webp';
@@ -48,9 +49,9 @@ export function CompanionsBox() {
         </Stack>
         <ReadToMe size="small" text={`Why we have companions. ${why} ${what} ${universe}`} />
       </View>
-      <Suspense fallback={<View style={styles.galaxyColumn} />}>
+      <Loaded>
         <Lumiverse />
-      </Suspense>
+      </Loaded>
     </View>
   );
 }
