@@ -6,7 +6,7 @@ import { brand } from '@/theme/palette';
 export const pane = StyleSheet.create({
   glass: {
     borderWidth: 1.5,
-    borderColor: brand.silverEdge,
+    borderColor: brand.goldEdge,
     backgroundImage: brand.nightGlass,
     boxShadow: `0 0 22px ${brand.violetGlow}`,
   },

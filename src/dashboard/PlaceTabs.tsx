@@ -2,7 +2,7 @@ import { Pressable, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { brand, playful } from '@/theme/palette';
+import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { LightsUp } from '@/ui/LightsUp';
 import { fluid } from '@/ui/wide';
@@ -65,8 +65,8 @@ const styles = StyleSheet.create({
   wideTab: { height: 72, minWidth: fluid(76, 6.4, 92), paddingHorizontal: fluid(5, 0.8, 12) },
   phoneTab: { height: 58, borderRadius: 21 },
   here: {
-    backgroundImage: brand.spark,
-    boxShadow: `inset 0 0 0 1.5px ${brand.silverEdge}, 0 0 16px ${brand.silverGlow}`,
+    backgroundColor: 'rgba(255, 190, 100, 0.16)',
+    boxShadow: `inset 0 0 0 2.5px ${reward.star}, inset 0 0 16px rgba(255, 190, 100, 0.45), 0 0 18px rgba(255, 190, 100, 0.55)`,
   },
   wideIcon: { width: 32, height: 32 },
   phoneIcon: { width: 26, height: 26 },

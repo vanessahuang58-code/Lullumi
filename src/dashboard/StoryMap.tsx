@@ -1,63 +1,63 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { css } from 'react-native-reanimated';
+import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
-import { MyHero } from '@/avatar/MyHero';
-import { crewPictures } from '@/crew/friends';
+import arch from '@/assets/dashboard/map/arch.webp';
+import check from '@/assets/dashboard/map/check.svg';
+import glass from '@/assets/dashboard/map/glass.webp';
+import heart from '@/assets/dashboard/map/heart.webp';
+import hills from '@/assets/dashboard/map/hills.webp';
+import mountains from '@/assets/dashboard/map/mountains.webp';
+import plain from '@/assets/dashboard/map/plain.webp';
+import play from '@/assets/dashboard/map/play.svg';
+import ringFar from '@/assets/dashboard/map/ring-far.svg';
+import ringNear from '@/assets/dashboard/map/ring-near.svg';
+import starry from '@/assets/dashboard/map/star.webp';
+import telescope from '@/assets/dashboard/map/telescope.webp';
 import { galaxyStars, getStoriesRead, journey, type GalaxyStar } from '@/crew/storyGalaxy';
-import { brand, reward } from '@/theme/palette';
-import { ArrowButton } from '@/ui/ArrowButton';
+import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
-import { SwirlingGalaxy } from '@/ui/SwirlingGalaxy';
-import { sway } from '@/ui/WorldWindow';
 
-/** How many planets are round the galaxy at a time: few enough to be big, with room between. */
-const perGalaxy = 8;
-/** The stories that can be read today. The others come when they are painted. */
-export const planets = galaxyStars.filter((star) => star.ready);
-const galaxies = Array.from({ length: Math.ceil(planets.length / perGalaxy) }, (_, i) =>
-  planets.slice(i * perGalaxy, (i + 1) * perGalaxy),
-);
+import { afloat } from './afloat';
+import { Flyers, wakeOf } from './Flyers';
+import {
+  alongPath,
+  flightTo,
+  layOut,
+  mapSize,
+  planetSizes,
+  type MapLayout,
+  type PlanetState,
+  type Spot,
+} from './orbit';
+import { pathPicture } from './trail';
 
-const zoomSeconds = 0.7;
+/** The companion stories in order, the painted ones first: the rest can't open yet. */
+export const planets: readonly GalaxyStar[] = [
+  ...galaxyStars.filter((star) => star.ready),
+  ...galaxyStars.filter((star) => !star.ready),
+];
 
-interface Spot {
-  readonly x: number;
-  readonly y: number;
+/** How many after the next one glow with a star: coming up soon. */
+const soon = 4;
+const zoomSeconds = 0.9;
+const sleepers = [plain, telescope, hills, arch, mountains] as const;
+
+function stateOf(star: GalaxyStar, read: readonly string[], next: GalaxyStar | undefined) {
+  if (read.includes(star.story)) return 'read';
+  if (!next || !star.ready) return 'asleep';
+  const ahead = planets.indexOf(star) - planets.indexOf(next);
+  if (ahead === 0) return 'next';
+  return ahead <= soon ? 'soon' : 'asleep';
 }
 
 /**
- * `count` places evenly along an oval, from the left over the top and back along
- * the bottom. The gap between the last and the first is at the left.
- */
-function ring(count: number, width: number, height: number, size: number): readonly Spot[] {
-  const reach = { x: width / 2 - size * 0.72, y: height / 2 - size * 0.66 };
-  const steps = 360;
-  const at = (step: number) => {
-    const angle = Math.PI * (1 + (2 * step) / steps);
-    return {
-      x: width / 2 + Math.cos(angle) * reach.x,
-      y: height / 2 + Math.sin(angle) * reach.y,
-    };
-  };
-  // Even angles would crowd the ends of a wide oval, so this measures along its edge.
-  const walked = [0];
-  for (let step = 1; step <= steps; step++) {
-    const [from, to] = [at(step - 1), at(step)];
-    walked.push(walked[step - 1]! + Math.hypot(to.x - from.x, to.y - from.y));
-  }
-  return Array.from({ length: count }, (_, i) =>
-    at(walked.findIndex((far) => far >= (walked[steps]! * (i + 0.5)) / count)),
-  );
-}
-
-/**
- * The companion stories as big glass planets round a turning galaxy, a few at a
- * time (Vanessa, 12-27, after 33 small ones at once didn't please): gold once
- * read, the child in a bubble helmet flying to the next one.
+ * The companion stories as glass planets on a swirl, after the picture Vanessa
+ * picked (12-28): gold with a check once read, then the big one to play next,
+ * then the sleeping ones with locks. The child flies to the next.
  */
 export function StoryMap() {
   const { read } = useSuspense(getStoriesRead);
@@ -65,27 +65,39 @@ export function StoryMap() {
   const router = useRouter();
   const still = useReducedMotion();
   const [room, setRoom] = useState({ width: 0, height: 0 });
-  const [turned, turnTo] = useState<number>();
-  const [zoom, setZoom] = useState<number>();
-  const opening = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(opening.current), []);
+  const [zoom, setZoom] = useState<Spot>();
+  const [hint, setHint] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const home = next ? Math.floor(planets.indexOf(next) / perGalaxy) : 0;
-  const page = turned ?? home;
-  const stars = galaxies[page]!;
+  const first = next ? Math.floor(planets.indexOf(next) / mapSize) * mapSize : 0;
+  const stars = planets.slice(first, first + mapSize);
+  const states: readonly PlanetState[] = stars.map((star) => stateOf(star, read, next));
+  const nextAt = states.indexOf('next');
   const { width, height } = room;
-  const size = Math.min(width * 0.24, width < 600 ? 104 : height * 0.31, 190);
-  const spots = ring(stars.length, width, height, size);
-  const nextSpot = spots[stars.findIndex((star) => star === next)];
+  const layout = useMemo(() => layOut(width, height), [width, height]);
+  const sizes = planetSizes(layout, states);
+  const flyer = Math.max(78, layout.unit * 176);
+  const flight =
+    nextAt >= 0 && width > 0 ? flightTo(layout, sizes, nextAt, flyer, room) : undefined;
+  const path =
+    width > 0
+      ? pathPicture(layout, nextAt >= 0 ? nextAt : undefined, room, flight && wakeOf(flight, flyer))
+      : undefined;
 
   function open(i: number) {
+    clearTimeout(timer.current);
+    if (states[i] !== 'read' && states[i] !== 'next') {
+      setHint(true);
+      timer.current = setTimeout(() => setHint(false), 3500);
+      return;
+    }
     const go = () => router.push({ pathname: '/read', params: { book: stars[i]!.story } });
     if (still) return go();
-    setZoom(i);
-    opening.current = setTimeout(go, zoomSeconds * 1000);
+    setZoom(layout.spots[i]);
+    timer.current = setTimeout(go, zoomSeconds * 1000);
   }
 
-  const focus = zoom === undefined ? undefined : spots[zoom];
   return (
     <View
       testID="lumiverse"
@@ -99,367 +111,303 @@ export function StoryMap() {
           style={[
             StyleSheet.absoluteFill,
             motion.zoomable,
-            focus && {
-              transformOrigin: `${focus.x}px ${focus.y}px`,
-              transform: [{ scale: 3.2 }],
+            zoom && {
+              transformOrigin: `${zoom.x}px ${zoom.y}px`,
+              transform: [{ scale: 3.4 }],
             },
           ]}
         >
-          <View style={[styles.galaxy, { left: width * 0.15, right: width * 0.15 }]}>
-            <SwirlingGalaxy />
-          </View>
-          {spots.map((from, i) => {
-            const to = spots[(i + 1) % spots.length]!;
-            // Open at the end of the journey, where the last planet would meet the first.
-            if (i === spots.length - 1) return null;
-            return <Path key={i} from={from} to={to} lit={read.includes(stars[i]!.story)} />;
-          })}
+          <Heart layout={layout} />
+          <Image source={{ uri: path }} accessible={false} style={StyleSheet.absoluteFill} />
+          {!still && nextAt > 0 && <Sparks layout={layout} upTo={nextAt} />}
           {stars.map((star, i) => (
             <Planet
               key={star.story}
               star={star}
-              size={star === next ? size * 1.12 : size * 0.94}
-              spot={spots[i]!}
-              done={read.includes(star.story)}
-              isNext={star === next}
-              rising={i % 2 === 0}
+              state={states[i]!}
+              index={i}
+              radius={sizes[i]!}
+              spot={layout.spots[i]!}
               onPress={() => open(i)}
             />
           ))}
-          {next && nextSpot && zoom === undefined && (
-            <Flyer
-              friend={next.friend}
-              size={size * 1.02}
-              to={nextSpot}
-              middle={{ x: width / 2, y: height / 2 }}
-              planet={size * 0.56}
-            />
-          )}
+          {flight && <Flyers flight={flight} size={flyer} />}
         </Animated.View>
       )}
-      {zoom === undefined && page > 0 && (
-        <View style={[styles.turn, styles.before]}>
-          <ArrowButton to="previous" label="The galaxy before" onPress={() => turnTo(page - 1)} />
-        </View>
-      )}
-      {zoom === undefined && page < galaxies.length - 1 && (
-        <View style={[styles.turn, styles.after]}>
-          <ArrowButton to="next" label="The next galaxy" onPress={() => turnTo(page + 1)} />
+      {hint && (
+        <View style={styles.hint} pointerEvents="none" accessibilityLiveRegion="polite">
+          <Text style={styles.hintWords}>
+            {next ? 'Read the big glowing planet first!' : 'New stories are on their way!'}
+          </Text>
         </View>
       )}
     </View>
   );
 }
 
-/** The thin line of light from one planet to the next, with a star halfway. */
-function Path({
-  from,
-  to,
-  lit,
-}: {
-  readonly from: Spot;
-  readonly to: Spot;
-  readonly lit: boolean;
-}) {
-  const length = Math.hypot(to.x - from.x, to.y - from.y);
-  const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+/** The bright middle of the galaxy, always turning. */
+function Heart({ layout }: { readonly layout: MapLayout }) {
+  const still = useReducedMotion();
+  const size = 640 * layout.unit;
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <View
-        style={[
-          styles.line,
-          lit && styles.litLine,
-          {
-            left: middle.x - length / 2,
-            top: middle.y - 1,
-            width: length,
-            transform: [{ rotate: `${Math.atan2(to.y - from.y, to.x - from.x)}rad` }],
-          },
-        ]}
-      />
-      <Text
-        style={[
-          styles.lineStar,
-          lit && styles.litStar,
-          { left: middle.x - 12, top: middle.y - 14 },
-        ]}
-      >
-        ✦
-      </Text>
+    <View
+      pointerEvents="none"
+      testID="swirling-galaxy"
+      style={{
+        position: 'absolute',
+        width: size,
+        height: size,
+        left: layout.heart.x - size / 2,
+        top: layout.heart.y - size / 2,
+        // The sky lies on its side when tall, so its tilt is mirrored too.
+        transform: layout.tall
+          ? [{ rotate: '103deg' }, { scaleY: -0.5 }]
+          : [{ rotate: '-13deg' }, { scaleY: 0.5 }],
+      }}
+    >
+      <Animated.View style={[StyleSheet.absoluteFill, !still && motion.turning]}>
+        <Image source={heart} accessible={false} style={StyleSheet.absoluteFill} />
+      </Animated.View>
     </View>
   );
 }
 
-/** One story: its picture in a glass planet. */
+const sparkCount = 7;
+const sparkSeconds = 26;
+
+/** Little lights that run along the gold, from the first story to the next one. */
+function Sparks({ layout, upTo }: { readonly layout: MapLayout; readonly upTo: number }) {
+  const runs = useMemo(() => {
+    const way = layout.path.slice(alongPath(0), alongPath(upTo) + 1);
+    const animationName = css.keyframes(
+      Object.fromEntries(
+        way.map(({ x, y }, i) => {
+          const share = i / (way.length - 1);
+          return [
+            `${(share * 100).toFixed(3)}%`,
+            {
+              opacity: Math.min(1, share * 8, (1 - share) * 8),
+              transform: [{ translateX: x }, { translateY: y }],
+            },
+          ];
+        }),
+      ),
+    );
+    return Array.from(
+      { length: sparkCount },
+      (_, i) =>
+        css.create({
+          spark: {
+            animationName,
+            animationDuration: `${sparkSeconds}s`,
+            animationDelay: `${(-sparkSeconds * i) / sparkCount}s`,
+            animationIterationCount: 'infinite',
+            animationTimingFunction: 'linear',
+          },
+        }).spark,
+    );
+  }, [layout, upTo]);
+  return runs.map((spark, i) => (
+    <Animated.View key={i} pointerEvents="none" style={[styles.spark, spark]} />
+  ));
+}
+
+/** One story in its glass planet. */
 function Planet({
   star,
-  size,
+  state,
+  index,
+  radius,
   spot,
-  done,
-  isNext,
-  rising,
   onPress,
 }: {
   readonly star: GalaxyStar;
-  readonly size: number;
+  readonly state: PlanetState;
+  readonly index: number;
+  readonly radius: number;
   readonly spot: Spot;
-  readonly done: boolean;
-  readonly isNext: boolean;
-  /** Every other planet rises while the rest sink. */
-  readonly rising: boolean;
   readonly onPress: () => void;
 }) {
   const still = useReducedMotion();
-  const badge = size * 0.28;
+  const size = radius * 2;
+  const awake = state === 'read' || state === 'next';
+  const badge = Math.max(24, size * (state === 'next' ? 0.32 : 0.33));
+  const label = {
+    read: `${star.title}, read`,
+    next: `${star.title}, read this one next`,
+    soon: `${star.title}, coming up soon`,
+    asleep: `${star.title}, locked`,
+  }[state];
   return (
     <Animated.View
       style={[
         styles.spot,
-        { width: size, height: size, left: spot.x - size / 2, top: spot.y - size / 2 },
-        !still && (rising ? motion.rising : motion.sinking),
+        { width: size, height: size, left: spot.x - radius, top: spot.y - radius },
+        !still && acrossDrift[index % acrossDrift.length],
       ]}
     >
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={`${star.title}${done ? ', read' : ''}`}
-        onPress={onPress}
-        style={StyleSheet.absoluteFill}
-      >
-        {isNext && <Saturn size={size} behind />}
-        <View style={[styles.planet, done && styles.read, isNext && styles.next]}>
-          <Image
-            source={star.cover}
-            contentFit="cover"
-            accessible={false}
-            style={StyleSheet.absoluteFill}
-          />
-          {!done && !isNext && <View style={[StyleSheet.absoluteFill, styles.asleep]} />}
-          <View style={styles.glass} />
-        </View>
-        {isNext && <Saturn size={size} />}
-        {done && (
-          <View
-            style={[
-              styles.badge,
-              { width: badge, height: badge, bottom: -badge * 0.4, left: (size - badge) / 2 },
-            ]}
-          >
-            <Text style={[styles.badgeStar, { fontSize: badge * 0.62, lineHeight: badge * 0.8 }]}>
-              ★
-            </Text>
-          </View>
-        )}
-      </Pressable>
+      <Animated.View style={[StyleSheet.absoluteFill, !still && upDrift[index % upDrift.length]]}>
+        <Pressable
+          accessibilityRole={awake ? 'link' : 'button'}
+          accessibilityLabel={label}
+          onPress={onPress}
+          style={StyleSheet.absoluteFill}
+        >
+          {awake ? (
+            <>
+              {state === 'next' && (
+                <>
+                  <Animated.View
+                    style={[
+                      StyleSheet.absoluteFill,
+                      styles.halo,
+                      { boxShadow: `0 0 ${size * 0.42}px ${size * 0.1}px #ffb95c` },
+                      !still && motion.breathing,
+                    ]}
+                  />
+                  <Ring source={ringFar} size={size} />
+                </>
+              )}
+              <View
+                style={[
+                  styles.planet,
+                  { boxShadow: `0 0 ${size * 0.2}px ${size * 0.035}px rgba(255, 184, 84, 0.75)` },
+                ]}
+              >
+                <Image
+                  source={star.cover}
+                  contentFit="cover"
+                  accessible={false}
+                  style={StyleSheet.absoluteFill}
+                />
+                <Image source={glass} accessible={false} style={StyleSheet.absoluteFill} />
+              </View>
+              {state === 'next' && <Ring source={ringNear} size={size} />}
+              <Image
+                source={state === 'next' ? play : check}
+                accessible={false}
+                style={[
+                  styles.spot,
+                  { width: badge, height: badge },
+                  state === 'next'
+                    ? { left: radius - badge / 2, bottom: size * 0.1 }
+                    : { right: -badge * 0.18, bottom: badge * 0.12 },
+                ]}
+              />
+            </>
+          ) : (
+            <Image
+              source={state === 'soon' ? starry : sleepers[index % sleepers.length]}
+              contentFit="contain"
+              accessible={false}
+              style={StyleSheet.absoluteFill}
+            />
+          )}
+        </Pressable>
+      </Animated.View>
     </Animated.View>
   );
 }
 
-/** The ring round the next planet: all of it behind, then its near half in front. */
-function Saturn({ size, behind = false }: { readonly size: number; readonly behind?: boolean }) {
+/** Half of the ring round the next planet: the far half goes behind it, the near half in front. */
+function Ring({ source, size }: { readonly source: number; readonly size: number }) {
+  const width = size * 1.42;
   return (
-    <View
-      pointerEvents="none"
+    <Image
+      source={source}
+      accessible={false}
       style={[
-        styles.saturn,
-        !behind && styles.nearHalf,
-        { left: -size * 0.17, top: size * 0.42, width: size * 1.34, height: size * 0.34 },
+        styles.spot,
+        styles.ring,
+        { width, height: width * 0.46, left: (size - width) / 2, top: size * 0.3 },
       ]}
     />
   );
 }
 
-/** The child in a bubble helmet and the next story's friend, flying to it from the middle. */
-function Flyer({
-  friend,
-  size,
-  to,
-  middle,
-  planet,
-}: {
-  readonly friend: string;
-  readonly size: number;
-  readonly to: Spot;
-  readonly middle: Spot;
-  /** Half the next planet's width, to stop short of it. */
-  readonly planet: number;
-}) {
-  const still = useReducedMotion();
-  const far = Math.hypot(to.x - middle.x, to.y - middle.y);
-  // Just off the planet, on its side toward the middle.
-  const share = Math.max(0.2, (far - planet - size * 0.55) / far);
-  const at = {
-    x: middle.x + (to.x - middle.x) * share,
-    y: middle.y + (to.y - middle.y) * share,
-  };
-  const right = to.x >= middle.x;
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[
-        styles.spot,
-        { width: size, height: size, left: at.x - size / 2, top: at.y - size / 2 },
-        !still && motion.floating,
-      ]}
-    >
-      <View style={[StyleSheet.absoluteFill, !right && styles.mirrored]}>
-        <View style={[styles.trail, { width: size * 0.9, top: size * 0.86, left: -size * 0.7 }]} />
-        <Image
-          source={crewPictures[friend]}
-          contentFit="contain"
-          accessible={false}
-          style={{
-            position: 'absolute',
-            width: size * 0.5,
-            height: size * 0.5,
-            left: -size * 0.32,
-            top: size * 0.42,
-          }}
-        />
-        <View style={[styles.child, { height: size }]}>
-          <MyHero
-            show="whole"
-            size={size}
-            otherwise={
-              <Image
-                source={crewPictures.lumi}
-                contentFit="contain"
-                accessible={false}
-                style={{ width: size * 0.6, height: size * 0.6 }}
-              />
-            }
-          />
-          <View
-            style={[
-              styles.helmet,
-              { width: size * 0.56, height: size * 0.56, borderRadius: size, top: -size * 0.02 },
-            ]}
-          />
-        </View>
-      </View>
-    </Animated.View>
-  );
-}
-
 const styles = StyleSheet.create({
-  window: { flex: 1, minHeight: 400 },
-  galaxy: { position: 'absolute', top: 0, bottom: 0 },
+  window: { flex: 1, minHeight: 380 },
   spot: { position: 'absolute' },
-  line: {
+  planet: { flex: 1, borderRadius: 999, overflow: 'hidden' },
+  halo: { borderRadius: 999 },
+  ring: { transform: [{ rotate: '-15deg' }] },
+  spark: {
     position: 'absolute',
-    height: 2,
-    borderRadius: 1,
-    backgroundColor: brand.silverEdge,
-    boxShadow: `0 0 8px 1px ${brand.lightLineGlow}`,
+    left: -3,
+    top: -3,
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#fffbe9',
+    boxShadow: `0 0 10px 4px ${reward.star}`,
   },
-  litLine: { backgroundColor: reward.star, boxShadow: `0 0 10px 2px ${reward.star}` },
-  lineStar: {
+  hint: {
     position: 'absolute',
-    width: 24,
-    textAlign: 'center',
-    fontSize: 21,
-    lineHeight: 28,
-    color: brand.moonlight,
-  },
-  litStar: { color: reward.star },
-  planet: {
-    flex: 1,
-    borderRadius: 999,
-    overflow: 'hidden',
-    borderWidth: 2,
-    borderColor: brand.silverEdge,
-    boxShadow: `0 0 20px 3px ${brand.lightLineGlow}`,
-  },
-  read: {
-    borderWidth: 4,
+    bottom: 6,
+    alignSelf: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 22,
+    borderRadius: 30,
+    borderWidth: 1.5,
     borderColor: reward.star,
-    boxShadow: `0 0 26px 6px ${reward.star}88`,
+    backgroundImage: brand.nightGlass,
   },
-  next: {
-    borderWidth: 4,
-    borderColor: reward.star,
-    boxShadow: `0 0 44px 12px ${reward.star}aa`,
-  },
-  asleep: { backgroundColor: 'rgba(52, 44, 150, 0.42)' },
-  glass: {
-    ...StyleSheet.absoluteFill,
-    borderRadius: 999,
-    boxShadow:
-      'inset 10px 12px 22px rgba(255, 255, 255, 0.35), inset -10px -14px 26px rgba(30, 16, 90, 0.5)',
-  },
-  saturn: {
-    position: 'absolute',
-    borderRadius: 999,
-    borderWidth: 4,
-    borderColor: reward.star,
-    transform: [{ rotate: '-14deg' }],
-  },
-  nearHalf: { borderTopColor: 'transparent' },
-  badge: {
-    position: 'absolute',
-    borderRadius: 999,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: reward.star,
-    borderWidth: 2,
-    borderColor: brand.moonlight,
-    boxShadow: `0 0 12px 2px ${reward.star}`,
-  },
-  badgeStar: { color: '#fff' },
-  child: {
-    ...StyleSheet.absoluteFill,
-    alignItems: 'center',
-    transform: [{ rotate: '36deg' }],
-  },
-  mirrored: { transform: [{ scaleX: -1 }] },
-  helmet: {
-    position: 'absolute',
-    borderWidth: 2,
-    borderColor: 'rgba(230, 245, 255, 0.9)',
-    backgroundColor: 'rgba(200, 225, 255, 0.1)',
-    boxShadow:
-      'inset 8px 8px 14px rgba(255, 255, 255, 0.4), inset -5px -5px 12px rgba(200, 230, 255, 0.45), 0 0 14px rgba(180, 220, 255, 0.55)',
-  },
-  trail: {
-    position: 'absolute',
-    height: 5,
-    borderRadius: 5,
-    backgroundImage: `linear-gradient(90deg, transparent, ${reward.star})`,
-    boxShadow: `0 0 14px ${reward.star}66`,
-    transform: [{ rotate: '-14deg' }],
-  },
-  turn: { position: 'absolute', top: '50%', marginTop: -22 },
-  before: { left: 0 },
-  after: { right: 0 },
+  hintWords: { fontFamily: playful, fontSize: 18, lineHeight: 24, color: brand.moonlight },
 });
 
 const motion = css.create({
   zoomable: {
     transitionProperty: 'transform',
     transitionDuration: `${zoomSeconds}s`,
-    transitionTimingFunction: 'ease-in',
+    transitionTimingFunction: cubicBezier(0.6, 0, 0.8, 0.4),
   },
-  rising: {
-    ...sway,
+  turning: {
     animationName: css.keyframes({
-      '0%': { transform: [{ translateY: 5 }] },
-      '100%': { transform: [{ translateY: -5 }] },
+      '0%': { transform: [{ rotate: '0deg' }] },
+      '100%': { transform: [{ rotate: '-360deg' }] },
     }),
-    animationDuration: '4s',
+    animationDuration: '80s',
+    animationIterationCount: 'infinite',
+    animationTimingFunction: 'linear',
   },
-  sinking: {
-    ...sway,
-    animationName: css.keyframes({
-      '0%': { transform: [{ translateY: -5 }] },
-      '100%': { transform: [{ translateY: 5 }] },
-    }),
-    animationDuration: '4.6s',
-  },
-  floating: {
-    ...sway,
-    animationName: css.keyframes({
-      '0%': { transform: [{ translateY: 6 }, { rotate: '-3deg' }] },
-      '100%': { transform: [{ translateY: -8 }, { rotate: '3deg' }] },
-    }),
-    animationDuration: '3s',
+  breathing: {
+    ...afloat,
+    animationName: css.keyframes({ '0%': { opacity: 0.45 }, '100%': { opacity: 1 } }),
+    animationDuration: '3.6s',
   },
 });
+
+const upName = css.keyframes({
+  '0%': { transform: [{ translateY: 6 }] },
+  '100%': { transform: [{ translateY: -6 }] },
+});
+const acrossName = css.keyframes({
+  '0%': { transform: [{ translateX: -4 }] },
+  '100%': { transform: [{ translateX: 4 }] },
+});
+/**
+ * Up and down, and side to side, each at its own slow pace, so together a planet
+ * wanders in a soft loop. Each starts partway, so neighbors roll like a wave.
+ */
+const upDrift = [0, 1, 2, 3, 4, 5, 6].map(
+  (i) =>
+    css.create({
+      up: {
+        ...afloat,
+        animationName: upName,
+        animationDuration: `${5.4 + (i % 3) * 0.5}s`,
+        animationDelay: `${-1.5 * i}s`,
+      },
+    }).up,
+);
+const acrossDrift = [0, 1, 2, 3, 4].map(
+  (i) =>
+    css.create({
+      across: {
+        ...afloat,
+        animationName: acrossName,
+        animationDuration: `${7.6 + (i % 2) * 0.9}s`,
+        animationDelay: `${-2.3 * i}s`,
+      },
+    }).across,
+);

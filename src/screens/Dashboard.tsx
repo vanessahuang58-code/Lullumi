@@ -4,13 +4,13 @@ import { Link, Redirect, Stack as Screen } from 'expo-router';
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import night from '@/assets/brand/sky/night.webp';
 import { MyBubble } from '@/account/MyBubble';
 import { accountsReady, getAccount, type Account } from '@/account/session';
 import { getStoriesRead, journey } from '@/crew/storyGalaxy';
 import { pane } from '@/dashboard/pane';
 import { dashboard } from '@/dashboard/places';
 import { PlaceTabs } from '@/dashboard/PlaceTabs';
+import { Sky } from '@/dashboard/Sky';
 import { planets, StoryMap } from '@/dashboard/StoryMap';
 import { checkGoals } from '@/goals/goals';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
@@ -23,7 +23,6 @@ import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { StarIcon } from '@/ui/StarIcon';
 import { useWide } from '@/ui/wide';
-import { Layer } from '@/ui/WorldWindow';
 
 /**
  * Where a family lands once logged in (Vanessa, 12-27): the Lumiverse turning
@@ -36,8 +35,7 @@ export function Dashboard() {
     <SilkProvider theme={themes.dark}>
       <Screen.Screen options={{ title: 'My Lullumi' }} />
       <View style={styles.page}>
-        <Layer source={night} />
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dusk]} />
+        <Sky />
         <Loaded>
           <Family />
         </Loaded>
@@ -157,8 +155,7 @@ function Progress() {
 const words = { fontFamily: playful, color: brand.moonlight } as const;
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: brand.night },
-  dusk: { backgroundColor: brand.spaceVeil },
+  page: { flex: 1, overflow: 'hidden', backgroundColor: brand.night },
   // As tall as the window, so the galaxy gets all the room the rest leaves.
   content: { flexGrow: 1, padding: 12, gap: 12 },
   wideContent: { padding: 20 },
