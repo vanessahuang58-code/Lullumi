@@ -144,7 +144,7 @@ export default {
     'A bare hedge at the edge of the valley in chilly blue light; the child kneeling to tuck brown leaves around a tiny shivering hedgehog.',
     'The child back in the windmill, reaching across the string to lift the copper kettle; behind it a small dusty tin with warm golden light shining out from under the lid; the two sisters working back to back in silver light.',
     'A golden snowflake floating up out of the open tin, three points neat and three points wild and curly, its warm light on the faces of the child and both sisters.',
-    'A soft memory: the two sisters very small, sitting under one blanket and holding hands while their first snowflake glows gold between them, with tiny harmless sparks in the air.',
+    'The two old sisters face to face on either side of the string, looking at each other tenderly with the golden snowflake between them; its light throws their shadows on the round wall as two very little children in wool hats, holding hands; the child sitting on the rug, smiling up at the shadows.',
     'The golden snowflake resting on the child’s open hand, the child smiling with a big idea; Rilla and Odile leaning in from either side of the string to look.',
     'Rilla and Odile holding hands across the string, silver light running from both their fingers and turning to warm gold where it meets; the child beaming.',
     'All three making snow: Odile drawing neat points in the air, Rilla leaping and spinning curly ones, gold threads of light between them, and the child blowing gently on a finished snowflake so that it wakes and dances; teacups jiggling on the shelf.',
