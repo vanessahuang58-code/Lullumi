@@ -51,12 +51,12 @@ const step3: PageTexts = [
   'STAMP! The wish folds into a paper plane. Down it zooms. It circles the stall. Then it loops round…',
   '…and lands on Hennabel! Who touches her honey most of all? She does! Pop! Pop! Pop! Itchy purple spots, all over.',
   'The moose clops down. “Mean wishes find their way home.” “Take it back!” says {name}. “I take it back,” says Hennabel.',
-  '“When I’m buzzy-cross and hot, I hover, hover on the spot,” sings the moose. “Count your stripes, one, two, three.”',
+  '“When I’m buzzy-cross and hot, I hover, hover on the spot,” says the moose. “Count your stripes, one, two, three.”',
   'Hennabel hovers and counts her stripes. One, two, three. Then she asks, “Who is under my table, please?”',
   'Out crawls Rinky, a raccoon cub. “Sorry! I was tasting for the best honey for Mum’s cake. I had no coins.”',
   '“You could have ASKED!” The cross feeling is back. Hennabel hovers. One, two, three. “Would you like to earn a jar?”',
   'Raccoons love washing things. Rinky washes every sticky jar, every sticky shelf and Hennabel’s sticky feet. Scrub, scrub. Shiny!',
-  'CRASH! The moose’s antlers knock the row over! Hennabel sings by herself: “I count my stripes, one, two, three…” “THAT’S ME!”',
+  'CRASH! The moose’s antlers knock the row over! Hennabel says by herself: “I count my stripes, one, two, three…” “THAT’S ME!”',
   'Then everyone eats honey cake for Rinky’s mum. Hennabel leaves one jar crooked, on purpose. A slice for {name}!',
 ];
 
@@ -71,12 +71,12 @@ const step4: PageTexts = [
   'STAMP! The wish folds itself into a paper plane. Down, down it zooms to the market. It circles the honey stall once. Twice. Then it loops round, looking for honey-touchers…',
   '{name} sees it coming. “Hennabel, you touch your honey more than anyone!” Too late. It lands right on Hennabel. Pop! Pop! Pop! Itchy purple spots, all over.',
   'The moose clops down the steps. “A mean wish always finds its way home,” he says gently. “Take it back!” says {name}. “I take it back,” says Hennabel. “Sorry.”',
-  'The spots fade, pop, pop. But the cross feeling buzzes back. The moose sings, “When I’m buzzy-cross and hot, I hover, hover on the spot. I count my stripes, one, two, three…”',
+  'The spots fade, pop, pop. But the cross feeling buzzes back. The moose says, “When I’m buzzy-cross and hot, I hover, hover on the spot. I count my stripes, one, two, three…”',
   '“…and ask before I sting. That’s me!” Hennabel hovers. She counts her stripes. She takes a breath. Then she asks, kindly, “Who is under my table, please?”',
   'Out crawls Rinky, a raccoon cub with honey on his nose. “Sorry! I was tasting for the best honey for Mum’s birthday cake. I had no coins.”',
   '“You could have ASKED!” buzzes Hennabel. Uh-oh. The cross feeling is back. So she hovers on the spot. One, two, three. Then she says, “Would you like to earn a jar?”',
   'Raccoons love washing things. Rinky washes every sticky jar, every sticky shelf and even Hennabel’s sticky feet. Scrub, scrub, scrub. The whole stall shines like the moon.',
-  'CRASH! The moose’s antlers knock the whole row over! Hennabel feels hot. Then she sings all by herself, “I count my stripes, one, two, three…” Everybody shouts, “THAT’S ME!”',
+  'CRASH! The moose’s antlers knock the whole row over! Hennabel feels hot. Then she says all by herself, “I count my stripes, one, two, three…” Everybody shouts, “THAT’S ME!”',
   'Then everyone shares honey cake with Rinky’s mum. Hennabel leaves one jar a little bit crooked, on purpose, just to practise. And a big sticky slice goes to {name}.',
 ];
 
@@ -91,12 +91,12 @@ const step5: PageTexts = [
   'STAMP! The wish folds itself into a paper plane. Down, down, down it zooms to the market. It circles the honey stall once. Twice. Then it loops round, looking for the biggest honey-toucher of all…',
   '{name} sees it coming and gasps. “Hennabel, you touch your honey more than anyone!” Too late. The wish lands right on Hennabel. Pop! Pop! Pop! Itchy purple spots, all over her fuzzy stripes.',
   'The moose clops down the Moonbeam Steps. “A mean wish always finds its way home,” he says gently. “Can Hennabel take it back?” asks {name}. “I take it back,” says Hennabel, scratching. “Sorry.”',
-  'The spots fade away, pop, pop, pop. But the cross feeling buzzes back. So the moose sings a little song: “When I’m buzzy-cross and hot, I hover, hover on the spot. I count my stripes, one, two, three…”',
+  'The spots fade away, pop, pop, pop. But the cross feeling buzzes back. So the moose says a little rhyme: “When I’m buzzy-cross and hot, I hover, hover on the spot. I count my stripes, one, two, three…”',
   '“…and ask before I sting. That’s me!” Hennabel tries it. She hovers. She counts her stripes. One, two, three. She takes a slow breath. Then she asks, kindly, “Who is under my table, please?”',
   'Out crawls Rinky, a raccoon cub with honey on his nose. “Sorry! I was tasting to find the very best honey for Mum’s birthday cake. But I had no coins, and I was shy.”',
   '“You could have ASKED!” buzzes Hennabel. Uh-oh. The cross feeling is back, hot and fizzy. So she hovers on the spot. One, two, three. Then she says, “Would you like to earn a jar?”',
   'Raccoons love washing things. Rinky washes every sticky jar, every sticky shelf and even Hennabel’s sticky feet. Scrub, scrub, scrub. Soon the whole stall shines like the moon, and so does Rinky.',
-  'CRASH! The moose turns round, and his antlers knock the whole row over! Hennabel feels hot. Then she sings all by herself, “I count my stripes, one, two, three…” Everybody shouts, “THAT’S ME!”',
+  'CRASH! The moose turns round, and his antlers knock the whole row over! Hennabel feels hot. Then she says all by herself, “I count my stripes, one, two, three…” Everybody shouts, “THAT’S ME!”',
   'Then everyone shares a honey birthday cake with Rinky’s mum. Hennabel leaves one jar a little bit crooked, on purpose, just to practise. And a big sticky slice goes to {name}. Buzz-yum!',
 ];
 
@@ -111,12 +111,12 @@ const step6: PageTexts = [
   'STAMP! The wish folds itself into a paper plane. Down, down, down it zooms to the market. It circles the honey stall once. Twice. Three times. Then it loops round, looking for the biggest honey-toucher of all…',
   '{name} sees it coming and gasps. “Hennabel, you touch your honey more than anyone!” Too late. The wish lands right on Hennabel’s nose. Pop! Pop! Pop! Itchy purple spots, all over her fuzzy stripes. Scratch, scratch, scratch.',
   'The moose clops down the Moonbeam Steps, very carefully. “A mean wish always finds its way home,” he says gently. “Can Hennabel take it back?” asks {name}. “I take it back,” says Hennabel, scratching. “I’m sorry.”',
-  'The spots fade away, pop, pop, pop. But the cross feeling buzzes back. So the moose sings a little song: “When I’m buzzy-cross and hot, I hover, hover on the spot. I count my stripes, one, two, three…”',
+  'The spots fade away, pop, pop, pop. But the cross feeling buzzes back. So the moose says a little rhyme: “When I’m buzzy-cross and hot, I hover, hover on the spot. I count my stripes, one, two, three…”',
   '“…and ask before I sting. That’s me!” Hennabel tries it. She hovers. She counts her stripes, one, two, three. She takes a slow, deep breath. Then she asks, kindly, “Who is under my table, please? You can come out.”',
   'Out crawls Rinky, a raccoon cub with honey on his nose. “Sorry! I was tasting to find the very best honey for Mum’s birthday cake. But I had no coins, and I was much too shy to ask.”',
   '“You could have ASKED!” buzzes Hennabel. Uh-oh. The cross feeling is back, hot and fizzy. So she hovers on the spot and counts her stripes. One, two, three. Then she says, “Would you like to earn a jar instead?”',
   'Raccoons love washing things. Rinky washes every sticky jar, every sticky shelf, every sticky label and even Hennabel’s sticky feet. Scrub, scrub, scrub. Soon the whole stall shines like the moon, and so does a very proud Rinky.',
-  'CRASH! The moose turns round, and his big antlers knock the whole row over! Jars roll everywhere. Hennabel feels hot. Then she sings all by herself, “I count my stripes, one, two, three…” Everybody shouts, “THAT’S ME!”',
+  'CRASH! The moose turns round, and his big antlers knock the whole row over! Jars roll everywhere. Hennabel feels hot. Then she says all by herself, “I count my stripes, one, two, three…” Everybody shouts, “THAT’S ME!”',
   'Then everyone shares a honey birthday cake with Rinky’s mum. Hennabel leaves one jar a little bit crooked, on purpose, just to practise. Not one spot. And a big sticky slice goes to {name}. Buzz-yum!',
 ];
 

@@ -108,7 +108,7 @@ const step6: PageTexts = [
   'Grizwald turns round to leave, but the yard is too small for him. His tail knocks over the milk cans. Clang, clang! Then the hay tickles his nose. Ah… ah… AH-CHOO! The sneeze blows three pigs into the duck pond. SPLASH!',
   'The hens hide on the roof. The cows squeeze into the water trough, which is much too small. The farmer hides in a wheelbarrow with his boots sticking out. Now, when I say “Lion,” you say “ROAR!” Lion! ROAR! Lion! ROAR!',
   'Mrs. Bigglesby marches out of the kitchen with her hands on her hips. “Bartle Bigglesby! Why on earth would you shut IN a lion you’d run away FROM?” The farmer peeks over the wheelbarrow. “To… measure him?”',
-  'Buzz, buzz! Fizzwick the gnat zooms in, doing tiny push-ups in midair, wearing a tiny red sweatband. “I’m small! I’m quick! I’m the Champ of the farm!” he sings. “And I am NOT scared of you, lion!”',
+  'Buzz, buzz! Fizzwick the gnat zooms in, doing tiny push-ups in midair, wearing a tiny red sweatband. “I’m small! I’m quick! I’m the Champ of the farm!” he says. “And I am NOT scared of you, lion!”',
   'Fizzwick lands right on the very tip of the lion’s enormous nose. Everybody, ready? FREEZE! Nobody move a whisker. Not a feather. Not a curly tail. Not a single toe. Not even you. Shhh…',
   'Tickle, tickle… AH-CHOO! Grizwald swats at his own nose, misses completely, and spins round and round like a furry spinning top. Hay flies everywhere, like a golden hay blizzard! Wiggle, wiggle, dodge the hay!',
   '“Fine. You win, tiny thing,” sighs Grizwald, flopping into the mud with a squelch. “I BEAT THE LION!” yells Fizzwick. He does a victory lap round and round the yard, singing his own theme song, very, very loudly.',
@@ -190,7 +190,7 @@ export default {
         {
           icon: '🎵',
           label: 'A little song',
-          line: '“Spider, spider, please let go!” sings {name}.',
+          line: '“Spider, spider, please let go!” says {name}.',
         },
       ],
     },

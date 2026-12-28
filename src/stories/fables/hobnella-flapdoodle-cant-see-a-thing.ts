@@ -23,7 +23,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Hobnella. She’s a hippo on the moon. She sings, “Morning, my clock! Morning, my rug! Morning, all!”',
+  'This is Hobnella. She’s a hippo on the moon. She says, “Morning, my clock! Morning, my rug! Morning, all!”',
   'But now she can’t see so well. She says “Good morning” to a mop! She thinks it’s the mailman.',
   '{name} sees a sign. “Doctor Fiddlesnatch fixes eyes!” “Come quick!” says Hobnella. “I’ll pay you with honey!”',
   'The doctor is a pack rat, and he hums a tune. He puts drops in her eyes. Plip! He puts lettuce on top. Plop! “Keep your eyes shut!” he says.',

@@ -58,8 +58,8 @@ const step3: PageTexts = [
   'You notice, {name}. Every time, Isadora ends up next to the warm chimney. “Isadora,” you ask, “what do you really want?”',
   'Isadora’s ears droop. “I’m cold,” she whispers. “I have no fur. The chimney is the warmest spot, and you’re always on it.”',
   '“You could just have asked!” laughs Obadiah. “There’s room for two.” He scoots over. Isadora curls up on the warm bricks. Purrr.',
-  'Next morning, a new song: “Cock-a-doodle—” “Jingle-jingle—” “DOO!” The baker hands out warm buns. Everybody dance!',
-  'New words! Jingle, jangle! Clap, clap! Stomp, stomp! No more reasons! Say what you want, and ask!',
+  'Next morning, a new rhyme: “Cock-a-doodle—” “Jingle-jingle—” “DOO!” The baker hands out warm buns. Everybody dance!',
+  'New rhyme! Jingle, jangle! Clap, clap! Stomp, stomp! No more reasons! Say what you want, and ask!',
   'Then Obadiah spots something round and yellow. “Cock-a-doodle— oh. It’s your bun, {name}.” FREEZE! Everybody laugh.',
 ];
 
@@ -79,8 +79,8 @@ const step4: PageTexts = [
   'You notice it, {name}. Every single time, Isadora ends up next to the warm chimney, with her paws on the bricks. So you ask, “Isadora, what do you really want?”',
   'Isadora’s ears droop. “I’m cold,” she whispers. “I have no fur. The chimney is the warmest spot on the whole farm, and you are always sitting on it.”',
   '“You could just have asked!” laughs Obadiah. “It’s a big chimney. There’s room for two.” He scoots over, and Isadora curls up on the warm bricks. Purrr.',
-  'Next morning, there’s a brand-new song. “Cock-a-doodle—” sings Obadiah. “Jingle-jingle—” goes Isadora’s bell. “DOO!” The baker hands out warm buns. Everybody dance!',
-  'New words! Jingle-jangle, swish that tail, no more reasons, no more tale! Clap, clap! Stomp, stomp! Say what you really want, and ASK!',
+  'Next morning, there’s a brand-new rhyme. “Cock-a-doodle—” crows Obadiah. “Jingle-jingle—” goes Isadora’s bell. “DOO!” The baker hands out warm buns. Everybody dance!',
+  'New rhyme! Jingle-jangle, swish that tail, no more reasons, no more tale! Clap, clap! Stomp, stomp! Say what you really want, and ASK!',
   'Then Obadiah spots something round and yellow, and opens his beak wide. “Cock-a-doodle— oh. It’s your bun, {name}.” Everybody FREEZE! And everybody laugh.',
 ];
 
@@ -100,8 +100,8 @@ const step5: PageTexts = [
   'You notice it, {name}. Every single time, Isadora ends up next to the warm chimney, with her paws pressed on the bricks. So you ask her, kindly, “Isadora, what do you really want?”',
   'Isadora’s ears droop. “I’m cold,” she whispers. “I have no fur, and my jumper has a hole. The chimney is the warmest spot on the whole farm, and you are always sitting on it.”',
   '“You could just have asked!” laughs Obadiah. “It’s a big chimney. There’s plenty of room for two.” He scoots over, and Isadora curls up on the warm bricks like a cinnamon roll. Purrr.',
-  'Next morning, there’s a brand-new song. “Cock-a-doodle—” sings Obadiah. “Jingle-jingle—” goes Isadora’s bell. “DOO!” The baker laughs and hands out warm buns. Everybody dance!',
-  'New words, everybody! Jingle-jangle, swish that tail, no more reasons, no more tale! Clap, clap! Stomp, stomp! If you want something, say so. Say what you really want, and ASK!',
+  'Next morning, there’s a brand-new rhyme. “Cock-a-doodle—” crows Obadiah. “Jingle-jingle—” goes Isadora’s bell. “DOO!” The baker laughs and hands out warm buns. Everybody dance!',
+  'New rhyme, everybody! Jingle-jangle, swish that tail, no more reasons, no more tale! Clap, clap! Stomp, stomp! If you want something, say so. Say what you really want, and ASK!',
   'Then Obadiah spots something round and yellow, and opens his beak wide. “Cock-a-doodle— oh. It’s your bun, {name}.” Everybody FREEZE! And then everybody laugh, and laugh, and laugh.',
 ];
 
@@ -121,8 +121,8 @@ const step6: PageTexts = [
   'You notice it, {name}. Every single time, wherever she starts, Isadora ends up next to the warm chimney, with her paws pressed on the bricks. So you ask her, kindly, “Isadora, what do you really want?”',
   'Isadora’s ears droop. “I’m cold,” she whispers. “I have no fur, and my jumper has a hole in the elbow. The chimney is the warmest spot on the whole farm, and you are always sitting on it.”',
   '“You could just have asked!” laughs Obadiah. “It’s a big chimney. There’s plenty of room for two.” He scoots over, and Isadora curls up on the warm bricks like a cinnamon roll, eyes half closed. Purrr.',
-  'Next morning, there’s a brand-new song on the chimney. “Cock-a-doodle—” sings Obadiah. “Jingle-jingle—” goes Isadora’s bell. “DOO!” they finish together. The baker laughs and hands out warm buns. Everybody dance!',
-  'New words, everybody, loud as you can! Jingle-jangle, swish that tail, no more reasons, no more tale! Clap, clap! Stomp, stomp! If you want something, don’t pretend. Say what you really want, and ASK!',
+  'Next morning, there’s a brand-new rhyme on the chimney. “Cock-a-doodle—” crows Obadiah. “Jingle-jingle—” goes Isadora’s bell. “DOO!” they finish together. The baker laughs and hands out warm buns. Everybody dance!',
+  'New rhyme, everybody, loud as you can! Jingle-jangle, swish that tail, no more reasons, no more tale! Clap, clap! Stomp, stomp! If you want something, don’t pretend. Say what you really want, and ASK!',
   'Then Obadiah spots something round and yellow, and opens his beak very wide. “Cock-a-doodle— oh. It’s your bun, {name}.” Everybody FREEZE! And then everybody laugh, and laugh, and laugh, even Isadora.',
 ];
 
@@ -184,7 +184,7 @@ export default {
     },
     {
       afterPage: 14,
-      ask: 'What should {name} add to the new morning song: a big clap, or a big stomp?',
+      ask: 'What should {name} add to the new morning rhyme: a big clap, or a big stomp?',
       options: [
         { icon: '👏', label: 'A big clap', line: '{name} gets ready with a big clap.' },
         { icon: '🦶', label: 'A big stomp', line: '{name} gets ready with a big stomp.' },

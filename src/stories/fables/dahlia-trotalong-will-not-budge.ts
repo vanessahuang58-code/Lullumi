@@ -38,68 +38,68 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   '{name} meets Dahlia Trotalong, a donkey with daisies braided into a long tail. Dahlia only walks when somebody says a rhyme. Clap, clap!',
   'Old Grumbleby Fluster packs everything, just in case: a bathtub, a grandfather clock, forty teapots and a trombone. Clank, clank!',
-  'Every morning Grumbleby says, “Clip-clop, clap-clap, up the hill we go!” Dahlia carries it all. Grumbleby never says thank you.',
+  'Every morning Grumbleby calls, “Clip-clop, clap-clap, up the hill we go!” Dahlia carries it all. Grumbleby never says thank you.',
   'FREEZE! Boom-boom-boom! Drums over the hill! Bossy Agathe Bossington and her goat band are marching to take Nibbleknoll Hill!',
-  '“Run, Dahlia, run!” Grumbleby says it super fast. “Will you run, Dahlia?” And Dahlia answers, “Hee-haw, NO!”',
+  '“Run, Dahlia, run!” Grumbleby shouts it super fast. “Will you run, Dahlia?” And Dahlia answers, “Hee-haw, NO!”',
   'Dahlia sits right down in the grass. PLOP! Forty teapots rattle. The little wren in Grumbleby’s beard hides its eyes.',
   '{name} asks, “Why won’t you run?” Dahlia says, “Will Agathe make me carry two bathtubs? No? Then heavy here is heavy there.”',
-  'Grumbleby looks up at the wobbly pile on Dahlia’s back. It is taller than a tree. “Oh,” he says quietly. “Oh dear.”',
+  'Grumbleby looks up at the wobbly pile on Dahlia’s back. It is taller than a tree. “Oh,” he whispers. “Oh dear.”',
   'Off come the bathtub, the clock and thirty-nine teapots. Grumbleby carries his own trombone. “Thank you, Dahlia. I’m sorry.”',
   'Dahlia stands up and stretches. “Now THAT makes a difference! Hee-haw, YES!” Clip-clop, clap-clap, up the hill they go!',
   'Boom! Agathe’s band arrives, and then her goats sit down too. PLOP! Each goat is carrying a sofa, a piano and a birdbath.',
   '{name} has an idea. “Share the hill, and share the carrying!” Everybody takes one small thing. Stomp, stomp, wiggle!',
-  'Everybody marches and claps, with drums and a trombone. “Thank you, Dahlia!” says {name}. “Hee-haw, YES!” says Dahlia.',
+  'Everybody marches and claps, with drums and a trombone. “Thank you, Dahlia!” calls {name}. “Hee-haw, YES!” brays Dahlia.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   '{name} is helping out on Nibbleknoll Hill, under two pink moons. Meet Dahlia Trotalong, a donkey with daisies braided into a long tail. Dahlia only walks when somebody says a rhyme. Clap, clap!',
   'Her owner, old Grumbleby Fluster, has a beard so bushy that a wren lives in it. Grumbleby packs everything, just in case: a bathtub, a grandfather clock, forty teapots and a trombone.',
-  'Every morning Grumbleby says, “Clip-clop, clap-clap, up the hill we go!” and Dahlia carries the lot. Grumbleby never says thank you. He just adds one more teapot.',
+  'Every morning Grumbleby calls, “Clip-clop, clap-clap, up the hill we go!” and Dahlia carries the lot. Grumbleby never says thank you. He just adds one more teapot.',
   'FREEZE! Everybody freeze! Boom-boom-boom! Drums are coming over the hill. It is Agathe Bossington and her marching goat band, and they want Nibbleknoll Hill all for themselves!',
-  '“Run, Dahlia, run!” Grumbleby says it super fast, clapping wildly. “Will you run, Dahlia, will you run?” And Dahlia says right back, slow and loud, “Hee-haw, NO!”',
+  '“Run, Dahlia, run!” Grumbleby shouts it super fast, clapping wildly. “Will you run, Dahlia, will you run?” And Dahlia brays right back, slow and loud, “Hee-haw, NO!”',
   'Dahlia sits down in the grass with a great big PLOP. Forty teapots rattle like a tea party on a trampoline. The little wren in Grumbleby’s beard covers its eyes.',
-  '{name} asks, “Dahlia, why won’t you run?” Dahlia flicks an ear. “If Agathe takes the hill, will she make me carry two bathtubs?” “Er, no,” says Grumbleby. “Then heavy here is heavy there.”',
-  'Grumbleby looks up at the wobbly pile on Dahlia’s back. It is taller than a tree, with a teapot balanced on top. “Oh,” he says, very quietly. “I never once said thank you.”',
+  '{name} asks, “Dahlia, why won’t you run?” Dahlia flicks an ear. “If Agathe takes the hill, will she make me carry two bathtubs?” “Er, no,” mumbles Grumbleby. “Then heavy here is heavy there.”',
+  'Grumbleby looks up at the wobbly pile on Dahlia’s back. It is taller than a tree, with a teapot balanced on top. “Oh,” he whispers. “I never once said thank you.”',
   'Off come the bathtub, the clock and thirty-nine teapots. Grumbleby keeps just one teapot and carries his own trombone. “Thank you, Dahlia,” he says. “I’m sorry it took drums to notice.”',
   'Dahlia stands up and shakes out her mane. “Well, NOW it makes a difference who I walk with. Hee-haw, YES!” Clip-clop, clap-clap, up the hill they go, fast as anything!',
   'Boom! Agathe’s band reaches the top, and then her goats sit down too. PLOP! Each goat is carrying a sofa, a piano and a birdbath. “Will you march?” “Meh-eh-eh, NO!”',
   '{name} has an idea. “Share the hill, and share the carrying!” Agathe goes pink and says thank you to her goats. Everybody takes one small thing. Stomp, stomp, wiggle!',
-  'Now everybody marches round Nibbleknoll Hill, drums booming and trombone tooting. “Thank you, Dahlia!” says {name}. “Hee-haw, YES!” says Dahlia, and the wren joins in.',
+  'Now everybody marches round Nibbleknoll Hill, drums booming and trombone tooting. “Thank you, Dahlia!” calls {name}. “Hee-haw, YES!” brays Dahlia, and the wren joins in.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   '{name} is helping out on Nibbleknoll Hill, under two pink moons. Meet Dahlia Trotalong, a donkey with daisies braided into a long swishy tail. Dahlia has one rule: no rhyme, no clop. Everybody clap!',
   'Her owner, old Grumbleby Fluster, has a beard so bushy that a wren lives in it. Grumbleby packs everything, just in case: a bathtub, a grandfather clock, forty teapots and a trombone he cannot play.',
-  'Every morning Grumbleby says, “Clip-clop, clap-clap, up the hill we go!” and Dahlia carries the whole lot. Grumbleby never says thank you. He just says, “Faster!” and adds one more teapot.',
+  'Every morning Grumbleby calls, “Clip-clop, clap-clap, up the hill we go!” and Dahlia carries the whole lot. Grumbleby never says thank you. He just shouts, “Faster!” and adds one more teapot.',
   'FREEZE! Everybody freeze! Boom-boom-boom! Drums are rumbling over the hill. It is Agathe Bossington and her marching goat band, and they want Nibbleknoll Hill all for themselves!',
-  '“Run, Dahlia, run!” Grumbleby says it super fast, clapping so wildly his beard flaps. “Will you run, Dahlia, will you run?” And Dahlia says right back, slow and loud, “Hee-haw, NO!”',
+  '“Run, Dahlia, run!” Grumbleby shouts it super fast, clapping so wildly his beard flaps. “Will you run, Dahlia, will you run?” And Dahlia brays right back, slow and loud, “Hee-haw, NO!”',
   'Dahlia sits down in the grass with a great big PLOP. Forty teapots rattle like a tea party on a trampoline. The little wren in Grumbleby’s beard peeks out, then covers its eyes.',
-  '{name} asks, “Dahlia, why won’t you run?” Dahlia flicks an ear. “If Agathe takes the hill, will she make me carry two bathtubs?” “Er, no,” says Grumbleby. “Then heavy here is heavy there. Why hurry?”',
-  'Grumbleby looks up at the wobbly pile on Dahlia’s back. It is taller than a tree, with a teapot balanced on the very top. “Oh,” he says, very quietly. “In all these years, I never once said thank you.”',
+  '{name} asks, “Dahlia, why won’t you run?” Dahlia flicks an ear. “If Agathe takes the hill, will she make me carry two bathtubs?” “Er, no,” mumbles Grumbleby. “Then heavy here is heavy there. Why hurry?”',
+  'Grumbleby looks up at the wobbly pile on Dahlia’s back. It is taller than a tree, with a teapot balanced on the very top. “Oh,” he whispers. “In all these years, I never once said thank you.”',
   'Off come the bathtub, the grandfather clock and thirty-nine teapots. Grumbleby keeps just one teapot and carries his own trombone. “Thank you, Dahlia,” he says. “I’m sorry it took a drum band to notice.”',
   'Dahlia stands up and shakes out her mane. “Well, NOW it makes a difference who I walk with. Hee-haw, YES!” Clip-clop, clap-clap, up the hill they go, faster than Grumbleby has ever seen.',
   'Boom! Agathe’s band reaches the top, and then her goats sit down too. PLOP! Each goat is carrying a sofa, a piano and a birdbath. “Will you march, goats?” “Meh-eh-eh, NO!”',
   '{name} has an idea. “Share the hill, and share the carrying!” Agathe goes pink to her ears and says thank you to her goats, all eleven of them. Everybody takes one small thing. Stomp, stomp, wiggle!',
-  'Now everybody marches round Nibbleknoll Hill, drums booming and trombone tooting badly. “Thank you, Dahlia!” says {name}. “Hee-haw, YES!” says Dahlia, and the wren in the beard joins in.',
+  'Now everybody marches round Nibbleknoll Hill, drums booming and trombone tooting badly. “Thank you, Dahlia!” calls {name}. “Hee-haw, YES!” brays Dahlia, and the wren in the beard joins in.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   '{name} is helping out on Nibbleknoll Hill, under two pink moons. Meet Dahlia Trotalong, a donkey with daisies braided into a long swishy tail. Dahlia has one rule, and it never changes: no rhyme, no clop. Everybody clap!',
   'Her owner, old Grumbleby Fluster, has a beard so bushy that a wren lives in it. Grumbleby packs everything, just in case: a bathtub, a grandfather clock, forty teapots and a shiny trombone that he cannot actually play.',
-  'Every morning Grumbleby says, “Clip-clop, clap-clap, up the hill we go!” and Dahlia carries the whole lot, huffing. Grumbleby never says thank you. He just says, “Faster, Dahlia!” and adds one more teapot, just in case.',
+  'Every morning Grumbleby calls, “Clip-clop, clap-clap, up the hill we go!” and Dahlia carries the whole lot, huffing. Grumbleby never says thank you. He just shouts, “Faster, Dahlia!” and adds one more teapot, just in case.',
   'FREEZE! Everybody freeze! Boom-boom-boom! Drums are rumbling over the hill. It is Agathe Bossington and her marching goat band, tooting and thumping, and they want Nibbleknoll Hill all for themselves!',
-  '“Run, Dahlia, run!” Grumbleby says it super fast, clapping so wildly that his beard flaps and the wren holds on tight. “Will you run, Dahlia, will you run?” And Dahlia says right back, slow and loud, “Hee-haw, NO!”',
+  '“Run, Dahlia, run!” Grumbleby shouts it super fast, clapping so wildly that his beard flaps and the wren holds on tight. “Will you run, Dahlia, will you run?” And Dahlia brays right back, slow and loud, “Hee-haw, NO!”',
   'Dahlia sits down in the grass with a great big PLOP. Forty teapots rattle like a tea party on a trampoline. The grandfather clock bongs twice, all by itself. The wren in Grumbleby’s beard peeks out, then covers its eyes.',
-  '{name} asks, “Dahlia, why won’t you run?” Dahlia flicks an ear. “If Agathe takes the hill, will she make me carry two bathtubs?” “Er, no, just the one,” says Grumbleby. “Then heavy here is heavy there. Why should I hurry?”',
-  'Grumbleby looks up, and up, at the wobbly pile on Dahlia’s back. It is taller than a tree, with a teapot balanced on the very top like a cherry. “Oh,” he says, very quietly. “In all these years, I never once said thank you.”',
+  '{name} asks, “Dahlia, why won’t you run?” Dahlia flicks an ear. “If Agathe takes the hill, will she make me carry two bathtubs?” “Er, no, just the one,” mumbles Grumbleby. “Then heavy here is heavy there. Why should I hurry?”',
+  'Grumbleby looks up, and up, at the wobbly pile on Dahlia’s back. It is taller than a tree, with a teapot balanced on the very top like a cherry. “Oh,” he whispers. “In all these years, I never once said thank you.”',
   'Off come the bathtub, the grandfather clock and thirty-nine teapots. Grumbleby keeps just one teapot and carries his own trombone for the very first time. “Thank you, Dahlia,” he says. “I’m sorry it took a whole drum band to notice.”',
   'Dahlia stands up and shakes out her daisy-braided mane. “Well, NOW it makes a difference who I walk with. Hee-haw, YES!” Clip-clop, clap-clap, up the hill they go, faster than Grumbleby has ever seen a donkey go.',
   'Boom! Agathe’s band reaches the top, and then, one by one, her goats sit down too. PLOP! PLOP! Each goat is carrying a sofa, a piano and a stone birdbath. “Will you march, goats?” calls Agathe. “Meh-eh-eh, NO!”',
   '{name} has an idea. “Share the hill, and share the carrying!” Agathe goes pink right up to her ears and says thank you to her goats, all eleven of them, by name. Then everybody takes just one small thing. Stomp, stomp, wiggle!',
-  'Now everybody marches round and round Nibbleknoll Hill, drums booming and trombone tooting terribly. “Thank you, Dahlia!” says {name}. “Hee-haw, YES!” says Dahlia, and the little wren in the beard sings loudest of all.',
+  'Now everybody marches round and round Nibbleknoll Hill, drums booming and trombone tooting terribly. “Thank you, Dahlia!” calls {name}. “Hee-haw, YES!” brays Dahlia, and the little wren in the beard cheers loudest of all.',
 ];
 
 export default {
@@ -145,7 +145,7 @@ export default {
         {
           icon: '🎵',
           label: 'Ask in a rhyme',
-          line: '{name} says it, bouncy and loud: “Dahlia, Dahlia, why, oh why?”',
+          line: '{name} calls it out, bouncy and loud: “Dahlia, Dahlia, why, oh why?”',
         },
         {
           icon: '🙏',

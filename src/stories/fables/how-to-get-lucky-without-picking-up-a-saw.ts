@@ -8,7 +8,7 @@ const step1: PageTexts = [
   '“Please, luck!” Quack!',
   'Measure the duck.',
   'Presents! One button.',
-  'La-la-LAAA! Drip.',
+  'Sing loudly! Drip.',
   '{name} sees letters.',
   'Stomp, stomp! CRASH!',
   'Coins! A note!',

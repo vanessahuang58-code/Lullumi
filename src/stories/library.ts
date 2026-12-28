@@ -5380,7 +5380,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'A grand eagle in a hat three sizes too big hums over anyone smaller than his hat, so a beetle with a wobbly antenna has a song for that. {name} helps her roll it out, past a very ticklish bull and all the way up to a cloud.',
+      'A grand eagle in a hat three sizes too big hums over anyone smaller than his hat, so a beetle with a wobbly antenna has a rhyme for that. {name} helps her roll it out, past a very ticklish bull and all the way up to a cloud.',
     pages: 17,
     load: () => import('./fables/admiral-gustwhistle-cannot-hear-small-things'),
   },
@@ -5490,7 +5490,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesCareful',
     blurb:
-      'Barnstorm Fetlock, a donkey who sings “Oh woe!” about everything, discovers that a fall in Fizzleford Brook melts his salty, sugary, sherbety load away. So he keeps falling in. On purpose. Until {name} and Granny Chalkhorn try a little bucket test.',
+      'Barnstorm Fetlock, a donkey who wails “Oh woe!” about everything, discovers that a fall in Fizzleford Brook melts his salty, sugary, sherbety load away. So he keeps falling in. On purpose. Until {name} and Granny Chalkhorn try a little bucket test.',
     pages: 16,
     load: () => import('./fables/barnstorm-fetlock-falls-in-the-brook-on-purpose'),
   },
@@ -5540,7 +5540,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTogether',
     blurb:
-      'A sunburnt lion and a lifeguard bear both want the last deckchair on a beach with two suns, so they tug, and tug, and SNAP. Guess who strolls up with a flask of tea? {name} helps them finally finish their grabby-paws song.',
+      'A sunburnt lion and a lifeguard bear both want the last deckchair on a beach with two suns, so they tug, and tug, and SNAP. Guess who strolls up with a flask of tea? {name} helps them finally finish their grabby-paws rhyme.',
     pages: 14,
     load: () => import('./fables/bellamy-roarwell-and-the-very-last-deckchair'),
   },
@@ -6060,7 +6060,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesKindness',
     blurb:
-      'Dorian Sortington labels everything, so a lamb raised by a goat is clearly in the WRONG PILE. Mallow eats the label, sings a little song for mixed-up feelings, and {name} asks Dorian the one question that unsorts everything.',
+      'Dorian Sortington labels everything, so a lamb raised by a goat is clearly in the WRONG PILE. Mallow eats the label, says a little rhyme for mixed-up feelings, and {name} asks Dorian the one question that unsorts everything.',
     pages: 14,
     load: () => import('./fables/dorian-sortington-puts-everyone-in-the-right-pile'),
   },
@@ -6220,7 +6220,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesClever',
     blurb:
-      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} sing it back out!',
+      'Farmer Tumbleby sings about everything, even the frozen stripy “stick” she finds in the snow. She sings it warm. Then it plays Freeze, sneakily, and takes the whole kitchen. Stamp, clap, and help {name} wiggle it back out!',
     pages: 18,
     load: () => import('./fables/farmer-tumbleby-sings-a-snake-warm'),
   },
@@ -6590,7 +6590,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTruth',
     blurb:
-      'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing sing-along with a duck on holiday.',
+      'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing say-along with a duck on holiday.',
     pages: 15,
     load: () => import('./fables/great-aunt-wavely-did-not-do-it'),
   },
@@ -6700,7 +6700,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Hedda the country mouse sings a song for every job. Quintley the town mouse is always in a hurry and says her peas are plain. So off they go to a grand hotel feast, where the cream puffs are perfect, but a giant floor-polishing machine keeps whirring in and everybody has to FREEZE. Then {name} asks Quintley one very good question.',
+      'Hedda the country mouse has a rhyme for every job. Quintley the town mouse is always in a hurry and says her peas are plain. So off they go to a grand hotel feast, where the cream puffs are perfect, but a giant floor-polishing machine keeps whirring in and everybody has to FREEZE. Then {name} asks Quintley one very good question.',
     pages: 16,
     load: () => import('./fables/hedda-barleycorn-goes-to-town'),
   },
@@ -7190,7 +7190,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTruth',
     blurb:
-      'Clap, stomp and shout “NO, it’s not!” as a giant catfish offers Cosimo the beaver a gold axe, then a silver one. His pal Hogarth, who sticks MINE on everything, has a much less honest plan. {name} leads the song and spots the clue that sends a basket of plums home.',
+      'Clap, stomp and shout “NO, it’s not!” as a giant catfish offers Cosimo the beaver a gold axe, then a silver one. His pal Hogarth, who sticks MINE on everything, has a much less honest plan. {name} leads the rhyme and spots the clue that sends a basket of plums home.',
     pages: 17,
     load: () => import('./fables/is-this-your-axe-cosimo-chipperfield'),
   },
@@ -8090,7 +8090,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesEnough',
     blurb:
-      'Philomel the song thrush can never stop at one berry, and grumpy Mister Gripe has painted the twigs with something sticky. Clap, stomp, freeze and wiggle your toes as {name} and the Hedgerow Band sing her free.',
+      'Philomel the song thrush can never stop at one berry, and grumpy Mister Gripe has painted the twigs with something sticky. Clap, stomp, freeze and wiggle your toes as {name} and the Hedgerow Band help her get free.',
     pages: 17,
     load: () => import('./fables/philomel-speckletop-wants-one-more-berry'),
   },
@@ -8210,7 +8210,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesTogether',
     blurb:
-      'Primula Hopscotch has handed out a hundred daisy badges, so when four huge, slobbery puppies come galumphing, help should be easy. The horse has her braids, the bull has his nap, the goat has her knees… Sing the thump-thump song with {name}, and meet the grumpy neighbour who never got a badge.',
+      'Primula Hopscotch has handed out a hundred daisy badges, so when four huge, slobbery puppies come galumphing, help should be easy. The horse has her braids, the bull has his nap, the goat has her knees… Say the thump-thump rhyme with {name}, and meet the grumpy neighbour who never got a badge.',
     pages: 14,
     load: () => import('./fables/primula-hopscotch-has-a-hundred-best-friends'),
   },
@@ -9120,7 +9120,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'Wendeline the hare makes a brave speech about turns in the shade, and the lions just yawn: “Words have no claws, bunnies.” With a little song, some very scared frogs and {name} beside her, Wendeline finds out what her long ears can do.',
+      'Wendeline the hare makes a brave speech about turns in the shade, and the lions just yawn: “Words have no claws, bunnies.” With a little rhyme, some very scared frogs and {name} beside her, Wendeline finds out what her long ears can do.',
     pages: 16,
     load: () => import('./fables/wendeline-twitchwhisker-has-no-claws'),
   },
@@ -9360,7 +9360,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fablesYourself',
     blurb:
-      'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, sing along with {name}!',
+      'An eagle lifts a giant pumpkin, so Ziggy the very cool jackdaw decides to lift something too. A turnip (no). A cabbage (SPLASH). A fluffy cloud that turns out to be a ticklish ram. No flap, no fuss, say it with {name}!',
     pages: 14,
     load: () => import('./fables/ziggy-slatewing-stays-cool-mostly'),
   },

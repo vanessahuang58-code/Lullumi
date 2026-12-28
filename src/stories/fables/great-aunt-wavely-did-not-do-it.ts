@@ -21,7 +21,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is on a mountain. Three rivers start up here. They run down, down, down. “Wiggle, wiggle, down we go!” they sing.',
+  '{name} is on a mountain. Three rivers start up here. They run down, down, down. “Wiggle, wiggle, down we go!” they say.',
   'Clap for Trixie! She’s a tiny river. Stomp for Bonnie! She has lots of bubbles. Wave for Big Rumbler! He’s the biggest.',
   'The rivers pick things up as they go. They pick up sand. They pick up bits of rock. They pick up a boot!',
   'At the bottom is the sea. They call her Great-Aunt Wavely. They take a taste. “Bleh! It’s so salty!”',
@@ -40,7 +40,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'On snowy Mount Frostytop, three river cousins bubble out of the ground. “Wiggle, wiggle, down we go! Sing it, {name}!”',
+  'On snowy Mount Frostytop, three river cousins bubble out of the ground. “Wiggle, wiggle, down we go! Say it, {name}!”',
   'Clap for Trixie Trickle, who says things twice! Stomp for Bonnie Bubblewell! Wave for Big Rumbler, who collects everything!',
   'Down they go, wiggle, wiggle. Big Rumbler picks up pebbles, sand, rock crumbs, one boot and a duck on holiday.',
   'At the bottom is the sea, Great-Aunt Wavely Brinebottom. The rivers taste her. “BLEH! Salty salty!” Who made us salty? “THE SEA!”',
@@ -97,7 +97,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'On snowy Mount Frostytop, under a pale ringed planet, three river cousins bubble out of the ground and start to sing at the very top of their voices. Sing along, {name}! “Wiggle, wiggle, down we go! Splish, splash, to the sea-o!”',
+  'On snowy Mount Frostytop, under a pale ringed planet, three river cousins bubble out of the ground and start to shout at the very tops of their voices. Join in, {name}! “Wiggle, wiggle, down we go! Splish, splash, to the sea-o!”',
   'Clap for Trixie Trickle, small and speedy, who says everything twice! Stomp for Bonnie Bubblewell, who tumbles over waterfalls and hiccups bubbles! Wave for Big Rumbler, slow and wide and mighty, who collects absolutely everything he passes!',
   'Down they go, wiggle, wiggle, past the pine trees, the sheep and the tiny stone bridge. Big Rumbler picks up pebbles, sand, rock crumbs, one boot and a duck on holiday. “Mine,” he rumbles happily. “All mine. Lovely.”',
   'At the bottom is the sea, Great-Aunt Wavely Brinebottom, in a seaweed shawl with a starfish brooch. The rivers take a sip. “BLEH! Salty salty!” Now call it out, nice and loud: Who made us salty? “THE SEA!”',
@@ -123,7 +123,7 @@ export default {
   touches: ['dance-break', 'ask-why', 'grumpy-heart'],
   source: { tale: 'The Rivers and the Sea', origin: 'Aesop’s Fables (Townsend no. 112)' },
   blurb:
-    'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing sing-along with a duck on holiday.',
+    'Three river cousins wiggle all the way down Mount Frostytop just to tell the sea she is far too salty. Then {name} dries a bucket of river water in the sun and finds out who really brought the salt. A clapping, stomping, freezing say-along with a duck on holiday.',
   lesson: 'Before you blame someone else, check whether you helped make the trouble.',
   artStyle:
     'Bold, bouncy risograph-style prints in turquoise, coral pink, sunflower yellow and deep navy, with grainy overlapping inks, big swooping wave lines and musical notes drifting across every page, plus little action icons in the corners (clapping hands, stomping feet, a FREEZE snowflake). The world runs from snowy Mount Frostytop under a pale ringed planet, down past pine trees, sheep and a tiny stone bridge, to a wide sandy bay. The rivers are long ribbons of water with friendly faces at their front ends: Trixie Trickle is a thin, fast, bright-turquoise stream with two curly splash bunches; Bonnie Bubblewell is a round, tumbling, coral-tinted river with a stream of hiccup bubbles; Big Rumbler is a wide, slow, navy river with heavy sleepy eyelids, carrying a growing pile of pebbles, rock crumbs, a brown boot and a white duck in a straw sun visor. Great-Aunt Wavely Brinebottom is the whole sea with a huge, frowning, foamy face, a green seaweed shawl, a pink starfish brooch and a welcome mat of shells on her beach. A beaver with a small suitcase and a grumpy frog appear when the rivers freeze. Cheerful, musical and full of movement.',
