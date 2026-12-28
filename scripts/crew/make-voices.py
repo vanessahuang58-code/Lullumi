@@ -31,9 +31,9 @@ def silence(seconds):
     return np.zeros(int(RATE * seconds))
 
 
-def hiss(n, width=9, seed=1):
+def hiss(n, width=9):
     """Soft air. A wider window makes it duller."""
-    noise = np.random.default_rng(seed).standard_normal(n)
+    noise = np.random.default_rng(1).standard_normal(n)
     return np.convolve(noise, np.hanning(width) / width**0.5, 'same')
 
 
