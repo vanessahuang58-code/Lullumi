@@ -1,5 +1,4 @@
 {
-"And the moon came too.": ["1acda73811eb"],
 "A big shiny food truck with gold paint and flashing lights roars past, much too fast.": ["625d2b56b292d8a4fe12cab590c8364f"],
 "A crumpled old letter for {name}, covered in curly-wurly loops, three whole nights late, as late as can be!": ["e123927cdc732298887d1e099506872b", 0.02, "{name}", 0.23, "bf1364c50397a2917c1ae2bb3fc38615"],
 "A fat raindrop with a tiny smiling face knocks on the window from the outside.": ["36d2d3e0d243c790872caa37f0f2b76c"],
@@ -41,7 +40,6 @@
 "It's a baby dragon, hugging the Moon Crystal!": ["31e842a51c75"],
 "It’s a giant sea turtle!": ["bce74463a75f93276d2abb63d559b944"],
 "I’m Beep!”": ["d11b9009e063"],
-"Tired paws, a dusty tail,": ["303f1a21b518"],
 "Jackpot!": ["2664068d1d145ef5f5920ee469194237"],
 "Look behind you!": ["6c6ada4b260b75b57c6e903b64df68a7"],
 "Meanwhile, more and more hungry people are coming in and sitting down in long, long rows on the floor: families, farmers, students and travelers.": ["b6ddca9d4326ea6eee46146f34f773bf"],
@@ -80,6 +78,7 @@
 "Then everybody helps to build a big, round door at the bottom of the tower, with a jingly bell, a little round window and a welcome mat that says COME IN, in Rapunzel’s best curly writing.": ["974915b41ea6aa1863dee1c1b33a1b9e"],
 "Then, much smaller: (Probably.) Dad says, “See?": ["05c659173cbc26d00aee7a8c74434f05"],
 "There were eleven of them.": ["d7b9b4cc676cd4d4ef442b90e539f03f"],
+"Tired paws, a dusty tail,": ["303f1a21b518"],
 "Tomo is brave and quick and good at climbing.": ["ea497378fc3f2ab90e4b3d1190ebd5a4"],
 "Uncle Hassan drums to wake everyone early.": ["9cac6493d51dde416cd9b35c8572d22e"],
 "Up in the clouds is a library.": ["004216bf69a78cb3acfe893b88227e33"],

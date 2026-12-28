@@ -1,5 +1,4 @@
 {
-"There": ["869637ef0d5b"],
 "A bike.": ["1fb4cf86fab9732f0008aac037d446ef"],
 "A little round door opens.": ["73e1dd7f9980f3d18a0d362778c946f4"],
 "A snowman yawns.": ["aead1d5a42bdf377ce5d0c5bfbd0d773"],
@@ -68,6 +67,7 @@
 "The trap falls.": ["94378742cebbcd48e308465274a76fc2"],
 "Then he closes his eyes tight and pretends that only {name} is listening, nobody else in the world.": ["c84a54e48f96cf8d4c5398cb3e11ef0e", 0.02, "{name}", 0.02, "70f561f8c3a4b31302dd11363a574b1b"],
 "Then the tea goes cold, and {name} remembers the toasty crumpets.": ["beb2400bc61c3c67124445c9ff32ffab", 0.02, "{name}", 0.02, "ed954abe1bdf60a0fe1edc1d8b38a461"],
+"There": ["869637ef0d5b"],
 "They crack open the bamboo tubes, and out comes soft, sweet, sticky rice, enough for everyone and more.": ["b443cde7669724514c14a9365ba5adc3"],
 "They make a chimney from a big box.": ["81695a46a10fa5fa4f08fc25331e2b86"],
 "They scrape a bit off everything.": ["5df71a7c48dd2360f6520cb322adb329"],

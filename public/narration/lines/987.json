@@ -136,6 +136,7 @@
 "“Oh, this feels nice.”": ["df9d113070d8f9cecb17ebd7416c8941"],
 "“Ready.”": ["079cc2fdfca4b009cbba432e63c8919b"],
 "“Sorry about that,” he whispers to the sparrow, gently untangling its tail.": ["20f5f568a8097adf9dfc7d499491cd3e"],
+"“The moon is so far away that it can see all of us,” says {name}.": ["7e3688a33ab0", 0.02, "{name}."],
 "“We know how to get sleepy,” says {name}.": ["1deadd60616892ed4c4c26287e79ab09", 0.02, "{name}."],
 "“You keep our whole street tidy.": ["cdde4208d42d34bccfa1b63121dd3b54"],
 "": []

@@ -109,6 +109,7 @@
 "seed-burier": ["4cadedc93bd17a2d1d04de6ff4609b3c"],
 "skin": ["590f6cc29a4865b779fc4fcc8f909619"],
 "squirted": ["0f9293a5dd09569fb44b6fea89b02120"],
+"that it can see": ["663a2d5e0e18"],
 "{name} and Fuzzwick wear socks that don’t match at all, on purpose: one with stars, one with stripes.": ["{name}", 0.02, "50ff740f675835f71de250ce2e324a9f"],
 "{name} and Lucky follow the sparkly trail through the bustling market, past piles of oranges, red envelopes, paper lanterns and steaming buns.": ["{name}", 0.02, "96cfeb596a02"],
 "{name} finds a tiny grey moth.": ["{name}", 0.02, "0b355cd6595ba74bf6ccbcab064725dd"],

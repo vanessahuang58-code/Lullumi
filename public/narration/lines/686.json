@@ -1,7 +1,4 @@
 {
-"And the moon had run too.": ["e6664454e245"],
-"Drops of water that fall from the clouds.": ["ddabbea125d9"],
-"Home": ["1aaa46a8819e"],
 "A bee dances to show where flowers are!": ["988ecf3711acaf8fb87b868dce173c43"],
 "A sock.": ["1c010bdef6df7bbfcda525dcf98ad5c8"],
 "A spring bubbles up and fills a brand-new pond.": ["f71e409dded61292981a6882304819f5"],
@@ -30,6 +27,7 @@
 "Her name is Wren, and she’s nervous too.": ["9bc20daf6356e716134b7e22fa6596d1"],
 "Here is a real fact: good oats and sweet hay make a horse’s coat shine from the inside out, better than any glitter.": ["cd87b4dbecd18b47ba1003f2554251ce"],
 "His polishy flippers smudge the big lamp.": ["ec1f32e5582357e6fc962e2f30d1d663"],
+"Home": ["1aaa46a8819e"],
 "How should Tiny carry the Great Lantern up, {name}: gently in his mouth, or balanced on his nose?": ["a65435bcc6f6fd81c3f71a7076adc0d5", 0.15, "{name}", 0.02, "978719af359c0e77733c5c5c1e4543a9"],
 "Hum, hum, {name}.": ["624c49fb579f59f8993f286835687db4", 0.15, "{name}."],
 "I have not.”": ["e213f826291158d65849594c4dbe7d2b"],

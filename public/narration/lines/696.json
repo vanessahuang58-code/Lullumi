@@ -83,8 +83,6 @@
 "The giraffe freezes in a loopy knot!": ["c41dcfc6a1bbe1fdd9ec8b5a2744764f"],
 "The grey cloud gets darker.": ["f3d821188c62cd4f7ccabf3a88f06f90"],
 "The left or right part of something.": ["6fc66d0b0b48"],
-"curls": ["5a2eb52e3bfa"],
-"slow": ["423625ee30ef"],
 "The police officer, the baker and the bus driver all carry umbrellas!": ["9302fdf176f68bdf462b2fba8e5172a6"],
 "The town is so silly!": ["0b4186128efc2a634a96ed66a22a4196"],
 "Then {name} spots something on the windowsill: a faint trail of golden dust, twinkling softly, leading up into the sky.": ["cb6a88008aa2fde6a592dbebd25592b2", 0.02, "{name}", 0.02, "fe747d3c2a52d9aa9918af84e932d8f2"],

@@ -132,7 +132,6 @@
 "untangle": ["fb76e51219c8fbc12c07ceda52bbd47e"],
 "velvetstep": ["5625c3f46c94eb9b829bede53f76f9a5"],
 "yellow": ["cd613f46c8d6"],
-"“It’s a friend, watching over.”": ["a5a325d0dd69"],
 "{name} climbed up to the treehouse.": ["{name}", 0.02, "ee62b523da3068508e126f9be2dcf2d3"],
 "{name} drops a kindness pebble in the pond.": ["{name}", 0.07, "55f86161dd70ff62df7ad74a7d234d94"],
 "{name} leans over the side of a boat called Lupita and peeks below.": ["{name}", 0.02, "4979648f30a14d26ad18746e9b553696"],
