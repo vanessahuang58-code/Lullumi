@@ -5046,6 +5046,56 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'lunas-tooth-is-not-wobbly',
+    title: 'Luna’s Tooth Is Not Wobbly',
+    mood: 'bedtime',
+    genre: 'feelings',
+    blurb:
+      'Luna the wolf pup won’t touch her corn, won’t laugh, and won’t take her paw off her mouth. {name} finds out that she isn’t afraid it will hurt. She just doesn’t want to say goodbye to her first little tooth.',
+    pages: 16,
+    load: () => import('./starter/lunas-tooth-is-not-wobbly'),
+  },
+  {
+    id: 'merlin-is-not-lost',
+    title: 'Merlin Is Not Lost',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Merlin the eagle knows all the ways to Blueberry Hill. So why do he and {name} keep passing the same duck? {name} teaches the wisest bird in the woods the three hardest words he has ever had to say.',
+    pages: 16,
+    load: () => import('./starter/merlin-is-not-lost'),
+  },
+  {
+    id: 'nova-does-not-fall',
+    title: 'Nova Does Not Fall',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Nova the cat always lands on her feet, so every time she tumbles on the ice, she says it was a trick. {name} is the only one who sees that she isn’t having any fun, and teaches her the best trick of all: getting up.',
+    pages: 16,
+    load: () => import('./starter/nova-does-not-fall'),
+  },
+  {
+    id: 'rascal-never-loses',
+    title: 'Rascal Never Loses',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Rascal the raccoon has built a board game out of buttons and junk, and he never loses, because each time he’s behind he makes up a new rule. {name} stays beside him and teaches him how to lose: puff, shake, again.',
+    pages: 16,
+    load: () => import('./starter/rascal-never-loses'),
+  },
+  {
+    id: 'stretch-is-not-a-tree',
+    title: 'Stretch Is Not a Tree',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'It’s Picture Day, and there is a new tree by the school gate. It has ears, and it’s wearing a bow tie. {name} finds out why Stretch the giraffe would rather be a tree, and has an idea that gets his whole face into the picture.',
+    pages: 16,
+    load: () => import('./starter/stretch-is-not-a-tree'),
+  },
+  {
     id: 'how-lumis-tail-learned-to-glow',
     title: 'How Lumi’s Tail Learned to Glow',
     mood: 'bedtime',

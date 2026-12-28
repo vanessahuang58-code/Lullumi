@@ -343,6 +343,7 @@ import coverLullabyGarden from '@/assets/covers/lullaby-garden.webp';
 import coverLulusSecretBlinks from '@/assets/covers/lulus-secret-blinks.webp';
 import coverLunaAndTheMissingEcho from '@/assets/covers/luna-and-the-missing-echo.webp';
 import coverLunasStarRescueSquad from '@/assets/covers/lunas-star-rescue-squad.webp';
+import coverLunasToothIsNotWobbly from '@/assets/covers/lunas-tooth-is-not-wobbly.webp';
 import coverLunchboxDetectives from '@/assets/covers/lunchbox-detectives.webp';
 import coverLupinCrankworthCannotSleepInABorrowedNightgown from '@/assets/covers/lupin-crankworth-cannot-sleep-in-a-borrowed-nightgown.webp';
 import coverMabbottMoonbrushIsTooLoud from '@/assets/covers/mabbott-moonbrush-is-too-loud.webp';
@@ -360,6 +361,7 @@ import coverMavisTinpocketWearsEverybodysFeathers from '@/assets/covers/mavis-ti
 import coverMayorGloomwaterComplainsAboutTheSun from '@/assets/covers/mayor-gloomwater-complains-about-the-sun.webp';
 import coverMayorThimblebyHasAVeryGoodPlan from '@/assets/covers/mayor-thimbleby-has-a-very-good-plan.webp';
 import coverMeatballWhoSailedThroughVenice from '@/assets/covers/meatball-who-sailed-through-venice.webp';
+import coverMerlinIsNotLost from '@/assets/covers/merlin-is-not-lost.webp';
 import coverMermaidBathroom from '@/assets/covers/mermaid-bathroom.webp';
 import coverMildredGrudgewingHasAList from '@/assets/covers/mildred-grudgewing-has-a-list.webp';
 import coverMillicentClatterclawMovesToTheMeadow from '@/assets/covers/millicent-clatterclaw-moves-to-the-meadow.webp';
@@ -408,6 +410,7 @@ import coverNonnaOttaviaBelievesNeitherOfYou from '@/assets/covers/nonna-ottavia
 import coverNoriAndTheStaringFish from '@/assets/covers/nori-and-the-staring-fish.webp';
 import coverNotMyLoadSaidWellesleyHitchcombe from '@/assets/covers/not-my-load-said-wellesley-hitchcombe.webp';
 import coverNothingToDoMachine from '@/assets/covers/nothing-to-do-machine.webp';
+import coverNovaDoesNotFall from '@/assets/covers/nova-does-not-fall.webp';
 import coverNumberNineFeltTooBig from '@/assets/covers/number-nine-felt-too-big.webp';
 import coverObadiahCrowbellowAndTheCatWithReasons from '@/assets/covers/obadiah-crowbellow-and-the-cat-with-reasons.webp';
 import coverOctavianTwelvepointHatesHisKnees from '@/assets/covers/octavian-twelvepoint-hates-his-knees.webp';
@@ -493,6 +496,7 @@ import coverRainbowReefRescueCrew from '@/assets/covers/rainbow-reef-rescue-crew
 import coverRainbowWhoLostHerColors from '@/assets/covers/rainbow-who-lost-her-colors.webp';
 import coverRainyDayPuddleParade from '@/assets/covers/rainy-day-puddle-parade.webp';
 import coverRainyDayRestaurant from '@/assets/covers/rainy-day-restaurant.webp';
+import coverRascalNeverLoses from '@/assets/covers/rascal-never-loses.webp';
 import coverRavellaVelvetstepRemembersWhoThrewWhat from '@/assets/covers/ravella-velvetstep-remembers-who-threw-what.webp';
 import coverRavelstonTalonbyWantsTheBiggerOne from '@/assets/covers/ravelston-talonby-wants-the-bigger-one.webp';
 import coverRecessOnTheMoon from '@/assets/covers/recess-on-the-moon.webp';
@@ -564,6 +568,7 @@ import coverSteamrollerWhoRolledTooSlow from '@/assets/covers/steamroller-who-ro
 import coverSterlingScrubbingtonDoesNotPush from '@/assets/covers/sterling-scrubbington-does-not-push.webp';
 import coverStickerCritterWhoHatched from '@/assets/covers/sticker-critter-who-hatched.webp';
 import coverStickerForListening from '@/assets/covers/sticker-for-listening.webp';
+import coverStretchIsNotATree from '@/assets/covers/stretch-is-not-a-tree.webp';
 import coverSundanceMellowmaneLetsItSlide from '@/assets/covers/sundance-mellowmane-lets-it-slide.webp';
 import coverSuperSnackSquad from '@/assets/covers/super-snack-squad.webp';
 import coverSushiWhoRanAway from '@/assets/covers/sushi-who-ran-away.webp';
@@ -1022,6 +1027,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'lulus-secret-blinks': coverLulusSecretBlinks,
   'luna-and-the-missing-echo': coverLunaAndTheMissingEcho,
   'lunas-star-rescue-squad': coverLunasStarRescueSquad,
+  'lunas-tooth-is-not-wobbly': coverLunasToothIsNotWobbly,
   'lunchbox-detectives': coverLunchboxDetectives,
   'lupin-crankworth-cannot-sleep-in-a-borrowed-nightgown':
     coverLupinCrankworthCannotSleepInABorrowedNightgown,
@@ -1040,6 +1046,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'mayor-gloomwater-complains-about-the-sun': coverMayorGloomwaterComplainsAboutTheSun,
   'mayor-thimbleby-has-a-very-good-plan': coverMayorThimblebyHasAVeryGoodPlan,
   'meatball-who-sailed-through-venice': coverMeatballWhoSailedThroughVenice,
+  'merlin-is-not-lost': coverMerlinIsNotLost,
   'mermaid-bathroom': coverMermaidBathroom,
   'mildred-grudgewing-has-a-list': coverMildredGrudgewingHasAList,
   'millicent-clatterclaw-moves-to-the-meadow': coverMillicentClatterclawMovesToTheMeadow,
@@ -1088,6 +1095,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'nori-and-the-staring-fish': coverNoriAndTheStaringFish,
   'not-my-load-said-wellesley-hitchcombe': coverNotMyLoadSaidWellesleyHitchcombe,
   'nothing-to-do-machine': coverNothingToDoMachine,
+  'nova-does-not-fall': coverNovaDoesNotFall,
   'number-nine-felt-too-big': coverNumberNineFeltTooBig,
   'obadiah-crowbellow-and-the-cat-with-reasons': coverObadiahCrowbellowAndTheCatWithReasons,
   'octavian-twelvepoint-hates-his-knees': coverOctavianTwelvepointHatesHisKnees,
@@ -1176,6 +1184,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rainbow-who-lost-her-colors': coverRainbowWhoLostHerColors,
   'rainy-day-puddle-parade': coverRainyDayPuddleParade,
   'rainy-day-restaurant': coverRainyDayRestaurant,
+  'rascal-never-loses': coverRascalNeverLoses,
   'ravella-velvetstep-remembers-who-threw-what': coverRavellaVelvetstepRemembersWhoThrewWhat,
   'ravelston-talonby-wants-the-bigger-one': coverRavelstonTalonbyWantsTheBiggerOne,
   'recess-on-the-moon': coverRecessOnTheMoon,
@@ -1249,6 +1258,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'sterling-scrubbington-does-not-push': coverSterlingScrubbingtonDoesNotPush,
   'sticker-critter-who-hatched': coverStickerCritterWhoHatched,
   'sticker-for-listening': coverStickerForListening,
+  'stretch-is-not-a-tree': coverStretchIsNotATree,
   'sundance-mellowmane-lets-it-slide': coverSundanceMellowmaneLetsItSlide,
   'super-snack-squad': coverSuperSnackSquad,
   'sushi-who-ran-away': coverSushiWhoRanAway,
