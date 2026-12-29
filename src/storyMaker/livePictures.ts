@@ -161,7 +161,9 @@ export async function starOf(
 ): Promise<string> {
   const before = loadSaved<string>(starName(id));
   if (typeof before === 'string') return before;
-  const own = look.made && (await familyAgrees());
+  // A book painted before we kept the child's description shows a made-up one.
+  const begun = loadSaved(picturesName(id)) !== undefined;
+  const own = !begun && look.made && (await familyAgrees());
   return paintedChild({ id, mood: story.mood }, own ? look : undefined);
 }
 

@@ -4,7 +4,7 @@ import { AvatarLook } from '@/avatar/look';
 import { promiseVersion } from '@/family/promise';
 import { save } from '@/storage/device';
 
-import { starName } from './endpoints';
+import { picturesName, starName } from './endpoints';
 import { paintPage, picturesFor, sceneForPainter, starOf, typedNames } from './livePictures';
 import { paintedChild } from './paintedChild';
 
@@ -123,5 +123,8 @@ describe('who stars in the pictures', () => {
     agree(promiseVersion);
     save(starName('made-1'), madeUp('made-1'));
     expect(await star('made-1')).toBe(madeUp('made-1'));
+    // Painted before the child's description was kept.
+    save(picturesName('made-2'), ['https://pictures.lullumi.app/painter/pages/a.jpg', null]);
+    expect(await star('made-2')).toBe(madeUp('made-2'));
   });
 });

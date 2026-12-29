@@ -229,7 +229,7 @@ export function lookInWords(look: LookValues): string {
       : (hairWords[style] ?? `# hair in a ${style.toLowerCase()} style`).replace('#', color);
 
   // A costume keeps its own colors and has no patterns.
-  const recolored = (color: number) => !outfit.own && color > 0;
+  const recolored = (pick: number) => !outfit.own && pick > 0;
   const pattern = (pick: number) => (outfit.own ? undefined : clothPatterns[pick]);
   const clothes = [
     garment(
