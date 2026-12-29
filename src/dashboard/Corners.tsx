@@ -9,6 +9,7 @@ import { getModeSettings, saveModeSettings } from '@/modes/settings';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { brand, playful } from '@/theme/palette';
 import { SettingSwitch } from '@/ui/InfoTip';
+import { Livens } from '@/ui/Livens';
 import { useWide } from '@/ui/wide';
 
 import { pane } from './pane';
@@ -21,19 +22,21 @@ export function ParentControls() {
   const wide = useWide();
   const alert = needsGrownUp(useSuspense(getSafetyLog));
   return (
-    <Link href="/grown-ups" asChild>
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={alert ? 'Parent controls: new notes to read' : 'Parent controls'}
-        style={styles.button}
-      >
-        <Text style={styles.lock} accessible={false}>
-          🔒
-        </Text>
-        <Text style={styles.name}>{wide ? 'Parent controls' : 'Parents'}</Text>
-        {alert && <View style={styles.alert} />}
-      </Pressable>
-    </Link>
+    <Livens round={24}>
+      <Link href="/grown-ups" asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={alert ? 'Parent controls: new notes to read' : 'Parent controls'}
+          style={styles.button}
+        >
+          <Text style={styles.lock} accessible={false}>
+            🔒
+          </Text>
+          <Text style={styles.name}>{wide ? 'Parent controls' : 'Parents'}</Text>
+          {alert && <View style={styles.alert} />}
+        </Pressable>
+      </Link>
+    </Livens>
   );
 }
 
@@ -60,18 +63,20 @@ export function QuickSettings() {
           />
         </View>
       )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Settings"
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(!open)}
-        style={styles.button}
-      >
-        <Text style={styles.gear} accessible={false}>
-          {gear}
-        </Text>
-        {wide && <Text style={styles.name}>Settings</Text>}
-      </Pressable>
+      <Livens round={24}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
+          accessibilityState={{ expanded: open }}
+          onPress={() => setOpen(!open)}
+          style={styles.button}
+        >
+          <Text style={styles.gear} accessible={false}>
+            {gear}
+          </Text>
+          {wide && <Text style={styles.name}>Settings</Text>}
+        </Pressable>
+      </Livens>
     </View>
   );
 }

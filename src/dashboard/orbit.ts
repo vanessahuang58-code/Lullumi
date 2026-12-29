@@ -52,6 +52,35 @@ export interface MapLayout {
   readonly heart: Spot;
   /** The gold path, from the tail's end round the arm. */
   readonly path: readonly Spot[];
+  /** Where the arm winds on into the heart, `swirlSteps` places from each tiny planet to the next. */
+  readonly swirl: readonly Spot[];
+}
+
+/** How many tiny planets follow the arm's last one in, and the places on the way between two. */
+const tinyPlanets = 46;
+export const swirlSteps = 4;
+/** Each tiny planet is this much nearer the heart than the one before, and as much smaller. */
+export const swirlShrink = 0.945;
+/** How far round the heart each one is from the last, in radians. */
+const swirlTurn = 0.27;
+/** The galaxy lies tilted: turned by this many radians, and half as tall as wide. */
+const tilt = { turn: (-13 * Math.PI) / 180, flat: 0.5 };
+
+/** The way from the arm's last place round and round into the heart, on the galaxy's own tilt. */
+function swirlFrom({ x, y }: Spot): readonly Spot[] {
+  const [cos, sin] = [Math.cos(tilt.turn), Math.sin(tilt.turn)];
+  const [dx, dy] = [x - heart.x, y - heart.y];
+  const from = { x: dx * cos + dy * sin, y: (dy * cos - dx * sin) / tilt.flat };
+  const far = Math.hypot(from.x, from.y);
+  const angle = Math.atan2(from.y, from.x);
+  return Array.from({ length: tinyPlanets * swirlSteps + 1 }, (_, i) => {
+    // The first is a whole step on from the last big planet.
+    const step = 1 + i / swirlSteps;
+    const r = far * swirlShrink ** step;
+    const along = r * Math.cos(angle + step * swirlTurn);
+    const down = r * Math.sin(angle + step * swirlTurn) * tilt.flat;
+    return { x: heart.x + along * cos - down * sin, y: heart.y + along * sin + down * cos };
+  });
 }
 
 /** Lays the first `count` picked places out in a window of `width` by `height`. */
@@ -74,6 +103,7 @@ export function layOut(width: number, height: number, count: number): MapLayout 
     unit: Math.min(stretchAcross, stretchDown) * (tall ? 1 : 1.04),
     spots,
     heart: place(heart),
+    swirl: count < armLength ? [] : swirlFrom(picked[armLength - 1]!).map(place),
     path: smooth([...spots.slice(armLength).reverse(), ...spots.slice(0, armLength)]),
   };
 }
@@ -141,7 +171,12 @@ export interface Flight {
   readonly left: boolean;
 }
 
-/** The clearest place near the next planet for the child to be flying to it from. */
+/** How far the reaching hand is from the child's middle, for the child's length, straight ahead of them. */
+const reach = 0.49;
+/** The steepest climb and dive the child can make, in degrees. */
+const steepest = { up: -48, down: 28 };
+
+/** The clearest place for the child to be, with their hand just short of the next planet and pointing at it. */
 export function flightTo(
   layout: MapLayout,
   sizes: readonly number[],
@@ -152,36 +187,33 @@ export function flightTo(
   const goal = layout.spots[next]!;
   // The friend flies behind the child and needs room too.
   const behind = (friend: boolean) => size * (friend ? 1 : 0.55);
-  let best = { cost: Infinity, at: goal };
-  for (let turn = 0; turn < 48; turn++) {
-    for (const reach of [0.62, 0.8, 1, 1.25]) {
-      const angle = (turn / 48) * 2 * Math.PI;
-      const far = sizes[next]! * 1.12 + size * reach;
-      const at = { x: goal.x + Math.cos(angle) * far, y: goal.y + Math.sin(angle) * far };
-      const crowding = layout.spots.reduce(
-        (sum, spot, i) =>
-          sum + Math.max(0, sizes[i]! + size * 0.56 - apart(at, spot)) * (i === next ? 0.6 : 1),
-        0,
-      );
-      const outside =
-        Math.max(0, behind(at.x < goal.x) - at.x, at.x - window.width + behind(at.x > goal.x)) +
-        Math.max(0, size * 0.4 - at.y, at.y - (window.height - size * 0.4));
-      // From below looks most like flying; from straight above, like falling.
-      const falling = Math.max(0, goal.y - at.y) * 0.4;
-      const steep = Math.max(0, Math.abs(goal.y - at.y) - Math.abs(goal.x - at.x)) * 0.3;
-      const cost =
-        crowding * 3 +
-        outside * 6 +
-        falling +
-        steep +
-        reach * 8 +
-        // The bright heart stays in view.
-        Math.max(0, layout.unit * 130 + size * 0.5 - apart(at, layout.heart)) * 0.8;
-      if (cost < best.cost) best = { cost, at };
-    }
-  }
-  const { at } = best;
-  const left = goal.x < at.x;
-  const climb = (Math.atan2(goal.y - at.y, Math.max(1, Math.abs(goal.x - at.x))) * 180) / Math.PI;
-  return { at, left, tilt: Math.max(-20, Math.min(20, climb * 0.55 + 6)) };
+  let best: Flight & { readonly cost: number } = { cost: Infinity, at: goal, tilt: 0, left: false };
+  for (const left of [false, true])
+    for (let tilt = steepest.up; tilt <= steepest.down; tilt += 4)
+      for (const gap of [0.04, 0.12, 0.2]) {
+        const angle = (tilt * Math.PI) / 180;
+        const far = sizes[next]! + size * (reach + gap);
+        const at = {
+          x: goal.x - (left ? -1 : 1) * Math.cos(angle) * far,
+          y: goal.y - Math.sin(angle) * far,
+        };
+        const crowding = layout.spots.reduce(
+          (sum, spot, i) =>
+            i === next ? sum : sum + Math.max(0, sizes[i]! + size * 0.56 - apart(at, spot)),
+          0,
+        );
+        const outside =
+          Math.max(0, behind(!left) - at.x, at.x - window.width + behind(left)) +
+          Math.max(0, size * 0.4 - at.y, at.y - (window.height - size * 0.4));
+        const cost =
+          crowding * 3 +
+          outside * 6 +
+          // From a little below looks most like flying.
+          Math.abs(tilt + 16) * size * 0.004 +
+          gap * size * 0.5 +
+          // The bright heart stays in view.
+          Math.max(0, layout.unit * 130 + size * 0.5 - apart(at, layout.heart)) * 0.8;
+        if (cost < best.cost) best = { cost, at, tilt, left };
+      }
+  return best;
 }

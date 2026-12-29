@@ -1,9 +1,9 @@
-import dream from '@/assets/games/hosts/dream.webp';
-import hazel from '@/assets/games/hosts/hazel.webp';
-import lulu from '@/assets/games/hosts/lulu.webp';
-import lumi from '@/assets/games/hosts/lumi.webp';
-import luna from '@/assets/games/hosts/luna.webp';
-import nova from '@/assets/games/hosts/nova.webp';
+import dream from '@/assets/crew/cutout/dream.webp';
+import hazel from '@/assets/crew/cutout/hazel.webp';
+import lulu from '@/assets/crew/cutout/lulu.webp';
+import lumi from '@/assets/crew/cutout/lumi.webp';
+import luna from '@/assets/crew/cutout/luna.webp';
+import nova from '@/assets/crew/cutout/nova.webp';
 
 import type { Grade } from './content';
 

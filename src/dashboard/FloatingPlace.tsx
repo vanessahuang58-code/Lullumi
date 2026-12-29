@@ -6,6 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 import type { TimeOfDay } from '@/modes/time';
 import { playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
+import { Livens } from '@/ui/Livens';
 
 import { afloat } from './afloat';
 import type { Place } from './arch';
@@ -52,71 +53,73 @@ export function FloatingPlace({
       ]}
     >
       <Animated.View style={[StyleSheet.absoluteFill, !still && up[index % up.length]]}>
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel={place.title}
-          onPress={() => router.push(place.href)}
-          style={styles.button}
-        >
-          {night ? (
-            <View
-              pointerEvents="none"
-              style={[
-                styles.spot,
-                {
-                  width,
-                  height: width,
-                  top: (height - width) / 2,
-                  transform: [{ rotate: `${tilt}deg` }, { scaleY: flat }],
-                },
-              ]}
-            >
-              {/* The middle turns faster than the arms, so the whole galaxy swirls. */}
-              {(['arms', 'middle'] as const).map((part) => (
-                <Animated.View
-                  key={part}
-                  style={[
-                    StyleSheet.absoluteFill,
-                    !still && swirling[part],
-                    { animationDelay: `${-5 * index}s` },
-                  ]}
-                >
-                  <Image source={place.shape.night} accessible={false} style={styles[part]} />
-                </Animated.View>
-              ))}
+        <Livens light={place.glow} style={StyleSheet.absoluteFill}>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={place.title}
+            onPress={() => router.push(place.href)}
+            style={styles.button}
+          >
+            {night ? (
+              <View
+                pointerEvents="none"
+                style={[
+                  styles.spot,
+                  {
+                    width,
+                    height: width,
+                    top: (height - width) / 2,
+                    transform: [{ rotate: `${tilt}deg` }, { scaleY: flat }],
+                  },
+                ]}
+              >
+                {/* The middle turns faster than the arms, so the whole galaxy swirls. */}
+                {(['arms', 'middle'] as const).map((part) => (
+                  <Animated.View
+                    key={part}
+                    style={[
+                      StyleSheet.absoluteFill,
+                      !still && swirling[part],
+                      { animationDelay: `${-5 * index}s` },
+                    ]}
+                  >
+                    <Image source={place.shape.night} accessible={false} style={styles[part]} />
+                  </Animated.View>
+                ))}
+              </View>
+            ) : (
+              <Image
+                source={place.shape.day}
+                accessible={false}
+                contentFit="fill"
+                style={[
+                  styles.spot,
+                  {
+                    width: width * cloud.width,
+                    height: width * cloud.height,
+                    top: height / 2 - width * cloud.height * cloud.middle,
+                  },
+                ]}
+              />
+            )}
+            <View pointerEvents="none" style={styles.words}>
+              <Image
+                source={place.icon[time]}
+                accessible={false}
+                style={[{ width: symbol, height: symbol, marginBottom: letters * -0.22 }]}
+              />
+              <Text
+                style={[
+                  styles.name,
+                  { fontSize: letters, lineHeight: letters * 1.24 },
+                  lettering(time, letters, place.glow),
+                ]}
+              >
+                {place.title}
+              </Text>
             </View>
-          ) : (
-            <Image
-              source={place.shape.day}
-              accessible={false}
-              contentFit="fill"
-              style={[
-                styles.spot,
-                {
-                  width: width * cloud.width,
-                  height: width * cloud.height,
-                  top: height / 2 - width * cloud.height * cloud.middle,
-                },
-              ]}
-            />
-          )}
-          <View pointerEvents="none" style={styles.words}>
-            <Image
-              source={place.icon[time]}
-              accessible={false}
-              style={[{ width: symbol, height: symbol, marginBottom: letters * -0.22 }]}
-            />
-            <Text
-              style={[
-                styles.name,
-                { fontSize: letters, lineHeight: letters * 1.24 },
-                lettering(time, letters, place.glow),
-              ]}
-            >
-              {place.title}
-            </Text>
-          </View>
-        </Pressable>
+          </Pressable>
+        </Livens>
       </Animated.View>
     </Animated.View>
   );

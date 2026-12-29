@@ -19,6 +19,7 @@ import telescope from '@/assets/dashboard/map/telescope.webp';
 import { galaxyStars, getStoriesRead, journey, type GalaxyStar } from '@/crew/storyGalaxy';
 import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
+import { Livens } from '@/ui/Livens';
 
 import { afloat } from './afloat';
 import { Flyers, wakeOf } from './Flyers';
@@ -33,6 +34,7 @@ import {
   type Spot,
 } from './orbit';
 import { Ring } from './Ring';
+import { TinyPlanets } from './TinyPlanets';
 import { pathPicture } from './trail';
 
 /** How many after the next one glow with a star: coming up soon. */
@@ -117,6 +119,7 @@ export function StoryMap({ onOpen }: { readonly onOpen: (star: GalaxyStar) => vo
           ]}
         >
           <Heart layout={layout} />
+          <TinyPlanets layout={layout} />
           <Image source={{ uri: path }} accessible={false} style={StyleSheet.absoluteFill} />
           {!still && nextAt > 0 && <Sparks layout={layout} upTo={nextAt} />}
           {stars.map((star, i) => (
@@ -246,63 +249,69 @@ function Planet({
       ]}
     >
       <Animated.View style={[StyleSheet.absoluteFill, !still && upDrift[index % upDrift.length]]}>
-        <Pressable
-          accessibilityRole={awake ? 'link' : 'button'}
-          accessibilityLabel={label}
-          onPress={onPress}
+        <Livens
+          round={radius}
+          light={awake ? '#ffd27a' : '#d9a8ff'}
           style={StyleSheet.absoluteFill}
         >
-          {awake ? (
-            <>
-              {state === 'next' && (
-                <>
-                  <Animated.View
-                    style={[
-                      StyleSheet.absoluteFill,
-                      styles.halo,
-                      { boxShadow: `0 0 ${size * 0.42}px ${size * 0.1}px #ffb95c` },
-                      !still && motion.breathing,
-                    ]}
+          <Pressable
+            accessibilityRole={awake ? 'link' : 'button'}
+            accessibilityLabel={label}
+            onPress={onPress}
+            style={StyleSheet.absoluteFill}
+          >
+            {awake ? (
+              <>
+                {state === 'next' && (
+                  <>
+                    <Animated.View
+                      style={[
+                        StyleSheet.absoluteFill,
+                        styles.halo,
+                        { boxShadow: `0 0 ${size * 0.42}px ${size * 0.1}px #ffb95c` },
+                        !still && motion.breathing,
+                      ]}
+                    />
+                    <Ring source={ringFar} size={size} />
+                  </>
+                )}
+                <View
+                  style={[
+                    styles.planet,
+                    { boxShadow: `0 0 ${size * 0.2}px ${size * 0.035}px rgba(255, 184, 84, 0.75)` },
+                  ]}
+                >
+                  <Image
+                    source={star.cover}
+                    contentFit="cover"
+                    accessible={false}
+                    style={StyleSheet.absoluteFill}
                   />
-                  <Ring source={ringFar} size={size} />
-                </>
-              )}
-              <View
-                style={[
-                  styles.planet,
-                  { boxShadow: `0 0 ${size * 0.2}px ${size * 0.035}px rgba(255, 184, 84, 0.75)` },
-                ]}
-              >
+                  <Image source={glass} accessible={false} style={StyleSheet.absoluteFill} />
+                </View>
+                {state === 'next' && <Ring source={ringNear} size={size} />}
                 <Image
-                  source={star.cover}
-                  contentFit="cover"
+                  source={state === 'next' ? play : check}
                   accessible={false}
-                  style={StyleSheet.absoluteFill}
+                  style={[
+                    styles.spot,
+                    { width: badge, height: badge },
+                    state === 'next'
+                      ? { left: radius - badge / 2, bottom: size * 0.1 }
+                      : { right: -badge * 0.18, bottom: badge * 0.12 },
+                  ]}
                 />
-                <Image source={glass} accessible={false} style={StyleSheet.absoluteFill} />
-              </View>
-              {state === 'next' && <Ring source={ringNear} size={size} />}
+              </>
+            ) : (
               <Image
-                source={state === 'next' ? play : check}
+                source={state === 'soon' ? starry : sleepers[index % sleepers.length]}
+                contentFit="contain"
                 accessible={false}
-                style={[
-                  styles.spot,
-                  { width: badge, height: badge },
-                  state === 'next'
-                    ? { left: radius - badge / 2, bottom: size * 0.1 }
-                    : { right: -badge * 0.18, bottom: badge * 0.12 },
-                ]}
+                style={StyleSheet.absoluteFill}
               />
-            </>
-          ) : (
-            <Image
-              source={state === 'soon' ? starry : sleepers[index % sleepers.length]}
-              contentFit="contain"
-              accessible={false}
-              style={StyleSheet.absoluteFill}
-            />
-          )}
-        </Pressable>
+            )}
+          </Pressable>
+        </Livens>
       </Animated.View>
     </Animated.View>
   );
@@ -346,7 +355,7 @@ const motion = css.create({
   turning: {
     animationName: css.keyframes({
       '0%': { transform: [{ rotate: '0deg' }] },
-      '100%': { transform: [{ rotate: '-360deg' }] },
+      '100%': { transform: [{ rotate: '360deg' }] },
     }),
     animationDuration: '80s',
     animationIterationCount: 'infinite',

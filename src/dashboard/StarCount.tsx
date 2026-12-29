@@ -4,25 +4,28 @@ import { StyleSheet, View } from 'react-native';
 
 import { useStars } from '@/stickers/useStars';
 import { brand, playful } from '@/theme/palette';
+import { Livens } from '@/ui/Livens';
 import { StarIcon } from '@/ui/StarIcon';
 
 /** The child's stars, and the way to the goals that win more. */
 export function StarCount() {
   const stars = useStars();
   return (
-    <Link href="/goals" asChild>
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={`${stars} ${stars === 1 ? 'star' : 'stars'}. See my goals to win more`}
-        style={styles.stars}
-      >
-        <StarIcon size={30} />
-        <Text style={styles.count}>{stars}</Text>
-        <View style={styles.plus}>
-          <Text style={styles.plusMark}>+</Text>
-        </View>
-      </Pressable>
-    </Link>
+    <Livens round={22}>
+      <Link href="/goals" asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`${stars} ${stars === 1 ? 'star' : 'stars'}. See my goals to win more`}
+          style={styles.stars}
+        >
+          <StarIcon size={30} />
+          <Text style={styles.count}>{stars}</Text>
+          <View style={styles.plus}>
+            <Text style={styles.plusMark}>+</Text>
+          </View>
+        </Pressable>
+      </Link>
+    </Livens>
   );
 }
 

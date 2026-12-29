@@ -6,6 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 import { GiftBox } from '@/prizes/MysteryPrize';
 import { PrizeShelf, usePrizeWaiting } from '@/prizes/PrizeShelf';
 import { reward } from '@/theme/palette';
+import { Livens } from '@/ui/Livens';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
@@ -46,16 +47,18 @@ export function Present({ scene }: { readonly scene: Scene }) {
         !still && motion.hopping,
       ]}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Open my present"
-        onPress={() => setOpen(true)}
-        style={styles.button}
-      >
-        <View style={{ transformOrigin: 'top left', transform: [{ scale }], ...box }}>
-          <GiftBox index={2} />
-        </View>
-      </Pressable>
+      <Livens round={20} style={StyleSheet.absoluteFill}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open my present"
+          onPress={() => setOpen(true)}
+          style={styles.button}
+        >
+          <View style={{ transformOrigin: 'top left', transform: [{ scale }], ...box }}>
+            <GiftBox index={2} />
+          </View>
+        </Pressable>
+      </Livens>
     </Animated.View>
   );
 }

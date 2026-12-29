@@ -3,7 +3,7 @@ import { Button, Stack } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
-import lumi from '@/assets/games/hosts/lumi.webp';
+import lumi from '@/assets/crew/cutout/lumi.webp';
 import { Host } from '@/games/Host';
 import { LearnBook } from '@/learn/LearnBook';
 import { getBook } from '@/reader/books';

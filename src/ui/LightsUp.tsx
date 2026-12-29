@@ -17,6 +17,19 @@ const lights = StyleSheet.create({
   },
 });
 
+/** Whether a mouse, a finger or keyboard focus is on something, and the handlers that tell. */
+export function usePointed() {
+  const [touched, setTouched] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const pointing = {
+    onPointerEnter: () => setTouched(true),
+    onPointerLeave: () => setTouched(false),
+    onFocus: () => setFocused(true),
+    onBlur: () => setFocused(false),
+  };
+  return { pointed: touched || focused, pointing };
+}
+
 /** A round-ended box that glows while the button in it is hovered, touched or focused. */
 export function LightsUp({
   light,
@@ -27,16 +40,9 @@ export function LightsUp({
   readonly style?: StyleProp<ViewStyle>;
   readonly children: ReactNode;
 }) {
-  const [touched, setTouched] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const { pointed, pointing } = usePointed();
   return (
-    <View
-      onPointerEnter={() => setTouched(true)}
-      onPointerLeave={() => setTouched(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      style={[styles.box, (touched || focused) && lights[light], style]}
-    >
+    <View {...pointing} style={[styles.box, pointed && lights[light], style]}>
       {children}
     </View>
   );

@@ -8,6 +8,7 @@ import { meterOverCorners, sceneFor } from '@/dashboard/arch';
 import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
 import { FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
+import { Livens } from '@/ui/Livens';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
 import { dashboard, library, openPlaces } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
@@ -70,7 +71,9 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         style={[styles.foot, meterOverCorners(width) && styles.overCorners]}
         pointerEvents="box-none"
       >
-        <StickerRow />
+        <Livens round={27} style={styles.row}>
+          <StickerRow />
+        </Livens>
       </View>
       <View style={styles.leftCorner}>
         <ParentControls />
@@ -166,5 +169,6 @@ const styles = StyleSheet.create({
     paddingBottom: 18,
     paddingHorizontal: 16,
   },
+  row: { maxWidth: '100%' },
   overCorners: { paddingBottom: 72 },
 });
