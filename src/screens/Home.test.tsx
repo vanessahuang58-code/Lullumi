@@ -52,6 +52,9 @@ describe('Home', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Time for bed/ }));
     expect(stories.filter((s) => s.mood === 'bedtime').length).toBeGreaterThan(8);
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(8);
+    for (const book of screen.getAllByRole('link', { name: /^Open / })) {
+      expect(book.getAttribute('href')).toMatch(/^\/read\?book=.+&mood=bedtime$/);
+    }
     expect(screen.getByRole('radio', { name: /Time for bed/ }).getAttribute('aria-checked')).toBe(
       'true',
     );

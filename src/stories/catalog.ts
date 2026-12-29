@@ -1,6 +1,7 @@
 import { drawnCover, type Picture } from '@/reader/books';
 import { paintedPages } from '@/reader/paintedPages';
 
+import { onBothShelves } from './bothShelves';
 import { library } from './library';
 import { withName } from './starter/reading';
 import { genres, type Genre } from './starter/types';
@@ -97,6 +98,11 @@ export const moodList = Object.keys(moods) as readonly Mood[];
 
 export function isMood(value: unknown): value is Mood {
   return typeof value === 'string' && Object.hasOwn(moods, value);
+}
+
+/** Every kind a story is offered as; some books are for the day and for bedtime. */
+export function moodsOf(story: Pick<Story, 'id' | 'mood'>): readonly Mood[] {
+  return onBothShelves.has(story.id) ? moodList : [story.mood];
 }
 
 /** The mood's icon and name, as shown on tags and filters. */

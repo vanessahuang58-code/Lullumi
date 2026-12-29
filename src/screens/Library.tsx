@@ -7,6 +7,7 @@ import {
   isMood,
   moodLabel,
   moodList,
+  moodsOf,
   shelfList,
   shelfNames,
   shelfOf,
@@ -35,7 +36,8 @@ export function Library() {
   const params = useLocalSearchParams<{ mood?: string }>();
   const hydrated = useHydrated();
   const shelf: Shelf = hydrated && isMood(params.mood) ? params.mood : 'all';
-  const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
+  const mood = shelf === 'all' ? undefined : shelf;
+  const shown = mood ? stories.filter((s) => moodsOf(s).includes(mood)) : stories;
 
   return (
     <Page>
@@ -79,7 +81,7 @@ export function Library() {
         {/* Saved stories are only known once the page is running. */}
         {hydrated ? (
           <Suspense fallback={null}>
-            <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+            <MadeShelf mood={mood} />
           </Suspense>
         ) : null}
 
@@ -93,7 +95,7 @@ export function Library() {
           return (
             <ShelfRow key={name} name={shelfNames[name]} count={row.length}>
               {row.map((story) => (
-                <StoryCard key={story.id} story={story} />
+                <StoryCard key={story.id} story={story} mood={mood} />
               ))}
             </ShelfRow>
           );

@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import clouds from '@/stories/starter/collected-clouds';
 import stars from '@/stories/starter/night-the-stars-fell-down';
 
-import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps } from './steps';
+import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps, resumeStep } from './steps';
 
 describe('bookSteps', () => {
   it('asks each question right after its page and ends with the ending', () => {
@@ -36,6 +36,15 @@ describe('reachableSteps', () => {
     const rest = steps.findIndex((s) => s.kind === 'rest');
     expect(reachableSteps(steps, { picks: [0, 1], keptGoing: false })).toBe(rest + 1);
     expect(reachableSteps(steps, { picks: [0, 1], keptGoing: true })).toBe(steps.length);
+  });
+});
+
+describe('resumeStep', () => {
+  it('reopens a bedtime book where it was saved, unless the place is gone', () => {
+    const steps = bookSteps(stars);
+    expect(resumeStep(steps, 11)).toBe(11);
+    expect(resumeStep(steps, steps.length)).toBe(0);
+    expect(resumeStep(bookSteps({ ...stars, mood: 'daytime' }), 11)).toBe(0);
   });
 });
 
