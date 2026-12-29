@@ -2,7 +2,7 @@ import { useSuspense } from '@data-client/react';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { familyAgrees } from '@/account/promiseOk';
+import { familyOk } from '@/account/promiseOk';
 import { artStyle } from '@/artStyles/catalog';
 import { getAvatarLook, type AvatarLook } from '@/avatar/look';
 import type { Picture } from '@/reader/books';
@@ -170,8 +170,17 @@ export async function starOf(
   if (typeof before === 'string') return before;
   // A book painted before we kept the child's description shows a made-up one.
   const begun = loadSaved(picturesName(id)) !== undefined;
-  const own = !begun && look.made && (await familyAgrees());
+  const own = !begun && look.made && (await familyOk()) === 'today';
   return paintedChild({ id, mood: story.mood }, own ? look : undefined);
+}
+
+/**
+ * Whether a story's descriptions may go to the picture maker. A family that agreed to an earlier
+ * promise is asked again first, and one without an account must have seen the note by the button.
+ */
+export async function mayPaint({ toldOfPainting }: Partial<MadeStory>): Promise<boolean> {
+  const ok = await familyOk();
+  return ok === 'today' || (ok === 'none' && toldOfPainting === true);
 }
 
 /**
@@ -180,7 +189,7 @@ export async function starOf(
  * day once the picture maker's daily pictures are used up.
  */
 export function useLivePictures(
-  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends' | 'pictureStyle'>,
+  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends' | 'pictureStyle' | 'toldOfPainting'>,
   fallback: Picture,
 ): readonly Picture[] {
   const look = useSuspense(getAvatarLook);
@@ -196,7 +205,7 @@ export function useLivePictures(
     let stopped = false;
     void (async () => {
       const found = [...painted];
-      if (found.every(Boolean)) return;
+      if (found.every(Boolean) || !(await mayPaint(made))) return;
       const painting: Painting = {
         child: await starOf(made, look),
         // Stories saved before friends were kept have none.

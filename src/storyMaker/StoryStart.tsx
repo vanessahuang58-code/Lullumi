@@ -25,7 +25,7 @@ import { StyleSheet, Text as Words, View, type TextInput } from 'react-native';
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
-import { voicePromise } from '@/family/promise';
+import { paintingPromise, voicePromise } from '@/family/promise';
 import { longestSaid } from '@/safety/safetyNotes';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
@@ -457,6 +457,9 @@ export function MakeRow({
         </Text>
       ) : null}
       {starter ? <Stars starter={starter} /> : null}
+      <Text role="bodySm" tone="secondary" testID="painting-promise">
+        {paintingPromise.beside}
+      </Text>
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap {label} to try again.
