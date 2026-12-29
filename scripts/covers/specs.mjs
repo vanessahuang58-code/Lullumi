@@ -1523,15 +1523,6 @@ const library = {
     ],
     props: ['fireflies'],
   },
-  'little-kangaroos-first-day': {
-    sky: 'sunny',
-    ground: 'dunes',
-    subjects: [
-      S('kangaroo', 300, 450, 1.1, { mouth: 'smile' }),
-      S('joey', 300, 470, 0.35, { mouth: 'o', float: true }),
-      S('backpack', 470, 630, 0.3),
-    ],
-  },
   'little-lamp-diwali': {
     sky: 'festival',
     ground: 'town',

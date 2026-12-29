@@ -11,7 +11,7 @@ import { useModeChoice } from '@/modes/useModeChoice';
 import { GoalShelf } from '@/goals/GoalShelf';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
-import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
@@ -180,7 +180,7 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
             </Link>
           }
           books={stories
-            .filter((story) => story.mood === mood)
+            .filter((story) => moodsOf(story).includes(mood))
             .slice(0, shelfPeek)
             .map((story) => ({ story }))}
         />
