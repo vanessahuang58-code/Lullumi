@@ -80,6 +80,7 @@ export const choiceArt: Readonly<
   'bossy-bagel': () => import('./bossy-bagel'),
   'bouncy-castle-that-bounced-away': () => import('./bouncy-castle-that-bounced-away'),
   'boy-band-of-busy-beavers': () => import('./boy-band-of-busy-beavers'),
+  'braille-and-the-wiggly-letters': () => import('./braille-and-the-wiggly-letters'),
   'bramley-meadowbulk-waits-out-the-weather': () =>
     import('./bramley-meadowbulk-waits-out-the-weather'),
   'brave-little-pea': () => import('./brave-little-pea'),
@@ -410,6 +411,7 @@ export const choiceArt: Readonly<
   'holbrook-rootworthy-has-never-bent-once': () =>
     import('./holbrook-rootworthy-has-never-bent-once'),
   'holi-color-cloud': () => import('./holi-color-cloud'),
+  'homer-has-ten-ideas': () => import('./homer-has-ten-ideas'),
   'honey-hollypot-and-captain-fishfinger-swap-every-day': () =>
     import('./honey-hollypot-and-captain-fishfinger-swap-every-day'),
   'hopgood-hustlewick-cannot-hide-a-glowing-horn': () =>
@@ -461,6 +463,7 @@ export const choiceArt: Readonly<
   'hushford-loftsway-could-do-that': () => import('./hushford-loftsway-could-do-that'),
   'hut-with-a-roof-of-stars': () => import('./hut-with-a-roof-of-stars'),
   'huxley-sootbottom-needs-a-housemate': () => import('./huxley-sootbottom-needs-a-housemate'),
+  'hypa-has-something-to-say': () => import('./hypa-has-something-to-say'),
   'hypatia-and-the-star-finder': () => import('./hypatia-and-the-star-finder'),
   'i-am-ashby-scrawnshank-and-i-will-wait-for-the-pie': () =>
     import('./i-am-ashby-scrawnshank-and-i-will-wait-for-the-pie'),
@@ -557,7 +560,6 @@ export const choiceArt: Readonly<
   'letter-that-lost-its-sound': () => import('./letter-that-lost-its-sound'),
   'letters-for-everyone': () => import('./letters-for-everyone'),
   'letters-to-the-moon': () => import('./letters-to-the-moon'),
-  'liberty-is-in-charge': () => import('./liberty-is-in-charge'),
   'library-book-that-opened-a-volcano': () => import('./library-book-that-opened-a-volcano'),
   'library-of-lost-yawns': () => import('./library-of-lost-yawns'),
   'lifeguard-seals': () => import('./lifeguard-seals'),
@@ -583,7 +585,6 @@ export const choiceArt: Readonly<
   'lost-city-of-the-ants': () => import('./lost-city-of-the-ants'),
   'lost-leaf-boat': () => import('./lost-leaf-boat'),
   'lost-slipper-in-the-market': () => import('./lost-slipper-in-the-market'),
-  'lotti-and-the-wiggly-letters': () => import('./lotti-and-the-wiggly-letters'),
   'lou-breezeby-says-no-big-deal': () => import('./lou-breezeby-says-no-big-deal'),
   'ludlow-bagsworth-needs-a-pillow': () => import('./ludlow-bagsworth-needs-a-pillow'),
   'ludovica-thumpwhistle-blows-the-whistle-on-everybody': () =>
@@ -624,12 +625,14 @@ export const choiceArt: Readonly<
   'mayor-thimbleby-has-a-very-good-plan': () => import('./mayor-thimbleby-has-a-very-good-plan'),
   'meatball-who-sailed-through-venice': () => import('./meatball-who-sailed-through-venice'),
   'mellow-moose-missing-hat': () => import('./mellow-moose-missing-hat'),
+  'merlin-is-in-charge': () => import('./merlin-is-in-charge'),
   'mermaid-bathroom': () => import('./mermaid-bathroom'),
   'mermaid-sleepover': () => import('./mermaid-sleepover'),
   'midnight-song-surprise': () => import('./midnight-song-surprise'),
   'mildred-grudgewing-has-a-list': () => import('./mildred-grudgewing-has-a-list'),
   'millicent-clatterclaw-moves-to-the-meadow': () =>
     import('./millicent-clatterclaw-moves-to-the-meadow'),
+  'mimi-takes-the-long-way': () => import('./mimi-takes-the-long-way'),
   'minnet-flinderling-and-the-very-loud-bedtime': () =>
     import('./minnet-flinderling-and-the-very-loud-bedtime'),
   'mirabel-shellsby-future-flyer': () => import('./mirabel-shellsby-future-flyer'),
@@ -654,7 +657,6 @@ export const choiceArt: Readonly<
     import('./morris-burrowbright-can-see-everything'),
   'mossop-puddleby-wakes-up-for-the-crinkle': () =>
     import('./mossop-puddleby-wakes-up-for-the-crinkle'),
-  'mossy-takes-the-long-way': () => import('./mossy-takes-the-long-way'),
   'most-perfect-mud-pie': () => import('./most-perfect-mud-pie'),
   'mother-holle-and-the-snow-quilts': () => import('./mother-holle-and-the-snow-quilts'),
   'mount-bellowmore-is-making-something-enormous': () =>
@@ -747,7 +749,6 @@ export const choiceArt: Readonly<
   'pass-it-on': () => import('./pass-it-on'),
   'pebble-and-pinecone-go-fishing': () => import('./pebble-and-pinecone-go-fishing'),
   'pebble-crab-and-the-echo-shell': () => import('./pebble-crab-and-the-echo-shell'),
-  'pebble-has-ten-ideas': () => import('./pebble-has-ten-ideas'),
   'peebles-snicklebeak-keeps-a-book-of-oopsies': () =>
     import('./peebles-snicklebeak-keeps-a-book-of-oopsies'),
   'pelly-nodsworth-agrees-with-everybody': () => import('./pelly-nodsworth-agrees-with-everybody'),
@@ -851,7 +852,6 @@ export const choiceArt: Readonly<
   'ribbleton-snerkworth-ties-a-friendship-knot': () =>
     import('./ribbleton-snerkworth-ties-a-friendship-knot'),
   'rice-cake-who-learned-to-bounce': () => import('./rice-cake-who-learned-to-bounce'),
-  'ripple-has-something-to-say': () => import('./ripple-has-something-to-say'),
   'road-that-went-every-way': () => import('./road-that-went-every-way'),
   'robot-dog-who-couldnt-fetch': () => import('./robot-dog-who-couldnt-fetch'),
   'robot-who-asked-why': () => import('./robot-who-asked-why'),
