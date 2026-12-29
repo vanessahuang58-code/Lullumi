@@ -738,9 +738,9 @@ function Cover({
     onHeroChange({ grade, words: stretchFor(grade, hero.words) });
   }
 
-  /** A child whose grade is known can't move up to the spooky books alone. */
+  /** A child can't move up to the spooky books alone. */
   function pickGrade(grade: SchoolGrade) {
-    if (known && readyForSpooky(grade) && !readyForSpooky(hero.grade)) setAsked(grade);
+    if (readyForSpooky(grade) && !readyForSpooky(hero.grade)) setAsked(grade);
     else setGrade(grade);
   }
 
@@ -798,12 +798,11 @@ function Cover({
               onChange={pickGrade}
             />
             {asked ? (
-              <Stack gap="3">
-                <Text role="bodySm" tone="secondary">
-                  {copy.spookyGrade}
-                </Text>
-                <GrownUpQuestion onPass={() => setGrade(asked)} words={copy.grownUpQuestion} />
-              </Stack>
+              <GrownUpQuestion
+                onPass={() => setGrade(asked)}
+                about={copy.spookyGrade}
+                words={copy.grownUpQuestion}
+              />
             ) : null}
             <Choices
               label={copy.words}

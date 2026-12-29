@@ -1,5 +1,7 @@
 import { Button, Inline, Input, Stack, Text } from '@reactive/silk-native';
 
+import { SettingLabel } from '@/ui/InfoTip';
+
 import { useGrownUpQuestion } from './useGrownUpQuestion';
 
 /** What the question says, in one language. */
@@ -19,18 +21,19 @@ export const englishGrownUpQuestion: GrownUpQuestionWords = {
 /** Asks a question only a grown-up can answer, then calls `onPass`. */
 export function GrownUpQuestion({
   onPass,
+  about,
   words = englishGrownUpQuestion,
 }: {
   readonly onPass: () => void;
+  /** Why a grown-up is needed, behind an ⓘ. */
+  readonly about?: string;
   readonly words?: GrownUpQuestionWords;
 }) {
   const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
 
   return (
     <Stack gap="3">
-      <Text role="label" nativeID="grown-up-question">
-        {words.ask(question)}
-      </Text>
+      <SettingLabel label={words.ask(question)} about={about} nativeID="grown-up-question" />
       <Inline gap="3" align="center" wrap="wrap">
         <Input
           size="lg"

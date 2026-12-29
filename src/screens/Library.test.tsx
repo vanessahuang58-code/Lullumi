@@ -35,6 +35,10 @@ function renderLibrary(mood?: string) {
 describe('Library', () => {
   // Auto would follow the clock, and at night the shelf opens on bedtime stories.
   beforeEach(() => save('mode-settings', { choice: 'day' }));
+  afterEach(() => {
+    (spookyBooks as Set<string>).delete(stories[0]!.id);
+    forget('reader-settings');
+  });
 
   it('shows every story on the shelf', () => {
     renderLibrary();
@@ -68,14 +72,11 @@ describe('Library', () => {
     ['2', 1],
     ['3', 0],
   ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
-    const [story] = stories;
-    (spookyBooks as Set<string>).add(story!.id);
+    (spookyBooks as Set<string>).add(stories[0]!.id);
     save('reader-settings', { name: 'Mia', grade });
     renderLibrary();
     await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
     expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
-    (spookyBooks as Set<string>).delete(story!.id);
-    forget('reader-settings');
   });
 
   it('counts one story as "1 story"', () => {

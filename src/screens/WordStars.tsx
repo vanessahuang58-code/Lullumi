@@ -73,11 +73,14 @@ function Words() {
   );
 }
 
+/** The most books to offer. */
+const booksToShow = 6;
+
 /** Books whose pages have the saved words in them. */
 function MeetAgain({ words }: { readonly words: readonly string[] }) {
   const locked = useLocked();
   const found = useSuspense(getStoriesWithWords, { words: words.join(' ') });
-  const stories = found.filter(({ id }) => !locked(id));
+  const stories = found.filter(({ id }) => !locked(id)).slice(0, booksToShow);
   if (stories.length === 0) return null;
   return (
     <Stack gap="3">

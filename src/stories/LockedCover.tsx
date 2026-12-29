@@ -2,11 +2,11 @@ import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@reactive/silk-native';
 
+import { brand } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
 import type { Story } from './catalog';
-import { spookyBooks } from './spooky';
 import { useLocked } from './useLocked';
 
 /**
@@ -15,7 +15,6 @@ import { useLocked } from './useLocked';
  */
 export function LockedCover({ story }: { readonly story: Story }) {
   const hydrated = useHydrated();
-  if (!spookyBooks.has(story.id)) return null;
   if (!hydrated) return <Lock story={story} />;
   return (
     <Suspense fallback={<Lock story={story} />}>
@@ -55,15 +54,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   blurred: { ...StyleSheet.absoluteFill, transform: [{ scale: 1.1 }] },
-  dim: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(24, 20, 52, 0.4)' },
+  dim: { ...StyleSheet.absoluteFill, backgroundColor: brand.nightShadow },
   moon: {
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#ffe9b0',
+    backgroundColor: brand.moonlight,
     alignItems: 'center',
     justifyContent: 'center',
-    boxShadow: '0 0 24px rgba(255, 224, 150, 0.65)',
+    boxShadow: `0 0 24px ${brand.starGlow}`,
   },
   lock: { fontSize: 30, lineHeight: 38 },
   label: {
@@ -72,7 +71,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 3,
-    backgroundColor: 'rgba(24, 20, 52, 0.82)',
+    backgroundColor: brand.noteGlass,
   },
-  words: { color: '#ffe9b0', fontWeight: 700 },
+  words: { color: brand.moonlight, fontWeight: 700 },
 });

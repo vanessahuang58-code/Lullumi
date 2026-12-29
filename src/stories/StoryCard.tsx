@@ -22,6 +22,7 @@ export function StoryCard({
   /** For a wide book: bigger words, and the whole title however long. */
   readonly big?: boolean;
 }) {
+  const spooky = spookyBooks.has(story.id);
   return (
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
@@ -32,7 +33,7 @@ export function StoryCard({
               style={styles.cover}
               accessibilityLabel={`Cover of ${story.title}`}
             />
-            <LockedCover story={story} />
+            {spooky ? <LockedCover story={story} /> : null}
           </View>
           <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
             {story.title}
@@ -56,7 +57,7 @@ export function StoryCard({
             >
               {moodLabel(story.mood)}
             </Badge>
-            {spookyBooks.has(story.id) ? (
+            {spooky ? (
               <Badge tone="accent" variant="soft" size={big ? 'md' : 'sm'}>
                 👻 Spooky
               </Badge>

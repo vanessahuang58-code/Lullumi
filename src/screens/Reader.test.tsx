@@ -209,6 +209,7 @@ describe('Reader', () => {
 
   afterEach(() => {
     jest.useRealTimers();
+    jest.restoreAllMocks();
   });
 
   it('says so when the book is not on the shelf', async () => {
@@ -247,7 +248,13 @@ describe('Reader', () => {
     answerGrownUpQuestion();
     expect(grade('4th').getAttribute('aria-checked')).toBe('true');
     expect(screen.queryByText(/Grown-ups only/)).toBeNull();
-    jest.restoreAllMocks();
+  });
+
+  it('asks a grown-up on a first visit too, before any name is saved', async () => {
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('radio', { name: '3rd' }));
+    expect(screen.getByRole('radio', { name: '3rd' }).getAttribute('aria-checked')).toBe('false');
+    expect(screen.getByText(/Grown-ups only/)).toBeTruthy();
   });
 
   it('opens straight away as the saved hero', async () => {

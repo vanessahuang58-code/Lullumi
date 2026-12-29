@@ -1,5 +1,5 @@
 import { DataProvider } from '@data-client/react';
-import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cleanup, render, screen } from '@testing-library/react';
 
 import { save } from '@/storage/device';
@@ -30,7 +30,12 @@ function renderWordStars() {
 }
 
 describe('WordStars', () => {
+  /** The book a test makes spooky. */
+  let spooky = '';
   beforeEach(() => localStorage.clear());
+  afterEach(() => {
+    (spookyBooks as Set<string>).delete(spooky);
+  });
 
   it('says how to save a word when there are none yet', async () => {
     renderWordStars();
@@ -58,10 +63,10 @@ describe('WordStars', () => {
     const titles = (await screen.findAllByText(/^📖 .+ · ⭐ lantern/)).map((e) => e.textContent!);
     const story = allStories.find(({ title }) => titles[0]!.startsWith(`📖 ${title} ·`))!;
     cleanup();
-    (spookyBooks as Set<string>).add(story.id);
+    spooky = story.id;
+    (spookyBooks as Set<string>).add(spooky);
     renderWordStars();
     const left = (await screen.findAllByText(/^📖 .+ · ⭐ lantern/)).map((e) => e.textContent);
     expect(left).not.toContain(titles[0]);
-    (spookyBooks as Set<string>).delete(story.id);
   });
 });
