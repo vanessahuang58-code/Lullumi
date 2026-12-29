@@ -90,12 +90,16 @@ export function earnedBy(
   return canHear && again && aloudPages === 0 ? 'tryAloud' : 'listened';
 }
 
+/** The friend on a coming sticker: the next one, or `ahead` of it. */
+export const nextFriend = ({ length }: readonly Sticker[], ahead = 0): StickerFriend =>
+  stickerFriends[(length + ahead) % stickerFriends.length]!;
+
 /** The sticker book after a finished book. */
 export function addReading(now: BookValues, reading: Reading): BookValues {
   const earned = earnedBy(reading, now.reads);
   const count = earned === 'tryAloud' ? 0 : stickersFor[earned];
   const more = Array.from({ length: count }, (_, i): Sticker => ({
-    friend: stickerFriends[(now.stickers.length + i) % stickerFriends.length]!,
+    friend: nextFriend(now.stickers, i),
     gold: earned === 'aloud',
   }));
   return {

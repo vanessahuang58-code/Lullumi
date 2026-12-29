@@ -9,8 +9,9 @@ import night from '@/assets/brand/sky/night.webp';
 import { useSignedIn } from '@/account/useSignedIn';
 import { today, useToday } from '@/family/days';
 import { useTimeOfDay } from '@/modes/useMode';
-import { stickerArt, stickerFriends, type StickerFriend } from '@/stickers/art';
-import { getStickers, winSticker } from '@/stickers/stickers';
+import { stickerArt, type StickerFriend } from '@/stickers/art';
+import { getStickers, nextFriend, winSticker } from '@/stickers/stickers';
+import { getDailyLimit } from '@/storyMaker/dailyLimit';
 import { storybook } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -19,6 +20,7 @@ import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { StarSky } from './StarSky';
 import {
   getStreak,
+  isLit,
   lightStar,
   noticeOpen,
   openPresent,
@@ -42,15 +44,23 @@ function Shelf() {
   useFetch(getStickers);
   const streak = useCache(getStreak);
   const stickers = useCache(getStickers)?.stickers;
-  if (!streak || !stickers) return null;
-  const next = stickerFriends[stickers.length % stickerFriends.length]!;
-  return <ReadingStars streak={streak} next={next} />;
+  useFetch(getDailyLimit);
+  const limit = useCache(getDailyLimit);
+  if (!streak || !stickers || !limit) return null;
+  // A grown-up's own daily pick leaves no room for the extra story.
+  const extra = streak.extra && limit.perDay === null;
+  return <ReadingStars streak={streak} next={nextFriend(stickers)} extra={extra} />;
 }
 
 /** What the shelf says, by what the child has. */
 function saying(
   streak: StreakValues,
-  { on, present, asleep }: { on: string; present: Present | undefined; asleep: boolean },
+  {
+    on,
+    present,
+    asleep,
+    extra,
+  }: { on: string; present: Present | undefined; asleep: boolean; extra: boolean },
 ): { readonly title: string; readonly line: string } {
   if (present === 'welcome')
     return { title: 'I’m so happy to see you!', line: 'I saved a present for you.' };
@@ -62,7 +72,7 @@ function saying(
       title: `All ${starsInSky} stars are shining!`,
       line: asleep
         ? 'Your big gift will be here in the morning.'
-        : 'You won a big gift and an extra new story.',
+        : `You won a big gift${extra ? ' and an extra new story' : ''}.`,
     };
   const more = (lit < stickerStar ? stickerStar : starsInSky) - lit;
   const days = more === 1 ? '1 more day' : `${more} more days`;
@@ -70,20 +80,22 @@ function saying(
     return { title: 'My reading stars', line: 'A present waits for you in the morning.' };
   return {
     title: 'My reading stars',
-    line:
-      streak.day === on
-        ? `You lit a star today! Read ${days} in a row for your next gift.`
-        : `Finish a story to light today’s star. ${days} in a row to your next gift.`,
+    line: isLit(streak, on)
+      ? `You lit a star today! Read ${days} in a row for your next gift.`
+      : `Finish a story to light today’s star. ${days} in a row to your next gift.`,
   };
 }
 
 function ReadingStars({
   streak,
   next,
+  extra,
 }: {
   readonly streak: StreakValues;
   /** The friend on the next sticker. */
   readonly next: StickerFriend;
+  /** Whether an extra new story can be made. */
+  readonly extra: boolean;
 }) {
   const ctrl = useController();
   const on = useToday();
@@ -91,9 +103,10 @@ function ReadingStars({
   const asleep = useTimeOfDay().mode === 'night';
   const [won, setWon] = useState<StickerFriend>();
   const present = asleep || won ? undefined : streak.waiting[0];
+  const lit = shining(streak, on);
   const { title, line } = won
     ? { title: 'A new sticker!', line: 'It is waiting on your sticker page.' }
-    : saying(streak, { on, present, asleep });
+    : saying(streak, { on, present, asleep, extra });
 
   function open() {
     setWon(next);
@@ -122,16 +135,23 @@ function ReadingStars({
             <Image source={leaping} style={styles.leaping} contentFit="contain" />
           </View>
         ) : (
-          <StarSky lit={shining(streak, on)} />
+          <StarSky lit={lit} unopened={lit === starsInSky || streak.waiting.includes('star')} />
         )}
         <Inline gap="3" justify="center" wrap="wrap">
           {won ? (
-            <SparkLink href="/stickers">See my sticker</SparkLink>
+            <>
+              <SparkLink href="/stickers">See my sticker</SparkLink>
+              {streak.waiting.length > 0 ? (
+                <SparkButton soft onPress={() => setWon(undefined)}>
+                  Open another present
+                </SparkButton>
+              ) : null}
+            </>
           ) : present ? (
             <SparkButton onPress={open}>
               {present === 'welcome' ? 'Open my present' : 'Open my gift'}
             </SparkButton>
-          ) : streak.extra ? (
+          ) : extra ? (
             <SparkLink href="/make">Make my extra story</SparkLink>
           ) : (
             <SparkLink href="/library">Read a story</SparkLink>

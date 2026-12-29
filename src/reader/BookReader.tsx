@@ -244,7 +244,7 @@ function BookFlow({
     const timer = setTimeout(() => setInvited(true), inviteAfterMs);
     return () => clearTimeout(timer);
   }, [invite]);
-  const lightStar = useLightStar();
+  const star = useLightStar();
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
@@ -324,7 +324,7 @@ function BookFlow({
     setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
-    lightStar();
+    void star.light();
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
   }
 
@@ -606,6 +606,7 @@ function BookFlow({
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
+            <StarLit stars={star.lit} language={language} />
             {night ? (
               // Bedtime ends calmly: the boxes wait on the home page for the day.
               <Inline gap="3" align="center" justify="center" wrap="nowrap">
@@ -657,7 +658,6 @@ function BookFlow({
                     {copy.bookStar}
                   </Text>
                 ) : null}
-                <StarLit language={language} />
                 {/* One game at a time: a mystery prize takes the claw machine's turn. */}
                 <Suspense fallback={null}>
                   <MysteryPrize

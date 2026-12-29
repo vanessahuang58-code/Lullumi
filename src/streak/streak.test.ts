@@ -54,11 +54,6 @@ describe('reading stars', () => {
     expect(shining({ day: day(4), lit: 4 }, day(3))).toBe(4);
   });
 
-  it('say which book lit one', async () => {
-    expect((await lightStar({ on: day(1) })).streak.justLit).toBe(true);
-    expect((await lightStar({ on: day(1) })).streak.justLit).toBe(false);
-  });
-
   it('start over when what is saved can’t be read', () => {
     expect(Streak.process({ day: 4, lit: 9, waiting: 'x' } as object)).toMatchObject({
       day: '',

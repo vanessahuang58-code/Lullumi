@@ -1,7 +1,7 @@
 // Draws the reading stars' pictures: node scripts/streak/draw.mjs turns each .svg here into assets/streak/*.png.
 import { readFile } from 'node:fs/promises';
 
-import { chromium } from 'playwright';
+import { chromium } from '@playwright/test';
 
 const widths = { gift: 440, star: 240, place: 240 };
 

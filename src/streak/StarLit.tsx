@@ -1,10 +1,9 @@
-import { useCache } from '@data-client/react';
 import { Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import type { Language } from '@/language/language';
 
-import { getStreak, starsInSky, stickerStar } from './streak';
+import { starsInSky, stickerStar } from './streak';
 
 interface LitWords {
   readonly lit: (stars: number) => string;
@@ -28,14 +27,20 @@ const words: Readonly<Record<Language, LitWords>> = {
 };
 
 /** After a book that lit today's star: how many shine now. */
-export function StarLit({ language }: { readonly language: Language }) {
-  const streak = useCache(getStreak);
-  if (!streak?.justLit) return null;
+export function StarLit({
+  stars,
+  language,
+}: {
+  /** From `useLightStar`. */
+  readonly stars: number | undefined;
+  readonly language: Language;
+}) {
+  if (stars === undefined) return null;
   const { lit, present } = words[language];
   return (
     <Text role="label" style={styles.center} testID="star-lit">
-      {lit(streak.lit)}
-      {streak.lit === stickerStar ? ` ${present}` : ''}
+      {lit(stars)}
+      {stars === stickerStar ? ` ${present}` : ''}
     </Text>
   );
 }

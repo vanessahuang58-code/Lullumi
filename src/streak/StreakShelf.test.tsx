@@ -91,3 +91,18 @@ describe('StreakShelf', () => {
     expect(screen.queryByTestId('reading-stars')).toBeNull();
   });
 });
+
+describe('a present already opened', () => {
+  it('leaves its star, and the next one can be opened', async () => {
+    await show({ day: today(), lit: 3, waiting: ['star', 'welcome'] });
+    const gifts = () => screen.getByTestId('star-sky').querySelectorAll('img').length;
+    const before = gifts();
+    fireEvent.click(screen.getByRole('button', { name: 'Open my gift' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Open another present' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Open my present' }));
+    await act(async () => {});
+    cleanup();
+    await show({ ...savedStreak() });
+    expect(gifts()).toBe(before - 1);
+  });
+});

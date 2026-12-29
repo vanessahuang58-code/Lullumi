@@ -1,6 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { dayNumber } from '@/family/days';
+import { dayNumber, daysBefore } from '@/family/days';
 import { changePrizes, Prizes } from '@/prizes/prizes';
 import { loadSaved, save } from '@/storage/device';
 
@@ -36,8 +36,6 @@ export class Streak extends Entity {
   readonly waiting: readonly Present[] = [];
   /** Whether an extra new story waits to be made. A second one never adds up. */
   readonly extra: boolean = false;
-  /** Whether the book just finished lit a star. Not saved. */
-  readonly justLit: boolean = false;
 
   static override key = 'Streak';
 
@@ -56,7 +54,6 @@ export class Streak extends Entity {
         ? input.waiting.filter((one) => presents.includes(one))
         : [],
       extra: input.extra === true,
-      justLit: input.justLit === true,
     };
   }
 }
@@ -64,7 +61,7 @@ export class Streak extends Entity {
 export type StreakValues = Pick<Streak, 'day' | 'lit' | 'seen' | 'welcomed' | 'waiting' | 'extra'>;
 
 /** Whether the star of the day `on` is lit. An earlier day counts too: a trip west can bring a date twice. */
-const isLit = ({ day }: Pick<StreakValues, 'day'>, on: string) =>
+export const isLit = ({ day }: Pick<StreakValues, 'day'>, on: string) =>
   day !== '' && dayNumber(day) >= dayNumber(on);
 
 /** The stars that shine on the day `on`: a full sky for that day only, then a new one. */
@@ -108,11 +105,9 @@ export function afterOpening(now: StreakValues, on: string): StreakValues {
 const savedName = 'streak';
 
 export function savedStreak(): StreakValues {
-  const {
-    id: _,
-    justLit: __,
-    ...values
-  } = Streak.process({ ...loadSaved<Partial<Streak>>(savedName) }) as Streak;
+  const { id: _, ...values } = Streak.process({
+    ...loadSaved<Partial<Streak>>(savedName),
+  }) as Streak;
   return values;
 }
 
@@ -136,7 +131,7 @@ export const lightStar = new Endpoint(
     const justLit = streak.day !== before;
     const prize = justLit && streak.lit === starsInSky;
     return {
-      streak: { ...streak, justLit },
+      streak,
       prizes: changePrizes((now) =>
         prize ? { ...now, waiting: [...now.waiting, 'streak'] } : now,
       ),
@@ -164,8 +159,7 @@ export const spendExtra = () => changeStreak((now) => ({ ...now, extra: false })
 export const pretendDaysPass = new Endpoint(
   async ({ days }: { days: number }) =>
     changeStreak((now) => {
-      const back = (day: string) =>
-        day && new Date((dayNumber(day) - days) * 86_400_000).toISOString().slice(0, 10);
+      const back = (day: string) => day && daysBefore(day, days);
       return process.env.EXPO_PUBLIC_PREVIEW
         ? { ...now, day: back(now.day), seen: back(now.seen), welcomed: back(now.welcomed) }
         : now;

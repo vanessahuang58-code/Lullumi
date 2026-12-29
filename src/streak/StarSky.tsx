@@ -19,7 +19,14 @@ const spots = [
 ] as const satisfies { length: typeof starsInSky };
 
 /** Lumi under the child's five stars, with a present over each star still to bring one. */
-export function StarSky({ lit }: { readonly lit: number }) {
+export function StarSky({
+  lit,
+  unopened,
+}: {
+  readonly lit: number;
+  /** Whether the last lit star's present is still to be opened. */
+  readonly unopened: boolean;
+}) {
   return (
     <View
       style={styles.sky}
@@ -31,15 +38,17 @@ export function StarSky({ lit }: { readonly lit: number }) {
       <Image source={lumi} style={styles.lumi} contentFit="contain" />
       {spots.map(({ x, y }, i) => {
         const at = { left: `${x}%`, top: `${y}%` } as const;
-        const shines = i < lit;
+        const number = i + 1;
+        const shines = number <= lit;
+        const toCome = number > lit || (number === lit && unopened);
         return (
           <View key={i} style={[styles.spot, at]}>
             {shines ? <View style={styles.glow} /> : null}
             <Image source={shines ? star : place} style={styles.star} contentFit="contain" />
-            {i + 1 >= lit && (i + 1 === stickerStar || i + 1 === starsInSky) ? (
+            {toCome && (number === stickerStar || number === starsInSky) ? (
               <Image
                 source={gift}
-                style={i + 1 === starsInSky ? styles.bigGift : styles.gift}
+                style={number === starsInSky ? styles.bigGift : styles.gift}
                 contentFit="contain"
               />
             ) : null}
