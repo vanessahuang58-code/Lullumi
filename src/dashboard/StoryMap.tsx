@@ -35,12 +35,6 @@ import {
 import { Ring } from './Ring';
 import { pathPicture } from './trail';
 
-/** The companion stories in order, the painted ones first: the rest can't open yet. */
-export const planets: readonly GalaxyStar[] = [
-  ...galaxyStars.filter((star) => star.ready),
-  ...galaxyStars.filter((star) => !star.ready),
-];
-
 /** How many after the next one glow with a star: coming up soon. */
 const soon = 4;
 const zoomSeconds = 0.7;
@@ -48,8 +42,8 @@ const sleepers = [plain, telescope, hills, arch, mountains] as const;
 
 function stateOf(star: GalaxyStar, read: readonly string[], next: GalaxyStar | undefined) {
   if (read.includes(star.story)) return 'read';
-  if (!next || !star.ready) return 'asleep';
-  const ahead = planets.indexOf(star) - planets.indexOf(next);
+  if (!next) return 'asleep';
+  const ahead = galaxyStars.indexOf(star) - galaxyStars.indexOf(next);
   if (ahead === 0) return 'next';
   return ahead <= soon ? 'soon' : 'asleep';
 }
@@ -69,12 +63,13 @@ export function StoryMap({ onOpen }: { readonly onOpen: (star: GalaxyStar) => vo
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const first = next ? Math.floor(planets.indexOf(next) / mapSize) * mapSize : 0;
-  const stars = planets.slice(first, first + mapSize);
+  const first = next ? Math.floor(galaxyStars.indexOf(next) / mapSize) * mapSize : 0;
+  const count = Math.min(mapSize, galaxyStars.length - first);
+  const stars = galaxyStars.slice(first, first + count);
   const states: readonly PlanetState[] = stars.map((star) => stateOf(star, read, next));
   const nextAt = states.indexOf('next');
   const { width, height } = room;
-  const layout = useMemo(() => layOut(width, height), [width, height]);
+  const layout = useMemo(() => layOut(width, height, count), [width, height, count]);
   const sizes = planetSizes(layout, states);
   const flyer = Math.max(78, layout.unit * 176);
   const flight =
@@ -182,7 +177,7 @@ const sparkSeconds = 26;
 /** Little lights that run along the gold, from the first story to the next one. */
 function Sparks({ layout, upTo }: { readonly layout: MapLayout; readonly upTo: number }) {
   const runs = useMemo(() => {
-    const way = layout.path.slice(alongPath(0), alongPath(upTo) + 1);
+    const way = layout.path.slice(alongPath(layout, 0), alongPath(layout, upTo) + 1);
     const animationName = css.keyframes(
       Object.fromEntries(
         way.map(({ x, y }, i) => {

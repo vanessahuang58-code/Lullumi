@@ -54,8 +54,8 @@ export interface MapLayout {
   readonly path: readonly Spot[];
 }
 
-/** Lays the picked places out in a window of `width` by `height`. */
-export function layOut(width: number, height: number): MapLayout {
+/** Lays the first `count` picked places out in a window of `width` by `height`. */
+export function layOut(width: number, height: number, count: number): MapLayout {
   const tall = height > width;
   const [across, down] = tall ? [height, width] : [width, height];
   // Room at the edges for half a big planet.
@@ -68,7 +68,7 @@ export function layOut(width: number, height: number): MapLayout {
     const at = { x: start + x * stretchAcross, y: edge + (y - highest) * stretchDown };
     return tall ? { x: at.y, y: at.x } : at;
   };
-  const spots = picked.map(place);
+  const spots = picked.slice(0, count).map(place);
   return {
     tall,
     unit: Math.min(stretchAcross, stretchDown) * (tall ? 1 : 1.04),
@@ -80,8 +80,10 @@ export function layOut(width: number, height: number): MapLayout {
 
 const curveSteps = 14;
 /** Where planet `i` is along the path. */
-export const alongPath = (i: number) =>
-  (i < armLength ? i + mapSize - armLength : mapSize - 1 - i) * curveSteps;
+export function alongPath({ spots }: MapLayout, i: number) {
+  const tail = Math.max(0, spots.length - armLength);
+  return (i < armLength ? tail + i : spots.length - 1 - i) * curveSteps;
+}
 
 /** A soft curve through the places, with no corners (Catmull-Rom). */
 function smooth(through: readonly Spot[]): readonly Spot[] {
@@ -148,6 +150,8 @@ export function flightTo(
   window: { readonly width: number; readonly height: number },
 ): Flight {
   const goal = layout.spots[next]!;
+  // The friend flies behind the child and needs room too.
+  const behind = (friend: boolean) => size * (friend ? 1 : 0.55);
   let best = { cost: Infinity, at: goal };
   for (let turn = 0; turn < 48; turn++) {
     for (const reach of [0.62, 0.8, 1, 1.25]) {
@@ -160,7 +164,7 @@ export function flightTo(
         0,
       );
       const outside =
-        Math.max(0, size * 0.55 - at.x, at.x - (window.width - size * 0.55)) +
+        Math.max(0, behind(at.x < goal.x) - at.x, at.x - window.width + behind(at.x > goal.x)) +
         Math.max(0, size * 0.4 - at.y, at.y - (window.height - size * 0.4));
       // From below looks most like flying; from straight above, like falling.
       const falling = Math.max(0, goal.y - at.y) * 0.4;

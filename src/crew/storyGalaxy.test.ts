@@ -1,17 +1,18 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { galaxyStars, journey, swirlSpots } from '@/crew/storyGalaxy';
+import { allStories, isIllustrated } from '@/stories/catalog';
 
 describe('the Lumiverse', () => {
   it('has one planet per companion story, each once', () => {
     const ids = galaxyStars.map((star) => star.story);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBeGreaterThan(20);
+    expect(ids.length).toBeGreaterThan(1);
   });
 
-  it('lets only painted books open', () => {
-    expect(galaxyStars.some((star) => star.ready)).toBe(true);
-    expect(galaxyStars.some((star) => !star.ready)).toBe(true);
+  it('has no planet for a story that is not painted yet', () => {
+    const painted = new Set(allStories.filter(isIllustrated).map((story) => story.id));
+    expect(galaxyStars.filter((star) => !painted.has(star.story))).toEqual([]);
   });
 
   it('places every planet inside the galaxy, from the outside in', () => {
@@ -28,7 +29,7 @@ describe('the Lumiverse', () => {
   });
 
   it('counts the journey and finds the next story to read', () => {
-    const first = galaxyStars.find((star) => star.ready)!;
+    const first = galaxyStars[0]!;
     expect(journey([])).toEqual({ done: 0, of: galaxyStars.length, next: first });
     const after = journey([first.story]);
     expect(after.done).toBe(1);

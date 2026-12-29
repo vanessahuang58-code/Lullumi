@@ -126,8 +126,7 @@ describe('Stories', () => {
   });
 
   it('offers the first story not read yet, and counts the read ones', async () => {
-    const painted = galaxyStars.filter((star) => star.ready);
-    const [first, second] = painted;
+    const [first, second] = galaxyStars;
     await markStoryRead({ story: first!.story });
     mockSession = { user: parent };
     await open('stories');

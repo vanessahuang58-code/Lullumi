@@ -359,10 +359,8 @@ function Planet({
   return (
     <Pressable
       accessibilityRole="link"
-      accessibilityLabel={
-        star.ready ? `${star.title}${done ? ', read' : ''}` : `${star.title}, coming soon`
-      }
-      disabled={!star.ready || disabled}
+      accessibilityLabel={`${star.title}${done ? ', read' : ''}`}
+      disabled={disabled}
       onPress={onPress}
       onHoverIn={() => onPoint(true)}
       onHoverOut={() => onPoint(false)}
@@ -379,23 +377,12 @@ function Planet({
           style={[styles.ring, { width: d * 1.55, height: d * 0.42, borderRadius: d }]}
         />
       )}
-      <View
-        style={[
-          styles.bubble,
-          done && styles.bubbleRead,
-          isNext && styles.bubbleNext,
-          !star.ready && styles.bubbleLocked,
-        ]}
-      >
+      <View style={[styles.bubble, done && styles.bubbleRead, isNext && styles.bubbleNext]}>
         <Image
           source={star.cover}
           contentFit="cover"
           accessible={false}
-          style={[
-            StyleSheet.absoluteFill,
-            !(done || isNext) && styles.faded,
-            !star.ready && styles.waiting,
-          ]}
+          style={[StyleSheet.absoluteFill, !(done || isNext) && styles.faded]}
         />
         <View pointerEvents="none" style={styles.glass} />
       </View>
@@ -590,11 +577,6 @@ const styles = StyleSheet.create({
     borderWidth: 2.5,
     boxShadow: `0 0 22px 6px rgba(255, 210, 110, 0.7)`,
   },
-  bubbleLocked: {
-    backgroundColor: '#2a2160',
-    borderColor: 'rgba(200, 190, 255, 0.3)',
-    boxShadow: 'none',
-  },
   // The glass over the picture: a bright top-left shine and a soft purple rim.
   glass: {
     ...StyleSheet.absoluteFill,
@@ -624,7 +606,6 @@ const styles = StyleSheet.create({
   starMark: { color: '#fff6d8', fontWeight: '800' },
   // Stories still ahead: grey glass over a faded picture.
   faded: { opacity: 0.75, filter: 'grayscale(0.75) brightness(0.85)' },
-  waiting: { opacity: 0.4 },
   line: {
     position: 'absolute',
     height: 2,

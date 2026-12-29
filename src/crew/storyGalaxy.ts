@@ -14,14 +14,12 @@ export interface GalaxyStar {
   readonly color: string;
   /** Its cover, shown inside the planet's glass bubble. */
   readonly cover: Picture;
-  /** Painted, so it can open now; the rest wait in the swirl, dark. */
-  readonly ready: boolean;
 }
 
 /**
  * The companion stories as a little galaxy (Vanessa, 12-27): the four main
  * friends' stories first, then each friend's in the order kids meet them, and
- * last how everyone met. Only stories the app has today.
+ * last how everyone met. A story joins once it is painted (Vanessa, 12-28).
  */
 export const galaxyStars: readonly GalaxyStar[] = (() => {
   const seen = new Set<string>();
@@ -29,7 +27,7 @@ export const galaxyStars: readonly GalaxyStar[] = (() => {
   const add = (story: string, friendId: string) => {
     const book = allStories.find((s) => s.id === story);
     const friend = findFriend(friendId);
-    if (!book || !friend || seen.has(story)) return;
+    if (!book || !isIllustrated(book) || !friend || seen.has(story)) return;
     seen.add(story);
     stars.push({
       story,
@@ -37,7 +35,6 @@ export const galaxyStars: readonly GalaxyStar[] = (() => {
       friend: friend.id,
       color: friend.color,
       cover: book.cover,
-      ready: isIllustrated(book),
     });
   };
   for (const id of [...mainIds, ...meetOrder]) {
@@ -56,7 +53,7 @@ export function journey(read: readonly string[]): {
   return {
     done: galaxyStars.filter((star) => read.includes(star.story)).length,
     of: galaxyStars.length,
-    next: galaxyStars.find((star) => star.ready && !read.includes(star.story)),
+    next: galaxyStars.find((star) => !read.includes(star.story)),
   };
 }
 
