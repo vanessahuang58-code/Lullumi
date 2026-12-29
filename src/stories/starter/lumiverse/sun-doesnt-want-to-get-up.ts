@@ -148,7 +148,7 @@ export default {
     'Near-total darkness and frost: a huge dim gray moonlike round shape curled with his back turned; frost feathers creeping up bed knobs; Lumi’s tail the only light; the child shivering, looking sorry.',
     'Comic: Lumi balanced on top of a ladder on a hilltop with tail stretched up as a pretend sunrise, straining; a tiny patch of light on one very interested sheep; rooster unimpressed; villagers squinting.',
     'Quiet and tender: the child sitting on the bed by the dim gray sun’s shoulder, Lumi’s small light between them; the sun peeking over his shoulder, sad, one faint gold spark in his cheek.',
-    'The child and Lumi looking at each other with an idea, warm smiles; a spread of tiny things on the quilt: a peach, a hand mirror?, blankets, paints and jars; the sun looking curious.',
+    'The child and Lumi looking at each other with an idea, warm smiles; a spread of tiny things on the quilt: a peach, a hand mirror, blankets, paints and jars; the sun looking curious.',
     'Up in the dark village: the child and Lumi gathering things and neighbors joining: the goose mayor’s pink shawl, the baker with peach jam, children with orange balloons, a woman with a gold brass tray, rooster clearing throat; lantern light.',
     'Magical centerpiece: the dark bedroom as theater: pink shawl rising over the footboard like dawn, Lumi’s tail glowing behind the jar of peach jam casting apricot light, the gold tray rising on a string, children waving orange ribbon; the sun in bed watching, eyes huge, mouth open.',
     'The sun sitting up, crying happy golden tears that light up as they drip, his glow swelling brighter and brighter, everyone clapping and laughing, shading eyes, frost melting; the child clapping hardest.',
