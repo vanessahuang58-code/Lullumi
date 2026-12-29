@@ -208,7 +208,7 @@ function inOrder(things: readonly string[]): string {
  * can't see it: "with tan skin and curly black hair in two puffs, wearing a red hoodie, ...".
  *
  * These words leave the device (storyMaker/paintedChild.ts), so they are all from the lists here
- * and in ./options, never from a family. The rest of the character stays: girl or boy, face,
+ * and in ./options, never from a family. `paintedChild` adds girl or boy. The rest of the character stays: face,
  * eyes, height, friend, and things held or worn that aren't clothes. Say more only together with
  * the privacy policy and the promise families agree to.
  */

@@ -36,8 +36,8 @@ export function PromiseUpdate() {
         </Heading>
         <Text role="body">
           Your child’s own character can now star in the pictures of stories your family makes. For
-          that, we send our picture maker the character’s hair, skin and clothes, never a name.
-          Until you agree, those pictures show a child we made up.
+          that, we send our picture maker the character’s hair, skin and clothes, and whether it is
+          a girl or a boy, never a name. Until you agree, those pictures show a child we made up.
         </Text>
         <PromiseList />
         <ParentOk checked={ticked} onChange={setTicked} />

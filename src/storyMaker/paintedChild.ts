@@ -58,7 +58,7 @@ const children: readonly InventedChild[] = [
  * How the painter is told to draw a made story's child: "a 6-year-old girl with ... wearing ...".
  * The same words on every page, so every page shows the same child.
  *
- * With `look` it is the family's own character: its hair, skin and clothes, and nothing else about
+ * With `look` it is the family's own character: girl or boy, hair, skin and clothes, and nothing else about
  * the child (see `lookInWords`). Every child is 6 to the painter, whatever their real age. Pass it
  * only for a family that agrees to today's promise. Without it, it is a child we made up, picked
  * by the story's id alone.
@@ -67,7 +67,7 @@ export function paintedChild(
   story: { readonly id: string; readonly mood: string },
   look?: LookValues,
 ): string {
-  if (look) return `a 6-year-old child ${lookInWords(look)}`;
+  if (look) return `a 6-year-old ${look.kid} ${lookInWords(look)}`;
   const { who, day, night } = seededRandom(numberFrom(story.id)).pick(children);
   return `a 6-year-old ${who}, wearing ${story.mood === 'bedtime' ? night : day}`;
 }

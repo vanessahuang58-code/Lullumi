@@ -107,7 +107,7 @@ describe('who stars in the pictures', () => {
   it("is the family's own character once a grown-up agreed to today's promise", async () => {
     agree(promiseVersion);
     const words = await star('made-1');
-    expect(words).toMatch(/^a 6-year-old child with very dark brown skin and .* wearing /);
+    expect(words).toMatch(/^a 6-year-old boy with very dark brown skin and .* wearing /);
     expect(await star('made-2')).toBe(words);
   });
 
