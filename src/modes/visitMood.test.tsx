@@ -7,11 +7,11 @@ import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
-import { ModeSettingsPanel } from './ModeSettingsPanel';
+import { NightSettings } from '@/parents/NightSettings';
 import { useMoodUntilTheClockTurns, useTimeOfDay } from './useMode';
 
 beforeEach(() => {
-  jest.useFakeTimers({ now: new Date(2026, 0, 5, 18, 58) });
+  jest.useFakeTimers({ now: new Date(2026, 0, 5, 17, 58) });
   save('mode-settings', { choice: 'auto' });
 });
 afterEach(() => {
@@ -36,7 +36,7 @@ async function open() {
     <DataProvider>
       <ThemeRoot>
         <Now />
-        <ModeSettingsPanel />
+        <NightSettings />
       </ThemeRoot>
     </DataProvider>,
   );
@@ -53,7 +53,7 @@ it('turns the app for this visit, until the clock turns', async () => {
   fireEvent.click(screen.getByTestId('adventure'));
   expect(now()).toBe('day');
 
-  // 7 pm: Auto turns to Night, whatever was tapped before.
+  // 6 pm: Auto turns to Night, whatever was tapped before.
   await minutes(3);
   expect(now()).toBe('night');
   fireEvent.click(screen.getByTestId('adventure'));
@@ -66,7 +66,7 @@ it('turns the app for this visit, until the clock turns', async () => {
 it('follows a grown-up who sets Day or Night after a tap', async () => {
   await open();
   fireEvent.click(screen.getByTestId('adventure'));
-  await act(async () => void fireEvent.click(screen.getByRole('radio', { name: /Night/ })));
+  await act(async () => void fireEvent.click(screen.getByRole('radio', { name: 'Night' })));
   expect(now()).toBe('night');
   expect(loadSaved('mode-settings')).toEqual({ choice: 'night' });
 });

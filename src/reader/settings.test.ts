@@ -2,13 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { loadSaved, save } from '@/storage/device';
 
-import {
-  Bookmark,
-  bookLookOf,
-  nameSoundOf,
-  ReaderSettings,
-  saveReaderSettings,
-} from './settings';
+import { Bookmark, bookLookOf, nameSoundOf, ReaderSettings, saveReaderSettings } from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {

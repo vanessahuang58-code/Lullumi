@@ -295,7 +295,7 @@ describe('Reader', () => {
     expect(loadSaved('reader-settings')).toMatchObject({
       name: 'Mia',
       grade: '2',
-        autopilot: false,
+      autopilot: false,
     });
   });
 
@@ -709,8 +709,7 @@ describe('Reader', () => {
     expect(screen.queryByText(/Are you tired yet/)).toBeNull();
     cleanup();
     renderReader('collected-clouds');
-    // The name is saved now, so the book opens straight away.
-    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    await openAs('Arya');
     for (let i = 0; i < 8; i++) hearPage();
     expect(
       await screen.findByText(
