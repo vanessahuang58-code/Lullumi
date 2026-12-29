@@ -232,6 +232,7 @@
 "silent": ["5884c2624c2a97f27fe62fba7ac56bda"],
 "specta[cles]": ["5556ed727cca846a2bc496d23ec77292"],
 "{name} and Lumi visit Chloé in France.": ["{name}", 0.02, "3ab1d0178723b51f000bf6688380900a"],
+"{name} climbs up the green hill behind the cottage, where it’s good to think.": ["{name}", 0.02, "0f600fc6c266a9c82fbff2986c0ffd19"],
 "{name} finishes the homework.": ["{name}", 0.02, "c4e38ec30268"],
 "{name} gently puts the little star back on the bear’s face.": ["{name}", 0.09, "7abe8a0c390cb51e0a0464b224d40f35"],
 "{name} is sleeping over at a mouse house.": ["{name}", 0.02, "1e78e665af9aa1fec8cf77fcc89f6164"],

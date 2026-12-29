@@ -271,6 +271,7 @@
 "“I think it’s a sleeping giant,” whispers Otto.": ["d6b2920153b30650afcc538d92bddec5"],
 "“Is that a bit too nice?” asks Grandad.": ["054246868ff3178416941386731f0dc2"],
 "“It took all NIGHT.": ["54f7fc7a3b1a074184fad96ece8eca60"],
+"“It’s as if they’re saving a place for somebody,” says {name}.": ["8a4341d82f135c2cead197506b0a744b", 0.02, "{name}."],
 "“It’s spring.”": ["5757f2e2dd8977912547fda29899d894"],
 "“Lemon, how sour should it be?”": ["d84940f993f10eb99affd1b0d6d0e7cf"],
 "“Let’s go and look,” says {name}.": ["7327b4aad87f2747256e02b057bc428d", 0.02, "{name}."],

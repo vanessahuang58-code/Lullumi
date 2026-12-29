@@ -249,6 +249,7 @@
 "{name} sits close to Bleep, quiet and kind.": ["{name}", 0.02, "e72c9ca3fa112e67062de00fc8e44cef"],
 "{name} sits down with him.": ["{name}", 0.02, "d603667de0a54bf0352bcde02b27679b"],
 "{name} sits on my bank and watches carefully.": ["{name}", 0.02, "86817be3926d05ed8aa0bae6192d55d1"],
+"{name} watches closely this time, and there it is.": ["{name}", 0.02, "d8da87f893acdf34757c1a5f092f50b3"],
 "{name} writes {name} at the bottom, and adds it to the chest.": ["{name}", 0.02, "0ff40c61b29046968d3c1088d132a7a7", 0.02, "{name}", 0.02, "06134f7124f309d1da09b1d7c84e226b"],
 "{name}: “Maybe don’t.”": ["{name}", 0.02, "91952a836e9165599b0438adacc5dd70"],
 "“All right,” says Mrs Cudworth.": ["f6ab6878ac87dc552949882b797c6cf9"],

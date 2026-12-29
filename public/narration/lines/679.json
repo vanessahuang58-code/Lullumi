@@ -233,6 +233,7 @@
 "“Happy birthday, Granny!” says Dunstable.": ["debdd179283ccef6ce060dd650a46eec"],
 "“He’s a dog, love,” says Mum.": ["9b69a7dc3d68d898dd88bcfa5c8f72eb"],
 "“I look very important indeed.”": ["1aed0db8eb94755e50a0ebbc7a463650"],
+"“It’s as if they’re saving a place,” says {name}.": ["08269f3cdeda7b06e3abea65fd4fc5bf", 0.02, "{name}."],
 "“It’s nearly three o’clock,” says {name}.": ["3cd504ba6db9af4892ee4c14f8a822a0", 0.02, "{name}."],
 "“It’s nearly time for me to go,” said Grandpa.": ["b344636823c18b053cffd543be40d718"],
 "“I’m still the best!”": ["8ca1aaf35b707408be4f68857edaec1d"],

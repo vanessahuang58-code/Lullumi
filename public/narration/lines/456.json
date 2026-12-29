@@ -224,6 +224,7 @@
 "wools[trap]": ["51a66fba9ca07edc66338068f3e96ba3"],
 "{name} grows big again.": ["{name}", 0.02, "911167f0dcc7"],
 "{name} has a giant nose!": ["{name}", 0.02, "94e6dd1510e73529f3695264ce88945c"],
+"{name} holds one of Isla’s hands, and the whistle is in the other one.": ["{name}", 0.02, "cb26aed829adb379be42e029a335347c"],
 "{name} is brave.": ["{name}", 0.02, "01ee37ab3d84"],
 "{name} stamped a path through the deep snow, and Lumi hopped along in the footprints.": ["{name}", 0.02, "24ba9ce125e91b7643bc6e662220e2af"],
 "{name} takes the letter to the two foxes.": ["{name}", 0.03, "edaff5a9b7837f8e3ee60fde408b1aa4"],

@@ -160,6 +160,7 @@
 "They all look at her.": ["d6af5030ba7dbf870801e4cd8b76073e"],
 "They came pouring out of him!": ["3f1cb07df3c5ca3a11799af28c970f1f"],
 "They have a party every single night, they sing, and they never clean up.": ["1d7d78cd42893a76612574689ab48a54"],
+"They heave the net onto the sand.": ["96399bf73f125491125d2d9ae42c363c"],
 "They looked out of the little round window.": ["978354b170db9fa01c083c340fba65f0"],
 "This is everything you need to know about Mrs. Mirelda Quiltsby.": ["f64c266f5028a8ef1f4fcaf12b054f8e"],
 "Two countries sing his songs!": ["6fcd78b6a7c3f4953df8f33a57deb15d"],
@@ -274,6 +275,7 @@
 "“What happened next?”": ["cb837481a298b2a212f4c068b1554455"],
 "“When you go slow, you can see how pretty the river is.”": ["25fc8deb65d4e06954fe359b15b12028"],
 "“You can come with us!": ["5cc56091ab7bd3118b7618224905b7c7"],
+"“You have to tell her about the coat,” whispers {name}.": ["44e765af26437a785d5551d4f7d17357", 0.02, "{name}."],
 "…You didn’t shake it.": ["55469c260ee3ce7cfb350091ca5a5490"],
 "": []
 }

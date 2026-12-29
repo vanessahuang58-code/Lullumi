@@ -238,6 +238,7 @@
 "“I want the spaghetti,” says Dad.": ["e0f5c16e79716e38406070f4665703de"],
 "“Is it THIS big?”": ["b9aa5a1c984fe0730e71f1521d208fd6"],
 "“It’s okay to feel left out,” says {name}.": ["c90367641513a976d675daf5ee48ebcb", 0.02, "{name}."],
+"“I’d have said thank you, too.”": ["7309466821b947e2cbfd55f5479333a6"],
 "“I’m being looked at,” says Stretch.": ["5409163d34425b7bd77f9f17eab2b17a"],
 "“I’m off on a journey,” says Drizzle.": ["a4ffa241491677c9e89884187522418c"],
 "“Look, Merlin!” says {name}.": ["0069df00d95f5aadccc0fe6ef9d5f036", 0.02, "{name}."],

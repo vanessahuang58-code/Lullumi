@@ -219,6 +219,7 @@
 "{name} thinks hard about Barnacle, the cat who naps all day long.": ["{name}", 0.02, "52ffdfdaaf457bcefa68f973d6a8294a"],
 "{name} waves with stiff robot arms.": ["{name}", 0.02, "e6524ac163627a50682a58da648eb17d"],
 "{name} whispers, “Imogen, can we help?”": ["{name}", 0.02, "89389aa732eca9446b3a6f8093ac8834"],
+"“All right is hard to measure.”": ["eadfbb27682272b8d3e020baa30c7d6e"],
 "“Are you coming?”": ["76a84152f331f91a066b3d34b9899759"],
 "“Are you okay?” asks {name}.": ["3445460f56be2ee466d469ebb1e6ba91", 0.02, "{name}."],
 "“But they came.”": ["bf911605c75c291fad1f17a8e2e4df2f"],

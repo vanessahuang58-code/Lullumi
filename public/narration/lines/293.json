@@ -73,6 +73,7 @@
 "I still turn green some days.": ["b193cb6103caef7c7a710c0a95d11c5c"],
 "I think they’re jealous.": ["9e0c2c042a30f9e0a97378f16265ef10"],
 "In marble, clink means thank you.": ["10207c458a354106e5cf5649e6b31a0b"],
+"In the dark bedroom, {name} finds Isla on the floor beside the open box.": ["494ed84b0b00da7662aee9318b3b303b", 0.15, "{name}", 0.02, "5a660ef48329e18654dc03d887dcdde6"],
 "In the dark, three crane tummies glow green, full of moonbeans, like lanterns under their feathers!": ["05f64dc96a0d5079bf31edd38395a6e3"],
 "In the morning, {name} has a shiny coin.": ["3e0e504dda7b9a2fc3d6a373f31f7788", 0.15, "{name}", 0.02, "75d9e4d1565f3e80233130857266a732"],
 "In the shadows sits an enormous lion with little pink desert flowers tucked all through his golden mane.": ["73835aea5655d0bc8ddec98681ef5a29"],

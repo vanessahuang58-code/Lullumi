@@ -14,6 +14,7 @@
 "And stuck.": ["3d772ff5db888594cdc0a2d9b5f35835"],
 "And the star does what stars do when they’re very, very happy.": ["1997f95af498be636a10387420fecffb"],
 "Animals come to this big hall when they have a problem.": ["4e9d9dd3d2ee0dd51e1aaee00abf0d87"],
+"Away go the trumpets, the castle, the house and the roof.": ["7ae70c2bff8eac25987eecf075756993"],
 "Bees make wax.": ["84d87f4f1f1083b2b9fb909ee1a918d1"],
 "Below it is a tunnel lit by glowing roots, with signposts, an underground stream, a mole train and a sign that says “To the Treasure.”": ["8821bac2dbf9af81fab18573dc81b0d0"],
 "Bosco laughs at himself.": ["a47d6634c72884fba90084ec66836be8"],
@@ -158,6 +159,7 @@
 "The snowy moon settles on a mountaintop, white on white, so quietly that even the snow does not notice and you can hardly see it at all.": ["e943a95e713450b78796250cff3c907c"],
 "The toast pops up and lands on the cat!": ["59ef757273e788c641dd873325bb52ed"],
 "The train gives a gentle, sleepy whistle, wheeee, and off they glide into the velvety night.": ["0f60f1b53e67e63acd2e2f06996c4bb3"],
+"The waves stop.": ["b405274d56c267c1e416d618f121d72e"],
 "The wind brushes across the wheat like a big, gentle hand stroking a sleeping cat.": ["fb06fd7190f66e7a86b0fd07af871058"],
 "Then he puts them on.": ["9595fc233f1f2595ae01a976f002984c"],
 "Then old Orla, with one long yawn.": ["6d69684af182d1d8377d85b00664ae0d"],
@@ -281,6 +283,7 @@
 "“Wise Walrus, why are we so bored?” asks {name}.": ["5fff0d3e89047ecd41d4712069ee9b9c", 0.02, "{name}."],
 "“You are very mad,” says Dad.": ["3c1ff51791133c012ae6c3bcf377b67c"],
 "“You didn’t help me!” he says.": ["8f0895d0957754d20540ce555ea543a5"],
+"“You have to tell her about the coat,” says {name}.": ["b9a9396b74b401288a65ad5648ef5ba4", 0.02, "{name}."],
 "“You kept telling me, and I kept guessing pizza.": ["56dc7eed06760e20b0e9b05bc07519eb"],
 "": []
 }

@@ -216,6 +216,7 @@
 "whomp[ing]": ["5f3d23c8c5bb73f027351198d6282d08"],
 "{name} and Lumi sprinkle a pinch of star dust and shrink as tiny as acorns, so they can come and visit.": ["{name}", 0.02, "c958897c9ee7c60353edd07fe59397cb"],
 "{name} and Tippet dance.": ["{name}", 0.02, "450655853845d1410c2b29e74fbbe049"],
+"{name} finds Isla on the floor by her bed.": ["{name}", 0.02, "300b1057af997867accf890698b34531"],
 "{name} gives Pip a big, friendly wave.": ["{name}", 0.02, "928674d0904274b0c90c010b3889ff60"],
 "{name} has a book full of stickers.": ["{name}", 0.02, "1b47380e7825f4cf54c6231e492899c1"],
 "{name} has a magic jar full of questions.": ["{name}", 0.02, "9a10d057109cc6bcb186a80da9adcbfb"],

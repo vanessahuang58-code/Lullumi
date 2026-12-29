@@ -226,6 +226,7 @@
 "umbrellas": ["aacb8e970555d7afec90461ff2213506"],
 "zumi": ["3249fcbbf803a2b519e147a13db5cf8e"],
 "{name} asks a girl in a bobble hat.": ["{name}", 0.02, "a7efa2dc0136ee98fb72d082bb0aa256"],
+"{name} can see the moon in them.": ["{name}", 0.02, "2751176a252659a5e945f02b7e32018d"],
 "{name} gently wipes off the paint and the sticker and looks closely at Pip.": ["{name}", 0.02, "c59a9feff6cb7c52997a5bd4c547f181"],
 "{name} is in pajamas with the moon buttons, and Luna the star pup copies everything {name} does, even brushing teeth.": ["{name}", 0.02, "47f009710d4200250c54bb4919fe57fc", 0.02, "{name}", 0.04, "72d69b88c7757e4529cb4ef189ed3b1f"],
 "{name} lay down flat at the edge and shone the lantern slowly all around the hole, the way I never do.": ["{name}", 0.02, "7167d0827e4224d62b351eb324ad8c4a"],

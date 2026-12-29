@@ -223,9 +223,11 @@
 "“That’s why, on this day, we always share our soup with anyone who’s hungry.”": ["124bb1798560f740cd4b3f82ef37ce14"],
 "“Then Alan had a little boy named Christopher Robin.": ["2dbef83294e8dd2de2678a86f9b88998"],
 "“There’s one thing I can really do,” says the frog.": ["e003c37da35ae411033a382e3fd5cdc2"],
+"“They’ve lost someone,” whispers {name}.": ["7141fb08ca8e349ec0b91dd310d70465", 0.02, "{name}."],
 "“We were silly to boast,” says Madame Ribbitson, looking down at her webbed toes.": ["8758ca1733b94d7e8ed0085498a7583c"],
 "“Well, until morning.”": ["f4e8c93a4e48d7551f2eb24b926206f1"],
 "“Why do you want to be scary?” asks {name}.": ["2feb1bff1edc7e3d10c0ebadd2b6e1dd", 0.02, "{name}."],
+"“Yes… yes… of course, yes,” he says.": ["47ca54bd603c258bd6b854d975e77627"],
 "“You keep doing what everyone else says, and now nobody is happy.": ["2f687f13fb73f2ede8d4b1056e57eb15"],
 "“You’ll never, ever, ever guess!”": ["9311e3115d2d6710f2df4b7b6cf192fe"],
 "": []

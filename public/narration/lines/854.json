@@ -282,6 +282,7 @@
 "“Thank you,” says the wolf.": ["38bad8d21bfd0de4cbcf0fe99411ed5f"],
 "“That must be a mistake.”": ["daeb4f52a8691d9adfc09b0685a5fa89"],
 "“That’s Rory!”": ["b3e4124315304bb9ed12310ea3228134"],
+"“That’s really hard,” says {name}.": ["28573ccea5519dd78c4c17e9e98ba1be", 0.02, "{name}."],
 "“Then there will be acorns for both of you.”": ["626f91a9a8c50a7aa809f7ff399bf172"],
 "“There’s no rule about bats,” says Edwina.": ["c0d3530835a9bded3d150b19f85cf0b5"],
 "“Thirteen.": ["23abab79cf0886bc123d5a2c4af1865a"],

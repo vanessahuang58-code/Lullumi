@@ -232,6 +232,7 @@
 "{name} sings, “There’s something big in little me!”": ["{name}", 0.02, "bb320d1580bf412aad9cf4e05f2e5b8c"],
 "{name} slides slowly, looking at the rivers and hills, and lands softly in the grass.": ["{name}", 0.02, "360883423c33fc878a7cb52654c65753"],
 "{name} tells a silly joke.": ["{name}", 0.02, "175dcbed0e8699522e510e8d506b3ec1"],
+"{name}, how will you get the fish to look at you: wave both arms or whistle?": ["{name}", 0.15, "86d12089173eefa1c0e4fc75434ec7a4"],
 "“Because nobody can really see tomorrow,” he says.": ["e0a60f6750c785ee2f275b3a372c276c"],
 "“Because you are too gorgeous, glorious, grand and great!”": ["77ced80148cd6373945ddf0555f0cdab"],
 "“Before you, actually.”": ["cbd9bb3762f6f6e0767b11989a93fc04"],

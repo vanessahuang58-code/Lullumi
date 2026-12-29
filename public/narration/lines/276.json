@@ -230,6 +230,7 @@
 "vel[cro]": ["736d10e59a5fc9c0953e1afb9861fd7e"],
 "wander": ["4ad5e029c6b4be31879b36ab10db6696"],
 "{name} even looks in the dog’s bowl.": ["{name}", 0.02, "bf11861b108181f4978d504e2651cc44"],
+"{name} gives Nova a look.": ["{name}", 0.02, "18c46aaf516f27fc75575c57dbb53367"],
 "{name} grabs her ears just in time and pulls her back.": ["{name}", 0.02, "3f6adf326506b1f6a2ff8acbdb49ddf2"],
 "{name} holds up a sticky bun.": ["{name}", 0.02, "04ecb3982fd1e0395d6c2313c32f6dd6"],
 "{name} leans close to Nana’s ear.": ["{name}", 0.02, "ff6519554a74e3c482166e3e074571e0"],
