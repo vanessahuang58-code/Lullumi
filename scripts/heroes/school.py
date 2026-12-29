@@ -145,6 +145,8 @@ BODY = {
 BODY = {p: [q, FAR[p]] if p in FAR else q for p, q in BODY.items()}
 WIPE = {6: [box(534, 280, 549, 304)]}
 NEAR = {}
+# from farther off, or LaMa puts a dark shutter beside the head
+AFAR = {11: 0.3}
 HANDS = {p: [q] for p, q in FAR.items()}
 _arm = [(870, 640), (905, 550), (925, 540), (915, 480), (935, 430), (980, 440), (1005, 500)]
 _five = [(570, 600), (590, 570), (635, 570), (632, 600), (616, 612), (612, 640), (588, 645)]
