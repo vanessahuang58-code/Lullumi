@@ -45,6 +45,7 @@
 "He eats a bun, and the crumbs fall in my water.": ["3bc2d25f5f402f89754aca969984607b"],
 "He floats up one inch.": ["a11668f7072475f55daadfb2ff6b5a06"],
 "He is still all sticky.": ["0873c7cd1b6edc2372395432bc6453c5"],
+"He takes a big breath, the way you do before you jump into a pool.": ["1b8072d5f1da5bc1a44e722b121c1fe8"],
 "He works so hard every single night.": ["9c5d038ae5e06f8194e586a14995e147"],
 "His big paws work like shovels.": ["ced7ccce8baca7dad50841136bb87ae7"],
 "His googly eyes spin round in two different directions.": ["8b9d85aee8d7494ac80b4a2bb2f69244"],
@@ -56,6 +57,8 @@
 "I polish my pencil.": ["56885ea7c257a58804101eec6aba06fd"],
 "I was wrong about you.": ["504f20afb8c3f61461e23de9ccf6ba01"],
 "Inside floats a library in the sky, with shelves that go up forever.": ["019c7b0aa0f1864d3143ca92ae7ec0bc"],
+"It’s going very well.": ["13619badf377b9235eb58b2ad0dac2ed"],
+"It’s only as high as your ankle.": ["2811e66f23f77d0670b47b200447fe24"],
 "I’m already flying!": ["05b5979899569d03a893abba55be004a"],
 "Just a few.": ["917dc0765ce58284289857bac89ee747"],
 "KA-ZOOO!": ["86e8b70c5e9fda4c77f0026f37cabf26"],
@@ -233,6 +236,7 @@
 "“Let’s look at them together,” says {name}.": ["75fff3685c56d3f60dc3b674681cea2c", 0.02, "{name}."],
 "“Lucky duck!”": ["cd9453f9627a863af996f58973631e58"],
 "“Lumi, are you scared?” asks {name}.": ["7f2b2d78cab13829f730a7d28210c334", 0.02, "{name}."],
+"“Nobody’s cross,” he says.": ["30380e7dff01c7289c52f8f3c7b676ea"],
 "“OUT!": ["db94b322920e994177a968af72d3b815"],
 "“Oh, and climbing trees.”": ["bb329a80c1f6c73d62177015bf2fe6a9"],
 "“Or a shooting star.": ["b02a5761bcb8e3f12db70c4f92ddea70"],
@@ -247,5 +251,6 @@
 "“This story is a sing-along, {name}!": ["12564d224e37a7d534351803e9fd90a4", 0.15, "{name}."],
 "“We have JOBS.”": ["4a54050652b2171f4606887911b3aa55"],
 "“We?": ["9b6b5ea2256a1c5cb1ef85e7003b0bc4"],
+"“You could always use the door,” says {name}.": ["b2cabe3ae2022149675133f17e04460e", 0.02, "{name}."],
 "": []
 }

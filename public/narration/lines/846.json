@@ -135,6 +135,7 @@
 "Then the grumpy old whale’s favourite humming shell sinks into a crack only a sprat can fit through, and {name} lights the way down to a glowing anglerfish with a golden test.": ["3e0661851639f1c92a94f7b299eaa971", 0.02, "{name}", 0.02, "0e7b392bb58dd0d1597e798cb3fbf896"],
 "Then they pass all the dishes round the table, and share, and chat, and laugh, and eat, and eat some more, until they’re all as round and full as little pumpkins.": ["5be9dd857032049787ac3ae409595cf3"],
 "There’s a mark in the old jam.": ["238d407352c7d2c4fa7dbe3c78b6e5c6"],
+"There’s soup!”": ["eb56519760de0c56c4ee10df1177703f"],
 "They do not look alike.": ["7fef048bfd50b4f3ef6017d33a0d8f43"],
 "They hold the umbrella out the window together, and the wind fills it up with a pop.": ["0f15f9285b3c40112f640da02a3962b0"],
 "They tiptoe out and down to the moonlit pond, past the whispering reeds.": ["f92928aad397d1819466664822f6560e"],
@@ -207,6 +208,7 @@
 "{name} puts on a brand-new purple witch costume with a pointy hat and goes trick-or-treating with friends.": ["{name}", 0.04, "bc7298dbf100da236be5eb765a58baa3"],
 "{name} reaches into one pocket, then the other, then the first one again, just in case…": ["{name}", 0.02, "4478720298ce8fa74cbd4f4f12dd5eaa"],
 "{name} rows home along the moonbeams, climbs into bed, and keeps breathing slow and sleepy, in and out, until dreams arrive.": ["{name}", 0.02, "dc28db3c6c00"],
+"{name} stands on a brick, and looks at twelve snails, and forgets every one of the long words.": ["{name}", 0.02, "c0f77a6b17ca10e849e83c2c72a084b4"],
 "{name} swims down in a big bubble helmet.": ["{name}", 0.02, "19217d4491deb1a09e650dc0aa883ad2"],
 "{name} waits quietly while Scrimshaw catches his breath.": ["{name}", 0.02, "65dec268b3c477d2b6263d3af6c5e59e"],
 "{name} wakes up, because of the glugging.": ["{name}", 0.02, "a0325ffd3df68eabb358dd251dbfcfdf"],
@@ -223,7 +225,10 @@
 "“Grandpa, you’re the band.”": ["f02c7aae624286441ab7f344d291396f"],
 "“Hmmmf.": ["3b0c1bb31229f0318e00c27218af1894"],
 "“I fetch sticks!": ["0fa97427dd65266d389e80d5520123e1"],
+"“I have a surprise for you,” says {name}.": ["c51b502ade8734a5c1357d301a13eab7", 0.02, "{name}."],
 "“I made it all up.": ["45b8116f2ee2f9818856257ddcf590de"],
+"“Is it your first day, too?” asks Mom.": ["fc97c62b950d6fd22f47bee9f31b3fed"],
+"“Is that good for your back?” she says, and she has a go.": ["acb3e3e6445250412abdbd3cfc330121"],
 "“I’m sorry, everyone!”": ["58f8ee6da3c2d3f336604b05f4f0f08e"],
 "“I’m too long and too bendy to dance,” sighs Rizo.": ["760de4f4e2a864ce6b89ba18fd5c9a97"],
 "“My nose!”": ["63286bc997c86512d72bf5cd1d8f29a9"],
@@ -240,5 +245,6 @@
 "“Well, that was a rocky start!”": ["b9dea11b6e83e9baf0f7323f5f9a8ef9"],
 "“You are NOT a dove!” say the doves, not unkindly, but very, very firmly.": ["bb42761862e347e43d6ae0419c938aeb"],
 "“You can dress a monkey as a swan,” he says, “but she is still a monkey.": ["32140f65d2bfc2bbd27c84a862832fab"],
+"“You stay on.": ["5ccb944341c62accef44c6ccce4d1e50"],
 "": []
 }
