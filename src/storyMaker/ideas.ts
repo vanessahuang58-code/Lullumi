@@ -18,6 +18,8 @@ export interface IdeaFriend {
   readonly ingredient?: Ingredient;
   /** The name the child gave it. */
   readonly name?: string;
+  /** How it looks: "tiny". */
+  readonly look?: string;
   /** What the child said about it, in story words: "who loved pancakes". */
   readonly about?: string;
 }
@@ -25,6 +27,8 @@ export interface IdeaFriend {
 /** What the mixer understood from a child's idea. */
 export interface Idea {
   readonly friend?: IdeaFriend;
+  /** Another animal, creature or gentle person it named: the snail in "a bear and a snail". */
+  readonly secondFriend?: IdeaFriend;
   readonly foods: readonly string[];
   readonly things: readonly string[];
   readonly toys: readonly string[];
@@ -283,6 +287,15 @@ function findIngredient(words: string): Ingredient | undefined {
   return [words, ...singulars(words)].map((w) => map.get(w)).find(Boolean);
 }
 
+/**
+ * How a story says what it found: the list's own words, but a plain "bear" stays a bear,
+ * though it finds the "black bear".
+ */
+function sayAs(words: string, item: Ingredient): string {
+  const sort = [words, ...singulars(words)].find((w) => sortWords.includes(w));
+  return sort ?? item.text;
+}
+
 /** The singular of a plural the dictionary knows ("dragons": "dragon"), or the word itself. */
 function singular(word: string, dictionary: Dictionary): string {
   return singulars(word).find((base) => dictionary.lookup(base)) ?? word;
@@ -330,6 +343,34 @@ const decksWithLooks: ReadonlySet<DeckName> = new Set([
   'plants',
 ] as const);
 
+/** Someone an idea names, and where: the words from `start` to `end`. */
+interface Being {
+  readonly said: string;
+  readonly start: number;
+  readonly end: number;
+}
+
+/** Words after which an animal is no friend of its own: "eats fish", "is a pirate", "like a lion". */
+const eatingOrBeing = new Set(
+  'eat eats eating ate is was are were be become becomes like as'.split(' '),
+);
+
+/**
+ * Whether someone an idea names besides its friend can come along: not what a friend eats or is,
+ * and not part of another word ("a pirate cat", "fish sandwiches").
+ */
+function comesAlong(
+  { start, end }: Being,
+  words: readonly string[],
+  followsOn: (at: number) => boolean,
+  isNamed: (at: number) => boolean,
+): boolean {
+  if ((followsOn(start) && isNamed(start - 1)) || (followsOn(end + 1) && isNamed(end + 1)))
+    return false;
+  const from = Math.max(words.lastIndexOf('and', start), words.lastIndexOf('with', start)) + 1;
+  return !words.slice(from, start).some((word) => eatingOrBeing.has(word));
+}
+
 /**
  * What a child's idea asks for. Blocked words are dropped first. Then the
  * idea's words are matched to the ingredient lists ("baby dragon", "pancakes"),
@@ -344,14 +385,15 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
   /** Whether only a space parts the word at `i` from the one before it. */
   const followsOn = (i: number) =>
     i > 0 &&
+    i < matches.length &&
     original.slice(matches[i - 1]!.index + tokens[i - 1]!.length, matches[i]!.index).trim() === '';
   const lower = tokens.map((t) => t.toLowerCase());
 
   const heard: string[] = [];
   const words = new Set<string>();
-  const found: { deck: DeckName; group: string; text: string; end: number }[] = [];
-  const people: { word: string; end: number }[] = [];
-  let name: string | undefined;
+  const found: (Being & { deck: DeckName; group: string; text: string })[] = [];
+  const people: Being[] = [];
+  const names: { name: string; at: number }[] = [];
   let place: Setting | undefined;
 
   for (let i = 0; i < lower.length; i++) {
@@ -361,7 +403,8 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       if (/^[A-Za-z]{2,14}$/.test(given) && !skipWords.has(given.toLowerCase())) {
         // A name we can't vouch for ("Fuk") is skipped, and the friend gets one of ours.
         if (isFriendlyName(given)) {
-          name = capitalize(given);
+          const name = capitalize(given);
+          names.push({ name, at: i });
           heard.push(name);
         }
         i++;
@@ -379,22 +422,29 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       const item = findIngredient(run);
       if (item) {
         const last = found.at(-1);
-        let said = item.text;
+        let said = sayAs(run, item);
         if (
           item.deck === 'foods' &&
           last?.deck === 'foods' &&
           last.end === i - 1 &&
-          last.text !== item.text &&
+          last.said !== item.text &&
           followsOn(i)
         ) {
           // "blueberry pancakes" are one food; "blueberry, pancakes" are two.
-          said = `${last.text} ${item.text}`;
+          said = `${last.said} ${item.text}`;
           found.pop();
           heard.pop();
         } else if (decksWithLooks.has(item.deck)) {
           said = [lookBefore(lower, i), item.text].filter(Boolean).join(' ');
         }
-        found.push({ deck: item.deck, group: item.group, text: said, end: i + length - 1 });
+        found.push({
+          deck: item.deck,
+          group: item.group,
+          text: item.text,
+          said,
+          start: i,
+          end: i + length - 1,
+        });
         heard.push(said);
         i += length - 1;
         matched = true;
@@ -417,47 +467,81 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
     // As it is first: "princess" is no plural of "princes".
     const person = [word, singular(word, dictionary)].find((w) => gentlePeople.has(w));
     if (!doing && person && !notFriends.has(word)) {
-      people.push({ word: person, end: i });
+      people.push({ said: person, start: i, end: i });
     }
   }
 
   const ofDeck = (...deckNames: DeckName[]) =>
-    found.filter((f) => deckNames.includes(f.deck)).map((f) => f.text);
+    found.filter((f) => deckNames.includes(f.deck)).map((f) => f.said);
 
   // The friend: the first animal or creature from our lists, else someone from our jobs list
   // ("a firefighter named Sam"), else an animal or gentle person the dictionary knows
   // ("a kinkajou", "a mermaid"). A job that is the friend is not also a helper.
-  const listed =
-    found.find((f) => f.deck === 'animals' || f.deck === 'creatures') ??
-    found.find((f) => f.deck === 'jobs');
-  const fromDictionary = people[0];
-  let friend: IdeaFriend | undefined;
-  if (listed) {
-    friend = {
-      kind: listed.text,
-      ingredient: { deck: listed.deck, group: listed.group, text: listed.text },
+  const animals = found.filter((f) => f.deck === 'animals' || f.deck === 'creatures');
+  const listed = animals[0] ?? found.find((f) => f.deck === 'jobs');
+  const main = listed ?? people[0];
+  // Someone with a job counts once the child names them ("a firefighter named Sam").
+  const namedJobs = found.filter(
+    (f) => f.deck === 'jobs' && names.some(({ at }) => at === f.end + 1),
+  );
+  const beings = [...animals, ...people, ...namedJobs].sort((a, b) => a.start - b.start);
+  /** The name given right after someone, before the next one is named. */
+  const nameOf = (being: Being) => {
+    const next = beings.find((other) => other.start > being.end)?.start ?? Infinity;
+    return names.find(({ at }) => at > being.end && at < next)?.name;
+  };
+  /** Someone the idea names, with their name and what they do: "a polar bear who...". */
+  const friendFrom = (being: Being): IdeaFriend => {
+    const name = nameOf(being);
+    const look = lookBefore(lower, being.start);
+    const about = clauseAfter(lower, being.end);
+    return {
+      kind: being.said,
+      ...(name && { name }),
+      ...(look && { look }),
+      ...(about && { about }),
     };
-  } else if (fromDictionary) {
-    friend = { kind: fromDictionary.word };
-    heard.push(fromDictionary.word);
-  } else if (name) {
-    friend = {};
+  };
+  const named = (at: number) => [...found, ...people].some((b) => b.start <= at && at <= b.end);
+  // The friend's own clause may name an animal too: "a cat who loves bees".
+  const inClause = (being: Being) =>
+    main &&
+    clauseAfter(lower, main.end)?.includes(lower.slice(being.start, being.end + 1).join(' '));
+  const second = beings.find(
+    (being) =>
+      main &&
+      being !== main &&
+      being.said !== main.said &&
+      !inClause(being) &&
+      comesAlong(being, lower, followsOn, named),
+  );
+  let friend: IdeaFriend | undefined;
+  if (main) {
+    // A name given anywhere else is the friend's, unless it is the second one's.
+    const name = nameOf(main) ?? names.find((n) => !second || n.name !== nameOf(second))?.name;
+    friend = {
+      ...friendFrom(main),
+      ...(name && { name }),
+      ...(listed && {
+        ingredient: { deck: listed.deck, group: listed.group, text: listed.text },
+      }),
+    };
+    if (!listed) heard.push(main.said);
+  } else if (names[0]) {
+    friend = { name: names[0].name };
   }
-  if (friend) {
-    // Where the friend's words end, so "a polar bear who..." reads its clause too.
-    const end = listed?.end ?? fromDictionary?.end ?? -1;
-    const about = end >= 0 ? clauseAfter(lower, end) : undefined;
-    friend = { ...friend, ...(name && { name }), ...(about && { about }) };
-  }
+  const secondFriend = second && friendFrom(second);
+  if (secondFriend?.kind) heard.push(secondFriend.kind);
 
   return {
     ...(friend && { friend }),
+    ...(secondFriend && { secondFriend }),
     foods: ofDeck('foods'),
     things: ofDeck('objects'),
     toys: ofDeck('play'),
     rides: ofDeck('travel'),
     instruments: ofDeck('music'),
-    helpers: ofDeck('jobs').filter((job) => job !== listed?.text),
+    helpers: ofDeck('jobs').filter((job) => job !== listed?.said && job !== second?.said),
     plants: ofDeck('plants'),
     ...(place && { place }),
     words,
