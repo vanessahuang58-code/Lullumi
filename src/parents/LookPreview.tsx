@@ -5,10 +5,10 @@ import { StyleSheet, View } from 'react-native';
 import lookOne from '@/assets/dashboard/look-1.webp';
 import lookTwo from '@/assets/dashboard/look-2.webp';
 import type { BookLook } from '@/reader/settings';
-import { brand } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { useWide } from '@/ui/wide';
 
+import { Label } from './controls';
 import { sky } from './sky';
 
 /** How each look of a book is named and told, with what a phone does differently. */
@@ -65,11 +65,10 @@ export function LookPreview({ look, name }: { readonly look: BookLook; readonly 
         </View>
       </View>
       <View style={styles.caption}>
-        <Text style={styles.label}>{looks[look].name}</Text>
-        <Text style={styles.help}>
-          {looks[look].about}
-          {wide ? null : looks[look].phone}
-        </Text>
+        <Label
+          label={looks[look].name}
+          help={looks[look].about + (wide ? '' : looks[look].phone)}
+        />
       </View>
     </View>
   );
@@ -109,6 +108,4 @@ const styles = StyleSheet.create({
     width: 1,
     backgroundColor: 'rgba(80, 60, 110, 0.28)',
   },
-  label: { fontSize: 18, lineHeight: 25, fontWeight: 600, color: brand.moonlight },
-  help: { fontSize: 16, lineHeight: 23, color: sky.quiet },
 });

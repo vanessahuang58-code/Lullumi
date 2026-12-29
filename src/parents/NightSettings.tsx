@@ -26,9 +26,6 @@ const interactionText: Readonly<Record<NightInteraction, string>> = {
   full: 'Every choice',
 };
 
-/** Hours move half an hour at a time. */
-const halfHour = 0.5;
-
 /** When night comes and what bedtime is like. Each choice saves as it is made. */
 export function NightSettings() {
   const { settings, choose, update, help } = useModeChoice();
@@ -53,28 +50,20 @@ export function NightSettings() {
           />
         </Row>
         <OpenRow label="Bedtime hours" value={hoursInWords(settings)}>
-          <Row label="Night starts">
-            <Count
-              label="Night starts"
-              value={nightFrom}
-              {...hoursRange.nightFrom}
-              step={halfHour}
-              say={clockHour}
-              disabled={!byClock}
-              onChange={(hour) => update({ nightFrom: hour })}
-            />
-          </Row>
-          <Row label="Morning starts">
-            <Count
-              label="Morning starts"
-              value={dayFrom}
-              {...hoursRange.dayFrom}
-              step={halfHour}
-              say={clockHour}
-              disabled={!byClock}
-              onChange={(hour) => update({ dayFrom: hour })}
-            />
-          </Row>
+          <HourRow
+            label="Night starts"
+            value={nightFrom}
+            range={hoursRange.nightFrom}
+            disabled={!byClock}
+            onChange={(hour) => update({ nightFrom: hour })}
+          />
+          <HourRow
+            label="Morning starts"
+            value={dayFrom}
+            range={hoursRange.dayFrom}
+            disabled={!byClock}
+            onChange={(hour) => update({ dayFrom: hour })}
+          />
         </OpenRow>
         <SwitchRow
           label="Different on weekends"
@@ -90,17 +79,13 @@ export function NightSettings() {
           }
         />
         {weekendNightFrom === null ? null : (
-          <Row label="Weekend night starts">
-            <Count
-              label="Weekend night starts"
-              value={weekendNightFrom}
-              {...hoursRange.nightFrom}
-              step={halfHour}
-              say={clockHour}
-              disabled={!byClock}
-              onChange={(hour) => update({ weekendNightFrom: hour })}
-            />
-          </Row>
+          <HourRow
+            label="Weekend night starts"
+            value={weekendNightFrom}
+            range={hoursRange.nightFrom}
+            disabled={!byClock}
+            onChange={(hour) => update({ weekendNightFrom: hour })}
+          />
         )}
       </Group>
       <Group title="Bedtime books">
@@ -158,5 +143,35 @@ export function NightSettings() {
       </Group>
       {help}
     </>
+  );
+}
+
+/** A time night or morning starts, moved half an hour at a time. */
+function HourRow({
+  label,
+  value,
+  range,
+  disabled,
+  onChange,
+}: {
+  readonly label: string;
+  readonly value: number;
+  readonly range: { readonly min: number; readonly max: number };
+  readonly disabled: boolean;
+  readonly onChange: (hour: number) => void;
+}) {
+  return (
+    <Row label={label}>
+      <Count
+        label={label}
+        value={value}
+        min={range.min}
+        max={range.max}
+        step={0.5}
+        say={clockHour}
+        disabled={disabled}
+        onChange={onChange}
+      />
+    </Row>
   );
 }

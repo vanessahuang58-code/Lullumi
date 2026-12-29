@@ -93,7 +93,8 @@ export function Count({
   );
 }
 
-function Label({ label, help }: { readonly label: string; readonly help?: string }) {
+/** A setting's name, and what it does. */
+export function Label({ label, help }: { readonly label: string; readonly help?: string }) {
   return (
     <>
       <Text style={styles.label}>{label}</Text>
@@ -117,7 +118,7 @@ export function Row({
 }) {
   const below = !useWide() && under;
   return (
-    <View style={[styles.setting, below && styles.under]}>
+    <View style={[styles.divided, styles.setting, below && styles.under]}>
       <View style={[styles.words, below && styles.whole]}>
         <Label label={label} help={help} />
       </View>
@@ -231,9 +232,6 @@ const styles = StyleSheet.create({
     gap: 20,
     minHeight: 64,
     paddingVertical: 12,
-    marginBottom: -1,
-    borderBottomWidth: 1,
-    borderBottomColor: sky.line,
   },
   under: { flexWrap: 'wrap', gap: 10 },
   whole: { flexBasis: '100%' },

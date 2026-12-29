@@ -105,6 +105,8 @@ describe('GrownUps', () => {
       press(/^Language/);
       fireEvent.click(screen.getByRole('radio', { name: 'Español' }));
       await waitFor(() => expect(loadSaved('language')).toEqual({ language: 'es' }));
+      // The question after a book, which Autopilot goes by, is asked in English books only.
+      expect(await screen.findByText('Works with books in English for now.')).toBeTruthy();
     });
 
     it('lets a grown-up pick how hard the words are once Autopilot is off', async () => {
