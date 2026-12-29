@@ -17,7 +17,7 @@ export function StoryCard({
 }: {
   readonly story: Story;
   readonly href?: Href;
-  /** For a wide book: bigger words, and the whole title however long. */
+  /** For a wide book: bigger words. */
   readonly big?: boolean;
 }) {
   return (
@@ -29,7 +29,7 @@ export function StoryCard({
             style={styles.cover}
             accessibilityLabel={`Cover of ${story.title}`}
           />
-          <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
+          <Text role="label" style={big && styles.bigTitle}>
             {story.title}
           </Text>
           {story.blurb ? (

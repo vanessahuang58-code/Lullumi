@@ -53,7 +53,7 @@ describe('Library', () => {
   });
 
   it.each([
-    ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
+    ['night-the-stars-fell-down', 'Lullumi Favorites'],
     ['secret-tunnel-under-the-garden', 'Big Adventures'],
   ])('puts %s on the %s row', (id, shelf) => {
     renderLibrary();

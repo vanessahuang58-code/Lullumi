@@ -1,6 +1,5 @@
 import { useCache, useFetch } from '@data-client/react';
 import {
-  a11yState,
   Checkbox,
   Heading,
   Pressable,
@@ -12,13 +11,14 @@ import {
 import { Image } from '@/ui/Image';
 import { Stack as Screen } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AccountDialog } from '@/account/AccountDialog';
 import { hairstylesWithAccount } from '@/account/AccountPerks';
 import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
 import moreHair from '@/assets/account/hairstyles.webp';
+import { TwoSides } from '@/heroes/TwoSides';
 import { getReaderSettings } from '@/reader/settings';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
@@ -34,6 +34,7 @@ import {
   skinTones,
   type TryHero,
 } from '@/tryStory/tryHero';
+import { Choice, faceSize, Pick, pickStyles } from '@/tryStory/Picks';
 import { TryCover, TryFace, TryPage } from '@/tryStory/TryPictures';
 import { Band } from '@/ui/Band';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -160,134 +161,96 @@ function Maker({
           Make the hero look like your child, then read the book together. No account needed.
         </Text>
       </Stack>
-      <View style={styles.maker}>
-        <View style={styles.coverSide}>
+      <TwoSides
+        picture={
           <View style={styles.cover}>
             <TryCover hero={hero} />
           </View>
-        </View>
-        <View style={styles.picks}>
-          <NameBox
-            label="Child’s first name"
-            name={hero.name}
-            kindWords={kindWords}
-            placeholder="Mia"
-            maxLength={16}
-          />
+        }
+      >
+        <NameBox
+          label="Child’s first name"
+          name={hero.name}
+          kindWords={kindWords}
+          placeholder="Mia"
+          maxLength={16}
+        />
 
-          <Choice label="Hair">
-            {hairStyles.map(({ name }, hairStyle) => (
-              <Pick
-                key={name}
-                label={name}
-                picked={hairStyle === hero.hairStyle}
-                onPick={() => onChange({ ...hero, hairStyle })}
-                style={styles.facePick}
-              >
-                <TryFace hero={{ ...hero, hairStyle }} size={faceSize} />
-              </Pick>
-            ))}
-            {onSeeMore && (
-              <Pressable
-                style={[styles.facePick, styles.more]}
-                onPress={onSeeMore}
-                accessibilityRole="button"
-                accessibilityLabel="More hairstyles come with a free account"
-              >
-                <Image
-                  source={moreHair}
-                  style={styles.moreArt}
-                  contentFit="cover"
-                  accessible={false}
-                />
-                <Text role="label" style={styles.moreWords}>
-                  {hairstylesWithAccount}+ styles
-                </Text>
-              </Pressable>
-            )}
-          </Choice>
-
-          <Choice label="Hair color">
-            {hairColors.map(({ name, color }, hairColor) => (
-              <Pick
-                key={name}
-                label={name}
-                picked={hairColor === hero.hairColor}
-                onPick={() => onChange({ ...hero, hairColor })}
-                style={[styles.dot, { backgroundColor: color }]}
+        <Choice label="Hair">
+          {hairStyles.map(({ name }, hairStyle) => (
+            <Pick
+              key={name}
+              label={name}
+              picked={hairStyle === hero.hairStyle}
+              onPick={() => onChange({ ...hero, hairStyle })}
+              style={pickStyles.face}
+            >
+              <TryFace hero={{ ...hero, hairStyle }} size={faceSize} />
+            </Pick>
+          ))}
+          {onSeeMore && (
+            <Pressable
+              style={[pickStyles.face, styles.more]}
+              onPress={onSeeMore}
+              accessibilityRole="button"
+              accessibilityLabel="More hairstyles come with a free account"
+            >
+              <Image
+                source={moreHair}
+                style={styles.moreArt}
+                contentFit="cover"
+                accessible={false}
               />
-            ))}
-          </Choice>
+              <Text role="label" style={styles.moreWords}>
+                {hairstylesWithAccount}+ styles
+              </Text>
+            </Pressable>
+          )}
+        </Choice>
 
-          <Choice label="Skin">
-            {skinTones.map(({ name, color }, skin) => (
-              <Pick
-                key={name}
-                label={name}
-                picked={skin === hero.skin}
-                onPick={() => onChange({ ...hero, skin })}
-                style={[styles.dot, { backgroundColor: color }]}
-              />
-            ))}
-          </Choice>
+        <Choice label="Hair color">
+          {hairColors.map(({ name, color }, hairColor) => (
+            <Pick
+              key={name}
+              label={name}
+              picked={hairColor === hero.hairColor}
+              onPick={() => onChange({ ...hero, hairColor })}
+              style={[pickStyles.dot, { backgroundColor: color }]}
+            />
+          ))}
+        </Choice>
 
-          <Checkbox
-            checked={hero.glasses}
-            onCheckedChange={(checked) => onChange({ ...hero, glasses: checked === true })}
-          >
-            Wears glasses
-          </Checkbox>
+        <Choice label="Skin">
+          {skinTones.map(({ name, color }, skin) => (
+            <Pick
+              key={name}
+              label={name}
+              picked={skin === hero.skin}
+              onPick={() => onChange({ ...hero, skin })}
+              style={[pickStyles.dot, { backgroundColor: color }]}
+            />
+          ))}
+        </Choice>
 
-          <SparkButton
-            onPress={() => {
-              if (!kindWords.finish().worried) onOpen();
-            }}
-          >
-            Open my book
-          </SparkButton>
-          <Text role="bodySm" tone="secondary">
-            This quick version isn’t saved. The name and look disappear when you leave.
-          </Text>
-        </View>
-      </View>
+        <Checkbox
+          checked={hero.glasses}
+          onCheckedChange={(checked) => onChange({ ...hero, glasses: checked === true })}
+        >
+          Wears glasses
+        </Checkbox>
+
+        <SparkButton
+          onPress={() => {
+            if (!kindWords.finish().worried) onOpen();
+          }}
+        >
+          Open my book
+        </SparkButton>
+        <Text role="bodySm" tone="secondary">
+          This quick version isn’t saved. The name and look disappear when you leave.
+        </Text>
+      </TwoSides>
     </>
-  );
-}
-
-function Choice({ label, children }: { readonly label: string; readonly children: ReactNode }) {
-  return (
-    <Stack gap="2">
-      <Text role="label">{label}</Text>
-      <View style={styles.choices} accessibilityRole="radiogroup" accessibilityLabel={label}>
-        {children}
-      </View>
-    </Stack>
-  );
-}
-
-function Pick({
-  label,
-  picked,
-  onPick,
-  style,
-  children,
-}: {
-  readonly label: string;
-  readonly picked: boolean;
-  readonly onPick: () => void;
-  readonly style: StyleProp<ViewStyle>;
-  readonly children?: ReactNode;
-}) {
-  return (
-    <Pressable
-      style={[style, picked && styles.picked]}
-      onPress={onPick}
-      accessibilityRole="radio"
-      accessibilityLabel={label}
-      {...a11yState({ checked: picked })}
-    >
-      {children}
-    </Pressable>
   );
 }
 
@@ -347,44 +310,12 @@ function TheEnd({ hero, children }: { readonly hero: TryHero; readonly children:
   );
 }
 
-const faceSize = 68;
-
 const styles = StyleSheet.create({
   // Side by side where both fit, one under the other on a phone.
-  maker: { flexDirection: 'row', flexWrap: 'wrap', gap: 32, alignItems: 'flex-start' },
-  coverSide: { flexGrow: 1, flexShrink: 1, flexBasis: 280, alignItems: 'center' },
-  picks: { flexGrow: 1, flexShrink: 1, flexBasis: 300, gap: 20 },
-  cover: {
-    width: '100%',
-    maxWidth: 460,
-    borderRadius: 16,
-    overflow: 'hidden',
-    boxShadow: `0 0 0 1px ${brand.silverEdge}, 0 0 44px ${brand.silverGlowDim}`,
-  },
-  // Room for four faces in a row, on a phone too.
-  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, maxWidth: 350 },
-  facePick: {
-    width: faceSize + 6,
-    height: faceSize + 6,
-    borderRadius: 18,
-    borderWidth: 3,
-    borderColor: 'transparent',
-    overflow: 'hidden',
-  },
-  picked: {
-    borderColor: brand.silverEdge,
-    boxShadow: `0 0 0 3px ${brand.violet}, 0 0 18px ${brand.silverGlow}`,
-  },
+  cover: { borderRadius: 28, overflow: 'hidden' },
   more: { borderColor: brand.silverEdge, justifyContent: 'flex-end' },
   moreArt: { ...StyleSheet.absoluteFill, opacity: 0.8 },
   moreWords: { textAlign: 'center', fontSize: 13, lineHeight: 20, backgroundColor: brand.night },
-  dot: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    borderWidth: 3,
-    borderColor: 'rgba(255, 255, 255, 0.5)',
-  },
   book: { width: '100%', maxWidth: 980, alignSelf: 'center', gap: 20 },
   leaf: {
     flexDirection: 'row',

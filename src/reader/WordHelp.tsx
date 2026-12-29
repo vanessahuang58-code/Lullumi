@@ -2,13 +2,21 @@ import { a11yState, Button, Dialog, Inline, Stack, Text, useTheme } from '@react
 import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
-import { isNewWord, noteFor, soundParts, tokens } from '@/reading/words';
+import { isNewWord, noteFor, partInWord, soundParts, tokens } from '@/reading/words';
 import { wordToRead } from '@/theme/palette';
+import { cssSize } from '@/ui/wide';
+
+/** On the web only; the iPhone app's pages don't follow the words yet. */
+function bringIntoView(word: unknown) {
+  if (typeof HTMLElement === 'undefined' || !(word instanceof HTMLElement)) return;
+  word.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+}
 
 /**
  * A page's words, big enough to read together. With word help on, each word
  * is a button: a tap says it and opens its word card. `glowing` lights the
- * words heard so far while the child reads aloud.
+ * words heard so far while the child reads aloud, or the words being repeated;
+ * `turn` says it is the child's turn to say them.
  */
 export function PageWords({
   text,
@@ -16,7 +24,10 @@ export function PageWords({
   markNewWords,
   saved,
   glowing,
+  turn = false,
+  follow = false,
   secondary = false,
+  big = false,
 }: {
   readonly text: string;
   /** Opens a word's card; leave out when word help is off. */
@@ -26,16 +37,22 @@ export function PageWords({
   readonly saved?: ReadonlySet<string> | undefined;
   /** One flag per word, true for the words heard so far. */
   readonly glowing?: readonly boolean[] | undefined;
+  readonly turn?: boolean;
+  /** Scrolls the page so the glowing words can be seen, as on a laptop where the picture fills it. */
+  readonly follow?: boolean;
   /** For the line an answer added: read softer, in italics. */
   readonly secondary?: boolean;
+  /** For words with a side of the screen to themselves: they grow with a big screen. */
+  readonly big?: boolean;
 }) {
   const { semantic } = useTheme().theme;
-  const accent = semantic.color.tones.accent;
+  const { accent, success } = semantic.color.tones;
+  const light = turn ? success : accent;
   return (
     <Text
       role="body"
       tone={secondary ? 'secondary' : undefined}
-      style={[styles.words, secondary && styles.line]}
+      style={[styles.words, big && styles.bigWords, secondary && styles.line]}
     >
       {tokens(text).map((token, at) => {
         const lit = glowing?.[at] === true;
@@ -44,7 +61,7 @@ export function PageWords({
         const style = [
           dotted && [styles.dotted, { textDecorationColor: accent.border }],
           star && { color: accent.text, fontWeight: '700' as const },
-          lit && { backgroundColor: accent.subtle, color: accent.text },
+          lit && { backgroundColor: light.subtle, color: light.text },
         ];
         const mark = star ? <Words style={styles.star}>⭐</Words> : null;
         const space = at > 0 ? ' ' : '';
@@ -53,6 +70,8 @@ export function PageWords({
           <Words key={at}>
             {space}
             <Words
+              // The first glowing word gets the ref, so each new glow scrolls once.
+              ref={follow && lit && glowing[at - 1] !== true ? bringIntoView : undefined}
               style={style}
               {...(press && {
                 accessibilityRole: 'button' as const,
@@ -121,7 +140,7 @@ export function WordCard({
               tone="accent"
               variant="soft"
               size="lg"
-              onPress={() => say(parts.join(', '), { slow: true })}
+              onPress={() => say(spoken, { slow: true })}
             >
               🐢 Say it slowly
             </Button>
@@ -170,7 +189,7 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
       variant="outline"
       size="lg"
       accessibilityLabel={`Hear ${part}`}
-      onPress={() => say(part, { slow: true })}
+      onPress={() => say(part, { slow: true, recorded: partInWord(parts, at) })}
     >
       {part}
     </Button>
@@ -179,6 +198,10 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
 
 const styles = StyleSheet.create({
   words: { fontSize: 22, lineHeight: 34 },
+  bigWords: {
+    fontSize: cssSize('clamp(22px, min(100vw / 56, (100vh - 190px) / 24), 32px)', 22),
+    lineHeight: cssSize('1.55', 34),
+  },
   line: { fontStyle: 'italic' },
   star: { fontSize: 13 },
   save: { minHeight: 64 },

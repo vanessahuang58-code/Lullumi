@@ -15,6 +15,7 @@ import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
 jest.mock('./moving');
+jest.mock('@/heroes/books');
 jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 const { mockMoving } = jest.requireMock<{ mockMoving: { fails: number } }>('./moving');
@@ -63,7 +64,7 @@ describe('loadBook', () => {
       expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
       expect(Math.max(x + w, y + h)).toBeLessThanOrEqual(pageSide);
     }
-    expect(scenes.has(book!.hero !== 'painted' && book!.hero ? book!.hero.face[0] : 0)).toBe(true);
+    expect(scenes.has(typeof book!.hero === 'object' ? book!.hero.face[0] : 0)).toBe(true);
   });
 
   it('draws every hairstyle of the builder in the starring style', () => {

@@ -7,11 +7,12 @@ import {
   useReducedMotion,
 } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { hush, say } from '@/reading/speech';
+import { useRecordings } from '@/reading/useStoryteller';
 import type { Language } from '@/language/language';
 import { brand, galaxy } from '@/theme/palette';
 
@@ -44,6 +45,8 @@ export function Question({
   hero,
   night,
   language,
+  readAlong,
+  onStop,
 }: {
   readonly ask: string;
   readonly answers: readonly Answer[];
@@ -58,10 +61,14 @@ export function Question({
   readonly night: boolean;
   /** The language of the words, for the voice that reads them. */
   readonly language: Language;
+  /** Whether it is read aloud as soon as it shows, as the pages before it were. */
+  readonly readAlong: boolean;
+  /** Its reading was tapped off. */
+  readonly onStop: () => void;
 }) {
   const copy = readerWords[language];
   const shown = usePagerIsActive();
-  const reader = useReadAloud(ask, answers, { language, shown });
+  const reader = useReadAloud(ask, answers, { language, shown, readAlong });
   // Pages out of sight in a pager stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   const { height } = useWindowDimensions();
@@ -82,7 +89,14 @@ export function Question({
         </View>
       ) : null}
       <View style={styles.askRow}>
-        <ReadAloudButton copy={copy} reading={reader.part !== undefined} onPress={reader.toggle} />
+        <ReadAloudButton
+          copy={copy}
+          reading={reader.part !== undefined}
+          onPress={() => {
+            if (reader.part !== undefined) onStop();
+            reader.toggle();
+          }}
+        />
         <Text role="body" accessibilityRole="header" aria-level={2} style={styles.ask}>
           {ask}
         </Text>
@@ -123,7 +137,11 @@ type Part = 'ask' | number;
 function useReadAloud(
   ask: string,
   answers: readonly Answer[],
-  { language, shown }: { readonly language: Language; readonly shown: boolean },
+  {
+    language,
+    shown,
+    readAlong,
+  }: { readonly language: Language; readonly shown: boolean; readonly readAlong: boolean },
 ) {
   const [part, setPart] = useState<Part | undefined>(undefined);
   // Whether this page's reading is on, so a page never stops a voice it didn't start.
@@ -141,6 +159,7 @@ function useReadAloud(
       text: readerWords[language].answerAsked(answer.label, index),
     })),
   ];
+  useRecordings(language === 'en' ? lines.map((line) => line.text).join('\n') : '');
   const sayFrom = (at: number) => {
     const line = lines[at];
     reading.current = line !== undefined;
@@ -152,6 +171,10 @@ function useReadAloud(
       onDone: (how) => sayFrom(how === 'said' ? at + 1 : lines.length),
     });
   };
+  const start = useEffectEvent(() => sayFrom(0));
+  useEffect(() => {
+    if (shown && readAlong) start();
+  }, [shown, readAlong]);
   const stop = () => stopReading(reading);
 
   return { part, stop, toggle: () => (part === undefined ? sayFrom(0) : stop()) };

@@ -30,11 +30,25 @@ export class Account extends Entity {
   readonly email: string = '';
   /** Whether the parent has given their OK to the privacy promise. */
   readonly consented: boolean = false;
+  /** False for a parent who only ever signs in with Google, so has no password to change. */
+  readonly hasPassword: boolean = false;
+  /** Which version of the promise that OK was for; empty without one. */
+  readonly consentVersion: string = '';
+  /** When the account was made (ISO time); empty when signed out. */
+  readonly createdAt: string = '';
 
   static override key = 'Account';
 }
 
-const signedOut = { id: 'me', signedIn: false, email: '', consented: false } as const;
+const signedOut = {
+  id: 'me',
+  signedIn: false,
+  email: '',
+  consented: false,
+  hasPassword: false,
+  consentVersion: '',
+  createdAt: '',
+} as const;
 
 function fromUser(user: User | null | undefined) {
   return user
@@ -43,6 +57,9 @@ function fromUser(user: User | null | undefined) {
         signedIn: true,
         email: user.email ?? '',
         consented: typeof user.user_metadata?.consentedAt === 'string',
+        hasPassword: user.app_metadata?.providers?.includes('email') ?? true,
+        consentVersion: String(user.user_metadata?.consentVersion ?? ''),
+        createdAt: user.created_at,
       }
     : signedOut;
 }
@@ -177,6 +194,8 @@ function explain(error: { message: string; code?: string }): AccountProblem {
     return new AccountProblem(
       `Please pick a longer password, at least ${passwordMinLength} characters.`,
     );
+  if (code === 'same_password')
+    return new AccountProblem('That is the password you have now. Please pick a new one.');
   if (code === 'email_address_invalid' || code === 'validation_failed')
     return new AccountProblem('Please check the email address.');
   if (code === 'over_request_rate_limit' || code === 'over_email_send_rate_limit')
@@ -246,6 +265,32 @@ export const logIn = new Endpoint(
     return fromUser(data.user);
   },
   { schema: Account, name: 'logIn', sideEffect: true },
+);
+
+export interface ChangePasswordValues {
+  /** The password they have now, so a phone left open can't change it. */
+  readonly current: string;
+  readonly password: string;
+}
+
+/** Gives the signed-in parent's account a new password, once they show they know the old one. */
+export const changePassword = new Endpoint(
+  async ({ current, password }: ChangePasswordValues) => {
+    const { data } = await accounts().auth.getSession();
+    const email = data.session?.user.email;
+    if (!email) throw new AccountProblem('Please log in again first.');
+    const { error: notThem } = await accounts().auth.signInWithPassword({
+      email,
+      password: current,
+    });
+    if (notThem?.code === 'invalid_credentials')
+      throw new AccountProblem('That isn’t the password you have now. Please try again.');
+    if (notThem) throw explain(notThem);
+    const { data: updated, error } = await accounts().auth.updateUser({ password });
+    if (error) throw explain(error);
+    return fromUser(updated.user);
+  },
+  { schema: Account, name: 'changePassword', sideEffect: true },
 );
 
 export const logOut = new Endpoint(

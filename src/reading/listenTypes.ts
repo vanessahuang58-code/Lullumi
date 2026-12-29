@@ -4,6 +4,8 @@
 export type Hearing = 'ready' | 'needs-download' | 'unavailable';
 
 export interface ListenHandlers {
+  /** The microphone is on: any question about using it was answered. */
+  readonly onStart?: () => void;
   /** Everything heard so far, updated as the child reads. */
   readonly onHeard: (transcript: string) => void;
   /** Listening stopped: the child paused, `stop` was called, or it failed. */

@@ -6,6 +6,14 @@ import back05 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-05.web
 import back06 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-06.webp';
 import back07 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-07.webp';
 import back08 from '@/assets/starring/sock-monster-who-wanted-a-pair/back-08.webp';
+import dark01 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-01.webp';
+import dark02 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-02.webp';
+import dark03 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-03.webp';
+import dark04 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-04.webp';
+import dark05 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-05.webp';
+import dark06 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-06.webp';
+import dark07 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-07.webp';
+import dark08 from '@/assets/starring/sock-monster-who-wanted-a-pair/dark-08.webp';
 import kid01 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-01.webp';
 import kid02 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-02.webp';
 import kid03 from '@/assets/starring/sock-monster-who-wanted-a-pair/kid-03.webp';
@@ -36,6 +44,8 @@ export interface Scene {
   readonly page: number;
   /** The child's skin and pajamas, for tinting, with their lines and all that stands in front of the hair. */
   readonly kid: number;
+  /** The kid sheet's two frames of lines, nearly black, for skin that its brown ones vanish on. */
+  readonly dark: number;
   readonly box: readonly number[];
   /** Where the head sits: a matrix from the head all hair is drawn on. */
   readonly head: readonly number[];
@@ -48,14 +58,14 @@ export const pageSide = 1400;
 export const partBox: readonly number[] = scenesJson.partBox;
 
 const sockMonster = [
-  [back01, page01, kid01],
-  [back02, page02, kid02],
-  [back03, page03, kid03],
-  [back04, page04, kid04],
-  [back05, page05, kid05],
-  [back06, page06, kid06],
-  [back07, page07, kid07],
-  [back08, page08, kid08],
+  [back01, page01, kid01, dark01],
+  [back02, page02, kid02, dark02],
+  [back03, page03, kid03, dark03],
+  [back04, page04, kid04, dark04],
+  [back05, page05, kid05, dark05],
+  [back06, page06, kid06, dark06],
+  [back07, page07, kid07, dark07],
+  [back08, page08, kid08, dark08],
 ] as const;
 
 /**
@@ -63,9 +73,9 @@ const sockMonster = [
  * and the scene that brings the child in, drawn to match the saved character.
  */
 const starring: Readonly<Record<string, readonly (readonly [number, Scene])[]>> = {
-  'sock-monster-who-wanted-a-pair': sockMonster.map(([back, page, kid], i) => [
+  'sock-monster-who-wanted-a-pair': sockMonster.map(([back, page, kid, dark], i) => [
     back,
-    { page, kid, ...scenesJson.scenes[i]! },
+    { page, kid, dark, ...scenesJson.scenes[i]! },
   ]),
 };
 

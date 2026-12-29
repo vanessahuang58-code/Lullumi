@@ -117,8 +117,14 @@ import girlWizardHatBehind from '@/assets/avatar/pieces/girl-wizardHatBehind.web
 import handbag from '@/assets/avatar/pieces/handbag.webp';
 import purse from '@/assets/avatar/pieces/purse.webp';
 
+import { glowPieces } from './glowArt';
 import type { Kid } from './options';
 import piecesJson from './pieces.json';
+import { shopArt } from './shopArt';
+import shopPiecesJson from './shop-pieces.json';
+import { shopWorn } from './shopWorn';
+import shopWornJson from './shop-worn.json';
+import { prizeArt, witchFit } from './prizeArt';
 
 type Box = readonly [x: number, y: number, w: number, h: number];
 
@@ -136,6 +142,10 @@ export interface Piece {
   readonly lift?: Readonly<Record<string, number>>;
   /** Where it sits instead on each hairstyle, when its size follows the hair. */
   readonly by?: Readonly<Record<string, Box>>;
+  /** Where a light shines on it in each frame, as shares of its width and height. */
+  readonly glint?: readonly (readonly [number, number])[];
+  /** How far it is turned about its middle, in degrees. */
+  readonly turn?: number;
 }
 
 /** Each kid's own picture of a painted accessory, by the accessory's frame. */
@@ -208,27 +218,72 @@ interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
   readonly under?: readonly string[] | Readonly<Partial<Record<Kid, readonly string[]>>>;
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
+  readonly glint?: Readonly<Partial<Record<Kid, Piece['glint']>>>;
 }
-const { bags: bagBoxes, ...fits } = piecesJson;
+const { bags: bagBoxes, ...freeFits } = piecesJson;
+const fits = { ...freeFits, ...shopWornJson, witch: witchFit };
 
+/** The free piece a prize or the shop recolours: "beanie" for "beanie:Red". */
+const plain = (name: string) => name.split(':')[0]!;
+
+interface ShopFit extends Readonly<
+  Record<Kid, readonly [x: number, y: number, w: number, h: number, turn: number]>
+> {
+  readonly lift?: Readonly<Record<Kid, Readonly<Record<string, number>>>>;
+}
+/** The square-tile beret is the plain one in other cloth. */
+const shopFits = { ...shopPiecesJson, tileBeret: shopPiecesJson.beret } as unknown as Readonly<
+  Record<string, ShopFit>
+>;
+
+/** Something painted for the shop ("beret:Pink"). Both kids wear the same picture, each in its own place. */
+function shopPieceFor(name: string, kid: Kid): Piece | undefined {
+  const frame = plain(name);
+  // The inside of a hat lies just where the hat does.
+  const fit = shopFits[frame] ?? shopFits[frame.replace('Behind', '')];
+  if (!fit) return undefined;
+  const [x, y, w, h, turn] = fit[kid];
+  return { source: shopArt[name]!, box: [x, y, w, h], turn, lift: fit.lift?.[kid] };
+}
+
+/**
+ * A painted accessory on a kid. A prize ("beanie:Red") is the same piece from
+ * its own picture, so it sits just as the free one does.
+ */
 export function pieceFor(name: string, kid: Kid): Piece | undefined {
-  const source = (sources as Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>)[
-    name
-  ]?.[kid];
+  if (name in shopArt) return shopPieceFor(name, kid);
+  const source =
+    glowPieces[name] ??
+    shopWorn[name]?.[kid] ??
+    (
+      (name.includes(':') ? prizeArt : sources) as Readonly<
+        Record<string, Readonly<Partial<Record<Kid, number>>>>
+      >
+    )[name]?.[kid];
   const {
     [kid]: box,
     under,
     lift,
     by,
-  } = (fits as unknown as Readonly<Record<string, Fit>>)[name] ?? {};
+    glint,
+  } = (fits as unknown as Readonly<Record<string, Fit>>)[plain(name)] ?? {};
   const own = Array.isArray(under)
     ? under
     : (under as Partial<Record<Kid, readonly string[]>>)?.[kid];
-  return source && box ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid] } : undefined;
+  return source && box
+    ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid], glint: glint?.[kid] }
+    : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */
-export const bags: Readonly<Record<string, Piece>> = {
+const freeBags: Readonly<Record<string, Piece>> = {
   handbag: { source: handbag, box: bagBoxes.handbag as unknown as Box },
   purse: { source: purse, box: bagBoxes.purse as unknown as Box },
 };
+
+/** A bag by its frame, a prize's in its own colour. Both kids hold the same picture. */
+export function bagFor(name: string): Piece | undefined {
+  const bag = freeBags[plain(name)];
+  const source = name.includes(':') ? prizeArt[name]?.girl : bag?.source;
+  return bag && source ? { ...bag, source } : undefined;
+}

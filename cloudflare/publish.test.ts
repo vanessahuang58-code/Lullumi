@@ -199,6 +199,18 @@ describe('publish', () => {
     });
   });
 
+  it('stores recordings whose names are their fingerprints, and lists them', async () => {
+    const PICTURES = bucket('books/moon/page-01.0123456789.webp');
+    const hello = `${md5('hello')}.mp3`;
+    const put = (files: Record<string, string>) =>
+      ask(main, 'PUT', 'voice', { PICTURES }, bundle(files));
+    expect((await put({ [hello]: 'hello', '../books/x.mp3': 'x' })).status).toBe(400);
+    await expect(put({ [hello]: 'goodbye' })).rejects.toThrow('MD5');
+    expect((await put({ [hello]: 'hello' })).status).toBe(200);
+    const listed = await ask(pull, 'GET', 'voice', { PICTURES });
+    expect(await listed.json()).toEqual({ keys: [hello] });
+  });
+
   it('leaves shared files that will soon be deleted off the list, so they are sent again', async () => {
     const PREVIEWS = bucket('shared/new.png', 'shared/old.png');
     const days = (count: number) => Date.now() - count * 24 * 60 * 60 * 1000;

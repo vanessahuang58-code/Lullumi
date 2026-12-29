@@ -3,6 +3,7 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { AccountBar } from '@/account/AccountBar';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
+import { StickerMeter } from '@/stickers/StickerMeter';
 import { brand } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 
@@ -12,7 +13,7 @@ import { fluid } from './wide';
 /**
  * The row that stays at the top right while the page moves under it: for a
  * visitor, music and the way to an account; for a family with one, its
- * settings, music and the child's bubble. `scrolled` puts a dark strip
+ * sticker meter, settings, music and the child's bubble. `scrolled` puts a dark strip
  * behind it, so what passes under never mixes with its buttons.
  */
 export function TopBar({ scrolled }: { readonly scrolled: boolean }) {
@@ -21,6 +22,7 @@ export function TopBar({ scrolled }: { readonly scrolled: boolean }) {
     <SilkProvider theme={themes.dark}>
       <View pointerEvents="box-none" style={styles.bar} testID="top-bar">
         <View pointerEvents="none" style={[styles.strip, fade, { opacity: scrolled ? 1 : 0 }]} />
+        <StickerMeter />
         <SettingsButton />
         <MusicButton />
         <AccountBar />

@@ -34,6 +34,7 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -100,6 +101,7 @@ function Setup() {
   const reader = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
+    nameSound: reader.nameSound,
     grade: reader.grade,
     words: reader.words,
   });
@@ -446,6 +448,12 @@ function AboutChild({
           accessibilityLabelledBy="child-name"
           autoComplete="off"
           maxLength={nameMaxLength}
+        />
+        <NameSoundBox
+          name={child.name}
+          value={child.nameSound}
+          onChange={(nameSound) => onChild({ ...child, nameSound })}
+          grownUpHere
         />
       </Stack>
       <Stack gap="2">

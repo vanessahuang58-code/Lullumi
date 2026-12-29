@@ -4,15 +4,6 @@ import { save } from '@/storage/device';
 
 import { finishNightStory, getTonight, ModeSettings, nightOf } from './settings';
 import { clockHour, timeOfDay } from './time';
-import {
-  clawPrizes,
-  finishDayStory,
-  getTreasure,
-  grabPrize,
-  readingStickers,
-  readPageAloud,
-  Treasure,
-} from './treasure';
 
 describe('timeOfDay', () => {
   const at = (hour: number) => new Date(2026, 11, 16, hour, 30);
@@ -47,29 +38,9 @@ describe('clockHour', () => {
   });
 });
 
-describe('treasure', () => {
+describe('tonight', () => {
   beforeEach(() => {
-    save('treasure', {});
     save('tonight', {});
-  });
-
-  it('gives a star for every page read aloud and a reading sticker every third', async () => {
-    for (let page = 0; page < 6; page++) await readPageAloud.fetch();
-    const treasure = await getTreasure.fetch();
-    expect(treasure.stars).toBe(6);
-    expect(treasure.stickers).toEqual([`read:${readingStickers[0]}`, `read:${readingStickers[1]}`]);
-  });
-
-  it('sticks a finished story in once, and keeps every prize', async () => {
-    await finishDayStory.fetch({ story: 'collected-clouds' });
-    await finishDayStory.fetch({ story: 'collected-clouds' });
-    await grabPrize.fetch({ prize: 'prize:🪐' });
-    await grabPrize.fetch({ prize: 'prize:🪐' });
-    expect((await getTreasure.fetch()).stickers).toEqual([
-      'story:collected-clouds',
-      'prize:🪐',
-      'prize:🪐',
-    ]);
   });
 
   it('starts each night with no stories finished', async () => {
@@ -89,27 +60,5 @@ describe('ModeSettings', () => {
         warmLight: true,
       }),
     ).toEqual({ id: 'modes', choice: 'night', warmLight: true });
-  });
-});
-
-describe('Treasure', () => {
-  it('reads nothing it does not understand as earned', () => {
-    expect(Treasure.process({ stickers: ['story:a', 'bogus'] as never, stars: -2 })).toEqual({
-      id: 'treasure',
-      stickers: [],
-      stars: 0,
-      pagesRead: 0,
-    });
-  });
-});
-
-describe('clawPrizes', () => {
-  it('fills the claw machine with prizes, and sometimes one rare sticker', () => {
-    for (const roll of [0, 0.2, 0.5, 0.99]) {
-      const prizes = clawPrizes(5, () => roll);
-      expect(prizes).toHaveLength(5);
-      for (const prize of prizes) expect(prize).toMatch(/^(prize|rare):./u);
-      expect(prizes.filter((p) => p.startsWith('rare:')).length).toBe(roll < 0.3 ? 1 : 0);
-    }
   });
 });

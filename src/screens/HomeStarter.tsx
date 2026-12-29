@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import lumi from '@/assets/crew/cutout/lumi.webp';
 import { getStoryMakerReady } from '@/storyMaker/endpoints';
-import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { storyKindInfo } from '@/storyMaker/types';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { Glass } from '@/ui/Glass';
@@ -29,14 +29,14 @@ export function HomeStarter() {
 
 function Starter() {
   const starter = useStoryStarter();
-  const { idea } = starter;
+  const { idea, spark } = starter;
   // The word list is big: it waits for the first pause in typing, so visiting stays quick
   // and loading never stalls the letters.
   useEffect(() => {
-    if (idea === '') return;
+    if (idea === '' && !spark) return;
     const timer = setTimeout(getStoryMakerReady, typingPauseMs);
     return () => clearTimeout(timer);
-  }, [idea]);
+  }, [idea, spark]);
   if (starter.stop) return <StoryStopCard stop={starter.stop} starter={starter} level="2" />;
   return <StarterForm starter={starter} />;
 }
@@ -68,20 +68,26 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
         </View>
         <Stack gap="4" style={styles.form}>
           <IdeaBox starter={starter} />
-          <Button
-            variant="ghost"
-            tone="accent"
-            size="sm"
-            disabled={!starter}
-            {...a11yState({ expanded: kindsOpen })}
-            onPress={() => setKindsOpen((open) => !open)}
-          >
-            {/* Shut, it still says which kind is picked. */}
-            {kind
-              ? `${storyKindInfo[kind].icon} ${storyKindInfo[kind].label}`
-              : '🎭 Pick a kind of story'}
-          </Button>
-          {kindsOpen && starter ? <KindPicker starter={starter} /> : null}
+          {/* A story starter already has its kind. */}
+          {starter?.spark ? null : (
+            <>
+              <Button
+                variant="ghost"
+                tone="accent"
+                size="sm"
+                disabled={!starter}
+                {...a11yState({ expanded: kindsOpen })}
+                onPress={() => setKindsOpen((open) => !open)}
+              >
+                {/* Shut, it still says which kind is picked. */}
+                {kind
+                  ? `${storyKindInfo[kind].icon} ${storyKindInfo[kind].label}`
+                  : '🎭 Pick a kind of story'}
+              </Button>
+              {kindsOpen && starter ? <KindPicker starter={starter} /> : null}
+            </>
+          )}
+          <LengthPicker starter={starter} />
           <MakeRow starter={starter} />
         </Stack>
       </View>
