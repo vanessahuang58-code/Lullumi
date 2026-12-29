@@ -1,15 +1,16 @@
 // The Cloudflare Worker "lullumi-toy-painter": draws a child's favorite toy like the kids in
 // the character builder, with FLUX.2 [klein] 4B on Cloudflare's Workers AI. The app draws the
-// toy itself whenever this says no.
+// toy itself when this can't, and asks for another picture when it is not a toy.
 //
 //   POST /api/toy  a JPEG: the toy cut out, on white, under 512 pixels a side
 //     ->  200  the drawing, a JPEG on white
-//         422 { reason: 'not-a-toy' }     a person, or nothing for a child to see
+//         422 { reason: 'not-a-toy' }     it shows a person, or nothing for a child to see
 //         429 { reason: 'daily-limit' }
 //         400 / 403 / 503                 a bad or foreign ask, or the painter is away
 //
-// Neither picture is kept or written to a log. The only thing stored is how many were drawn
-// today. A grown-up okays sending the toy each time (src/toy/AddToy.web.tsx).
+// Neither picture is kept or written to a log. The only things stored are counts of the day's
+// drawings: in all, and for each visitor under a hash of the day and their address. A grown-up
+// okays sending the toy each time (src/toy/AddToy.web.tsx).
 //
 // It never costs money: a drawing with its two checks uses about 120 of the 10,000 free units
 // a day, and it counts among the paintings that "lullumi-painter" allows itself.
@@ -80,12 +81,9 @@ async function isFine(ai, jpeg) {
     chat_template_kwargs: { enable_thinking: false },
   });
   const text = String(out?.response ?? out?.choices?.[0]?.message?.content ?? '');
-  try {
-    const said = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-    return said.person === false && said.childSafe === true;
-  } catch {
-    return false;
-  }
+  // An answer that can't be read throws: the painter is away, which says nothing about the toy.
+  const said = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  return said.person === false && said.childSafe === true;
 }
 
 async function draw(ai, jpeg) {
@@ -132,7 +130,8 @@ const toyPainter = {
     try {
       if (!(await isFine(env.AI, toy))) return answer('not-a-toy', 422, headers);
       const drawing = await draw(env.AI, toy);
-      if (!(await isFine(env.AI, drawing))) return answer('not-a-toy', 422, headers);
+      // The toy was fine, so the app may still draw it.
+      if (!(await isFine(env.AI, drawing))) return answer('bad-drawing', 503, headers);
       return new Response(drawing, { headers: { ...headers, 'Content-Type': 'image/jpeg' } });
     } catch {
       return answer('painter-unavailable', 503, headers);

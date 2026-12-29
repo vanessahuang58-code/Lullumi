@@ -7,21 +7,30 @@
 /** How long a child waits before this device draws the toy instead. */
 const patience = 25_000;
 
-/** The painter's drawing of a cut-out toy, or null when it can't draw it now. */
+/** The painter saw a person, or something not for a child. Nothing may draw that picture. */
+export class NotAToy extends Error {}
+
+/**
+ * The painter's drawing of a cut-out toy, or null when it can't draw it now.
+ * Throws NotAToy when it refuses the picture.
+ */
 export async function askPainter(cutOut: Blob): Promise<Blob | null> {
   const { origin } = globalThis.location;
   if (!/^https:\/\/((test|preview)\.)?lullumi\.app$/.test(origin)) return null;
+  let response: Response;
   try {
-    const response = await fetch(`${origin}/api/toy`, {
+    response = await fetch(`${origin}/api/toy`, {
       method: 'POST',
       headers: { 'Content-Type': 'image/jpeg' },
       body: cutOut,
       signal: AbortSignal.timeout?.(patience),
     });
-    const type = response.headers.get('Content-Type');
-    return response.ok && type === 'image/jpeg' ? await response.blob() : null;
+    if (response.ok && response.headers.get('Content-Type') === 'image/jpeg')
+      return await response.blob();
   } catch {
     // No connection, or it took too long.
     return null;
   }
+  if (response.status === 422) throw new NotAToy();
+  return null;
 }

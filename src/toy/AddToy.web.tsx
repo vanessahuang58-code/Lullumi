@@ -12,6 +12,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import type { AddToyProps } from './AddToy';
 import { loadCutter } from './cutter';
 import { startCutting, type Cutting, type DrawnToy, type FoundToy, type Place } from './cutToy';
+import { NotAToy } from './painter';
 import { addToy, getToyBox, isFull, nameOf, removeToy } from './toy';
 import { ToyPicture } from './ToyInHand';
 import { TracePad } from './TracePad';
@@ -302,8 +303,12 @@ function ColorOver({
           await new Promise((done) => setTimeout(done, 50));
           try {
             onToy(await found.draw());
-          } catch {
-            setProblem('That didn’t work. Try again.');
+          } catch (error) {
+            setProblem(
+              error instanceof NotAToy
+                ? 'Our painter only draws toys. Take another picture, with just your toy in it.'
+                : 'That didn’t work. Try again.',
+            );
             setPainting(false);
           }
         }}

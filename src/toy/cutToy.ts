@@ -1,6 +1,6 @@
 import { type Cutter, cutterSide, loadCutter } from './cutter';
 import { holdPoint, liftOff, paintToy, type Pixels, tidyMask } from './paint';
-import { askPainter } from './painter';
+import { askPainter, NotAToy } from './painter';
 import type { ToyValues } from './toy';
 
 /** A place on the photo, as parts of its width and height. */
@@ -152,7 +152,10 @@ function cutOut(image: HTMLImageElement, mask: Float32Array, longest: number) {
 }
 
 async function drawFrom(image: HTMLImageElement, mask: Float32Array): Promise<DrawnToy> {
-  const drawn = await byPainter(image, mask).catch(() => null);
+  const drawn = await byPainter(image, mask).catch((error: unknown) => {
+    if (error instanceof NotAToy) throw error;
+    return null;
+  });
   if (drawn) return drawn;
   const { photo, inside } = cutOut(image, mask, toySide);
   return trimmed(paintToy(photo, inside));

@@ -58,7 +58,7 @@ it('draws no people', async () => {
 
 it('checks what it drew', async () => {
   const AI = ai({ person: false, childSafe: true }, { person: false, childSafe: false });
-  expect((await toyPainter.fetch(ask(), { AI, PICTURES: bucket() })).status).toBe(422);
+  expect((await toyPainter.fetch(ask(), { AI, PICTURES: bucket() })).status).toBe(503);
 });
 
 it.each([

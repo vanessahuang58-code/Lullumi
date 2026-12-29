@@ -54,7 +54,8 @@ need a check on a device.
 - **Favorite toy** (`src/toy/`): cut out of a photo on the family's device. `public/toy-cutter/` holds
   Google's "magic touch" model as written by `scripts/toy-cutter/convert.py`, run by our own small
   runner. Don't swap in Google's MediaPipe package: it reports usage to Google, and the grown-up is
-  told nothing is sent anywhere. The toy never goes into print or anything shown to others.
+  told that only the cut-out toy is sent, to our own painter (`cloudflare/toy-painter.js`), which
+  keeps no pictures. The toy never goes into print or anything shown to others.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.
