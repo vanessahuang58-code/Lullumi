@@ -136,6 +136,14 @@ describe('privateVoice', () => {
     expect(await privateVoice()).toBeUndefined();
   });
 
+  it('picks a calm voice over the joke voices Macs list first', async () => {
+    getAvailableVoicesAsync.mockImplementationOnce(async () => [
+      { identifier: 'joke', name: 'Bad News', language: 'en-US', localService: true },
+      { identifier: 'calm', name: 'Samantha', language: 'en-US', localService: true },
+    ]);
+    expect(await privateVoice()).toBe('calm');
+  });
+
   it('is the voice that says the words', () => {
     say('A dragon named Sparkle', { voice: 'here' });
     expect(speak.mock.lastCall).toEqual([

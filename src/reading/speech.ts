@@ -123,10 +123,18 @@ function isHere(voice: Speech.Voice): boolean {
   return !('localService' in voice) || voice.localService === true;
 }
 
-/** The voice for exactly this language code, else the first. */
+/** A calm voice we know, else the device's usual one, else one for exactly this language code. */
 function closest(voices: readonly Speech.Voice[], code: string): Speech.Voice | undefined {
-  return voices.find((voice) => normal(voice.language) === normal(code)) ?? voices[0];
+  return (
+    voices.find((voice) => calmVoices.test(voice.name)) ??
+    voices.find((voice) => 'isDefault' in voice && voice.isDefault === true) ??
+    voices.find((voice) => normal(voice.language) === normal(code)) ??
+    voices[0]
+  );
 }
+
+/** Apple lists joke voices, such as Bad News, before these. */
+const calmVoices = /^(Samantha|Paulina|Mónica|Ting-?ting)\b/i;
 
 /** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
 let sayings = 0;
