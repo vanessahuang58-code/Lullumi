@@ -170,8 +170,9 @@ function Art({ source, className }: { readonly source: number; readonly classNam
 
 /**
  * How far from its middle a star can be tapped, in percent of its picture: a circle just past the
- * tips of its points, which reach 34, so the glow around it still catches nothing. Once pressed,
- * the star stands still and takes the whole press, even when the pointer slides off before letting go.
+ * tips of its points, which reach 34, so the outer glow still catches nothing. While pressed, the
+ * star stands still and its hit area is three times as wide and above the clouds, so the press
+ * counts even when the pointer slides off before letting go.
  */
 const reach = 40;
 
@@ -180,11 +181,13 @@ const perRound = rounds
   .map(({ zooming }, n) => {
     const playing = `:has(.star-tap-${n} input:not(:checked))`;
     // Caught stars still cost drawing time. The round just won stays for its last star's pop.
-    const done = ['peek', 'zoom'].map((move) => `.star-tap-${move}.star-tap-${n - 1}`).join();
+    const roundBefore = ['peek', 'zoom']
+      .map((move) => `.star-tap-${move}.star-tap-${n - 1}`)
+      .join();
     return `
 .star-tap${playing} .star-tap-${n + 1}{display:none}
 .star-tap:not(${playing}) .star-tap-turn.star-tap-${n}{display:none}
-.star-tap:not(${playing}) :is(${done}){display:none}
+.star-tap:not(${playing}) :is(${roundBefore}){display:none}
 .star-tap-${n} input:checked{counter-increment:caught-${n}}
 .star-tap-count.star-tap-${n}::after{content:counter(caught-${n}) " / ${clouds.length + zooming}"}`;
   })
@@ -215,7 +218,7 @@ const css = `
 .star-tap-star input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;clip-path:circle(${reach}%);opacity:0;cursor:inherit;z-index:1}
 .star-tap-star input:active{clip-path:none;scale:3}
 .star-tap-zoom:has(input:active){z-index:1}
-.star-tap .star-tap-cloud:has(input:active)>img{pointer-events:none}
+.star-tap:has(input:active) .star-tap-cloud>img{pointer-events:none}
 .star-tap-zoom .star-tap-star input{pointer-events:auto}
 .star-tap-star img{position:absolute;inset:0;width:100%;height:100%}
 .star-tap-star input:focus-visible+img{outline:3px solid ${brand.moonlight};border-radius:50%}
