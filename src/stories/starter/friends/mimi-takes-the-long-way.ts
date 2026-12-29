@@ -47,7 +47,7 @@ const step2: PageTexts = [
 const step3: PageTexts = [
   'Mimi the turtle is old. Very old. A hundred years old, maybe more. Some turtles really do live that long.',
   'Mimi does everything slowly. He talks slowly. He blinks slowly. On his shell grows a little garden of moss, where Gerald the snail lives.',
-  'Tonight, the Moon Lily will open at Old Mimi Pond, right at moonrise. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
+  'Tonight, the Moon Lily will open at Old Mossy Pond, right at moonrise. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
   'Mimi takes one step. Then another. Around the reeds, along the water, under the willow. And Mimi kept going.',
   'A tired ladybug lands on his shell. “Need… a ride?” asks Mimi. She climbs aboard, next to Gerald. And Mimi kept going.',
   'Meanwhile, over the hill, Homer zooms ahead. Then he chases a fish. Then he forgets where he was going.',
@@ -58,7 +58,7 @@ const step3: PageTexts = [
   'On the long way, Mimi hums his slow, low song, the one he has hummed on this path for a hundred years. Mmm-mmm-mmm.',
   'Up in the fog, the friends hear it. Mmm-mmm-mmm. “That’s Mimi!” they say. They follow the sound down the hill.',
   'Out of the fog they come, one by one, and join the line. Turtle, child, snail, ladybug, frog, otter, eagle and wolf pup. And Mimi kept going.',
-  'They reach Old Mimi Pond just as the moon peeks over the trees. “Right… on… time,” says Mimi.',
+  'They reach Old Mossy Pond just as the moon peeks over the trees. “Right… on… time,” says Mimi.',
   'The Moon Lily opens, slowly, petal by petal, white and glowing. Nobody hurries. Nobody can hurry a flower.',
   '“How did you know the way?” asks {name}. “I’ve taken it… for a hundred years,” says Mimi. “The long way… is the way you don’t get lost.” Goodnight, {name}.',
 ];
@@ -67,7 +67,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'Mimi the turtle is old. Very, very old. A hundred years old, maybe even more. Some turtles really do live that long, and Mimi is one of them.',
   'Mimi does everything slowly. He talks slowly. He blinks slowly. He even yawns slowly. On his shell grows a little green garden of moss, where Gerald the snail lives.',
-  'Tonight, the Moon Lily will open at Old Mimi Pond, right at moonrise, once a year. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
+  'Tonight, the Moon Lily will open at Old Mossy Pond, right at moonrise, once a year. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
   'Mimi takes one step. Then another step. Around the reeds, along the water’s edge, under the drooping willow tree. And Mimi kept going.',
   'A tired ladybug lands on his shell. “Need… a ride?” asks Mimi. She climbs aboard and settles in next to Gerald. And Mimi kept going.',
   'Meanwhile, over the hill, Homer the otter zooms ahead of everyone. Then he stops to chase a fish. Then he forgets where he was going.',
@@ -78,7 +78,7 @@ const step4: PageTexts = [
   'On the long way, Mimi hums his slow, low song, the one he has hummed on this very path for a hundred years. Mmm-mmm-mmm.',
   'Up in the fog, the friends hear it. Mmm-mmm-mmm. “That’s Mimi!” they say. They follow the sound, carefully, down the hill.',
   'Out of the fog they come, one by one, and join the line. Turtle, child, snail, ladybug, frog, otter, eagle and wolf pup, all in a row. And Mimi kept going.',
-  'They reach Old Mimi Pond just as the moon peeks over the trees, round and silver. “Right… on… time,” says Mimi.',
+  'They reach Old Mossy Pond just as the moon peeks over the trees, round and silver. “Right… on… time,” says Mimi.',
   'The Moon Lily opens, slowly, petal by petal, white and glowing in the moonlight. Nobody hurries. Nobody can hurry a flower.',
   '“How did you know the way?” asks {name}. “I’ve taken it… for a hundred years,” says Mimi. “The long way… is the way you don’t get lost.” Goodnight, {name}.',
 ];
@@ -87,7 +87,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'Mimi the turtle is old. Very, very old. A hundred years old, maybe even more; he stopped counting a long time ago. Some turtles really do live that long, and Mimi is one of them.',
   'Mimi does everything slowly. He talks slowly. He blinks slowly. He even yawns slowly, which takes quite a while. On his shell grows a little green garden of moss, where Gerald the snail lives.',
-  'Tonight, the Moon Lily will open at Old Mimi Pond, right at moonrise, just once a year. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
+  'Tonight, the Moon Lily will open at Old Mossy Pond, right at moonrise, just once a year. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
   'Mimi takes one step. Then another step. Around the whispering reeds, along the water’s edge, under the drooping willow tree. And Mimi kept going.',
   'A tired ladybug lands on his shell, all out of breath. “Need… a ride?” asks Mimi. She climbs aboard and settles in next to Gerald, in the moss. And Mimi kept going.',
   'Meanwhile, over the hill, Homer the otter zooms ahead of everyone. Then he stops to chase a fish in a puddle. Then he forgets where he was going in the first place.',
@@ -98,7 +98,7 @@ const step5: PageTexts = [
   'On the long way, Mimi hums his slow, low song, the one he has hummed on this very path for a hundred years, every single Moon Lily night. Mmm-mmm-mmm.',
   'Up in the fog, the friends hear it, low and steady. Mmm-mmm-mmm. “That’s Mimi!” they say. They follow the sound, carefully, step by step, down the hill.',
   'Out of the fog they come, one by one, and join the line. Turtle, child, snail, ladybug, frog, otter, eagle and wolf pup, all in a long, slow row. And Mimi kept going.',
-  'They reach Old Mimi Pond just as the moon peeks over the trees, round and silver and bright. “Right… on… time,” says Mimi, who is never early and never late.',
+  'They reach Old Mossy Pond just as the moon peeks over the trees, round and silver and bright. “Right… on… time,” says Mimi, who is never early and never late.',
   'The Moon Lily opens, slowly, petal by petal, white and glowing in the moonlight. Nobody hurries. Nobody talks. Nobody can hurry a flower.',
   '“How did you know the way?” asks {name}. “I’ve taken it… for a hundred years,” says Mimi. “The long way… is the way you don’t get lost.” Goodnight, Mimi. Goodnight, {name}.',
 ];
@@ -107,7 +107,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'Mimi the turtle is old. Very, very old. A hundred years old, maybe even more; he stopped counting a long, long time ago. Some turtles really do live that long, and Mimi is one of them.',
   'Mimi does everything slowly. He talks slowly. He blinks slowly. He even yawns slowly, which takes quite a while and is worth watching. On his shell grows a little green garden of moss, where Gerald the snail lives.',
-  'Tonight, the Moon Lily will open at Old Mimi Pond, right at moonrise, just once a year. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
+  'Tonight, the Moon Lily will open at Old Mossy Pond, right at moonrise, just once a year. “Hurry!” say the friends. “Over the hill is quicker!” But {name} stays with Mimi. “I… take… the long way,” says Mimi.',
   'Mimi takes one step. Then another step. Around the whispering reeds, along the water’s edge, under the drooping willow tree, past the old stone bridge. And Mimi kept going.',
   'A tired ladybug lands on his shell, all out of breath. “Need… a ride?” asks Mimi. She climbs aboard and settles in next to Gerald, in the soft moss. And Mimi kept going.',
   'Meanwhile, over the hill, Homer the otter zooms ahead of everyone. Then he stops to chase a fish in a puddle. Then he forgets where he was going in the first place, and sits down to think about it.',
@@ -118,7 +118,7 @@ const step6: PageTexts = [
   'On the long way, Mimi hums his slow, low song, the one he has hummed on this very path for a hundred years, every single Moon Lily night, rain or shine. Mmm-mmm-mmm.',
   'Up in the fog, the friends hear it, low and steady and kind. Mmm-mmm-mmm. “That’s Mimi!” they say. They follow the sound, carefully, step by step, all the way down the hill.',
   'Out of the fog they come, one by one, and join the line. Turtle, child, snail, ladybug, frog, otter, eagle and wolf pup, all in a long, slow, happy row. And Mimi kept going.',
-  'They reach Old Mimi Pond just as the moon peeks over the trees, round and silver and bright. “Right… on… time,” says Mimi, who has never once been early, and never once been late.',
+  'They reach Old Mossy Pond just as the moon peeks over the trees, round and silver and bright. “Right… on… time,” says Mimi, who has never once been early, and never once been late.',
   'The Moon Lily opens, slowly, petal by petal, white and glowing in the moonlight, and smelling of something sweet. Nobody hurries. Nobody talks. Nobody can hurry a flower.',
   '“How did you know the way?” asks {name}. “I’ve taken it… for a hundred years,” says Mimi. “The long way… is the way you don’t get lost.” Goodnight, Mimi. Goodnight, Gerald. Goodnight, {name}.',
 ];
