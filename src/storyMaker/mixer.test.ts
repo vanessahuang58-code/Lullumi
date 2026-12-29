@@ -440,7 +440,12 @@ describe('the Story mixer', () => {
           const made = make({ idea, kind, length, seed });
           const pages = made.story.text['4-5'].simple;
           expect(pages.slice(0, 4).join(' ')).toMatch(/a shy bear named/i);
-          expect(pages.join(' ')).toMatch(/a snail named/i);
+          const [, snail] = pages.join(' ').match(/a snail named (\w+)/i) ?? [];
+          expect(snail).toBeDefined();
+          // Met again near the end, not only named once.
+          expect(pages.slice(-4).join(' ')).toContain(snail);
+          const shy = pages.join(' ').match(/a shy bear named (\w+)/i)?.[1];
+          expect(pages.join(' ')).toContain(`my favorite shy friend,” {name} told ${shy}`);
           expect(pages.join(' ')).toMatch(/\bboat\b/);
           expect(made.heard).toEqual(expect.arrayContaining(['bear', 'snail', 'boat', 'moon']));
         }

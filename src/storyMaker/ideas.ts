@@ -351,7 +351,7 @@ interface Being {
 }
 
 /** Words after which an animal is no friend of its own: "eats fish", "is a pirate", "like a lion". */
-const eatingOrBeing = new Set(
+const notComingAlong = new Set(
   'eat eats eating ate is was are were be become becomes like as'.split(' '),
 );
 
@@ -363,12 +363,15 @@ function comesAlong(
   { start, end }: Being,
   words: readonly string[],
   followsOn: (at: number) => boolean,
-  isNamed: (at: number) => boolean,
+  isBeingOrThing: (at: number) => boolean,
 ): boolean {
-  if ((followsOn(start) && isNamed(start - 1)) || (followsOn(end + 1) && isNamed(end + 1)))
+  if (
+    (followsOn(start) && isBeingOrThing(start - 1)) ||
+    (followsOn(end + 1) && isBeingOrThing(end + 1))
+  )
     return false;
   const from = Math.max(words.lastIndexOf('and', start), words.lastIndexOf('with', start)) + 1;
-  return !words.slice(from, start).some((word) => eatingOrBeing.has(word));
+  return !words.slice(from, start).some((word) => notComingAlong.has(word));
 }
 
 /**
@@ -502,18 +505,21 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
       ...(about && { about }),
     };
   };
-  const named = (at: number) => [...found, ...people].some((b) => b.start <= at && at <= b.end);
+  const isBeingOrThing = (at: number) =>
+    [...found, ...people].some((b) => b.start <= at && at <= b.end);
   // The friend's own clause may name an animal too: "a cat who loves bees".
   const inClause = (being: Being) =>
     main &&
-    clauseAfter(lower, main.end)?.includes(lower.slice(being.start, being.end + 1).join(' '));
+    ` ${clauseAfter(lower, main.end)} `.includes(
+      ` ${lower.slice(being.start, being.end + 1).join(' ')} `,
+    );
   const second = beings.find(
     (being) =>
       main &&
       being !== main &&
       being.said !== main.said &&
       !inClause(being) &&
-      comesAlong(being, lower, followsOn, named),
+      comesAlong(being, lower, followsOn, isBeingOrThing),
   );
   let friend: IdeaFriend | undefined;
   if (main) {

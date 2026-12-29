@@ -167,6 +167,7 @@ describe('what a child’s idea may bring into a story', () => {
       { kind: 'snail', name: 'Sue', look: 'tiny' },
     ],
     ['a firefighter named Sam and a dog', 'dog', { kind: 'firefighter', name: 'Sam' }],
+    ['a fox who loves eggplant and an ant', 'fox', { kind: 'ant' }],
     ['a mermaid and a shark', 'mermaid', { kind: 'shark' }],
     // What a friend eats, is, or loves is no second friend, nor is part of another word.
     ['a cat who eats worms', 'cat', undefined],

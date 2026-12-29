@@ -1,4 +1,4 @@
-import { seededRandom } from './random';
+import { numberFrom, seededRandom } from './random';
 
 /** A child we made up: how they look, and what they wear by day and to bed. */
 interface InventedChild {
@@ -50,13 +50,6 @@ const children: readonly InventedChild[] = [
     night: 'red pajamas',
   },
 ];
-
-/** A number from a story's id, the same every time (FNV-1a). */
-function numberFrom(id: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < id.length; i++) hash = Math.imul(hash ^ id.charCodeAt(i), 0x01000193);
-  return hash >>> 0;
-}
 
 /**
  * How the painter is told to draw a made story's child: "a 6-year-old girl with ... wearing ...".

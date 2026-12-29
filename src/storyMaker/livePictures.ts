@@ -6,13 +6,14 @@ import { loadSaved, save } from '@/storage/device';
 
 import type { MadeStory } from './endpoints';
 import { paintedChild } from './paintedChild';
+import { capitalize, withArticle } from './template';
 import type { Companion, StoryFriend } from './types';
 
 /**
  * Real pictures for a story the family made, painted by our free picture maker
  * (cloudflare/painter.js). Every page starts with today's place picture and
- * swaps to its painting once it is ready; a page that can't be painted borrows
- * another page's painting. Painted pictures are remembered on the device, so they come once.
+ * swaps to its painting once it is ready; until then, or if it can't be painted, it
+ * borrows another page's painting when there is one. Painted pictures are remembered on the device, so they come once.
  */
 
 /** Where the picture maker answers: the same site on the web, the live site in the app. */
@@ -59,6 +60,7 @@ const longestScene = 700;
 /** The whole sentences of a text that fit in `room` letters. */
 function sentencesWithin(text: string, room: number): string {
   if (text.length <= room) return text;
+  if (room <= 0) return '';
   const ends = [...text.matchAll(/[.!?]["”]?(?=\s)/g)].map((end) => end.index + end[0].length);
   return text.slice(0, ends.filter((end) => end <= room).at(-1) ?? room);
 }
@@ -83,7 +85,7 @@ export function sceneForPainter(scene: string, { child, friends, names }: Painti
     ...friends.map(({ name, kind }) => [name.toLowerCase(), `the ${kind}`] as const),
   ]);
   const said = (role: string, at: number, text: string) =>
-    startsSentence(text, at) ? role.charAt(0).toUpperCase() + role.slice(1) : role;
+    startsSentence(text, at) ? capitalize(role) : role;
   const named = friends
     // "a shy bear named Dottie" is "a shy bear".
     .reduce((text, { name }) => text.replaceAll(` named ${name}`, ''), scene)
@@ -94,9 +96,9 @@ export function sceneForPainter(scene: string, { child, friends, names }: Painti
     });
   const looks = [
     `The only child in the picture is ${child}.`,
-    // Only what the page's own words leave out: "the bear" is a shy bear with big wings.
+    // "The dragon is a blue dragon", on every page; "The snail is a snail" says nothing.
     ...friends
-      .filter(({ kind, look }) => named.includes(kind) && !look.endsWith(` ${kind}`))
+      .filter(({ kind, look }) => named.includes(kind) && look !== withArticle(kind))
       .map(({ kind, look }) => `The ${kind} is ${look}.`),
     ...Object.entries(mascotLooks)
       .filter(([mascot]) => new RegExp(`\\b${mascot}\\b`).test(named))

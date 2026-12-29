@@ -20,7 +20,7 @@ import {
   type Setting,
 } from './ingredients';
 import { places } from './places';
-import { seededRandom, type Random } from './random';
+import { numberFrom, seededRandom, type Random } from './random';
 import {
   mixerSkeletons,
   quirks,
@@ -417,14 +417,14 @@ function withSaid(
   ];
   return pages.map((page, i) => {
     if (i === 0) return { ...page, lines: [...page.lines, ...first] };
-    if (i === lastOfPlot) return { ...page, lines: [...page.lines, ...later] };
+    if (i === halfway) return { ...page, lines: [...page.lines, ...later] };
     if (page.closes) return { ...page, lines: [...page.lines, ...last] };
     return page;
   });
 }
 
-/** Where the plot's own pages end, so who came along is met again halfway. */
-const lastOfPlot = 3;
+/** The plot's own last page, by its place in the list: who came along is met again there. */
+const halfway = 3;
 
 /** How many things the child brings along at most, so page 1 stays a page. */
 const mostBrought = 4;
@@ -770,14 +770,9 @@ function drawKeyed<T>(
   return picker.draw(fitting.length ? fitting : keyed, ([, key]) => key);
 }
 
-/** A short, stable name for a story part, from its words (FNV-1a). */
+/** A short, stable name for a story part, from its words. */
 function fingerprint(item: unknown): string {
-  const text = JSON.stringify(item);
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
-  }
-  return (hash >>> 0).toString(36);
+  return numberFrom(JSON.stringify(item)).toString(36);
 }
 
 /** Like `drawKeyed`, and writes it down. */
@@ -1015,6 +1010,7 @@ function castStory({
 
   const asked = castFriend(place, idea, picker, fits);
   const second = extraFriend && castExtraFriend(extraFriend, asked.later, picker);
+  // Someone the family didn't ask for gets nothing the idea says about its own friend.
   const { friend: _asked, details: _details, ...noFriend } = idea;
   const friend = helpsLook ? (second ?? castFriend(place, noFriend, picker, fits)) : asked;
   const palAsked = helpsLook ? asked : second;
@@ -1129,7 +1125,7 @@ function castExtraFriend(
   const name =
     given ??
     picker.pick(
-      // Not "Mo" beside "Momo".
+      // No shared first letter, so nobody mixes up "Mo" and "Momo".
       friendNames.filter((n) => n[0] !== taken[0]),
       (n) => `name:${n}`,
     );

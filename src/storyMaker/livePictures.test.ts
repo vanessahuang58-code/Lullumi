@@ -25,6 +25,7 @@ it('says how the child, the friends and the mascots look on every page they are 
   const friends = [
     { name: 'Dottie', kind: 'bear', look: 'a shy bear with big wings' },
     { name: 'Mo', kind: 'snail', look: 'a snail' },
+    { name: 'Zoe', kind: 'dragon', look: 'a blue dragon' },
   ];
   const paint = (scene: string) => sceneForPainter(scene, { ...painting, friends });
   expect(paint('A shy bear named Dottie with big wings met {name}.')).toBe(
@@ -33,6 +34,7 @@ it('says how the child, the friends and the mascots look on every page they are 
   expect(paint('Dottie hugged Mo. Lumi clapped.')).toBe(
     `The bear hugged the snail. Lumi clapped. ${theChild} The bear is a shy bear with big wings. Lumi is a little orange fox with a white tail tip.`,
   );
+  expect(paint('Zoe flew.')).toContain('The dragon is a blue dragon.');
 });
 
 it('keeps a long page short enough for the painter, with the looks whole', () => {
