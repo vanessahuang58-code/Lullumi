@@ -699,7 +699,7 @@ describe('Reader', () => {
     expect(await screen.findByText('The stories are asleep now.')).toBeTruthy();
   });
 
-  it('lets a child say not yet, and asks no more after the night’s last story', async () => {
+  it('lets a child say not yet', async () => {
     jest.useFakeTimers();
     setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false, storiesPerNight: 2 });
     renderReader('collected-clouds');
@@ -707,7 +707,12 @@ describe('Reader', () => {
     for (let i = 0; i < 8; i++) hearPage();
     fireEvent.click(await screen.findByRole('button', { name: /Not yet/ }));
     expect(screen.queryByText(/Are you tired yet/)).toBeNull();
-    cleanup();
+  });
+
+  it('says goodnight after the night’s last story, without asking', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: false, storiesPerNight: 2 });
+    save('tonight', { night: nightOf(new Date()), finished: 1 });
     renderReader('collected-clouds');
     await openAs('Arya');
     for (let i = 0; i < 8; i++) hearPage();
