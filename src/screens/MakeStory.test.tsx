@@ -196,6 +196,7 @@ describe('MakeStory daily limit', () => {
       story: { title: 'The kite' } as MadeStory['story'],
       kind: 'silly',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'kite' },
     });
     await renderForm();
@@ -457,6 +458,7 @@ describe('MakeStory look picker', () => {
       story: { title: 'The owl' } as MadeStory['story'],
       kind: 'bedtime',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'owl' },
     });
     const box = await renderForm();
@@ -504,6 +506,7 @@ describe('MakeStory look picker', () => {
       story: { title: 'One last snack', mood: 'bedtime' } as MadeStory['story'],
       kind: 'bedtime',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'snack' },
     });
     const box = await renderForm();
@@ -626,6 +629,7 @@ describe('MakeStory story starters', () => {
       story: { title: 'Pip Goes to Work' } as MadeStory['story'],
       kind: 'teamwork',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'pip' },
     });
     try {

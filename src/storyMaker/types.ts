@@ -80,6 +80,16 @@ export interface StoryRequest {
   readonly notebook: Notebook;
 }
 
+/** A friend in a made story: how the pages name them, and what a picture of them shows. */
+export interface StoryFriend {
+  /** "Dottie" */
+  readonly name: string;
+  /** "bear" */
+  readonly kind: string;
+  /** "a shy bear with big wings" */
+  readonly look: string;
+}
+
 /** A story made from a request, ready to read like any book on the shelf. */
 export interface MadeStory {
   /** The book; whoever saves it gives it its id. */
@@ -89,6 +99,8 @@ export interface MadeStory {
   readonly heard: readonly string[];
   /** The kind of place it happens, for its pictures: "ocean", "forest"; none for anywhere. */
   readonly place?: Habitat;
+  /** Who the child meets in it, besides our mascots, for its pictures. */
+  readonly friends: readonly StoryFriend[];
   /** What to write in the child's notebook. */
   readonly entry: NotebookEntry;
 }

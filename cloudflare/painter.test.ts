@@ -7,6 +7,7 @@ import painterWorker, {
   painter,
   promptOf,
   takeOne,
+  verdictPasses,
   visitorPictures,
 } from './painter';
 
@@ -37,8 +38,8 @@ function bucket() {
 }
 
 const jpeg = btoa(String.fromCharCode(0xff, 0xd8, 0xff, 0xe0));
-const verdict = (ok: boolean) =>
-  JSON.stringify({ childSafe: ok, scary: false, words: false, brokenBodies: false });
+const found = (changes: object = {}) => ({ mistakes: [], childSafe: true, ...changes });
+const verdict = (ok: boolean) => JSON.stringify(found(ok ? {} : { childSafe: false }));
 
 function ai(checks: boolean[]) {
   const asked: string[] = [];
@@ -180,4 +181,13 @@ it('puts what happens before the look', () => {
   expect(promptOf(' A fox naps. ', 'Watercolour.')).toBe(
     "Children's picture book illustration. A fox naps. Watercolour. No words or letters anywhere in the picture.",
   );
+});
+
+it('passes only pictures where the checker lists no mistakes', () => {
+  expect(verdictPasses(found())).toBe(true);
+  expect(verdictPasses(found({ mistakes: ['a second tail behind the fox'] }))).toBe(false);
+  expect(verdictPasses(found({ childSafe: false }))).toBe(false);
+  expect(verdictPasses(found({ mistakes: 'none' }))).toBe(false);
+  expect(verdictPasses({ childSafe: true })).toBe(false);
+  expect(verdictPasses(null)).toBe(false);
 });

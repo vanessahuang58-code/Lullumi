@@ -24,6 +24,7 @@ import {
   type MadeStory as MadeStoryValues,
   type Notebook,
   type NotebookEntry,
+  type StoryFriend,
   type StoryKind,
   type StoryMaker,
   type StoryRequest,
@@ -62,6 +63,8 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The art style of its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
+  /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
+  readonly friends: readonly StoryFriend[] = [];
 
   static override key = 'MadeStory';
 }
@@ -81,7 +84,8 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'> &
+  Partial<Pick<MadeStory, 'friends'>>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -135,7 +139,7 @@ class NoStoryLeftError extends Error {
 async function makeAndKeep(
   make: () => Promise<
     Pick<SavedStory, 'kind' | 'heard' | 'place'> &
-      Partial<Pick<SavedStory, 'pictureStyle'>> &
+      Partial<Pick<SavedStory, 'pictureStyle' | 'friends'>> &
       Pick<MadeStoryValues, 'story'>
   >,
   onKeep?: () => void,
@@ -161,6 +165,7 @@ async function makeAndKeep(
     heard: made.heard,
     place: made.place,
     pictureStyle: made.pictureStyle,
+    friends: made.friends ?? [],
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));
   save(storyName(values.id), values);

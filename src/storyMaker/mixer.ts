@@ -21,7 +21,7 @@ import {
   type Setting,
 } from './ingredients';
 import { places } from './places';
-import { newSeed, seededRandom, type Random } from './random';
+import { newSeed, numberFrom, seededRandom, type Random } from './random';
 import {
   mixerSkeletons,
   quirks,
@@ -200,7 +200,20 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   );
 
   const place = pickPlace(kind, night, premise, idea, picker);
-  const cast = castStory({ night, premise, place, idea, extraFriend, picker, fits, request });
+  // A mystery keeps someone hidden until its discovery. When the family's own idea names a
+  // friend, that friend helps look from page 1, and someone else is found.
+  const helpsLook = kind === 'mystery' && !spark && idea.friend !== undefined;
+  const cast = castStory({
+    night,
+    premise,
+    place,
+    idea,
+    extraFriend,
+    helpsLook,
+    picker,
+    fits,
+    request,
+  });
 
   const length = request.length ?? 'medium';
   const plan = planPages({
@@ -214,11 +227,11 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     idea,
     length,
   });
-  const pages = withSaid(
-    weaveFact(plan, { place, cast, picker, length }),
-    idea,
-    extraFriend !== undefined,
-  );
+  const pages = withSaid(weaveFact(plan, { place, cast, picker, length }), idea, {
+    palAsked: helpsLook || extraFriend !== undefined,
+    helpsLook,
+    isMystery: kind === 'mystery',
+  });
   const pageExtras = pickExtras(pages, cast, random);
 
   const choiceTemplates = pages.flatMap((page, i) =>
@@ -270,7 +283,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   const said = new Set(
     tokens.flatMap((t) => (contractions.has(t) ? [t] : [t, t.replace(/['’]s$/, '')])),
   );
-  const used = (word: string) =>
+  const isUsed = (word: string) =>
     word
       .toLowerCase()
       .split(' ')
@@ -278,8 +291,11 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   return {
     story,
     kind,
-    heard: idea.heard.filter(used),
+    heard: idea.heard.filter(isUsed),
     ...(place.habitat && { place: place.habitat }),
+    friends: [cast.friend, cast.pal].flatMap(({ look, later, kind }) =>
+      look ? [{ name: later, kind, look }] : [],
+    ),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
 }
@@ -301,14 +317,18 @@ function understand({ idea: text, spark }: StoryRequest, dictionary: Dictionary)
   // With a swapped friend, or a mystery's own, "it" is the friend the family named.
   const swapped = !spark?.friend || (plain.friend?.kind && swapsFriend.test(text));
   const about = swapped ? plain.friend : spark.friend;
+  const second = plain.secondFriend && { extraFriend: plain.secondFriend };
   if (!about && !spark) return { idea: plain };
   const details = readDetails(text, about ?? {});
   if (!spark) {
-    if (!details.heard.length) return { idea: plain };
+    if (!details.heard.length) return { idea: plain, ...second };
     const rest = readIdea(details.rest, dictionary);
     // What the friend is and does was read with all the words there.
     const friend = { ...plain.friend, ...(details.name && { name: details.name }) };
-    return { idea: { ...rest, friend, details, words: plain.words, ...heardOf(details, rest) } };
+    return {
+      idea: { ...rest, friend, details, words: plain.words, ...heardOf(details, rest) },
+      ...second,
+    };
   }
   const own = swapped ? '' : `${spark.friend!.kind}|${spark.friend!.name}`;
   const rest = readIdea(
@@ -333,7 +353,7 @@ function understand({ idea: text, spark }: StoryRequest, dictionary: Dictionary)
       details,
       ...heardOf(details, rest),
     },
-    ...(!swapped && rest.friend?.kind && { extraFriend: rest.friend }),
+    ...(swapped ? second : rest.friend?.kind && { extraFriend: rest.friend }),
   };
 }
 
@@ -344,12 +364,23 @@ const heardOf = (details: FriendDetails, rest: Idea) => ({
 /**
  * The pages with lines that make sure what the family asked for is there, when
  * the plot itself has no room for it: who else came along and what was brought
- * (page 1), and a kind word about how the friend looks (page 9).
+ * (page 1), that friend again later on, and a kind word about how the asked-for friend looks.
  */
 function withSaid(
   pages: readonly PagePlan[],
   idea: Understood['idea'],
-  hasExtraFriend: boolean,
+  {
+    palAsked,
+    helpsLook,
+    isMystery,
+  }: {
+    /** Whether the family asked for the pal, and it isn't one of our mascots. */
+    readonly palAsked: boolean;
+    /** Whether the pal is the friend the family's idea is about. */
+    readonly helpsLook: boolean;
+    /** A mystery's quirk is about the pal, so its pages name the pal already. */
+    readonly isMystery: boolean;
+  },
 ): readonly PagePlan[] {
   const plot = pages.flatMap((page) => page.lines.map((l) => l.core)).join(' ');
   /** What was said for a slot and the plot doesn't tell; the slot's own first one stays a slot. */
@@ -366,7 +397,7 @@ function withSaid(
   ].slice(0, mostBrought);
   const packed = idea.foods.filter((_, i) => i > 0 || !plot.includes('{food'));
   const first = [
-    ...(hasExtraFriend ? [line('{pal} came too!', '{pal} had come along to play, too.')] : []),
+    ...(palAsked ? [line('{pal} came too!', '{pal} had come along to play, too.')] : []),
     ...(brought.length
       ? [
           line(
@@ -379,13 +410,24 @@ function withSaid(
       ? [line(`Yum, ${inWords(packed)}!`, `{name} had packed some ${inWords(packed)} to share.`)]
       : []),
   ];
-  const last = kindWord(idea.details);
+  const palAgain = palAsked && !isMystery;
+  const later = palAgain
+    ? [line('{pal} stays close.', '{pal} stayed close to {name} the whole time.')]
+    : [];
+  const last = [
+    ...(palAgain ? [line('{pal} hugs you!', '{pal} gave {name} a great big hug.')] : []),
+    ...kindWord(idea.details, helpsLook ? '{pal}' : '{friend}'),
+  ];
   return pages.map((page, i) => {
     if (i === 0) return { ...page, lines: [...page.lines, ...first] };
-    if (page.closes && last) return { ...page, lines: [...page.lines, last] };
+    if (i === halfway) return { ...page, lines: [...page.lines, ...later] };
+    if (page.closes) return { ...page, lines: [...page.lines, ...last] };
     return page;
   });
 }
+
+/** The plot's own last page, by its place in the list: who came along is met again there. */
+const halfway = 3;
 
 /** How many things the child brings along at most, so page 1 stays a page. */
 const mostBrought = 4;
@@ -393,20 +435,19 @@ const mostBrought = 4;
 /** "a kite", "a kite and a drum", "a kite, a drum and a teapot". */
 const inWords = (items: readonly string[]) => items.join(', ').replace(/, ([^,]*)$/, ' and $1');
 
-/** What the child says about how the friend looks, near the end. */
-function kindWord(details: FriendDetails | undefined): Line | undefined {
+/** What the child says about how `friend` looks, near the end. */
+function kindWord(details: FriendDetails | undefined, friend: '{friend}' | '{pal}'): Line[] {
   const feature = inWords((details?.features ?? []).map((f) => f.replace(/^an? /, '')));
-  if (feature)
-    return line(
-      `“I love your ${feature}!”`,
-      `“I love your ${feature},” {name} told {friend}, and {friend} smiled the biggest smile.`,
-    );
-  if (details?.look)
-    return line(
-      `“You are my favorite ${details.look} friend!”`,
-      `“You are my favorite ${details.look} friend,” {name} told {friend}, and {friend} smiled the biggest smile.`,
-    );
-  return undefined;
+  const praise = feature
+    ? `I love your ${feature}`
+    : details?.look && `You are my favorite ${details.look} friend`;
+  if (!praise) return [];
+  return [
+    line(
+      `“${praise}!”`,
+      `“${praise},” {name} told ${friend}, and ${friend} smiled the biggest smile.`,
+    ),
+  ];
 }
 
 /** The lists a story's thing, toy, helper, ride and instrument come from. */
@@ -772,14 +813,9 @@ function drawKeyed<T>(
   return picker.draw(fitting.length ? fitting : keyed, ([, key]) => key);
 }
 
-/** A short, stable name for a story part, from its words (FNV-1a). */
+/** A short, stable name for a story part, from its words. */
 function fingerprint(item: unknown): string {
-  const text = JSON.stringify(item);
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
-  }
-  return (hash >>> 0).toString(36);
+  return numberFrom(JSON.stringify(item)).toString(36);
 }
 
 /** Like `drawKeyed`, and writes it down. */
@@ -972,6 +1008,8 @@ interface CastInputs {
   readonly place: Setting;
   readonly idea: Understood['idea'];
   readonly extraFriend: IdeaFriend | undefined;
+  /** Whether the idea's friend is the pal who helps look, and a mystery finds someone else. */
+  readonly helpsLook: boolean;
   readonly picker: Picker;
   readonly fits: (text: string) => boolean;
   readonly request: StoryRequest;
@@ -983,6 +1021,7 @@ function castStory({
   place,
   idea,
   extraFriend,
+  helpsLook,
   picker,
   fits,
   request,
@@ -1012,7 +1051,12 @@ function castStory({
     return { first: many ? text : withArticle(text), later: `the ${text}`, kind: text, many };
   };
 
-  const friend = castFriend(place, idea, picker, fits);
+  const asked = castFriend(place, idea, picker, fits);
+  const second = extraFriend && castExtraFriend(extraFriend, asked.later, picker);
+  // Someone the family didn't ask for gets nothing the idea says about its own friend.
+  const { friend: _asked, details: _details, ...noFriend } = idea;
+  const friend = helpsLook ? (second ?? castFriend(place, noFriend, picker, fits)) : asked;
+  const palAsked = helpsLook ? asked : second;
   const toys = group('play', 'Classic toys');
   const rides = decks.travel.filter(isNamedThing);
   const instruments = group('music', 'Instruments');
@@ -1027,13 +1071,11 @@ function castStory({
       later: buddyName,
       kind: mascotKinds[buddyName],
     },
-    pal: extraFriend
-      ? castExtraFriend(extraFriend, friend.later, picker)
-      : {
-          first: `${palName} the ${mascotKinds[palName]}`,
-          later: palName,
-          kind: mascotKinds[palName],
-        },
+    pal: palAsked ?? {
+      first: `${palName} the ${mascotKinds[palName]}`,
+      later: palName,
+      kind: mascotKinds[palName],
+    },
     friend,
     // In the plot where it grows and grows, its size is the plot's to tell.
     thing: named(
@@ -1107,29 +1149,32 @@ function castFriend(
   if (idea.friend?.name) picker.note(`name:${name}`);
   const { look, features = [], about: does } = idea.details ?? {};
   const has = features.length ? `with ${inWords(features)}` : '';
-  const first = [
-    withArticle(look ? `${look} ${withoutLook(kind)}` : kind),
-    `named ${name}`,
-    has,
-    idea.friend?.about ?? does,
-  ];
-  return { first: first.filter(Boolean).join(' '), later: name, kind };
+  const what = withArticle(look ? `${look} ${withoutLook(kind)}` : kind);
+  const first = [what, `named ${name}`, has, idea.friend?.about ?? does];
+  return {
+    first: first.filter(Boolean).join(' '),
+    later: name,
+    kind,
+    look: [what, has].filter(Boolean).join(' '),
+  };
 }
 
 /** The second friend a family added, by the name they gave or a fresh one. */
 function castExtraFriend(
-  { kind, name: given, about }: IdeaFriend,
+  { kind, name: given, look, about }: IdeaFriend,
   taken: string,
   picker: Picker,
 ): Mention {
   const name =
     given ??
     picker.pick(
-      friendNames.filter((n) => n !== taken),
+      // No shared first letter, so nobody mixes up "Mo" and "Momo".
+      friendNames.filter((n) => n[0] !== taken[0]),
       (n) => `name:${n}`,
     );
-  const first = [withArticle(kind!), `named ${name}`, about].filter(Boolean).join(' ');
-  return { first, later: name, kind: kind! };
+  const what = withArticle([look, kind].filter(Boolean).join(' '));
+  const first = [what, `named ${name}`, about].filter(Boolean).join(' ');
+  return { first, later: name, kind: kind!, look: what };
 }
 
 /** Up to three extra sentences per page for older readers, none used twice in a story. */

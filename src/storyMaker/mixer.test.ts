@@ -211,7 +211,9 @@ describe('the Story mixer', () => {
       }
       const pages = story.story.text['6-7'].harder.join(' ');
       const intros = pages.match(/ named [A-Z]\w+/g) ?? [];
-      expect([story.entry.combo, intros.length]).toEqual([story.entry.combo, 1]);
+      // A mystery finds someone besides the friend the family's idea named.
+      const friends = story.kind === 'mystery' && pages.includes('had come along') ? 2 : 1;
+      expect([story.entry.combo, intros.length]).toEqual([story.entry.combo, friends]);
     }
   });
 
@@ -431,17 +433,38 @@ describe('the Story mixer', () => {
     expect(settled).toBeGreaterThan(0);
   });
 
-  it('keeps a mystery’s new friend hidden until the discovery on page 7', () => {
+  it('hides who a mystery is about until the discovery on page 7', () => {
     for (let s = 0; s < 40; s++) {
-      const story = make({ idea: 'a dragon named Sparkle', kind: 'mystery', seed: 1600 + s });
+      const idea = 'a snail named Sue and a dragon named Sparkle';
+      const { story } = make({ idea, kind: 'mystery', seed: 1600 + s });
       for (const age of ageGroups) {
         for (const level of readingLevels) {
-          const pages = story.story.text[age][level];
-          expect([s, pages.slice(0, 6).join(' ')]).not.toEqual([
-            s,
-            expect.stringContaining('Sparkle'),
-          ]);
+          const pages = story.text[age][level];
+          // The friend the idea is about helps look from page 1; the other one is found.
+          expect(pages[0]).toContain('Sue');
+          expect(pages.slice(0, 6).join(' ')).not.toContain('Sparkle');
           expect(pages.slice(6).join(' ')).toContain('Sparkle');
+        }
+      }
+    }
+  });
+
+  it('tells of both friends a family asks for, from the start, in every kind and length', () => {
+    const idea = 'A shy bear and a snail who build a boat to reach the moon';
+    for (const kind of storyKinds) {
+      for (const length of bookLengths) {
+        for (let seed = 1; seed < 15; seed++) {
+          const made = make({ idea, kind, length, seed });
+          const pages = made.story.text['4-5'].simple;
+          expect(pages.slice(0, 4).join(' ')).toMatch(/a shy bear named/i);
+          const [, snail] = pages.join(' ').match(/a snail named (\w+)/i) ?? [];
+          expect(snail).toBeDefined();
+          // Met again near the end, not only named once.
+          expect(pages.slice(-4).join(' ')).toContain(snail);
+          const shy = pages.join(' ').match(/a shy bear named (\w+)/i)?.[1];
+          expect(pages.join(' ')).toContain(`my favorite shy friend,” {name} told ${shy}`);
+          expect(pages.join(' ')).toMatch(/\bboat\b/);
+          expect(made.heard).toEqual(expect.arrayContaining(['bear', 'snail', 'boat', 'moon']));
         }
       }
     }
