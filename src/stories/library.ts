@@ -5116,6 +5116,36 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'sisters-who-knitted-the-snow',
+    title: 'The Sisters Who Knitted the Snow',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Two old sisters knit clouds into snow with the magic in their hands. Rilla’s magic is wild, Odile’s is neat, and when they stop sharing it, {name} has to find out what makes snow warm.',
+    pages: 16,
+    load: () => import('./starter/sisters-who-knitted-the-snow'),
+  },
+  {
+    id: 'night-we-listened-to-the-waves',
+    title: 'The Night We Listened to the Waves',
+    mood: 'bedtime',
+    genre: 'adventure',
+    blurb:
+      'Selina has water magic that splashes whenever she talks, and she talks a lot. When clouds hide the stars on a night sail in the Marshall Islands, {name} helps her calm the water so they can feel the way in the waves, as sailors there really learned to do.',
+    pages: 16,
+    load: () => import('./starter/night-we-listened-to-the-waves'),
+  },
+  {
+    id: 'lin-floats-off-again',
+    title: 'Lin Floats Off Again',
+    mood: 'daytime',
+    genre: 'heroes',
+    blurb:
+      'Lin the flying squirrel wants to be good at kung fu, but every little push sends her floating off. When a huge, huffing giant blocks the mountain road, {name} helps Lin find out what floating is good for, and why the giant is so cross.',
+    pages: 16,
+    load: () => import('./starter/lin-floats-off-again'),
+  },
+  {
     id: 'merlin-is-not-lost',
     title: 'Merlin Is Not Lost',
     mood: 'daytime',
