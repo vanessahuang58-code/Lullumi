@@ -115,6 +115,7 @@
 "She’s almost there!": ["b93242e6636a4392fe4c6c5fdc9c47dc"],
 "Shove over.": ["436a3ae7912a6af2168f84440b36a35e"],
 "So Lumi turns up the air pump.": ["a02c0f128d11aa22e3f8445f68b971ec"],
+"So QUIET.”": ["7e07c52b4564ab76303c77d79da62320"],
 "So Wilmetta gets to stay!": ["0d629ce649053bffab36f2c87a1b7425"],
 "So it can reach the leaves at the very top!": ["d3c1e43413911b8c90ab9c96a13c7f4b"],
 "So they all have one enormous slurp together, pinkies up, of course.": ["836443ae42abd83f1b7b7a497b492b4a"],
@@ -246,6 +247,7 @@
 "{name} tells Nana.": ["{name}", 0.02, "68351fb118abbb69da2eb8837ffe0e94"],
 "“Ah,” says the star.": ["e9cb2878088c427a9e75b752d15b512b"],
 "“Ambleby, this way.": ["e4e937cccc61077ea718f5766385d32e"],
+"“And there’s a bell on it,” says Bramble, “in case it’s us who’s outside.”": ["4b625575d51b807efe1f93d8c2547e3a"],
 "“And your green coat makes the best roof in the world,” says Twiglet.": ["cde5f9d20593c09a9c1aa25c7b478dd1"],
 "“Bessie has the hiccups!”": ["a38c176e1d673c0d3f0fc150dc2e562a"],
 "“Clever, darling, isn’t it?” says Duchess.": ["09b4cbc10a8476f52e7cf0e412eda6e6"],
@@ -280,5 +282,6 @@
 "“Will you please wake me up?” he asks nicely.": ["a76dc0e300ee5e65f04f6eff159ef8a5"],
 "“Yes, it is!” says the sprat.": ["f16c67efb0a8070820b88f60e3ea2d71"],
 "“You know, I wish I were you,” he says.": ["b03ce024692a42e18aab9ec353cb3d83"],
+"“Your hands are green!": ["f3bcd877c9da9abdf4324265459eaac4"],
 "": []
 }

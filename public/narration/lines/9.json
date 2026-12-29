@@ -53,6 +53,7 @@
 "I don’t know anybody.": ["61072b7e341eda541eaec062e764fda6"],
 "In the big, empty blue sky, there is just one little white cloud.": ["a603e85ceae6c897673d6072ecb403dc"],
 "In the coldest, darkest Antarctic winter, emperor penguins huddle close together in a big group and take turns in the warm middle.": ["9bfa8dfe1a1dc021f4b725819ff03d26"],
+"It cries from every window.": ["78e0c1f9ac9d749b412c6ff64396f163"],
 "It has its own frowny face!": ["a849db29a24c379793e404f8740a5caa"],
 "It is purple and shiny and smells of summer.": ["eddf37f36309f926e7d28678142fa174"],
 "It says BEST GRANNY.": ["3571f08d7f5e39a68aa1ef5543b6eafc"],
@@ -218,6 +219,7 @@
 "“I tricked you before,” says Zebedee.": ["282f2da423b5cba6293739fc4e035a89"],
 "“It eats sunshine!” says {name}.": ["ed070a43741f1ed021c218ef15f0bac7", 0.02, "{name}."],
 "“I’m Grandma Blue,” she rumbles in a voice like distant thunder.": ["938b71bb0fda1ef06f58dea2dc148962"],
+"“I’m going to the pond, {name}, and I’m going to go right under.": ["31c333a0f5490789354592a326783c81", 0.15, "{name}", 0.15, "50d473ee3109f19f35a5f27b0d15e7f6"],
 "“I’m knitting.”": ["a80ca6a5874b0c63c8de6aaebfc0b488"],
 "“KRONK!” he tries saying.": ["600c622bc59133e991c8b19a502853ef"],
 "“La la la!": ["14b8fcbfdd04b28ec3639de00e5c9632"],
@@ -228,6 +230,7 @@
 "“This boat feels heavy tonight.”": ["13496b3e99ef12534b7bccca7d60130b"],
 "“Tonight is for being together,” she says.": ["ced975a74cf2b83de05fc4bb8dfc1e9b"],
 "“Very good plan indeed.”": ["d293bad6fd13564e43c21ec86936fb8e"],
+"“What if I can’t STOP?": ["02a38519606d5d94c99cfc40df70766a"],
 "“You don’t have to walk in the rain.”": ["9c79df0ef944645a654effde7f69dcae"],
 "": []
 }

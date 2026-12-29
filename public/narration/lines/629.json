@@ -6,6 +6,7 @@
 "A slide from the sofa, for the train to zoom down, and a bell to ring when the wish is caught.": ["f104276fc0ac15a50bec4fc5ba907846"],
 "A snowy wind blows.": ["f0ca3590ce89f63bd218e64dfc7e034a"],
 "And my very own walnut-shell house on the gatepost, with a sign: NO NIBBLING.": ["e2d73e40ac9bbde8b9240c926d2339e4"],
+"And then it isn’t.": ["f24cf97e46cb16e379fbd8f2f060aba9"],
 "And when I hiccup, I can’t sing my lullaby for anyone.”": ["b51ae5756f930898267a47e5eaf9b0f4"],
 "BLOOOP!": ["aba52f36d61e5e8ca68f9b1286eb3b02"],
 "Back at the shop, the chef has a plan.": ["ddca02aec48552a0817e8dd164b6f205"],
@@ -238,6 +239,7 @@
 "“Great race!” says Willow.": ["78ea2bc24b81ed53a14c1ad7f263786f"],
 "“Heave, ho, nice and slow.”": ["154de5627920baae4d8d2e99037f82df"],
 "“Hic,” says Songi, very softly.": ["d5617b5efb4f895630d5ff53aaf6531a"],
+"“Hmmmm?” says the white.": ["0baedc146abb89a77cd6b4b5cc2b19d1"],
 "“Hmph,” says the bramble.": ["214c0c1e5791cbe8cae65f47137cc16c"],
 "“I have a teeny tiny problem.": ["c96f6bd4c7b79171539a91df2f6c3717"],
 "“I jingled so that everybody would look at me,” says Dingleby quietly, “and the wrong somebody did.”": ["df5aa6d306513d063d894f44a0d21c80"],
@@ -265,5 +267,6 @@
 "“What is brave?”": ["146a76274e5bc21cd84ff304b0bf5f20"],
 "“You can squeeze my finger while I fix it,” says {name}.": ["810932a39bb61183a88b6509a30e3e35", 0.02, "{name}."],
 "“Your family must be looking for you!”": ["e27ac5ae9ed8"],
+"“Your magic does what your words do.": ["b43c0cbb32b518db042d1623517ca76a"],
 "": []
 }

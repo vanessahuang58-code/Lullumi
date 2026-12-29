@@ -11,6 +11,7 @@
 "And the Fleecewells come running, in harmony.": ["ce19b110c1f01e12e285d7e6007af8b8"],
 "Aristotle wondered about everything: plants, stars, snails, people.": ["dca60a84e8a89438531de5b28a55f6cc"],
 "At last it’s finished: rings of orange marigolds, yellow chrysanthemums, white jasmine and deep green leaves, round and round like one giant flower with a tiny lamp in the middle.": ["cd5d06fa1133aba528637c8e29796e51"],
+"Barnaby’s knees are wobbling.": ["b91d3bc198a27c70a16f1153c36521a8"],
 "Bounce!": ["a158819a75e41bca750f22f9b53b7820"],
 "Breakfast will be fun!”": ["f2531260e83d63b11b1f4e3175c742d9"],
 "But Cora’s shell, so carefully polished, catches the very last bit of light and gleams like a lantern on the dark sand.": ["3ded5b2ed2492686e2aac388a9a024b3"],
@@ -217,10 +218,12 @@
 "“SURPRISE!” shout {name}, the neighbors, the street sweeper and the recycling truck.": ["3cdfd46f937de62734772e2872cdd8c3", 0.02, "{name}", 0.15, "f07f5930cfa18180b4163391d4c70ba1"],
 "“Snacks for everybody, always.”": ["57efc3fca969fbab6a39844759f86490"],
 "“So we can hum the lullaby instead.”": ["06583236b961a432fc62e7992b6c31ad"],
+"“Somebody’s crying about every one of you,” she says.": ["a24466562d472bdd9b2d4daf174e1151"],
 "“Star seeds!": ["75b6a7bc07892d78c3a7532e5520f15c"],
 "“Sunset!” says {name}.": ["eed2cca7321d8899a05200072fb1c464", 0.02, "{name}."],
 "“This might feel funny,” says {name}.": ["32bab5687d9d0e9f507122579a82f16c", 0.02, "{name}."],
 "“This one?": ["11cdaf2fd29067699f3485c14e5d4313"],
+"“You can LOOK at it.”": ["b7909eadd062991a41f4e3bc025c5359"],
 "“You can stay.”": ["571347127aabf94edf609df557b57b2f"],
 "": []
 }

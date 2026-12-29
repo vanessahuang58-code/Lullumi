@@ -128,6 +128,7 @@
 "The Admiral takes off the big hat, bends right down to the grass, and listens very carefully to every single peep.": ["4a99ebfffcd24e6ef1d4889437e00cc0"],
 "The best hug ever!": ["a178fa7a4126fb5a2a536605aff6b771"],
 "The bigger the promise, the faster he winks.": ["b1e637f4eab549ed205daaf5abb68470"],
+"The blanket gives him a little pat.": ["04afefe8aba4b5b10a0381e91aa70007"],
 "The button comes off Mochi’s jacket and rolls away.": ["2454b6c011a78974461aaa2da2054ed2"],
 "The cloud carries them slowly home.": ["5c92b7388a3f417181e09f4d09870338"],
 "The dancers dance under the umbrellas, one country after another, while the rain drums on top like music.": ["643e2feded53df6938b02e29f5589f1d"],
@@ -142,6 +143,7 @@
 "The reef is bursting with color: pink fans, purple branches, yellow bumpy mounds and green domes that look like giant brains.": ["870946c1a581ea25943585f56667527f"],
 "The rice cakes make a circle too.": ["1f1122c786d94d4de975fd6addfbbd8f"],
 "The seder can’t end until everyone eats a little piece of the afikoman, as the very last thing.": ["aa52d66ed0f4554b2e30c531964a0016"],
+"The sisters wave their arms, and out of the window it goes.": ["38415d2e1f6e380a9ab54a7bc1646e62"],
 "The waves below look like a wrinkled blue blanket.": ["1cf80f8460fcc71374756ac8a31c5322"],
 "Then Mama Duck and the ducklings paddle over.": ["c88d2c6951c9127dfb1bf56f2ef2e552"],
 "Then he sat down, quite carefully, on a cushion.": ["0f8c899b5a697fcbce0e6d7de71904a2"],
@@ -154,6 +156,7 @@
 "They catch sunlight and turn it into food.": ["0de637d0dd6517c1400161dce7970cd5"],
 "They listen to the whole song, right to the end.": ["198fa9d3625b1e02558c04da7e496d56"],
 "They ride on her wide back past shining icebergs, and her spout sprays up like a fountain.": ["00dca07d988f06ba6bbb836a88b07cbb"],
+"They tie a long rope to {name}, made out of pajamas.": ["a50631dc893bb9a9f28d37e53641d4f4", 0.02, "{name}", 0.15, "3c942e052f4b3d16d2d8ae903d5fca94"],
 "They try for a long time.": ["aa9c52d16fb1ffa85c0028e0be8655e7"],
 "They whoosh down the snow pile again and again, until shiny ice shows through.": ["469712bd5defda42adb447b25eaa5a98"],
 "This is Prince Pemrose, a small meerkat with a very big royal belt.": ["a23954d0c0cc2b2c20853e6821e26cd2"],
@@ -247,6 +250,7 @@
 "“When the people left in a hurry, there was no time for their bread to rise,” Maya explains.": ["9c0d8105781eb51ec984ddf69c89639c"],
 "“Who wants more?” asks Nana.": ["fd072d71f7d4713d45ae86f9d5b28972"],
 "“Why is the sky blue?”": ["0f55f15d2cc3a9d0a1744729bf3fdbc9"],
+"“You were much better than me,” it says.": ["3ee0ba128505aee18ffe71d552ec10fa"],
 "“…and the wizard says ‘Ah-CHOO!’ and the wave goes WHOOSH and the cupcake goes SPLAT and the goat, well, I’ll get to the goat, and THEN, and THEN—”": ["0e0a11fc5aa64916a88b3c210640167b"],
 "": []
 }

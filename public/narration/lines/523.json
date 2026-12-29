@@ -33,6 +33,7 @@
 "Fern leaps into the air… and freezes.": ["452f6faa64880c706899d71956f7bb54"],
 "For grown-ups: Rushing off without asking can tangle you up worse.": ["71a06dbcdebe2fee9700b47b92d9e5e7"],
 "Gentle and squishy to touch, or quiet to hear.": ["ab0bd2165041"],
+"Goodnight, Little Moon.": ["40d6b82cd26e17a99b9328d44a439a41"],
 "Goodnight, {name}.": ["37f5ea4bc053", 0.15, "{name}."],
 "Grandpa gives Lumi a tiny kente scarf!": ["0cc1bb2f1dd7dd2a1065520b38a1e64e"],
 "Harriet opens extra wide, so the brush can get all the way to the back.": ["78391e3f4fc6f070588becc2e7004e15"],
@@ -153,6 +154,8 @@
 "Well, almost.": ["27e73664d937433b4a35c0f30b99a45a"],
 "What’s your name whistle?”": ["76b5c06755de"],
 "When Fern practices all alone, she hums a little tune, and she dances perfectly.": ["d9aa9a152ee894d1a38ad7f1b6a4eeb7"],
+"When he eats, it bobs by his ear.": ["5d0a404c09a9416e937a24affd938649"],
+"Whenever somebody pushes Lin, she gets a surprise, she jumps, and her flaps pop open.": ["08927c34e00044263c26c8bb7453fc97"],
 "Where should {name} hide for the stake-out: behind the bus stop sign, or inside an empty parcel box?": ["c79ea40be38b43696c86c8f04b2f1aea", 0.02, "{name}", 0.02, "bc3349b85228b3e89ed5ea963538126b"],
 "You draw them pulling the moon up together, {name}.": ["0e6f8a2a591d77e6b85f75f5733fb146", 0.15, "{name}."],
 "Your legs are long enough to wade right out there.": ["44aa83e463bb2ab4e693aea6134dd5fa"],
@@ -248,5 +251,6 @@
 "“We saw a lion!” yell the baby frogs.": ["d06c33b0750520d0c7df8680c0f0b6fe"],
 "“Welcome to the Moon Garden Tea Party,” she whispers.": ["cf9d09c9514dfefc48f64f29254558ce"],
 "“Wow!” says {name}, clapping.": ["0b5a923abeffffb74309612920e0103f", 0.02, "{name}", 0.15, "fa83ff54a8ff6eef012bb588ea26108f"],
+"“You were in it.": ["e646c73d7232f367ea37d6775284502b"],
 "": []
 }

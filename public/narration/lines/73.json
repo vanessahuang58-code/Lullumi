@@ -248,6 +248,7 @@
 "“Having a pet is a really big job,” says {name}, closing the book gently.": ["0aa241507d9ade07625b32e73444624b", 0.02, "{name}", 0.25, "08c370de9ce1f110c75fa084ee236ff8"],
 "“Hello,” it says with a yawn that doesn’t work.": ["c973a0d69d01a1a85dd2f060d97e0f29"],
 "“Hmph,” says somebody inside.": ["b7d3bec9e0a19fe76778b40041c910b9"],
+"“Hold on,” whispers {name}, tucking in another crackly armful.": ["37db568d99349b71198621768b8fc45b", 0.02, "{name}", 0.28, "ea28b9680a48e536de87af1f225d8c8a"],
 "“Hold your breath!” calls a man in the lighthouse.": ["2383e9dfbf5f6012ade74f01ac0da9bf"],
 "“I built my nest out here,” says Mrs Dartle, “far from cats and foxes and nosy weasels.": ["9c8c84b7c7ecce6af8c6d7039f2d9a4e"],
 "“I count eleven buns,” says Granville the raccoon.": ["e5facc524ed40c33d6560ebd43d302c2"],

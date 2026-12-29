@@ -81,6 +81,7 @@
 "Nearly fifty of those Bibles still exist today, kept safe in libraries and museums.": ["5fa47f445968a8475bcc14d5674b10a2"],
 "Next stop: the blue table with the cucumber sandwiches cut into triangles.": ["a80d022771b1658649ede86262a79e93"],
 "Next they look inside {name}’s fluffy slippers.": ["38d00458c1a43fe6951b0a6620466c13", 0.02, "{name}’s", 0.02, "8af9406d4495dfda14f148f206613e15"],
+"Nobody ever lets him.": ["445f0ab4372b5fd9986a762e178e513d"],
 "Nobody is.": ["20dabba16b8e0253ff360ef22b60873e"],
 "Nothing works, and Pip is getting smaller and smaller in the sky.": ["84de0bc1364ac9f009dbccd55ef3f98c"],
 "Now Peet sings softly.": ["01c51054a4440b8607c2db1340288fe0"],
@@ -154,6 +155,7 @@
 "Two toots mean help.": ["9109c08096a623d1a9245a692f1e3c11"],
 "Up we go.": ["71a8b308877ac0530dc0980ff309cd9d"],
 "Velveteen: 47.": ["4f28c6c36892dd2456ec7ba6367dc3db"],
+"What if it RAINS?”": ["5cb964440dd7f876bcc4f415bb6726b9"],
 "What should {name} try first: clap along, or shush the crowd?": ["52d0b8723d0ce03376e443c1bb2cf2e0", 0.02, "{name}", 0.02, "1c33d7366376d6d5240ef285416feadd"],
 "What was SHE running for?”": ["3db9ab908178a7f9a0c819b81c1c5caf"],
 "Who could be down there?": ["f503d98576128c38f51c516e48e888fe"],
@@ -261,5 +263,6 @@
 "“What if I do it wrong?”": ["695467d5c97267a0684e2a035defa566"],
 "“When the Moon Bell goes bong, and the bay starts to glow.”": ["2e642f3901c5e69e7aa28f4607a0efab"],
 "“Your Moon-Fair, a hundred years late!": ["0a3c351cd621c54f57d719883cca2ead"],
+"“You’re safe.”": ["79cb0647132a6cc237677db3b5e4f539"],
 "": []
 }

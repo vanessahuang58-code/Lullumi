@@ -28,6 +28,7 @@
 "But always, always watch the tail.": ["b52b81a3d1bcad58b94356d801de279b"],
 "But if there’s nothing there, you say, “Bettany, you were right.”": ["5f5b1550fc703c87f3481e72f11dfdf5"],
 "But she grabs the wrong jar from the high shelf: Grandpa’s Extra-Bouncy Sprinkles, the ones with the warning label!": ["663f2c07c0f5541286280157e91aec6d"],
+"But, Barnaby, whose dream is this?”": ["cc4ecca8a07168defc370729f3d7527d"],
 "Dream chooses one about a carrot as big as a house.": ["3f2aa1afc7f2dbc3f9e3d0ee5e50f114"],
 "Drizzelda tilts her fluffy head, very puzzled indeed.": ["6a3dcb1819197201b4b46720af0d10e8"],
 "Eyes open now!": ["4694d911f23325ba0aa1984b586837e7"],
@@ -96,6 +97,7 @@
 "She keeps peeking at the town clock.": ["e9641fa07142ec8be521977613161963"],
 "She knits little hats for the snails, one and all, and socks for a beetle with six chilly feet, and a scarf for a worm, which is very hard to fit.": ["6c90c00c377a0931b06d6f4c25e79adf"],
 "She loves it!": ["32fcb4c5a1541ed4b0b4f6fd1ec33b2c"],
+"She’s never told anybody that before.": ["eae3e89b187dd01378f715b979ef4496"],
 "Slow, slow, sleepy and slow, the moon says goodnight to you.": ["24c24850d99d7672124a8e21fb31e673"],
 "Sniff, snort!": ["0ce4c6b868a27ea55d88d331ff2c34dd"],
 "So I go back and nibble her ankle.": ["1818a81029c645e8d3d92984d1fafe03"],
@@ -239,6 +241,7 @@
 "“Perfect!” says Grandpa, and he sews it together.": ["98c60a4381b0c92c8227a6d925677eb6"],
 "“Sometimes I miss everyone down there.”": ["67738cf1e164aefabe2b42f5805254b1"],
 "“Sorry, Ottavio.": ["1d8c0311971160cb1f786df4f2b7a8b6"],
+"“That one’s yours,” he tells the spoon.": ["924d175a59d0aae610c2d86a6edf6293"],
 "“That rooster!”": ["90bcf1b8e76254065000b168bd187280"],
 "“They did all the work.”": ["7df3a78f8bedac3afc4f9726fcd786f0"],
 "“Want my hammer?” asks {name}.": ["37c546261c15610322f9da7f43619bc5", 0.02, "{name}."],
@@ -246,6 +249,7 @@
 "“What if there’s a swing?” says {name}.": ["b6fdc57dc6aa741eb8679415651e8341", 0.02, "{name}."],
 "“Wolfram!": ["d1222fbea206f977d754a3ab8a95e331"],
 "“Yes,” says the seagull, who has never spoken before.": ["6b04f85b0f4a209826cf31dcd65e9972"],
+"“You can’t leave.": ["fd847058f8c1e87907b1ebe27fe10a6c"],
 "“…Okay,” says Tuba.": ["732c656dea4ec3a54147a9f88c369635"],
 "": []
 }

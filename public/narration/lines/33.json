@@ -179,6 +179,7 @@
 "fork": ["156a9493f1276898258d1502fd808c49"],
 "grin[ley]": ["adb18ec0787682ddfffff036e9f10e2c"],
 "ma[tey]": ["3783845c5127ae352127160a1d9f8d24"],
+"mail[mans]": ["760f0adae975c26d4bb756a4a98d2ca1"],
 "moon[mir]ror": ["eda7dfbb98096e349e2a96a29735cb2d"],
 "necesito": ["d82c7e31c27d5d2f684b2eb432b06b34"],
 "news[starved]": ["afdadd606a8809d4a345e08d9d2940b4"],
@@ -202,6 +203,7 @@
 "woolliest": ["4e77a1037b28707e3da1e8348cc758de"],
 "yaa[a]awn": ["93b9a233fe6a9d3a9b51ef963e56ec1a"],
 "ziggy’s": ["654e9883be5651d7ab91edd524fd15d4"],
+"{name} doesn’t say, “Don’t be silly,” because that’s never helped anybody.": ["{name}", 0.02, "076945fb213a8c8fd606395b08657813"],
 "{name} fetches the biggest, fluffiest towel.": ["{name}", 0.02, "186685e853ed1cc920ac75b021703d7b"],
 "{name} frowns.": ["{name}", 0.02, "9002d12e1b8d9ad8b500b0d4291a5a7d"],
 "{name} holds the stopwatch!": ["{name}", 0.02, "49bbfa8c12428f23eceb33e9a3088b1b"],
@@ -227,6 +229,7 @@
 "“I wish one of my pillows would float away.": ["9d84639fc755e8c2d151be68cf7b9954"],
 "“I'm so sorry,” says {name}, and realizes something important.": ["5e5cfcbd1b5a", 0.02, "{name}", 0.2, "9083611aab83"],
 "“In Italy, a peperone is a pepper.": ["4e27d9655af61eb39d6aeb65317e6433"],
+"“Is it broken?”": ["30b158cc68497f8298704982cac6fb0d"],
 "“It’s okay to be bored,” she says.": ["36a8e0683c566747419bf065311b1935"],
 "“I’m sorry I tricked you,” says the owl.": ["ea26ef278491751d80c0ecd85d164c81"],
 "“Let’s build a tower!": ["d360bbbca35bfbf0f6a8d3f5e708343d"],
@@ -254,5 +257,6 @@
 "“Yes!” says {name}.": ["f26ecd2458dffe1e50916cfd6bdb3a3d", 0.02, "{name}."],
 "“You ate them when they were little,” says Tendrella.": ["aa76afce2eff175fe9a7a096be09f8a3"],
 "“You never used your treasure.": ["69f16189efdf0835e661dbbbf88d5854"],
+"“You want ME to come?”": ["dc1a7ae983f82694d089824455ec08e7"],
 "": []
 }

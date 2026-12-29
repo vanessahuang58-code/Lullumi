@@ -1,5 +1,6 @@
 {
 "A fly lands on his nose.": ["e17e77a95b10712eebdfb583e99db35f"],
+"A little fish made of water jumps up.": ["6fe26511bc668f623e1a3b7b89fd7be8"],
 "A moon mole juggles shiny pebbles.": ["ec1bbe890c2164e6bd83a93c39b1c5ea"],
 "A real one, with pages that turn!": ["86b0b682ab598172391af0c81400e125"],
 "A small fib makes a big hic!": ["47d6966323c223c622b16cc51cdd7985"],
@@ -42,6 +43,7 @@
 "For grown-ups: A little thing you really have is better than a big thing you only might get.": ["8d3c8179bdb346a09c9385a317a11961"],
 "Goodnight, Ottoway.": ["0d7629e7285b060c5b4b260928a32f11"],
 "Goodnight, little elves.": ["65cadc054ff621874bcb7480496fa84f"],
+"Grandpa sings to the sink.": ["1fa5746e0590c9acf1509cd40925520e"],
 "Hazel heard Mossy the turtle humming on the long way.": ["9a6df47c86cde9e655fcf454b15cec07"],
 "He falls in the pond.": ["3a6e651b08b682d0a267be03a46eaa1f"],
 "He finds a castle on a lonely moon, where a warm supper is waiting for him, and on his way out he picks one glowing star-rose for Beauty.": ["37a5f11bc715be4f1b66248f409b8a4d"],
@@ -53,6 +55,7 @@
 "He squeezes inside, for his tummy is thin.": ["5e2441cf9d34232e85d6e7ba4ad90363"],
 "He strikes a pose.": ["2b565e1f74bd0e2403c8c3b42da86d05"],
 "He turns around and around.": ["7c85d60b708ffaa3176fb884a12265e8"],
+"Her words get slow, and her breath gets slow, and the worry begins to drift away.": ["64294a6eb81d4f8b00933cd349404886"],
 "Here is the Hush Plain at sunset, with two moons rising.": ["131df5de38e982a4098eef61df38570a"],
 "Here is the town clock, high in its tower, with the moon resting on its shoulder.": ["0d395135049df7efbe4d72b302595d82"],
 "Homer dives to his secret stone pile behind the reeds.": ["d1307c6a5802631df7c1cafd15765ddc"],
@@ -141,7 +144,9 @@
 "Then a glowing bubble floats by, shimmering pink and blue and gold.": ["c0d470f45d42b1c14384fff69c7edeae"],
 "Then a little flower pops up.": ["5433b5ddac49bdf7b3beeeb40b7714a4"],
 "Then he notices a little wombat in the corner, sitting all by herself, looking at her toes.": ["6ed7d4815e8354683c35a50792ee0da5"],
+"Then he tiptoes away, on four long legs.": ["1f946caa9419fc9e71c46aecff72610a"],
 "Then she gives the brothers a present they really can use: a jar of the very best beeswax.": ["83bb35a9d213c79afe07e6e9a246f16e"],
+"Then they come to the laundry.": ["a814d994159e75a963874dc3ceefc877"],
 "Then {name} gives the biggest, slowest yawn ever.": ["4be56c335d76d8d75d1cf43f6d907d46", 0.02, "{name}", 0.02, "79ddf72ae366dc3ca9a4ba408573cab5"],
 "There are TWO suns over Sizzlepan Gulch.": ["3e19b2b8c826303a190844f46a688a59"],
 "There is new skin under the old skin.": ["520d6502e0832506f360064180fb280c"],
@@ -238,6 +243,7 @@
 "“Is the lion mad?” asks {name}.": ["6cdd68a1533dcc8f40b09f5b9f41741a", 0.02, "{name}."],
 "“I’ll go!”": ["248787d6fbaa7e81121c73cb088c898b"],
 "“I’ll use my teeth,” says Pinchkin.": ["b9112211d58f69bd9a6e219e67280eee"],
+"“I’ve been waiting for it for years.”": ["a90c5432004839eac43f6c00737f7eaf"],
 "“I’ve never brushed, not once,” he says.": ["821dacd3d0fa35218fe6d762f7510c96"],
 "“Ludovica, what is in the basket on your back?”": ["a4c39ec93eb28e0413eebc8a591ffe9d"],
 "“Now you know exactly how they feel,” says Tuskington, very gently.": ["87bc3b7235fbf5ecce30484c10a1a485"],
@@ -252,5 +258,6 @@
 "“The house is lonely,” says Whisp.": ["aaf7efc1c4c36ec93e987527769e8ab0"],
 "“WE ARE NOT CHERRIES!”": ["e18759efbbbec1d07ffce8f1865c5687"],
 "“We’re the smallest, most scaredy animals in the whole meadow,” sniffs Wendeline.": ["42bd75cb98c528db2262f6ac09f8a5cc"],
+"“What’s it like, being the World?” she says.": ["619bc474348aabea4607dfd116039d23"],
 "": []
 }

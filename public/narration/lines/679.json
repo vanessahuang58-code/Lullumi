@@ -67,6 +67,7 @@
 "It takes her three whole days.": ["b305586eb9bf513e82247c4e238a3fef"],
 "It takes him some time, because he has no knees.": ["de6df67701c41391454fef104228830b"],
 "Item 2, fix my roof, later.": ["8f093278aa4e7f83c36071d96b54c120"],
+"It’s a MOON!": ["90922daaeba6730cbba7461f2a2ab1c7"],
 "It’s a beat!”": ["65bae1aa1de00c9482714f72a172add3"],
 "It’s like having a nose that feels.”": ["4125c0967113e944e7df20b75dd999a7"],
 "It’s too long to go through the gap.": ["860ede91c2f605975d10ed9371a47fdc"],
@@ -216,6 +217,7 @@
 "{name} sees soft laces peeking out of her bag.": ["{name}", 0.02, "23b1c417087abd1017e81ac7768ca53b"],
 "{name} swims after me.": ["{name}", 0.02, "815a706e9b6d958f25fd239e70dc6e7e"],
 "{name} tightens every bolt with Ida’s screwdriver, Mortimer.": ["{name}", 0.02, "921cd7d547fc87da460878b56b0c9b43"],
+"“All my life, I’ve eaten honey.": ["f8fb34c495d0a066b4e7554ffbee0548"],
 "“And how is a judge supposed to know?” sighs Nonna.": ["835603417f0fd656be37f06aa5c7d511"],
 "“Before you go, dear, just one more thing,” said Hector.": ["2002cf8cf24d65b60c1b8161854e1099"],
 "“Good job, Gobbles!” says Grandpa, putting his feet up on the stool with a satisfied sigh.": ["6e04468351d21b7cd084540549e9a133"],
@@ -230,5 +232,6 @@
 "“No worries,” he says.": ["285d01d8421214c369f34a3a8dde9b18"],
 "“Swing!” calls the man.": ["705458829af6207987e5735fef4f7206"],
 "“There won’t be any left for Grandma!”": ["3059608c04afee7501b5861ec0ef1b96"],
+"“Yes,” says Maple happily.": ["0c7ab9c8d2a9a2a63dfae0c97a5a69b2"],
 "": []
 }
