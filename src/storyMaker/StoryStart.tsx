@@ -465,7 +465,7 @@ export function MakeRow({
           🎁 {starter.welcome}
         </Text>
       ) : null}
-      {starter ? <Stars starter={starter} /> : null}
+      {starter ? <ExtraStory starter={starter} /> : null}
       <Text role="bodySm" tone="secondary" testID="painting-promise">
         {paintingPromise.beside}
       </Text>
@@ -478,10 +478,10 @@ export function MakeRow({
   );
 }
 
-function Stars({ starter: { stars } }: { readonly starter: StoryStarter }) {
-  return stars ? (
-    <Text role="bodySm" tone="secondary" testID="stars">
-      {stars}
+function ExtraStory({ starter: { extra } }: { readonly starter: StoryStarter }) {
+  return extra ? (
+    <Text role="bodySm" tone="secondary" testID="extra-story">
+      ⭐ Your 5 stars brought you an extra story!
     </Text>
   ) : null;
 }
@@ -546,7 +546,6 @@ export function StoryStopCard({
           <Inline gap="3" justify="center" wrap="wrap" testID="all-made">
             <LibraryButton />
           </Inline>
-          <Stars starter={starter} />
         </NoticeCard>
       );
   }

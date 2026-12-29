@@ -9,9 +9,6 @@ import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
-// The stars' own tests: families don't see them yet.
-jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
-
 // So these don't change when the real plans' numbers do.
 let mockMost = 1000;
 jest.mock('@/storyMaker/plan', () => ({
@@ -118,21 +115,24 @@ describe('makeStory', () => {
     }
   });
 
-  it('makes one extra on the fifth day, unless a grown-up picked fewer', async () => {
+  it('makes the extra story once, whatever the day, unless a grown-up picked fewer', async () => {
     mockMost = 1;
     const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
     jest.useFakeTimers({ now: new Date(2027, 0, 14, 7) });
-    save('visits', { day: '2027-1-13', days: 4 });
+    save('streak', { extra: true });
     try {
       await makeStory(input);
       await setPerDay({ perDay: 1 });
       await expect(makeStory(input)).rejects.toThrow('No new story');
       await setPerDay({ perDay: null });
-      await expect(makeStory(input)).resolves.toBeTruthy();
+      expect((await makeStory(input)).streak).toMatchObject({ extra: false });
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      jest.setSystemTime(new Date(2027, 0, 15, 7));
+      await makeStory(input);
       await expect(makeStory(input)).rejects.toThrow('No new story');
     } finally {
       mockMost = 1000;
-      forget('visits');
+      forget('streak');
       jest.useRealTimers();
       make.mockRestore();
     }

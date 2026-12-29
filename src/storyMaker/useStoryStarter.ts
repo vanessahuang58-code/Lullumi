@@ -4,17 +4,16 @@ import { useCallback, useRef, useState } from 'react';
 
 import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
-import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
 import { bookLengthOf, getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
+import { getStreak } from '@/streak/streak';
 import { stretchedGrade } from '@/words/grades';
 
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory, makeTrueBook, type TrueBookInput } from './endpoints';
 import { planInWords, storyPlan } from './plan';
 import { newSpark, moreSparks, type Spark } from './sparks';
-import { extraStories, mostExtra, starsInWords, withExtra } from './stars';
 import type { BookLength, StoryKind } from './types';
 import { useSpokenIdea } from './useSpokenIdea';
 
@@ -36,8 +35,8 @@ export function useStoryStarter() {
   const account = useSuspense(getAccount);
   const trying = isTrying(account.signedIn);
   const plan = storyPlan(account, on);
-  const days = daysVisited(useSuspense(getVisits), on);
-  const most = withExtra(plan.most, days);
+  const { extra } = useSuspense(getStreak);
+  const most = plan.most + (extra ? 1 : 0);
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
   // The sparks seen since the last story, newest last, to compare; closing them keeps them.
@@ -118,11 +117,6 @@ export function useStoryStarter() {
   }
 
   const left = storiesLeft(limit, { on, most });
-  // Not while stars are off, when a grown-up's pick leaves no room for the extra story, or once it is made.
-  const showStars =
-    !trying &&
-    perDayWithin(limit, plan.most + mostExtra) > plan.most &&
-    !(extraStories(days) && left === 0);
 
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
@@ -169,7 +163,8 @@ export function useStoryStarter() {
       plan.welcomeThrough && perDayWithin(limit, plan.most) === plan.most
         ? planInWords(plan)
         : undefined,
-    stars: showStars ? starsInWords(days) : undefined,
+    /** Whether one of them is the extra a full sky of stars brought. */
+    extra: extra && !trying && perDayWithin(limit, most) > plan.most && left > 0,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
     /** Set when a story can't be started now; `StoryStopCard` says why. */

@@ -10,6 +10,7 @@ import { stickerWords } from '@/stickers/words';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { StarLit } from '@/streak/StarLit';
 import { SparkLink } from '@/ui/SparkLink';
 
 import type { LearnLevel, LevelId } from './levels';
@@ -51,6 +52,7 @@ export function LearnDone({
               <ReadToMe size="small" text={words.earned[earned]} />
             </Inline>
           ) : null}
+          <StarLit language="en" />
           {earned === undefined || earned === 'tryAloud' ? null : (
             <Inline justify="center">
               <SparkLink href="/stickers">{words.open}</SparkLink>

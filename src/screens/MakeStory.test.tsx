@@ -13,9 +13,6 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
 
-// The stars' own tests: families don't see them yet.
-jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
-
 // So these don't change when the real plans' numbers do.
 let mockPlan: { most: number; welcomeThrough?: string } = { most: 3 };
 jest.mock('@/storyMaker/plan', () => ({
@@ -167,13 +164,13 @@ describe('MakeStory daily limit', () => {
     }
   });
 
-  it('counts toward the extra story, unless a grown-up’s pick leaves no room for it', async () => {
-    save('visits', { day: dayOf(new Date()), days: 5 });
+  it('offers the extra story a full sky brought, unless a grown-up’s pick leaves no room for it', async () => {
+    save('streak', { extra: true });
     mockPlan = { most: 1 };
     try {
       save('story-limit', { perDay: null, day: '', made: 0 });
       await renderForm();
-      expect(screen.getByTestId('stars').textContent).toContain('extra story today');
+      expect(screen.getByTestId('extra-story').textContent).toContain('extra story');
       expect(screen.getByTestId('stories-left').textContent).toBe('2 new stories left today');
       cleanup();
       save('story-limit', { perDay: null, day: dayOf(new Date()), made: 2 });
@@ -185,14 +182,14 @@ describe('MakeStory daily limit', () => {
         </DataProvider>,
       );
       expect(await screen.findByTestId('all-made')).toBeTruthy();
-      expect(screen.queryByTestId('stars')).toBeNull();
+      expect(screen.queryByTestId('extra-story')).toBeNull();
       cleanup();
       save('story-limit', { perDay: 1, day: '', made: 0 });
       await renderForm();
-      expect(screen.queryByTestId('stars')).toBeNull();
+      expect(screen.queryByTestId('extra-story')).toBeNull();
     } finally {
       mockPlan = { most: 3 };
-      forget('visits');
+      forget('streak');
     }
   });
 

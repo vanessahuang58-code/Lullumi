@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/family/days';
@@ -11,7 +11,7 @@ import { GrownUps } from './GrownUps';
 
 jest.mock('@/facts/load');
 // The stars' own tests: families don't see them yet.
-jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+jest.mock('@/streak/streakOn', () => ({ streakOn: true }));
 
 // A family in its first days, or after them.
 let mockPlan: { most: number; welcomeThrough?: string };
@@ -121,16 +121,21 @@ describe('GrownUps', () => {
     }
   });
 
-  it('counts the days with Lullumi, and the extra story on the fifth', async () => {
+  it('counts the extra story, and still does once it is made', async () => {
     mockPlan = { most: 1 };
-    save('visits', { day: dayOf(new Date()), days: 5 });
+    save('streak', { extra: true });
     try {
       renderPage();
       answer('36');
-      expect((await screen.findByTestId('days-visited')).textContent).toContain('Lullumi: 5');
-      expect(screen.getByTestId('made-today').textContent).toBe('Made today: 0 of 2');
+      expect((await screen.findByTestId('made-today')).textContent).toBe('Made today: 0 of 2');
+      cleanup();
+      forget('streak');
+      save('story-limit', { perDay: null, day: dayOf(new Date()), made: 2 });
+      renderPage();
+      answer('36');
+      expect((await screen.findByTestId('made-today')).textContent).toBe('Made today: 2 of 2');
     } finally {
-      forget('visits');
+      forget('streak');
     }
   });
 

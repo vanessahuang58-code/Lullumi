@@ -29,6 +29,8 @@ import { PrintSetup } from '@/print/PrintSetup';
 import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
+import { StarLit } from '@/streak/StarLit';
+import { useLightStar } from '@/streak/useLightStar';
 import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
@@ -242,6 +244,7 @@ function BookFlow({
     const timer = setTimeout(() => setInvited(true), inviteAfterMs);
     return () => clearTimeout(timer);
   }, [invite]);
+  const lightStar = useLightStar();
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
@@ -321,6 +324,7 @@ function BookFlow({
     setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
+    lightStar();
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
   }
 
@@ -653,6 +657,7 @@ function BookFlow({
                     {copy.bookStar}
                   </Text>
                 ) : null}
+                <StarLit language={language} />
                 {/* One game at a time: a mystery prize takes the claw machine's turn. */}
                 <Suspense fallback={null}>
                   <MysteryPrize

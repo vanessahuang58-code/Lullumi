@@ -2,7 +2,6 @@ import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint'
 
 import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
-import { daysVisited, savedVisits } from '@/account/visits';
 import { styleForStory } from '@/artStyles/forStory';
 import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
@@ -10,11 +9,11 @@ import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { loadTopics, loadTrueBookWriter } from '@/facts/load';
 import { forget, loadSaved, save } from '@/storage/device';
+import { savedStreak, spendExtra, Streak } from '@/streak/streak';
 
 import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
 import { storyPlan } from './plan';
 import { toldIdea } from './sparks';
-import { withExtra } from './stars';
 import type { Habitat } from './ingredients';
 import { newSeed, seededRandom } from './random';
 import { blockedIn } from './storyText';
@@ -159,8 +158,8 @@ async function makeAndKeep(
   const trying = isTrying(account.signedIn);
   const isLeft = () => {
     const on = today();
-    const most = withExtra(storyPlan(account, on).most, daysVisited(savedVisits(), on));
-    return storyIsLeft({ on, trying, most });
+    const { most } = storyPlan(account, on);
+    return storyIsLeft({ on, trying, most: most + (savedStreak().extra ? 1 : 0) });
   };
   if (!isLeft()) throw new NoStoryLeftError();
   const made = await make();
@@ -181,12 +180,16 @@ async function makeAndKeep(
   const gone = keepStory(values.id).map((old) => ({ id: old }));
   save(storyName(values.id), values);
   const limit = countStory(trying);
-  return { made: values, limit, gone };
+  // The plan's own stories go first, so the extra one can wait for another day.
+  const usedExtra = !trying && limit.made > storyPlan(account, limit.day).most;
+  const streak = usedExtra ? spendExtra() : { id: 'streak', ...savedStreak() };
+  return { made: values, limit, gone, streak };
 }
 
 const madeSchema = {
   made: getMadeStories.schema.unshift,
   limit: DailyLimit,
+  streak: Streak,
   gone: [new Invalidate(MadeStory)],
 };
 

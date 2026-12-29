@@ -38,6 +38,8 @@ export interface PrizeWords {
   readonly youGotOne: string;
   /** Why, when a goal gave it. */
   readonly goal: string;
+  /** Why, when a full sky of reading stars gave it. */
+  readonly streak: string;
   /** Why, when a kind of book gave it. */
   readonly themes: Readonly<Record<PrizeTheme, string>>;
   readonly pickABox: string;
@@ -55,6 +57,7 @@ export interface PrizeWords {
 export const englishPrizeWords: PrizeWords = {
   youGotOne: 'You got a mystery prize for your avatar!',
   goal: 'You reached a goal!',
+  streak: 'You lit all 5 stars!',
   themes: {
     halloween: 'You read a spooky book, so this one is a Halloween prize.',
     sea: 'You read a sea story, so this one is an ocean prize.',
@@ -193,8 +196,8 @@ function Boxes({
   // A theme whose prizes are all won gives any prize, so the boxes don't claim the theme.
   const themed = prizes.every((prize) => prize.theme === reason);
   const why =
-    reason === 'goal'
-      ? words.goal
+    reason === 'goal' || reason === 'streak'
+      ? words[reason]
       : reason === 'books' || !themed
         ? undefined
         : words.themes[reason];
