@@ -31,6 +31,6 @@ describe('pagesFor', () => {
 
   it('counts a word said over and over once, and little words not at all', () => {
     expect(pagesFor('long', 'dragon '.repeat(20), '5')).toBe(pagesFor('long', 'a dragon', '5'));
-    expect(pagesFor('long', 'the and with her about that', '5')).toBe(pagesFor('long', '', '5'));
+    expect(pagesFor('long', 'the and with her about a story', '5')).toBe(pagesFor('long', '', '5'));
   });
 });
