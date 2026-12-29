@@ -5646,6 +5646,116 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/how-the-lullumi-friends-found-each-other'),
   },
   {
+    id: 'star-in-the-lost-and-found',
+    title: 'The Star in the Lost and Found',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Luna the wolf pup wakes up, and the gold star on her head has gone out for a walk without her. There’s only one place to look: the Lumiverse Lost and Found, where a very strict heron keeps everything that anybody ever lost. But Luna’s star isn’t the only one there. There are nine hundred of them, and she has to prove which one is hers.',
+    pages: 18,
+    load: () => import('./starter/lumiverse/star-in-the-lost-and-found'),
+  },
+  {
+    id: 'barnabys-dream-got-out',
+    title: 'Barnaby’s Dream Got Out',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Barnaby the bear is such a good sleeper that his dreams leak out of his ear, and whatever he dreams becomes real. First there’s a river of maple syrup. Then there are dancing pancakes. The whole village loves it. But then Barnaby starts to have a bad dream, and somebody’s got to go in and help him.',
+    pages: 18,
+    load: () => import('./starter/lumiverse/barnabys-dream-got-out'),
+  },
+  {
+    id: 'case-of-the-green-moon',
+    title: 'The Case of the Green Moon',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Somebody has painted the moon green. They’ve painted the pond purple, and they’ve done something terrible to the mayor’s hat. Nova the cat is on the case, with her whiskers, her notebook and her very good assistant, {name}. There are clues everywhere. But the more that they chase the painter, the more colorful it gets.',
+    pages: 18,
+    load: () => import('./starter/lumiverse/case-of-the-green-moon'),
+  },
+  {
+    id: 'cloud-on-stretchs-head',
+    title: 'There Is a Cloud on Stretch’s Head',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Stretch the giraffe is very tall and very shy, and he doesn’t like to be looked at. So it’s a bad day for a small lost cloud to sit down on his head, because it thinks that he’s a mountain. When it’s happy, it snows on him. When it’s sad, it rains. Now everybody’s looking. How do you tell a cloud that you’re not a mountain?',
+    pages: 17,
+    load: () => import('./starter/lumiverse/cloud-on-stretchs-head'),
+  },
+  {
+    id: 'blanket-that-wanted-a-day-off',
+    title: 'The Blanket That Wanted a Day Off',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Gumdrop the koala has never slept one single night without his soft blue blanket. Then he finds a note on his pillow. The blanket has gone on vacation. It sends postcards: “I was a sail!” and “I was a cape!” Gumdrop tries a towel, a scarf and a pancake. Nothing works. And then comes a postcard that says HELP.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/blanket-that-wanted-a-day-off'),
+  },
+  {
+    id: 'all-the-way-down-in-maples-bag',
+    title: 'All the Way Down in Maple’s Bag',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Maple the red panda never throws anything away, and never gives anything back. It all goes in the bag. When {name}’s lucky button falls in, there’s only one thing to do: climb in after it, past the string, past the spoons, all the way down to a country that nobody knew was there. It’s ruled by a sock. And he has some questions about Maple’s rules.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/all-the-way-down-in-maples-bag'),
+  },
+  {
+    id: 'town-on-mimis-back',
+    title: 'The Town on Mimi’s Back',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Mimi the turtle is a hundred years old, and he has an itch. It’s right in the middle of his shell, in the moss, where he can’t reach. So {name} gets a magnifying glass and has a look. There’s a town in there. It has a bakery and a mayor, and it’s drilling a well. And it has no idea that the world has a face.',
+    pages: 16,
+    load: () => import('./starter/lumiverse/town-on-mimis-back'),
+  },
+  {
+    id: 'bramble-goes-to-the-end-of-the-world',
+    title: 'Bramble Goes to the End of the World',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Bramble the hedgehog worries about everything, so when she hears that the world has an end, she has to go and check it. (What if somebody falls off?) She packs a rope, a whistle and eleven sandwiches. But the end of the world has a gift shop. It also has a gate. And behind the gate, every “what if” comes true.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/bramble-goes-to-the-end-of-the-world'),
+  },
+  {
+    id: 'tinys-egg-hatches-a-moon',
+    title: 'Tiny’s Egg Hatches a Moon',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Tiny is the biggest dinosaur in the valley, and he breaks everything that he touches. BOOM. Sorry. So nobody can believe it when he finds an egg, and keeps it safe for nine whole days. Then it hatches. It isn’t a dinosaur. It’s a moon. It’s very small, it’s very bright, and it thinks that Tiny is its mother.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/tinys-egg-hatches-a-moon'),
+  },
+  {
+    id: 'finally-the-story-about-the-goat',
+    title: 'Finally, the Story About the Goat',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Sparky the dragon has been saying “Did I ever tell you about the goat?” for years. Tonight, he’s finally going to tell it. There’s a storm, a pirate and a goat as tall as a mountain. There’s only one problem. The goat’s here. She’s called Winifred, she’s quite small, and that isn’t what happened.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/finally-the-story-about-the-goat'),
+  },
+  {
+    id: 'asked-for-a-plumber-got-a-unicorn',
+    title: 'We Asked for a Plumber and Got a Unicorn',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine. This is a funny book about something sad: missing Grandma, who died in the spring.',
+    pages: 16,
+    load: () => import('./starter/lumiverse/asked-for-a-plumber-got-a-unicorn'),
+  },
+  {
     id: 'cinderella',
     title: 'Cinderella and the Starlight Ball',
     mood: 'bedtime',
