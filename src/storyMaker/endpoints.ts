@@ -213,8 +213,8 @@ export const makeStory = new Endpoint(
           pictureStyle,
           seen,
         );
-        // The front page shows no looks to pick from: the story's own is the one that was seen.
-        if (pictureStyle === undefined) noteLooks([look], seen);
+        // No picker showed this one: the front page has none, or the pick didn't suit the story.
+        if (look !== pictureStyle) noteLooks([look], seen);
         return { ...made, pictureStyle: look };
       },
       // Read the notebook again: another story may have been made meanwhile.

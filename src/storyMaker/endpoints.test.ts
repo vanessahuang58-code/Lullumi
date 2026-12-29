@@ -59,6 +59,17 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
+  it('remembers the look of a story made with no looks to pick from', async () => {
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    forget('looks-seen');
+    const { made: kept } = await makeStory(input);
+    expect(loadSaved('looks-seen')).toEqual([[kept.pictureStyle]]);
+    // A look picked on the screen was noted there already.
+    await makeStory({ ...input, pictureStyle: kept.pictureStyle });
+    expect(loadSaved('looks-seen')).toEqual([[kept.pictureStyle]]);
+    make.mockRestore();
+  });
+
   it('never makes a story from a worrying idea, even if a screen lets one through', async () => {
     const make = jest.spyOn(storyMaker, 'make');
     make.mockResolvedValue(madeWith('The kite', 1));
