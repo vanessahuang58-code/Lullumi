@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sunday at the diner! {name} spins on a stool. Sizzle!',
-  'Flip! Buttermilk lands with a butter hat. “I’m on top!”',
-  'Flip! Blueberry hops on top. Blueberry on Buttermilk!',
-  'Flip! Banana on Blueberry on Buttermilk! “Me on top!”',
-  'Chocolate Chip on Banana on Blueberry on Buttermilk!',
-  'A tiny pancake climbs up. “Excuse me. Pardon me. Me on top!”',
-  'Wobble! The butter hat slides. Blueberries roll away!',
-  '“My turn!” shouts Buttermilk, wriggling out from the bottom.',
-  'TIMBER! Pancakes fly everywhere! One lands on a man’s head!',
-  '{name} cuts the butter into five little butter hats.',
-  '{name} lays the pancakes out like stairs. Everyone’s on top!',
-  'A new pancake asks, “Where do I go?” Everyone: “ON TOP!”',
+  '{name} is at a diner for breakfast. A diner is a place to eat. {name} spins on a stool. The pancakes sizzle on the grill!',
+  'Flip! Hal the cook puts a pancake on a plate. His name is Buttermilk. He has some butter on his head, like a hat. “I’m on top!” he says.',
+  'Flip! Here comes Blueberry! She lands on Buttermilk’s head. Now SHE is on top. “Hey!” says Buttermilk. “I was here first!”',
+  'Flip! Here comes Banana! Now he’s on top. Banana on Blueberry on Buttermilk! Nobody wants to be on the bottom.',
+  'Flip! Here comes Chocolate Chip! Chocolate Chip on Banana on Blueberry on Buttermilk! It’s getting very tall!',
+  'Now a tiny pancake climbs up. “Excuse me. Sorry. Excuse me.” Her name is Silver Dollar. She sits on the very top!',
+  'Uh-oh. The pancakes are too tall now. Wobble, wobble! The butter slides off. The blueberries roll away!',
+  '“It’s MY turn to be on top!” shouts Buttermilk. He wiggles out from the bottom. Now they all push and climb at once!',
+  'CRASH! They all fall down! Pancakes fly everywhere! One lands on a man’s head. It looks like a hat!',
+  '{name} picks up all five pancakes. They each want to be on top with the butter. So {name} cuts the butter into five little hats, one for each of them.',
+  'Then {name} puts the pancakes down like stairs. Now nobody is under anybody! They’re ALL on top!',
+  'Flip! Here comes a new pancake. “Where do I go?” it asks. And they all shout, “ON TOP!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

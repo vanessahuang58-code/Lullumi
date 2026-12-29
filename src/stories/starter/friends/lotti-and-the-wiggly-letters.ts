@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lotti the axolotl lives in Glimmer Lake. She is always smiling.',
-  'Tomorrow is the Splash Party. Lotti will make the WELCOME sign!',
-  'She writes in the sand with her tail. {name} swims down to help.',
-  'Lotti writes a letter. Then the water wiggles it away. Try again!',
-  'Pebble the otter zooms past. Splash! Squiggles. Try again!',
-  'A fish thinks a letter is a worm and eats it! Try again!',
-  'Lotti’s smile droops, just a little. “My letters won’t stay still.”',
-  '“Axolotls can grow back a lost leg,” says Lotti. “I can grow a new try!”',
-  'Mossy the turtle says, very slowly, “The water… always… wiggles.”',
-  'Pebble is playing with his favorite stone. {name} says, “Stones don’t wiggle!”',
-  'Pebble brings stones, fast, fast, fast. Mossy carries big ones, slow.',
-  'Stone by stone, they make the letters. W-E-L-C-O-M-E!',
-  'But they need one more L. Lotti draws a wiggly one. “L for Lotti!”',
-  'At the party, everyone reads the sign. The wiggly L wiggles hello.',
-  'Lotti writes her name for each guest. It wiggles away. “Try again!”',
-  'Tomorrow Lotti will try a new word. See you tomorrow, {name}!',
+  'This is Lotti. She lives at the bottom of a lake. She’s an axolotl. That’s a little pink animal that swims. She always looks like she’s smiling!',
+  'Tomorrow there’s a big party in the lake. Lotti wants to make a sign that says WELCOME. But she doesn’t know how to write yet!',
+  '{name} swims down to help her. Lotti can write in the sand with her tail. “Let’s start with one letter,” says {name}.',
+  'Lotti writes the letter in the sand. But the water moves, and it washes the letter away! What do we say? “Try again!”',
+  'So Lotti tries again. Then Pebble the otter swims by, very fast. Splash! He messes up the sand. The letter is gone! “Try again!”',
+  'Lotti tries again. A little fish looks at her letter. He thinks it’s a worm, and he tries to eat it! “Try again!”',
+  'Now Lotti is a little bit sad. “My letters won’t stay still,” she says.',
+  '“If an axolotl loses a leg, it can grow a new one,” says Lotti. “So if I lose my letter, I can make a new one too!” She won’t give up!',
+  'Mossy the turtle talks very slowly. “The water… always… moves,” he says. That’s why the letters go away. The sand moves with the water!',
+  'Pebble is playing with a stone. {name} sees it. “Stones are heavy!” says {name}. “The water can’t wash them away! Let’s use stones!”',
+  'Pebble gets lots of little stones, fast, fast, fast. Mossy brings the big ones on his back, slow, slow, slow.',
+  'They put the stones down to make letters. W, E, L, C, O, M, E! The water moves, but the letters stay right there!',
+  'But they run out of stones for the L! So Lotti draws an L in the sand with her tail. It’s all wiggly. “That one is mine,” she says. “L is for Lotti!”',
+  'Now it’s time for the party! Everyone can read the sign. WELCOME! The wiggly L looks like it’s waving hello.',
+  'Lotti writes her name in the sand for all her friends. It washes away every time. “Try again!” they all shout, and they laugh. Now it’s a game!',
+  'Tomorrow, Lotti will learn a new word. What if it washes away? You know what to say! “Try again!” See you tomorrow, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

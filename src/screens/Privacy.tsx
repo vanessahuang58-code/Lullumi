@@ -1,10 +1,9 @@
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
-import { Fragment } from 'react';
-import { Text as PlainText } from 'react-native';
 
 import { policy, policyUpdated, privacyEmail } from '@/privacy/policy';
 import { Page } from '@/ui/Page';
+import { withEmail } from '@/ui/withEmail';
 
 /** Lullumi's privacy policy, public for parents and for Google's sign-in page. */
 export function Privacy() {
@@ -45,25 +44,5 @@ export function Privacy() {
         ))}
       </Stack>
     </Page>
-  );
-}
-
-/**
- * Splits text at each "@" into its own piece, so our host doesn't rewrite the
- * email address in the served page (it hides addresses it finds behind a
- * script, which breaks reading the page without one). Readers see it whole.
- */
-function withEmail(text: string) {
-  const [first, ...rest] = text.split('@');
-  return (
-    <>
-      {first}
-      {rest.map((after, i) => (
-        <Fragment key={i}>
-          <PlainText>@</PlainText>
-          {after}
-        </Fragment>
-      ))}
-    </>
   );
 }

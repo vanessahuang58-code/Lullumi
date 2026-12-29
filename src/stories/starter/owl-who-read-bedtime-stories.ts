@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandma Hoo reads stories every night.',
-  'Tonight she cannot find her glasses.',
-  '{name}, Lumi and Dream will help.',
-  'They look in the mossy nook.',
-  'They look by the quiet pond.',
-  'A hedgehog sleeps in the leaves.',
-  '{name} sees them on her head!',
-  'Grandma Hoo opens her big book.',
-  'The little animals yawn and snuggle.',
-  'The Moonmoths dim their glow.',
-  'The last story is about {name}.',
-  'Goodnight, Grandma Hoo. Goodnight, {name}.',
+  'Grandma Hoo is an owl. She reads bedtime stories to the animals every night.',
+  'But tonight she can’t find her glasses. She can’t read without them!',
+  '“We’ll help you look,” says {name}. Lumi and Dream help too.',
+  'They look in the soft moss. They only find a snail, fast asleep.',
+  'They look by the pond. No glasses here.',
+  'They look in the leaves. They only find a hedgehog, fast asleep.',
+  '{name} looks up. The glasses are on Grandma Hoo’s head!',
+  'Now she can read! Everyone snuggles up, and Grandma Hoo opens her big book.',
+  'She reads very slowly. The baby rabbits yawn.',
+  'The Moonmoths make their lights go low.',
+  'The last story is about a child who helped an owl. It’s about {name}!',
+  '{name}’s eyes close. Goodnight, Grandma Hoo. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

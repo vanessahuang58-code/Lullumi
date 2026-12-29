@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is what you need to know. Rule one: the Pondbottom beavers love sticks.',
-  'Rule two: each one thinks their idea is best. Tall! Plans! Snacks!',
-  'Rule three: NEVER ask them to build one thing together. They argue.',
-  'So of course Grandpa Dambert says, “A storm is coming. Build one dam.”',
-  '“Mine!” “Mine!” “Munch.” They build three little dams instead.',
-  'Drip, drop, SPLASH! The river knocks down all three dams.',
-  'Grandpa gives each beaver one stick. “Snap it.” Snap! Snap! Snap!',
-  'Then Grandpa holds up three sticks tied together. “Now snap this.”',
-  'Nobody can snap it! “Alone, you snap,” whistles Grandpa. “Together, you don’t.”',
-  '{name} says, “Put all three ideas in ONE dam! Tall, planned and snacky!”',
-  'Gnawly chews. Toby plans. Flossie stacks. They build together!',
-  'The storm roars. But the big dam holds! The ducks cheer.',
-  'New rule, {name}: ALWAYS build together. But hide the plans from Gnawly.',
+  'Meet the Pondbottoms, {name}! They’re beavers. Here are the rules. Rule one: They LOVE sticks. They build with them.',
+  'Rule two: They all think that their own idea is the best. Flossie wants it tall. Toby wants a plan. Gnawly wants snacks.',
+  'Rule three: NEVER ask them to build one thing together! They’ll fight about it all day long. Grandpa doesn’t know!',
+  'But one day, Grandpa comes. “A big storm is coming!” he says. “We need one big dam.” That’s a wall that holds the river back. Uh-oh!',
+  '“We’ll do it my way!” “No, my way!” “Munch.” They can’t agree. So they each build a little dam.',
+  'Drip, drop, SPLASH! Here comes the storm. The river pushes. The dams are too small! They all wash away.',
+  'Grandpa gives them each one stick. “Try to break it,” he says. Snap! Snap! Snap! That was easy.',
+  'Then he ties three sticks together. “Now try to break this!” he says.',
+  'They pull, and they push. They even bite it! But nobody can break it. “One stick breaks,” says Grandpa. “Three together don’t!”',
+  '{name} has an idea. “Put all your ideas in ONE dam! It can be tall, and it can have a plan, and it can have snacks!”',
+  'Toby makes the plan. Gnawly chews the sticks to fit. That’s his snack! Flossie stacks them up tall.',
+  'The storm gets very loud. The river pushes hard. But the big dam doesn’t move! They saved the pond. The ducks cheer!',
+  'So here’s a new rule, {name}. ALWAYS ask them to build together! But don’t let Gnawly near the plan. He’ll eat it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

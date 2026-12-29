@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello. I’m Moxie the calf. I will NOT pull the cart.',
-  'Farmer Bettleby brings the harness. I flop. I’m a rug now!',
-  'Old Calloway the ox says, “It’s easy once you learn.” Pfft.',
-  'Splat! Pails, scarecrow, sandwich! {name}, you’re on my side, right?',
-  'My plan: shout, “Take a holiday, Farmer Bettleby!” One, two…',
-  'It worked! Farmer Bettleby goes away. “Careful,” says Calloway.',
-  'TWEEEET! A bossy goose comes. “NO flopping!”',
-  '{name}, this is bad. She makes me flop ten times!',
-  'I miss Farmer Bettleby. Yes, Calloway was right.',
-  '{name} has an idea: pull the cart to the Pumpkin Parade!',
-  'Calloway helps. Step, step, wobble. No flop!',
-  'Clip, clop! We pull the little pumpkin cart!',
-  'Farmer Bettleby! A big hug. “Sorry about your sandwich.”',
-  'I pull the cart now. I flop just for fun. Your turn, {name}!',
+  'Hello! I’m Moxie. I’m a baby cow. They want me to learn to pull a little cart. I will NOT do it!',
+  'Farmer Bettleby comes with the harness. Those are the ropes for the cart. So I flop down flat. Look, I’m a rug now! Rugs can’t pull carts.',
+  'Old Calloway is a big ox. He pulls the big cart. “It’s easy once you learn,” he says. Hmph!',
+  'Today I flopped on Farmer Bettleby’s sandwich too! {name}, you’re on my side, right? Say yes!',
+  'I have a plan. If I keep on flopping, she’ll take a holiday! Help me shout it, {name}. “Take a holiday, Farmer Bettleby!” One, two…',
+  'It worked! She’s going to the beach! “Be careful,” says Calloway. “She’s kind to you. The next one might not be.”',
+  'TWEEEET! Here comes the next one. She’s a goose with a whistle. “I’m in charge now!” she says. “NO flopping!”',
+  '{name}, this is bad! She’s so bossy. If I flop once, she makes me do it ten more times!',
+  'I miss Farmer Bettleby. She sings to me. All right, all right, Calloway was right! Don’t tell him.',
+  'How can we get her back? {name} has an idea. She’ll be at the Pumpkin Parade! I can pull the little cart there.',
+  'But I don’t know how! So Calloway helps me. “Go slowly,” he says. I step. I wobble. But I don’t flop!',
+  'Clip, clop! Look at me! I’m pulling a cart full of pumpkins, all the way down the road.',
+  'There’s Farmer Bettleby! She gives me a big hug. “I’m sorry about your sandwich,” I say. She laughs. She’s coming home!',
+  'Now I pull the cart every day. But I still flop, just for fun. I’m a rug! You try it, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

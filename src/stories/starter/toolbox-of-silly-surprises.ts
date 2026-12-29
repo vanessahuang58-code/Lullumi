@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello, {name}. I am the Toolbox of Silly Surprises. Hic!',
-  'The Tree House on Thimble Hill needs help. Say YES. Louder!',
-  'The swing is broken! I have a duck, a ladder and a spoon. Pick!',
-  'Wheee! Perfect choice. Hic! Oops. When I hurry, I hiccup things out.',
-  'Now Figgy the goat is stuck on the roof. Point to a tool. Quick!',
-  'Up the ladder! SQUEAK goes the duck. Figgy trots right down.',
-  'Granny Plum is stuck in the mud! Hic! Hic! Hic! Oh no. My lid is stuck!',
-  'Too full of hiccups. Please, {name}, pat my lid. Tell me to breathe.',
-  'Ahhh. Thank you. My lid pops open. No hurry. Now, pick one.',
-  'And the duck floats ahead, showing the way. Granny Plum gets through!',
-  'My hiccup things help too: the whisk whips cream, the kazoo goes toot!',
-  'You picked right every time, {name}. Every time. Don’t close the… hic.',
+  'Hello, {name}! I’m a toolbox, and I can talk. I have silly things inside me. Hic! Excuse me. I have the hiccups.',
+  'There’s a tree house on the hill. Lots of things are going wrong there! Will you help me fix them? Say YES! Say it louder! Good!',
+  'The swing broke! We need something to sit on. I have a duck, a ladder and a giant spoon. Which one will you pick? Point to it!',
+  'Wheee! It works! Good pick! Hic! Oops. When I go too fast, I hiccup, and silly things fly out of me!',
+  'Now Figgy the goat is stuck on the roof! She can’t get down. Which tool will help her? Point to it! Quick!',
+  'We put up the ladder. The rubber duck goes SQUEAK! Figgy loves that sound. She walks right down the ladder to get it!',
+  'Now Granny Plum is stuck in the mud! Hurry, hurry! Hic! Hic! Hic! Oh no. My lid won’t open!',
+  'I went too fast, and now I’m full of hiccups! Please help me, {name}. Pat my lid softly. Tell me to take a big breath.',
+  'Ahhh. Thank you, {name}. My lid is open again! We don’t have to hurry. Now pick one more tool, nice and slow.',
+  'The rubber duck floats in front and shows her where the mud isn’t deep. Granny Plum gets out of the mud! And she has a pie!',
+  'Look at the silly things I hiccuped out! This one makes whipped cream for the pie. This one plays music. Toot! They help too!',
+  'You did such a good job, {name}! You always picked the right tool. Now please don’t close the… Hic!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -96,7 +96,7 @@ export default {
         'Clank, clunk! Lumi wants to play catch, but it is hard with a lantern in one paw. “Can I hold it for you?” asks {name}. “No!” says Lumi.',
         'Lumi climbs the oak tree. Bump! The lantern hits a branch. Crack goes the glass!',
         'Lumi hugs the lantern tight. “I should have been more careful. I’ll never put it down again,” Lumi whispers.',
-        'Lumi tells them about Grandmother Owl: warm hugs, cocoa and counting stars. “If the lantern breaks, will I forget her?”',
+        'Lumi tells them about Grandmother Owl: warm hugs, cocoa and counting stars. “If the lantern breaks, will I forget her?” asks Lumi.',
         '“No,” says {name} gently. “Your memories aren’t in the lantern. They live in your heart, and they can’t break.”',
         'They tie a ribbon around the crack and put in a new candle. Now the lantern glows bright!',
         '“I’m ready to let it go now,” says Lumi. They write a note to put with the lantern: “Thank you for the stars. Love, Lumi.”',

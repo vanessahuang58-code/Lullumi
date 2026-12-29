@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Forty mice live under the stairs. So does a big cat.',
-  'The cat likes to sit on warm mice. For a long time.',
-  'The Mayor calls a meeting. {name} brings a snack.',
-  'The Mayor has a plan. It is very long.',
-  'The plan says: Put a bell on the cat. Hooray!',
-  'Everybody is very brave. The teapot is very full.',
-  '{name} asks, “Who will put the bell on the cat?”',
-  'Everybody looks at the ceiling. The ceiling says nothing.',
-  'The Mayor goes himself. {name} goes too. Jingle, jingle.',
-  'The cat is asleep. The Mayor ties on the bell.',
-  'The cat wakes up. She likes the bell. Jingle, all night!',
-  '“Saying is easy. Doing is hard,” says the Mayor.',
-  'The cat falls asleep. The mice snuggle on her. Goodnight, {name}.',
+  'Forty mice live in an old house. They live under the stairs. A big cat lives there too.',
+  'The cat likes to sit on warm things. She sits on mice! It doesn’t hurt. But they’re stuck there all night.',
+  'The mice never hear her coming. So Mayor Thimbleby calls a meeting. {name} comes too.',
+  '“I have a very good plan!” says the Mayor. It’s on a very long paper.',
+  'Here’s the plan. Put a bell on the cat! Then the mice will hear her and run. Hooray!',
+  'All the mice clap. “I’m so strong!” says a mouse named Brickle. (But some mice are hiding in the teapot.)',
+  '“It’s a good plan,” says {name}. “But who will put the bell on the cat?” It gets very quiet.',
+  'The mice all look up at the ceiling. Nobody says, “I will!” They’re all too scared.',
+  'The Mayor looks at the bell. It was his plan. So he goes, and {name} goes too. Jingle, jingle.',
+  'Shh! The cat is asleep. The Mayor ties the bell on her tail. It’s hard to do! But he does it.',
+  'The cat wakes up. Jingle! She likes the bell! Jingle, jingle, all night long! Now the mice can’t sleep.',
+  '“It’s easy to say it,” says the Mayor. “It’s hard to do it. Now who will take it OFF?” They all look up again.',
+  'But the cat gets sleepy. The bell stops. So now the mice sit on HER! She’s so warm. Goodnight, cat. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'So Mayor Thimbleby calls a meeting. Midnight. Under the stairs. {name} is invited, to take the notes.',
   'The Mayor has a plan. It is a very good plan. It is on a very long scroll. It has forty-seven steps.',
   'Steps one to forty-six are snacks. Step forty-seven says: Put a bell on the cat. Everybody claps.',
-  'Everybody agrees. Everybody is very brave. Nobody is scared. The teapot in the corner is very full tonight.',
+  'Everybody agrees. Everybody is very brave. “I am so strong!” says a mouse named Brickle. But the teapot in the corner is very full tonight. Some mice are hiding in it.',
   '{name} has a small question. “Who is going to put the bell on the cat?” It goes very quiet.',
   'Everybody looks at the ceiling. The ceiling does not volunteer. There is no step that says who.',
   'The Mayor looks at the bell for a long time. Then he goes himself. {name} goes too. Jingle. Jingle.',

@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Monday, Millicent the crab says, “The beach is too beige!”',
-  'Monday night in the meadow. She misses one thing: the waves.',
-  'On Tuesday, she puts the daisies in stripes. The rabbits bump!',
-  'Tuesday night, she misses two things: waves, and cool wet sand.',
-  'On Wednesday, she tries to walk straight. Sideways, PLOP! Moo?',
-  'Wednesday night, she misses three things. Now salty air too.',
-  'On Thursday, she makes a strawberry heart and sits in it.',
-  'That night, Grimsby the fox picks the biggest strawberry. NIP! “Ow!”',
-  'On Friday, Millicent is dusty and droopy. {name} asks, “What do you miss?”',
-  'That night, {name} brings a big shell. It whispers, “Hush, hush.”',
-  'On Saturday, grumpy Grimsby carries her home in his berry basket.',
-  'The beach is pink and gold and purple! It was never beige.',
-  'Saturday night, Millicent misses nothing at all. Zero! Hush, hush.',
-  'On Sunday, she yawns, “This is where I fit.” Goodnight, {name}.',
+  'It’s Monday. Millicent the crab looks at her beach. “It’s all one color!” she says. “I’m going to live in the meadow.” Off she goes, sideways.',
+  '“Welcome!” says {name}. But at night, it’s too quiet in the meadow. Millicent can’t sleep. She misses the sound of the waves.',
+  'It’s Tuesday. She wants the meadow to look fancy. So she moves all the flowers. Now the rabbits are lost! Bump!',
+  'That night, the grass is dry, and it itches. She misses two things now. The waves, and the cool, wet sand.',
+  'It’s Wednesday. She tries to walk like the other animals. But crabs walk sideways! PLOP! Into the cow’s water. “Moo?”',
+  'That night, she misses three things. The waves, the sand and the smell of the sea.',
+  'It’s Thursday. She picks lots of strawberries, and she makes a big red heart. She’s red too! She sits down right in it.',
+  'That night, Grimsby comes. He’s an old fox who can’t see well. He picks up a big strawberry. NIP! It’s Millicent!',
+  '“You should live by the sea,” says Grimsby. It’s Friday. Millicent is sad. “What do you miss?” asks {name}.',
+  'That night, {name} brings Millicent a big shell. It sounds just like the waves. Hush, hush. Now she misses home even more.',
+  'It’s Saturday. “I want to go home,” says Millicent. So Grimsby carries her in his basket. {name} shows the way.',
+  'And look! The sun is going down. The sand is pink, and the waves are gold. It’s not all one color! It never was.',
+  '“I never really looked at it,” says Millicent. That night, she misses nothing at all! Hush, hush go the waves.',
+  'It’s Sunday. Grimsby comes to see her, and he brings strawberries. “This is my home,” she says. Goodnight, Millicent. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

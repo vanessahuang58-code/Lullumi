@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The moon makes a pool on the deep, dark sea.',
-  'The dolphins splash. “The pool is for PLAY!”',
-  'The whale hums in her shell. “It’s for LULLABIES!”',
-  '“Ours!” “No, OURS!” Nobody in the sea can sleep.',
-  '“Please stop!” peeps Tiddly. “Just a sprat! That’s all!”',
-  '{name} floats by in a moon-bubble. “I heard you!”',
-  'Flip! Bump! Old Hum the shell sinks into a crack.',
-  'The whale is too big. The dolphins are too big.',
-  '“I’ll go,” says Tiddly. “Just a sprat! That’s all!”',
-  'Down deep, an anglerfish holds up a gold shell. “No.”',
-  'A silver shell? “No.” A chipped shell? “Yes! Old Hum!”',
-  '“An honest fish!” she smiles. “Take all three.”',
-  'Up swims Tiddly. “Just a sprat?” “The best of all!”',
-  '“Dolphins play first. Whales sing after,” says Tiddly.',
-  'Splash, splash. Hmmm, hmmm. Everyone yawns, {name} too.',
-  'Goodnight, sea. Goodnight, Tiddly, the best sprat of all.',
+  'The moon makes a bright spot in the deep, dark sea. It’s just as pretty as can be.',
+  'The dolphins jump in it. “This spot is for PLAY!” Twirly’s a dolphin. He flips there all day.',
+  'The whale says, “No, it’s for lullabies!” She sings in her old shell. That’s when she’s sleepy.',
+  '“It’s ours!” “No, it’s OURS!” They’re all so loud! Nobody can sleep in this noisy crowd.',
+  'Tiddly’s a sprat, a fish that’s small. “Please stop!” They all laugh. “Just a sprat! That’s all!”',
+  '{name} floats by in a moon-bubble, so bright. “I heard you, Tiddly! And I think you’re right.”',
+  'Twirly flips too much. Bump! Oh, no! Down a deep crack the whale’s shell will go!',
+  'The whale can’t fit in. She’s much too big! The dolphins can’t fit. They can’t even dig!',
+  '“I’m small!” Tiddly says. “I’ll fit, so I’ll go!” {name} holds a light, to make it glow.',
+  'A fish down there has a gold shell. “Is this one yours?” “No. I can tell.”',
+  '“Is it this silver one?” “No, it’s not that.” “Is it this old one?” “Yes, it is!” says the sprat.',
+  '“You didn’t say gold! You told me what’s true! Take all three shells, a present for you!”',
+  'Up swims Tiddly. The whale’s shell is here! “You’re the best!” they all shout and cheer.',
+  '“Now listen,” says Tiddly. They all listen too! “First dolphins can play. Then whales can sing to you.”',
+  'The dolphins play first. Then the whales sing low. {name} yawns. It’s so nice and slow.',
+  'Goodnight, little Tiddly. You’re small, and that’s all. But you are the very best sprat of them all!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

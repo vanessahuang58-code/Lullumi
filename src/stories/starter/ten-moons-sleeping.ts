@@ -28,7 +28,7 @@ const step2: PageTexts = [
   'One rocks to sleep in the pond. Three little moons.',
   'One drifts down to a quiet farm. Two little moons. “One more bounce?” asks the littlest.',
   'One settles on {name}’s window sill. One little moon.',
-  'The last little moon sings, “Goodnight, {name}. Goodnight.”',
+  'The last little moon says, “Goodnight, {name}. Goodnight.”',
   '{name} and Luna are fast asleep. Hush now.',
 ];
 
@@ -44,7 +44,7 @@ const step3: PageTexts = [
   'The bright moon lies down in a still pond and rocks itself to sleep. Three little moons.',
   'The sleepy moon drifts over a farm and hangs above the hay barn. Two little moons on a cloud so deep. “One more bounce?” Boing. A tiny one.',
   'The little moon floats to {name}’s window and rests on the sill. One little moon. Hush.',
-  'The last little moon is the littlest, the one with all the questions. It sings, very quietly, “Goodnight, {name}. Goodnight, Luna.” No more questions now.',
+  'The last little moon is the littlest, the one with all the questions. It whispers, very quietly, “Goodnight, {name}. Goodnight, Luna.” No more questions now.',
   'Ten little moons, all over the sky. {name} and Luna are fast asleep. Shh. Goodnight.',
 ];
 
@@ -60,7 +60,7 @@ const step4: PageTexts = [
   'The bright moon lies down in a still mill pond. Two moons rock there, the moon and its reflection, both falling asleep. Three little moons.',
   'The sleepy moon drifts over a farm and hangs above the hay barn, where the cows are dreaming. Two little moons on a cloud so deep. “Just one more bounce?” asks the littlest moon. Boing. A very tiny one.',
   'The little moon floats down to {name}’s window and rests on the sill, close enough to touch. One little moon. Who will sleep? Hush.',
-  'The last little moon is the littlest, the one with all the questions. It glows like a night-light and sings, very quietly, “Goodnight, {name}. Goodnight, Luna. Goodnight.” It has run out of questions.',
+  'The last little moon is the littlest, the one with all the questions. It glows like a night-light and whispers, very quietly, “Goodnight, {name}. Goodnight, Luna. Goodnight.” It has run out of questions.',
   'Ten little moons, all over the sky, every one asleep. And the littlest moon watches over {name} and Luna, fast asleep too. Shh. Goodnight.',
 ];
 
@@ -76,7 +76,7 @@ const step5: PageTexts = [
   'The bright moon lies down in a still mill pond among the tall reeds. Two moons rock there, the moon and its reflection, both falling asleep together. Three little moons.',
   'The sleepy moon drifts over a farm and hangs above the red hay barn, where the cows are dreaming and the hens are tucked up tight. Two little moons on a cloud so deep. “Just one more bounce?” asks the littlest moon. Boing. A very tiny one.',
   'The little moon floats down, down to {name}’s window and rests on the sill, close enough to touch, warm as a mug of milk. One little moon. Who will sleep? Hush.',
-  'The last little moon is the littlest, the one with all the questions. It glows like a night-light, and it sings, so very quietly, “Goodnight, {name}. Goodnight, Luna. Goodnight, goodnight.” It has run out of questions.',
+  'The last little moon is the littlest, the one with all the questions. It glows like a night-light, and it whispers, so very quietly, “Goodnight, {name}. Goodnight, Luna. Goodnight, goodnight.” It has run out of questions.',
   'Ten little moons, all over the sky, every one of them asleep. And the littlest moon keeps watch over {name} and Luna, who are fast asleep too. Shh. Goodnight.',
 ];
 
@@ -92,7 +92,7 @@ const step6: PageTexts = [
   'The bright moon lies down in a still mill pond among the tall reeds and the sleeping ducks. Two moons rock there side by side, the moon and its reflection, both falling asleep together. Three little moons.',
   'The sleepy moon drifts over a farm and hangs above the red hay barn, where the cows are dreaming of clover and the hens are tucked up tight in their straw. Two little moons on a cloud so deep. “Just one more bounce?” asks the littlest moon. Boing. A very, very tiny one.',
   'The little moon floats down, down, down to {name}’s window and rests on the sill, close enough to touch and warm as a mug of milk. One little moon on a cloud so deep. Who will sleep? Hush.',
-  'The last little moon is the littlest, the one with all the questions. It glows like a night-light in the corner of the dark, and it sings, so very quietly that you have to lean in to hear, “Goodnight, {name}. Goodnight, Luna. Goodnight, goodnight.” It has finally run out of questions.',
+  'The last little moon is the littlest, the one with all the questions. It glows like a night-light in the corner of the dark, and it whispers, so very quietly that you have to lean in to hear, “Goodnight, {name}. Goodnight, Luna. Goodnight, goodnight.” It has finally run out of questions.',
   'Ten little moons, all over the sky, in the sea and the pond, on the mountain and the barn, every one of them asleep. And the littlest moon keeps watch over {name} and Luna, who are fast asleep too. Shh. Goodnight.',
 ];
 
@@ -104,7 +104,7 @@ export default {
   voice: 'counting-days',
   touches: ['counting-along', 'slow-down'],
   blurb:
-    'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon sings goodnight.',
+    'Ten little moons are bouncing on a cloud bed, and nobody wants to sleep! {name} and Luna count them down, one sleepy moon at a time, until the last little moon whispers goodnight.',
   lesson: 'Everyone finds their own cozy place to rest, and then it’s our turn.',
   artStyle:
     'Soft, dreamy watercolor on thick cotton paper, with wet-in-wet indigo and plum skies that bloom at the edges and tiny white gouache stars dotted on top. Ten little moons, each a different shape and soft color: round silver, plump peach, a button-sized one, a thin crescent, a shy pale one, a snowy white one, a bright gold one, a sleepy lavender one, a tiny pearl one and the last, softest cream one, each with closed or drowsy eyes and rosy cheeks. The cloud bed is a big fluffy cream cloud with a quilted edge. Luna is a small glowing star pup with a pale yellow coat and a star-shaped patch on her chest. {name} watches from a bedroom window with a wooden sill. As the pages turn the paintings get darker and quieter, with fewer moons on the cloud and more scattered sleeping across the landscape below.',

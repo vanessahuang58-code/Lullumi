@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am a rutabaga. I am lumpy. And I am rude.',
-  'At the market, I roll to the front of the line.',
-  'Farmer Ada polishes me. Do I say thank you? Hmph. No.',
-  'I roll on toes. Bonk! On purpose.',
-  'The radishes scoot away. The cabbage hides behind a leaf.',
-  'So I sit alone in the corner crate. Hmph.',
-  '{name} comes to my crate. Bonk! I roll on a toe.',
-  '{name} just smiles. Nobody has ever smiled at me.',
-  '{name} says, “Try a please.” It comes out wrong. Puh-leeze!',
-  'I practice. Please. Please. Please. It is very hard.',
-  '“Sorry. Please may I sit here?” The radishes scoot over! “Thank you!”',
-  'I am still lumpy. But now I am a polite lump.',
+  'I am a rutabaga. That’s a big, round vegetable. I am lumpy. And I am rude. That means I’m not nice to people.',
+  'I live at a market. When there’s a line, I don’t wait. I roll right to the front!',
+  'Farmer Ada rubs me until I shine. Do I say thank you? No!',
+  'I roll onto people’s toes. Bonk! I do it on purpose.',
+  'The radishes move away from me. The cabbage hides behind a leaf. Nobody wants to sit with me.',
+  'So I sit all alone in a box. Hmph. I’m a little bit lonely. Don’t tell anyone.',
+  'Then {name} comes to see me. Bonk! I roll on {name}’s toe.',
+  '{name} isn’t mad. {name} smiles at me! Nobody ever smiled at me before. I feel warm inside.',
+  '“Try to say please,” says {name}. I try. It’s so hard! “Puh-leeze!” Oops. That’s not right.',
+  'So I practice. Please. Please. Please. It gets better.',
+  'Then I roll to the radishes. “I’m sorry I hurt your toes. Please may I sit here?” They make room for me! “Thank you!” I say.',
+  'I am still lumpy. But now I’m nice, and I have friends.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

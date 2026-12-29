@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Quillby the heron brings the night post. He loves himself the most!',
-  'Beak in the air, he’s late, late, late. {name} waits and waits.',
-  'He sticks on a moustache of fluffy fluff. “Nobody knows me. Clever stuff!”',
-  'Down to Bettony’s carving shop. Wooden friends from floor to top!',
-  '“The moose?” “Three acorns.” “The Moon Queen?” “Four, dear.”',
-  '“And this grand heron? Who’s the best? A hundred, more than the rest!”',
-  '“Him? Buy those two, and he comes free.” “FREE?” gasps Quillby. “ME?”',
-  '“His beak’s too high. He tips. You’ll see.” CLONK! Down goes he.',
-  'Quillby looks down. A letter for {name}! Late, late, late!',
-  '“It’s me!” “I know.” Chip, chip! Beak down low.',
-  'Quillby gives {name} the letter. “Goodnight!” Not the finest. Just right.',
-  'Beak down low, he flies away. Goodnight, {name}. Sleep till day.',
+  'Quillby the bird brings the mail at night. He thinks that he’s such a beautiful sight!',
+  'He stops to look at himself, so he’s late, late, late. {name} wants a letter, and has to wait!',
+  '“Do folks on Driftwood Lane like me? I’ll stick on a mustache, and then I’ll see!”',
+  'Quillby goes into a shop full of toys. Bettony Beaver carves wood. What a noise!',
+  '“How much is the moose?” “Three acorns, my dear,” says Bettony. “And it’s four for the queen here.”',
+  'There’s a wooden bird that looks just like him! “How much for that one? He’s so tall and slim!”',
+  '“Him? Just buy those two, and he comes for free.” “He’s FREE?” says Quillby. “But that bird is ME!”',
+  '“His beak is up high, so he falls down,” says she. CLONK! Down goes the bird. “Oh dear, oh dear me!”',
+  'Quillby looks down, for he wants to see. “Oh no! {name}’s letter! It’s late because of me!”',
+  '“It’s me,” says Quillby. Bettony says, “Yes, dear, I know.” She cuts the toy bird’s beak so it points down low.',
+  'He gives {name} the letter. “Here you are. Goodnight! I’m not the best bird. But I’ll do my job right.”',
+  'He looks where he’s going and flies away. Goodnight, {name}. Sleep tight until day.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -60,13 +60,13 @@ const step4: PageTexts = [
   '“Why is he free?” asks {name}, puzzled. Bettony sighs. “I carved him just like the real one, beak up to the skies. He can’t keep his balance.” CLONK! Over he goes!',
   'Quillby lowers his beak, for the very first time, and peeks in his satchel. And what does he see? A letter for {name}, as late as can be!',
   '“It’s me,” Quillby mumbles. Bettony grins. “I know, dear. Your legs.” Chip, chip! She carves the wood beak down low, and the little heron stands steady. Quillby laughs. “Ho, ho!”',
-  'Quillby hands {name} the letter at last. It says, “Goodnight, sleep tight,” from the Moon. “Not the finest, not the best,” Quillby sings, “just a heron who helps the rest.”',
+  'Quillby hands {name} the letter at last. It says, “Goodnight, sleep tight,” from the Moon. “Not the finest, not the best,” Quillby says softly, “just a heron who helps the rest.”',
   'Bettony gives {name} the little wooden heron, for free. Beak down low, Quillby glides off through the night, every letter on time. Goodnight, {name}. Sleep tight.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Quillby the heron, so tall and so proud, flies the Night Post round over cushiony cloud, with a star-stamped satchel slung over his wing. “Who’s the finest? Who’s the best? Who shines brighter than the rest?” he sings.',
+  'Quillby the heron, so tall and so proud, flies the Night Post round over cushiony cloud, with a star-stamped satchel slung over his wing. “Who’s the finest? Who’s the best? Who shines brighter than the rest?” he boasts.',
   'He stops at each puddle to preen and to pose, and signs every letter with curly-wurly bows. The post runs later and later each night, and {name} waits on tiptoe by the window light.',
   '“Do they think I’m grand down below?” Quillby cries. “I’ll go and find out, in a clever disguise!” He sticks on a moustache, all fluffy and new. (But his long, silver legs still poke right through.)',
   'Down on Driftwood Lane is a carving shop, with wooden friends from the floor to the top. Bettony the beaver is whittling there, with curls of wood in her whiskers and hair. And {name} is choosing a toy with care.',
@@ -76,13 +76,13 @@ const step5: PageTexts = [
   '“But why is he free?” asks {name}. Bettony sighs. “I carved him just like the real one, beak up to the skies. He can’t keep his balance, not even a bit.” CLONK! Over he tumbles. “You see? That is it.”',
   'Quillby lowers his beak, for the very first time, and peeks in his starry satchel. And what does he see? A crumpled old letter for {name}, signed with loops, as late as can be!',
   '“It’s me,” Quillby mumbles. “The Postmaster. Oh no.” Bettony grins. “I knew from your legs, dear. I know.” Chip, chip! She carves the wooden beak down low, and the little heron stands steady. Quillby laughs. “Ho, ho!”',
-  'Quillby hands {name} the letter at last, a little bit crumpled, a little bit late. It says, “Goodnight, sleep tight,” from the Moon. “Not the finest, not the best,” Quillby sings, “just a heron who helps the rest.”',
+  'Quillby hands {name} the letter at last, a little bit crumpled, a little bit late. It says, “Goodnight, sleep tight,” from the Moon. “Not the finest, not the best,” Quillby says softly, “just a heron who helps the rest.”',
   'Bettony gives {name} the little wooden heron, for free, and it stands on the shelf, as steady as can be. Beak down low, Quillby glides off through the night, every letter on time. Goodnight, {name}. Sleep tight.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Quillby the heron, so tall and so proud, flies the Night Post round over cushiony cloud, with a star-stamped satchel slung over his wing and a silver-tipped crest, and he loves to sing: “Who’s the finest? Who’s the best? Who shines brighter than the rest?”',
+  'Quillby the heron, so tall and so proud, flies the Night Post round over cushiony cloud, with a star-stamped satchel slung over his wing and a silver-tipped crest, and he loves to boast: “Who’s the finest? Who’s the best? Who shines brighter than the rest?”',
   'He stops at each puddle to preen and to pose, and signs every letter with curly-wurly bows, his beak held so high that he can’t see the ground. And {name} waits on tiptoe, but no letter is found.',
   '“Do they think I’m grand down below?” Quillby cries. “I’ll go down and find out, in a clever disguise!” He sticks on a moustache, all fluffy and new, and a big coat of straw. (But his long, silver legs still poke right through.)',
   'Down on Driftwood Lane is a carving shop, with wooden friends from the floor to the top. Bettony the beaver is whittling there, with curls of wood in her whiskers and hair. And {name} is choosing a bedtime toy, slowly, with care.',
@@ -92,7 +92,7 @@ const step6: PageTexts = [
   '“But why is he free?” asks {name}, with a frown. Bettony sighs. “Because he keeps falling down. I carved him just like the real one, beak up to the skies, so he can’t keep his balance, however he tries.” CLONK! Over he tumbles, right on cue.',
   'Quillby lowers his beak, slowly, for the very first time ever, and peeks inside his starry satchel. And what does he see? A crumpled old letter for {name}, covered in curly-wurly loops, three whole nights late, as late as can be!',
   '“It’s me,” Quillby mumbles, “the Night Postmaster. Oh no.” Bettony grins. “I knew from your long silver legs, dear. I know.” Chip, chip! She carves the wooden beak gently down low, and the little heron stands steady at last. Quillby laughs at himself. “Ho, ho, ho!”',
-  'Quillby hands {name} the letter at last, a little bit crumpled, a little bit late. It says, “Goodnight, sleep tight, and sweet dreams,” from the Moon. “Not the finest, not the best,” Quillby sings softly, “just a heron who helps the rest.”',
+  'Quillby hands {name} the letter at last, a little bit crumpled, a little bit late. It says, “Goodnight, sleep tight, and sweet dreams,” from the Moon. “Not the finest, not the best,” Quillby says softly, “just a heron who helps the rest.”',
   'Bettony gives {name} the little wooden heron for free, and it stands by the bed, as steady as steady can be. Beak down low, Quillby glides home through the night, every letter on time, humming low. Goodnight, {name}. Sleep tight.',
 ];
 

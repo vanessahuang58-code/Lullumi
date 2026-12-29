@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“I am not sleepy, Dad.” “Then let’s play shepherds.”',
-  'The socks are sheep. The rug grows grass. It is real!',
-  'ROAR! A big lion hops on three legs. “GO AWAY!”',
-  '“Dad, wait,” says {name}. “There is a prickle in that paw.”',
-  'Dad pulls. POP! The prickle is out. “Oh! Much better.”',
-  'The lion sniffs them. “I will remember you.” Off he goes.',
-  'Oh no! The sheep are eating the moon-lettuces!',
-  'The moose says, “Your sheep ate my lettuce. Face the Big Roar!”',
-  '{name} holds Dad’s hand tight in the middle of the ring.',
-  'In comes the Roar Champion. A big breath… It is the lion!',
-  'He sniffs. He purrs. “They helped me. I will not roar.”',
-  'The moose smiles. “A kindness for a kindness. You may go.”',
-  'The lion sings a lullaby. The hills turn back into a rug.',
-  '“Kindness comes back,” says Dad. Goodnight, {name}.',
+  'It’s bedtime. “I’m not sleepy, Dad,” says {name}. “Then let’s play a game,” says Dad. “We can be shepherds. That’s who takes care of sheep.”',
+  'They use socks for the sheep. Then the rug turns into grass! The socks turn into real sheep! The game is real now!',
+  'ROAR! Here comes a big lion! He’s hopping on three legs. “GO AWAY!” he roars. He’s very grumpy.',
+  '“Dad, wait,” says {name}. “Look at his paw. There’s a big, pointy thorn in it! That’s why he’s so mad. It hurts!”',
+  '“Hold still,” says Dad. One, two… POP! Dad pulls out the thorn. “Oh!” says the lion. “It doesn’t hurt anymore!”',
+  'The lion sniffs them both. “You smell like socks,” he says. “I’ll remember that.” And he walks away.',
+  'But where did the sheep go? Oh no! They’re in someone’s garden! They’re eating all the lettuce! Crunch, crunch!',
+  'It’s the moose’s garden, and she’s mad. “Your sheep ate my lettuce! Here’s the rule. You have to stand here and hear the Big Roar!”',
+  'Dad has to stand in the middle. All the animals come to watch. {name} holds Dad’s hand tight. “I’ll stay with you, Dad.”',
+  'Who does the Big Roar? Here he comes! He opens his mouth… and it’s the lion they helped!',
+  'The lion sniffs them. “I know you! You smell like socks!” He doesn’t roar. He purrs! “They helped me, so I won’t roar at them.”',
+  'The moose smiles. “You were kind to him,” she says. “And now he’s kind to you. You can go home.”',
+  '“I don’t like to roar,” says the lion. “I like to sing!” He sings a soft song. The grass turns back into a rug. The sheep turn back into socks.',
+  '“When you’re kind to someone, it comes back to you,” says Dad. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Professor Loftwhistle is a giraffe. He looks up. {name} looks too.',
-  '“Down is boring,” he says. Down there, snails are racing.',
-  'Dimpsey the mole digs holes. “Mind the holes,” she says.',
-  'The professor steps over a hole. He did not see it.',
-  'He steps on a picnic. He did not see that either.',
-  '“Look down, Professor,” says {name}. “Why?” he says. “Down is down.”',
-  'He finds a new star. He names it Quincy. It is shiny.',
-  'The star floats away. He follows it. Up, up, up.',
-  'Plop. Now the professor is in a hole. Just his head sticks out.',
-  '“Hm,” says Dimpsey. “You look up so much, you miss your feet.”',
-  '{name} and Dimpsey dig a gentle ramp. Dig, dig, dig.',
-  'He walks up, looking down. A beetle! A daisy! Oh, down is nice.',
-  'Now he looks up and down. Mostly. Bonk. He is working on it.',
+  'The professor is a giraffe. He loves the sky, so he always looks up. {name} looks up too, for a little bit.',
+  '“There’s nothing to see down there,” he says. But there is! Three snails are having a race.',
+  'This is Dimpsey. She’s a mole, and she digs holes. She dug a lot of them today. “Watch out for the holes!” she says.',
+  'The professor steps right over a hole. He didn’t even see it! He was just lucky.',
+  'Then he steps on a picnic. Squish! Now all the food is flat. He didn’t see that either.',
+  '“Look down, Professor!” says {name}. “Why?” he says. “There’s nothing down there.” He still looks up.',
+  'Then he sees a new star. It’s round and shiny. He gives it his own name, Quincy. He loves it!',
+  'The star floats away, and he walks after it. He looks up, up, up. He doesn’t see the biggest hole of all!',
+  'Plop! He falls in. Now just his neck and his head stick out. “I’m fine,” he says. “I can still see the sky.”',
+  'Dimpsey pops up. “You always look up at the sky,” she says. “So you don’t see what’s by your feet!”',
+  'How can he get out? Dimpsey digs a ramp. That’s a little hill for him to walk up. Dig, dig, dig!',
+  'He has to look down to walk up it. Oh! There’s a beetle! There’s a daisy! And the snails are still racing. “It’s nice down here!” he says.',
+  'Now he looks up AND down. Well, most of the time. Bonk! He bumped into a tree. He’s still learning.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

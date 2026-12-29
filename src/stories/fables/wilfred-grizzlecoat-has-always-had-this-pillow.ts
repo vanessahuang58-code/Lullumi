@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is sleeping over in the barn. Drowsabelle the lamb is asleep.',
-  'This is Wolf. Wolf cannot sleep. He counts sheep. He stops at seven.',
-  'Wolf sees Drowsabelle’s pillow. It glows like the moon. It is very soft.',
-  'Now Wolf has the pillow. Drowsabelle is hugging a turnip.',
-  'Wolf says the pillow is his. It says DROWSABELLE on it.',
-  'Wolf says that is his pillow’s name. He lies down. Soft.',
-  'This is Lion. Lion cannot sleep either. He is brushing his teeth.',
-  'Lion sees the pillow. Lion keeps brushing.',
-  'Now Lion has the pillow. Wolf has a rock.',
-  '“That is MY pillow!” says Wolf. “You took it!”',
-  'Lion takes out his toothbrush. “Did someone give it to you?”',
-  '“It’s Drowsabelle’s,” says {name}. Wolf looks at his feet.',
-  'Back in the barn, Drowsabelle is awake. She hugs the turnip.',
-  '“This is not my pillow,” says Drowsabelle. She means the turnip.',
-  'Wolf and Lion say sorry. Drowsabelle shakes. Fluff falls everywhere.',
-  'Now everyone has a pillow. Wolf counts to eight. Goodnight, {name}.',
+  '{name} is sleeping in a barn tonight. A lamb is asleep there too. Her name is Drowsabelle.',
+  'This is Wolf. He can’t sleep. He puts his head on a rock, and it’s too hard. So he counts sheep.',
+  'Drowsabelle has a soft pillow. It glows like the moon. Wolf sees it. It has a name on it. The name is not Wolf.',
+  'Now Wolf has the pillow. He took it! Drowsabelle is still asleep. She’s hugging a turnip.',
+  '{name} goes after Wolf. “This is my pillow,” says Wolf. “It was always my pillow.” But it says DROWSABELLE on it.',
+  '“It’s mine! That’s just what I named my pillow,” says Wolf. He says it very fast. Then he lies down. It’s so soft.',
+  'This is Lion. He can’t sleep either. So he’s brushing his teeth. Brush, brush, brush.',
+  'Lion sees Wolf. He sees the soft pillow too. Hmm. He keeps on brushing.',
+  'Now Lion has the pillow. He took it from Wolf! And Wolf has the hard rock again.',
+  '“That’s MY pillow!” says Wolf. “You took it! You can’t just take things. It’s not fair!”',
+  'Lion stops brushing. “Did somebody give it to you?” he asks. Wolf doesn’t say anything.',
+  '“It’s Drowsabelle’s,” says {name}. Wolf looks at his feet. “I took it,” he says. “But that didn’t make it mine.”',
+  'They all go back to the barn. Now Drowsabelle is awake. She’s still holding the turnip.',
+  '“This is not my pillow,” she says. Everyone looks at the turnip. Then everyone looks at Wolf.',
+  '“I’m sorry,” says Wolf. “I’m sorry too,” says Lion. Drowsabelle shakes, and lots of soft wool falls off her!',
+  'They make two more pillows with the wool. One says WOLF. Now it really is his! Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

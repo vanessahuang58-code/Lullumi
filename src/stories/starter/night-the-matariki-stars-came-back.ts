@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In New Zealand, Aroha and Koro wake up very early.',
-  'They want to see the Matariki stars come back.',
-  'They climb a hill in the dark, wrapped in blankets.',
-  'The sky is full of stars. Which ones are Matariki?',
-  'They look and look. Lumi looks too, upside down!',
-  'The sky is turning pink. The sun is coming!',
+  '{name} and Lumi visit Aroha and her grandpa in New Zealand. They all get up very early. It’s still dark!',
+  'There are some little stars called Matariki. They go away for a while. Today they come back! That means a new year is starting.',
+  'It’s cold. They wrap up in warm blankets and walk up a hill.',
+  'The sky is full of stars! “Which ones are Matariki?” asks Aroha.',
+  'They look and look. Lumi lies down and looks upside down!',
+  'The sky turns pink. The sun is coming! Soon it will be too bright to see the stars.',
   '“We’ll miss them,” whispers Aroha.',
-  '{name} sees three stars in a row, like Koro drew.',
-  'They follow the line. There’s Matariki, twinkling!',
-  'They whisper hello to the stars and to the people they miss.',
-  'Back home, they share warm food with the family.',
-  'Then Aroha snuggles back into bed. Goodnight, {name}.',
+  'Then {name} sees three stars in a row. Yesterday, Grandpa drew three dots just like that in the sand!',
+  '“Those three stars show us the way,” says Grandpa. They look past them, and there is Matariki! Tiny stars, all close together, twinkling.',
+  'They say hello to the stars. They say the names of people they miss, too.',
+  'Then they go home and eat warm food with the family.',
+  'Aroha gets back into bed. Lumi curls up by her feet. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

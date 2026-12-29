@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Twinkle is a little unicorn. Her mane sparkles like stardust. She plays with {name} and Dream every day.',
-  'Tonight is the Moonlight Parade. But this morning, Twinkle’s sparkle is gone! “The parade will be dark!”',
-  'They look everywhere: in the meadow, by the waterfall, under the big mushroom. No sparkle.',
-  'A baby bird falls from its nest. Twinkle gently lifts it back up with her horn.',
-  '{name} looks closely. One tiny sparkle is back on Twinkle’s horn!',
-  'A snail is stuck on its back. Twinkle flips it over. Another sparkle, on her tail!',
-  '“Twinkle!” says {name}. “Your sparkle comes back when you are kind!”',
-  'All afternoon, Twinkle does kind things. She shares her apples. She helps Dream. Sparkle, sparkle!',
-  'By evening, Twinkle shines from her ears to her tail!',
-  'The parade begins. Twinkle leads the way and lights the path for everyone.',
-  '“Yesterday I was grumpy and didn’t share,” says Twinkle. “I think my sparkle went to sleep.”',
-  'Now Twinkle does a kind thing every morning. She sparkles all day. So does {name}!',
+  'Twinkle is a little unicorn. Her hair sparkles like stars. She plays with {name} and Dream every day.',
+  'Tonight there is a parade, and Twinkle’s sparkle will light the way. But when she wakes up, her sparkle is gone! “Oh no! Now the parade will be dark!”',
+  'They look for it in the grass, by the waterfall and under a big mushroom. They can’t find it.',
+  'On the way home, they see a baby bird on the ground. It fell out of its nest! Twinkle lifts it back up.',
+  '{name} looks at Twinkle. Now there’s one tiny sparkle on her horn! Hmm!',
+  'Then they see a snail on its back. It can’t get up! Twinkle helps it turn over. And now there’s a sparkle on her tail!',
+  '“I know!” says {name}. “You helped the bird, and you got a sparkle. You helped the snail, and you got one more. Your sparkle comes back when you are kind!”',
+  'So Twinkle does kind things all day. She shares her apples. She helps Dream carry lanterns for the parade. Each time, she gets more sparkles!',
+  'When night comes, Twinkle sparkles from her ears to her tail!',
+  'The parade starts. Twinkle goes first, and she lights up the path for everyone.',
+  '“I know why my sparkle went away,” says Twinkle. “Yesterday I was grumpy, and I didn’t share.”',
+  'Now Twinkle does something kind every morning, and she sparkles all day long. So does {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

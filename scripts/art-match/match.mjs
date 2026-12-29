@@ -301,6 +301,7 @@ const shelfTopics = {
   sleepy: ['bedtime', 'night'],
   cultures: ['festival'],
   learn: ['learn', 'science'],
+  howWorldWorks: ['learn'],
   mysteries: ['mystery'],
   heroes: ['superhero'],
   robots: ['robot', 'invention'],
