@@ -2,6 +2,7 @@ import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html
 import type { PropsWithChildren } from 'react';
 
 import { cursorCss } from '@/theme/cursor';
+import { hoverGlowCss } from '@/theme/hoverGlow';
 import { webTheme } from '@/theme/web';
 
 const base = process.env.EXPO_BASE_URL ?? '';
@@ -52,7 +53,9 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <ScrollViewStyleReset />
         <style
-          dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss + cursorCss(base) }}
+          dangerouslySetInnerHTML={{
+            __html: webTheme.css + fontCss + pageCss + cursorCss(base) + hoverGlowCss,
+          }}
         />
         {headNodes}
       </head>

@@ -203,6 +203,16 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
+/** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
+export const pointedGlow = {
+  day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },
+  night: {
+    near: 'rgba(246, 209, 157, 0.6)',
+    far: 'rgba(236, 179, 125, 0.4)',
+    wash: 'rgba(246, 209, 157, 0.1)',
+  },
+} as const;
+
 /** Body text: Nunito, rounded and easy for early readers. */
 export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**

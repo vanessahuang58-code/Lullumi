@@ -3,6 +3,8 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
+import { ownGlow } from './glowMarks';
+
 /** The light round a button that is under a mouse, a finger or keyboard focus. */
 const lights = StyleSheet.create({
   // On a pale panel, where white light is lost.
@@ -31,6 +33,7 @@ export function LightsUp({
   const [focused, setFocused] = useState(false);
   return (
     <View
+      {...ownGlow}
       onPointerEnter={() => setTouched(true)}
       onPointerLeave={() => setTouched(false)}
       onFocus={() => setFocused(true)}
