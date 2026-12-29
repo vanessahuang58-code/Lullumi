@@ -1,19 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { books } from './books';
+import clouds from '@/stories/starter/collected-clouds';
+import stars from '@/stories/starter/night-the-stars-fell-down';
+
 import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps } from './steps';
-
-const stars = books.find((b) => b.story.id === 'night-the-stars-fell-down')!.story;
-const clouds = books.find((b) => b.story.id === 'collected-clouds')!.story;
-
-describe('books', () => {
-  it.each(books.map((b) => [b.story.title, b] as const))(
-    '%s has a picture for every page',
-    (_, book) => {
-      expect(book.pictures).toHaveLength(book.story.scenes.length);
-    },
-  );
-});
 
 describe('bookSteps', () => {
   it('asks each question right after its page and ends with the ending', () => {

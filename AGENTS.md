@@ -18,8 +18,15 @@ need a check on a device.
 
 ## Choices to keep
 
-- **Web**: a static export on GitHub Pages under `/Lullumi` (`EXPO_BASE_URL`). Every push to `main`
-  deploys; every pull request gets a preview at `/Lullumi/pr-preview/pr-<N>/`. There is no server.
+- **Web**: a static export in Cloudflare storage. Every push to `main` publishes it
+  (`scripts/publish-site.mjs`) to `https://lullumi.app`; every pull request gets a preview at
+  `https://preview.lullumi.app/pr-<N>/`. `EXPO_BASE_URL` holds the sub-path. There is no server:
+  Cloudflare rewrites `/library` to `library.html`.
+- **Publishing** needs no key: `cloudflare/publish.js` takes files from this repository's GitHub
+  runs. A merge doesn't deploy it; its first lines say how.
+- **Painted pages** (`assets/books/`) aren't in the site's own files: publishing stores new ones on
+  Cloudflare (`scripts/upload-pages.mjs`) and the app loads them from `https://pictures.lullumi.app`.
+  Add or change them as `scripts/painted-pages.mjs` says.
 - **iOS**: every push to `main` builds on EAS once the `EXPO_TOKEN` secret exists.
 - **Router**: `asyncRoutes` off, typed routes and the React Compiler on. Navigation runs in
   transitions, set in `src/navigation.ts`, which `index.ts` imports before the router loads.
@@ -64,9 +71,13 @@ yarn format:check   # Prettier (yarn format to fix)
 yarn lint           # ESLint
 yarn typecheck      # TypeScript
 yarn test           # Jest
-EXPO_BASE_URL=/Lullumi yarn export:web && EXPO_BASE_URL=/Lullumi yarn test:layout   # layout check
+export EXPO_BASE_URL=/Lullumi EXPO_PUBLIC_PICTURES_URL=/Lullumi
+yarn export:web && yarn test:layout   # layout check
 ```
 
+- `EXPO_PUBLIC_PICTURES_URL=/Lullumi` makes a local build take painted pages from `assets/books/`,
+  through `node scripts/serve.mjs`. Without it they come from the internet, where a page you just
+  added isn't stored until its pull request's preview is built.
 - Every file in `src/app/` becomes a page, so route files only re-export screens from
   `src/screens/`, and no test lives in `src/app/`.
 - Tests sit beside the code and import `describe`, `it` and `expect` from `@jest/globals`. They run

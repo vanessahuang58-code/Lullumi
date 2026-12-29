@@ -24,29 +24,29 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} walks with Orson the big bull. “Moo-ve along,” he sings.',
-  'Junebug the calf runs up. PEEP! “I’ll show you the way!”',
-  'PEEP! The hens flap. One sits on Orson’s head. “Moo-ve along.”',
-  'Rain pours down. Orson is soaked. “Free bath. Moo-ve along.”',
-  'A goat eats Orson’s daisy chain. Munch! “Moo-ve along.”',
-  'Here is Squeezegap. It is narrow. Orson’s horns are huge!',
-  'PEEP! “Go fast!” says Junebug. “Breathe in! Walk backwards!”',
-  'Junebug hops to show him. Bump! Into the hay.',
-  'Orson tilts his head, like a key. Step, step. Through!',
-  '“How did you know?” “I came this way before you were born.”',
-  'Junebug’s tube droops. Her whistle goes very quiet.',
-  'Junebug runs after him. Stuck! Her long tube is stuck.',
-  '{name} says, “Ask Orson!” So Junebug asks, “How do you do it?”',
-  '“Tilt it, like a key,” says Orson. Tilt… pop! Through!',
-  'Orson shows them the sweetest clover. He has known it for years.',
-  'Junebug shows Orson a new daisy trick. “Huh,” he says. “New one.”',
-  '“I’ll ask first next time,” says Junebug. “Then I’ll help.”',
-  'They munch clover in the sun. “Moo-ve along,” sings {name}.',
+  '{name} goes for a walk with Orson. He’s a very big bull, and he never gets mad. “Moo-ve along,” he says.',
+  'Here comes Junebug. She’s a baby cow with a whistle and a long tube. PEEP! “I’ll tell you what to do!” she says.',
+  'PEEP! The whistle scares the hens. One jumps on Orson’s head! He’s not mad. “Moo-ve along.”',
+  'Now it rains hard, right on him. He’s so wet! He’s still not mad. “Free bath! Moo-ve along.”',
+  'Orson has flowers on his horn. A goat comes and eats them. Munch! He’s still not mad. “Moo-ve along.”',
+  'They come to a stone wall. It has a small gap, called the Squeezegap. But Orson’s horns are so big! How will he fit?',
+  'PEEP! “I know!” says Junebug. “Run at it! Hold your breath! Go backwards!” “Mm,” says Orson.',
+  '“Look, I’ll show you!” She runs at the gap. Bump! She misses it, and she falls in the hay.',
+  'Orson turns his head to the side. One horn goes in first. Then the other one. Step, step. He’s through!',
+  '“How did you know what to do?” asks Junebug. “I came here before you were born,” says Orson.',
+  '“Oh,” says Junebug. “You knew all along.” She feels a little bad. She stops blowing her whistle.',
+  'She runs after him. But now she’s stuck! It’s her long tube. It’s too long to go through the gap.',
+  '“Ask Orson!” says {name}. Junebug never asks. She just tells! But this time, she asks. “How do you do it?”',
+  '“Turn it to the side, like I did,” says Orson. So she turns the tube. Pop! It goes right through!',
+  'Then Orson shows them the sweetest clover on the farm. He knew where it was all along.',
+  'Junebug knows something too! She shows Orson a fast way to tie flowers together. “Huh!” he says. “That’s new to me.”',
+  '“Next time, I’ll ask what you know first,” she says. “Then I’ll help you.” “Good plan,” says Orson.',
+  'They eat clover in the sun. Junebug makes him new flowers for his horn. “Moo-ve along,” says {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name} is walking with Orson Mellowby, the biggest, calmest bull on the farm. “Moo-ve along, nothing’s wrong,” he sings.',
+  '{name} is walking with Orson Mellowby, the biggest, calmest bull on the farm. “Moo-ve along, nothing’s wrong,” he says.',
   'Here comes Junebug, a speckled calf with a whistle and a cardboard tube. PEEP! “Advice! I’ll show you the way!”',
   'PEEP! The whistle scares the hens. Feathers fly. One hen lands on Orson’s head. “Moo-ve along, nothing’s wrong.”',
   'Then a rain cloud bursts right over him. Orson drips. “Free bath,” he says. “Moo-ve along, nothing’s wrong.”',
@@ -63,12 +63,12 @@ const step3: PageTexts = [
   'Orson shows them the sweetest clover patch on the farm. He has known about it for years and years.',
   'Then Junebug shows Orson something new: a quick way to make daisy chains, two daisies at a time. “Huh,” he says. “New one.”',
   '“Next time,” says Junebug, “I’ll ask what you know first. Then I’ll help.” Orson nods. “Good plan.”',
-  'They munch clover as the sun goes down. Junebug hangs her whistle on Orson’s new daisy chain. “Moo-ve along,” sings {name}.',
+  'They munch clover as the sun goes down. Junebug hangs her whistle on Orson’s new daisy chain. “Moo-ve along,” says {name}.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  '{name} is walking across Buttercup Farm with Orson Mellowby, the biggest, slowest, calmest bull for miles. He wears a patchwork waistcoat and a daisy chain on one horn. “Moo-ve along, nothing’s wrong,” he sings.',
+  '{name} is walking across Buttercup Farm with Orson Mellowby, the biggest, slowest, calmest bull for miles. He wears a patchwork waistcoat and a daisy chain on one horn. “Moo-ve along, nothing’s wrong,” he says.',
   'Here comes Junebug, a speckled calf with a whistle and a cardboard tube for shouting through. PEEP! “Advice! Orson, I’ll show you the way to Clover Meadow!” Orson nods. “Kind of you.”',
   'PEEP! The whistle scares the hens. Feathers fly everywhere, and one fat brown hen lands right on top of Orson’s head and settles down. Orson doesn’t mind. “Moo-ve along, nothing’s wrong.”',
   'Then a rain cloud bursts right over Orson, and only Orson. He drips from his horns to his hooves. “Free bath,” he says calmly. “Moo-ve along, nothing’s wrong.”',
@@ -85,12 +85,12 @@ const step4: PageTexts = [
   'Then Orson shows them the sweetest, purplest clover patch on the whole farm, hidden behind the big oak. He has known about it for years and years, since he was a calf himself.',
   'Then Junebug shows Orson something new: a quick way to make daisy chains, two daisies at a time. His hooves are clumsy, but he gets it. “Huh,” he says. “New one. Thank you.”',
   '“Next time,” says Junebug, “I’ll ask what you know first. Then I’ll help with what you don’t.” Orson nods slowly. “Good plan,” he says. “Very good plan.”',
-  'They munch clover as the sun goes down. Junebug hangs her whistle on Orson’s new daisy chain, for emergencies only. The hen snores. “Moo-ve along, nothing’s wrong,” sings {name}.',
+  'They munch clover as the sun goes down. Junebug hangs her whistle on Orson’s new daisy chain, for emergencies only. The hen snores. “Moo-ve along, nothing’s wrong,” says {name}.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  '{name} is strolling across Buttercup Farm with Orson Mellowby, the biggest, slowest, calmest bull for miles. He wears a patchwork waistcoat and a daisy chain looped over one horn. “Moo-ve along, nothing’s wrong,” he sings, low and slow.',
+  '{name} is strolling across Buttercup Farm with Orson Mellowby, the biggest, slowest, calmest bull for miles. He wears a patchwork waistcoat and a daisy chain looped over one horn. “Moo-ve along, nothing’s wrong,” he says, low and slow.',
   'Here comes Junebug, a speckled calf with a whistle round her neck and a cardboard tube for shouting advice through. PEEP! “Advice! Orson, I’ll show you the way to Clover Meadow!” Orson nods. “Kind of you.”',
   'PEEP! The whistle scares the hens. Feathers fly everywhere, and one fat brown hen lands right on top of Orson’s head, fluffs herself up and settles down for a nap. Orson doesn’t mind a bit. “Moo-ve along, nothing’s wrong.”',
   'Then a little rain cloud bursts right over Orson, and only Orson. He drips from the tips of his horns to the bottoms of his hooves. “Free bath,” he says calmly. “Moo-ve along, nothing’s wrong.”',
@@ -107,12 +107,12 @@ const step5: PageTexts = [
   'Then Orson shows them the sweetest, purplest clover patch on the whole farm, hidden behind the big old oak. He has known about it for years and years, ever since he was a wobbly calf himself.',
   'Then Junebug shows Orson something new: a quick way to make daisy chains, two daisies at a time. His big hooves are clumsy, but he gets there. “Huh,” he says, amazed. “New one. Thank you.”',
   '“Next time,” says Junebug, “I’ll ask what you know first. Then I’ll help with the bits you don’t.” Orson nods slowly, the hen nodding with him. “Good plan,” he says. “Very good plan.”',
-  'They munch clover as the sun goes down, pink and gold. Junebug hangs her whistle on Orson’s brand-new daisy chain, for emergencies only. The hen snores. “Moo-ve along, nothing’s wrong,” sings {name}.',
+  'They munch clover as the sun goes down, pink and gold. Junebug hangs her whistle on Orson’s brand-new daisy chain, for emergencies only. The hen snores. “Moo-ve along, nothing’s wrong,” says {name}.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  '{name} is strolling across Buttercup Farm, under a sky with two small moons, with Orson Mellowby, the biggest, slowest, calmest bull for miles. He wears a patchwork waistcoat and a daisy chain looped over one horn. “Moo-ve along, nothing’s wrong,” he sings, low and slow.',
+  '{name} is strolling across Buttercup Farm, under a sky with two small moons, with Orson Mellowby, the biggest, slowest, calmest bull for miles. He wears a patchwork waistcoat and a daisy chain looped over one horn. “Moo-ve along, nothing’s wrong,” he says, low and slow.',
   'Here comes Junebug, a speckled calf with a whistle round her neck and a cardboard tube for shouting advice through. PEEP! “Advice! Orson, I’ll show you the way to Clover Meadow! I know everything about gates!” Orson nods. “Kind of you.”',
   'PEEP! The whistle scares the hens. Feathers fly everywhere like a pillow fight, and one fat brown hen lands right on top of Orson’s head, fluffs herself up and settles down for a nap. Orson doesn’t mind a bit. “Moo-ve along, nothing’s wrong.”',
   'Then a little grey rain cloud drifts over and bursts right above Orson, and only Orson. He drips from the tips of his horns to the bottoms of his hooves. “Free bath,” he says calmly. “Moo-ve along, nothing’s wrong.”',
@@ -129,7 +129,7 @@ const step6: PageTexts = [
   'Then Orson shows them the sweetest, purplest clover patch on the whole farm, hidden behind the big old oak where nobody looks. He has known about it for years and years, ever since he was a wobbly little calf himself.',
   'Then Junebug shows Orson something new: a speedy way to make daisy chains, two daisies at a time. His big hooves are clumsy, and it takes eleven tries, but he gets there. “Huh,” he says, amazed. “New one. Thank you.”',
   '“Next time,” says Junebug, “I’ll ask what you know first. Then I’ll help with the bits you don’t.” Orson nods slowly, and the hen on his head nods with him. “Good plan,” he says. “Very good plan indeed.”',
-  'They munch clover as the sun goes down, pink and gold over the wall. Junebug hangs her whistle on Orson’s brand-new daisy chain, for real emergencies only. The hen snores. “Moo-ve along, nothing’s wrong,” sings {name}, low and slow.',
+  'They munch clover as the sun goes down, pink and gold over the wall. Junebug hangs her whistle on Orson’s brand-new daisy chain, for real emergencies only. The hen snores. “Moo-ve along, nothing’s wrong,” says {name}, low and slow.',
 ];
 
 export default {

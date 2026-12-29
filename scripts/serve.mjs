@@ -1,5 +1,7 @@
 // Serves the exported site (dist/) under the base path GitHub Pages uses,
 // for the layout check. Usage: node scripts/serve.mjs [port]
+// Also serves the painted pages in assets/books/ under /books/, for a build made
+// with EXPO_PUBLIC_PICTURES_URL set to the base path.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
@@ -12,6 +14,7 @@ const types = {
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
@@ -24,8 +27,13 @@ createServer((req, res) => {
     res.writeHead(404).end();
     return;
   }
-  let file = normalize(join(root, url.slice(base.length)));
-  if (!file.startsWith(root)) {
+  const path = url.slice(base.length);
+  // Painted pages are stored under their fingerprint: page-01.<fingerprint>.webp.
+  const page = /^\/books\/([\w-]+)\/(page-\d+)\.\w+\.webp$/.exec(path);
+  let file = page
+    ? join(process.cwd(), 'assets/books', page[1], `${page[2]}.webp`)
+    : normalize(join(root, path));
+  if (!page && !file.startsWith(root)) {
     res.writeHead(403).end();
     return;
   }

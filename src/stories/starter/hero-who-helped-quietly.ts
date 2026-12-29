@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In the town of Bellwether, everyone wants to be a loud hero.',
-  'Captain Kaboom shouts from the rooftops and trips over his cape.',
-  'But {name} hears something softer. A little hum. It’s a girl named Ines.',
-  'Hum, hum. Ines picks up a paper cup that nobody else saw.',
-  'Hum, hum. Ines holds the library door for a man with books.',
-  'Hum, hum. Ines feeds the sparrows crumbs from her pocket.',
-  '{name} hums the tune too, and helps right beside her.',
-  '“Help doesn’t need a cape,” says Ines. Quiet can be brave too.',
-  'Soon the town notices. Who cleaned the park? Who fed the birds?',
-  'Everyone stops shouting and listens. Hum, hum. It’s Ines!',
-  'The whole town makes her a cape out of thank-you notes.',
-  'Now all of Bellwether hums and helps, like Ines and {name}.',
+  'In this town, everyone wants to be a hero. They’re all very loud about it!',
+  'Captain Kaboom shouts from the roof, “Look at me!” But his cape is too long. He trips on it every time!',
+  '{name} hears something quiet. Hum, hum. It’s a girl named Ines. She hums a little song.',
+  'Hum, hum. Ines sees a paper cup on the ground. She picks it up. Nobody sees her do it.',
+  'Hum, hum. A man has too many books to open the library door. So Ines holds it open for him.',
+  'Hum, hum. The birds are hungry. Ines gives them crumbs from her pocket.',
+  '{name} hums the song too. Now they help together. They give water to a thirsty tree.',
+  '“You don’t need a cape to help,” says Ines. You can be loud and brave. You can be quiet and brave too.',
+  'One day, people start to ask, “Who cleaned the park? Who feeds the birds every day?” They want to know!',
+  'Everyone stops shouting, so they can listen. Shh. Hum, hum. It’s Ines! She’s the one who helps!',
+  'They all write notes that say thank you. Then they sew the notes together and make a cape for Ines!',
+  'Now the whole town hums and helps. They’re just like Ines and {name}. Hum, hum!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -56,13 +56,13 @@ export default {
     '4-5': {
       simple: [
         'With a wink of magic, {name} shrinks to mouse size and meets Captain Whiskers, the bravest mouse in the house.',
-        'Oh no! The Golden Cheese Wheel has been stolen! A trail of crumbs leads down to the basement.',
-        '{name} and the nervous mice build a boat from a soap box, with a red hanky for a sail.',
-        'They sail across a sea of spilled bathwater. Huge waves crash, and a rubber duck bobs past!',
-        'A toy fish leaps out of the water! The mice scream and duck, then laugh at themselves.',
-        'In a dark corner, they find a skinny rat holding the Golden Cheese Wheel.',
+        'Oh no! The Golden Cheese Wheel has been stolen! There are cheese crumbs on the floor. They lead down to the basement.',
+        'The basement is full of water, so they need a boat. {name} and the nervous mice make one from a soap box. A red hanky is the sail.',
+        'They sail across the water. To a tiny mouse, it is as big as the sea! Huge waves crash, and a rubber duck bobs past!',
+        'A fish leaps out of the water! The mice scream and hide. But it is only a toy fish, so they laugh at themselves.',
+        'In a dark corner, they find a skinny rat. The rat has the Golden Cheese Wheel!',
         "Three tiny baby rats peek out. “They're so hungry,” says the rat. “I'm sorry I took it.”",
-        "“Let's share,” says {name}. Captain Whiskers agrees, and everyone has a cheese feast together!",
+        "“There is lots of cheese. Let's share,” says {name}. Captain Whiskers agrees, and everyone has a cheese feast together!",
       ],
       harder: [
         "With a wink of magic, {name} shrinks down to mouse size and meets Captain Whiskers, the bravest mouse in the whole house. His job is to guard the world's biggest cheese collection!",

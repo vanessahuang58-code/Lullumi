@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} goes on an evening walk.',
-  'The fireflies blink on, one by one.',
-  'But tiny Flick cannot glow at all.',
-  'Flick rides along with {name}.',
-  'The fireflies light up the garden.',
-  'They walk through the long grass.',
-  'They cross the little wooden bridge.',
-  'They sit on the hill. Flick is sad.',
-  '{name} shows Flick slow, deep breaths.',
-  'Flick feels calm, and starts to glow!',
-  'All the fireflies glow together.',
-  'Flick lights {name}’s window. Goodnight, {name}.',
+  'It’s a warm night. {name}, Lumi and Dream go for a walk.',
+  'The fireflies come to light the way. Blink, blink. They glow!',
+  'But one tiny firefly can’t glow. His name is Flick. “I can’t do it!” he says.',
+  '“Come with us anyway,” says {name}. So Flick rides along with {name}.',
+  'They walk through the garden. The fireflies light up the roses.',
+  'They walk through the long grass. The crickets sing softly.',
+  'They walk over the little bridge. The water sparkles.',
+  'They sit down on the hill. Flick is sad. He still can’t glow.',
+  '“Take a slow breath,” says {name}. “In, like you smell a flower. Now out.”',
+  'Flick breathes in and out. Now he isn’t worried. And he starts to glow!',
+  'All the fireflies glow together, like little stars.',
+  'They go home. Flick glows at the window all night. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

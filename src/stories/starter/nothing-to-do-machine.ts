@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Rain, rain. “I’m BORED,” says {name}. “There’s nothing to do.”',
-  '“Nothing?” says Dad. “Then we need a Nothing-to-Do Machine.”',
-  'They build it from a big box, tape and a sock.',
-  '“Put in nothing. Pull the sock.” BRRRM-clunk! Out comes...',
-  'A pirate ship! The hallway is the sea. “That’s not nothing!”',
-  '“Ahoy!” Dad wears a tea towel hat. They sail to the bathroom.',
-  'Pull the sock again. Out comes a dragon! A polite one.',
-  'Pull the sock again. Out comes a pillow fort! Everyone inside.',
-  '“Now REAL nothing,” says Dad. Pull. Quiet. “It’s broken!”',
-  '{name} peeks inside. Empty. “Dad, nothing is where everything starts!”',
-  '{name} climbs in. “Now it’s a rocket!” “Three, two, one!”',
-  'The machine is still in the hallway. Dad’s label says: DO NOT RECYCLE.',
+  'It rains all day. “I’m BORED,” says {name}. “There’s nothing to do.”',
+  '“Nothing to do?” says Dad. “Then we need a Nothing-to-Do Machine! It’s a machine that makes nothing.”',
+  'They make it from a big box, some tape and an old sock. You pull the sock to make it go!',
+  '“Put nothing in,” says Dad. “Then pull the sock.” {name} pulls it. BRRRM-clunk! Out comes…',
+  'A pirate ship! {name} and Dad pretend that the floor is the sea. “Dad, that’s not nothing!”',
+  '“Ahoy!” says Dad. He puts a towel on his head for a pirate hat. They sail all the way to the bathroom!',
+  'Now {name} pulls the sock again. BRRRM-clunk! Out comes a little orange dragon! It’s a very polite dragon.',
+  '{name} pulls the sock again. Out comes a fort made of pillows! Everyone gets in. Even the dragon!',
+  '“This time, let’s make REAL nothing,” says Dad. {name} pulls the sock. It’s quiet. Nothing comes out. “Oh no, it’s broken!” says Dad.',
+  '{name} looks in the box. It’s empty. There’s so much room! “It’s not broken, Dad. When there’s nothing, you can make up anything!”',
+  '{name} climbs in the box and draws a window on it. “Now it’s a rocket!” Three, two, one, BLAST OFF!',
+  'They keep the machine. Dad puts a note on it. It says, “DON’T THROW THIS AWAY!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

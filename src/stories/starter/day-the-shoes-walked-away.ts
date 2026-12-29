@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} wants to go to the park.',
-  'But the shoes are gone!',
-  'They tiptoe out the door!',
-  'All the town’s shoes walk away!',
-  'The shoes play in the park!',
-  'Everyone hops on bare feet. Ouch!',
-  'Squish! Muddy toes!',
-  'The shoes march up the hill.',
-  'Where are they going?',
-  '{name} sees: they want the beach!',
-  'Everyone takes the shoes to the sea.',
-  'Now the shoes are always sandy!',
+  '{name} wants to go to the park. But first, {name} has to put on some shoes.',
+  'The shoes are gone! There are tiny muddy footprints going out the door.',
+  'Dream is reading a poem from an old book. “Shoes, shoes, go for a walk!” Uh-oh! It’s a magic poem!',
+  'Now all the shoes in town are walking away, with no feet in them!',
+  'The shoes go to the park. They play on the swings!',
+  'Everyone runs after them. But nobody has shoes on. Ouch!',
+  'Squish! They run in the mud. Now their toes are muddy!',
+  'The shoes get in a long line and march up the big hill.',
+  'At the top is a map. The shoes all stand on one spot. Why?',
+  '{name} looks. It’s a picture of the beach! “The shoes want to see the sea!”',
+  'So everyone takes the shoes to the beach. The shoes are so happy!',
+  'Then the shoes go home with their people. But now they are full of sand!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It’s Saturday! {name} goes to put on shoes for the park.',
-  'But the shoes aren’t there. Just tiny muddy footprints going out the door!',
-  'Dream reads a silly poem from Grandpa’s old book: “Shoes, shoes, go for a walk!”',
-  'Now every shoe in town is walking away: boots, slippers, sneakers and flip-flops!',
+  'But the shoes aren’t there. There are just tiny muddy footprints going out the door! Did the shoes walk off by themselves?',
+  'Uh-oh! Dream was reading a silly poem from Grandpa’s old book: “Shoes, shoes, go for a walk!” It must be a magic poem!',
+  'Now every shoe in town is walking away: boots, slippers, sneakers and flip-flops! And nobody is in them!',
   'In the park, the shoes swing on the swings and play hopscotch.',
   'Everyone chases them on bare feet. Ouch, pebbles! Tickle, grass!',
   'Squish! Lumi steps in the mud. Squelch! So does the mayor!',
   'The shoes march up the big hill in a long, long line.',
-  'At the top, they all stop and stand on the map, on one picture.',
-  '{name} looks closely. It’s the beach! “They want to see the sea!”',
+  'At the top there’s a big map of the town. All the shoes stop and stand on one picture.',
+  '{name} looks closely. It’s a picture of the beach! “I know why they left! They want to see the sea!”',
   'So the whole town goes to the beach. The shoes watch the waves, so happy.',
-  'Then they hop back onto feet. But now {name}’s shoes are always full of sand!',
+  'Then they hop back onto feet. But now {name}’s shoes are always full of sand! They had a lovely day out.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

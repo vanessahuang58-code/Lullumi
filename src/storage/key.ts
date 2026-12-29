@@ -1,9 +1,9 @@
 /**
  * Every key the app saves in the browser goes through `storageKey`.
  *
- * The web app is a GitHub Pages project site, whose origin other sites share,
- * so keys carry the app's prefix; a pull-request preview adds its own so it
- * never reads or overwrites the live app's data.
+ * Keys carry the app's prefix because its copy on GitHub Pages shares an origin
+ * with other sites. Pull-request previews share one origin with each other, so
+ * each adds its own prefix and never reads or overwrites another's data.
  */
 export function storageKey(
   name: string,

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is the hill. These are the sheep. There are forty-two.',
-  'This is Old Murdo. He counts the sheep. Forty-one. Forty-three.',
-  'This is Sorrel. This is {name}. They are keeping watch.',
-  'Here come three wolves. They bring a cake. It says FRIENDS.',
-  '“We are cousins,” say the wolves. “Same ears.” “No,” says Murdo.',
-  '“Lovely tail, Sorrel.” Sorrel’s tail spins. Very fast.',
-  '“Come to our party. Leave the gate open.” “No,” says Murdo.',
-  'Sorrel thinks about the party. The wolves have three big bags.',
-  '{name} looks at the bags. They are pillowcases. A wolf yawns.',
-  '“We can’t sleep,” says a wolf. “And sheep are so soft.”',
-  'Sorrel stops spinning. “Nice words aren’t a friend. I’m staying.”',
-  'The wolves sit down. They are very tired. Murdo sighs.',
-  'Murdo fills their pillowcases with old wool from the barn.',
-  'The wolves are asleep before they say thank you.',
-  'Murdo counts. Forty-two sheep, three wolves, Sorrel, {name}. Goodnight.',
+  'This is a hill. These are the sheep who live here. There are forty-two of them. It’s night.',
+  'This is Old Murdo. He takes care of the sheep. He counts them. Forty-one. Forty-three. Hmm.',
+  'This is Sorrel, a young dog. She keeps the sheep safe with {name}. She loves it when people say nice things to her.',
+  'Here come three wolves. They’re so polite. They have a cake with them. It says FRIENDS.',
+  '“We’re just like you,” they say. “We have the same ears!” “No,” says Murdo. He doesn’t trust them.',
+  '“What a pretty tail you have, Sorrel!” they say. She’s so happy! Her tail spins and spins.',
+  '“Come to our party!” they say. “Just leave the gate open.” Then they could get the sheep! “No,” says Murdo.',
+  'Sorrel wants to go to the party. The wolves smile. They have three big bags with them.',
+  '{name} looks at the bags. Why do they need bags for a party? They’re pillowcases! And one of the wolves yawns.',
+  '“What are those for?” asks {name}. “We can’t sleep,” says a wolf. “Sheep are so soft. We want them for pillows.”',
+  'Now Sorrel’s tail stops. “You just said nice things to trick me! My friends are here. I’m staying.”',
+  'The wolves sit down on the grass. They’re so, so tired. Murdo looks at them. “Fine,” he says.',
+  'He goes to the barn for some old wool. He puts it in their pillowcases. Soft pillows!',
+  'They lie down on them, and they’re asleep right away. They didn’t even say thank you! The gate stays shut.',
+  'Murdo counts everyone. Forty-two sheep, three wolves, Sorrel and {name}. He gets it right! Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

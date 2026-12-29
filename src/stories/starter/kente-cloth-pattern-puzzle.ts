@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Akwaaba!” says Kwame. “Welcome to Ghana!”',
-  'Grandpa weaves cloth on a wooden loom. Clack!',
-  'He makes long, bright strips for Kwame.',
-  'Lumi chases a butterfly. The strips fly!',
-  'Now the strips are all mixed up!',
-  'Lumi gets tangled in the thread!',
-  '“The parade is tomorrow!” says Kwame sadly.',
-  '{name} sees a zigzag at the edge of a strip.',
-  'The zigzags match! The strips fit together!',
-  'Kwame marches in his kente cloth!',
-  'Then there’s spicy rice and drums. Yum!',
-  'Grandpa gives Lumi a tiny kente scarf!',
+  '“Akwaaba!” says Kwame. That means “Welcome!” Kwame lives in Ghana, a country in Africa. His family makes beautiful cloth.',
+  'Grandpa makes the cloth on a big wooden loom. A loom turns thread into cloth. Clack, clack!',
+  'Grandpa has made lots of long, bright strips. He will sew them together to make an outfit for Kwame.',
+  'The strips are lined up on the ground in the right order. Then Lumi chases a butterfly right over them! Whoosh! The strips fly everywhere!',
+  'Now the strips are all mixed up! They make a picture when they are in order. But nobody knows what goes where.',
+  'Lumi wants to help. But Lumi gets all tangled up in the thread. Oops!',
+  '“Grandpa has to sew it tonight,” says Kwame sadly. “I want to wear it in the parade tomorrow!”',
+  '{name} looks closely at one strip. There is a little zigzag line on the edge. The next strip has a zigzag too!',
+  'The zigzags fit together, like a puzzle! They match one strip to the next. Now they are all in order, and Grandpa can sew them.',
+  'The next day is the parade. Kwame marches in his beautiful new cloth!',
+  'Then everyone eats spicy rice, and the drums play. Boom, boom! Yum!',
+  'There is one little bit of cloth left. Grandpa gives it to Lumi to wear as a scarf!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

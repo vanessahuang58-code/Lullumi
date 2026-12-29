@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} finds a tiny egg on a leaf.',
-  'Out comes a caterpillar called Munch!',
-  'Munch eats leaves all day long.',
-  'His skin gets too tight. He wriggles out!',
-  'Munch grows bigger and bigger.',
-  'Munch makes a chrysalis and hangs still.',
-  'Inside, Munch is changing. Wait!',
-  'Crack! Out comes a butterfly!',
-  'He waits for his wings to dry. Flap!',
-  'Munch tastes Dream’s nose with his feet!',
+  '{name} finds a tiny egg on a leaf. It is as small as a dot. What could be inside?',
+  'A tiny caterpillar comes out of the egg! “I’m Munch,” he says. “What will I be when I grow up?”',
+  'Munch eats leaves all day and all night. Munch, munch, munch! Eating helps him grow.',
+  'Munch grows so fast that his skin gets too tight. So he wriggles out of it! There is new skin under the old skin.',
+  'Munch eats more and more, and he grows bigger and bigger. Now he is a sleepy caterpillar.',
+  'Munch hangs upside down. He makes a hard green shell around himself. It is called a chrysalis. Then he hangs very still.',
+  'It looks like nothing is happening. But inside the shell, Munch is changing! They wait and wait.',
+  'Crack! The shell opens. Out comes Munch. He isn’t a caterpillar now. He is a butterfly!',
+  'His new wings are wet. He sits in the sun until they are dry. Then flap, flap! He can fly!',
+  'Munch lands on Dream’s nose. Butterflies taste with their feet! “Hmm,” he says. “You are not a flower.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -76,7 +76,7 @@ const step6: PageTexts = [
   'A few days later, out wiggles a teeny caterpillar. His very first meal is his own eggshell, crunch by crunch! “Hello,” he squeaks. “I’m Munch. I’m very hungry. And I wonder what I’ll be when I grow up.”',
   'Munch eats milkweed leaves all day and all night. Munch, munch, munch! Soon he has bold stripes of yellow, black and white. “Maybe I’ll be a dragon,” he says, between bites. “Or a pirate. Or possibly a dragon pirate.”',
   'Munch grows so fast that his skin gets too tight, like a sweater that’s much too small. So he wriggles right out of it, and there’s a new, bigger skin waiting underneath! Caterpillars do this a few times as they grow, and it’s called molting.',
-  'In about two weeks, Munch is thousands of times heavier than he was when he first hatched. That’s like a human baby growing as big as an elephant! “Now,” Munch yawns, stretching all his little legs, “I feel very, very sleepy.”',
+  'In about two weeks, Munch is thousands of times heavier than he was when he first hatched. That’s like a human baby growing as big as a whale! “Now,” Munch yawns, stretching all his little legs, “I feel very, very sleepy.”',
   'Munch hangs upside down from a twig, curled like the letter J. Then he wriggles out of his skin one last time, and underneath is a smooth, green case called a chrysalis, dotted with tiny shiny gold spots, like a little jade lantern.',
   'Inside the chrysalis, something truly amazing is happening. Munch’s body is changing completely, taking itself apart and rebuilding into something brand new. This big change is called metamorphosis. Everyone waits and watches, for about two weeks. “Is he a dragon yet?” whispers Lumi.',
   'One morning, the chrysalis turns see-through, and they can see orange and black patterns folded up inside like a secret letter. Crack! Out climbs Munch, holding on tight, with damp, crumpled wings, like a brand-new umbrella that hasn’t been opened.',

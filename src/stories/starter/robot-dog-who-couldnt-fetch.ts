@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'For {name}’s birthday, there’s a robot puppy called Sprocket! Woof-beep!',
-  '{name} throws a ball. “Fetch!” Sprocket comes back with a shoe.',
-  'Throw again! Sprocket brings a kite. Then a trumpet!',
-  'Then a garden gnome, and the mayor’s hat! People run after him.',
-  '“Your robot dog takes things!” they say. {name} feels bad.',
-  'Then a man says, “Wait! That’s the shoe I lost last week!”',
-  'Nova reads Sprocket’s collar. “He’s not a fetching dog. He’s a FINDING dog!”',
-  'Everyone gets their lost things back. Hooray!',
+  'It’s {name}’s birthday! There’s a big box. It has a robot puppy in it! His name is Sprocket. Woof-beep!',
+  '{name} throws a ball. “Fetch!” Sprocket runs off. But he comes back with a shoe, not a ball!',
+  '{name} throws the ball again. Sprocket brings back a kite! Next he brings back a trumpet!',
+  'Then he brings a garden gnome. Then he brings the mayor’s hat! People run after him.',
+  '“Your robot dog takes our things!” they say. {name} feels bad. “I’m so sorry!”',
+  'Then a man looks at the shoe. “Wait! I lost that shoe last week! Your dog found it!”',
+  'Nova the cat reads the tag on Sprocket. “It says he finds lost things. He’s not a fetching dog. He’s a FINDING dog!”',
+  'So Sprocket was helping! Everyone gets their lost things back. Hooray!',
   '{name} hugs Sprocket. “You’re not broken. You’re amazing!”',
-  'Then little Pip the duckling is lost in the maze. Sprocket sniffs and finds him!',
-  'The mayor gives Sprocket a badge: Official Finder of Star City!',
-  '{name} says, “Fetch!” Sprocket brings back the ball {name} lost last summer!',
+  'Then a little duck named Pip gets lost in the hedge maze. Sniff, sniff! Sprocket finds him!',
+  'The mayor gives Sprocket a shiny badge. It says he is the best finder in town!',
+  'At home, {name} throws a ball. “Fetch!” Sprocket brings back a ball. But it’s one that {name} lost last summer!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

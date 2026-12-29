@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Step 1: Get some sheep. Mabbles has twenty. {name} helps.',
-  'Step 2: Watch for wolves. Here is Wolfram. Hmm.',
-  'Step 3: Keep watching. Wolfram just… tidies. Sweep, sweep.',
-  '{name} sees Wolfram measure the sheep’s wool. Why?',
-  'Weeks go by. Mabbles says, “What a nice wolf.”',
-  'Step 6: Hear about a big sale. Mabbles MUST go!',
-  'Step 7: Do NOT leave the wolf in charge. Oops.',
-  'Back home, the field is empty. Just a tidy note.',
-  '{name} spots very neat hoofprints. Follow them!',
-  'Snip! Wolfram has cut the wool off one sheep.',
-  '“I trusted you!” “But I am a wolf,” says Wolfram.',
-  'Wolfram tidies the cart and gets his head stuck!',
-  '{name} has an idea: a real tidying job for Wolfram!',
-  'Bald Woolsey is nice and cool. She loves it!',
-  'Last step: never leave your sheep with a wolf.',
+  'Step 1: Get some sheep. Mabbles has twenty. She lives on a hill, and {name} helps her take care of them.',
+  'Step 2: Look out for wolves! Here’s one now. His name is Wolfram. He looks very neat, and he has a duster.',
+  'Step 3: Keep looking at him. But he doesn’t eat the sheep. He just cleans! Sweep, sweep. He puts them all in a row.',
+  '{name} sees something funny. Wolfram measures how long their wool is. “I just like it,” he says, with a big smile. Hmm.',
+  'Weeks go by. Wolfram finds the lost lambs. He folds up the blankets. “What a nice wolf,” says Mabbles.',
+  'Step 6: Stay home! But there’s a big sale at the market. Mabbles loves a sale! Who will watch the sheep?',
+  'Step 7: Do NOT ask the wolf! Oops. “You watch them, Wolfram!” says Mabbles. And off she goes with {name}.',
+  'When they get back, there are no sheep! The field is very clean. There’s a note. “I’m gone, and I won’t be back. W.”',
+  '{name} sees the sheep’s hoofprints. They’re all in a neat row! Only Wolfram would do that. Let’s follow them!',
+  'They find a cave. The sheep are in there. Snip, snip! Wolfram is cutting off their wool to keep it! He did one already.',
+  '“I trusted you!” says Mabbles. “But I’m a wolf,” says Wolfram. “I wanted this wool from the very first day.”',
+  'Then he sees that the cart is messy. He has to stop and fix it! His head gets stuck in the ropes. Now they caught him!',
+  '“You’re so good at cleaning,” says {name}. “And the market is a mess! You could clean it. They’ll pay you!” So Wolfram does.',
+  'What about the sheep with no wool? It’s a hot day, and she’s nice and cool! The others want to be like her.',
+  'Last step: Never leave your sheep with a wolf! Not even a very neat one.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

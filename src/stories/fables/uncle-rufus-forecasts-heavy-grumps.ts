@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is staying with Uncle Rufus at the lighthouse. “Forecast: sunny!”',
-  'Then the toast burns, rain pours, and a wellie floats away.',
-  '“Why do bad things come all at once?” asks {name}.',
-  '“The Grumblies pushed the Goodies off the world,” says Uncle Rufus.',
-  '“So the Goodies come back down from the moon one at a time.”',
-  '“You have to look for them.” “Let’s be Goodie Spotters!”',
-  'The fridge says: Grumblies, four. Goodies, zero. A seal waves outside.',
-  '{name} spots a rainbow. Goodie one! Uncle Rufus scratches his itchy chin.',
-  'A snail on the window. Then the sun dries the socks. Three!',
-  'Then the kite tangles and Rufus sits on a jam sandwich. Splat!',
-  '{name} looks out quietly. “Uncle Rufus, a seal is waving!”',
-  'The seal brings back the lost wellie. A crab lives in it now.',
-  '“Your jumper is inside out!” says {name}. The itchy label! Rufus fixes it.',
-  'They count the Goodies, one by one. “Keep looking,” says Rufus.',
-  'A shooting star tiptoes by. Goodie eight! Goodnight, Grumblies.',
+  '{name} is staying with Uncle Rufus, in a lighthouse. He says what the day will be like. “Today will be sunny!”',
+  'But the toast burns, and it rains. Then {name}’s boot floats away in the sea! “Today will be grumpy,” says Uncle Rufus.',
+  '“Why do bad things happen all at once?” asks {name}. “It’s the Grumblies,” he says. “I’ll tell you a story.”',
+  '“Grumblies are bad things, and Goodies are good things. The Grumblies pushed all the Goodies up to the moon!”',
+  '“Now the Goodies come back. But they come one at a time, and they’re very quiet.”',
+  '“So you have to look for them!” “Then let’s look!” says {name}. “We’ll be the Goodie Spotters!”',
+  'Uncle Rufus writes it down. Four Grumblies, and no Goodies. A seal waves at them outside. But nobody sees it!',
+  '{name} looks out. “A rainbow! That’s a Goodie!” But Uncle Rufus doesn’t look. His chin is so itchy!',
+  'Then there’s a snail on the window. Then the sun comes out. That’s three Goodies!',
+  'Then the kite gets tangled, and Uncle Rufus sits on a jam sandwich. Splat! “More Grumblies!” he says.',
+  'But {name} keeps looking. “Uncle Rufus! There’s a seal out there! It’s been waving at us all day!”',
+  'The seal has {name}’s boot! That’s what it wanted to tell them. And now a little crab lives in the boot!',
+  '“Your sweater is inside out!” says {name}. The tag was tickling Uncle Rufus’s chin all day! He fixes it. That’s much better.',
+  '“I only looked at the Grumblies,” says Uncle Rufus. “So I missed the Goodies!” Now they count them all.',
+  'It’s night. Look, a shooting star! That’s Goodie number eight! Goodnight, Grumblies. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -16,26 +16,26 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}’s wobbly tooth falls out!',
-  '{name} puts it under the pillow.',
-  'Twinkle the tooth fairy flutters in.',
-  'She takes the comb instead! It has teeth!',
-  'She takes Grandpa’s false teeth too!',
-  'She takes the zipper teeth! Zip!',
-  'She flies to the zoo, to the crocodile!',
-  '{name} finds Twinkle’s tiny glasses on the windowsill!',
-  'Twinkle puts them on. She gives everything back!',
-  'Grandpa finds coins under his pillow!',
+  '{name} has a wobbly tooth. Wiggle, wiggle, POP! It falls out!',
+  '{name} puts the tooth under the pillow. The tooth fairy will take it and leave a coin.',
+  'In flies Twinkle the tooth fairy. But she can’t see very well tonight. Everything looks blurry!',
+  'She is looking for a tooth. But she takes the comb! A comb has teeth too. She leaves a coin for it.',
+  'Then she goes to Grandpa’s room. His false teeth are in a glass of water. She takes them too!',
+  'Zippers have little teeth. So she takes the teeth from every zipper! Now Grandpa’s pants won’t stay up!',
+  'Next she flies to the zoo. She sees a crocodile with lots of teeth. Oh no, Twinkle, not those!',
+  '{name} finds something tiny by the window. It’s a pair of glasses! They are Twinkle’s. That’s why she can’t see!',
+  'Twinkle puts on her glasses. “Oh my! I took all the wrong teeth!” She gives everything back. Then she takes {name}’s real tooth.',
+  'In the morning, {name} has a shiny coin. And Grandpa has coins under his pillow too, for his false teeth!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} has a wobbly tooth. Wiggle, wiggle… POP! It comes out! Lumi the fox and Dream the bunny cheer.',
   'At bedtime, {name} puts the tiny tooth under the pillow and tries very hard to stay awake.',
-  'Flutter, flutter! In flies Twinkle, the tooth fairy. But she squints. Everything looks blurry!',
-  'She grabs the comb from the dresser. “What a lot of teeth!” she says, and leaves a coin.',
+  'Flutter, flutter! In flies Twinkle, the tooth fairy. But she squints. Everything looks blurry! Where are her glasses?',
+  'She grabs the comb from the dresser. “What a lot of teeth!” she says, and leaves a coin. That isn’t right!',
   'Then she flies to Grandpa’s room and takes his false teeth out of the glass! “Lovely teeth!”',
-  'She takes the teeth of every zipper in the house. Grandpa’s trousers fall down in the morning!',
+  'Zippers have little teeth too! She takes the teeth of every zipper in the house. Grandpa’s trousers fall down in the morning!',
   'Then she flies to the zoo and tries to take the crocodile’s teeth. The crocodile grins a big, toothy grin!',
   '{name} finds something on the windowsill: tiny, sparkly glasses! Twinkle dropped them. She can’t see!',
   '{name} gives Twinkle her glasses. “Oh my!” she gasps. She gives everything back and takes the real tooth.',

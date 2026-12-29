@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Grandad, let’s play frogs!” says {name}. “Ribbit,” says Grandad Clem.',
-  '{name} picks the paddling pool. Grandad picks the puddle on the path.',
-  'Squeak, squeak! Here comes Auntie Loobelle’s wheelbarrow. “Mind out, frogs!”',
-  '“Come to my pond, Grandad. It’s safe!” “Nope. I like my puddle.”',
-  'Brrm! Baby Pidge’s tractor splashes Grandad’s wellies. “Just a sprinkle.”',
-  'Grandad sniffs it. “Nope. I like what I like.”',
-  'The wheelbarrow AND the tractor come at once. SPLAT! Grandad is stuck!',
-  '“Shoo! Leave me be!” Then Grandad sees they’re helping. “Oh. Sorry.”',
-  'Squelch… squelch… POP! Out comes Grandad, dripping with mud.',
-  'He hops into the paddling pool. “Oh! This is lovely!”',
-  '“You warned me, {name}. I should have listened.”',
-  'Next morning, Grandad tries a brand-new mug. “Ribbit! I like it!”',
+  'It rained, and now the garden is wet. “Let’s play frogs, Grandad!” says {name}. “Ribbit!” says Grandad Clem.',
+  '{name} sits in the little pool. That’s a good pond for a frog! Grandad sits in a puddle right in the middle of the path.',
+  'Squeak, squeak! Here comes Auntie with her wheelbarrow. She’s coming down the path. “Look out, frogs!”',
+  '“Grandad, come to my pond!” says {name}. “It’s safe here!” “No,” says Grandad. “I like my puddle.”',
+  'Brrm, brrm! Now baby Pidge drives by on a toy tractor. Splish! Mud goes on Grandad’s boots. “That’s okay,” he says.',
+  '“Come on, Grandad!” “No. I like my puddle. I like my sweater. I like my old cup. I like what I like.”',
+  'Uh-oh! Here come the wheelbarrow AND the tractor! SPLAT! Now Grandad is muddy all over, and he’s stuck!',
+  '{name} and Pidge try to pull him out. “Go away!” says Grandad. Then he stops. “Oh. You’re helping me. I’m sorry.”',
+  'They pull and pull. Squelch… squelch… POP! Out comes Grandad, all covered in mud!',
+  'Grandad gets in the little pool with {name}. “Oh! It’s so nice in here! Why didn’t I come before?”',
+  '“You told me my puddle wasn’t safe,” says Grandad. “You love me, so I should have listened.”',
+  'The next day, Grandad doesn’t use his old cup. He tries a new one, with a dinosaur on it! “Ribbit! I like this too!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

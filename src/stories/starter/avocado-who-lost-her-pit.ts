@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I’m Nova, kitchen detective. Ava the avocado cries, “My pit is gone!”',
-  'Ava faints into the fruit bowl. My partner, {name}, takes notes.',
-  'Clue one: a little roll trail across the counter. Round things roll.',
-  'Clue two: the toothpick jar is open. Three toothpicks are missing.',
-  'A squirrel at the window! Squirrels bury seeds. “Got you!” I say.',
-  'The squirrel shows us an acorn. Not a pit. I knew that.',
-  'Clue three: a glass is gone from the cupboard. A wet ring is left.',
-  '{name} thinks. Toothpicks, a glass, water… and a sunny window!',
-  'On the windowsill: the pit, held by toothpicks over water. Grandpa did it!',
-  '“A pit is a seed,” says Grandpa. “I’m growing a tree!”',
-  'Ava is so proud. “My pit, a TREE!” Case closed!',
-  'Weeks later, a root and a tiny green sprout. Hello, little tree!',
+  'I’m Nova. I’m a cat and a detective. This is Ava. She’s an avocado. Her pit is gone! A pit is the big round seed inside. “Help me!” she cries.',
+  'Ava is so upset that she falls into the fruit bowl! {name} is my partner, and writes down the clues. Clues help us find the answer.',
+  'Here’s clue number one. There’s a line on the counter, all the way to the edge. Something round rolled here!',
+  'Here’s clue number two. The box of toothpicks is open. Three toothpicks are gone! Who took them? And why?',
+  'Look! There’s a squirrel at the window! Squirrels hide seeds in the ground, and a pit is a seed. “It was you!” I say.',
+  'The squirrel opens its mouth. It only has an acorn in there. That’s not a pit. Oh. It wasn’t the squirrel.',
+  'Here’s clue number three. A glass is gone too. And there’s a wet ring next to the sink. Somebody put water in it!',
+  '{name} thinks hard. Someone took a pit, toothpicks and a glass of water. What can you make with those? “It needs a sunny window!” says {name}.',
+  'There it is, on the windowsill! The pit is sitting in a glass of water. The toothpicks hold it up. “I did that,” says Grandpa. “I forgot to tell you!”',
+  '“A pit is a seed,” says Grandpa. “It needs water and sun. Then it will grow into a tree!”',
+  'Ava isn’t sad now. “My pit will be a TREE?” she says. She’s so proud! We found the answer, so the case is closed!',
+  'A few weeks go by. Look at the pit now! It has a little white root and a tiny green leaf. Hello, little tree!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

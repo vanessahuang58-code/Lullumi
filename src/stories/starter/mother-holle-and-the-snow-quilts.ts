@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lotte spins wool by an old stone well. {name} and Lumi keep her company.',
-  'Oops! Her spindle falls into the well. Plop! They lean over and tumble down, down, down!',
-  'They land softly in a meadow above the clouds, full of sparkly flowers.',
-  'An oven calls, “Take us out! We are baked!” They pull out all the bread.',
-  'An apple tree calls, “Shake me! My apples are ripe!” They shake, and apples fall.',
-  'In a little house lives kind Mother Holle. “Shake my quilts,” she says, “and it snows down below.”',
-  'Every day they shake the quilts. Fluff, fluff! Feathers fly, and down below, it snows!',
-  'After many happy days, Lotte misses home. “Thank you, Mother Holle. I want to go home now.”',
-  'Mother Holle opens a big golden gate. “You worked so hard and so kindly.”',
-  'As they walk through, gold dust falls on them like sparkly rain! She gives back the spindle.',
-  'They are home by the well. The rooster crows, “Cock-a-doodle-doo! Our golden friends are back!”',
-  'Now when it snows, Lotte and {name} wave at the sky. Hello, Mother Holle!',
+  'Lotte sits by an old stone well. She is turning wool into yarn with a stick called a spindle. {name} and Lumi sit with her.',
+  'Oops! Lotte drops her spindle, and it falls into the well. Plop! They lean over to look. Then they fall in too! Down, down, down!',
+  'But it’s a magic well! They don’t land in water. They land in a soft meadow, high above the clouds, full of sparkly flowers.',
+  'They walk along and find an oven. The bread inside is calling! “Take us out! We are baked!” So they pull out all the bread.',
+  'Next, an apple tree calls to them. “Shake me! My apples are ripe!” So they shake the tree, and the apples fall down.',
+  'Then they come to a little house. Kind Mother Holle lives there. “Will you help me shake my quilts?” she asks. “When the feathers fall out, they turn into snow!”',
+  'So every day, they shake the big quilts out the window. Fluff, fluff! The feathers fly out. They fall down to the ground as snow, and children play in it!',
+  'Many happy days go by. But Lotte starts to miss her home. “Thank you, Mother Holle,” she says. “I want to go home now.”',
+  'Mother Holle takes them to a big golden gate. “You worked so hard, and you were so kind,” she says. “I have a present for you.”',
+  'They walk through the gate. Gold dust falls on them like sparkly rain! That is their present. And Mother Holle gives Lotte her spindle back too.',
+  'Now they are back home by the well. The rooster sees their gold dust. “Cock-a-doodle-doo! Our golden friends are back!”',
+  'When it snows, Lotte and {name} wave at the sky. They know who is up there, shaking her quilts. Hello, Mother Holle!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

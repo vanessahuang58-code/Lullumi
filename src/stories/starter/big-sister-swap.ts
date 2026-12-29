@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Cousin Leela is always the big one. “Let’s swap!” says {name}.',
-  'Leela writes a list of Big Kid Rules. Now {name} is in charge!',
-  '“Me want the blue cup!” says little Leela. “No, the red cup!”',
-  '“Carry me!” says Leela. {name} tries. Oof! They tip onto the beanbag.',
-  'Leela wants her sandwich in triangles. No, squares! {name} sighs.',
-  'At the park, little ones go first. {name} has to wait. Hard!',
-  'Leela can’t reach the monkey bars. Nobody listens to her. Hard too!',
-  '“I feel tired when everyone needs me,” says {name}. Leela nods.',
-  'On the seesaw, Leela goes bump, down. {name} is stuck up high!',
-  'They both scoot slowly to the middle. Wobble, wobble… balance!',
-  '“The middle is the best,” says {name}. Leela adds it to her list.',
-  'At teatime, they both want to go first. Squish! Stuck in the door!',
+  '{name}’s cousin Leela is eight. When they play, Leela is always the big one. “Let’s swap!” says {name}. “I’ll be the big one today!”',
+  'Leela writes a list of rules for the big kid. You take care of the little one. And you let the little one go first. Now {name} is in charge!',
+  'Leela pretends to be little. “Me want the blue cup!” she says. So {name} gets it. “No! The RED cup!”',
+  '“Carry me!” says Leela. {name} tries to pick her up. Oof! Leela is too big! They fall down onto the beanbag.',
+  '“Me want triangles!” says Leela. So {name} cuts her sandwich into triangles. “No! Squares!” {name} sighs. This is hard work!',
+  'They go to the park. Little ones go first on the slide. So {name} has to wait. That’s hard too!',
+  'But Leela isn’t having fun either. Little ones can’t reach the monkey bars. And nobody listens to them! “It’s hard to be little,” says Leela.',
+  '“It’s hard to be big too,” says {name}. “Everyone needs you all the time. It makes me tired.” Now they both know how it feels.',
+  'They get on the seesaw. Leela is heavy, so she goes down. Bump! {name} is stuck up high!',
+  '“Move to the middle!” says {name}. They both scoot in, very slowly. Wobble, wobble… now it stays flat!',
+  '“We don’t have to be big or little,” says {name}. “We can both be in the middle!” Leela puts that on her list.',
+  'Then it’s time to eat. They both want to go first! They both run to the door. Squish! They get stuck!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

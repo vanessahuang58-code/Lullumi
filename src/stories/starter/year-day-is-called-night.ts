@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Lumi went to the future. It looked fine.',
-  'The sun was shining. “Good night,” said everyone.',
-  'Shoes were called hats. Lumi wore four on top.',
-  'Breakfast was called bedtime. So, pajamas.',
-  'Mayor Plinth said, “Lovely night. Lovely night.” Lumi bumped the mayor.',
-  '{name} said, “Good morning.” Everyone stared. For a long time.',
-  '“Good night,” said {name}. Everyone went back to normal.',
-  'Then the sun went down. “Good day!” said everyone.',
-  'Nobody went to bed. Everyone yawned and yawned.',
-  'Breakfast was called bedtime. So bedtime was called…',
-  '“Breakfast time!” said {name}. Everyone went to bed.',
-  'At home, {name} wore a shoe to breakfast. So did Grandpa.',
+  '{name} and Lumi walked through a magic door. It took them to the future! At first, it looked just like home.',
+  'The sun was shining. But everyone said, “Good night!” That’s funny. In the future, they mixed up all the words!',
+  'Shoes were called hats. So people put shoes on their heads! Lumi put on four.',
+  'Breakfast was called bedtime. So everyone ate breakfast in pajamas.',
+  '“Lovely night! Lovely night!” said the mayor. Lumi’s eyes were under a shoe. Bump! Lumi walked into the mayor.',
+  '{name} said, “Good morning!” Oh! Everyone stopped and looked at {name}. Those were the wrong words here!',
+  'Now {name} had a shoe on top, just like everyone else. “Good night!” said {name}. Everyone smiled. Those were the right words.',
+  'Then the sun went down, and it got dark. “Good day!” said everyone. And nobody went to bed. They called it day!',
+  'So nobody got any sleep. Everyone was very, very tired. Even the mayor yawned and yawned.',
+  '{name} thought hard. “Here, breakfast is called bedtime. So maybe bedtime is called… breakfast!”',
+  '“BREAKFAST TIME!” said {name}. It worked! Everyone went right to bed. Now they could sleep.',
+  'Then {name} went home. The next day, {name} wore a shoe like a hat at breakfast. “Good night!” said {name}. So Grandpa put a shoe on his head too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

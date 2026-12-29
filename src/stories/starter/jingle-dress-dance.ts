@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s a powwow! The big drum goes boom, boom.',
-  'Dancers wear special clothes. Mia’s dress jingles!',
-  'Grandma made it with rows of little silver cones.',
-  'Oh no! One little cone has come off!',
-  'Everyone looks in the grass. Where is it?',
-  'The dancing will start very soon!',
-  '“My dress isn’t whole,” says Mia sadly.',
-  '{name} hears a tiny jingle when Lumi wags.',
-  'The cone is caught in Lumi’s fluffy tail!',
-  'Grandma sews the little cone back on.',
-  'Mia dances. Her dress sounds like gentle rain.',
-  'Lumi’s tail wags to the beat of the drum.',
+  '{name} and Lumi go to a powwow. It’s a big party where Native American families dance and sing. The drum goes boom, boom!',
+  'The dancers wear special clothes. Mia has a dress that makes a sound. It jingles! Today she will dance in it for the first time.',
+  'Grandma made the dress. It has rows of little silver cones on it. When Mia moves, they tap together. Jingle, jingle!',
+  'Mia spins around. Oh no! One little cone fell off her dress!',
+  'They all look for it in the grass. Where is it?',
+  'Hurry! The dancing will start very soon!',
+  '“Grandma made each one for me,” says Mia. “I need them all.” She is sad.',
+  'Lumi wags. {name} hears a tiny sound. Jingle, jingle! Where does it come from?',
+  'It comes from Lumi’s tail! The little cone is stuck in the fluffy fur!',
+  'Grandma smiles. She sews the cone back on the dress.',
+  'Now Mia dances. Her dress sounds like soft rain. It’s a dance to help people feel better.',
+  'Lumi listens to the drum and wags along. Boom, boom!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

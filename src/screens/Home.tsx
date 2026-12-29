@@ -6,6 +6,7 @@ import { Suspense, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import hero from '@/assets/brand/home/hero.webp';
+import { accountsReady, getAccount } from '@/account/session';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
 import { moodList, moods, stories, type Mood } from '@/stories/catalog';
@@ -23,6 +24,7 @@ export function Home() {
   return (
     <Page>
       <Stack gap="6">
+        <AccountBar />
         <View style={styles.hero}>
           <Image
             source={hero}
@@ -112,11 +114,73 @@ export function Home() {
           </Stack>
         )}
 
-        <Inline justify="center">
+        <Inline justify="center" align="center" gap="2" wrap="wrap">
           <GrownUpsLink />
+          <Link href="/privacy" asChild>
+            <Button variant="ghost" tone="neutral" size="sm">
+              Privacy policy
+            </Button>
+          </Link>
         </Inline>
       </Stack>
     </Page>
+  );
+}
+
+/**
+ * Sign up and log in for grown-ups, at the top of the front page. Who is
+ * signed in is only read once the page runs.
+ */
+function AccountBar() {
+  const hydrated = useHydrated();
+  if (!accountsReady) return null;
+  return (
+    <Inline gap="2" justify="end" align="center" wrap="wrap">
+      {hydrated ? (
+        <Suspense fallback={<SignUpLinks />}>
+          <SignedInOr />
+        </Suspense>
+      ) : (
+        <SignUpLinks />
+      )}
+    </Inline>
+  );
+}
+
+function SignedInOr() {
+  const account = useSuspense(getAccount);
+  if (!account.signedIn) return <SignUpLinks />;
+  if (!account.consented)
+    return (
+      <Link href="/signup" asChild>
+        <Button tone="accent" variant="soft" size="sm">
+          Finish signing up
+        </Button>
+      </Link>
+    );
+  return (
+    <Link href="/grown-ups" asChild>
+      <Button variant="ghost" tone="neutral" size="sm">
+        👋 Your account
+      </Button>
+    </Link>
+  );
+}
+
+function SignUpLinks() {
+  return (
+    <>
+      <Link href="/login" asChild>
+        <Button variant="ghost" tone="neutral" size="sm">
+          Log in
+        </Button>
+      </Link>
+      <Link href="/signup" asChild>
+        <Button tone="accent" variant="soft" size="sm">
+          Sign up free
+        </Button>
+      </Link>
+    </>
   );
 }
 

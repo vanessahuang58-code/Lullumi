@@ -6,7 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace, type Visitor } from './books';
+import { clockFaces, type ClockFace, type Picture, type Visitor } from './books';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -107,7 +107,7 @@ export function MovingPicture({
   night,
   visitors = [],
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly label: string;
   readonly night: boolean;
   /** Characters who stand in front of the painting, at most two; a family's photo gets a frame. */
@@ -266,7 +266,7 @@ function TickingClock({
   still,
   pace,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly face: ClockFace;
   readonly still: boolean;
   readonly pace: number;
