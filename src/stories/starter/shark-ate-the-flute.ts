@@ -22,6 +22,8 @@ const step1: PageTexts = [
   'Look! A sock is on the flute. Now it’s too fat to eat!',
   'Gordon plays! Toot, toot! Boom, boom! Everybody plays!',
   '“HOORAY!” shouts the crab. Rumble, rumble, CRASH! “Pardon me,” says the crab.',
+  '“Hee hee!” says the hat. “Burp!” says Gordon. A tiny one! Ha, ha, ha! Everybody laughs!',
+  'Party time! Cake! Pizza! Lemonade! “Yes, please!” says Gordon. GULP! “Pardon me. I ate the plate.”',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
@@ -46,6 +48,8 @@ const step2: PageTexts = [
   'Now it is very quiet. “Pardon me,” says Gordon. He looks at a flute. A sock is stuck on the end! Now the flute is too fat to swallow. “It tastes like feet!” says Gordon.',
   'So Gordon plays the flute, and he plays so well! The octopus plays the drums. Biscuit sings, “Arooo!” The fish and the bird both say “Hi!” It is the best show ever.',
   'Everybody claps. The crab is so proud that he forgets to whisper. “WELL DONE, GORDON!” he shouts. Rumble, rumble, CRASH! Down come the rocks. “Pardon me,” whispers the crab.',
+  'It is very quiet. Then the jellyfish giggles. The giggle tickles Gordon’s tummy. Burp! It is a teeny tiny one. Ha, ha, ha! Everybody laughs and laughs. The crab laughs too!',
+  '“Let’s have a party!” whispers the crab. There is cake and lemonade. PARP! Out of the tuba pops the pizza! You can have some too, {name}. “Yes, please,” says Gordon. GULP! “Pardon me,” he says. “I ate the plate.”',
 ];
 
 /** Ages 2-3 challenging, 4-5 harder and 6-7 simple. */
@@ -70,6 +74,8 @@ const step3: PageTexts = [
   'Then it was very quiet. “Pardon me,” said Gordon. He picked up a flute, but he was afraid to put it near his mouth. Then he saw a sock stuck on the end. Now the flute was too fat to swallow! “It tastes like feet,” said Gordon.',
   'So Gordon played, and he played so well! The octopus drummed with eight bare feet. Biscuit howled the high notes. The fish said “Hi!” to the bird, and the bird said “Hi!” right back. It was the best concert in the sea.',
   'Everybody clapped for a long time. The crab was so proud that he forgot to whisper. “WELL DONE, GORDON!” he shouted. Far away, something went rumble, rumble, CRASH! Everyone looked at the crab. “Pardon me,” he whispered.',
+  'Nobody made a sound. Then the jellyfish giggled. The giggle wobbled down into Gordon’s tummy, and out came the hiccup he had been waiting for all day. HIC! “Oh, there it is,” said Gordon. And everybody laughed and laughed. The crab laughed too, very quietly.',
+  'Then they had a party, right there on the stage. There was cake. There was a lot of lemonade. The tuba gave one last PARP, and out popped the pizza! There was some for everybody, and some for you too, {name}. “Yes, please,” said Gordon. GULP! “Pardon me,” he said. “I’ve eaten the plate.”',
 ];
 
 /** Ages 4-5 challenging, 6-7 harder and 8-9 simple. */
@@ -94,6 +100,8 @@ const step4: PageTexts = [
   'Then it was so quiet that you could hear a sock land. “Pardon me,” said Gordon, in a very small voice. He picked up a flute, but he was afraid to put it near his mouth. Then he saw that the stripy sock had landed on the end of it. Now the flute was much too fat to swallow! “It tastes of foot,” said Gordon. “Good,” said the octopus.',
   'So Gordon played, and he played beautifully. The octopus drummed with eight bare feet. Biscuit howled the high notes. The fish said “Hi!” to the bird, and the bird, who had been practicing, said “Hi!” right back, exactly on the beat. The hat kept perfectly still, because that is what hats do.',
   'Everybody cheered for a long, long time. The crab was so proud that he forgot. “WELL DONE, GORDON!” he shouted. Far away, something went rumble, rumble, CRASH. It was a cliff. Everyone looked at the crab. The crab went very red. “Pardon me,” he whispered.',
+  'Nobody made a sound. Then the hat giggled, which hats are not supposed to do. The giggle wobbled down into Gordon’s tummy, and out came the hiccup he had been waiting for all day. HIC! “Oh, there it is,” said Gordon. And everybody laughed until the bubbles shook. Even the crab laughed, as quietly as he could.',
+  'Then they had a party, right there on the stage. There was cake. There was a whole sea of lemonade. The tuba gave one last PARP, and out popped Biscuit’s pizza! There was a slice for everybody, and one for you too, {name}. “Yes, please,” said Gordon, and he was very careful. GULP. Everyone looked at Gordon. “Pardon me,” he said. “I’ve eaten the plate.”',
 ];
 
 /** Ages 6-7 challenging and 8-9 harder. */
@@ -118,6 +126,8 @@ const step5: PageTexts = [
   'Then it was so quiet that you could hear a sock land. “Pardon me,” said Gordon, in a very small voice. He picked up a flute, but he was afraid to put it near his mouth. Then he saw that the stripy sock had landed on the end. Now the flute was much too fat to swallow! “It tastes of foot,” said Gordon. “Good,” said the octopus.',
   'So Gordon played, and he played beautifully. The octopus drummed with eight bare feet. Biscuit howled the high notes, and some extra ones. The fish said “Hi!” to the bird, and the bird, who had been practicing, said “Hi!” right back, exactly on the beat. The hat kept perfectly still, because that is what hats do.',
   'Everybody cheered for a long, long time. The crab was the proudest of all. He was so proud that he forgot. “WELL DONE, GORDON!” he shouted. Far away, something went rumble, rumble, CRASH. It was a cliff. Everyone looked at the crab. The crab, who was red already, went redder. “Pardon me,” he whispered.',
+  'Nobody made a sound. Then the hat giggled, which hats are not supposed to do. The giggle wobbled down through Gordon’s head and into his tummy, and out came the hiccup he had been waiting for all day. HIC! “Oh, there it is,” said Gordon. “It’s a bit late.” And everybody laughed until the bubbles shook. Even the crab laughed, as quietly as he could, holding on to his stool.',
+  'Then they had a party, right there on the stage. There was cake. There was a whole sea of lemonade, so nobody needed a cup. The tuba gave one last PARP, and out popped Biscuit’s pizza, still warm! There was a slice for everybody, and one for you too, {name}. “After you,” said Gordon to his slice, and then he was very, very careful. GULP. Everyone looked at Gordon. “Pardon me,” he said. “I’ve eaten the plate.”',
 ];
 
 /** Ages 8-9 at the richest level. */
@@ -142,6 +152,8 @@ const step6: PageTexts = [
   'Then it was so quiet that you could hear a sock land. “Pardon me,” said Gordon, in a very small voice. He picked up a flute, but he was afraid to put it near his mouth. Then he saw that the stripy sock had landed on the end of it. Now the flute was fat and woolly. He tried it. It was much too fat to swallow! “It tastes of foot,” said Gordon. “Good,” said the octopus.',
   'So Gordon played, and he played beautifully. All those nights with the spoon had been worth it. The octopus drummed with eight bare feet. Biscuit howled the high notes, and some extra ones. The fish said “Hi!” to the bird, and the bird, who had been practicing, said “Hi!” right back, exactly on the beat. The hat kept perfectly still, because that is what hats do.',
   'Everybody cheered for a long, long time. The crab was the proudest of all. He was so proud that he forgot about the cliff, and the meeting, and the letter. “WELL DONE, GORDON!” he shouted. Far away, something went rumble, rumble, CRASH. Everyone looked at the crab. The crab, who was red already, went redder. “Pardon me,” he whispered.',
+  'Nobody made a sound. Then the hat giggled, which hats are not supposed to do. The giggle wobbled down through Gordon’s head, and along his neck, and into his tummy, and out came the very musical hiccup he had been waiting for all day. HIC! “Oh, there it is,” said Gordon. “It’s a bit late.” And everybody laughed until the bubbles shook. Even the crab laughed, as quietly as he could, holding on to his stool in case of cliffs.',
+  'Then they had a party, right there on the stage. There was cake. There was a whole sea of lemonade, so nobody needed a cup. The tuba gave one last PARP, and out popped Biscuit’s pizza, still warm, and only a little bit musical. There was a slice for everybody, and one for you too, {name}. “After you,” said Gordon to his slice, because manners are manners, and then he was very, very careful. GULP. Everyone looked at Gordon. “Pardon me,” he said. “I’ve eaten the plate.”',
 ];
 
 export default {
@@ -159,7 +171,7 @@ export default {
   scenes: [
     'Gordon, a plump plush shark in a red bow tie, bowing to a tall piece of seaweed to let it go first.',
     'Gordon with his head tipped back and his mouth wide open, one flute halfway in.',
-    'Gordon with both fins over his mouth, embarrassed; the small crab conductor looking up at him.',
+    'Gordon on a chair, embarrassed, fins folded on his tummy; the small crab conductor looking up at him.',
     'Gordon alone in the front row of an empty theater, patting his round tummy and waiting.',
     'Biscuit, a curly puppy in a fishbowl helmet, pushing a pizza into the wide mouth of a big golden tuba.',
     'Gordon’s grandma sniffing the air, astonished, as pizza-smelling bubbles puff out of the tuba.',
@@ -177,6 +189,8 @@ export default {
     'Gordon looking closely at a flute with a stripy sock on its end; the octopus watching, pleased.',
     'The concert: Gordon playing the sock flute, the octopus drumming, the crab conducting, everyone joyful.',
     'The crab, claws over his mouth, very embarrassed; far behind him a cliff has crumbled into a heap.',
+    'Everybody laughing on the stage: Gordon with a small hiccup bubble, the jellyfish hat giggling, the crab, the octopus, Biscuit and the fish.',
+    'The snack party on the stage: pizza popping out of the tuba, cake, lemonade; Gordon with an empty space where his plate was.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },
