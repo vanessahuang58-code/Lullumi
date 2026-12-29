@@ -111,6 +111,7 @@ import coverDoodleZabbingtonWantsASwap from '@/assets/covers/doodle-zabbington-w
 import coverDorabellaDustykneesAndTheVeryBigSigh from '@/assets/covers/dorabella-dustyknees-and-the-very-big-sigh.webp';
 import coverDorianSortingtonPutsEveryoneInTheRightPile from '@/assets/covers/dorian-sortington-puts-everyone-in-the-right-pile.webp';
 import coverDottieLumpwhistleWouldLikeToDance from '@/assets/covers/dottie-lumpwhistle-would-like-to-dance.webp';
+import coverDreamsBiggestBinky from '@/assets/covers/dreams-biggest-binky.webp';
 import coverDreidelThatSpunTooLong from '@/assets/covers/dreidel-that-spun-too-long.webp';
 import coverDucklingWhoWasAlwaysLast from '@/assets/covers/duckling-who-was-always-last.webp';
 import coverDunmoreHaybottomHasTheJealousHiccups from '@/assets/covers/dunmore-haybottom-has-the-jealous-hiccups.webp';
@@ -276,6 +277,7 @@ import coverLazloLaterbyWillDoItLater from '@/assets/covers/lazlo-laterby-will-d
 import coverLeafWhoDidntWantToFall from '@/assets/covers/leaf-who-didnt-want-to-fall.webp';
 import coverLeanderSandmaneWillNotGetHisPawsWet from '@/assets/covers/leander-sandmane-will-not-get-his-paws-wet.webp';
 import coverLeapwellRunsWithHerEyesShut from '@/assets/covers/leapwell-runs-with-her-eyes-shut.webp';
+import coverLeiDayFlowerChase from '@/assets/covers/lei-day-flower-chase.webp';
 import coverLemuelCrumbsbyIsJustLooking from '@/assets/covers/lemuel-crumbsby-is-just-looking.webp';
 import coverLeonidasSunsoakStaysCool from '@/assets/covers/leonidas-sunsoak-stays-cool.webp';
 import coverLifeguardSeals from '@/assets/covers/lifeguard-seals.webp';
@@ -689,6 +691,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'dorian-sortington-puts-everyone-in-the-right-pile':
     coverDorianSortingtonPutsEveryoneInTheRightPile,
   'dottie-lumpwhistle-would-like-to-dance': coverDottieLumpwhistleWouldLikeToDance,
+  'dreams-biggest-binky': coverDreamsBiggestBinky,
   'dreidel-that-spun-too-long': coverDreidelThatSpunTooLong,
   'duckling-who-was-always-last': coverDucklingWhoWasAlwaysLast,
   'dunmore-haybottom-has-the-jealous-hiccups': coverDunmoreHaybottomHasTheJealousHiccups,
@@ -862,6 +865,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'leaf-who-didnt-want-to-fall': coverLeafWhoDidntWantToFall,
   'leander-sandmane-will-not-get-his-paws-wet': coverLeanderSandmaneWillNotGetHisPawsWet,
   'leapwell-runs-with-her-eyes-shut': coverLeapwellRunsWithHerEyesShut,
+  'lei-day-flower-chase': coverLeiDayFlowerChase,
   'lemuel-crumbsby-is-just-looking': coverLemuelCrumbsbyIsJustLooking,
   'leonidas-sunsoak-stays-cool': coverLeonidasSunsoakStaysCool,
   'lifeguard-seals': coverLifeguardSeals,
