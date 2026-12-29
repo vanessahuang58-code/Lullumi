@@ -1,14 +1,14 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useSuspense } from '@data-client/react';
+import { useController, useSuspense } from '@data-client/react';
 import { Link } from 'expo-router';
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { SignUpButton } from '@/account/SignUpButton';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
-import { GoalShelf } from '@/goals/GoalShelf';
+import { checkGoals } from '@/goals/goals';
 import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
@@ -39,6 +39,9 @@ const shelfPeek = 12;
  */
 export function Home() {
   const wide = useWide();
+  const ctrl = useController();
+  // Gives what the child's goals reached since the last look, so its present shows on this page.
+  useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
   return (
     <BandPage>
       <Band ground="sky" vines underBar>
@@ -72,7 +75,6 @@ export function Home() {
         <View style={styles.stories}>
           <TimeOfDay />
           <PrizeShelf />
-          <GoalShelf />
           <HomeStarter />
         </View>
       </Band>
