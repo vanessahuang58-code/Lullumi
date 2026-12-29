@@ -37,7 +37,7 @@ const look = {
   tiny: { kind: 'dino', color: '#7fb08a' },
   grandpa: { kind: 'wolf', color: '#a0a6b8' },
 };
-const friend = (who, x, y, s, o = {}) => S(look[who].kind, x, y, s, { ...look[who], ...o });
+export const friend = (who, x, y, s, o = {}) => S(look[who].kind, x, y, s, { ...look[who], ...o });
 
 export const friendsSpecs = {
   'how-lumis-tail-learned-to-glow': {

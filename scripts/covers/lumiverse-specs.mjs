@@ -1,16 +1,13 @@
 // Covers for the Lumiverse stories: the friend big in the middle, the child beside
 // them, and the odd thing the story is about. Same spec shape as specs.mjs.
 
+import { friend } from './friends-specs.mjs';
 import { S, kid } from './shorthands.mjs';
 
-const wolf = { color: '#9ea3b0', belly: '#eef0f4', extras: ['headstar'] };
-const cat = { color: '#9aa3c9', belly: '#e6e9f6' };
+const wolf = { color: '#9ea3b0', belly: '#eef0f4' };
 const eagle = { color: '#6b4a2e', belly: '#f2efe6', hat: 'wizard' };
-const mouse = { color: '#d8b98a', belly: '#fff1dc' };
-const koala = { color: '#a7a9ad', belly: '#e8e8ec' };
-const panda = { color: '#f4f1ea', belly: '#ffffff', mask: '#2a2a33' };
 const axolotl = { color: '#f5a8c4', belly: '#ffe0ec', extras: [] };
-const night = { pajamas: true };
+const pajamas = { pajamas: true };
 
 export const lumiverseSpecs = {
   'moon-is-closed-on-tuesdays': {
@@ -18,10 +15,10 @@ export const lumiverseSpecs = {
     ground: 'clouds',
     backdrop: [S('ladder', 440, 400, 0.9, { r: 8 })],
     subjects: [
-      S('mouse', 290, 490, 0.95, { ...mouse, mouth: 'o' }),
+      friend('cheddar', 290, 490, 0.95, { mouth: 'o' }),
       S('bigMoon', 440, 180, 0.6, { float: true }),
       S('cheese', 480, 630, 0.42),
-      kid(110, 615, 0.5, { ...night, pose: 'up' }),
+      kid(110, 615, 0.5, { ...pajamas, pose: 'up' }),
     ],
     props: ['stars'],
   },
@@ -43,7 +40,7 @@ export const lumiverseSpecs = {
       S('bear', 300, 480, 1.05, { hat: 'nightcap', sleepy: true, mouth: 'smile' }),
       S('pancakes', 460, 250, 0.45, { float: true, r: 12 }),
       S('fish', 140, 270, 0.4, { float: true }),
-      kid(110, 620, 0.48, { ...night, pose: 'up' }),
+      kid(110, 620, 0.48, { ...pajamas, pose: 'up' }),
     ],
     props: ['zzz', 'sparkles'],
   },
@@ -62,7 +59,7 @@ export const lumiverseSpecs = {
     sky: 'deepnight',
     ground: 'city',
     subjects: [
-      S('cat', 300, 470, 1.0, { ...cat, mouth: 'smile' }),
+      friend('nova', 300, 470, 1.0, { mouth: 'smile' }),
       S('bigMoon', 450, 180, 0.55, { float: true }),
       S('magnifier', 450, 540, 0.42, { r: 14 }),
       S('frog', 500, 655, 0.32),
@@ -96,7 +93,7 @@ export const lumiverseSpecs = {
     sky: 'day',
     ground: 'hills',
     subjects: [
-      S('bear', 300, 480, 1.0, { ...koala, mouth: 'o' }),
+      friend('gumdrop', 300, 480, 1.0, { mouth: 'o' }),
       S('suitcase', 470, 600, 0.42),
       S('quilt', 450, 270, 0.45, { float: true, r: 14 }),
       kid(110, 620, 0.48),
@@ -153,7 +150,7 @@ export const lumiverseSpecs = {
     ground: 'beach',
     backdrop: [S('volcano', 380, 360, 1.05)],
     subjects: [
-      S('bear', 260, 560, 0.7, { ...panda, mouth: 'smile' }),
+      friend('mochi', 260, 560, 0.7, { mouth: 'smile' }),
       S('teapot', 430, 640, 0.36),
       kid(105, 620, 0.48),
     ],
@@ -198,7 +195,7 @@ export const lumiverseSpecs = {
     subjects: [
       S('ghost', 330, 420, 1.1, { color: '#5a5a9a', float: true }),
       S('firefly', 170, 400, 0.45, { float: true, mouth: 'o' }),
-      kid(110, 620, 0.48, night),
+      kid(110, 620, 0.48, pajamas),
     ],
     props: ['fireflies', 'stars'],
   },
@@ -229,7 +226,7 @@ export const lumiverseSpecs = {
     subjects: [
       S('dino', 290, 450, 1.1, { color: '#7fb08a', mouth: 'smile' }),
       S('bigMoon', 460, 590, 0.32),
-      kid(110, 625, 0.46, { ...night, pose: 'up' }),
+      kid(110, 625, 0.46, { ...pajamas, pose: 'up' }),
     ],
     props: ['stars', 'leaves'],
   },
@@ -304,7 +301,7 @@ export const lumiverseSpecs = {
     subjects: [
       S('fox', 290, 490, 0.95, { mouth: 'open' }),
       S('bed', 470, 600, 0.5),
-      kid(110, 620, 0.48, { ...night, pose: 'up' }),
+      kid(110, 620, 0.48, { ...pajamas, pose: 'up' }),
     ],
     props: ['sparkles'],
   },
@@ -325,7 +322,7 @@ export const lumiverseSpecs = {
     subjects: [
       S('boat', 300, 560, 1.0),
       S('wolf', 330, 390, 0.62, { ...wolf, mouth: 'yawn', float: true }),
-      kid(200, 430, 0.42, { ...night, mouth: 'o', float: true }),
+      kid(200, 430, 0.42, { ...pajamas, mouth: 'o', float: true }),
     ],
     props: ['stars', 'zzz'],
   },
