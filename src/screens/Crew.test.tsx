@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import { findFriend } from '@/crew/friends';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Crew } from './Crew';
@@ -92,8 +93,11 @@ describe('Friend', () => {
   });
 
   it('leaves the book shelf out while a friend has no painted book', () => {
+    // Every friend has one today, so Sparky's are taken away.
+    const books = jest.replaceProperty(findFriend('fizz')!, 'books', []);
     show(<Friend />, { id: 'fizz' });
     expect(screen.queryByText(/Sparky’s (story|stories|own book)/)).toBeNull();
+    books.restore();
   });
 
   it('offers the whole crew when nobody has that name', () => {
