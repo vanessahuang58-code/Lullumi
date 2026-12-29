@@ -99,7 +99,7 @@ const step6: PageTexts = [
 export default {
   id: 'backyard-camping-on-mars',
   title: 'Backyard Camping on Mars',
-  mood: 'daytime',
+  mood: 'bedtime',
   genre: 'adventure',
   voice: 'family-talk',
   touches: ['pretend-turns-real'],

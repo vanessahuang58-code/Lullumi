@@ -13,7 +13,6 @@ export const onBothShelves: ReadonlySet<string> = new Set([
   'avocado-who-lost-her-pit',
   'axolotl-who-kept-smiling',
   'baby-brothers-very-loud-day',
-  'backyard-camping-on-mars',
   'banana-scared-of-spots',
   'bao-afraid-of-the-steam',
   'bartleby-blubbington-would-rather-get-soggy',

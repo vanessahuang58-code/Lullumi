@@ -3938,7 +3938,7 @@ export const library: readonly LibraryEntry[] = [
   {
     id: 'backyard-camping-on-mars',
     title: 'Backyard Camping on Mars',
-    mood: 'daytime',
+    mood: 'bedtime',
     genre: 'adventure',
     blurb:
       '5, 4, 3, 2, 1… blast off! {name}’s family camps in the back garden, which is Mars tonight. Dad has packed fourteen torches “just in case.” When a real thunderstorm rolls in, the mission is far from over.',
