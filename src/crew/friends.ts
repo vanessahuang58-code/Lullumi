@@ -84,6 +84,7 @@ export const crew: readonly CrewFriend[] = [
       'how-lumis-tail-learned-to-glow',
       'lumi-can-do-it-all-by-myself',
       'the-day-lumi-met-luna',
+      'the-day-lumi-was-brave-ish',
     ],
   },
   {
@@ -141,7 +142,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Doesn’t like surprise hugs or being picked up. She needs her space.',
     gift: 'Teaches everyone to “ask first”, and when she chooses to cuddle, it means the world.',
     fact: '“My whiskers are about as wide as I am. If my whiskers fit, I fit!”',
-    books: ['please-do-not-hug-nova', 'nova-of-the-rooftops'],
+    books: ['please-do-not-hug-nova', 'nova-of-the-rooftops', 'nova-does-not-fall'],
   },
   {
     id: 'moonmoths',
@@ -223,7 +224,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Likes being in charge, and can be bossy about taking turns leading.',
     gift: 'Learns that great leaders listen. His far-away eyes plus friends’ close-up eyes make the whole picture. He writes it on page one of his book.',
     fact: '“Eagles can see four times farther than people. I can spot a ladybug from the top of a tree, and read a book from across the meadow!”',
-    books: ['merlin-is-in-charge'],
+    books: ['merlin-is-in-charge', 'merlin-is-not-lost'],
   },
   {
     id: 'stretch',
@@ -238,7 +239,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Hates being stared at for being so tall, so he scrunches down and hides behind trees (it does not work).',
     gift: 'Learns his height helps everyone, and that friends look at him because they like him.',
     fact: '“My tongue is so long I can clean my own ears with it. Please do not try this at home.”',
-    books: [],
+    books: ['stretch-is-not-a-tree'],
   },
   {
     id: 'rascal',
@@ -254,7 +255,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Gets frustrated and wants to give up when his gadgets break.',
     gift: 'Learns that every broken gadget teaches him something, so he tries again (and again).',
     fact: '“My paws are super sensitive. I can feel what something is just by touching it, even in the dark!”',
-    books: [],
+    books: ['rascal-never-loses'],
   },
   {
     id: 'rory',
@@ -473,7 +474,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Hiccups sparks when he’s nervous. Accidents he can’t control, and he’s embarrassed.',
     gift: 'Learns accidents happen to everyone, and friends just help clean up.',
     fact: '“In the land where Dream’s family comes from, dragons bring rain and good luck. That’s why there’s a dragon dance at New Year!”',
-    books: [],
+    books: ['sparkys-great-big-tale'],
   },
   {
     id: 'opal',

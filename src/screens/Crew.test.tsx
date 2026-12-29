@@ -19,10 +19,14 @@ jest.mock('expo-asset', () => ({
   Asset: { fromModule: () => ({ uri: 'sound.mp3' }) },
 }));
 
-// The friends' own books, whether or not they are illustrated and on the shelf yet.
+// The friends' own books, whether or not they are illustrated and on the shelf yet. Only
+// Stretch's stands for one still without pictures.
 jest.mock('@/stories/catalog', () => {
   const actual = jest.requireActual<typeof import('@/stories/catalog')>('@/stories/catalog');
-  return { ...actual, stories: actual.allStories };
+  return {
+    ...actual,
+    stories: actual.allStories.filter((story) => story.id !== 'stretch-is-not-a-tree'),
+  };
 });
 
 const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
@@ -88,7 +92,7 @@ describe('Friend', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Animal sounds' }));
   });
 
-  it('says when a friend has no book yet', () => {
+  it('says when a friend’s book has no pictures yet', () => {
     show(<Friend />, { id: 'stretch' });
     expect(screen.getByText(/Stretch’s own book is coming soon/)).toBeTruthy();
   });
