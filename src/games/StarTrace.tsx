@@ -172,7 +172,15 @@ function Constellation({
 const lineWidth = 8;
 
 const styles = StyleSheet.create({
-  box: { width: '100%', maxWidth: maxBox, aspectRatio: 1, cursor: 'pointer', userSelect: 'none' },
+  box: {
+    width: '100%',
+    maxWidth: maxBox,
+    aspectRatio: 1,
+    cursor: 'pointer',
+    userSelect: 'none',
+    // Or a finger that traces down also scrolls the page, and the stars slide away from it.
+    touchAction: 'none',
+  },
   line: {
     position: 'absolute',
     height: lineWidth,
