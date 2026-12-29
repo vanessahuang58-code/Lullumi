@@ -33,6 +33,15 @@ export function bookSteps(story: StarterStory): readonly Step[] {
   return steps;
 }
 
+/**
+ * The step a saved place reopens at, or 0 for the cover. Places are saved at the rest moment, so a
+ * book without one, as when read by day, starts over. So does a book whose saved place is gone
+ * because it changed shape.
+ */
+export function resumeStep(steps: readonly Step[], saved: number): number {
+  return steps.some((step) => step.kind === 'rest') && saved < steps.length - 1 ? saved : 0;
+}
+
 /** How far into a book a child has got: answers so far, and past the rest moment or not. */
 export interface Progress {
   /** The answer picked at each choice moment, by its index; -1 or missing for not yet. */
