@@ -58,13 +58,9 @@ export function ChildPreferences() {
       <Group title="Reading">
         <SwitchRow
           label="Autopilot"
-          help={
-            language === 'en'
-              ? `After each book ${child} says too easy, just right or too hard. The words adjust.`
-              : 'Works with books in English for now.'
-          }
+          // Books not translated yet stay in English, so it still counts in another language.
+          help={`After each ${language === 'en' ? 'book' : 'book in English'} ${child} says too easy, just right or too hard. The words adjust.`}
           checked={settings.autopilot}
-          disabled={language !== 'en'}
           onChange={(autopilot) => save({ autopilot })}
         />
         {settings.autopilot ? null : (
