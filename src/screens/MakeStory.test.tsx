@@ -26,7 +26,7 @@ let mockParams: { type?: string } = {};
 jest.mock('@/reading/speech', () => ({
   say: () => {},
   hush: () => {},
-  privateVoice: async () => undefined,
+  hasDeviceVoice: async () => false,
 }));
 
 let mockMightHear = true;

@@ -8,7 +8,13 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Arcade } from './Arcade';
 
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => {}),
+  getAvailableVoicesAsync: jest.fn(async () => [
+    { identifier: 'here', name: 'Here', language: 'en-US', localService: true },
+  ]),
+}));
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),

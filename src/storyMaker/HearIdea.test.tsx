@@ -10,7 +10,7 @@ jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(async () => {}),
   isSpeakingAsync: jest.fn(async () => false),
-  getAvailableVoicesAsync: jest.fn(),
+  getAvailableVoicesAsync: jest.fn(async () => []),
 }));
 
 const { speak, getAvailableVoicesAsync } = jest.requireMock<{

@@ -9,6 +9,9 @@ jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(async () => {}),
   isSpeakingAsync: jest.fn(async () => false),
+  getAvailableVoicesAsync: jest.fn(async () => [
+    { identifier: 'here', name: 'Here', language: 'en-US', localService: true },
+  ]),
 }));
 
 /** Stands in for the browser's sound tools: a recording is the list of its clips. */

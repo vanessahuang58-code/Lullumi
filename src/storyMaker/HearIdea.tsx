@@ -1,7 +1,7 @@
 import { Button, Inline } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 
-import { privateVoice, say } from '@/reading/speech';
+import { hasDeviceVoice, say } from '@/reading/speech';
 import { removeBlocked } from '@/safety/blockedWords';
 import { InfoTip } from '@/ui/InfoTip';
 import { spoken } from '@/ui/ReadToMe';
@@ -23,15 +23,15 @@ export function HearIdea({
   /** Rests, such as while a microphone listens and would hear it. */
   readonly disabled?: boolean;
 }) {
-  // Found before the tap, since some browsers only speak right after one. `null`: there is none.
-  const [voice, setVoice] = useState<string | null>();
+  // Asked before the tap, since some browsers only speak right after one. `undefined`: not known yet.
+  const [hasVoice, setHasVoice] = useState<boolean>();
   useEffect(() => {
     let here = true;
     // Some browsers never answer when they have no voices; a late answer still counts.
-    const silent = setTimeout(() => setVoice(null), silentMs);
-    void privateVoice().then((found) => {
+    const silent = setTimeout(() => setHasVoice(false), silentMs);
+    void hasDeviceVoice().then((found) => {
       clearTimeout(silent);
-      if (here) setVoice(found ?? null);
+      if (here) setHasVoice(found);
     });
     return () => {
       here = false;
@@ -49,14 +49,14 @@ export function HearIdea({
         variant="soft"
         tone="accent"
         size="md"
-        disabled={disabled || !words || !voice}
+        disabled={disabled || !words || !hasVoice}
         onPress={() => {
-          if (voice) stop.current = say(words, { voice });
+          stop.current = say(words, { deviceOnly: true });
         }}
       >
         🔊 Read my idea to me
       </Button>
-      {voice === null ? (
+      {hasVoice === false ? (
         <InfoTip label="About: Read my idea to me">
           This device has no voice of its own that can read your idea. Lumi never sends your words
           away to be read.
