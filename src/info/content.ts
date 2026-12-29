@@ -137,34 +137,37 @@ export const exampleBooks: readonly string[] = [
   'collected-clouds',
 ];
 
-/** Each half of our world's shelf, in order: painted books that look different from their neighbors. */
+/**
+ * Each half of our world's shelf, in order: painted books, short ones among long
+ * ones, that look different from their neighbors.
+ */
 export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
   bedtime: [
     'forest-that-forgot-to-glow',
+    'beauty-and-the-moon-beast',
     'night-the-stars-fell-down',
-    'moon-who-lost-her-slippers',
-    'cloud-that-followed-lumi',
-    'mermaid-who-lost-her-voice',
-    'ten-moons-sleeping',
-    'rapunzel-and-the-comet-tower',
     'hazel-hears-a-tiny-something',
-    'moon-garden-tea-party',
-    'does-a-penguin-wear-pajamas',
-    'somebody-took-the-moons-spoon',
-    'slowest-boat-in-the-world',
+    'mermaid-who-lost-her-voice',
+    'rapunzel-and-the-comet-tower',
+    'moon-who-lost-her-slippers',
+    'tiny-planet-couldnt-sleep',
+    'ten-moons-sleeping',
+    'star-queen-and-the-frozen-garden',
+    'cloud-that-followed-lumi',
+    'dream-boat-on-the-milky-way',
   ],
   daytime: [
     'haunted-house-pumpkin-street',
-    'dinosaur-who-ate-the-homework',
-    'collected-clouds',
     'secret-tunnel-under-the-garden',
-    'jack-and-the-starstalk',
+    'dinosaur-who-ate-the-homework',
     'rocket-that-forgot-how-to-land',
-    'kite-that-pulled-us-across-the-sea',
-    'quiet-fox-knows-where-the-acorn-is',
+    'collected-clouds',
+    'jack-and-the-starstalk',
     'who-else-fits-in-the-teacup-boat',
-    'hats-on-a-hippo',
     'camel-and-the-moving-oasis',
+    'quiet-fox-knows-where-the-acorn-is',
+    'kite-that-pulled-us-across-the-sea',
+    'great-galaxy-bubble',
     'secret-garden-kingdom',
   ],
 };
