@@ -79,6 +79,14 @@ Most of our books have a dark line around everything. For those, `toon.py` does 
 - A painted child who wears glasses loses them before anything else (`unspectacled` in `quilt.py`). Inside the face, blur the skin over the frames; give LaMa only what is outside it, with the whole face masked, or it draws the frames again from their ends.
 - `WORN` keeps the clothes out of the cleared background, `SEEN` and `FEATHER` blend new skin softly into the old, and `FRAMES` sets how thick the glasses are.
 
+## When one page is painted again
+
+- `python -m repage clouds 6` writes the pieces of only the named pages, darkens only those, and updates the book's list. Then run `node scripts/painted-pages.mjs`, and see `scripts/moving/README.md` if that page has moving details.
+- First delete that page's filled backgrounds (`bg*`, `legs*` and `room*` files) and any mirrored copy from the work folder. They are kept by page, not by painting, so the old picture would show through.
+- If the child stands in the same place, the traces still fit. Look again at the mouth, brows and hands: `NOTSKIN` for an open mouth leaves a patch around a closed one.
+- `BRIGHT` finds skin lit almost white, such as a chin over a glowing egg. `FULL` traces all of the child on a page where the sky is too like the clothes.
+- In `dino.py`, `WORRY` puts raised brows and a drop of sweat back, `LOOSE` finds thin curls and `HAZE` smooths a smudge in the filled background.
+
 ## What went wrong before
 
 - Hair is drawn once, so a style that fits one head can hang loose on a head that is turned more. Big curls must end where the far cheek is widest. `rows.py` shows styles on every page of a book, large enough to see this: look at all of them after any change to the hair.
