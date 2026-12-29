@@ -157,7 +157,14 @@ export function RepeatAfterMe({
               microphone isn’t muted, and that the browser uses the right one.
             </Text>
           ) : null}
-          <EarsNote hearing={ears.hearing} onRetry={() => void ears.wake()} />
+          <EarsNote
+            hearing={ears.hearing}
+            onRetry={() => {
+              void ears.wake();
+              // A turn opens the microphone only as it starts, so the bit starts over.
+              listenTo(phase.bit);
+            }}
+          />
         </Stack>
       );
     case 'check':

@@ -206,6 +206,9 @@ export const icyLine = {
 /** The same line, resting: for a card that lights up only when it is pointed at. */
 export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
 
+/** How something to pick lights up when it is pointed at: a soft violet that also shows on pale panels. */
+export const pickLight = '#c9b6ff';
+
 /** Body text: Nunito, rounded and easy for early readers. */
 export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**

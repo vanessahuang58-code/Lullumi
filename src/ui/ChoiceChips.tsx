@@ -1,10 +1,9 @@
 import { a11yState, Button, Inline } from '@reactive/silk-native';
 import { StyleSheet, Text as Words } from 'react-native';
 
-import { brand } from '@/theme/palette';
+import { brand, pickLight } from '@/theme/palette';
 
 import { Livens } from './Livens';
-import { pickLight } from './PickButton';
 import { tapSize } from './tapSize';
 
 /** A row of chips where one is picked, like radio buttons; `label` names the group. */

@@ -2,10 +2,9 @@ import { Button } from '@reactive/silk-native';
 import type { ComponentProps } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
-import { Livens } from './Livens';
+import { pickLight } from '@/theme/palette';
 
-/** How something to pick lights up when it is pointed at: a soft violet that also shows on pale panels. */
-export const pickLight = '#c9b6ff';
+import { Livens } from './Livens';
 
 /** A big button that is one of a few to pick from: calm, until it is pointed at. */
 export function PickButton({

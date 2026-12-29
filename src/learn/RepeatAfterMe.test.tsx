@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { bitsToSay } from '@/reading/echo';
 import type { Deafness, Hearing, ListenHandlers } from '@/reading/listen';
@@ -27,6 +27,7 @@ const text = 'Tansy runs down the lane. Peek!';
 const bits = bitsToSay(text, new Set());
 const onSaid = jest.fn();
 const wake = jest.fn(async () => {});
+let setEars: (hearing: Hearing | Deafness) => void;
 
 function Page({
   first,
@@ -39,6 +40,9 @@ function Page({
 }) {
   const [phase, setPhase] = useState(first);
   const [hearing, setHearing] = useState<Hearing | Deafness | undefined>(ears);
+  useEffect(() => {
+    setEars = setHearing;
+  }, []);
   const glow = glowingBit(phase, bits);
   return (
     <>
@@ -220,8 +224,12 @@ describe('RepeatAfterMe', () => {
     await finishWords();
     await act(async () => ears().onEnd('blocked'));
     expect(screen.getByText(/The microphone is off/)).toBeTruthy();
+    wake.mockImplementationOnce(async () => setEars('ready'));
     await press(/Try again/);
-    expect(wake).toHaveBeenCalledTimes(1);
+    expect(glowing()).toBe('0-5 listen');
+    await finishWords();
+    expect(mockListen).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(/The microphone is off/)).toBeNull();
   });
 
   it('asks a grown-up to allow a microphone that is slow to open', async () => {

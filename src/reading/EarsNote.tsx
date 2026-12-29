@@ -34,7 +34,7 @@ export function EarsNote({
   readonly hearing: Hearing | Deafness | undefined;
   /** What to do when it can't hear, in the middle of a sentence. */
   readonly without?: string;
-  /** Asks for the microphone or the listener again. Runs straight from a tap. */
+  /** Checks the listener again, so the next turn asks for the microphone. Runs straight from a tap. */
   readonly onRetry: () => void;
 }) {
   if (hearing === undefined) return null;

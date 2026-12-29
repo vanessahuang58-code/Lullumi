@@ -1,9 +1,8 @@
 import { Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-import { icyLineCalm } from '@/theme/palette';
+import { icyLineCalm, pickLight } from '@/theme/palette';
 import { Livens } from '@/ui/Livens';
-import { pickLight } from '@/ui/PickButton';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { LearnLevel } from './levels';
