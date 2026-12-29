@@ -15,6 +15,12 @@ describe("our world's books", () => {
     expect(books.length).toBeGreaterThanOrEqual(10);
     expect(books.length).toBeLessThanOrEqual(12);
   });
+
+  it.each(moodList)('have both short and long %s books', (mood) => {
+    const lengths = worldBooks[mood].map((id) => byId.get(id)?.pages ?? 0);
+    expect(Math.min(...lengths)).toBeLessThanOrEqual(10);
+    expect(lengths.filter((pages) => pages >= 15).length).toBeGreaterThanOrEqual(4);
+  });
 });
 
 describe('books that star the visitor', () => {

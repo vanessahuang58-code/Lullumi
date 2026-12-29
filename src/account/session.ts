@@ -32,6 +32,8 @@ export class Account extends Entity {
   readonly consented: boolean = false;
   /** False for a parent who only ever signs in with Google, so has no password to change. */
   readonly hasPassword: boolean = false;
+  /** Which version of the promise that OK was for; empty without one. */
+  readonly consentVersion: string = '';
   /** When the account was made (ISO time); empty when signed out. */
   readonly createdAt: string = '';
 
@@ -44,6 +46,7 @@ const signedOut = {
   email: '',
   consented: false,
   hasPassword: false,
+  consentVersion: '',
   createdAt: '',
 } as const;
 
@@ -55,6 +58,7 @@ function fromUser(user: User | null | undefined) {
         email: user.email ?? '',
         consented: typeof user.user_metadata?.consentedAt === 'string',
         hasPassword: user.app_metadata?.providers?.includes('email') ?? true,
+        consentVersion: String(user.user_metadata?.consentVersion ?? ''),
         createdAt: user.created_at,
       }
     : signedOut;

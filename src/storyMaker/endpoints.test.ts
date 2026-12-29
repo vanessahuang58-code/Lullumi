@@ -32,6 +32,7 @@ function madeWith(title: string, n: number): MadeStory {
     story: { title } as MadeStory['story'],
     kind: 'silly',
     heard: [],
+    friends: [],
     entry: { keys: [`key-${n}`], combo: `combo-${n}` },
     place: 'forest',
   };

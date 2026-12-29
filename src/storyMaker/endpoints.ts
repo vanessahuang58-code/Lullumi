@@ -24,6 +24,7 @@ import {
   type MadeStory as MadeStoryValues,
   type Notebook,
   type NotebookEntry,
+  type StoryFriend,
   type StoryKind,
   type StoryMaker,
   type StoryRequest,
@@ -62,6 +63,8 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The art style of its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
+  /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
+  readonly friends: readonly StoryFriend[] = [];
 
   static override key = 'MadeStory';
 }
@@ -81,7 +84,12 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'> &
+  Partial<Pick<MadeStory, 'friends'>>;
+
+/** Where the device keeps a story's painted pages, and how their child was described. */
+export const picturesName = (id: string) => `made-pictures:${id}`;
+export const starName = (id: string) => `made-pictures-child:${id}`;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -96,7 +104,8 @@ function keepStory(id: string): readonly string[] {
   for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
-    forget(`made-pictures:${old}`);
+    forget(picturesName(old));
+    forget(starName(old));
   }
   save(storyListName, ids.slice(0, keptStories));
   return gone;
@@ -135,7 +144,7 @@ class NoStoryLeftError extends Error {
 async function makeAndKeep(
   make: () => Promise<
     Pick<SavedStory, 'kind' | 'heard' | 'place'> &
-      Partial<Pick<SavedStory, 'pictureStyle'>> &
+      Partial<Pick<SavedStory, 'pictureStyle' | 'friends'>> &
       Pick<MadeStoryValues, 'story'>
   >,
   onKeep?: () => void,
@@ -161,6 +170,7 @@ async function makeAndKeep(
     heard: made.heard,
     place: made.place,
     pictureStyle: made.pictureStyle,
+    friends: made.friends ?? [],
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));
   save(storyName(values.id), values);
