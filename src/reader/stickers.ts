@@ -1,3 +1,12 @@
+import wornBlackBeanie from '@/assets/starring/stickers/worn-black-beanie.webp';
+import wornDino from '@/assets/starring/stickers/worn-dino.webp';
+import wornBackCap from '@/assets/starring/stickers/worn-back-cap.webp';
+import wornExplorer from '@/assets/starring/stickers/worn-explorer.webp';
+import wornCowboy from '@/assets/starring/stickers/worn-cowboy.webp';
+import wornPirate from '@/assets/starring/stickers/worn-pirate.webp';
+import wornRedScarf from '@/assets/starring/stickers/worn-red-scarf.webp';
+import wornSweatband from '@/assets/starring/stickers/worn-sweatband.webp';
+import wornBandana from '@/assets/starring/stickers/worn-bandana.webp';
 import hairBangs from '@/assets/starring/stickers/hair-bangs.webp';
 import hairBig from '@/assets/starring/stickers/hair-big.webp';
 import hairBigHat from '@/assets/starring/stickers/hair-big-hat.webp';
@@ -41,6 +50,10 @@ import hairTwists from '@/assets/starring/stickers/hair-twists.webp';
 import hairTwoBraids from '@/assets/starring/stickers/hair-two-braids.webp';
 import hairUpSpikes from '@/assets/starring/stickers/hair-up-spikes.webp';
 import wornAntlers from '@/assets/starring/stickers/worn-antlers.webp';
+import wornAviators from '@/assets/starring/stickers/worn-aviators.webp';
+import wornBlackShades from '@/assets/starring/stickers/worn-black-shades.webp';
+import wornStud from '@/assets/starring/stickers/worn-stud.webp';
+import wornWrapShades from '@/assets/starring/stickers/worn-wrap-shades.webp';
 import wornBeanie from '@/assets/starring/stickers/worn-beanie.webp';
 import wornBear from '@/assets/starring/stickers/worn-bear.webp';
 import wornBlossoms from '@/assets/starring/stickers/worn-blossoms.webp';
@@ -171,6 +184,15 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Straw hat': wornStraw,
   'Sun hat': wornSun,
   'Midnight hat': wornMidnight,
+  'Black beanie': wornBlackBeanie,
+  'Dinosaur hat': wornDino,
+  'Backwards cap': wornBackCap,
+  'Explorer hat': wornExplorer,
+  'Cowboy hat': wornCowboy,
+  'Pirate hat': wornPirate,
+  'Red head scarf': wornRedScarf,
+  Sweatband: wornSweatband,
+  'Star bandana': wornBandana,
   'Top hat': wornTopHat,
   'Rose headband': wornRoseband,
   'White headband': wornKnot,
@@ -183,8 +205,12 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   Glasses: wornGlasses,
   'Heart sunglasses': wornHeartShades,
   'Round sunglasses': wornShades,
+  'Black sunglasses': wornBlackShades,
+  'Gold aviators': wornAviators,
+  'Wrap sunglasses': wornWrapShades,
   'Star earrings': wornStarEarrings,
   'Hoop earrings': wornHoops,
+  'Stud earring': wornStud,
 };
 
 /** The saved character's hair and worn things, as sticker drawings. */

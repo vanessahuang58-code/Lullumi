@@ -1,3 +1,44 @@
+import girlKnitPink from '@/assets/avatar/pieces/girl-knitPink.webp';
+import girlKnitPinkBehind from '@/assets/avatar/pieces/girl-knitPinkBehind.webp';
+import boyKnitPink from '@/assets/avatar/pieces/boy-knitPink.webp';
+import boyKnitPinkBehind from '@/assets/avatar/pieces/boy-knitPinkBehind.webp';
+import girlKnitGalaxy from '@/assets/avatar/pieces/girl-knitGalaxy.webp';
+import girlKnitGalaxyBehind from '@/assets/avatar/pieces/girl-knitGalaxyBehind.webp';
+import boyKnitGalaxy from '@/assets/avatar/pieces/boy-knitGalaxy.webp';
+import boyKnitGalaxyBehind from '@/assets/avatar/pieces/boy-knitGalaxyBehind.webp';
+import girlKnitScarf from '@/assets/avatar/pieces/girl-knitScarf.webp';
+import girlKnitScarfBehind from '@/assets/avatar/pieces/girl-knitScarfBehind.webp';
+import boyKnitScarf from '@/assets/avatar/pieces/boy-knitScarf.webp';
+import boyKnitScarfBehind from '@/assets/avatar/pieces/boy-knitScarfBehind.webp';
+import girlStarEarrings from '@/assets/avatar/pieces/girl-starEarrings.webp';
+import boyStarEarrings from '@/assets/avatar/pieces/boy-starEarrings.webp';
+import girlHoopEarrings from '@/assets/avatar/pieces/girl-hoopEarrings.webp';
+import boyHoopEarrings from '@/assets/avatar/pieces/boy-hoopEarrings.webp';
+import boyStudEarring from '@/assets/avatar/pieces/boy-studEarring.webp';
+import boyBlackBeanie from '@/assets/avatar/pieces/boy-blackBeanie.webp';
+import boyDino from '@/assets/avatar/pieces/boy-dino.webp';
+import boyBackCap from '@/assets/avatar/pieces/boy-backCap.webp';
+import boyBackCapBehind from '@/assets/avatar/pieces/boy-backCapBehind.webp';
+import boySweatband from '@/assets/avatar/pieces/boy-sweatband.webp';
+import boyBandana from '@/assets/avatar/pieces/boy-bandana.webp';
+import boyExplorer from '@/assets/avatar/pieces/boy-explorer.webp';
+import boyExplorerBehind from '@/assets/avatar/pieces/boy-explorerBehind.webp';
+import boyCowboy from '@/assets/avatar/pieces/boy-cowboy.webp';
+import boyCowboyBehind from '@/assets/avatar/pieces/boy-cowboyBehind.webp';
+import boyPirate from '@/assets/avatar/pieces/boy-pirate.webp';
+import boyRedScarf from '@/assets/avatar/pieces/boy-redScarf.webp';
+import girlBlackBeanie from '@/assets/avatar/pieces/girl-blackBeanie.webp';
+import girlDino from '@/assets/avatar/pieces/girl-dino.webp';
+import girlBackCap from '@/assets/avatar/pieces/girl-backCap.webp';
+import girlBackCapBehind from '@/assets/avatar/pieces/girl-backCapBehind.webp';
+import girlSweatband from '@/assets/avatar/pieces/girl-sweatband.webp';
+import girlBandana from '@/assets/avatar/pieces/girl-bandana.webp';
+import girlExplorer from '@/assets/avatar/pieces/girl-explorer.webp';
+import girlExplorerBehind from '@/assets/avatar/pieces/girl-explorerBehind.webp';
+import girlCowboy from '@/assets/avatar/pieces/girl-cowboy.webp';
+import girlCowboyBehind from '@/assets/avatar/pieces/girl-cowboyBehind.webp';
+import girlPirate from '@/assets/avatar/pieces/girl-pirate.webp';
+import girlRedScarf from '@/assets/avatar/pieces/girl-redScarf.webp';
 import boyAntlers from '@/assets/avatar/pieces/boy-antlers.webp';
 import boyBackpack from '@/assets/avatar/pieces/boy-backpack.webp';
 import boyBackpackBehind from '@/assets/avatar/pieces/boy-backpackBehind.webp';
@@ -40,6 +81,8 @@ import boyTopHat from '@/assets/avatar/pieces/boy-topHat.webp';
 import boyUnicorn from '@/assets/avatar/pieces/boy-unicorn.webp';
 import boyVelvet from '@/assets/avatar/pieces/boy-velvet.webp';
 import boyWreath from '@/assets/avatar/pieces/boy-wreath.webp';
+import boyWizardHat from '@/assets/avatar/pieces/boy-wizardHat.webp';
+import boyWizardHatBehind from '@/assets/avatar/pieces/boy-wizardHatBehind.webp';
 import energy from '@/assets/avatar/pieces/energy.webp';
 import energyStar from '@/assets/avatar/pieces/energyStar.webp';
 import girlAntlers from '@/assets/avatar/pieces/girl-antlers.webp';
@@ -81,6 +124,8 @@ import girlTopHat from '@/assets/avatar/pieces/girl-topHat.webp';
 import girlUnicorn from '@/assets/avatar/pieces/girl-unicorn.webp';
 import girlVelvet from '@/assets/avatar/pieces/girl-velvet.webp';
 import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
+import girlWizardHat from '@/assets/avatar/pieces/girl-wizardHat.webp';
+import girlWizardHatBehind from '@/assets/avatar/pieces/girl-wizardHatBehind.webp';
 import handbag from '@/assets/avatar/pieces/handbag.webp';
 import purse from '@/assets/avatar/pieces/purse.webp';
 
@@ -95,7 +140,7 @@ export interface Piece {
   readonly box: Box;
   /**
    * Outfits and hairstyles it is worn another way with, by name: a hood over it,
-   * or a band stretched over an Afro. Each has its own frame, in this order, after
+   * a necklace inside a collar, or a band stretched over an Afro. Each has its own frame, in this order, after
    * the plain one.
    */
   readonly under?: readonly string[];
@@ -132,6 +177,20 @@ const sources = {
   iced: { girl: girlIced, boy: boyIced },
   kitty: { girl: girlKitty, boy: boyKitty },
   knot: { girl: girlKnot, boy: boyKnot },
+  blackBeanie: { girl: girlBlackBeanie, boy: boyBlackBeanie },
+  dino: { girl: girlDino, boy: boyDino },
+  backCap: { girl: girlBackCap, boy: boyBackCap },
+  backCapBehind: { girl: girlBackCapBehind, boy: boyBackCapBehind },
+  sweatband: { girl: girlSweatband, boy: boySweatband },
+  bandana: { girl: girlBandana, boy: boyBandana },
+  explorer: { girl: girlExplorer, boy: boyExplorer },
+  explorerBehind: { girl: girlExplorerBehind, boy: boyExplorerBehind },
+  wizardHat: { girl: girlWizardHat, boy: boyWizardHat },
+  wizardHatBehind: { girl: girlWizardHatBehind, boy: boyWizardHatBehind },
+  cowboy: { girl: girlCowboy, boy: boyCowboy },
+  cowboyBehind: { girl: girlCowboyBehind, boy: boyCowboyBehind },
+  pirate: { girl: girlPirate, boy: boyPirate },
+  redScarf: { girl: girlRedScarf, boy: boyRedScarf },
   midnight: { girl: girlMidnight, boy: boyMidnight },
   midnightBehind: { girl: girlMidnightBehind, boy: boyMidnightBehind },
   roseband: { girl: girlRoseband, boy: boyRoseband },
@@ -139,8 +198,17 @@ const sources = {
   royal: { girl: girlRoyal, boy: boyRoyal },
   scarf: { girl: girlScarf, boy: boyScarf },
   scarfBehind: { girl: girlScarfBehind, boy: boyScarfBehind },
+  knitScarf: { girl: girlKnitScarf, boy: boyKnitScarf },
+  knitScarfBehind: { girl: girlKnitScarfBehind, boy: boyKnitScarfBehind },
+  knitPink: { girl: girlKnitPink, boy: boyKnitPink },
+  knitPinkBehind: { girl: girlKnitPinkBehind, boy: boyKnitPinkBehind },
+  knitGalaxy: { girl: girlKnitGalaxy, boy: boyKnitGalaxy },
+  knitGalaxyBehind: { girl: girlKnitGalaxyBehind, boy: boyKnitGalaxyBehind },
   slim: { girl: girlSlim, boy: boySlim },
   star: { girl: girlStar, boy: boyStar },
+  starEarrings: { girl: girlStarEarrings, boy: boyStarEarrings },
+  hoopEarrings: { girl: girlHoopEarrings, boy: boyHoopEarrings },
+  studEarring: { boy: boyStudEarring },
   starNecklace: { girl: girlStarNecklace, boy: boyStarNecklace },
   straw: { girl: girlStraw, boy: boyStraw },
   strawBehind: { girl: girlStrawBehind, boy: boyStrawBehind },
@@ -154,7 +222,8 @@ const sources = {
 } as const satisfies Readonly<Record<string, Readonly<Partial<Record<Kid, number>>>>>;
 
 interface Fit extends Readonly<Partial<Record<Kid, Box>>> {
-  readonly under?: readonly string[];
+  /** The same for both kids, or a list each when it is fitted to every top. */
+  readonly under?: readonly string[] | Readonly<Partial<Record<Kid, readonly string[]>>>;
   readonly lift?: Readonly<Partial<Record<Kid, Readonly<Record<string, number>>>>>;
   readonly by?: Readonly<Partial<Record<Kid, Readonly<Record<string, Box>>>>>;
 }
@@ -170,7 +239,10 @@ export function pieceFor(name: string, kid: Kid): Piece | undefined {
     lift,
     by,
   } = (fits as unknown as Readonly<Record<string, Fit>>)[name] ?? {};
-  return source && box ? { source, box, under, lift: lift?.[kid], by: by?.[kid] } : undefined;
+  const own = Array.isArray(under)
+    ? under
+    : (under as Partial<Record<Kid, readonly string[]>>)?.[kid];
+  return source && box ? { source, box, under: own, lift: lift?.[kid], by: by?.[kid] } : undefined;
 }
 
 /** Painted bags held by the handle, measured in half-fists from the middle of the fist. */

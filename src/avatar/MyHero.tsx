@@ -4,12 +4,11 @@ import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { storybook } from '@/theme/palette';
-import { toyRoom } from '@/toy/ToyInHand';
 
 import { glow, kidSize } from './art';
 import { Hero, KidWindow } from './Hero';
 import { getAvatarLook, type AvatarLook } from './look';
-import { favoriteToy, type Kid } from './options';
+import { type Kid } from './options';
 import { Zoom } from './zoom';
 
 /** The part of each kid a portrait shows: the face with its hair, as [x, y, width]. */
@@ -72,10 +71,9 @@ const headroom = 0.16;
 function Standing({ look, size }: { readonly look: AvatarLook; readonly size: number }) {
   const { w, h } = kidSize[look.kid];
   const scale = size / (h * (1 + headroom));
-  const room = look.accessories.includes(favoriteToy) ? toyRoom[look.kid] : 0;
   return (
     <View
-      style={{ width: (w + room) * scale, height: size }}
+      style={{ width: w * scale, height: size }}
       accessibilityRole="image"
       accessibilityLabel="Your character"
     >

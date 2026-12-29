@@ -67,7 +67,11 @@ export function OptionGrid({
                 on && styles.cellOn,
               ]}
             >
-              {option.render(option.round ? { w: cell.h * 0.78, h: cell.h * 0.78 } : cell)}
+              {option.round ? (
+                option.render({ w: cell.h * 0.78, h: cell.h * 0.78 })
+              ) : (
+                <View style={styles.window}>{option.render(cell)}</View>
+              )}
               {on ? (
                 <View style={styles.tick} accessible={false}>
                   <View style={styles.tickMark} />
@@ -118,6 +122,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'visible',
+  },
+  /** The picture ends inside the cell's round corners; the tick may stick out. */
+  window: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
   roundCell: { overflow: 'hidden' },
   cellOn: {

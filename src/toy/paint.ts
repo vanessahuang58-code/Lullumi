@@ -5,8 +5,8 @@ export interface Pixels {
   readonly height: number;
 }
 
-/** The ink around the painted kids: a warm plum, never black. */
-const ink = [52, 28, 48] as const;
+/** The ink around the painted kids: a warm, dark brown, never black. */
+const ink = [44, 22, 26] as const;
 
 const smooth = (from: number, to: number, value: number) => {
   const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
@@ -49,62 +49,98 @@ export function tidyMask(sure: Float32Array, colored: Float32Array, side: number
   for (let i = 0; i < sure.length; i++) {
     if (seen[i] || kept[i]! > 0.5) continue;
     const found = piece(i, (j) => kept[j]! <= 0.5);
-    if (found.length < toy * 0.006) for (const j of found) kept[j] = 1;
+    if (found.length < toy * 0.03) for (const j of found) kept[j] = 1;
   }
   return kept;
 }
 
 /**
- * Repaints a cut-out toy like the kids in the builder: colors settle into soft
- * brush strokes, light falls from the upper left, and a plum ink line runs
- * around it. `photo` is the toy with a little room around it, and `mask` how
- * much of each pixel is toy, from 0 to 1.
+ * Redraws a cut-out toy as a cartoon like the kids in the builder: fur and
+ * grain melt into flat colors with a few soft steps of light, and ink runs
+ * around the toy and wherever its colors or its darkest parts begin. `photo` is
+ * the toy with a little room around it, and `mask` how much of each pixel is
+ * toy, from 0 to 1.
  */
 export function paintToy(photo: Pixels, mask: Float32Array): Pixels {
   const { width: w, height: h } = photo;
+  const size = Math.max(w, h);
   // Rounded first, so the outline runs in one easy line instead of every tuft.
-  const round = Math.max(1, Math.round(Math.max(w, h) / 90));
+  const round = Math.max(1, Math.round(size / 60));
   const inside = Float32Array.from(blurred(blurred(mask, w, h, round), w, h, round), (m) =>
     smooth(0.42, 0.62, m),
   );
-  const real = withoutBackground(photo, inside);
-  let color = settled(settled(real, w, h), w, h);
-  color = settled(brushed(color, w, h, 2), w, h);
-  // A little of the real thing back, so eyes stay bright and fur isn't plastic.
-  for (let i = 0; i < color.length; i++) color[i] = color[i]! * 0.8 + real[i]! * 0.2;
-  const drawn = settled(color, w, h);
+  const first = withoutBackground(photo, inside);
+  const real = lights(first);
+  const soft = settled(brushed(settled(first, w, h), w, h, 2), w, h);
+  const color = settled(settled(brushed(soft, w, h, 3), w, h), w, h);
+  // Back in: small things unlike all around them, such as a face. Fur's light and dark cancel out.
+  const plain = lights(soft);
+  const around = blurred(blurred(plain, w, h, 5), w, h, 5);
+  const apart = blurred(
+    plain.map((l, i) => l - around[i]!),
+    w,
+    h,
+    2,
+  );
+  for (let i = 0; i < w * h; i++) {
+    const keep = smooth(8, 24, Math.abs(apart[i]!));
+    for (let c = 0; c < 3; c++)
+      color[i * 3 + c] = color[i * 3 + c]! * (1 - keep) + soft[i * 3 + c]! * keep;
+  }
+  const light = lights(color);
   const edge = distanceIn(inside, w, h);
-  const light = Float32Array.from({ length: w * h }, (_, i) => brightness(color, i));
-  const line = Math.max(1.6, Math.max(w, h) / 150);
+  // About as thick as the kids' own ink once it is in their hand.
+  const line = Math.max(1.6, size / 78);
+  // Small dark things, such as eyes, a mouth or letters, against what is around them.
+  const near = blurred(real, w, h, 2);
+  const wide = blurred(blurred(light, w, h, 6), w, h, 6);
+  const seams = blurred(
+    Float32Array.from({ length: w * h }, (_, i) => smooth(26, 80, changeAt(color, i, w, h))),
+    w,
+    h,
+    1,
+  );
   const data = new Uint8ClampedArray(w * h * 4);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (inside[i] === 0) continue;
-      // Ink where light and dark meet inside the toy: eyes, seams, a mouth.
-      let change = 0;
-      for (let c = 0; c < 3; c++) {
-        const at = (sx: number, sy: number) => drawn[(clamp(sy, h) * w + clamp(sx, w)) * 3 + c]!;
-        change += (at(x + 1, y) - at(x - 1, y)) ** 2 + (at(x, y + 1) - at(x, y - 1)) ** 2;
-      }
-      const seam = 0.62 * smooth(30, 105, Math.sqrt(change));
-      const outline = 1 - smooth(line * 0.7, line * 1.7, edge[i]!);
-      // The outline fades into a soft shade, deeper away from the light.
-      const rim = 1 - smooth(0, line * 7, edge[i]!);
-      const away = smooth(0.25, 1.1, (x / w + y / h) / 1.6);
-      const shade = 1.06 - 0.2 * rim * (0.4 + away) - 0.1 * away;
-      const inked = Math.max(outline * 0.92, seam);
-      const gray = light[i]!;
-      for (let c = 0; c < 3; c++) {
-        // Paint is a touch brighter and cleaner than a photo indoors.
-        const rich = gray + (color[i * 3 + c]! - gray) * 1.22;
-        const lifted = (rich - 128) * 1.06 + 134;
-        data[i * 4 + c] = lifted * shade * (1 - inked) + ink[c]! * inked;
-      }
-      data[i * 4 + 3] = inside[i]! * 255;
+  for (let i = 0; i < w * h; i++) {
+    if (inside[i] === 0) continue;
+    const [x, y] = [i % w, Math.floor(i / w)];
+    const outline = 1 - smooth(line * 0.75, line * 1.35, edge[i]!);
+    const spot = smooth(34, 62, wide[i]! - near[i]!) * smooth(120, 80, near[i]!);
+    const inked = Math.max(outline, spot * 0.9, Math.min(1, seams[i]! * 1.1) * 0.8);
+    // The shade is one clean shape on the side away from the light.
+    const away = (x / w + y / h) / 2;
+    const rim = 1 - smooth(line * 2.6, line * 3.4, edge[i]! + (0.62 - away) * line * 5);
+    const step = stepped(light[i]!);
+    for (let c = 0; c < 3; c++) {
+      const rich = step + (color[i * 3 + c]! - light[i]!) * 1.3;
+      const lifted = (rich - 128) * 1.05 + 142;
+      data[i * 4 + c] = lifted * (1 - 0.16 * rim) * (1 - inked) + ink[c]! * inked;
     }
+    data[i * 4 + 3] = inside[i]! * 255;
+  }
   return { data, width: w, height: h };
 }
+
+/** Light in a few flat steps, with a soft edge between two. */
+function stepped(light: number) {
+  const step = 38;
+  const at = light / step;
+  return (Math.floor(at) + smooth(0.32, 0.68, at - Math.floor(at))) * step;
+}
+
+/** How much the color changes across a pixel. */
+function changeAt(color: Float32Array, i: number, w: number, h: number) {
+  const [x, y] = [i % w, Math.floor(i / w)];
+  let change = 0;
+  for (let c = 0; c < 3; c++) {
+    const at = (sx: number, sy: number) => color[(clamp(sy, h) * w + clamp(sx, w)) * 3 + c]!;
+    change += (at(x + 1, y) - at(x - 1, y)) ** 2 + (at(x, y + 1) - at(x, y - 1)) ** 2;
+  }
+  return Math.sqrt(change);
+}
+
+const lights = (color: Float32Array) =>
+  Float32Array.from({ length: color.length / 3 }, (_, i) => brightness(color, i));
 
 const clamp = (n: number, end: number) => Math.min(end - 1, Math.max(0, n));
 
@@ -278,23 +314,17 @@ function distanceIn(inside: Float32Array, w: number, h: number): Float32Array {
 }
 
 /**
- * Where a hand holds the toy, as parts of its width and height: a bear by its
- * arm, on its left between the head and the waist, and something wide, such as
- * a car, by the top.
+ * Where a hand holds the toy, as parts of its width and height: what sticks out
+ * the most on its left between its shoulders and its hips, such as a bear's arm
+ * or the back of a car.
  */
 export function holdPoint(toy: Pixels): readonly [number, number] {
   const { data, width: w, height: h } = toy;
-  const solid = (x: number, y: number) => data[(y * w + x) * 4 + 3]! > 128;
-  if (w > h * 1.3) {
-    const x = Math.round(w / 2);
-    for (let y = 0; y < h; y++) if (solid(x, y)) return [0.5, y / h];
-    return [0.5, 0];
-  }
-  let best: readonly [number, number] = [0, 0.3];
+  let best: readonly [number, number] = [0, 0.45];
   let leftmost = w;
-  for (let y = Math.round(h * 0.2); y < h * 0.55; y++)
+  for (let y = Math.round(h * 0.3); y < h * 0.62; y++)
     for (let x = 0; x < leftmost; x++)
-      if (solid(x, y)) {
+      if (data[(y * w + x) * 4 + 3]! > 128) {
         leftmost = x;
         best = [x / w, y / h];
       }
