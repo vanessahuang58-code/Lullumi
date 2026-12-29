@@ -5,7 +5,7 @@ import Animated, { css } from 'react-native-reanimated';
 import { drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
 import { Crop } from './Crop';
 import { companions, companionLabel } from './options';
-import { PaintedFriend, type PetLook } from './PetLayers';
+import { eyeMotion, PaintedFriend, type PetLook } from './PetLayers';
 
 /** The body breathes in and out a little. */
 const breathe = css.keyframes({
@@ -162,7 +162,7 @@ export function Companion({
           on && loopMotion.breathe,
         ]}
       >
-        <PaintedFriend look={look} size={size} />
+        <PaintedFriend look={look} size={size} blinks={on} />
       </Animated.View>
     );
   } else if (art.painted === 'moth') {
@@ -186,7 +186,7 @@ export function Companion({
                 {
                   position: 'absolute',
                   inset: 0,
-                  transformOrigin: i === 0 ? '55.5% 52%' : '76.4% 52%',
+                  transformOrigin: '67.5% 52%',
                 },
                 on && loopMotion.flutter,
                 on && { animationDelay: i === 0 ? '0s' : '0.05s' },
@@ -200,6 +200,17 @@ export function Companion({
             style={{ position: 'absolute', width: w, height: h }}
             accessible={false}
           />
+          {on ? (
+            <Animated.View
+              style={[
+                { position: 'absolute', inset: 0, opacity: 0 },
+                eyeMotion.lids,
+                { animationDelay: `${delay}s` },
+              ]}
+            >
+              <Image source={moth.lids} style={{ width: w, height: h }} accessible={false} />
+            </Animated.View>
+          ) : null}
         </Animated.View>
       );
     };
