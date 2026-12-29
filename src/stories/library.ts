@@ -5146,6 +5146,146 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/stretch-is-not-a-tree'),
   },
   {
+    id: 'minute-that-wouldnt-leave',
+    title: 'The Minute That Wouldn’t Leave',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For New Year’s Eve. The whole town counts down to midnight, and nothing happens. It’s still 11:59. Up in the clock tower, {name} finds the very last minute of the year, holding on to the big hand with both arms. It won’t go, because it thinks that everybody will forget it.',
+    pages: 20,
+    load: () => import('./starter/minute-that-wouldnt-leave'),
+  },
+  {
+    id: 'garden-where-you-mustnt-sneeze',
+    title: 'The Garden Where You Mustn’t Sneeze',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Horace the rhinoceros promised his grandpa that he’d keep the glass flowers safe. But the glass is getting thinner every year, so there’s no running near his garden, no laughing, no sneezing, and no children. Then {name}’s kite gets stuck in a tree, and somebody tall has to come out and help. And Horace, who’s the grumpiest rhinoceros for miles, says that he’ll do it for FIVE minutes. And then a butterfly lands on the end of his nose.',
+    pages: 30,
+    load: () => import('./starter/garden-where-you-mustnt-sneeze'),
+  },
+  {
+    id: 'blanket-that-made-it-night',
+    title: 'The Blanket That Made It Night',
+    mood: 'daytime',
+    genre: 'silly',
+    blurb:
+      'Grandma sends {name} a blanket made of night. Pull it up, and it’s night for the whole town. Kick it off, and it’s morning. It would be the best present ever, except that {name} kicks. By midnight, the baker has made breakfast four times, and he’d like a word.',
+    pages: 20,
+    load: () => import('./starter/blanket-that-made-it-night'),
+  },
+  {
+    id: 'giraffe-who-saw-it-coming',
+    title: 'The Giraffe Who Saw It Coming',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Otis the giraffe can see over every wall on Button Lane, so he knows what’s in all the presents, and he tells everybody. He can even stick his neck onto the next page to see what’s coming. Nobody has ever surprised him. Then {name} thinks of the one place where he never looks.',
+    pages: 20,
+    load: () => import('./starter/giraffe-who-saw-it-coming'),
+  },
+  {
+    id: 'puddle-kid-wont-copy',
+    title: 'The Puddle Kid Won’t Copy',
+    mood: 'daytime',
+    genre: 'silly',
+    blurb:
+      'Every day of its life, {name}’s reflection has copied whatever {name} does. Today, in a puddle, it folds its arms and says no. It wants to go first. So {name} has to copy the puddle kid, and that’s how the boot ends up on {name}’s head.',
+    pages: 20,
+    load: () => import('./starter/puddle-kid-wont-copy'),
+  },
+  {
+    id: 'dandelion-goes-to-court',
+    title: 'The Dandelion Goes to Court',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For Earth Day. Mr. Prout has a perfect lawn, and a dandelion right in the middle of it. He wants it gone. The dandelion wants a lawyer. {name} takes the case, and the first witness is a bee.',
+    pages: 20,
+    load: () => import('./starter/dandelion-goes-to-court'),
+  },
+  {
+    id: 'ant-4012-steps-out-of-line',
+    title: 'Ant 4,012 Steps Out of Line',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Five thousand ants walk in a line, and every one of them has a number. Ant 4,012 has had enough of looking at the back of Ant 4,011. So she steps out, and she has the best day of her life with {name}. Then it gets dark, and nobody that she meets knows who she is.',
+    pages: 20,
+    load: () => import('./starter/ant-4012-steps-out-of-line'),
+  },
+  {
+    id: 'reindeer-who-took-the-bus',
+    title: 'The Reindeer Who Took the Bus',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For Christmas. Juniper the reindeer lives in New York, and she doesn’t fly. She takes the bus. The other reindeer think that it’s the funniest thing they’ve ever heard. Then comes a Christmas Eve when Santa can’t land anywhere without being seen, and somebody has to show him how to ride.',
+    pages: 20,
+    load: () => import('./starter/reindeer-who-took-the-bus'),
+  },
+  {
+    id: 'my-shadow-had-ice-cream-without-me',
+    title: 'My Shadow Had Ice Cream Without Me',
+    mood: 'daytime',
+    genre: 'silly',
+    blurb:
+      'One sunny day in the park, {name} looks down, and there’s no shadow there. It’s over by the ice cream truck, and it’s having a chocolate cone. Then it’s dancing in the fountain. It’s having the best day of its life, and it’s doing it without {name}. What on earth is going on?',
+    pages: 20,
+    load: () => import('./starter/my-shadow-had-ice-cream-without-me'),
+  },
+  {
+    id: 'moms-first-day',
+    title: 'Mom’s First Day',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Kip the little kangaroo loves his first day at Bush School. It’s his mom who can’t manage. There’s a new bush in the classroom, and it’s crying. There’s a new boy called Kevin, and he’s six feet tall.',
+    pages: 20,
+    load: () => import('./starter/moms-first-day'),
+  },
+  {
+    id: 'do-not-water-the-naps',
+    title: 'Do Not Water the Naps',
+    mood: 'daytime',
+    genre: 'silly',
+    blurb:
+      'In Miss Drowse’s garden, naps grow on stems, and there’s only one rule. Do not water the naps. Then {name} gives a droopy one a drink. By three o’clock, there are naps as big as houses floating over the village, everybody’s asleep in the middle of something, and there’s only one person left awake to fix it.',
+    pages: 18,
+    load: () => import('./starter/do-not-water-the-naps'),
+  },
+  {
+    id: 'rainbow-called-in-sick',
+    title: 'The Rainbow Called In Sick',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Rainbow has a cold, and there’s a rainbow due at four o’clock. {name} has to find somebody to do the job, and fast. The zebra has the wrong stripes. The traffic light only does three. The flamingo has brought her own spotlight.',
+    pages: 20,
+    load: () => import('./starter/rainbow-called-in-sick'),
+  },
+  {
+    id: 'there-it-is-its-a-melon',
+    title: 'There It Is! (It’s a Melon)',
+    mood: 'bedtime',
+    genre: 'seasons',
+    blurb:
+      'For Ramadan and Eid. Noor the lantern wants to be the very first to see the new moon. So she shouts, “There it is!” and the whole street runs out to look. It’s a melon. Then she shouts again. By the time that the real moon comes, who’s going to believe her?',
+    pages: 20,
+    load: () => import('./starter/there-it-is-its-a-melon'),
+  },
+  {
+    id: 'pumpkin-who-couldnt-be-scary',
+    title: 'The Pumpkin Who Couldn’t Be Scary',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For Halloween. Gus the pumpkin has the friendliest face on the street, and that’s a problem, because the pumpkins on the porch are professionals. They give him a job interview. He fails it. Then {name} hears somebody crying in the dark, and it turns out to be a real monster.',
+    pages: 20,
+    load: () => import('./starter/pumpkin-who-couldnt-be-scary'),
+  },
+  {
     id: 'passport-with-no-stamps',
     title: 'The Passport With No Stamps',
     mood: 'daytime',

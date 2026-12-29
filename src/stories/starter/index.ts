@@ -1,5 +1,6 @@
 import alienWhoCameForPizza from './alien-who-came-for-pizza';
 import allTheThingsYourHandsWillDo from './all-the-things-your-hands-will-do';
+import ant4012StepsOutOfLine from './ant-4012-steps-out-of-line';
 import areYouSureYoureAMonster from './are-you-sure-youre-a-monster';
 import askTheMapOwl from './ask-the-map-owl';
 import avocadoWhoLostHerPit from './avocado-who-lost-her-pit';
@@ -25,6 +26,7 @@ import birthdayBalloonThatGrew from './birthday-balloon-that-grew';
 import birthdayCakeThatRanAway from './birthday-cake-that-ran-away';
 import birthdayPartyForTheDog from './birthday-party-for-the-dog';
 import blanketMadeOfNightSky from './blanket-made-of-night-sky';
+import blanketThatMadeItNight from './blanket-that-made-it-night';
 import bookThatHatchedADragon from './book-that-hatched-a-dragon';
 import bopAndBeanShareAnUmbrella from './bop-and-bean-share-an-umbrella';
 import boredomBlob from './boredom-blob';
@@ -82,6 +84,7 @@ import crownOfCandles from './crown-of-candles';
 import cuddleCrewMissingPurr from './cuddle-crew-missing-purr';
 import danceOffAtTheDinoDisco from './dance-off-at-the-dino-disco';
 import dancingShoesThatClickedTooLoud from './dancing-shoes-that-clicked-too-loud';
+import dandelionGoesToCourt from './dandelion-goes-to-court';
 import dandiyaSticksThatDancedAway from './dandiya-sticks-that-danced-away';
 import dayGravityTookANap from './day-gravity-took-a-nap';
 import dayOfTheIceCreamMeteor from './day-of-the-ice-cream-meteor';
@@ -97,6 +100,7 @@ import dinosaurDayCare from './dinosaur-day-care';
 import dinosaurUnderTheBed from './dinosaur-under-the-bed';
 import dinosaurWhoAteTheHomework from './dinosaur-who-ate-the-homework';
 import dinosaurWhoBurpedRainbows from './dinosaur-who-burped-rainbows';
+import doNotWaterTheNaps from './do-not-water-the-naps';
 import doctorTeddysBusyClinic from './doctor-teddys-busy-clinic';
 import doesAPenguinWearPajamas from './does-a-penguin-wear-pajamas';
 import dollhouseBakerySurprise from './dollhouse-bakery-surprise';
@@ -135,6 +139,7 @@ import { friendsBooks } from './friends';
 import fridgeThatSnowed from './fridge-that-snowed';
 import friendlyYetiOfFrostyPeak from './friendly-yeti-of-frosty-peak';
 import garbageTrucksBirthday from './garbage-trucks-birthday';
+import gardenWhereYouMustntSneeze from './garden-where-you-mustnt-sneeze';
 import geckoWantsATurn from './gecko-wants-a-turn';
 import giantCarrotTugOfWar from './giant-carrot-tug-of-war';
 import giantCupcakeThatAteTheTown from './giant-cupcake-that-ate-the-town';
@@ -142,6 +147,7 @@ import giantRobotAfraidOfMice from './giant-robot-afraid-of-mice';
 import giggleThatWouldntStop from './giggle-that-wouldnt-stop';
 import gingerbreadAstronaut from './gingerbread-astronaut';
 import giraffeWhoFeltTooTall from './giraffe-who-felt-too-tall';
+import giraffeWhoSawItComing from './giraffe-who-saw-it-coming';
 import glassFlowerGarden from './glass-flower-garden';
 import glitterHairConcert from './glitter-hair-concert';
 import glowCrayonAtMidnight from './glow-crayon-at-midnight';
@@ -269,10 +275,12 @@ import mermaidBathroom from './mermaid-bathroom';
 import mermaidSleepover from './mermaid-sleepover';
 import mermaidWhoLostHerVoice from './mermaid-who-lost-her-voice';
 import midnightSongSurprise from './midnight-song-surprise';
+import minuteThatWouldntLeave from './minute-that-wouldnt-leave';
 import mirrorThatLaughed from './mirror-that-laughed';
 import mistakeMuseum from './mistake-museum';
 import mochiWhoStretchedTooFar from './mochi-who-stretched-too-far';
 import moleWhoHoardedBigWords from './mole-who-hoarded-big-words';
+import momsFirstDay from './moms-first-day';
 import mondaySeedSundaySunflower from './monday-seed-sunday-sunflower';
 import monsterNextDoorBakesMuffins from './monster-next-door-bakes-muffins';
 import monsterTruckAfraidOfMud from './monster-truck-afraid-of-mud';
@@ -294,6 +302,7 @@ import muffinWhoBragged from './muffin-who-bragged';
 import musicBoxDancer from './music-box-dancer';
 import musicBoxRoom from './music-box-room';
 import mustacheThatRanAway from './mustache-that-ran-away';
+import myShadowHadIceCreamWithoutMe from './my-shadow-had-ice-cream-without-me';
 import neverFeedACloudAPickle from './never-feed-a-cloud-a-pickle';
 import neverTellAGoldfishASecret from './never-tell-a-goldfish-a-secret';
 import newBunnyAtTheBurrow from './new-bunny-at-the-burrow';
@@ -355,12 +364,15 @@ import princessAndTheStarPea from './princess-and-the-star-pea';
 import princessPoppysBakery from './princess-poppys-bakery';
 import princessWhoLovedMuddyBoots from './princess-who-loved-muddy-boots';
 import pterodactylWhoOnlyAteCircles from './pterodactyl-who-only-ate-circles';
+import puddleKidWontCopy from './puddle-kid-wont-copy';
+import pumpkinWhoCouldntBeScary from './pumpkin-who-couldnt-be-scary';
 import pumpkinWhoWantedToBePicked from './pumpkin-who-wanted-to-be-picked';
 import pumpkinWhoWantedToGlow from './pumpkin-who-wanted-to-glow';
 import puppyWhoCountedEverything from './puppy-who-counted-everything';
 import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import quietFoxKnowsWhereTheAcornIs from './quiet-fox-knows-where-the-acorn-is';
 import raceCarThatLovedTheSlowLane from './race-car-that-loved-the-slow-lane';
+import rainbowCalledInSick from './rainbow-called-in-sick';
 import rainbowMicrophone from './rainbow-microphone';
 import rainbowReefRescueCrew from './rainbow-reef-rescue-crew';
 import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
@@ -371,6 +383,7 @@ import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import rascalNeverLoses from './rascal-never-loses';
 import recessOnTheMoon from './recess-on-the-moon';
 import reindeerAfraidOfHeights from './reindeer-afraid-of-heights';
+import reindeerWhoTookTheBus from './reindeer-who-took-the-bus';
 import retiredCircusWalrus from './retired-circus-walrus';
 import riceCakeWhoLearnedToBounce from './rice-cake-who-learned-to-bounce';
 import roadThatWentEveryWay from './road-that-went-every-way';
@@ -458,6 +471,7 @@ import thankYouFeast from './thank-you-feast';
 import theChalkDoor from './the-chalk-door';
 import theDancingChurro from './the-dancing-churro';
 import theDayLumiWasBraveIsh from './the-day-lumi-was-brave-ish';
+import thereItIsItsAMelon from './there-it-is-its-a-melon';
 import thisBookIsNotSleepy from './this-book-is-not-sleepy';
 import thumbelinaAndTheStarSwallow from './thumbelina-and-the-star-swallow';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
@@ -1046,6 +1060,20 @@ export const starterStories: readonly StarterStory[] = [
   novaDoesNotFall,
   rascalNeverLoses,
   stretchIsNotATree,
+  minuteThatWouldntLeave,
+  gardenWhereYouMustntSneeze,
+  blanketThatMadeItNight,
+  giraffeWhoSawItComing,
+  puddleKidWontCopy,
+  dandelionGoesToCourt,
+  ant4012StepsOutOfLine,
+  reindeerWhoTookTheBus,
+  myShadowHadIceCreamWithoutMe,
+  momsFirstDay,
+  doNotWaterTheNaps,
+  rainbowCalledInSick,
+  thereItIsItsAMelon,
+  pumpkinWhoCouldntBeScary,
   ...worldBooks,
   ...friendsBooks,
   cinderella,

@@ -117,7 +117,6 @@ import coverDreidelThatSpunTooLong from '@/assets/covers/dreidel-that-spun-too-l
 import coverDucklingWhoWasAlwaysLast from '@/assets/covers/duckling-who-was-always-last.webp';
 import coverDunmoreHaybottomHasTheJealousHiccups from '@/assets/covers/dunmore-haybottom-has-the-jealous-hiccups.webp';
 import coverDunstanPlodkinWouldLikeToThankHisFans from '@/assets/covers/dunstan-plodkin-would-like-to-thank-his-fans.webp';
-import coverEarthDayGarden from '@/assets/covers/earth-day-garden.webp';
 import coverEbenezerGrumpletonCountsHisComplaints from '@/assets/covers/ebenezer-grumpleton-counts-his-complaints.webp';
 import coverElephantWhoForgotToSaySorry from '@/assets/covers/elephant-who-forgot-to-say-sorry.webp';
 import coverEmpanadaWhoKeptASecret from '@/assets/covers/empanada-who-kept-a-secret.webp';
@@ -441,7 +440,6 @@ import coverRaceCarThatLovedTheSlowLane from '@/assets/covers/race-car-that-love
 import coverRaffertyFlapsworthCanCarryAnything from '@/assets/covers/rafferty-flapsworth-can-carry-anything.webp';
 import coverRainbowMicrophone from '@/assets/covers/rainbow-microphone.webp';
 import coverRainbowReefRescueCrew from '@/assets/covers/rainbow-reef-rescue-crew.webp';
-import coverRainbowWhoLostHerColors from '@/assets/covers/rainbow-who-lost-her-colors.webp';
 import coverRainyDayPuddleParade from '@/assets/covers/rainy-day-puddle-parade.webp';
 import coverRainyDayRestaurant from '@/assets/covers/rainy-day-restaurant.webp';
 import coverRavellaVelvetstepRemembersWhoThrewWhat from '@/assets/covers/ravella-velvetstep-remembers-who-threw-what.webp';
@@ -715,7 +713,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'duckling-who-was-always-last': coverDucklingWhoWasAlwaysLast,
   'dunmore-haybottom-has-the-jealous-hiccups': coverDunmoreHaybottomHasTheJealousHiccups,
   'dunstan-plodkin-would-like-to-thank-his-fans': coverDunstanPlodkinWouldLikeToThankHisFans,
-  'earth-day-garden': coverEarthDayGarden,
   'ebenezer-grumpleton-counts-his-complaints': coverEbenezerGrumpletonCountsHisComplaints,
   'elephant-who-forgot-to-say-sorry': coverElephantWhoForgotToSaySorry,
   'empanada-who-kept-a-secret': coverEmpanadaWhoKeptASecret,
@@ -1052,7 +1049,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rafferty-flapsworth-can-carry-anything': coverRaffertyFlapsworthCanCarryAnything,
   'rainbow-microphone': coverRainbowMicrophone,
   'rainbow-reef-rescue-crew': coverRainbowReefRescueCrew,
-  'rainbow-who-lost-her-colors': coverRainbowWhoLostHerColors,
   'rainy-day-puddle-parade': coverRainyDayPuddleParade,
   'rainy-day-restaurant': coverRainyDayRestaurant,
   'ravella-velvetstep-remembers-who-threw-what': coverRavellaVelvetstepRemembersWhoThrewWhat,
