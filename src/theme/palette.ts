@@ -203,6 +203,9 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
+/** The same line, resting: for a card that lights up only when it is pointed at. */
+export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
+
 /** Body text: Nunito, rounded and easy for early readers. */
 export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**

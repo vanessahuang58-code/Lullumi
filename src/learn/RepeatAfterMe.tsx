@@ -9,6 +9,7 @@ import { heardWords, passes } from '@/reading/match';
 import { say } from '@/reading/speech';
 import { tokens } from '@/reading/words';
 import { buttonGlow } from '@/ui/buttonGlow';
+import { PickButton } from '@/ui/PickButton';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useInFront } from '@/ui/useInFront';
 
@@ -135,12 +136,10 @@ export function RepeatAfterMe({
             <ReadToMe size="small" text={check} />
           </Inline>
           <Inline gap="3" justify="center" wrap="wrap">
-            <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={onSaid}>
-              ⭐ We said it!
-            </Button>
-            <Button tone="accent" variant="soft" size="lg" onPress={again}>
+            <PickButton onPress={onSaid}>⭐ We said it!</PickButton>
+            <PickButton variant="soft" onPress={again}>
               ↺ Again
-            </Button>
+            </PickButton>
           </Inline>
         </Stack>
       );
@@ -283,12 +282,10 @@ function ChildsTurn({
         <Progress value={gone * 100} accessibilityLabel="Time to say it" />
       </View>
       <Inline gap="3" justify="center" wrap="wrap">
-        <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={() => onDone(true)}>
-          ✓ I said it!
-        </Button>
-        <Button tone="accent" variant="soft" size="lg" onPress={onAgain}>
+        <PickButton onPress={() => onDone(true)}>✓ I said it!</PickButton>
+        <PickButton variant="soft" onPress={onAgain}>
           🔊 Hear it again
-        </Button>
+        </PickButton>
       </Inline>
     </Stack>
   );

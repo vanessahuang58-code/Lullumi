@@ -3,6 +3,8 @@ import { StyleSheet, Text as Words } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
+import { Livens } from './Livens';
+import { pickLight } from './PickButton';
 import { tapSize } from './tapSize';
 
 /** A row of chips where one is picked, like radio buttons; `label` names the group. */
@@ -28,19 +30,25 @@ export function ChoiceChips<V extends string | number>({
       {options.map((option) => {
         const selected = option.value === value;
         return (
-          <Button
+          <Livens
             key={option.value}
-            tone="accent"
-            variant={selected ? 'solid' : 'soft'}
-            size={size}
-            style={[tapSize.least, selected && styles.picked]}
-            accessibilityRole="radio"
-            {...a11yState({ checked: selected })}
-            disabled={option.disabled}
-            onPress={() => onChange(option.value)}
+            light={option.disabled ? 'transparent' : pickLight}
+            round={999}
+            grow={option.disabled ? 1 : undefined}
           >
-            {selected ? <Words style={styles.pickedWords}>{option.text}</Words> : option.text}
-          </Button>
+            <Button
+              tone="accent"
+              variant={selected ? 'solid' : 'soft'}
+              size={size}
+              style={[tapSize.least, selected && styles.picked]}
+              accessibilityRole="radio"
+              {...a11yState({ checked: selected })}
+              disabled={option.disabled}
+              onPress={() => onChange(option.value)}
+            >
+              {selected ? <Words style={styles.pickedWords}>{option.text}</Words> : option.text}
+            </Button>
+          </Livens>
         );
       })}
     </Inline>
