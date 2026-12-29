@@ -1,10 +1,13 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { forget, loadSaved, save } from '@/storage/device';
+import { currentPlan, type Plan } from '@/account/plan';
+import { loadSaved, save } from '@/storage/device';
 
-/** A toy as painted: only this is kept, never the photo it came from. */
+/** A toy as drawn: only this is kept, never the photo it came from. */
 export interface ToyValues {
-  /** The painted toy as a data address. */
+  /** What the child calls it, or empty. */
+  readonly name: string;
+  /** The drawn toy as a data address. */
   readonly picture: string;
   readonly width: number;
   readonly height: number;
@@ -12,51 +15,85 @@ export interface ToyValues {
   readonly hold: readonly [number, number];
 }
 
-/**
- * The child's favorite toy, which their character carries. It stays on this
- * device and shows only on the child's own character: a toy is often somebody
- * else's famous character, so it is never printed, sold or shown to others.
- * There is one, so a new one takes its place.
- */
-export class FavoriteToy extends Entity {
-  readonly id = 'toy';
-  readonly toy: ToyValues | null = null;
+/** How many of their own toys a child can have. */
+export const toysAllowed: Readonly<Record<Plan, number>> = { free: 1, paid: 4 };
 
-  static override key = 'FavoriteToy';
+/**
+ * The child's favorite toys; their character carries one at a time. They stay
+ * on this device and show only on the child's own character: a toy is often
+ * somebody else's famous character, so it is never printed, sold or shown to
+ * others.
+ */
+export class ToyBox extends Entity {
+  readonly id = 'toys';
+  readonly toys: readonly ToyValues[] = [];
+  /** Which of them the character carries when it carries a toy. */
+  readonly held: number = 0;
+
+  static override key = 'ToyBox';
 }
 
-const toyName = 'favorite-toy';
+const savedAs = 'favorite-toys';
 
-export const getFavoriteToy = new Endpoint(
-  async () => ({ id: 'toy', toy: readable(loadSaved<ToyValues>(toyName)) }),
-  { schema: FavoriteToy, name: 'getFavoriteToy' },
-);
+const load = () => {
+  const saved = loadSaved<Partial<ToyBox>>(savedAs);
+  const toys = Array.isArray(saved?.toys) ? saved.toys.filter(isToy) : [];
+  const held = Number.isInteger(saved?.held) && toys[saved!.held!] ? saved!.held! : 0;
+  return { id: 'toys', toys, held };
+};
+const keep = (toys: readonly ToyValues[], held: number) => {
+  save(savedAs, { toys, held });
+  return { id: 'toys', toys, held };
+};
 
-export const saveFavoriteToy = new Endpoint(
+export const getToyBox = new Endpoint(async () => load(), { schema: ToyBox, name: 'getToyBox' });
+
+/** Adds a toy and hands it to the character. In a full box, it takes the place of the one carried. */
+export const addToy = new Endpoint(
   async (toy: ToyValues) => {
-    save(toyName, toy);
-    return { id: 'toy', toy };
+    const { toys, held } = load();
+    return isFull(toys)
+      ? keep(
+          toys.map((old, i) => (i === held ? toy : old)),
+          held,
+        )
+      : keep([...toys, toy], toys.length);
   },
-  { schema: FavoriteToy, name: 'saveFavoriteToy', sideEffect: true },
+  { schema: ToyBox, name: 'addToy', sideEffect: true },
 );
 
-export const removeFavoriteToy = new Endpoint(
+export const holdToy = new Endpoint(async (index: number) => keep(load().toys, index), {
+  schema: ToyBox,
+  name: 'holdToy',
+  sideEffect: true,
+});
+
+/** Takes the carried toy away for good. */
+export const removeToy = new Endpoint(
   async () => {
-    forget(toyName);
-    return { id: 'toy', toy: null };
+    const { toys, held } = load();
+    return keep(
+      toys.filter((_, i) => i !== held),
+      0,
+    );
   },
-  { schema: FavoriteToy, name: 'removeFavoriteToy', sideEffect: true },
+  { schema: ToyBox, name: 'removeToy', sideEffect: true },
 );
 
-/** The saved toy, or none when what is saved isn't one. */
-function readable(saved: ToyValues | undefined): ToyValues | null {
-  const whole =
-    typeof saved?.picture === 'string' &&
+export const isFull = (toys: readonly ToyValues[]) => toys.length >= toysAllowed[currentPlan()];
+
+/** What to call a toy, also when the child gave it no name. */
+export const nameOf = (toy: ToyValues) => toy.name || 'My favorite toy';
+
+function isToy(saved: ToyValues): boolean {
+  return (
+    typeof saved?.name === 'string' &&
+    typeof saved.picture === 'string' &&
     saved.picture.startsWith('data:image/') &&
     saved.width > 0 &&
     saved.height > 0 &&
     Array.isArray(saved.hold) &&
     saved.hold.length === 2 &&
-    saved.hold.every(Number.isFinite);
-  return whole ? saved : null;
+    saved.hold.every(Number.isFinite)
+  );
 }

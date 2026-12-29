@@ -16,7 +16,7 @@ import {
   wornSheet,
 } from './art';
 import { ToyPicture } from '@/toy/ToyInHand';
-import type { ToyValues } from '@/toy/toy';
+import { nameOf, type ToyValues } from '@/toy/toy';
 
 import { Crop } from './Crop';
 import { InHand } from './Hero';
@@ -205,16 +205,27 @@ function AccessoryPicture({
   );
 }
 
-/** The child's own toy, as painted from their photo. */
+/** One of the child's own toys, with the name they gave it. */
 export function toyOption(toy: ToyValues): Option {
   return {
-    label: 'My favorite toy',
+    label: nameOf(toy),
     render: ({ w, h }) => {
-      const s = Math.min((w * 0.82) / toy.width, (h * 0.82) / toy.height);
+      const room = toy.name ? h - 20 : h;
+      const s = Math.min((w * 0.82) / toy.width, (room * 0.9) / toy.height);
       const [across, down] = [toy.width * s, toy.height * s];
       return (
-        <View style={{ width: w, height: h }}>
-          <ToyPicture toy={toy} box={[(w - across) / 2, (h - down) / 2, across, down]} />
+        <View style={{ width: w, height: h, alignItems: 'center' }}>
+          <ToyPicture toy={toy} box={[(w - across) / 2, (room - down) / 2, across, down]} />
+          {toy.name ? (
+            <Text
+              role="label"
+              style={[styles.plusLabel, { marginTop: room - 2, maxWidth: w - 8 }]}
+              accessible={false}
+              numberOfLines={1}
+            >
+              {toy.name}
+            </Text>
+          ) : null}
         </View>
       );
     },

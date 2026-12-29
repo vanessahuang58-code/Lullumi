@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import type { Kid } from '@/avatar/options';
 import { Image } from '@/ui/Image';
 
-import { getFavoriteToy, type ToyValues } from './toy';
+import { getToyBox, type ToyValues } from './toy';
 
 /** How the toy goes in each kid's closed hand, on the kid's own painting. */
 const places: Readonly<
@@ -22,7 +22,7 @@ const places: Readonly<
   boy: { grip: [74, 490], most: { w: 140, h: 176 } },
 };
 
-/** The child's favorite toy, to go under the fingers of their character's closed hand. */
+/** The toy the child picked, to go under the fingers of their character's closed hand. */
 export function ToyInHand({ kid }: { readonly kid: Kid }) {
   // Loads on its own, so the kid never blinks out while the toy comes in.
   return (
@@ -33,7 +33,8 @@ export function ToyInHand({ kid }: { readonly kid: Kid }) {
 }
 
 function Carried({ kid }: { readonly kid: Kid }) {
-  const { toy } = useSuspense(getFavoriteToy);
+  const { toys, held } = useSuspense(getToyBox);
+  const toy = toys[held];
   if (!toy) return null;
   const { grip, most } = places[kid];
   const scale = Math.min(most.w / toy.width, most.h / toy.height);
@@ -48,7 +49,7 @@ export function ToyPicture({
   toy,
   box: [left, top, width, height],
 }: {
-  readonly toy: ToyValues;
+  readonly toy: Pick<ToyValues, 'picture'>;
   readonly box: readonly [number, number, number, number];
 }) {
   return (

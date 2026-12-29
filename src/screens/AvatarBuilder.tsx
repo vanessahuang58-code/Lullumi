@@ -73,7 +73,7 @@ import { Zoom } from '@/avatar/zoom';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { AddToy } from '@/toy/AddToy';
-import { getFavoriteToy } from '@/toy/toy';
+import { getToyBox, holdToy, isFull, nameOf } from '@/toy/toy';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
@@ -830,7 +830,7 @@ function KidChoices({
   }
 }
 
-/** Everything the kid can wear or carry, and the child's own toy. */
+/** Everything the kid can wear or carry, and the child's own toys. */
 function Magic({
   look,
   onChange,
@@ -840,10 +840,11 @@ function Magic({
   readonly onChange: (part: KidPart, look: LookValues) => void;
   readonly onAddToy: () => void;
 }) {
-  const { toy } = useSuspense(getFavoriteToy);
+  const ctrl = useController();
+  const { toys, held } = useSuspense(getToyBox);
   const kid = look.kid;
   const all: readonly Accessory[] = accessories;
-  const worn = look.accessories.filter((a) => a !== favoriteToy || toy);
+  const worn = look.accessories.filter((a) => a !== favoriteToy || toys.length);
   const wear = (part: KidPart, next: readonly number[]) =>
     onChange(part, { ...look, accessories: next });
   const picture = (a: number): Option => {
@@ -873,17 +874,24 @@ function Magic({
     },
     // Cutting a toy out of a photo needs the browser, so the iPhone app doesn't offer it yet.
     ...(Platform.OS === 'web'
-      ? [{ option: addOption(toy ? 'New toy' : 'Add your own'), on: false, pick: onAddToy }]
-      : []),
-    ...(toy
       ? [
           {
-            option: toyOption(toy),
-            on: worn.includes(favoriteToy),
-            pick: () => toggle(favoriteToy),
+            option: addOption(toys.length && isFull(toys) ? 'New toy' : 'Add your own'),
+            on: false,
+            pick: onAddToy,
           },
         ]
       : []),
+    ...toys.map((toy, i) => ({
+      option: toyOption(toy),
+      on: worn.includes(favoriteToy) && i === held,
+      pick: () => {
+        // Swapping one toy for another keeps a toy in the hand.
+        const carrying = worn.includes(favoriteToy);
+        if (i !== held) void ctrl.fetch(holdToy, i);
+        if (!carrying || i === held) toggle(favoriteToy);
+      },
+    })),
     ...accessoriesFor(kid)
       .filter((a) => a !== favoriteToy)
       .map((a) => ({ option: picture(a), on: worn.includes(a), pick: () => toggle(a) })),
@@ -895,7 +903,11 @@ function Magic({
       options={tiles.map((t) => t.option)}
       picked={-1}
       isOn={(i) => tiles[i]!.on}
-      says={worn.length ? worn.map((a) => all[a]!.name).join(', ') : 'Tap to wear or take off'}
+      says={
+        worn.length
+          ? worn.map((a) => (a === favoriteToy ? nameOf(toys[held]!) : all[a]!.name)).join(', ')
+          : 'Tap to wear or take off'
+      }
       onPick={(i) => tiles[i]!.pick()}
       size={{ w: 92, h: 82 }}
     />

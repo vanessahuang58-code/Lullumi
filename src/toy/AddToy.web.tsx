@@ -5,13 +5,14 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { choosePhoto, takePhoto } from '@/photo/photo';
+import { removeBlocked } from '@/safety/blockedWords';
 import { storybook } from '@/theme/palette';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { AddToyProps } from './AddToy';
 import { loadCutter } from './cutter';
-import { startCutting, type Cutting, type FoundToy, type Place } from './cutToy';
-import { getFavoriteToy, removeFavoriteToy, saveFavoriteToy, type ToyValues } from './toy';
+import { startCutting, type Cutting, type DrawnToy, type FoundToy, type Place } from './cutToy';
+import { addToy, getToyBox, isFull, nameOf, removeToy } from './toy';
 import { ToyPicture } from './ToyInHand';
 import { TracePad } from './TracePad';
 
@@ -22,17 +23,21 @@ type Step =
       readonly photo: string;
       readonly cutting: Cutting;
     }
-  | { readonly at: 'ready'; readonly toy: ToyValues };
+  | { readonly at: 'ready'; readonly toy: DrawnToy };
 
 /**
  * "Add your own": the child's favorite toy becomes something their character
- * carries. A grown-up okays the camera each time this opens, the child colors over the
- * toy in the photo, and it is cut out and repainted on this device. The photo
- * is only ever held here, so leaving any step throws it away.
+ * carries. A grown-up okays the camera and our painter each time this opens,
+ * the child colors over the toy in the photo, it is cut out and drawn, and the
+ * child names it. Only the cut-out toy goes to our painter. The photo is only
+ * ever held here, so leaving any step throws it away.
  */
 export function AddToy({ onAdded, onRemoved, onClose }: AddToyProps) {
   const ctrl = useController();
-  const { toy: had } = useSuspense(getFavoriteToy);
+  const { toys, held } = useSuspense(getToyBox);
+  /** The toy that a new one takes the place of. */
+  const old = isFull(toys) ? toys[held] : undefined;
+  const carried = toys[held];
   const [step, setStep] = useState<Step>({ at: 'invite' });
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -61,16 +66,16 @@ export function AddToy({ onAdded, onRemoved, onClose }: AddToyProps) {
     case 'invite':
       return (
         <Page
-          title={had ? 'Bring a new toy?' : 'Add your own!'}
+          title={carried ? 'Bring a new toy?' : 'Add your own!'}
           says={
-            had
-              ? 'You can bring one favorite toy at a time. A new one takes this one’s place.'
+            old
+              ? `A new toy takes the place of ${old.name || 'this one'}.`
               : 'Take a picture of your favorite toy, and it can become part of this world!'
           }
           onClose={onClose}
         >
-          {had ? (
-            <ToyOnShow toy={had} side={150} />
+          {carried ? (
+            <ToyOnShow toy={carried} name={nameOf(carried)} side={150} />
           ) : (
             <Text style={styles.icon} accessible={false}>
               🧸
@@ -85,12 +90,12 @@ export function AddToy({ onAdded, onRemoved, onClose }: AddToyProps) {
             }}
           />
           <Quiet label="Not now" onPress={onClose} />
-          {had ? (
+          {carried ? (
             <Quiet
-              label="Take my toy away"
+              label={`Take ${carried.name || 'this toy'} away`}
               onPress={() =>
                 work(async () => {
-                  await ctrl.fetch(removeFavoriteToy);
+                  await ctrl.fetch(removeToy);
                   onRemoved();
                 }, 'That didn’t work. Try again.')
               }
@@ -102,7 +107,7 @@ export function AddToy({ onAdded, onRemoved, onClose }: AddToyProps) {
       return (
         <Page
           title="Get your grown-up!"
-          says="A grown-up says yes to the camera."
+          says="A grown-up says yes to the camera and the painter."
           onClose={onClose}
         >
           <CameraOk onOk={() => setStep({ at: 'camera' })} />
@@ -142,27 +147,77 @@ export function AddToy({ onAdded, onRemoved, onClose }: AddToyProps) {
       );
     case 'ready':
       return (
-        <Page
-          title="Ta-da!"
-          says="Your toy is part of this world now!"
-          problem={problem}
+        <NameIt
+          toy={step.toy}
+          onName={async (name) => {
+            await ctrl.fetch(addToy, { ...step.toy, name });
+            onAdded();
+          }}
+          onAgain={() => setStep({ at: 'camera' })}
           onClose={onClose}
-        >
-          <ToyOnShow toy={step.toy} side={230} />
-          <Big
-            label="I love it!"
-            disabled={busy}
-            onPress={() =>
-              work(async () => {
-                await ctrl.fetch(saveFavoriteToy, step.toy);
-                onAdded();
-              }, 'Your toy couldn’t be saved. Try again.')
-            }
-          />
-          <Quiet label="Try another picture" onPress={() => setStep({ at: 'camera' })} />
-        </Page>
+        />
       );
   }
+}
+
+/** The drawn toy, and what the child calls it. They may leave it without a name. */
+function NameIt({
+  toy,
+  onName,
+  onAgain,
+  onClose,
+}: {
+  readonly toy: DrawnToy;
+  readonly onName: (name: string) => Promise<void>;
+  readonly onAgain: () => void;
+  readonly onClose: () => void;
+}) {
+  const [typed, setTyped] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const name = typed.trim().replace(/\s+/g, ' ');
+  const done = async () => {
+    if (busy) return;
+    if (removeBlocked(name, { name: true }).removed.length) {
+      setProblem('Let’s pick a different name for your toy.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await onName(name);
+    } catch {
+      setProblem('Your toy couldn’t be saved. Try again.');
+      setBusy(false);
+    }
+  };
+  return (
+    <Page
+      title="Ta-da!"
+      says="Your toy is part of this world now! What is its name?"
+      problem={problem}
+      onClose={onClose}
+    >
+      <ToyOnShow toy={toy} name={name || 'Your toy, drawn'} side={210} />
+      <View style={styles.name}>
+        <Input
+          size="lg"
+          value={typed}
+          onChangeText={(text) => {
+            setTyped(text);
+            setProblem(null);
+          }}
+          onSubmitEditing={done}
+          maxLength={20}
+          autoCapitalize="words"
+          autoCorrect={false}
+          accessibilityLabel="Your toy’s name"
+          placeholder="Your toy’s name"
+        />
+      </View>
+      <Big label={name ? `Hello, ${name}!` : 'I love it!'} disabled={busy} onPress={done} />
+      <Quiet label="Try another picture" onPress={onAgain} />
+    </Page>
+  );
 }
 
 /** The middle of the photo, where a toy most often is: the first guess, before any coloring. */
@@ -175,7 +230,7 @@ function ColorOver({
   onClose,
 }: {
   readonly step: Extract<Step, { at: 'color' }>;
-  readonly onToy: (toy: ToyValues) => void;
+  readonly onToy: (toy: DrawnToy) => void;
   readonly onAgain: () => void;
   readonly onClose: () => void;
 }) {
@@ -221,10 +276,14 @@ function ColorOver({
         }}
       />
       <View style={styles.row}>
-        <Quiet label="✨ Find it for me" onPress={() => find(strokes.length ? strokes : guess)} />
+        <Quiet
+          label="✨ Find it for me"
+          disabled={painting}
+          onPress={() => find(strokes.length ? strokes : guess)}
+        />
         <Quiet
           label="Start over"
-          disabled={!strokes.length && !found}
+          disabled={painting || (!strokes.length && !found)}
           onPress={() => {
             latest.current++;
             setStrokes([]);
@@ -234,22 +293,22 @@ function ColorOver({
         />
       </View>
       <Big
-        label={painting ? 'Painting your toy…' : 'That’s my toy!'}
+        label={painting ? 'Drawing your toy…' : 'That’s my toy!'}
         disabled={!found || painting}
         onPress={async () => {
           if (!found) return;
           setPainting(true);
-          // Lets the button say so before the painting, which holds the page for a moment.
+          // Lets the button say so before the drawing, which can hold the page for a moment.
           await new Promise((done) => setTimeout(done, 50));
           try {
-            onToy(found.paint());
+            onToy(await found.draw());
           } catch {
             setProblem('That didn’t work. Try again.');
             setPainting(false);
           }
         }}
       />
-      <Quiet label="Take another picture" onPress={onAgain} />
+      <Quiet label="Take another picture" disabled={painting} onPress={onAgain} />
     </Page>
   );
 }
@@ -263,9 +322,10 @@ function CameraOk({ onOk }: { readonly onOk: () => void }) {
         For the grown-up
       </Text>
       <Text role="body" style={styles.cardText}>
-        Is it OK to use the camera to take a picture of a toy? The photo stays on this device. We
-        cut out the toy, then throw the photo away. Nothing is sent to us or anyone else. Please
-        keep people out of the picture.
+        Is it OK to take a picture of a toy? The photo stays on this device. We cut out the toy and
+        send only that to our online painter, which draws it like a storybook. The painter doesn’t
+        keep it, and we throw the photo away. The toy’s name stays on this device. Please keep
+        people out of the picture.
       </Text>
       <Text role="label" nativeID="camera-sum" style={styles.sum}>
         To say yes: what is {question}?
@@ -286,20 +346,24 @@ function CameraOk({ onOk }: { readonly onOk: () => void }) {
           Not quite. Here’s a new one to try.
         </Text>
       ) : null}
-      <Big label="Yes, the camera is OK" disabled={answer === ''} onPress={check} />
+      <Big label="Yes, that’s OK" disabled={answer === ''} onPress={check} />
     </View>
   );
 }
 
-function ToyOnShow({ toy, side }: { readonly toy: ToyValues; readonly side: number }) {
+function ToyOnShow({
+  toy,
+  name,
+  side,
+}: {
+  readonly toy: DrawnToy;
+  readonly name: string;
+  readonly side: number;
+}) {
   const scale = side / Math.max(toy.width, toy.height);
   const [w, h] = [toy.width * scale, toy.height * scale];
   return (
-    <View
-      accessibilityRole="image"
-      accessibilityLabel="Your toy, painted"
-      style={{ width: w, height: h }}
-    >
+    <View accessibilityRole="image" accessibilityLabel={name} style={{ width: w, height: h }}>
       <ToyPicture toy={toy} box={[0, 0, w, h]} />
     </View>
   );
@@ -426,6 +490,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 440,
   },
+  name: { width: '100%', maxWidth: 320 },
   icon: { fontSize: 84, lineHeight: 104 },
   problem: { color: storybook.gold, textAlign: 'center', maxWidth: 440 },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },

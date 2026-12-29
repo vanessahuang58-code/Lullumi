@@ -2,7 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { halfToFloat } from '@/halfFloats';
 
-import { holdPoint, paintToy, tidyMask } from './paint';
+import { holdPoint, liftOff, paintToy, tidyMask } from './paint';
 
 /** A square picture where `on` decides which pixels count. */
 const grid = (side: number, on: (x: number, y: number) => boolean) =>
@@ -62,5 +62,32 @@ describe('a painted toy', () => {
     const [x, y] = holdPoint(painted);
     expect(at(Math.round(x * side), Math.round(y * side))[3]).toBeGreaterThan(0);
     expect(x).toBeLessThan(0.5);
+  });
+});
+
+describe('a drawing from our painter', () => {
+  const [w, h] = [80, 80];
+  /** White page, faint shadow below, and an ink ring around a white toy. */
+  const page = new Uint8ClampedArray(w * h * 4).fill(255);
+  const draw = (radius: number, color: readonly number[], cy = 40) => {
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++)
+        if (Math.hypot(x - 40, y - cy) < radius) page.set(color, (y * w + x) * 4);
+  };
+  const alpha = (x: number, y: number) => lifted.data[(y * w + x) * 4 + 3];
+  draw(18, [228, 226, 230], 52);
+  draw(22, [50, 25, 25], 36);
+  draw(17, [250, 250, 250], 36);
+  const lifted = liftOff({ data: page, width: w, height: h })!;
+
+  it('loses the page and the shadow, and keeps a white toy whole', () => {
+    expect(alpha(2, 2)).toBe(0);
+    expect(alpha(40, 66)).toBe(0);
+    expect(alpha(40, 36)).toBe(255);
+  });
+
+  it('is nothing when the page is empty', () => {
+    const data = new Uint8ClampedArray(w * h * 4).fill(255);
+    expect(liftOff({ data, width: w, height: h })).toBeNull();
   });
 });

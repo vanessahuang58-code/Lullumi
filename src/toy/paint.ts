@@ -314,6 +314,48 @@ function distanceIn(inside: Float32Array, w: number, h: number): Float32Array {
 }
 
 /**
+ * Lifts a drawing off the white page it was painted on, along with any faint
+ * shadow there: everything pale that reaches the page's edge goes, up to the
+ * ink around the toy. Null when that leaves next to nothing, or nearly all of it.
+ */
+export function liftOff({ data, width: w, height: h }: Pixels): Pixels | null {
+  const size = w * h;
+  const page = new Uint8Array(size);
+  const isPale = (i: number) => {
+    const [r, g, b] = [data[i * 4]!, data[i * 4 + 1]!, data[i * 4 + 2]!];
+    return Math.min(r, g, b) > 170 && Math.max(r, g, b) - Math.min(r, g, b) < 22;
+  };
+  const found: number[] = [];
+  const visit = (i: number) => {
+    if (page[i] || !isPale(i)) return;
+    page[i] = 1;
+    found.push(i);
+  };
+  for (let x = 0; x < w; x++) for (const i of [x, size - 1 - x]) visit(i);
+  for (let y = 0; y < h; y++) for (const i of [y * w, y * w + w - 1]) visit(i);
+  for (let next = 0; next < found.length; next++) {
+    const i = found[next]!;
+    const x = i % w;
+    if (x > 0) visit(i - 1);
+    if (x < w - 1) visit(i + 1);
+    if (i >= w) visit(i - w);
+    if (i < size - w) visit(i + w);
+  }
+  const part = 1 - found.length / size;
+  if (part < 0.03 || part > 0.95) return null;
+  // Softened, then drawn in a little, so no white of the page shows along the ink.
+  const inside = blurred(
+    Float32Array.from(page, (p) => 1 - p),
+    w,
+    h,
+    1,
+  );
+  const lifted = data.slice();
+  for (let i = 0; i < size; i++) lifted[i * 4 + 3] = 255 * smooth(0.55, 0.95, inside[i]!);
+  return { data: lifted, width: w, height: h };
+}
+
+/**
  * Where a hand holds the toy, as parts of its width and height: what sticks out
  * the most on its left between its shoulders and its hips, such as a bear's arm
  * or the back of a car.
