@@ -11,13 +11,13 @@ export function looksSeen(): readonly (readonly ArtStyle[])[] {
   return saved.map((time) => time.flatMap((number) => artStyle(number) ?? []));
 }
 
-/** Notes the looks shown now, on top of the ones `before`. */
+/** Notes the looks shown now, by number, on top of the ones `before`. */
 export function noteLooks(
-  shown: readonly ArtStyle[],
+  shown: readonly number[],
   before: readonly (readonly ArtStyle[])[],
 ): void {
   save(
     savedName,
-    [shown, ...before].slice(0, seenTimes).map((time) => time.map(({ number }) => number)),
+    [shown, ...before.map((time) => time.map(({ number }) => number))].slice(0, seenTimes),
   );
 }

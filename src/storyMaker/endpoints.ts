@@ -3,7 +3,7 @@ import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint'
 import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
 import { styleForStory } from '@/artStyles/forStory';
-import { looksSeen } from '@/artStyles/looksSeen';
+import { looksSeen, noteLooks } from '@/artStyles/looksSeen';
 import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
@@ -202,19 +202,20 @@ export const makeStory = new Endpoint(
       async () => {
         const made = await makeSafely(input);
         entry = made.entry;
-        return {
-          ...made,
-          pictureStyle: styleForStory(
-            toldIdea(input.idea, input.spark),
-            {
-              title: made.story.title,
-              bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
-              scenes: made.story.scenes,
-            },
-            pictureStyle,
-            looksSeen(),
-          ),
-        };
+        const seen = looksSeen();
+        const look = styleForStory(
+          toldIdea(input.idea, input.spark),
+          {
+            title: made.story.title,
+            bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
+            scenes: made.story.scenes,
+          },
+          pictureStyle,
+          seen,
+        );
+        // The front page shows no looks to pick from: the story's own is the one that was seen.
+        if (pictureStyle === undefined) noteLooks([look], seen);
+        return { ...made, pictureStyle: look };
       },
       // Read the notebook again: another story may have been made meanwhile.
       () => save(notebookName, writeInNotebook(savedNotebook(), entry)),

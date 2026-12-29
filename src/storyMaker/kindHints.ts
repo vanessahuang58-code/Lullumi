@@ -1,3 +1,4 @@
+import { newSeed, seededRandom } from './random';
 import { storyKinds, type StoryKind } from './types';
 
 /** Words that point to a kind of story. */
@@ -106,5 +107,5 @@ export function kindHint(idea: string): StoryKind | undefined {
 export function surpriseKind(idea: string): StoryKind {
   if (kindHint(idea) === 'bedtime') return 'bedtime';
   const byDay = storyKinds.filter((kind) => kind !== 'bedtime');
-  return byDay[Math.floor(Math.random() * byDay.length)]!;
+  return seededRandom(newSeed()).pick(byDay);
 }

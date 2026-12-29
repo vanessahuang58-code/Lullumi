@@ -193,7 +193,7 @@ function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
       }),
     [lookFor, kind, seen],
   );
-  const shown = looks.top.map((r) => r.style);
+  const shown = looks.top.map((r) => r.style.number);
   const note = useEffectEvent(() => noteLooks(shown, seen));
   useEffect(() => note(), [looks]);
   // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
@@ -203,7 +203,7 @@ function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
   return (
     <>
       <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
-      <MakeRow starter={starter} make={() => starter.make(pickedStyle ?? shown[0]?.number)} />
+      <MakeRow starter={starter} make={() => starter.make(pickedStyle ?? shown[0])} />
     </>
   );
 }
