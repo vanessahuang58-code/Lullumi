@@ -5541,7 +5541,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Maple the red panda never throws anything away, and never gives anything back. It all goes in the bag. When {name}’s lucky button falls in, they have to climb in after it, past the string, past the spoons, all the way down to a country that nobody knew was there. It’s ruled by a sock. And he has some questions about Maple’s rules.',
+      'Maple the red panda never throws anything away, and never gives anything back. It all goes in the bag. When {name}’s lucky button falls in, there’s only one thing to do: climb in after it, past the string, past the spoons, all the way down to a country that nobody knew was there. It’s ruled by a sock. And he has some questions about Maple’s rules.',
     pages: 17,
     load: () => import('./starter/lumiverse/all-the-way-down-in-maples-bag'),
   },
@@ -5591,7 +5591,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'friends',
     blurb:
-      'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine.',
+      'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine. This is a funny book about something sad: missing Grandma, who died in the spring.',
     pages: 16,
     load: () => import('./starter/lumiverse/asked-for-a-plumber-got-a-unicorn'),
   },

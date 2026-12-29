@@ -126,7 +126,7 @@ export default {
   mood: 'daytime',
   genre: 'friends',
   blurb:
-    'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine.',
+    'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine. This is a funny book about something sad: missing Grandma, who died in the spring.',
   lesson:
     'Feelings that nobody talks about leak out somewhere. It helps to say them out loud, and to have somebody who listens.',
   artStyle:

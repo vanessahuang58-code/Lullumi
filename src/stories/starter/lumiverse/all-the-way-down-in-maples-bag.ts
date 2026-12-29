@@ -132,7 +132,7 @@ export default {
   mood: 'daytime',
   genre: 'friends',
   blurb:
-    'Maple the red panda never throws anything away, and never gives anything back. It all goes in the bag. When {name}’s lucky button falls in, they have to climb in after it, past the string, past the spoons, all the way down to a country that nobody knew was there. It’s ruled by a sock. And he has some questions about Maple’s rules.',
+    'Maple the red panda never throws anything away, and never gives anything back. It all goes in the bag. When {name}’s lucky button falls in, there’s only one thing to do: climb in after it, past the string, past the spoons, all the way down to a country that nobody knew was there. It’s ruled by a sock. And he has some questions about Maple’s rules.',
   lesson:
     'Holding on to everything isn’t the same as taking care of it. Sharing makes a treasure worth more.',
   artStyle:

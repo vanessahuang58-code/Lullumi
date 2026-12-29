@@ -187,7 +187,7 @@ export default {
     },
     {
       afterPage: 12,
-      ask: 'The littlest button won’t come out from under the shelf. What should {name} do: wait for it, or sing to it?',
+      ask: 'There’s one more button, the littlest one, and it’s still under the shelf. What should {name} do: wait for it, or sing to it?',
       options: [
         {
           icon: '🤫',

@@ -4,7 +4,7 @@ import type { PageTexts, StarterStory } from '../types';
 const step1: PageTexts = [
   'Stretch is hiding. We can see him.',
   'Plop! It sits on his head.',
-  '“Tell it!” says {name}. “I CAN’T.”',
+  '“Say you’re not a mountain!” “I CAN’T.”',
   'It’s happy! It SNOWS on him.',
   'A goat climbs up. Tap, tap, tap.',
   'The cloud talks. And talks. And talks.',
@@ -170,7 +170,7 @@ export default {
         {
           icon: '🗿',
           label: 'Stand very still',
-          line: '“Stand very still,” says {name}. So Stretch does. A bird sits on his nose. He lets it.',
+          line: '“Stand very still,” says {name}. So Stretch does. A bird sits on his nose, has a nap, and flies away. He still doesn’t move.',
         },
         {
           icon: '🪨',
@@ -186,12 +186,12 @@ export default {
         {
           icon: '☝️',
           label: 'Count him in',
-          line: '“One, two, three,” says {name}. On three, nothing comes out. On four, something does.',
+          line: '“I’ll count to three,” says {name}, “and then you shout.” Stretch nods. It’s a long way to nod.',
         },
         {
           icon: '📣',
           label: 'Shout, too',
-          line: '“HELLO UP THERE!” shouts {name}. And then a second voice joins in, a bit wobbly, and very high up.',
+          line: '“I’ll shout, too,” says {name}. “Then there’ll be two of us.” Stretch takes a big breath. It has a long way to go down.',
         },
       ],
     },
