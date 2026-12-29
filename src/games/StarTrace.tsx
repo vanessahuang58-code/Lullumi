@@ -1,6 +1,6 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import { StyleSheet, View, type ViewStyle, type GestureResponderEvent } from 'react-native';
 
 import twinkle from '@/assets/sounds/twinkle.mp3';
 import { say } from '@/reading/speech';
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
     userSelect: 'none',
     // Or a finger that traces down also scrolls the page, and the stars slide away from it.
     touchAction: 'none',
-  },
+  } as ViewStyle,
   line: {
     position: 'absolute',
     height: lineWidth,
