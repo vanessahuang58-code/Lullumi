@@ -108,6 +108,7 @@ export const crew: readonly CrewFriend[] = [
       'just-one-more-minute-luna',
       'luna-is-not-scared-of-thunder',
       'im-here-where-are-you',
+      'star-in-the-lost-and-found',
     ],
   },
   {
@@ -142,7 +143,12 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Doesn’t like surprise hugs or being picked up. She needs her space.',
     gift: 'Teaches everyone to “ask first”, and when she chooses to cuddle, it means the world.',
     fact: '“My whiskers are about as wide as I am. If my whiskers fit, I fit!”',
-    books: ['please-do-not-hug-nova', 'nova-of-the-rooftops', 'nova-does-not-fall'],
+    books: [
+      'please-do-not-hug-nova',
+      'nova-of-the-rooftops',
+      'nova-does-not-fall',
+      'case-of-the-green-moon',
+    ],
   },
   {
     id: 'moonmoths',
@@ -176,7 +182,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Very hard to get going in the morning, and a little grumpy when he’s tired.',
     gift: 'Once he’s rested, nobody is stronger. He shows kids that sleep is a superpower.',
     fact: '“I’m eating extra berries so my tummy stays full all winter. Then I’ll sleep until the flowers come back.”',
-    books: ['barnaby-is-awake-almost', 'the-grumpy-morning-club'],
+    books: ['barnaby-is-awake-almost', 'the-grumpy-morning-club', 'barnabys-dream-got-out'],
   },
   {
     id: 'cheddar',
@@ -239,7 +245,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Hates being stared at for being so tall, so he scrunches down and hides behind trees (it does not work).',
     gift: 'Learns his height helps everyone, and that friends look at him because they like him.',
     fact: '“My tongue is so long I can clean my own ears with it. Please do not try this at home.”',
-    books: ['stretch-is-not-a-tree'],
+    books: ['stretch-is-not-a-tree', 'cloud-on-stretchs-head'],
   },
   {
     id: 'rascal',
@@ -331,7 +337,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Sharing his treasures is really, really hard.',
     gift: 'Discovers his collection is most special when it helps a friend.',
     fact: '“I was called a panda first, you know! Long before the big black-and-white one.” (Mochi: “We share the name!”)',
-    books: ['whats-in-maples-bag'],
+    books: ['whats-in-maples-bag', 'all-the-way-down-in-maples-bag'],
   },
   {
     id: 'mochi',
@@ -363,7 +369,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'He takes longer to walk, answer and learn, and sometimes feels left behind when others rush.',
     gift: 'Going slow means he sees the details others miss. Friends learn to wait for him.',
     fact: '“My shell isn’t a coat I can take off. It’s part of me. It’s where I nap, and it grows bigger as I grow.”',
-    books: ['mimi-takes-the-long-way'],
+    books: ['mimi-takes-the-long-way', 'town-on-mimis-back'],
   },
   {
     id: 'bramble',
@@ -380,7 +386,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Worries a lot. When she’s scared she curls up and can’t move.',
     gift: 'Her worrying makes her prepared, and friends’ kind words help her uncurl, one brave step at a time.',
     fact: '“When I get scared, I curl into a tight prickly ball. Then I peek out, one nose-wiggle at a time.”',
-    books: ['what-if-said-bramble'],
+    books: ['what-if-said-bramble', 'bramble-goes-to-the-end-of-the-world'],
   },
   {
     id: 'gumdrop',
@@ -395,7 +401,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'A very picky eater who needs his comfort blanket. New foods and places feel scary.',
     gift: 'Tries one tiny new thing at a time, and sometimes lends his blanket to a friend who needs it more.',
     fact: '“I only eat gum leaves. They’re my favorite. I’m a little picky... okay, a LOT picky.”',
-    books: ['gumdrop-will-not-eat-that'],
+    books: ['gumdrop-will-not-eat-that', 'blanket-that-wanted-a-day-off'],
   },
   {
     id: 'lulu',
@@ -458,7 +464,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Clumsy and embarrassed about being so big. Things keep getting knocked over.',
     gift: 'His size makes him the perfect bridge when friends need to cross.',
     fact: '“Birds are the dinosaurs that are still here today. So Merlin is basically my cousin!”',
-    books: ['tiny-is-not-tiny'],
+    books: ['tiny-is-not-tiny', 'tinys-egg-hatches-a-moon'],
   },
   {
     id: 'fizz',
@@ -474,7 +480,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Hiccups sparks when he’s nervous. Accidents he can’t control, and he’s embarrassed.',
     gift: 'Learns accidents happen to everyone, and friends just help clean up.',
     fact: '“In the land where Dream’s family comes from, dragons bring rain and good luck. That’s why there’s a dragon dance at New Year!”',
-    books: ['sparkys-great-big-tale'],
+    books: ['sparkys-great-big-tale', 'finally-the-story-about-the-goat'],
   },
   {
     id: 'opal',
@@ -490,7 +496,7 @@ export const crew: readonly CrewFriend[] = [
     hard: 'Feels pressure to be perfect and is afraid of making mistakes.',
     gift: 'Shows that even magical friends mess up, and that’s okay.',
     fact: '“I’m the national animal of Scotland! It’s true, look it up!”',
-    books: ['opal-and-the-grey-day'],
+    books: ['opal-and-the-grey-day', 'asked-for-a-plumber-got-a-unicorn'],
   },
 ];
 
