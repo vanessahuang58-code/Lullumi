@@ -3,7 +3,7 @@ import { Button, Heading, Inline, Stack } from '@reactive/silk-native';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import hazel from '@/assets/crew/cutout/hazel.webp';
+import hazel from '@/assets/games/hosts/hazel.webp';
 import { GameShell } from '@/games/GameShell';
 import { PickMeaning } from '@/games/MeaningMatch';
 import { meaningRound } from '@/games/rounds';

@@ -2,7 +2,7 @@ import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
-import lumi from '@/assets/crew/cutout/lumi.webp';
+import lumi from '@/assets/games/hosts/lumi.webp';
 import { GlowFrame } from '@/games/GlowFrame';
 import { Host } from '@/games/Host';
 import type { Earned } from '@/stickers/stickers';
