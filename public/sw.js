@@ -7,6 +7,18 @@ const { scope } = self.registration;
 const name = `lullumi:offline:${scope}`;
 const page = new URL('offline', scope).href;
 
+/** Runs in the game's page: opens the real one once it answers, which can be a while after the
+    browser says it is online. */
+function reopen() {
+  const look = () =>
+    fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(
+      () => location.reload(),
+      () => {},
+    );
+  addEventListener('online', look);
+  setInterval(look, 3000);
+}
+
 /** Keeps the game and its pictures on the device, and lets go of an older version's. */
 async function keep() {
   const response = await fetch(page);
@@ -15,7 +27,7 @@ async function keep() {
   // The game needs none of the app's scripts, and they aren't here without internet.
   const still = html
     .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, '')
-    .replace('</body>', `<script>addEventListener('online',()=>location.reload())</script></body>`);
+    .replace('</body>', `<script>(${reopen})()</script></body>`);
   const cache = await caches.open(name);
 
   const pictures = new Set(
