@@ -10,6 +10,9 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { GrownUps } from './GrownUps';
 
 jest.mock('@/facts/load');
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
 // A family in its first days, or after them.
 let mockPlan: { most: number; welcomeThrough?: string };
 jest.mock('@/storyMaker/plan', () => ({
