@@ -7,6 +7,7 @@ import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
 import { getBookmark } from '@/reader/settings';
+import { bookSteps, resumeStep } from '@/reader/steps';
 import { moodsOf } from '@/stories/catalog';
 import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
@@ -40,11 +41,13 @@ function OpenBook({ id, mood }: { readonly id: string; readonly mood?: string })
   const book = useSuspense(getBook, { book: id, language });
   const bookmark = useSuspense(getBookmark, { book: id });
   // Fixed when the book opens: finishing it clears the saved place, and must not turn night to day.
-  const [placeSaved] = useState(bookmark.step > 0);
+  const [placeSaved] = useState(
+    () => !!book && resumeStep(bookSteps({ ...book.story, mood: 'bedtime' }), bookmark.step) > 0,
+  );
   if (!book) return <NoBook />;
   const { story } = book;
-  const asked = mood ?? (placeSaved ? 'bedtime' : story.mood);
-  const readAs = moodsOf(story).find((kind) => kind === asked) ?? story.mood;
+  const wanted = mood ?? (placeSaved ? 'bedtime' : story.mood);
+  const readAs = moodsOf(story).find((kind) => kind === wanted) ?? story.mood;
   return (
     <>
       <Screen.Screen options={{ title: story.title }} />

@@ -33,7 +33,14 @@ import {
   saveReaderSettings,
   type ReaderSettingsValues,
 } from './settings';
-import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
+import {
+  bookSteps,
+  pickedLine,
+  reachableSteps,
+  resumeStep,
+  type Progress,
+  type Step,
+} from './steps';
 
 /**
  * A book from cover to ending. Bedtime books read in Night mode: always the
@@ -67,9 +74,7 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
 
   const steps = bookSteps(story);
   const restAt = steps.findIndex((step) => step.kind === 'rest');
-  // Places are saved at the rest moment, so a book read by day, which has none, starts over. So does
-  // one whose saved place is gone because the book changed shape.
-  const resumeAt = restAt >= 0 && bookmark.step < steps.length - 1 ? bookmark.step : 0;
+  const resumeAt = resumeStep(steps, bookmark.step);
 
   /** Opens the book as `heroName`, the name box's text with any blocked words out. */
   function open(heroName: string, from: number, picks: readonly number[]) {
