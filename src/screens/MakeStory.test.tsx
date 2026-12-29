@@ -23,7 +23,11 @@ jest.mock('@/storyMaker/plan', () => ({
 const mockPush = jest.fn();
 let mockParams: { type?: string } = {};
 
-jest.mock('@/reading/speech', () => ({ say: () => {}, hush: () => {} }));
+jest.mock('@/reading/speech', () => ({
+  say: () => {},
+  hush: () => {},
+  privateVoice: async () => undefined,
+}));
 
 let mockMightHear = true;
 let mockHearing: Hearing = 'ready';

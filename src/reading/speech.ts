@@ -24,14 +24,14 @@ export { narrateAs } from './recordedVoice';
  */
 export function say(
   text: string,
-  { slow = false, language = 'en', recorded = text, onDone }: SayOptions = {},
+  { slow = false, language = 'en', recorded = text, voice: chosen, onDone }: SayOptions = {},
 ): () => void {
   hush();
   const turn = ++sayings;
   const stop = () => {
     if (turn === sayings) hush();
   };
-  const deviceOnly = language !== 'en';
+  const deviceOnly = language !== 'en' || chosen !== undefined;
   const pending = deviceOnly ? undefined : prepareNarration(recorded);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   if (pending) ends?.wait(loadMs);
@@ -70,6 +70,10 @@ export function say(
     };
     sayFrom(0);
   };
+  if (chosen !== undefined) {
+    speak(chosen);
+    return stop;
+  }
   if (language !== 'en') {
     const known = deviceVoices.get(language);
     // At once where possible: some browsers only speak right after a tap.
@@ -117,14 +121,33 @@ async function deviceVoice(code: string): Promise<string | undefined> {
     Speech.getAvailableVoicesAsync().catch(() => []),
     new Promise<[]>((resolve) => setTimeout(() => resolve([]), voicesMs)),
   ]);
-  const normal = (language: string) => language.replace('_', '-').toLowerCase();
-  const base = (language: string) => normal(language).split('-')[0];
   const speakers = voices.filter((voice) => base(voice.language) === base(code));
-  // Only browsers say where a voice works; the app's own voices are all on the device.
-  const here = speakers.filter((voice) => !('localService' in voice) || voice.localService);
-  const choices = here.length > 0 ? here : speakers;
-  const found = choices.find((voice) => normal(voice.language) === normal(code)) ?? choices[0];
-  return found?.identifier;
+  const here = speakers.filter(isHere);
+  return closest(here.length > 0 ? here : speakers, code)?.identifier;
+}
+
+/**
+ * An English voice that works on this device itself, for words a family wrote:
+ * a browser may otherwise pick one that sends them to its maker to be spoken.
+ * None when every voice does, or the browser never lists any.
+ */
+export async function privateVoice(): Promise<string | undefined> {
+  const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
+  const english = voices.filter((voice) => base(voice.language) === 'en' && isHere(voice));
+  return closest(english, voiceCodes.en)?.identifier;
+}
+
+const normal = (language: string) => language.replace('_', '-').toLowerCase();
+const base = (language: string) => normal(language).split('-')[0];
+
+/** Only browsers say where a voice works; the app's own voices are all on the device. */
+function isHere(voice: Speech.Voice): boolean {
+  return !('localService' in voice) || voice.localService === true;
+}
+
+/** The voice for exactly this language code, else the first. */
+function closest(voices: readonly Speech.Voice[], code: string): Speech.Voice | undefined {
+  return voices.find((voice) => normal(voice.language) === normal(code)) ?? voices[0];
 }
 
 /** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
@@ -192,6 +215,8 @@ export interface SayOptions {
   readonly language?: Language;
   /** What the words are recorded under, if not the words themselves: see `partInWord`. */
   readonly recorded?: string;
+  /** One of the device's voices to say them with, such as `privateVoice`; never the recordings. */
+  readonly voice?: string;
   /** Called once when the voice stops: always, even if the device never reports. */
   readonly onDone?: (how: SayEnd) => void;
 }

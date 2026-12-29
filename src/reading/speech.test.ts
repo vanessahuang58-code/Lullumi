@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { hush, say } from './speech';
+import { hush, privateVoice, say } from './speech';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -126,5 +126,26 @@ describe('say', () => {
     expect(onDone).not.toHaveBeenCalled();
     jest.advanceTimersByTime(700);
     expect(onDone).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('privateVoice', () => {
+  it('never picks a voice that sends the words away', async () => {
+    const away = { identifier: 'away', language: 'en-US', localService: false };
+    getAvailableVoicesAsync.mockImplementationOnce(async () => [
+      away,
+      { identifier: 'here', language: 'en-GB', localService: true },
+    ]);
+    expect(await privateVoice()).toBe('here');
+    getAvailableVoicesAsync.mockImplementationOnce(async () => [away]);
+    expect(await privateVoice()).toBeUndefined();
+  });
+
+  it('is the voice that says the words', () => {
+    say('A dragon named Sparkle', { voice: 'here' });
+    expect(speak.mock.lastCall).toEqual([
+      'A dragon named Sparkle',
+      expect.objectContaining({ voice: 'here' }),
+    ]);
   });
 });

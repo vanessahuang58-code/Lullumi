@@ -36,6 +36,7 @@ import { NoticeCard } from '@/ui/Notice';
 import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
+import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
 import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
@@ -61,7 +62,7 @@ export function IdeaBox({
   readonly starter?: StoryStarter;
   readonly ask?: string;
   readonly example?: string;
-  /** Has a speaker that reads the question, for children who can't. */
+  /** Has speakers that read the question and the child's idea, for children who can't. */
   readonly spoken?: boolean;
   /** Offers story starters, which a true book has none of. */
   readonly sparks?: boolean;
@@ -131,6 +132,7 @@ export function IdeaBox({
         />
       </ByDay>
       <SayIdea spoken={talk} onKeyboard={() => box.current?.focus()} />
+      {spoken ? <HearIdea idea={talk?.shown ?? ''} disabled={listening} /> : null}
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
   );
