@@ -100,7 +100,8 @@ export function StarTap({ text, now }: StarTapProps) {
                 {
                   top: `${top}%`,
                   '--zoom': `${zoom}s`,
-                  animationDelay: after(n, ((z + 0.5) / zooming) * zoom),
+                  '--from': after(n, 0),
+                  '--turn': (z + 0.5) / zooming,
                   '--swing': swing,
                 } as CSSProperties
               }
@@ -167,10 +168,10 @@ function Art({ source, className }: { readonly source: number; readonly classNam
   );
 }
 
-/** The painted star's own edge, clockwise from the top in steps of 12 degrees: a tap beside it
-    catches nothing. Its five points are alike, so one is enough. */
+/** The edge of the gold in star.webp, without its glow, clockwise from the top in steps of 12
+    degrees: a tap beside it catches nothing. Its five points are alike, so one is enough. */
 const outline = Array.from({ length: 30 }, (_, step) => {
-  const reach = [32, 34, 28, 24, 23, 26][step % 6]!;
+  const reach = [32, 34, 29, 25, 24, 27][step % 6]!;
   const angle = (step * Math.PI) / 15;
   return `${(50 + reach * Math.sin(angle)).toFixed(1)}% ${(50 - reach * Math.cos(angle)).toFixed(1)}%`;
 }).join();
@@ -203,7 +204,7 @@ const css = `
 .star-tap .star-tap-cloud>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
 .star-tap-star{position:absolute;left:18%;bottom:12%;width:64%;aspect-ratio:1}
 .star-tap-peek{animation:star-tap-peek ease-in-out infinite both}
-.star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;animation:star-tap-over calc(var(--zoom)*var(--far,1)) linear infinite both}
+.star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;--lap:calc(var(--zoom)*var(--far,1));animation:star-tap-over var(--lap) calc(var(--from) + var(--turn)*var(--lap)) linear infinite both}
 @container (min-width:700px){.star-tap-zoom{--far:1.7}}
 .star-tap-back{animation-name:star-tap-back}
 .star-tap-loop{animation-name:star-tap-loop}

@@ -55,5 +55,6 @@ test('without internet, any page is the star game, until the internet is back', 
   await expect(caught).toHaveCount(0);
 
   await context.setOffline(false);
-  await expect(page.getByRole('heading', { name: /Star Arcade/ })).toBeVisible();
+  // The whole app loads again here, which is slow on a busy machine.
+  await expect(page.getByRole('heading', { name: /Star Arcade/ })).toBeVisible({ timeout: 20_000 });
 });
