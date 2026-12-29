@@ -27,6 +27,7 @@ import { NoticeCard } from '@/ui/Notice';
 import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 
+import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
 import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
@@ -47,7 +48,7 @@ export function IdeaBox({
   spoken = false,
 }: {
   readonly starter?: StoryStarter;
-  /** Has a speaker that reads the question, for children who can't. */
+  /** Has speakers that read the question and the child's idea, for children who can't. */
   readonly spoken?: boolean;
 }) {
   // Its own on each screen: the home page stays behind the story maker's.
@@ -103,6 +104,7 @@ export function IdeaBox({
           style={byDay && styles.mist}
         />
       </ByDay>
+      {spoken ? <HearIdea idea={starter?.idea ?? ''} /> : null}
       {starter?.tuckedAway ? <TuckedAway /> : null}
     </Stack>
   );
