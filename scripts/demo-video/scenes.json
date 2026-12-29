@@ -1,0 +1,97 @@
+[
+  {
+    "scene": "home",
+    "lines": ["Welcome to Lullumi.", "Stories where your child is the hero!"],
+    "camera": [
+      [0, 640, 360, 1.0],
+      [4.6, 640, 360, 1.05]
+    ]
+  },
+  {
+    "scene": "hair",
+    "lines": [
+      "First, make a character just like them.",
+      "Pick their hair, their skin, and their smile."
+    ],
+    "camera": [
+      [0, 640, 360, 1.0],
+      [1.2, 640, 350, 1.06]
+    ]
+  },
+  {
+    "scene": "outfits",
+    "lines": [
+      "Then dress them up!",
+      "Cozy hoodies, pirate outfits, princess gowns, even magic hair."
+    ],
+    "camera": [[0, 640, 350, 1.04]]
+  },
+  {
+    "scene": "boy",
+    "lines": ["There are so many ways to be you."],
+    "camera": [[0, 640, 350, 1.06]]
+  },
+  {
+    "scene": "friend",
+    "lines": ["Choose a friend to come along, and dress them up too."],
+    "camera": [[0, 640, 350, 1.04]]
+  },
+  {
+    "scene": "cover",
+    "lines": ["Next, open a book, and make the hero look like your child."],
+    "camera": [
+      [0, 640, 360, 1.0],
+      [1.0, 560, 400, 1.3]
+    ]
+  },
+  {
+    "scene": "styles",
+    "lines": ["There they are, right in the pictures, in all kinds of beautiful art."],
+    "phones": ["dinosaur", "school", "bubblegum", "raindrop"]
+  },
+  {
+    "scene": "words",
+    "lines": ["Lullumi reads out loud.", "Tap any word to hear it, and learn what it means."],
+    "phones": ["words"]
+  },
+  {
+    "scene": "choice",
+    "lines": ["Your child decides what happens next."],
+    "phones": ["choice"]
+  },
+  {
+    "scene": "make",
+    "lines": ["Have an idea of your own?", "Tell Lumi, and a new story is ready in seconds."],
+    "camera": [
+      [0, 640, 450, 1.12],
+      [3.16, 640, 450, 1.12],
+      [3.2, 640, 240, 1.5]
+    ]
+  },
+  {
+    "scene": "stickers",
+    "lines": ["Finish a book, and earn stickers."],
+    "camera": [[0, 640, 360, 1.0]]
+  },
+  {
+    "scene": "prize",
+    "lines": ["Mystery prizes, too!"],
+    "camera": [
+      [0, 640, 360, 1.35],
+      [1.0, 640, 360, 1.35],
+      [1.8, 640, 345, 1.8]
+    ]
+  },
+  {
+    "scene": "games",
+    "lines": ["And word games make learning fun."]
+  },
+  {
+    "scene": "library",
+    "lines": ["Calm stories for bedtime.", "Big adventures for the day."]
+  },
+  {
+    "scene": "end",
+    "lines": ["Lullumi. Screen time you can feel good about."]
+  }
+]
