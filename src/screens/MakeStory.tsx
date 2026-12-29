@@ -3,6 +3,7 @@ import { Button, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { Suspense, useEffect } from 'react';
 
+import { PromiseUpdateLink } from '@/account/PromiseUpdate';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
@@ -112,6 +113,7 @@ function IdeaForm() {
           <LengthPicker spoken starter={starter} />
 
           <MakeRow starter={starter} />
+          <PromiseUpdateLink />
         </Stack>
       </Glass>
     </SkyPage>

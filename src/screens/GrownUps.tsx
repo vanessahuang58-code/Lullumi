@@ -15,6 +15,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { isTrying } from '@/account/accounts';
+import { PromiseUpdate } from '@/account/PromiseUpdate';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
@@ -77,6 +78,7 @@ export function GrownUps() {
           ) : open ? (
             <Suspense fallback={<Waiting text={opening} />}>
               <Stack gap="6">
+                <PromiseUpdate />
                 <YourAccount />
                 <YourChild />
                 <BookLanguage />

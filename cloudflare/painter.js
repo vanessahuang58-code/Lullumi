@@ -12,8 +12,9 @@
 // uses about 110 (painting 104, check 4), and this stops at `dailyPictures` paintings a day
 // (UTC, Cloudflare's own day), well under that. Past the free units, Cloudflare refuses on
 // the free plan, too.
-// Nothing about the child is sent: the app sends the page's scene with the child's name
-// already taken out, and the book's style.
+// The app sends the page's scene with names already taken out, how the story's child looks (a
+// made-up one, or the hair, skin and clothes of the family's own character once a grown-up
+// agreed; see src/storyMaker/paintedChild.ts), and the book's style. None of it is kept here.
 //
 // A merge doesn't deploy this file. Deploy it with Cloudflare's API as a module Worker with
 // the bindings AI (Workers AI) and PICTURES (R2 bucket lullumi-pictures), on the routes

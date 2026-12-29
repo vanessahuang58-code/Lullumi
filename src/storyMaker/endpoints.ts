@@ -79,6 +79,10 @@ function savedIds(): readonly string[] {
 type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'> &
   Partial<Pick<MadeStory, 'friends'>>;
 
+/** Where the device keeps a story's painted pages, and how their child was described. */
+export const picturesName = (id: string) => `made-pictures:${id}`;
+export const starName = (id: string) => `made-pictures-child:${id}`;
+
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
   const saved = loadSaved<SavedStory>(storyName(id));
@@ -92,7 +96,8 @@ function keepStory(id: string): readonly string[] {
   for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
-    forget(`made-pictures:${old}`);
+    forget(picturesName(old));
+    forget(starName(old));
   }
   save(storyListName, ids.slice(0, keptStories));
   return gone;

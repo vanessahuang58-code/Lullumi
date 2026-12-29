@@ -30,6 +30,8 @@ export class Account extends Entity {
   readonly email: string = '';
   /** Whether the parent has given their OK to the privacy promise. */
   readonly consented: boolean = false;
+  /** Which version of the promise that OK was for; empty without one. */
+  readonly consentVersion: string = '';
   /** When the account was made (ISO time); empty when signed out. */
   readonly createdAt: string = '';
 
@@ -41,6 +43,7 @@ const signedOut = {
   signedIn: false,
   email: '',
   consented: false,
+  consentVersion: '',
   createdAt: '',
 } as const;
 
@@ -51,6 +54,7 @@ function fromUser(user: User | null | undefined) {
         signedIn: true,
         email: user.email ?? '',
         consented: typeof user.user_metadata?.consentedAt === 'string',
+        consentVersion: String(user.user_metadata?.consentVersion ?? ''),
         createdAt: user.created_at,
       }
     : signedOut;

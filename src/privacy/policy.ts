@@ -1,5 +1,5 @@
 /** The date shown on the privacy page. Change it whenever the policy's words change. */
-export const policyUpdated = 'December 27, 2026';
+export const policyUpdated = 'December 29, 2026';
 
 /** Where parents send privacy questions and requests. */
 export const privacyEmail = 'privacy@lullumi.app';
@@ -24,7 +24,7 @@ export const policy: readonly PolicySection[] = [
     title: 'The short version',
     points: [
       'Accounts are for grown-ups. A grown-up reads what we keep and confirms they are the child’s parent or guardian. If an account is first made with Google, we ask for that OK right after, and an account without it can be deleted at any time.',
-      'What your child does in Lullumi, like their name, reading level and the stories they make, stays in the browser on your device. It is not sent to us.',
+      'What your child does in Lullumi, like their name, reading level and the stories they make, stays in the browser on your device. It is not sent to us, except short picture descriptions for the stories your family makes, with names taken out (see “Stories and the story maker”).',
       'We never keep or send anyone’s voice.',
       'No ads, no selling, no tracking. We never use your family’s information to train AI.',
       'You can delete your account at any time.',
@@ -43,7 +43,7 @@ export const policy: readonly PolicySection[] = [
   {
     title: 'What stays on your device',
     text: [
-      'These are saved in the browser on the device you use, and are not sent to us: the child’s name or nickname you type, their birth month and year (never the day), their school grade and how hard the words should be, what your family wants from Lullumi, the character they make, their stickers, prizes and arcade scores, the words they meet and save, where they stopped in each book, the stories they make and the notes the story maker keeps so new stories feel fresh, how many new stories a day are allowed, safety notes from the story maker, the language for books, and your Day, Night and music choices. If you tick “Remember me”, your email and your login are saved there too, so you stay logged in and your email is filled in next time.',
+      'These are saved in the browser on the device you use, and are not sent to us, except the short picture descriptions explained under “Stories and the story maker”: the child’s name or nickname you type, their birth month and year (never the day), their school grade and how hard the words should be, what your family wants from Lullumi, the character they make, their stickers, prizes and arcade scores, the words they meet and save, where they stopped in each book, the stories they make and the notes the story maker keeps so new stories feel fresh, how many new stories a day are allowed, safety notes from the story maker, the language for books, and your Day, Night and music choices. If you tick “Remember me”, your email and your login are saved there too, so you stay logged in and your email is filled in next time.',
       'Clearing Lullumi’s data in your browser deletes these for good. They don’t move to another device, even when you log in.',
     ],
   },
@@ -57,7 +57,10 @@ export const policy: readonly PolicySection[] = [
   {
     title: 'Stories and the story maker',
     text: [
-      'Stories, including the ones a child makes from their own idea, are put together inside the app on your device. No AI service receives your child’s ideas. If we ever add one, we will update this policy and tell you first.',
+      'Stories, including the ones a child makes from their own idea, are put together inside the app on your device. The idea itself is not sent to us.',
+      'On our website, pictures for a story your family makes are painted by an AI picture service that runs at our web host, Cloudflare. To paint a page, the app sends a short description of what happens on it, which can use words from the idea, and the art style. The app takes out the child’s name, and names it finds in the idea, first.',
+      'If your child made a character and a grown-up agreed to our promise of December 29, 2026 or later, the description also says how that character looks: the skin color, the hair, and the clothes, shoes and hat. These are words the app picks from the choices in our character builder. The app never sends the character’s name, whether it is a girl or a boy, your child’s real age, a photo, or anyone’s voice. For every other family, the pictures show a child we made up.',
+      'We don’t keep the descriptions. The finished picture is kept with our other pictures, without anything that says whose story it is, so it doesn’t have to be painted again. To share the free pictures fairly, we count how many each visitor asks for in a day, using a scrambled form of the internet address.',
     ],
   },
   {
@@ -67,7 +70,7 @@ export const policy: readonly PolicySection[] = [
     ],
     points: [
       'Supabase keeps grown-up accounts: email, scrambled password, your OK and the sign-in details above.',
-      'Cloudflare hosts our website and pictures, and passes on emails sent to our lullumi.app addresses. Like any web host, it sees basic technical details such as your internet address and browser type when pages load.',
+      'Cloudflare hosts our website and pictures, paints pictures for stories families make, and passes on emails sent to our lullumi.app addresses. Like any web host, it sees basic technical details such as your internet address and browser type when pages load.',
       'Google (Gmail) holds the emails you send to our lullumi.app addresses, which are forwarded to our inbox there.',
       'Google sign-in, only if you choose to sign in with Google.',
     ],

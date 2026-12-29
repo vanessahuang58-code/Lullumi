@@ -1,10 +1,13 @@
+import { useSuspense } from '@data-client/react';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
+import { familyAgrees } from '@/account/promiseOk';
+import { getAvatarLook, type AvatarLook } from '@/avatar/look';
 import type { Picture } from '@/reader/books';
 import { loadSaved, save } from '@/storage/device';
 
-import type { MadeStory } from './endpoints';
+import { picturesName, starName, type MadeStory } from './endpoints';
 import { paintedChild } from './paintedChild';
 import { capitalize, withArticle } from './template';
 import type { Companion, StoryFriend } from './types';
@@ -148,7 +151,19 @@ export async function paintPage(
   return { reason: 'unavailable' };
 }
 
-const savedName = (id: string) => `made-pictures:${id}`;
+/**
+ * The child on every page of a story: the family's own character, for a family that agrees to
+ * that, or one we made up. Once a page is painted it stays that child, whatever changes later.
+ */
+export async function starOf(
+  { id, story }: Pick<MadeStory, 'id' | 'story'>,
+  look: AvatarLook,
+): Promise<string> {
+  const before = loadSaved<string>(starName(id));
+  if (typeof before === 'string') return before;
+  const own = look.made && (await familyAgrees());
+  return paintedChild({ id, mood: story.mood }, own ? look : undefined);
+}
 
 /**
  * The pictures for a made story's pages: today's place picture at first, then
@@ -159,9 +174,10 @@ export function useLivePictures(
   made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends'>,
   fallback: Picture,
 ): readonly Picture[] {
+  const look = useSuspense(getAvatarLook);
   const pages = made.story.scenes.length;
   const [painted, setPainted] = useState<readonly (string | null)[]>(() => {
-    const saved = loadSaved<(string | null)[]>(savedName(made.id));
+    const saved = loadSaved<(string | null)[]>(picturesName(made.id));
     return Array.isArray(saved) && saved.length === pages ? saved : Array(pages).fill(null);
   });
 
@@ -169,14 +185,15 @@ export function useLivePictures(
     const address = painterAddress();
     if (!address) return;
     let stopped = false;
-    const painting: Painting = {
-      child: paintedChild({ id: made.id, mood: made.story.mood }),
-      // Stories saved before friends were kept have none.
-      friends: made.friends ?? [],
-      names: typedNames(made.story.scenes, made.heard),
-    };
     void (async () => {
       const found = [...painted];
+      if (found.every(Boolean)) return;
+      const painting: Painting = {
+        child: await starOf(made, look),
+        // Stories saved before friends were kept have none.
+        friends: made.friends ?? [],
+        names: typedNames(made.story.scenes, made.heard),
+      };
       for (let page = 0; page < pages && !stopped; page++) {
         if (found[page]) continue;
         const scene = sceneForPainter(made.story.scenes[page]!, painting);
@@ -184,7 +201,8 @@ export function useLivePictures(
         if (stopped) return;
         if ('url' in answer) {
           found[page] = answer.url;
-          save(savedName(made.id), found);
+          save(starName(made.id), painting.child);
+          save(picturesName(made.id), found);
           setPainted([...found]);
         } else if (answer.reason !== 'check-failed') {
           // Out for today, or unreachable: today's pictures stay, and we try again next time.
@@ -195,7 +213,7 @@ export function useLivePictures(
     return () => {
       stopped = true;
     };
-    // Paint once per story opened; `painted` only seeds the first run.
+    // Paint once per story opened; `painted` and `look` only seed the first run.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [made.id]);
 

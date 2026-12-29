@@ -1,6 +1,11 @@
-import { expect, it } from '@jest/globals';
+import { beforeEach, describe, expect, it } from '@jest/globals';
 
-import { paintPage, picturesFor, sceneForPainter, typedNames } from './livePictures';
+import { AvatarLook } from '@/avatar/look';
+import { promiseVersion } from '@/family/promise';
+import { save } from '@/storage/device';
+
+import { starName } from './endpoints';
+import { paintPage, picturesFor, sceneForPainter, starOf, typedNames } from './livePictures';
 import { paintedChild } from './paintedChild';
 
 const painting = {
@@ -88,4 +93,35 @@ it('turns every answer into a picture or a reason, never an error', async () => 
     throw new Error('offline');
   }) as unknown as typeof fetch;
   expect(await paintPage(at, 's', 'st', offline)).toEqual({ reason: 'unavailable' });
+});
+
+describe('who stars in the pictures', () => {
+  const story = { mood: 'daytime' } as Parameters<typeof starOf>[0]['story'];
+  const look = AvatarLook.fromJS({ ...AvatarLook.process({ kid: 'boy', skin: 14 }), made: true });
+  const star = (id: string, by = look) => starOf({ id, story }, by);
+  const madeUp = (id: string) => paintedChild({ id, mood: 'daytime' });
+  const agree = (consentVersion: string) =>
+    save('family', { consentedAt: '2026-12-29T10:00:00Z', consentVersion });
+  beforeEach(() => localStorage.clear());
+
+  it("is the family's own character once a grown-up agreed to today's promise", async () => {
+    agree(promiseVersion);
+    const words = await star('made-1');
+    expect(words).toMatch(/^a 6-year-old child with very dark brown skin and .* wearing /);
+    expect(await star('made-2')).toBe(words);
+  });
+
+  it('is a made-up child without that OK, or without a character', async () => {
+    expect(await star('made-1')).toBe(madeUp('made-1'));
+    agree('2026-12-27b');
+    expect(await star('made-1')).toBe(madeUp('made-1'));
+    agree(promiseVersion);
+    expect(await star('made-1', AvatarLook.fromJS({}))).toBe(madeUp('made-1'));
+  });
+
+  it('stays the same child in a book that has painted pages', async () => {
+    agree(promiseVersion);
+    save(starName('made-1'), madeUp('made-1'));
+    expect(await star('made-1')).toBe(madeUp('made-1'));
+  });
 });

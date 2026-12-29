@@ -1,3 +1,6 @@
+import type { LookValues } from '@/avatar/look';
+import { lookInWords } from '@/avatar/lookInWords';
+
 import { numberFrom, seededRandom } from './random';
 
 /** A child we made up: how they look, and what they wear by day and to bed. */
@@ -55,11 +58,16 @@ const children: readonly InventedChild[] = [
  * How the painter is told to draw a made story's child: "a 6-year-old girl with ... wearing ...".
  * The same words on every page, so every page shows the same child.
  *
- * It is a child we made up, picked by the story's id alone. The privacy policy says the character
- * a family makes stays on their device, so never describe that one here unless the policy and the
- * families' permission change first. This is the one place to change then.
+ * With `look` it is the family's own character: its hair, skin and clothes, and nothing else about
+ * the child (see `lookInWords`). Every child is 6 to the painter, whatever their real age. Pass it
+ * only for a family that agrees to today's promise. Without it, it is a child we made up, picked
+ * by the story's id alone.
  */
-export function paintedChild(story: { readonly id: string; readonly mood: string }): string {
+export function paintedChild(
+  story: { readonly id: string; readonly mood: string },
+  look?: LookValues,
+): string {
+  if (look) return `a 6-year-old child ${lookInWords(look)}`;
   const { who, day, night } = seededRandom(numberFrom(story.id)).pick(children);
   return `a 6-year-old ${who}, wearing ${story.mood === 'bedtime' ? night : day}`;
 }
