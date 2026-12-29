@@ -33,9 +33,13 @@ test('without internet, any page is the star game, until the internet is back', 
   await starsAt(3);
   const star = (await page.getByRole('checkbox').first().boundingBox())!;
   // Close doesn't count: this is the star's glow.
-  await page.mouse.click(star.x + star.width * 0.12, star.y + star.height / 2);
+  await page.mouse.click(star.x + star.width * 0.06, star.y + star.height / 2);
   await expect(caught).toHaveCount(0);
-  await page.mouse.click(star.x + star.width / 2, star.y + star.height / 2);
+  // Right on it does, even when the pointer slides off before letting go.
+  await page.mouse.move(star.x + star.width / 2, star.y + star.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(star.x + star.width * 1.1, star.y + star.height / 2);
+  await page.mouse.up();
   await expect(caught).toHaveCount(1);
 
   const picture = page.locator('.star-tap-kid img').first();

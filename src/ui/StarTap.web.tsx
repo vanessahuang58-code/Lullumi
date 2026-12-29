@@ -168,21 +168,23 @@ function Art({ source, className }: { readonly source: number; readonly classNam
   );
 }
 
-/** The edge of the gold in star.webp, without its glow, clockwise from the top in steps of 12
-    degrees: a tap beside it catches nothing. Its five points are alike, so one is enough. */
-const outline = Array.from({ length: 30 }, (_, step) => {
-  const reach = [32, 34, 29, 25, 24, 27][step % 6]!;
-  const angle = (step * Math.PI) / 15;
-  return `${(50 + reach * Math.sin(angle)).toFixed(1)}% ${(50 - reach * Math.cos(angle)).toFixed(1)}%`;
-}).join();
+/**
+ * How far from its middle a star can be tapped, in percent of its picture: a circle just past the
+ * tips of its points, which reach 34, so the glow around it still catches nothing. Once pressed,
+ * the star stands still and takes the whole press, even when the pointer slides off before letting go.
+ */
+const reach = 40;
 
 /** Class `star-tap-n` is for round n: its stars, its words, its kid. After the last comes the win. */
 const perRound = rounds
   .map(({ zooming }, n) => {
     const playing = `:has(.star-tap-${n} input:not(:checked))`;
+    // Caught stars still cost drawing time. The round just won stays for its last star's pop.
+    const done = ['peek', 'zoom'].map((move) => `.star-tap-${move}.star-tap-${n - 1}`).join();
     return `
 .star-tap${playing} .star-tap-${n + 1}{display:none}
 .star-tap:not(${playing}) .star-tap-turn.star-tap-${n}{display:none}
+.star-tap:not(${playing}) :is(${done}){display:none}
 .star-tap-${n} input:checked{counter-increment:caught-${n}}
 .star-tap-count.star-tap-${n}::after{content:counter(caught-${n}) " / ${clouds.length + zooming}"}`;
   })
@@ -210,12 +212,15 @@ const css = `
 .star-tap-loop{animation-name:star-tap-loop}
 .star-tap-zoom .star-tap-star{left:50%;bottom:auto;width:clamp(80px,22vmin,130px);width:clamp(80px,22cqmin,130px);translate:-50% -50%;animation:star-tap-spin 3s linear infinite}
 .star-tap-star:has(input:checked,input:active),.star-tap-zoom:has(input:checked,input:active){animation-play-state:paused}
-.star-tap-star input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;clip-path:polygon(${outline});opacity:0;cursor:inherit;z-index:1}
+.star-tap-star input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;clip-path:circle(${reach}%);opacity:0;cursor:inherit;z-index:1}
+.star-tap-star input:active{clip-path:none;scale:3}
+.star-tap-zoom:has(input:active){z-index:1}
+.star-tap .star-tap-cloud:has(input:active)>img{pointer-events:none}
 .star-tap-zoom .star-tap-star input{pointer-events:auto}
 .star-tap-star img{position:absolute;inset:0;width:100%;height:100%}
 .star-tap-star input:focus-visible+img{outline:3px solid ${brand.moonlight};border-radius:50%}
 .star-tap-star input:checked{pointer-events:none}
-.star-tap-star input:checked+img{animation:star-tap-pop .35s ease-in forwards}
+.star-tap-star input:checked+img{opacity:0;animation:star-tap-pop .35s ease-in}
 .star-tap-spark{opacity:0}
 .star-tap-star input:checked~.star-tap-spark{animation:star-tap-spark .7s .15s ease-out}
 .star-tap-kid{position:absolute;left:50%;bottom:3%;height:24%;aspect-ratio:360/460;translate:-50% 0;animation:star-tap-float 4s ease-in-out infinite alternate}
@@ -234,7 +239,7 @@ const css = `
 @keyframes star-tap-back{0%{transform:translate(75%,calc(var(--swing)*-24px))}45%{transform:translate(0,calc(var(--swing)*24px))}90%,100%{transform:translate(-75%,calc(var(--swing)*-30px))}}
 @keyframes star-tap-loop{0%{transform:translate(-75%,0)}30%{transform:translate(15%,calc(var(--swing)*20px))}44%{transform:translate(22%,calc(var(--swing)*-20px))}60%{transform:translate(-15%,calc(var(--swing)*-14px))}90%,100%{transform:translate(75%,calc(var(--swing)*10px))}}
 @keyframes star-tap-spin{to{transform:rotate(360deg)}}
-@keyframes star-tap-pop{40%{transform:scale(1.25);opacity:1}to{transform:scale(0);opacity:0}}
+@keyframes star-tap-pop{from{opacity:1}40%{transform:scale(1.25);opacity:1}to{transform:scale(0);opacity:0}}
 @keyframes star-tap-spark{from{transform:scale(.4);opacity:1}to{transform:scale(1.9) rotate(60deg);opacity:0}}
 @keyframes star-tap-wait{0%,99%{opacity:0}}
 @keyframes star-tap-cheer{0%{transform:scale(.6)}30%{transform:scale(1.12) translateY(-10%)}60%{transform:none}80%{transform:translateY(-8%)}0%,99%{opacity:1}}
