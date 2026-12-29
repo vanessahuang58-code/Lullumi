@@ -186,4 +186,18 @@ describe('the voice of say', () => {
     freshSay('Goodnight.');
     expect(speak.mock.lastCall).toMatchObject(['Goodnight.', { voice: 'calm' }]);
   });
+
+  it('finds a voice again when the browser’s list changes', async () => {
+    const synthesis = new EventTarget();
+    Object.defineProperty(window, 'speechSynthesis', { value: synthesis, configurable: true });
+    let listed: object[] = [calm];
+    const freshSay = sayWith(async () => listed);
+    await jest.advanceTimersByTimeAsync(0);
+    listed = [away];
+    synthesis.dispatchEvent(new Event('voiceschanged'));
+    freshSay('Mia waved.');
+    await jest.advanceTimersByTimeAsync(0);
+    expect(speak).not.toHaveBeenCalled();
+    Reflect.deleteProperty(window, 'speechSynthesis');
+  });
 });

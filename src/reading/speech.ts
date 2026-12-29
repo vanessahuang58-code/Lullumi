@@ -138,9 +138,9 @@ async function deviceVoice(language: Language): Promise<DeviceVoice> {
         speakers[0];
       if (found === undefined) return undefined;
       // Kept even when it comes too late for these words, for the next ones.
-      const voice = { id: found.identifier };
-      deviceVoices.set(language, voice);
-      return voice;
+      const chosen = { id: found.identifier };
+      deviceVoices.set(language, chosen);
+      return chosen;
     });
   const voice = await Promise.race([
     // Some browsers never answer when they have no voices.
@@ -156,8 +156,16 @@ const calmVoices = /^(Samantha|Paulina|Mónica|Ting-?ting)\b/i;
 const normal = (code: string) => code.replace('_', '-').toLowerCase();
 const base = (code: string) => normal(code).split('-')[0];
 
-// Found before the first tap, since some browsers only speak right after one.
-if (inBrowser && typeof document !== 'undefined') void deviceVoice('en');
+if (inBrowser && typeof document !== 'undefined') {
+  // Found before the first tap, since some browsers only speak right after one.
+  void deviceVoice('en');
+  // Found again when the list changes: words for a voice that is gone go to the browser's first
+  // one, which may send them away. Older browsers can't tell of changes.
+  window.speechSynthesis?.addEventListener?.('voiceschanged', () => {
+    deviceVoices.clear();
+    void deviceVoice('en');
+  });
+}
 
 /** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
 let sayings = 0;
