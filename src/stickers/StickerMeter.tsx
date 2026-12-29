@@ -1,15 +1,15 @@
 import { useCache, useFetch } from '@data-client/react';
-import { Pressable } from '@reactive/silk-native';
+import { Pressable, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { useSignedIn } from '@/account/useSignedIn';
-import { brand, reward } from '@/theme/palette';
+import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { StarIcon } from '@/ui/StarIcon';
 import { fluid } from '@/ui/wide';
 
-import { stickerArt, stickerFriends } from './art';
+import { starArt, starToCome } from './starArt';
 import { getStickers, pageStars, stickersPerPage } from './stickers';
 
 /**
@@ -36,11 +36,12 @@ function Meter() {
 }
 
 /**
- * The page being filled as ten stickers (Vanessa, 12-28): the ones won in
- * color, the ones to come dim. It opens the sticker page.
+ * The page being filled as ten stars (Vanessa, 12-28): the ones won each in its
+ * own color, the ones to come dim, and the count beside them. It opens the
+ * sticker page.
  */
 export function StickerRow() {
-  const { page, next, label } = useThisPage();
+  const { page, label } = useThisPage();
   return (
     <Link href="/stickers" asChild>
       <Pressable
@@ -48,27 +49,27 @@ export function StickerRow() {
         accessibilityLabel={label}
         style={{ ...styles.meter, ...styles.row }}
       >
-        {Array.from({ length: stickersPerPage }, (_, i) => {
-          const { friend, gold } = page[i] ?? {
-            friend: stickerFriends[(next + i - page.length) % stickerFriends.length]!,
-            gold: false,
-          };
+        {starArt.map((star, i) => {
+          const won = i < page.length;
           return (
             <Image
               key={i}
-              source={stickerArt[friend][gold ? 1 : 0]}
+              source={won ? star : starToCome}
               contentFit="contain"
               accessible={false}
-              style={[styles.sticker, i >= page.length && styles.toCome]}
+              style={[styles.star, !won && styles.toCome]}
             />
           );
         })}
+        <Text style={styles.count} numberOfLines={1}>
+          {page.length} out of {stickersPerPage}
+        </Text>
       </Pressable>
     </Link>
   );
 }
 
-/** The stickers on the page being filled, and how many the child has won in all. */
+/** The stickers on the page being filled, and what a screen reader says of it. */
 function useThisPage() {
   useFetch(getStickers);
   const stickers = useCache(getStickers)?.stickers ?? [];
@@ -76,7 +77,7 @@ function useThisPage() {
   const from = pageStars(stickers) * stickersPerPage;
   const page = stickers.slice(from, from + stickersPerPage);
   const label = `${page.length} of ${stickersPerPage} stickers until your next star. Open my stickers`;
-  return { page, next: stickers.length, label };
+  return { page, label };
 }
 
 const styles = StyleSheet.create({
@@ -104,9 +105,18 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: reward.meterTrack,
   },
-  row: { height: 54, borderRadius: 27, gap: fluid(3, 0.8, 7), paddingLeft: 14, paddingRight: 14 },
-  sticker: { width: fluid(21, 7.2, 38), height: 38 },
+  row: { height: 54, borderRadius: 27, gap: fluid(3, 0.8, 7), paddingLeft: 12, paddingRight: 14 },
+  // On the narrowest phones the stars give way, never the count.
+  star: { width: fluid(16, 5.6, 32), height: 32, flexShrink: 1, minWidth: 0 },
   // Dimmed without a CSS filter, which Safari draws badly.
-  toCome: { opacity: 0.28 },
+  toCome: { opacity: 0.45 },
+  count: {
+    flexShrink: 0,
+    marginLeft: fluid(3, 1, 8),
+    color: brand.moonlight,
+    fontFamily: playful,
+    fontSize: 16,
+    lineHeight: 20,
+  },
   fill: { height: '100%', borderRadius: 7, backgroundColor: reward.star },
 });

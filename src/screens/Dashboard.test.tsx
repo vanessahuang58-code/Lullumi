@@ -117,6 +117,7 @@ describe('Dashboard', () => {
       name: '2 of 10 stickers until your next star. Open my stickers',
     });
     expect(row.getAttribute('href')).toBe('/stickers');
+    expect(row.textContent).toContain('2 out of 10');
     forget('stickers');
   });
 
