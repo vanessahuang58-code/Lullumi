@@ -171,9 +171,13 @@ export const starringBooks: readonly string[] = [
   'journey-of-a-raindrop',
 ];
 
+/** The most books on each half of our world's shelf. */
+export const worldShelfSize = 12;
+
 /**
  * Each half of our world's shelf, in order: painted books, short ones among long
- * ones, that look different from their neighbors.
+ * ones, that look different from their neighbors. The shelf shows the first
+ * `worldShelfSize` that families can find now, so the last few fill in for a book held back.
  */
 export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
   bedtime: [
@@ -189,6 +193,9 @@ export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
     'star-queen-and-the-frozen-garden',
     'cloud-that-followed-lumi',
     'dream-boat-on-the-milky-way',
+    'mermaid-sleepover',
+    'whale-with-the-hiccups',
+    'mother-holle-and-the-snow-quilts',
   ],
   daytime: [
     'haunted-house-pumpkin-street',
@@ -203,5 +210,8 @@ export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
     'kite-that-pulled-us-across-the-sea',
     'great-galaxy-bubble',
     'secret-garden-kingdom',
+    'puddle-kid-wont-copy',
+    'treehouse-that-visited-the-dinosaurs',
+    'royal-tea-party-and-the-dragon',
   ],
 };
