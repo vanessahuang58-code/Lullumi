@@ -64,13 +64,13 @@ export const swirlShrink = 0.945;
 /** How far round the heart each one is from the last, in radians. */
 const swirlTurn = 0.27;
 /** The galaxy lies tilted: turned by this many radians, and half as tall as wide. */
-const tilt = { turn: (-13 * Math.PI) / 180, flat: 0.5 };
+const lean = { turn: (-13 * Math.PI) / 180, flat: 0.5 };
 
 /** The way from the arm's last place round and round into the heart, on the galaxy's own tilt. */
 function swirlFrom({ x, y }: Spot): readonly Spot[] {
-  const [cos, sin] = [Math.cos(tilt.turn), Math.sin(tilt.turn)];
+  const [cos, sin] = [Math.cos(lean.turn), Math.sin(lean.turn)];
   const [dx, dy] = [x - heart.x, y - heart.y];
-  const from = { x: dx * cos + dy * sin, y: (dy * cos - dx * sin) / tilt.flat };
+  const from = { x: dx * cos + dy * sin, y: (dy * cos - dx * sin) / lean.flat };
   const far = Math.hypot(from.x, from.y);
   const angle = Math.atan2(from.y, from.x);
   return Array.from({ length: tinyPlanets * swirlSteps + 1 }, (_, i) => {
@@ -78,7 +78,7 @@ function swirlFrom({ x, y }: Spot): readonly Spot[] {
     const step = 1 + i / swirlSteps;
     const r = far * swirlShrink ** step;
     const along = r * Math.cos(angle + step * swirlTurn);
-    const down = r * Math.sin(angle + step * swirlTurn) * tilt.flat;
+    const down = r * Math.sin(angle + step * swirlTurn) * lean.flat;
     return { x: heart.x + along * cos - down * sin, y: heart.y + along * sin + down * cos };
   });
 }
@@ -171,10 +171,10 @@ export interface Flight {
   readonly left: boolean;
 }
 
-/** How far the reaching hand is from the child's middle, for the child's length, straight ahead of them. */
-const reach = 0.49;
+/** Where the reaching hand is from the child's middle: how far, for the child's length, and how many degrees above straight ahead. */
+const hand = { reach: 0.487, above: 5 };
 /** The steepest climb and dive the child can make, in degrees. */
-const steepest = { up: -48, down: 28 };
+const steepest = { up: -36, down: 40 };
 
 /** The clearest place for the child to be, with their hand just short of the next planet and pointing at it. */
 export function flightTo(
@@ -191,8 +191,8 @@ export function flightTo(
   for (const left of [false, true])
     for (let tilt = steepest.up; tilt <= steepest.down; tilt += 4)
       for (const gap of [0.04, 0.12, 0.2]) {
-        const angle = (tilt * Math.PI) / 180;
-        const far = sizes[next]! + size * (reach + gap);
+        const angle = ((tilt - hand.above) * Math.PI) / 180;
+        const far = sizes[next]! + size * (hand.reach + gap);
         const at = {
           x: goal.x - (left ? -1 : 1) * Math.cos(angle) * far,
           y: goal.y - Math.sin(angle) * far,
@@ -208,8 +208,8 @@ export function flightTo(
         const cost =
           crowding * 3 +
           outside * 6 +
-          // From a little below looks most like flying.
-          Math.abs(tilt + 16) * size * 0.004 +
+          // As painted, a little below and climbing, looks most like flying.
+          Math.abs(tilt) * size * 0.004 +
           gap * size * 0.5 +
           // The bright heart stays in view.
           Math.max(0, layout.unit * 130 + size * 0.5 - apart(at, layout.heart)) * 0.8;

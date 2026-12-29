@@ -1,30 +1,29 @@
+import { useSuspense } from '@data-client/react';
 import { useReducedMotion } from '@reactive/silk-native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
-import girl from '@/assets/dashboard/map/girl.webp';
-import helmet from '@/assets/dashboard/map/helmet.webp';
 import pup from '@/assets/dashboard/map/pup.webp';
+import { Astronaut } from '@/avatar/Astronaut';
+import { getAvatarLook } from '@/avatar/look';
 import { Image } from '@/ui/Image';
 
 import { afloat } from './afloat';
 import type { Flight, Spot } from './orbit';
 
-const girlHeight = 497 / 560;
-
-/** The child and their pup in flight, `size` being the child's length. */
+/** The child in their space suit and their pup in flight, `size` being the child's length. */
 export function Flyers({ flight, size }: { readonly flight: Flight; readonly size: number }) {
   const still = useReducedMotion();
-  const height = size * girlHeight;
+  const look = useSuspense(getAvatarLook);
   return (
     <View
       pointerEvents="none"
       style={{
         position: 'absolute',
         width: size,
-        height,
+        height: size,
         left: flight.at.x - size / 2,
-        top: flight.at.y - height / 2,
+        top: flight.at.y - size / 2,
         transform: [{ scaleX: flight.left ? -1 : 1 }, { rotate: `${flight.tilt}deg` }],
       }}
     >
@@ -47,18 +46,7 @@ export function Flyers({ flight, size }: { readonly flight: Flight; readonly siz
         </Animated.View>
         <Animated.View style={[StyleSheet.absoluteFill, !still && motion.childAcross]}>
           <Animated.View style={[StyleSheet.absoluteFill, !still && motion.childUp]}>
-            <Image source={girl} accessible={false} style={StyleSheet.absoluteFill} />
-            <Image
-              source={helmet}
-              accessible={false}
-              style={{
-                position: 'absolute',
-                width: size * 0.76,
-                height: size * 0.76,
-                left: size * 0.145,
-                top: -size * 0.125,
-              }}
-            />
+            <Astronaut look={look} size={size} />
           </Animated.View>
         </Animated.View>
       </Animated.View>

@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { brand } from '@/theme/palette';
+
+import { usePointed } from './usePointed';
 
 /** The light round a button that is under a mouse, a finger or keyboard focus. */
 const lights = StyleSheet.create({
@@ -16,19 +18,6 @@ const lights = StyleSheet.create({
     boxShadow: `0 0 0 3px ${brand.silverEdge}, 0 0 30px 10px ${brand.silverGlow}, 0 0 60px 16px ${brand.lightLineGlow}`,
   },
 });
-
-/** Whether a mouse, a finger or keyboard focus is on something, and the handlers that tell. */
-export function usePointed() {
-  const [touched, setTouched] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const pointing = {
-    onPointerEnter: () => setTouched(true),
-    onPointerLeave: () => setTouched(false),
-    onFocus: () => setFocused(true),
-    onBlur: () => setFocused(false),
-  };
-  return { pointed: touched || focused, pointing };
-}
 
 /** A round-ended box that glows while the button in it is hovered, touched or focused. */
 export function LightsUp({

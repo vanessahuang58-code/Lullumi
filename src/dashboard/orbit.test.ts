@@ -39,7 +39,7 @@ describe('the story map', () => {
         layout.spots.map((_, i) => (i < next ? 'read' : i === next ? 'next' : 'asleep')),
       );
       const { at, tilt, left } = flightTo(layout, sizes, next, 100, { width, height });
-      const ahead = (tilt * Math.PI) / 180;
+      const ahead = ((tilt - 5) * Math.PI) / 180;
       const far = Math.hypot(goal.x - at.x, goal.y - at.y);
       expect(at.x + (left ? -1 : 1) * Math.cos(ahead) * far).toBeCloseTo(goal.x);
       expect(at.y + Math.sin(ahead) * far).toBeCloseTo(goal.y);

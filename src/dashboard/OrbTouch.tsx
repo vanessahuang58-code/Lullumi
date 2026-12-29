@@ -7,10 +7,10 @@ import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import glass from '@/assets/dashboard/map/glass.webp';
 import heart from '@/assets/dashboard/map/heart.webp';
-import helmet from '@/assets/dashboard/map/helmet.webp';
-import reaching from '@/assets/dashboard/map/reaching.webp';
 import ringFar from '@/assets/dashboard/map/ring-far.svg';
 import ringNear from '@/assets/dashboard/map/ring-near.svg';
+import { Astronaut, astronautHand } from '@/avatar/Astronaut';
+import { getAvatarLook } from '@/avatar/look';
 import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
 import { getReaderSettings } from '@/reader/settings';
@@ -29,13 +29,6 @@ import { Sky } from './Sky';
 const touchAt = 2.9;
 const brightAt = touchAt + 0.75;
 
-/** The child's picture: its shape, and where the hand and the bubble round the head are in it. */
-const child = {
-  height: 832 / 907,
-  hand: { x: 0.02, y: 0.29 },
-  bubble: { x: 0.413, y: 0.185, size: 0.617 },
-} as const;
-
 /**
  * Opening a companion story (Vanessa, 12-28, from their picture): the child
  * floats over to its orb, a bright light flashes once at their touch, and the
@@ -49,6 +42,7 @@ export function OrbTouch({
   readonly onClose: () => void;
 }) {
   const still = useReducedMotion();
+  const look = useSuspense(getAvatarLook);
   const [opened, setOpened] = useState(false);
   useEffect(() => {
     if (still) return;
@@ -134,25 +128,17 @@ export function OrbTouch({
         style={{
           position: 'absolute',
           width: size,
-          height: size * child.height,
-          left: touch.x - size * child.hand.x,
-          top: touch.y - size * child.height * child.hand.y,
+          height: size,
+          // Flying to the left, so the picture is mirrored.
+          left: touch.x - size * (1 - astronautHand.x),
+          top: touch.y - size * astronautHand.y,
         }}
       >
         <Animated.View style={[StyleSheet.absoluteFill, motion.flyAcross]}>
           <Animated.View style={[StyleSheet.absoluteFill, motion.flyUp]}>
-            <Image source={reaching} accessible={false} style={StyleSheet.absoluteFill} />
-            <Image
-              source={helmet}
-              accessible={false}
-              style={{
-                position: 'absolute',
-                width: size * child.bubble.size,
-                height: size * child.bubble.size,
-                left: size * (child.bubble.x - child.bubble.size / 2),
-                top: size * (child.bubble.y - child.bubble.size / 2),
-              }}
-            />
+            <View style={styles.mirrored}>
+              <Astronaut look={look} size={size} />
+            </View>
           </Animated.View>
         </Animated.View>
       </View>
@@ -284,6 +270,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: brand.moonlight,
   },
+  mirrored: { transform: [{ scaleX: -1 }] },
   round: { ...StyleSheet.absoluteFill, borderRadius: 999 },
   orb: {
     overflow: 'hidden',

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { usePointed } from './LightsUp';
+import { usePointed } from './usePointed';
 
 /**
  * Something to click that glows round the outside and grows a tiny bit while
