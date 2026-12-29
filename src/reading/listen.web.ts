@@ -5,9 +5,15 @@
  * reader falls back to a grown-up's "We read it!" tap.
  */
 
-import { deafListener, type Hearing, type Listener, type ListenHandlers } from './listenTypes';
+import {
+  deafListener,
+  type Deafness,
+  type Hearing,
+  type Listener,
+  type ListenHandlers,
+} from './listenTypes';
 
-export type { Hearing, Listener, ListenHandlers } from './listenTypes';
+export type { Deafness, Hearing, Listener, ListenHandlers } from './listenTypes';
 
 const options: HearingOptions = { langs: ['en-US'], processLocally: true };
 
@@ -27,6 +33,8 @@ export function mightHear(): boolean {
 
 /** How long a child waits for the listener to download before the page goes on without it. */
 const downloadMs = 45_000;
+/** Some browsers never finish the download, nor say so. */
+const patientMs = 5 * 60_000;
 
 export async function hearingSupport(): Promise<Hearing> {
   const Recognition = recognitionClass();
@@ -45,14 +53,17 @@ export async function hearingSupport(): Promise<Hearing> {
  * Fetches the browser's on-device English listener. Call it straight from a
  * tap: browsers only allow the download then. Resolves whether it is ready;
  * a download that takes too long counts as not ready, so the child isn't stuck.
+ * `patient` gives it longer, for when nobody waits.
  */
-export async function prepareHearing(): Promise<boolean> {
+export async function prepareHearing({ patient } = { patient: false }): Promise<boolean> {
   const Recognition = recognitionClass();
   if (!Recognition) return false;
   try {
     return await Promise.race([
       Recognition.install(options),
-      new Promise<false>((resolve) => setTimeout(() => resolve(false), downloadMs)),
+      new Promise<false>((resolve) =>
+        setTimeout(() => resolve(false), patient ? patientMs : downloadMs),
+      ),
     ]);
   } catch {
     return false;
@@ -71,7 +82,7 @@ export function listen({ onStart, onHeard, onEnd }: ListenHandlers): Listener {
   recognition.processLocally = true;
   recognition.continuous = true;
   recognition.interimResults = true;
-  let failed = false;
+  let failed: Deafness | false = false;
   recognition.onstart = () => onStart?.();
   recognition.onresult = (event) => {
     let transcript = '';
@@ -82,7 +93,9 @@ export function listen({ onStart, onHeard, onEnd }: ListenHandlers): Listener {
   };
   recognition.onerror = (event) => {
     // Silence is not a failure: the child just didn't read yet.
-    if (event.error !== 'no-speech' && event.error !== 'aborted') failed = true;
+    if (event.error === 'no-speech' || event.error === 'aborted') return;
+    const noMicrophone = event.error === 'not-allowed' || event.error === 'audio-capture';
+    failed = noMicrophone ? 'blocked' : 'broken';
   };
   recognition.onend = () => onEnd(failed);
   try {

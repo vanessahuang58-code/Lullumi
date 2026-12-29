@@ -412,7 +412,7 @@ describe('MakeStory out loud', () => {
   it('turns to the keyboard when the microphone isn’t allowed', async () => {
     await talk();
     await tapMic();
-    await act(async () => mockEar!.onEnd(true));
+    await act(async () => mockEar!.onEnd('broken'));
     expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
     expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.keyboard);
   });

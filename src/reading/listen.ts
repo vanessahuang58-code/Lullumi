@@ -5,7 +5,7 @@
  */
 import { deafListener, type Hearing, type Listener, type ListenHandlers } from './listenTypes';
 
-export type { Hearing, Listener, ListenHandlers } from './listenTypes';
+export type { Deafness, Hearing, Listener, ListenHandlers } from './listenTypes';
 
 /** Whether this device has on-device listening at all; `hearingSupport` gives the full answer. */
 export function mightHear(): boolean {
@@ -16,7 +16,7 @@ export async function hearingSupport(): Promise<Hearing> {
   return 'unavailable';
 }
 
-export async function prepareHearing(): Promise<boolean> {
+export async function prepareHearing(_options?: { readonly patient: boolean }): Promise<boolean> {
   return false;
 }
 

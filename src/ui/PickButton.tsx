@@ -24,9 +24,9 @@ export function PickButton({
       grow={button.disabled ? 1 : wide ? 1.012 : 1.05}
       style={wide && styles.wide}
     >
-      <Button tone="accent" size="lg" {...button} style={style} />
+      <Button tone="accent" size="lg" {...button} style={[wide && styles.full, style]} />
     </Livens>
   );
 }
 
-const styles = StyleSheet.create({ wide: { flex: 1 } });
+const styles = StyleSheet.create({ wide: { flex: 1 }, full: { width: '100%' } });
