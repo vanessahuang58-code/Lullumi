@@ -3,10 +3,24 @@ import { Endpoint, Entity } from '@data-client/endpoint';
 import { loadSaved, save } from '@/storage/device';
 import { schoolGrades, type SchoolGrade } from '@/words/grades';
 
-import type { Story } from './catalog';
-
 /** Spooky books open by themselves from this grade; younger children find them locked. */
-export const spookyFrom = '3' satisfies SchoolGrade;
+const spookyFrom = '3' satisfies SchoolGrade;
+
+/**
+ * The library books that are truly scary, by id. A mystery that turns funny or
+ * cozy is not one. A book can be listed before it is in the library.
+ */
+export const spookyBooks: ReadonlySet<string> = new Set([
+  'thirteenth-stair',
+  'bell-under-the-lake-1',
+  'bell-under-the-lake-2',
+  'hansel-gretel-and-the-forgetting-house',
+]);
+
+/** Whether a child in this grade finds the spooky books open. */
+export function readyForSpooky(grade: SchoolGrade): boolean {
+  return schoolGrades.indexOf(grade) >= schoolGrades.indexOf(spookyFrom);
+}
 
 /** The spooky books a grown-up opened early for a younger child. One child per device for now. */
 export class SpookyBooks extends Entity {
@@ -45,14 +59,6 @@ export const openSpookyBook = new Endpoint(
 );
 
 /** Whether a book is too spooky for this child, and no grown-up has opened it. */
-export function isLocked(
-  story: Pick<Story, 'id' | 'spooky'>,
-  grade: SchoolGrade,
-  opened: readonly string[],
-): boolean {
-  return (
-    story.spooky === true &&
-    schoolGrades.indexOf(grade) < schoolGrades.indexOf(spookyFrom) &&
-    !opened.includes(story.id)
-  );
+export function isLocked(book: string, grade: SchoolGrade, opened: readonly string[]): boolean {
+  return spookyBooks.has(book) && !readyForSpooky(grade) && !opened.includes(book);
 }

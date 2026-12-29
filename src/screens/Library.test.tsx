@@ -4,6 +4,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 
 import { shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
+import { spookyBooks } from '@/stories/spooky';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -61,6 +62,20 @@ describe('Library', () => {
     expect(story).toBeDefined();
     const row = screen.getByLabelText(new RegExp(`^${shelf}, \\d+ stories$`));
     expect(within(row).getByRole('img', { name: `Cover of ${story?.title}` })).toBeTruthy();
+  });
+
+  it.each([
+    ['2', 1],
+    ['3', 0],
+  ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
+    const [story] = stories;
+    (spookyBooks as Set<string>).add(story!.id);
+    save('reader-settings', { name: 'Mia', grade });
+    renderLibrary();
+    await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
+    expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
+    (spookyBooks as Set<string>).delete(story!.id);
+    forget('reader-settings');
   });
 
   it('counts one story as "1 story"', () => {

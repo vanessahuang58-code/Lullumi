@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
@@ -41,6 +42,7 @@ import {
   stretchFor,
   withName,
 } from '@/stories/starter/reading';
+import { readyForSpooky } from '@/stories/spooky';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -48,7 +50,7 @@ import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
-import { schoolGrades, wordStretches } from '@/words/grades';
+import { schoolGrades, wordStretches, type SchoolGrade } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import type { Book, Picture } from './books';
@@ -719,6 +721,8 @@ function Cover({
   const { story } = book;
   const copy = readerWords[book.language ?? 'en'];
   const [changing, setChanging] = useState(!known);
+  /** The grade picked that waits for a grown-up. */
+  const [asked, setAsked] = useState<SchoolGrade>();
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -728,6 +732,17 @@ function Cover({
   });
 
   const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
+
+  function setGrade(grade: SchoolGrade) {
+    setAsked(undefined);
+    onHeroChange({ grade, words: stretchFor(grade, hero.words) });
+  }
+
+  /** A child whose grade is known can't move up to the spooky books alone. */
+  function pickGrade(grade: SchoolGrade) {
+    if (known && readyForSpooky(grade) && !readyForSpooky(hero.grade)) setAsked(grade);
+    else setGrade(grade);
+  }
 
   /** Opens the book once the name is checked, if a kind name is left. */
   function whenNamed(open: (heroName: string) => void) {
@@ -780,13 +795,16 @@ function Cover({
                 text: copy.grades[grade],
               }))}
               value={hero.grade}
-              onChange={(grade) =>
-                onHeroChange({
-                  grade,
-                  words: stretchFor(grade, hero.words),
-                })
-              }
+              onChange={pickGrade}
             />
+            {asked ? (
+              <Stack gap="3">
+                <Text role="bodySm" tone="secondary">
+                  {copy.spookyGrade}
+                </Text>
+                <GrownUpQuestion onPass={() => setGrade(asked)} words={copy.grownUpQuestion} />
+              </Stack>
+            ) : null}
             <Choices
               label={copy.words}
               options={wordStretches.map((words) => ({

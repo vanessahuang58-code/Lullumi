@@ -15,8 +15,6 @@ export interface Story {
   readonly mood: Mood;
   /** The genre shelf it sits on; the first starter stories have none. */
   readonly genre?: Genre;
-  /** Locked until 3rd grade, unless a grown-up opens it (`./spooky.ts`). */
-  readonly spooky?: true;
   readonly pages: number;
   /** Its first painted page, or its drawn cover until it is painted. */
   readonly cover: Picture;
@@ -57,7 +55,6 @@ export const allStories: readonly Story[] = [
     title: entry.title,
     mood: entry.mood,
     ...(entry.genre ? { genre: entry.genre } : {}),
-    ...(entry.spooky ? { spooky: entry.spooky } : {}),
     pages: entry.pages,
     cover: pictures?.[0] ?? drawnCover(entry.id),
     blurb: shelfBlurb(entry.blurb),

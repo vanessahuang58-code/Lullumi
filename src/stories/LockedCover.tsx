@@ -6,6 +6,7 @@ import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
 import type { Story } from './catalog';
+import { spookyBooks } from './spooky';
 import { useLocked } from './useLocked';
 
 /**
@@ -14,7 +15,7 @@ import { useLocked } from './useLocked';
  */
 export function LockedCover({ story }: { readonly story: Story }) {
   const hydrated = useHydrated();
-  if (!story.spooky) return null;
+  if (!spookyBooks.has(story.id)) return null;
   if (!hydrated) return <Lock story={story} />;
   return (
     <Suspense fallback={<Lock story={story} />}>
@@ -24,7 +25,8 @@ export function LockedCover({ story }: { readonly story: Story }) {
 }
 
 function LockIfLocked({ story }: { readonly story: Story }) {
-  return useLocked(story) ? <Lock story={story} /> : null;
+  const locked = useLocked();
+  return locked(story.id) ? <Lock story={story} /> : null;
 }
 
 function Lock({ story }: { readonly story: Story }) {

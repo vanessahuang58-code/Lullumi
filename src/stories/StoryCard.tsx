@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { moodLabel, type Story } from './catalog';
 import { LockedCover } from './LockedCover';
+import { spookyBooks } from './spooky';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
@@ -55,7 +56,7 @@ export function StoryCard({
             >
               {moodLabel(story.mood)}
             </Badge>
-            {story.spooky ? (
+            {spookyBooks.has(story.id) ? (
               <Badge tone="accent" variant="soft" size={big ? 'md' : 'sm'}>
                 👻 Spooky
               </Badge>

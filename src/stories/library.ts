@@ -7,8 +7,6 @@ export interface LibraryEntry {
   readonly title: string;
   readonly mood: StarterStory['mood'];
   readonly genre?: Genre;
-  /** Locked until 3rd grade. */
-  readonly spooky?: true;
   /** One line for parents on what happens, with `{name}` for the child. */
   readonly blurb: string;
   readonly pages: number;
