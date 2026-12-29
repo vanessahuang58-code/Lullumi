@@ -19,6 +19,7 @@
 "Ant Number Nine?": ["afae000a050dfe7e5fc5e831dba6a8a3"],
 "At sunset, {name} spots something: the rabbits are yawning, and Dame Hootalia is waking up.": ["79ac861748c72d4390ea6876d6cd9655", 0.15, "{name}", 0.02, "0e1d8d7df464f432ff44100ebed666eb"],
 "Ava faints.": ["8974973aec9124711ce7fdfcbd15afc7"],
+"Baby Mina is already in bed.": ["4a488a3b3c2846c50a91c857467dc501"],
 "Big, BIG trunk!": ["56ebafb0f9c6deade5c7c662aa28575c"],
 "Bo the yeti gives back every sock.": ["d3ecf3787534ee012a3c97c891b568f4"],
 "Bolt tries Plan D: the MEGA HUG!": ["3153e98fe125169b082b22da50bf9b3e"],
@@ -85,6 +86,7 @@
 "Let’s look for clues!”": ["a032fb7e279704dffd782518382e1fe2"],
 "Let’s say the colors of the rainbow with {name}!": ["70358fbce0dae37f9c9f0e98fa6f87de", 0.02, "{name}."],
 "Like they just disappear, and never even happened at all.”": ["c7975d157b635ac3c61657a7f3fa490d"],
+"Lin floats up.": ["cc3f32e8e0e3fc2e2793bb60b6f7d8b2"],
 "Lists are tidy.": ["bf21ac7cf8ada10a67a8edd9b463cd79"],
 "Love you, {name}!": ["ad754060c9a2bc5b12d37774c85a95ba", 0.15, "{name}."],
 "Love, the Moon (most of me, tonight).”": ["57270ba87c6057f466c21c9600560e90"],
@@ -109,6 +111,7 @@
 "Olwen says, “Hm.”": ["e106f782dccc404131278458545405dd"],
 "On goes a big sack of salt.": ["fdc860aea7f60b9d1507a0d6907f65a8"],
 "One day Hans began to write fairy tales.": ["01a2b26ca2da1630a08282a53d44fed2"],
+"One hangs from the church bell, which goes “dunf.”": ["857da26452195fbf3748ae5e2187e4b9"],
 "One is too small.": ["0073cb1bd087db85d262ee3167854a8d"],
 "One mouse.": ["5136eaa7b691f5e12b974cdd2b7f8fcd"],
 "One tiny sneeze, a-tchoo, and everything turns back again!": ["f596e0ea84685cc50fc5d77ca08037df"],
@@ -127,6 +130,7 @@
 "Round and round and round I spin.": ["f9ba38ce16e6ade88654ff36b2bf79a5"],
 "Rule Two: no bouncing, ever, for any reason.": ["43712b83d8e73636ab619536d3398fce"],
 "She comes last, and gets a special song!": ["48eea967c2e42153a02f70e4db3187a3"],
+"She looks at her gong for a long time, because she loves it very much.": ["d49dc26e3c72087e7de36be0449339d1"],
 "She opens her spotted wings and flies home to her rose.": ["1b0ff363deeae1e9f85c3cc5b53c6190"],
 "She really wants to.": ["3585276dc0277898345bb08b35d3bb1b"],
 "She starts to dance.": ["3500b74fdb72ff3aa4b37866576a0b3d"],
@@ -259,5 +263,6 @@
 "“What are you good for?”": ["23cacaaea79957e4a5112a37d0426eb0"],
 "“Yes, Tobble!” they all say.": ["e7ad6b7605a3d6f24ce5b5979d6bfa84"],
 "“Yes, of course!”": ["9d9a613df4902078c907473f4066a63e"],
+"“Yes,” says Opal kindly.": ["170545a13713cfea06b0d8692721539a"],
 "": []
 }

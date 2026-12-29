@@ -1,4 +1,5 @@
 {
+"(Clouds have legs.": ["97288a3fae5483ada12206c441ff2f9f"],
 "A flute sings.": ["98ef323603fef013baa48ed771ebcf2f"],
 "A lobster!": ["a60e816f3b2055efad52a8c436e0ea17"],
 "A pebble in his hoof!": ["0e10e936596bb8c60b625e03c150a923"],
@@ -20,6 +21,7 @@
 "But Luna holds up a paw.": ["f4f0f02029ba0e5f4306951f1584b8c5"],
 "But it’s so small that she can’t see it.": ["d18a03013b6fa2fa7ad48d89e1d65c8b"],
 "But little Lingling slips under the table.": ["c052363d5f0871425df18b6278bde03c"],
+"But they aren’t laughing.": ["ec913d04a0deb575a11465777300e5c1"],
 "COME TO A PICNIC!": ["e44776237ea5e425fc09d2b63467927c"],
 "Clank falls over.": ["7dbfa224a99c1c7249e5c2be2c099e65"],
 "Clue one: Duchess Frizzlewit, the donkey, wears a string of pearls and faints dramatically whenever there is work to do.": ["444ed1c367b7a9c8c72d28ba7002eab5"],
@@ -44,6 +46,7 @@
 "He rings it again.": ["3914dd8609904e6daf2ffa8cd6aaac7a"],
 "He was so excited to read at last!": ["ffbb49362b42d19d37f9e5fa710c5135"],
 "Her hat is on sideways, and his hair sticks up.": ["ee3fc7602b51b03628276ed8dc1854af"],
+"He’s shaking all over.": ["177cb1eb6a4e038202d5e393b6d9de46"],
 "Hilda winks a big headlight.": ["1638102736a21fc4fda13ba07a94cde4"],
 "His antlers are very big.": ["351e7cb926387134be66c10418170e7c"],
 "His boots make perfect zigzag prints, crisp as cookie cutters.": ["f7983d501fbb67ee43483d1644beafe2"],
@@ -55,6 +58,7 @@
 "I picture myself in a lacy bib, round and shiny.": ["6772901dd7c9917ed1b329c6372411c3"],
 "I slide a wooden bead along the grumble-counter that hangs from my saddle.": ["3cfdf7a09b017b585116d0d2d37ab53f"],
 "I was so upset.": ["4905e6d35bb45f0cc6b2b40d4cddb1e9"],
+"If you’re very lucky, and it hears a good joke, there’s snow.": ["b97b489e848ec8d25fdce5a2e9dcbdd6"],
 "In no time at all, it’s bigger than the pan.": ["5e32335d23f18b3a148bff1d04125414"],
 "In she goes.": ["0ffd171cad7a53b026a918e5bee25123"],
 "In the clover field stands the monster: enormous, brown, chewing slowly, with a wooden yoke on his shoulders and a brass bell.": ["ca4619588c566740809f885ae212f04f"],
@@ -74,6 +78,7 @@
 "Laolao’s doors wear red paper.": ["3a552877ba725e75fe8bd4ab782d2b77"],
 "Last step: Never leave your sheep with a wolf!": ["4a78d32ca0c9a1133b81c7978cca5e03"],
 "Like a tummy.”": ["3b107fed6e6cd1a53d6f2a13c567d600"],
+"Lin floats around him.": ["134c261a54880c9decab7988962eac95"],
 "Long ago, four children lived in a stone house on a windy hill.": ["15da5fbbf522951b62496743436fee2b"],
 "Lumi flops down on the moss.": ["c03877f6c58c74a43f832c7d5540cedc"],
 "Lumi grabs one more rice parcel.": ["849c1bd2afdeed1ab01d78fd43c04c54"],
@@ -124,6 +129,7 @@
 "So Gnawly chews every stick to exactly the right size, which is very tasty work.": ["643505fd82466870c07622763842b4e2"],
 "So does Wolstan.": ["d12a9ace1f9ee629f07f5281c8162d34"],
 "So they do, and they all feel calmer.": ["2e5b768586870d076559c6c010b291df"],
+"Some things sink in better if you leave them alone.": ["753c76d6d2383968b19492b77ba6b65b"],
 "Spiders have eight legs, so they don’t count.": ["1374da0f17873ff4d89e08dc6a29471a"],
 "Step one: be a shoemaker.": ["a818d97f3eda680329c5b26b875d8483"],
 "Sway… and still.": ["afa3b66d421db391e051365d9d69cf65"],
@@ -272,6 +278,7 @@
 "“Well,” she says at last, “who is going to pour?”": ["d5fde605f6695420db910ef81704ccf7"],
 "“When you have heaps, sharing a tuft costs nothing.": ["4259b94227133fe03f07339ae44e5a55"],
 "“Who cooks your fish?": ["cd74b2cb4c4ced104480557b2fc6371e"],
+"“Who made that rule?” says {name}.": ["e7791c521bfdec883833d47d26bad8dd", 0.02, "{name}."],
 "…and out.": ["10793a9db150ca9afcbd6c4496bdd859"],
 "": []
 }

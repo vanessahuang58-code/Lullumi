@@ -56,6 +56,7 @@
 "Her feathers fluff up, just a little.": ["26d61cffb36c5a14e659ce1b6c84a3c2"],
 "Her long legs knot like spaghetti.": ["1757fcace023e4e9ad1171dee33af1d0"],
 "He’s a grasshopper, and he plays the fiddle.": ["96135c684c95e58da39651cc59b9f7ca"],
+"His bottom lip starts to go.": ["af230115c31fa7bc0b1ecb27dbf7d664"],
 "I am Celestine, the finest tutu on the Moon.": ["92759633ea39c51c1dbc11ddf47597f0"],
 "I am keeping all of it in sacks, just in case I need it, and I now have thirty-one sacks.": ["1af3378301f055228d262b3af5dc610d"],
 "I bump into two spoons and bounce.": ["2f37721503aad40d950a1952e888cc32"],
@@ -272,5 +273,6 @@
 "“Then we splash!”": ["315a8dd9ceb2a1b675e08bb025582b7a"],
 "“Those hats made us look big,” says Tibby.": ["68e3749724381f81f2893e7785e23dad"],
 "“Will it hurt you?” asks {name}.": ["f47a4852063aa2c5450ee7b00f3b1dc8", 0.02, "{name}."],
+"“Will you come?” says Little Moon.": ["f425417dd2ab9c83adaff94703462dcf"],
 "": []
 }

@@ -11,6 +11,7 @@
 "And sitting next to it is a big, shaggy, white yeti!": ["3fdf930db8e7f55c560220935896fa77"],
 "And the sea is coming in.": ["959d3d272851d0e551d739cfcf7aa5e4"],
 "And why, exactly, is your slipper on the roof?”": ["0facc7f7108634d5e4de340256bbc093"],
+"And you were warm.”": ["94a8a9be4622e84fb5027bdba57717b9"],
 "And {name} does.": ["e6d0933c062dcf4127c0ee651c4df53c", 0.02, "{name}", 0.02, "fb480a7885c4ab79f3653798c9ce6359"],
 "At the bottom, a mole in little round glasses tips his hat.": ["ed6c0e3901de1092fcd326180b29d8e8"],
 "At the very bottom, beside an old sunken ship covered in barnacles, a giant shadow moves in the gloom.": ["14f84b0afc86add23358764052cb226a"],
@@ -86,6 +87,7 @@
 "Lumi chases them round the yard.": ["a0a28d532276aa26da30f58d12e22b6c"],
 "Lumi covers both paws over Lumi’s mouth.": ["9a1b5d8a67bd8bf79e328704737f26dc"],
 "Luna has a message!": ["020f8abe60e53f5147292169f6f6a398"],
+"Luna the wolf pup has a gold star on her head.": ["7f0cc5596ee1f72121ea6b4cf011c230"],
 "Luna trots along at the very back with {name}, practicing all the way up the path.": ["d7d7584fc9fcaa158e01a078762cf98d", 0.02, "{name}", 0.37, "b08dbf3d50660939f5bb1c17c7ccead4"],
 "Mallow runs to Willa and gets a big hug.": ["34b4c730e030bfd68e4a8a64a7449a87"],
 "Marisol strolls down the hill, flip-flop, flip-flop, and stops the bathtub with one paw, right at the water’s edge.": ["8d28fbc8f3068190cf93c59e07b51342"],
@@ -163,6 +165,7 @@
 "They can’t eat that!": ["e47b0febe14b9b23ea145b6f50164129"],
 "They follow the glow.": ["e474fce1ec5e1fe182936b0e4db486cb"],
 "They pack up the toys and float home slowly, with the stars blinking softly all around.": ["adad8f3ede46f2fb30aeb56b9feb4855"],
+"They pull his nightcap.": ["7df7ce5e0f4f2f6ce7c775f5f92715e3"],
 "They put the cookies in an old jar.": ["1a900fe30a3c3707e687da882258128d"],
 "They reach Old Mimi Pond just as the moon peeks over the trees.": ["01d3160659fbfec60e543944894f7c56"],
 "They’re tall, thin plants, like grass.": ["f4548e2557ce2aad9335234632b0d7c8"],
@@ -256,5 +259,6 @@
 "“Those are the most special stripes in the world.”": ["45fca539b9bc7f966e76ab07d4c5ae4d"],
 "“Useless,” sniffs Uncle Fitzroy, sitting in the cool, green shade.": ["6f20fa41b43235db67a0e38ffb274881"],
 "“We eat grass, with a little sip of dew,” says Clicketta.": ["036b30ed7f9f8e06f4d2255f102bacc3"],
+"“What do I owe you?” says Grandpa.": ["5a290cf51e3cc94ef87ece4c8ca8f178"],
 "": []
 }

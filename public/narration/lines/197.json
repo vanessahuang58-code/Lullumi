@@ -140,6 +140,7 @@
 "When Ten goes to the beach on parade day, {name} helps them discover that together they make ten, and so do lots of other pairs.": ["bb6f2a626a7d3ac99f82b83308bd095b", 0.15, "{name}", 0.02, "7d32976ae3dea265c1c70d56be6a31f0"],
 "When they see me, they hop away fast.": ["bf8810483b4de29a8f684504d1cdf115"],
 "Where should {name} look for little Pockle: under the hammock, or in the hay?": ["a8d733cf2a029c263874d32aaa3ca477", 0.02, "{name}", 0.02, "46008bf64b0ee1325b26ed58e52efcd9"],
+"Who’ll read to it?": ["0be027b9792565b69ee9a36353e9e03b"],
 "Wigeon unhooks the flask.": ["9e3765e887c05f46d9ec5d327ec2d112"],
 "Wobble, wobble, wobble… and the seesaw balances, as level as a table!": ["ce129ff69aaac56ac956c2d838608de9"],
 "You can make your own way, {name}.": ["e1c1dffaf2652fe967de67292f934424", 0.15, "{name}."],
@@ -236,5 +237,6 @@
 "“The big show is soon!": ["ebf56d62970c50fa560f4d24e892b967"],
 "“Then let’s make ONE team, for everybody!” says {name}.": ["d67bf7ae5307cfb1e34410ad6f26efc7", 0.02, "{name}."],
 "“Twelve birds came to see me today!” says Delphinia.": ["5fe58f6243bd2ff52ff2ef52e64ba1da"],
+"“What if there’s a giant SPIDER?”": ["3d70c30c5bf8f39c83cd938aa883ae4e"],
 "": []
 }

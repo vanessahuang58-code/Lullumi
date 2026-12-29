@@ -93,6 +93,7 @@
 "I’ve got it!” says Lumi, again and again, even when {name}, Nova, Dream and Luna offer to help.": ["42c508bea8dd79f45b93c9d774655e5a", 0.02, "{name}", 0.15, "0a4d7605bfae70b6b9177caa0fe6ac1f"],
 "Leander looks down at his yellow boots.": ["04056c287f17528b22e7175c42431743"],
 "Leopoldo tries one last roar.": ["3d38825716ebf21b811919e543322807"],
+"Lin Floats Off Again.": ["fc17a460a6a23783ac9906ae04004eb4"],
 "Lots of ideas.": ["69adc7d2312a8dbf7d9a9202728ab328"],
 "Lumi did!": ["0efd5f9ec488b7dbafcb04a5cf286418"],
 "Lumi hides a piece too.": ["34b896aef70baff5fc58edcb994f7943"],
@@ -254,6 +255,7 @@
 "“Emily baked bread for her family.": ["05be74fff76e8035dfd8705fa98107e8"],
 "“Four, you can run faster than a truck!": ["ecb7795e68dce0f29f5408f9feb7061f"],
 "“Fur it is,” says Morag.": ["b5657ec2938ed2725673d91600d0b7a4"],
+"“Go on, you can do it.”": ["9a9cb87c12eb5847db30b0fa1e272849"],
 "“Good morning, Old Hootwood!”": ["6b441c3e54282c993011851abbeca0d1"],
 "“Good morning, gorgeous,” she tells her reflection.": ["4e4b87a6b32de9c1bbfd1acbb6648407"],
 "“Hold your hat out, low!” calls {name}.": ["8d7b3e7941cc06f9de05df32a07ced8a", 0.02, "{name}."],
@@ -270,5 +272,6 @@
 "“That one’s slow!” says Dad.": ["fa669903badda0152608bd1b9007a648"],
 "“The gold must be hidden inside her nest, like a little gold mine!”": ["40be9e3121298227bf0ab8b8e2208cac"],
 "“What did you make?” asks Doreen.": ["39c1e0be72195333dc425bd299469aa4"],
+"“What was the sink humming?” asks {name}.": ["e242559ba152bdbfe3885131d1e2d767", 0.02, "{name}."],
 "": []
 }

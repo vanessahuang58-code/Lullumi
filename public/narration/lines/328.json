@@ -77,6 +77,7 @@
 "It has been there three whole days, because Montague Grumblesnout was too proud to ask anyone.": ["baf926a11ffed2d08d952638b97d224f"],
 "It is easy to miss, when somebody is being very funny, that they aren’t having any fun.": ["676ff957259abb8c518de3ca37293575"],
 "It is going to be a lovely lunch.": ["512b6d98c1eb90cc84f38e56716b4a71"],
+"It is the nicest thing she has ever said to anyone, and Lin floats a little, just from hearing it.": ["98e102af4cc11c2cf696aa7afd8ddcf7"],
 "Its tail is crooked.": ["200e3742604df7f2da18eb6f03ea01d9"],
 "It’s a good place to hide things!": ["e3b121fe915362169bb034934f10deae"],
 "It’s a lovely smile.": ["99b31e2070d0ab698fbeb64df81cbb40"],
@@ -271,9 +272,11 @@
 "“That bean finds me every single year,” he says.": ["9c486f50792d6938df4b6b24df7235e0"],
 "“The world is too big!”": ["56306cb854d626bb3a9b34d3d7b9aa98"],
 "“Try to say please,” says {name}.": ["6dc0ddfe9b77d08245074884dc057575", 0.02, "{name}."],
+"“We never knew how loud it was up here.”": ["72d8b62092101c854ecfc159a9debdb6"],
 "“We’re RICH!” says Apricotta the duck.": ["e5045e588f2deb27846e9b8004a42207"],
 "“We’re sorry!” cried Dot.": ["f57f62d2a30c49d7e39d4a45897b4f46"],
 "“What a gorgeous star!": ["c24ff080c57b15557f3f78db902703fb"],
+"“Who’s THAT?” whispers {name}.": ["cf8677a538f6bff3e02670dccf1fff49", 0.02, "{name}."],
 "“Yes,” says Magnus.": ["ea27431afed4bdbc30d0ab57d1364fe2"],
 "": []
 }

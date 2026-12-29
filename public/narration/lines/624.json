@@ -6,6 +6,7 @@
 "A little blue fish.": ["88db868707122f248ae2b90915254038"],
 "A little dragon named Lucky leads the search.": ["27e8564b3ff4"],
 "A slipper!": ["1d1484ee89af4aaa02e8b00320c0876d"],
+"A small, warm one.": ["434b72439fc8b9ae11c5f4ab955aebf8"],
 "A smooth, shiny bead that grows in a shell.": ["e69e20cb3b83"],
 "A tiny train made of moonlight pulls up on your windowsill.": ["73345799fe290c8962f883067414a684"],
 "A train.": ["109a7b9dc2a02098a99f306bb853b837"],
@@ -25,6 +26,7 @@
 "Bramble sinks into the mud right up to the knees and can’t budge a single paw.": ["c6772bb80c8c77d0536467c7ae8929c9"],
 "But at the Royal Ball, the peacock steals the Queen’s crown, and only a muddy-boots princess (and a clever croak from {name}) can save the day.": ["f8cb90154a67c00506c6e8ea0e63c3a9", 0.02, "{name}", 0.3, "8d96d545e994c8531898cacf4f443b2f"],
 "But the snow keeps falling, and the nine geese keep wriggling about on top.": ["001bf3ce28cf0d22623708ea1f01f573"],
+"But then Barnaby starts to have a bad dream, and somebody’s got to go in and help him.": ["d613de39680e9c5a801e92645a77f9cc"],
 "But there are none.": ["2b4b237a019e458600d3a3bd1f1dff7e"],
 "Case file, Willowfoot Stream, under the pale daytime moon.": ["fb161ae127f5ab1c5c25399333328e43"],
 "Cheddar cheers for small ones!": ["e97feb4a3c002ef558ede5d773baeda2"],
@@ -165,6 +167,7 @@
 "Willow wins, just by a nose!": ["c832980b66a85685d0fd31b4be5b6ffe"],
 "Would you like to try one?”": ["ffaed4091172c76e72d0f8cb78331336"],
 "You knew before I knew anything.": ["3c8f4e740e444e99b9f8874fd4ab150b"],
+"You’re so good.”": ["528f1ae7b59277468ae8ac4f9cf01a08"],
 "[birch]bottom": ["c116e570f8f5cd235a824526312190e3"],
 "[bum]blepretzel": ["e703f55d3e1f28ac58de98e3f0276dac"],
 "[burr]tail": ["bd6fb887f34ad2584431febf35f43793"],
@@ -224,6 +227,7 @@
 "zoot[zoo]tazoottoot": ["3638f9d2a806ff8653344818016457ed"],
 "{name} believes Jory!": ["{name}", 0.02, "67b05eed0bd5e4309ea3f905a5df9266"],
 "{name} can carry a pebble.": ["{name}", 0.02, "7271b7c278f37030b976c04d85c74bb8"],
+"{name} can nearly smell them.": ["{name}", 0.02, "4ec8b08c8ca2e7e0a88a18a80e675b41"],
 "{name} draws Mochi on the side of the rocket.": ["{name}", 0.02, "88a3d7f6540f08004f840a8765a1c2ad"],
 "{name} finds him a lily pad.": ["{name}", 0.02, "ab49ef119fe945ec44db496e668ebb97"],
 "{name} holds the cold chains gently.": ["{name}", 0.02, "845865354e2f3ebb4728a4776fef9004"],
@@ -263,5 +267,6 @@
 "“When you tell fibs, I go away,” says Verity.": ["2e6a87e1ea44d3780dd3a8b929050265"],
 "“Wipe your feet.”": ["00e570c77f45b559100bdf5bee7bb06a"],
 "“You picked up a color on every street.": ["b65508b50983dd2bf98c65ed5e43abc6"],
+"“Your snow is cold when you make it alone,” says {name}.": ["12869d3185b30b53dfd4640a9a73694a", 0.02, "{name}."],
 "": []
 }

@@ -1,4 +1,5 @@
 {
+"A bear took the trombone, and he plays it every evening, very badly, and it’s never been so happy.": ["d7fed0582738c49e6d182724a5723059"],
 "A dolphin squirts him.": ["91ee5a7f9dc8c9c6a79f1a62f3092bbf"],
 "A kind old hedgehog rolls a cart down the aisle, pouring warm milk and cocoa into tiny cups.": ["4fc452b7e4d0933a9bd483b151808ce5"],
 "A small one.": ["3b5c9c4de0aa2c932a7c689991450eef"],
@@ -180,6 +181,7 @@
 "Two huge eyes, as big as dinner plates, blink open.": ["fb1a16b97d293929e9cdcc0bd2551939"],
 "Under the tree, the cow, the goat and the sheep find three plums.": ["e4df06e5e0e3d31dac61d9a8b596be9a"],
 "We wish you good luck!”": ["7d2acf790dc97fd23fb5012bb4de5440"],
+"What should {name} bring him: a story, or some leaves?": ["6339e85aea9ceedd47c8747800edaaad", 0.02, "{name}", 0.02, "f65ab3f8ec24880098b378ecfde87126"],
 "Who can be my teacher?": ["5c1190cdf858d78d287f2fe113df1d0b"],
 "Who’s got a better idea?”": ["540fd5d7f88f2a448d3412df09283c31"],
 "ZIP!": ["6b11536068ace45212e2c6e913f45626"],
@@ -264,6 +266,7 @@
 "“Hm,” says Brindle at last, dripping.": ["c14bf27bf3f63471eaaadaa367f79259"],
 "“I just bit you a smidge!": ["7c714dce29cbf2f650601f6b6561aae2"],
 "“I may have missed this,” he says quietly to {name}.": ["3b4c20c6129539ed91cea401eb877782", 0.02, "{name}."],
+"“I sat on one for a week, and I told it all my secrets, and it just SAT there.": ["1121d273c76fdf8e8d17f63b4ee70a65"],
 "“If we keep squabbling,” says Bertrand, “the gulls win.”": ["89a981724eb08f0f79000796417a8975"],
 "“It’s like a doorknob.”": ["399a03aadc997d88b578d87b72a3dcd6"],
 "“Lesson time!": ["6fa24a936b1f3718488336bb15d3b892"],

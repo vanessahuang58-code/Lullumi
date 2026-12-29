@@ -77,6 +77,7 @@
 "Long, dangerous CLAWS!": ["e77936884eeda0c29ac087efb8831ca9"],
 "Marzipan is the best cat in it.": ["3f98d88ccd982a68d9fce03d592e3797"],
 "Maybe I will look round too!": ["46e3e1a7bd75f394121350b27db7352d"],
+"Mrs. Stilts lights the lamp.": ["e0834f6246a2c778d6ceb37511f9b731"],
 "No wolf.": ["c4c8955e0ac6704c7bd7779a7b3faa4c"],
 "Nobody makes a single sound, not even a giggle.": ["d06b4b74f9787f453a31f71c56344083"],
 "Nobody told the meatball.": ["c357d3cec5f9df3454bc63b2edf5938f"],
@@ -96,6 +97,7 @@
 "Scruffton licks his nose instead.": ["3cdc84fbe8bb01de7a35014adb595e5e"],
 "Seeds!": ["92130d86569ffecc17272f8a593cea27"],
 "She frowns and takes another step.": ["4748b78fd927f41f1cec89e553599471"],
+"She had a red backpack.": ["3fbdf420eb676ba43c3573758ef8d162"],
 "She rings it softly.": ["451c4bce66ad8b9d2f53e3c9ee5a7010"],
 "She sings, “Morning, my clock!": ["d4a8dac629a40a0299f7220c6e3f6c3f"],
 "Sheridan shines in the sunshine, without one single speck of mud on him.": ["166c181c955202e95e57542eef18282f"],
@@ -138,6 +140,7 @@
 "Then {name} hears a tiny sound under the ground.": ["222e0d349e024e0b8c259cc9a14c582d", 0.02, "{name}", 0.02, "ecf63610a9c9de86a3d7e53ff6b23243"],
 "There was a spoon for an oar and a saucer for shade, and a pot of warm tea.": ["a81190f8236cae7ab0db603c304d3a15"],
 "There’s a dried bean in the cake, too.": ["e97cf134ff4002c5718eca15e51130ba"],
+"There’s always somebody smaller.": ["bdb9a9319a6a53700e8c541b8d5d44bc"],
 "They curl their tails around the stalks to hold on tight, then tuck themselves into round nests woven from grass, each no bigger than an apple, swaying gently.": ["19703479507ea3d22cf3c5e5d8017f2a"],
 "They go flap, flap, flap, PLOP!": ["cfbafdb096aa8fad1c5573e209cb70d9"],
 "They make a memory box.": ["9238b002ee94bb5ca14cf39a7af99c72"],
@@ -233,5 +236,6 @@
 "“This is… a new pose,” I say.": ["8ddc28a2ccea15b1a9eb4fd37981ef08"],
 "“You don’t wake up for a CLANG,” says Grizel.": ["e793027d6f51166dc70272db6bc9bdb1"],
 "“You look at the sky all day long, Professor, but you never once see what is right under your own feet.”": ["e350e8aac1efddbcbe3bad671dcb2413"],
+"“Your magic is silver when you’re on your own,” says {name}, “but this one is gold.": ["7686e0ce24535478e683fa0cc6b4d534", 0.02, "{name}", 0.41, "825c09bdc522519d2d6b7dae56766909"],
 "": []
 }

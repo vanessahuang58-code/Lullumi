@@ -20,6 +20,7 @@
 "Bigger bun?": ["6058088e4b95fb676b945831b80e31f0"],
 "Busy Mum.": ["601728c85ac6f23a0d0063bf3326927c"],
 "But Custard won’t go.": ["5f5e7fb90ecc83e48920b373fe85ef7a"],
+"But it takes her two more streets.": ["f0124d2fb6751e3be60ddf6a8466dcfe"],
 "But it’s so foggy that we can’t see!": ["c9de3801131e15f87f0422610451cbe6"],
 "But keep on running, just to be safe!": ["903a58ba6c8ba69fa6fa5dfba5cc84a9"],
 "By the warm oven, Nonno sits down with a happy sigh.": ["2df5e0c7069c467a6ead5b6bbdfc4412"],
@@ -51,6 +52,7 @@
 "Hello,” he says.": ["6e419ce04972031218c2a9224034a5ff"],
 "Her hair goes POOF!": ["74373a07168113fe9d77ff5d14994699"],
 "Her nose can sniff out anything.": ["da27cda4a045d4eae71a98fd91e62fac"],
+"Here’s something true about the Lumiverse: anything that shines will go for a walk, if you leave it alone for long enough.": ["873c73616ca073032353302321f9e771"],
 "High in the sky, with her feathers all fluffed, flew Madame Squintwhistle, whose nest was stuffed with ribbons and laces.": ["fa1271c621bb8a45d1da8a2a971c545b"],
 "His tail knocks over the ink.": ["a53082ff5cc7b72ff92a4778613d9f0c"],
 "How should {name} sneak after it: tiptoe through the reeds, or hop across the lily pads?": ["a5989239c6b7b2d99c9248c9ecf130ee", 0.02, "{name}", 0.02, "53f620751183e91139850bdd97ff01fb"],
@@ -248,6 +250,7 @@
 "“Bears are good at sleeping,” he says.": ["ed458ec0ed52ce402861abee1f448787"],
 "“But I want to splash and play too.”": ["d58dda06079d6e9b35f1fdbc1d03237a"],
 "“Clemmie, find Tumbril!”": ["7bcee51e5cefa805d80a607d1f6cb987"],
+"“Color of star?”": ["8dda329987146be807f67c1499f3f1bd"],
 "“Comb it!”": ["f3d12b3eeaf409a0b2c8ebb5cbef6997"],
 "“Dear Crow, I didn’t read the part about the weather.": ["d7502c78cb4828e38f4639fe8ad6ce3e"],
 "“Eleven times.”": ["0881f251532b78ddf8d0c0ff9f8182af"],
@@ -275,5 +278,6 @@
 "“Why are you playing at night?” she asks.": ["42d8ec1c32d09ce51729adb3e0a37657"],
 "“You don’t have to count everything,” says {name}.": ["fe9dff3c3fa8707adfc9fc28bee25293", 0.02, "{name}."],
 "“You hold it.”": ["76a767caf5521bc757248beeeb8c3ff9"],
+"“You’re EARLY,” he says.": ["3038deaf7977651fa74849ceb42769e1"],
 "": []
 }

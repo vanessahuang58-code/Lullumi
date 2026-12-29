@@ -93,6 +93,7 @@
 "Mossop just snores, all four paws in the air like an upside-down kitchen table.": ["9ac3141e6e073ed059039ce187e78301"],
 "No, lower.": ["1c2a546f2ddedd890a0ba12e86463f51"],
 "No, twenty.": ["7e8d0efb0bb51ccea2d2364cdc459b1b"],
+"Nobody’s angry, of course.": ["dda2829f852366e1075bcd21dc821804"],
 "Now Brindle draws a long line in the sand.": ["c200776126875c82a2da58208606478c"],
 "Now Wiggles isn’t scared of mistakes anymore.": ["0f2e8583f2a8ad187933cd807dfe8eb7"],
 "Now look how many there are to sort!": ["61b8e41edbec5efbfb7596b8748666b4"],
@@ -107,6 +108,7 @@
 "Quillon the hedgehog, who doesn’t like the dark one little bit, curls up into a tight, prickly ball and stays there.": ["4a9733d9ec7940a5ea151d0c51b186f6"],
 "Rambert the ram pats his fluffy white curls.": ["2bd5412f5e0dcc7c3839af89f6fc422c"],
 "Scrumble’s ears shoot straight up.": ["0a18d55a611262f9ee4dc70445a4cf97"],
+"Selina feels calm, so her magic gets calm, too.": ["9d47f846e73ed2ed32d76e478c8c0c80"],
 "Seven tiny finches live in a round birdhouse on top of a lamppost.": ["fa963c93c7868b6d7d2a7ee7b82ac722"],
 "She and {name} held out her apron, nice and tight.": ["eae801ce110cc2e7e71b09399a7a8171", 0.02, "{name}", 0.02, "3affa7acd12ca332443a6d187ef144d3"],
 "She hides shyly behind the oak tree.": ["c431cc12c638090f0cd942756e3b473f"],
@@ -177,6 +179,7 @@
 "What are you two doing?”": ["3a78183471d93ddb2a75571b31bf2263"],
 "What if you had to tell a story about a name like that?”": ["7e56ea62bf421da5abc8031ed7234203"],
 "What should {name} carry out to the lonely shape: just a lantern, or a sticky date cake too?": ["e1f1f4a3953b7ca764a5b621265a3023", 0.02, "{name}", 0.02, "8b938f0e7678ad36db253a2b3ff00d32"],
+"What should {name} do while they fall: ring the spoons, or wave to the teapot?": ["0c2022ad5a4ebb22be986c354e0bc8d6", 0.02, "{name}", 0.02, "f2606a581a40fc6ced5a38845354fc7c"],
 "When one finds food, she takes it home to share.": ["edab39f6f29126469e6d577d1d4189e2"],
 "When the moon comes up, the Moonmoths come floating down to {name}’s garden, soft and silver as dandelion fluff, and land on the washing line, between a stripy sock and some pajamas.": ["f28d3304dcf63807e8a4e71ea376d1b7", 0.02, "{name}’s", 0.02, "774f19df9cf6154a6e3db4eda79e5d91"],
 "Where should {name} sit on the comet: up on its icy nose, or back in its glowing tail?": ["74762cf9ad01afdfb36c65eb1a1f1e5e", 0.02, "{name}", 0.02, "5a0c991d7db2bee6d7fcb15ef160ce3b"],
@@ -273,6 +276,7 @@
 "“Where is your star?”": ["e917809ee151219fd793804a86400d89"],
 "“Why won’t anyone play with me?” asks Ellie.": ["d20abdfd0259fd3c2b974df2dce6d1e3"],
 "“Why, why, why?”": ["1144eda22f666e510b7fbe18d8fd9e81"],
+"“You know that, Sparky.”": ["5e8602d2af8e7ef3844cddb11d09a713"],
 "“Your antlers are showing,” whispers {name}.": ["2c1aa26bd406956c61d766c0aa403d93", 0.02, "{name}."],
 "": []
 }

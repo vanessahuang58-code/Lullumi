@@ -125,6 +125,7 @@
 "The best, biggest, happiest splash of his whole life.": ["010eb17b57e8f1f343c742b2339c5279"],
 "The cat’s ears twitch at every shake.": ["7101c62213ba98cb882820804e51c9d4"],
 "The chicks are asleep in their nest.": ["36620ddf4a17a5af827e57477fd2e7cb"],
+"The drip slows down for a second, as if it’s leaning in.": ["72823eb08099c6ceddb76c9de1e3e0a9"],
 "The ducks cheer!": ["66ef3885142cc42b0a274d53f4cec5c4"],
 "The great light goes dim and grey, like a sleepy eye.": ["de06f69b4dd789efbd4aaf2385f47a46"],
 "The hair grabs the cereal.": ["42091b7f1d702ef571fcf8280d6a81fb"],
@@ -143,6 +144,7 @@
 "Then everyone votes for Best Racer.": ["2f36651b1e57c4aecdff3092549cc500"],
 "Then he puts away his broom.": ["1b4d61761e22575c84cbcaa6b4b94330"],
 "Then she flies above the clouds, and {name}, who delivers the post, has to deliver the most important note of all.": ["9ea3a45a1d29b150457e7ec88b51e715", 0.02, "{name}", 0.15, "73e1e8524b2e155df0f4a961fabf8efd"],
+"Then they stop.": ["f1e6e730b428f5884fba4b647227e303"],
 "Then {name} looks up inside the balloon and spots something.": ["2c46a696d90039ed8cf7746fd8fb3f4d", 0.02, "{name}", 0.02, "9f378c9cc3aa8a075ae9088c0e055d0c"],
 "There is a real rainbow in the sky!": ["9789744423c0c4e8a834161128d3a373"],
 "They all fall down on the soft mats.": ["47beba07849b5678e558079ba59f6948"],
@@ -189,6 +191,7 @@
 "de[vons]": ["2edb61a277dbed762080ff777ac1f8ea"],
 "direction": ["15888eef57add3eda597213cc19c0c1c"],
 "fad[ing]": ["5f3d23c8c5bb73f027351198d6282d08"],
+"fair[ground]": ["4e76f8775ba4fc74f07ed3eb65dc1fd3"],
 "glorabelle": ["319c7ca6c396e8da22120d08e803ca1d"],
 "hen[na]bel": ["f4bf2e7442dfbc0481c10ce1b89522c7"],
 "hill": ["2ddc9c1266909fb84e057090c8b93d45"],
@@ -256,6 +259,7 @@
 "“What I really needed was friends to help me carry them.”": ["b81f8d5e10013842bb86d31e7e2e8f23"],
 "“What does a grump want?”": ["54d3eb0975fbb79e871516d45dcf28d9"],
 "“What’s that?” he whispers.": ["da971b6de6c976cb45453b09edbae1ab"],
+"“Your grandma used to SING to it!” he says.": ["8a55c0d9c9c69b77ff5a5ae58dda7af7"],
 "“Yum, jam!”": ["1b129dfef1fa63d2e5c12b7e039d726e"],
 "": []
 }
