@@ -42,7 +42,8 @@ import {
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
-import { starsToLight, withExtra } from '@/storyMaker/stars';
+import { mostExtra, starsToLight, withExtra } from '@/storyMaker/stars';
+import { starsOn } from '@/storyMaker/starsOn';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -327,7 +328,7 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited. Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.`;
+const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited.${starsOn ? ` Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.` : ''}`;
 
 function StoriesPerDay() {
   const ctrl = useController();
@@ -337,7 +338,7 @@ function StoriesPerDay() {
   const plan = storyPlan(account, on);
   const days = daysVisited(useSuspense(getVisits), on);
   const mostToday = withExtra(plan.most, days);
-  const highestPick = plan.most + 1;
+  const highestPick = plan.most + mostExtra;
   const trying = isTrying(account.signedIn);
   return (
     <Stack gap="3">
@@ -357,23 +358,28 @@ function StoriesPerDay() {
           <Text role="body" testID="made-today">
             Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
           </Text>
-          <Text role="body" testID="days-visited">
-            Days with Lullumi: {days}
-          </Text>
-          <Choices
-            label="At most in one day, with the extra story"
-            options={Array.from({ length: highestPick }, (_, i) => ({
-              value: `${i + 1}`,
-              text: `${i + 1}`,
-            }))}
-            value={`${perDayWithin(limit, highestPick)}`}
-            // The highest is no pick, so it follows the plan when that changes.
-            onChange={(picked) =>
-              void ctrl.fetch(setPerDay, {
-                perDay: Number(picked) === highestPick ? null : Number(picked),
-              })
-            }
-          />
+          {starsOn ? (
+            <Text role="body" testID="days-visited">
+              Days with Lullumi: {days}
+            </Text>
+          ) : null}
+          {/* With one a day there is nothing lower to pick. */}
+          {highestPick > 1 ? (
+            <Choices
+              label={starsOn ? 'At most in one day, with the extra story' : 'At most in one day'}
+              options={Array.from({ length: highestPick }, (_, i) => ({
+                value: `${i + 1}`,
+                text: `${i + 1}`,
+              }))}
+              value={`${perDayWithin(limit, highestPick)}`}
+              // The highest is no pick, so it follows the plan when that changes.
+              onChange={(picked) =>
+                void ctrl.fetch(setPerDay, {
+                  perDay: Number(picked) === highestPick ? null : Number(picked),
+                })
+              }
+            />
+          ) : null}
         </>
       )}
     </Stack>

@@ -13,14 +13,17 @@ export const storiesPerDay = { welcome: 2, free: 1, paid: 3 } as const;
 /** How many days a new account makes more, counting the day it was made. */
 export const welcomeDays = 5;
 
-/** Launch day: accounts made before it start those days then. */
-const welcomeBegins = '2027-1-2';
+/**
+ * Launch day: accounts made before it start those days then. Opening sooner is
+ * fine: they make the welcome number from the first day, through the same last one.
+ */
+const welcomeBegins = '2026-12-30';
 
 /** What a family's plan makes on one day. */
 export interface StoryPlan {
   /** New stories, before an extra one that visits bring. */
   readonly most: number;
-  /** The last day a new account makes more, such as "January 6", while that lasts. */
+  /** The last day a new account makes more, such as "January 3", while that lasts. */
   readonly welcomeThrough?: string;
 }
 

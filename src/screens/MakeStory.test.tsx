@@ -10,6 +10,9 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
 
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
 // So these don't change when the real plans' numbers do.
 let mockPlan: { most: number; welcomeThrough?: string } = { most: 3 };
 jest.mock('@/storyMaker/plan', () => ({

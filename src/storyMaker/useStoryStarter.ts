@@ -14,7 +14,7 @@ import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLim
 import { makeStory } from './endpoints';
 import { planInWords, storyPlan } from './plan';
 import { newSpark, moreSparks, type Spark } from './sparks';
-import { extraStories, starsInWords, withExtra } from './stars';
+import { extraStories, mostExtra, starsInWords, withExtra } from './stars';
 import type { BookLength, StoryKind } from './types';
 
 /** Why no story can be started right now. */
@@ -104,10 +104,10 @@ export function useStoryStarter() {
   }
 
   const left = storiesLeft(limit, { on, most });
-  // Not when a grown-up's pick leaves no room for the extra story, or once it is made.
+  // Not while stars are off, when a grown-up's pick leaves no room for the extra story, or once it is made.
   const showStars =
     !trying &&
-    perDayWithin(limit, plan.most + 1) > plan.most &&
+    perDayWithin(limit, plan.most + mostExtra) > plan.most &&
     !(extraStories(days) && left === 0);
 
   let stop: StoryStop | undefined;
