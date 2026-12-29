@@ -13,7 +13,6 @@ import coverAuntiePlumblyPacksOneMoreBite from '@/assets/covers/auntie-plumbly-p
 import coverAureliaHighcrestThrowsAwayTheUntidyOnes from '@/assets/covers/aurelia-highcrest-throws-away-the-untidy-ones.webp';
 import coverAvocadoWhoLostHerPit from '@/assets/covers/avocado-who-lost-her-pit.webp';
 import coverBabyBrothersVeryLoudDay from '@/assets/covers/baby-brothers-very-loud-day.webp';
-import coverBackyardCampingOnMars from '@/assets/covers/backyard-camping-on-mars.webp';
 import coverBadgeForBeingBrave from '@/assets/covers/badge-for-being-brave.webp';
 import coverBadgerAndTheBigMad from '@/assets/covers/badger-and-the-big-mad.webp';
 import coverBaguetteBand from '@/assets/covers/baguette-band.webp';
@@ -590,7 +589,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'aurelia-highcrest-throws-away-the-untidy-ones': coverAureliaHighcrestThrowsAwayTheUntidyOnes,
   'avocado-who-lost-her-pit': coverAvocadoWhoLostHerPit,
   'baby-brothers-very-loud-day': coverBabyBrothersVeryLoudDay,
-  'backyard-camping-on-mars': coverBackyardCampingOnMars,
   'badge-for-being-brave': coverBadgeForBeingBrave,
   'badger-and-the-big-mad': coverBadgerAndTheBigMad,
   'baguette-band': coverBaguetteBand,

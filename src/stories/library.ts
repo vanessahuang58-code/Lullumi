@@ -3961,8 +3961,8 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'adventure',
     blurb:
-      '5, 4, 3, 2, 1… blast off! {name}’s family camps in the back garden, which is Mars tonight. Dad has packed fourteen torches “just in case.” When a real thunderstorm rolls in, the mission is far from over.',
-    pages: 12,
+      'Commander {name} has landed on Mars, which is usually the back garden. {name} blinks a flashlight into the dark, twice, just to be polite. And somebody flashes back. Dad swears on his beard that it isn’t him. So who is it? And why do they always wait for ten seconds?',
+    pages: 28,
     load: () => import('./starter/backyard-camping-on-mars'),
   },
   {
