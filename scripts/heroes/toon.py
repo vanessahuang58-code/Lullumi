@@ -166,6 +166,7 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
+    ears &= ~P(getattr(B, "CHINKS", {}).get(p, []))
     clear &= ~(ears & ~H | friends | brows)
     if getattr(B, "WORN", False):
         # clothes are never background

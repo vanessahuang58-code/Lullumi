@@ -5,7 +5,6 @@
  */
 export const heldBack: ReadonlySet<string> = new Set([
   'big-robot-race', // 6
-  'captain-whiskers', // 6
   'dragon-who-only-blew-bubbles', // 3
   'kind-old-lady-with-the-broom', // 4
   'luna-is-not-scared-of-thunder', // 6
