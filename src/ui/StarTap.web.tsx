@@ -34,14 +34,15 @@ const zooms = [
 
 /**
  * Each round is harder: seconds for a star to peek and to zoom, how many zoom, and how far up and
- * down they swing. A missed star always comes again, so little fingers can win the last one too.
+ * down they swing. A wide screen gives the zooming ones more time to cross. A missed star always
+ * comes again, so little fingers can win the last one too.
  */
 const rounds = [
   { title: 'Catch all the stars!', peek: 4.6, zoom: 9, zooming: 3, swing: 1 },
-  { title: 'You did it! Now faster!', peek: 3.8, zoom: 7.2, zooming: 4, swing: 1.6 },
-  { title: 'Wow! Even more stars!', peek: 3.2, zoom: 5.9, zooming: 5, swing: 2.2 },
-  { title: 'Look out, wild stars!', peek: 2.7, zoom: 4.9, zooming: 6, swing: 2.8 },
-  { title: 'Super fast stars!', peek: 2.3, zoom: 4.2, zooming: 7, swing: 3.4 },
+  { title: 'You did it! Now faster!', peek: 3.1, zoom: 5.4, zooming: 4, swing: 1.6 },
+  { title: 'Wow! Even more stars!', peek: 2.8, zoom: 4.9, zooming: 5, swing: 2.2 },
+  { title: 'Look out, wild stars!', peek: 2.5, zoom: 4.5, zooming: 6, swing: 2.8 },
+  { title: 'Super fast stars!', peek: 2.2, zoom: 4.1, zooming: 7, swing: 3.4 },
 ] as const;
 
 /** Seconds the astronaut kid cheers before the next round's stars come. */
@@ -98,7 +99,7 @@ export function StarTap({ text, now }: StarTapProps) {
               style={
                 {
                   top: `${top}%`,
-                  animationDuration: `${zoom}s`,
+                  '--zoom': `${zoom}s`,
                   animationDelay: after(n, ((z + 0.5) / zooming) * zoom),
                   '--swing': swing,
                 } as CSSProperties
@@ -166,6 +167,14 @@ function Art({ source, className }: { readonly source: number; readonly classNam
   );
 }
 
+/** The painted star's own edge, clockwise from the top in steps of 12 degrees: a tap beside it
+    catches nothing. Its five points are alike, so one is enough. */
+const outline = Array.from({ length: 30 }, (_, step) => {
+  const reach = [32, 34, 28, 24, 23, 26][step % 6]!;
+  const angle = (step * Math.PI) / 15;
+  return `${(50 + reach * Math.sin(angle)).toFixed(1)}% ${(50 - reach * Math.cos(angle)).toFixed(1)}%`;
+}).join();
+
 /** Class `star-tap-n` is for round n: its stars, its words, its kid. After the last comes the win. */
 const perRound = rounds
   .map(({ zooming }, n) => {
@@ -194,13 +203,14 @@ const css = `
 .star-tap .star-tap-cloud>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
 .star-tap-star{position:absolute;left:18%;bottom:12%;width:64%;aspect-ratio:1}
 .star-tap-peek{animation:star-tap-peek ease-in-out infinite both}
-.star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;animation:star-tap-over linear infinite both}
+.star-tap-zoom{position:absolute;left:0;width:100%;height:0;pointer-events:none;animation:star-tap-over calc(var(--zoom)*var(--far,1)) linear infinite both}
+@container (min-width:700px){.star-tap-zoom{--far:1.7}}
 .star-tap-back{animation-name:star-tap-back}
 .star-tap-loop{animation-name:star-tap-loop}
-.star-tap-zoom .star-tap-star{left:50%;bottom:auto;width:clamp(68px,20vmin,120px);width:clamp(68px,20cqmin,120px);translate:-50% -50%;animation:star-tap-spin 3s linear infinite}
-.star-tap-star:has(input:checked),.star-tap-zoom:has(input:checked){animation-play-state:paused}
-.star-tap-star input{position:absolute;inset:-12%;width:124%;height:124%;margin:0;opacity:0;cursor:inherit;z-index:1}
-.star-tap-zoom .star-tap-star input{inset:-30%;width:160%;height:160%;pointer-events:auto}
+.star-tap-zoom .star-tap-star{left:50%;bottom:auto;width:clamp(80px,22vmin,130px);width:clamp(80px,22cqmin,130px);translate:-50% -50%;animation:star-tap-spin 3s linear infinite}
+.star-tap-star:has(input:checked,input:active),.star-tap-zoom:has(input:checked,input:active){animation-play-state:paused}
+.star-tap-star input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;clip-path:polygon(${outline});opacity:0;cursor:inherit;z-index:1}
+.star-tap-zoom .star-tap-star input{pointer-events:auto}
 .star-tap-star img{position:absolute;inset:0;width:100%;height:100%}
 .star-tap-star input:focus-visible+img{outline:3px solid ${brand.moonlight};border-radius:50%}
 .star-tap-star input:checked{pointer-events:none}

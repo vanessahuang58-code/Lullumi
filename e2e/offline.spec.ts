@@ -32,6 +32,9 @@ test('without internet, any page is the star game, until the internet is back', 
   await expect(caught).toHaveCount(0);
   await starsAt(3);
   const star = (await page.getByRole('checkbox').first().boundingBox())!;
+  // Close doesn't count: this is the star's glow.
+  await page.mouse.click(star.x + star.width * 0.12, star.y + star.height / 2);
+  await expect(caught).toHaveCount(0);
   await page.mouse.click(star.x + star.width / 2, star.y + star.height / 2);
   await expect(caught).toHaveCount(1);
 
