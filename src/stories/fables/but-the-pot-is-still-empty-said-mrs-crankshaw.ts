@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mrs Crankshaw keeps forty birds. {name} helps feed them.',
-  'Knock, knock! Professor Gumbleby the walrus is here. “I’m starving!”',
-  '“Partridge, will you help?” “Not me! Too important!” But the pot is still empty.',
-  '“Rooster, will you help?” “Not me! Too important!” But the pot is still empty.',
-  '“Goose, will you help?” “HONK! Not me!” But the pot is still empty.',
-  'RUMBLE goes the walrus tummy. The pot is STILL empty!',
-  '{name} says, “Partridge, you call birds. Call them to help!”',
-  'Birds come with a bean, a carrot, a pea. Plop!',
-  'Rooster crows, “STIR!” Goose honks at the sneaky walrus.',
-  'Mrs Crankshaw finds her shopping lists, in all her books!',
-  'The soup is ready. Slurp! The walrus is full.',
-  '“Is the pot still empty?” “NO!” shout the birds.',
-  'Now Rooster crows “SHOPPING!” every Monday. At midnight.',
+  'Mrs Crankshaw has forty birds in her house! It’s a lot of work. {name} is here to help her feed them.',
+  'Knock, knock! It’s her friend, Professor Gumbleby. He’s a walrus. “I’m so hungry!” he says. But there’s no soup in the pot.',
+  '“Partridge, will you help us make soup?” “Not me!” says the partridge. “I call all the birds. I’m too important to cook!” But the pot is still empty.',
+  '“Rooster, will you help?” “Not me!” says the rooster. “I wake everybody up. I’m too important to cook!” But the pot is still empty.',
+  '“Goose, will you help?” “HONK! Not me! I guard the gate. I’m too important to cook!” But the pot is still empty.',
+  'RUMBLE! That’s the Professor’s tummy. He’s so hungry! Everyone is too important to help. And the pot is STILL empty!',
+  '{name} has an idea. “Partridge, you’re good at calling the birds. Can you call them? They can each bring one thing for the soup!”',
+  'Here come the birds! One brings a bean. One brings a carrot. One brings a tiny pea. Plop, plop, plop! They go in the pot.',
+  '“STIR!” crows the rooster, so they know when to stir it. “HONK!” goes the goose when the Professor tries to sneak a taste. Now they all help!',
+  'Mrs Crankshaw opens a book. Forty shopping lists fall out! She put them in there and forgot them. That’s why there was no food!',
+  'The soup is ready. Slurp, slurp! The Professor eats three big bowls. Now his tummy is full.',
+  '“Is the pot still empty?” asks {name}. “NO!” shout all the birds. “It’s good to be important,” says the partridge. “But it’s better to help!”',
+  'Now the rooster has a new job. He crows on shopping day, so Mrs Crankshaw won’t forget. But he does it in the middle of the night!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -45,7 +45,7 @@ const step3: PageTexts = [
   'Then {name} has an idea. “Lady Pipwell, you’re the best at calling birds. So call them all to bring one thing for the soup!”',
   'Lady Pipwell calls. In fly the birds: a blackbird with a bean, a pigeon with a potato, a wren with one pea. Plop, plop, plop!',
   'Rodrigo crows “STIR!” whenever it needs stirring. Duchess guards the pot and honks whenever the Professor sneaks a sip.',
-  'Then Mrs Crankshaw opens her bird book, and out fall forty shopping lists. She uses them as bookmarks! No wonder the pot was empty.',
+  'Then Mrs Crankshaw opens her bird book, and out fall forty shopping lists. She uses them as bookmarks, and then forgets to go shopping! No wonder the pot was empty.',
   'The soup bubbles and smells delicious. Slurp! The Professor eats three bowls and says it is the best soup on Feather Lane.',
   '“Pot, pot, are you still empty?” asks {name}. “NO!” shout all the birds. “Being important doesn’t fill a pot,” says Lady Pipwell. “Helping does.”',
   'And now Rodrigo has a new job. Every Monday he crows “COCK-A-SHOPPING!” Sadly, he does it at midnight. “True, true,” sighs Mrs Crankshaw.',

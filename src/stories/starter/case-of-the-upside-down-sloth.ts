@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tico the toucan calls: “A sloth is stuck upside down! For three whole days!”',
-  'Detectives {name} and Lumi rush to the rainforest. Lumi is always in a hurry.',
-  'Clue one: the sloth, Loretta, is upside down, calm and chewing a leaf.',
-  '“A rescue!” shouts Lumi, grabbing a rope, a ladder and pillows. Tangle!',
-  'Loretta opens her mouth very slowly. “Not… stuck.” Sloths live upside down!',
-  'Clue two: green stuff on her fur. Tiny plants called algae grow there!',
-  'Clue three: Tico counts. “She moved three leaves since Tuesday.” Slow!',
-  '{name} asks, “Does she ever come down?” Tico checks. “Once a week!”',
-  '“She’s not stuck,” says {name}. “She’s just a sloth!”',
+  'Tico the toucan calls for help. “A sloth is stuck upside down in a tree! She has been there for three whole days!”',
+  'Detectives {name} and Lumi rush to the rainforest to help. Lumi is always in a hurry.',
+  'There is the sloth! Her name is Loretta. She is hanging upside down. But she looks calm, and she is chewing a leaf. That is clue one.',
+  '“I’ll save her!” shouts Lumi. Lumi grabs a rope, a ladder and pillows, all too fast. Now Lumi is in a tangle!',
+  'Loretta opens her mouth very slowly. “Not… stuck.” Sloths like to be upside down! They hang by their long claws.',
+  'Clue two is green stuff on her fur. Is it paint? No! Tiny green plants grow on a sloth. They help her hide in the leaves.',
+  'Clue three is how slow she is. Tico has been counting. “She has moved past just three leaves since Tuesday.”',
+  '“Does she ever come down?” asks {name}. Tico looks at his notes. “Yes! Once a week. Then she climbs back up.”',
+  '“So she’s not stuck,” says {name}. “She can come down when she wants to. This is just how sloths live!”',
   'Lumi untangles the rope and the ladder, slowly, for once.',
-  'Loretta starts to say thank you. It takes a very long time.',
-  'Case closed. Slowly. Very, very slowly.',
+  'Loretta wants to say thank you. “Thank…” Everyone waits and waits. “…you.” Sloths talk slowly too!',
+  'The mystery is solved. Loretta goes back to chewing her leaf. Slowly. Very, very slowly.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

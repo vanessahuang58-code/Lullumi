@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Kip’s first day at Bush School.',
-  'Kip dives back into Mum’s pouch.',
-  'Mum gives Kip a warm pebble from home.',
-  '{name} shows Kip where to put his bag.',
-  'Mum hops away. Kip holds the pebble.',
-  '“It’s okay to miss Mum,” says {name}.',
-  'Kip sees a little wombat sitting alone.',
-  'Wren the wombat has a feather from home.',
-  'Kip teaches hopping. Wren teaches digging.',
-  'They share snacks and listen to a story.',
-  'Mum comes back! What a good day!',
-  'Kip can’t wait for tomorrow.',
+  'Kip is a baby kangaroo. Today is his first day at school. He is nervous.',
+  'Kip hops back into Mum’s pouch. “I don’t want to go!” he says.',
+  'Mum gives him a warm stone from home. “Hold this when you miss me,” she says. “I’ll come back after story time.”',
+  '{name}, Lumi and Dream say hello. {name} shows Kip where to put his bag.',
+  'Mum hops away. Kip feels sad. He holds his stone tight.',
+  '“It’s okay to miss your mum,” says {name}. “She’ll come back. Let’s go and have fun!”',
+  'Kip paints a picture. Then he sees a little wombat. She is sitting all alone.',
+  'Her name is Wren. She misses home too. She has a feather from home, just like Kip has his stone!',
+  'Kip shows Wren how to hop. Wren shows Kip how to dig. Now they are friends!',
+  'They share their snacks. Then it’s story time.',
+  'Mum comes back, just like she said! “I had the best day!” says Kip.',
+  'At night, Kip puts his stone under his pillow. He can’t wait to go back to school!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Nurse {name}, this potato needs a plaster,” says Uncle Teodor.',
-  'By the pond, Queenie the hen sits on four long eggs.',
-  'A swallow zooms past. “Those are NOT—” zoom “—yours!”',
-  'Crack! Out come four green babies with tiny teeth!',
-  'Snip, snap! They bite seed packets and Uncle’s bootlaces.',
-  '“What will they grow into?” asks {name}. Uncle looks. “Crocodiles.”',
-  'A baby falls in the water butt. Uncle saves it. Nip! “I was HELPING!”',
-  'Snap! There go Queenie’s tail feathers. “Maybe they aren’t chicks.”',
-  '{name} hears a big voice by the river. “Snickle? Snappet?”',
-  'Queenie leads a parade down to the river. Left, right!',
-  'A huge crocodile mum hugs her babies. “Thank you, hen!”',
-  'The swallow lands at last. “Told you.” Queenie nods. “Next time, I’ll look.”',
-  '“Uncle, now she’s sitting on a melon!” “Same time next week, Nurse {name}?”',
+  '{name} and Uncle Teodor are in the garden. They play doctor with the vegetables! “Nurse {name}, this potato is hurt,” he says.',
+  'Queenie the hen sits by the pond. She sits on four long eggs. They’re not her eggs! But she’ll sit on anything that’s round.',
+  'A bird flies past, very fast. “Those are NOT—” zoom! “—your eggs!” But Queenie won’t listen to her.',
+  'Crack! The eggs open. Out come four green babies, with tiny teeth! “They’re my chicks!” says Queenie. But chicks don’t have teeth!',
+  'Snip, snap! The babies bite the seeds. They bite Uncle’s shoes too! “They’re just hungry,” says Queenie.',
+  '“What will they be when they grow up?” asks {name}. Uncle looks in his book. “Oh dear,” he says. “They’ll be crocodiles!”',
+  'Splash! One baby falls in the water. Uncle picks it up. Nip! It bites him. “I was HELPING you!” he says. But it doesn’t know that.',
+  'Snap! They bite off Queenie’s tail feathers! She sits down. “Maybe they’re not chicks,” she says. “Maybe that bird was right.”',
+  '{name} hears a sad voice by the river. “Where are my babies?” it calls. “Uncle! That’s their mum!”',
+  '“Let’s have a parade!” says Uncle. Queenie walks in front, and the babies walk behind her. They all go down to the river.',
+  'There’s their mum! She’s a crocodile as long as a bus! She hugs all her babies. “Thank you for taking care of them, kind hen!”',
+  'The bird comes back. “I told you so,” she says. “You did,” says Queenie. “Next time, I’ll look before I sit!”',
+  'Now Queenie is home again. “Uncle, she’s sitting on a melon!” says {name}. “I know it’s a melon,” says Queenie. “I looked!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

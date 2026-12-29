@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Monday. Hopwell the grasshopper plays one LOUD song for {name}.',
-  'Up in the tree, Dame Hootalia the owl is sleeping. “Ahem!”',
-  'Tuesday. Two songs, with cymbals! The owl hides under a tea cosy.',
-  'Wednesday. Three songs! “Play softly,” says {name}. Hopwell can’t. Too loud!',
-  'Thursday. The owl smiles. “What a voice! Go to the Golden Hall!”',
-  'The Golden Hall is an old teapot. Nobody is there.',
-  '“Her words were too sweet,” says {name}. Hopwell feels silly.',
-  'Friday. “I’ll only play at night!” Now everyone wakes up.',
-  'A little bat hangs upside down. “Why play at night?”',
-  '“Be careful BEFORE, not after,” says the bat. “Now everyone’s awake.”',
-  'Saturday. Day is wrong. Night is wrong. Hopwell sighs.',
-  'At sunset, {name} sees the rabbits yawn and the owl wake up.',
-  'The owl says sorry. She knits him soft quiet mittens.',
-  'Sunday sunset. One soft song. One, two, three, four.',
-  'The day animals sleep. The night animals wake. Both smile.',
-  'One, two, three… {name} is asleep before four.',
+  'It’s Monday. Hopwell is a grasshopper. He has a drum, and he plays one LOUD song. {name} claps!',
+  'An owl is trying to sleep up in the tree. Owls sleep in the day. “Stop that noise!” she says.',
+  'It’s Tuesday. He plays two loud songs. He even has cymbals on his knees! CRASH! The owl pulls a hat down over her ears.',
+  'It’s Wednesday. Hopwell plays three loud songs! “Can you play softly?” asks {name}. He tries. But it’s still too LOUD.',
+  'It’s Thursday. The owl smiles at him. “You’re so good! Go and play at the Grand Golden Hall. It’s far away.”',
+  'Hopwell goes there. But it’s not a hall at all. It’s just an old teapot! Nobody is there. The owl tricked him!',
+  '“She was too nice,” says {name}. “She just wanted you to go away.” Hopwell feels silly.',
+  'It’s Friday. “Now I’ll only play at night!” says Hopwell. “Nobody can trick me then!” But he wakes up all the rabbits!',
+  'A little bat hangs upside down. “Why are you playing at night?” she asks. “So nobody can trick me,” he says.',
+  '“You should think BEFORE someone tricks you,” says the bat. “It’s too late now. And you woke everyone up!”',
+  'It’s Saturday. Hopwell can’t play in the day, because the owl is asleep. He can’t play at night, because the rabbits are asleep. Hmm.',
+  'The sun goes down. {name} sees the rabbits get sleepy. And the owl is just waking up! “This is a good time to play!”',
+  '“I’m sorry I tricked you,” says the owl. She made him some soft mittens. They will make his drum quiet!',
+  'It’s Sunday. The sun goes down. Hopwell plays one soft song. One, two, three, four.',
+  'The rabbits fall asleep to the song. The owl wakes up to it. They both like it!',
+  '“One, two, three…” counts {name}. But {name} falls asleep before four!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -75,7 +75,7 @@ const step4: PageTexts = [
   'On Saturday, Hopwell sits on a mushroom and counts. Day is no good: the owl sleeps. Night is no good: everyone else sleeps. The drum gives a sad little bonk.',
   'At sunset, {name} spots something. The rabbits are yawning and getting sleepy. Dame Hootalia is stretching and waking up. “Hopwell! It’s the in-between time! Everyone is half awake!”',
   'Dame Hootalia flutters down and clears her throat. “I fibbed sweetly to send you away. That wasn’t kind. I’m sorry.” Hopwell says sorry for the loud. Then she hands him soft knitted quiet mittens.',
-  'On Sunday at sunset, Hopwell plays one soft song in his mittens. One, two, three, four. Pmm, tsss, la-la. The day folk yawn, and the night folk stretch their wings.',
+  'On Sunday at sunset, Hopwell plays one soft song in his mittens. One, two, three, four. Pmm, tsss, pmm-pmm. The day folk yawn, and the night folk stretch their wings.',
   'And here is the surprise: it’s a lullaby AND a good-morning song! The rabbits snuggle down. The ducks tuck in. Dame Hootalia and Dorcas fly out into the stars.',
   '{name} counts the week with Hopwell: Monday one song, Tuesday two, Wednesday three, and Sunday one soft one. One, two, three… And {name} is asleep before four.',
 ];
@@ -95,7 +95,7 @@ const step5: PageTexts = [
   'On Saturday, Hopwell sits on a mushroom and counts on his feet. Day is no good: the owl is sleeping. Night is no good: everybody else is sleeping. The drum on his back gives a sad little bonk.',
   'At sunset, {name} spots something. The rabbits are yawning and rubbing their eyes. Up in the elm, Dame Hootalia is stretching and waking up. “Hopwell! It’s the in-between time! Everybody is half awake at once!”',
   'Dame Hootalia flutters down and clears her throat. “I fibbed sweetly to send you far away. That wasn’t kind. I’m sorry.” Hopwell says sorry for all the loud. Then she hands him a gift: soft knitted quiet mittens.',
-  'On Sunday at sunset, Hopwell pulls on the mittens and plays one soft song. One, two, three, four. Pmm, tsss, la-la-la. The day folk yawn big yawns, and the night folk stretch their wings.',
+  'On Sunday at sunset, Hopwell pulls on the mittens and plays one soft song. One, two, three, four. Pmm, tsss, pmm-pmm. The day folk yawn big yawns, and the night folk stretch their wings.',
   'And here is the big surprise: it’s a lullaby AND a good-morning song, both at once! The rabbits snuggle down. The ducks tuck their heads in. Dame Hootalia and Dorcas fly out into the stars, humming.',
   '{name} counts the whole week with Hopwell: Monday one song, Tuesday two, Wednesday three, and Sunday one soft one. Then Hopwell starts the softest song of all. One, two, three… And {name} is asleep before four.',
 ];
@@ -115,7 +115,7 @@ const step6: PageTexts = [
   'On Saturday, Hopwell sits on a spotted mushroom and counts on his feet. Daytime is no good: the owl is sleeping. Nighttime is no good: everybody else is sleeping. There is nowhere left to play. The drum on his back gives a sad little bonk.',
   'At sunset, {name} spots something important. Down below, the rabbits are yawning and rubbing their eyes. Up in the elm, Dame Hootalia is stretching and fluffing up, wide awake. “Hopwell! It’s the in-between time! Everybody is half asleep and half awake at once!”',
   'Dame Hootalia flutters down and clears her throat. “I fibbed sweetly to send you far away. That wasn’t kind, and I’m sorry.” Hopwell says sorry for all the loud. Then she hands him a gift she knitted from her old nightcap: soft, stripy quiet mittens.',
-  'On Sunday at sunset, Hopwell pulls on the quiet mittens and plays one soft song. One, two, three, four. Pmm, tsss, la-la-la. Down in the burrows, the day folk yawn enormous yawns, and up in the branches, the night folk stretch their wings.',
+  'On Sunday at sunset, Hopwell pulls on the quiet mittens and plays one soft song. One, two, three, four. Pmm, tsss, pmm-pmm. Down in the burrows, the day folk yawn enormous yawns, and up in the branches, the night folk stretch their wings.',
   'And here is the big surprise nobody counted on: it’s a lullaby AND a good-morning song, both at once! The rabbits snuggle down. The ducks tuck their heads under their wings. Dame Hootalia and Dorcas fly out into the first stars, humming along.',
   '{name} counts the whole week with Hopwell: Monday one song, Tuesday two, Wednesday three, Friday far too loud, and Sunday one soft one. Then Hopwell begins the softest song of all, just for {name}. One, two, three… And {name} is fast asleep before four.',
 ];

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Let’s play pizza parade!” says {name}. “March, Nonno!” Nonno marches.',
-  'Fettina the pizza slice can’t sit still. “Ooh! What’s that smell?”',
-  'Boom, boom! A real parade drum! Fettina slides out the door!',
-  '“Is this part of the game?” asks Nonno. “It is now!” says {name}.',
-  'Past scooters and laundry, into a parade with a tomato band!',
-  'Fettina dances. Then she cries, “Where’s my peperone? It’s gone!”',
-  '“In Naples, a peperone is a pepper,” says Nonno. “Let’s look!”',
-  '{name} spots something red and round, stuck on the big drum!',
-  'The drummer smiles and gives the pepper back. “Thank you!”',
-  'Everyone twirls like pizza dough, all the way home!',
-  '“When I was a boy,” says Nonno, “Vesuvius looked just like that.”',
-  '“Pizza parade again tomorrow?” asks {name}. “Always,” says Nonno.',
+  '{name} is in Nonno’s pizza shop in Italy. Nonno means Grandpa. “Let’s play pizza parade!” says {name}. “March, Nonno!” And Nonno marches.',
+  'Fettina is a slice of pizza. She can’t sit still! “Ooh, what’s that smell?” she says. “Ooh, what’s that sound?”',
+  'Boom, boom! That’s a real drum outside! Fettina wants to see it. She slides off the counter and out the door!',
+  '“Is this part of the game?” asks Nonno. “It is now!” says {name}. “Follow that pizza!”',
+  'They follow her down the street. Clothes hang up high, and little scooters buzz by. Fettina stops to smell some lemons.',
+  'Look! There’s a real parade! Fettina starts to dance. Then she stops. “Oh no!” she cries. “My peperone is gone!”',
+  '“What’s a peperone?” asks {name}. “It’s a pepper,” says Nonno. “She had a red ring of pepper on top. It fell off! Let’s look for it.”',
+  '{name} looks and looks. There it is! It’s red and round, and it’s stuck on the big drum!',
+  'The drummer laughs and gives the pepper ring back. {name} puts it on top of Fettina. “Thank you!” she says.',
+  'Now the whole parade spins around and around, like pizza dough! They dance all the way back to the shop.',
+  'Nonno looks at the big mountain outside. “When I was a boy,” he says, “that mountain looked just like that.” That’s his whole story!',
+  '“Can we play pizza parade tomorrow?” asks {name}. “Always,” says Nonno. But Fettina isn’t listening. Ooh! A scooter!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mum is in the garden. {name} and Lumi find a funny tin.',
-  'Lumi sniffs it. Ah… ah… ah-CHOO! Pop! They shrink!',
-  'They are snack size! “All right in there?” calls Mum. “FINE!”',
-  'The cookie jar is far away, across a cereal lake!',
-  'A raisin rolls at them like a big purple rock!',
-  'The cold toaster is a rocket. “Three, two, one, blast off!”',
-  'The cookie jar is so slippy. Whee! Bump!',
-  '“All right in there?” calls Mum. “FINE!” squeaks {name}.',
-  'At the top of the jar are sprinkles. “Wait!” says {name}.',
-  '“Down first!” They slide down Mum’s big wooden spoon. Wheee!',
-  'One sprinkle each. Crunch. POP! Big again!',
-  'Mum comes in. “Why is there a raisin on the toaster?”',
+  'Mum is out in the garden. {name} and Lumi are in the kitchen. They find a funny little tin. It’s full of magic dust that makes you small!',
+  '“Don’t sniff it!” says {name}. But Lumi sniffs it. Ah… ah… ah-CHOO! The dust flies all over them. Pop! They shrink!',
+  'Now they’re as small as a snack! “Is everything okay in there?” calls Mum. “FINE!” says {name}.',
+  'The tin says, “To get big again, eat one sprinkle.” The sprinkles are on top of the cookie jar. But somebody spilled the cereal and milk. It’s a lake!',
+  'They get across. Then a raisin rolls at them! To them, it’s as big as a rock. They jump out of the way!',
+  'Next is the toaster. It’s cold and shiny. It looks just like a rocket! “Three, two, one, blast off!”',
+  'Here’s the cookie jar! It’s as tall as a hill. They try to climb it. But it’s too slippery! Whee! Bump!',
+  '“Is everything okay in there?” calls Mum. “FINE!” squeaks {name}. Then {name} sees some cloth by the jar. They can climb up that!',
+  'They get to the top. Here are the sprinkles! “Wait!” says {name}. “If we get big up here, we will fall!”',
+  '“We have to go down first!” Mum’s big wooden spoon is there. It’s just like a slide! Wheee!',
+  'Now they each eat one sprinkle. Crunch. POP! They’re big again!',
+  'Mum comes in. She looks around the kitchen. “Why is there a raisin on the toaster?” she asks.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

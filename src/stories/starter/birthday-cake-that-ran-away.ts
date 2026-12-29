@@ -55,12 +55,12 @@ export default {
     '4-5': {
       simple: [
         "It's {name}'s birthday party at the castle! There are balloons, presents and the biggest pink cake ever.",
-        'Oops! The baker sprinkles magic sugar on the cake. Pop! It grows two little legs and runs out the gate!',
+        'Oops! The baker puts magic sugar on the cake. The magic wakes the cake up. Pop! It grows two little legs and runs out the gate!',
         '“Stop that cake!” shouts the guard with the big mustache. Splat! Frosting flies, and cupcakes hop along behind.',
-        'A baby dragon chases the cake, licking its lips. The cake jumps over a hedge, and {name} runs after it.',
+        'A baby dragon wants a bite, so it chases the cake. The cake jumps over a hedge, and {name} runs after it.',
         'In the park, the cake zooms down the big slide. Wheee! {name} slides right after it.',
-        "In the town square, the cake stops and turns around and around. It's looking for something!",
-        "“Your cherry is missing!” says {name}. And there it is, sitting on top of the guard's tall hat!",
+        "In the town square, the cake stops. It turns around and around. It isn't running away. It's looking for something!",
+        "“Your cherry is missing!” says {name}. The cake lost the cherry from its top. And there it is, on the guard's tall hat!",
         '{name} puts the cherry back on top. The cake dances back to the party, and {name} blows out the candles!',
       ],
       harder: [

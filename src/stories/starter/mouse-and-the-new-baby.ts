@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Millie the mouse has a new baby brother.',
-  'Everyone coos over baby Peanut.',
-  'Peanut cries. Mum says, “Not now, Millie.”',
-  'Millie hides Peanut’s rattle under her bed.',
-  'Millie feels wobbly and heavy inside.',
-  '{name} listens to how Millie feels.',
-  'Millie says sorry. Mum gives a big hug.',
-  'Peanut cries and cries. Nothing works.',
-  'Millie sings her squeaky song. He smiles!',
-  'Millie plays peekaboo. Peanut giggles.',
-  'Mum and Millie have special time together.',
-  'Millie is a proud big sister now.',
+  'Millie the mouse has a new baby brother. His name is Peanut.',
+  'Everyone comes to see Peanut. They bring presents for him. But there’s nothing for Millie.',
+  'Peanut cries a lot. Mum has to help him. “Not now, Millie,” says Mum. Millie feels left out.',
+  'Millie is mad. She takes Peanut’s toy and hides it under her bed.',
+  'But now Millie feels bad inside, like she has a stone in her tummy.',
+  '{name}, Lumi and Dream come to see her. “It’s okay to feel left out,” says {name}. “You can tell Mum.”',
+  'Millie gives the toy back and says sorry. She tells Mum how she feels. Mum gives her a big hug. “I love you so much, Millie!”',
+  'Later, Peanut cries and cries. Mum can’t make him stop. Dad can’t make him stop.',
+  'So Millie sings him a squeaky song. Peanut stops crying. He smiles at her!',
+  '“He likes you!” says Mum. Millie plays peekaboo, and Peanut giggles.',
+  'Then Peanut takes a nap. Now Mum and Millie have a story, just the two of them.',
+  'Millie is a big sister now. And she is proud!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -45,7 +45,7 @@ const step3: PageTexts = [
   'Millie sings her special squeaky song. Peanut stops crying, and smiles right at her!',
   '“He likes you!” says Mum. Millie plays peekaboo. Peanut giggles and giggles.',
   'While Peanut naps, Mum and Millie have special time, just the two of them, with cheese and a story.',
-  'Millie feels proud. She is a big sister now. And Peanut holds on to her tail.',
+  'Millie feels proud. She’s a big sister now. And when Peanut learns to crawl, he holds on to her tail.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

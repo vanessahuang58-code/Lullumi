@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Wilma the whale sees the fair on the cliff. “I want LEGS!”',
-  '“Help me get legs, {name}! Wiggly, wobbly, zippy legs!”',
-  'Wilma tries stilts. She jumps too hard. Sproing! Into the sea!',
-  'Wilma tries roller skates. They zoom off without her. Zoom!',
-  'Wilma tries a wagon with wheels. It rolls backwards. SPLOOSH!',
-  'Wilma sighs a giant sigh. “No legs. No fair.”',
-  'But that splash made a big wave! The goat shouts, “AGAIN!”',
-  '{name} has an idea. “If you can’t go to the fair…”',
-  '“…the fair can come to you!” Down it all comes to the beach.',
-  'The animals ride the waves on Wilma’s back. Wheee!',
-  'Even the grumpy gull says, “Again.”',
-  'Wilma is the best ride of all, just being a whale!',
+  'Wilma is a big, big whale. She sees a fair up on the hill. It looks so fun! But whales can’t walk. “I want LEGS!” she says.',
+  '“Help me, {name}!” says Wilma. “I want wiggly legs! I want wobbly legs! Then I can go to the fair!”',
+  'First, {name} gives her two tall sticks to stand on. Wilma jumps too hard. Sproing! The sticks fly off into the sea!',
+  'Next, she tries roller skates. She pushes hard. Zoom! The skates roll away without her!',
+  'Next, she sits on a wagon. The goat pulls it. But Wilma wiggles, and it rolls back down. SPLOOSH! Into the sea she goes!',
+  'Wilma sighs a big sigh. “I have no legs. I can’t go to the fair.”',
+  'But the SPLOOSH made a giant wave! The goat went for a ride on it. “That was fun!” shouts the goat. “AGAIN!”',
+  '{name} looks at the wave. {name} has an idea! “Wilma, you can’t go to the fair…”',
+  '“…so the fair can come to you!” They bring it all down to the beach. Here come the balloons and the band and the pies!',
+  'The animals climb up on Wilma’s back. She swims and splashes, and they ride the waves. Wheee!',
+  'Even the grumpy bird has a ride. Then he says, “Again.”',
+  'Now Wilma is the best ride at the fair! And she doesn’t need legs. She just needs to be a whale.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

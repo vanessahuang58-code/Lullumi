@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At dinner, {name} lifts the plate. Tiny notes! OFFICIAL COMPLAINTS!',
-  'Broccoli: “I am NOT a tree. Stop climbing me with your fork!”',
-  'Carrot: “Nobody hears me! I want to be LOUDER!”',
-  'Pea’s note is so tiny. “I rolled away. I’m lonely.”',
-  'Mashed Potato: “No complaints. I am very comfortable.”',
-  '{name} writes back on a napkin: “I hear you. Party at six!”',
-  'The plate becomes a party! Potato makes a fine stage.',
-  'Broccoli is the guest of honor, with a little flag. Not a tree!',
-  'Carrot drums on the glass. Ting, ting, TONG! So loud!',
-  '{name} finds Pea under the rim and rolls it home to its friends.',
-  'A new note: “Best. Dinner. Ever.” Signed, the Vegetables.',
-  'Then, under the pudding bowl: “The Pudding would like a word.”',
+  'It’s dinner time. {name} lifts up the plate. There are tiny notes under it! They’re from the vegetables. They’re not happy!',
+  'Broccoli’s note says: “I am NOT a tree. Please stop climbing me with your fork!”',
+  'Carrot’s note says: “I’m so crunchy, but nobody hears me! I want to be LOUD!”',
+  'Pea’s note is so tiny! It says: “I rolled away from my friends. I’m lonely.”',
+  'Potato’s note says: “I’m fine, thank you. I’m very cozy.”',
+  '{name} writes back: “I’m sorry! Come to a party tonight, and I’ll make it better!”',
+  '{name} makes a party on the plate. The potato is nice and flat, so it can be the stage!',
+  'Broccoli stands in the middle with a little flag. Now nobody will think it’s a tree!',
+  'Carrot plays the drums on a glass. Ting, ting, TONG! Now that’s LOUD!',
+  '{name} looks for Pea. There it is, all alone by the edge! {name} rolls it back to its friends.',
+  'Now there’s a new note. “That was the best dinner ever! Love, the Vegetables.”',
+  'Then it’s time for pudding. There’s a note under the bowl! “Dear {name}, I want to talk to you too. Love, Pudding.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

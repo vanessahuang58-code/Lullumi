@@ -18,25 +18,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Madrid, churros sizzle, and hot chocolate waits for dipping.',
-  'Rizo the churro hears clapping. He strikes a pose. “¡Olé!”',
-  'Un, dos, tres, clap your hands! Rizo claps, and flops over.',
-  'Un, dos, tres, stomp your feet! Rizo stomps. Bonk! A fan!',
-  'Un, dos, tres, twirl around! Rizo twirls into the guitar. Twang!',
-  'FREEZE in a pose! Rizo poses, wobbles, and splash! Hot chocolate!',
-  '“I’m too long and too bendy to dance,” sighs Rizo.',
-  '{name} notices something. When Rizo flops, he curls into a circle!',
-  'Rizo curls into a loop and rolls across the stage like a wheel!',
-  'Dance break! Everybody wiggle, everybody roll!',
-  'Rizo stops and poses at just the right moment. “¡OLÉ!”',
-  'Now Rizo dances every morning. Un, dos, tres, ¡olé!',
+  '{name} is in Spain. Here people eat churros. They’re long, crunchy sticks of fried dough. You dip them in hot chocolate!',
+  'Rizo is a long, straight churro. He hears people clapping, and he wants to dance! “¡Olé!” he shouts. That’s what you shout at a dance in Spain.',
+  'One, two, three, clap your hands! In Spanish, that’s “un, dos, tres!” Rizo claps too. But he’s so long that he flops over. Oops!',
+  'Un, dos, tres, stomp your feet! Rizo stomps. But he’s so long that he bumps into a lady and knocks her fan. Bonk!',
+  'Un, dos, tres, twirl around! Rizo twirls and twirls. But he’s so long that he gets stuck in the guitar strings. Twang!',
+  'FREEZE! Don’t move! Rizo stands very still. But then he wobbles… and wobbles… SPLASH! He falls in a cup of hot chocolate!',
+  'Rizo climbs out. He’s sad, and he’s covered in chocolate. “I’m too long and too bendy to dance,” he says.',
+  'But {name} sees something. When Rizo flops over, he bends into a circle. A circle can roll!',
+  '“Curl up and roll!” says {name}. So Rizo makes himself into a circle. He rolls across the stage like a wheel! Whee!',
+  'Now everybody dances! Un, dos, tres, everybody wiggle! Un, dos, tres, everybody roll!',
+  'Then Rizo stops rolling. He stands up tall, and he doesn’t wobble at all. Everyone shouts, “¡OLÉ!”',
+  'Now Rizo dances every morning. He claps, he stomps and he rolls. Un, dos, tres, ¡olé!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'In a café under the arches of a big square in Madrid, churro dough is squeezed into hot oil. Sizzle! Cups of thick hot chocolate wait for dipping.',
   'Out comes Rizo, a long, straight churro who does EVERYTHING dramatically. He hears clapping in the square. He strikes a pose. “¡Olé!” He wants to dance flamenco!',
-  'Sing it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps. But he is so long, he flops right over.',
+  'Say it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps. But he is so long, he flops right over.',
   'Un, dos, tres, stomp your feet! Stomp, stomp! Rizo stomps, swings round and bonks Señora Pilar’s fan. She fans herself crossly.',
   'Un, dos, tres, twirl around! Rizo twirls, and twirls, and tangles himself in Ramón’s guitar strings. Twang, twing, twong!',
   'Now, FREEZE in a pose! Everyone freezes. Rizo poses, very dramatically, and wobbles, and wobbles… splash! Into a cup of hot chocolate.',
@@ -52,7 +52,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'In a café under the stone arches of a big square in Madrid, churro dough is squeezed through a star-shaped nozzle into hot oil. Sizzle! That’s what gives churros their ridges. Cups of thick hot chocolate wait for dipping.',
   'Out comes Rizo, a long, straight churro who does EVERYTHING dramatically. Across the square, people are clapping a quick, sharp rhythm. Rizo strikes a pose. “¡Olé!” He wants to dance flamenco!',
-  'Sing it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps along. But he is so long and so bendy that he flops right over, like a noodle having a nap.',
+  'Say it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps along. But he is so long and so bendy that he flops right over, like a noodle having a nap.',
   'Un, dos, tres, stomp your feet! Stomp, stomp, stomp! Rizo stomps, swings round and bonks Señora Pilar’s fan right out of her hand. She fans herself very crossly with her other hand.',
   'Un, dos, tres, twirl around! Rizo twirls, and twirls, and twirls, and tangles himself in Ramón’s guitar strings. Twang, twing, twong! Ramón has never heard his guitar make that sound before.',
   'Now, FREEZE in a pose! Everyone freezes. Rizo strikes his most dramatic pose ever, and wobbles, and wobbles, and… splash! Right into a cup of hot chocolate. Only his feet stick out.',
@@ -68,7 +68,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'In a café under the stone arches of a big square in Madrid, churro dough is squeezed through a star-shaped nozzle into hot oil. Sizzle! That’s what gives churros their ridges. Cups of hot chocolate, so thick a spoon almost stands up, wait for dipping.',
   'Out comes Rizo, a long, straight churro who does EVERYTHING dramatically, even yawning. Across the square, people are clapping a quick, sharp flamenco rhythm. Rizo strikes a pose on the counter. “¡Olé!” He wants to dance flamenco!',
-  'Sing it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps along. But he is so long and so bendy that he flops right over, like a noodle having a nap. The sugar on him goes everywhere.',
+  'Say it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps along. But he is so long and so bendy that he flops right over, like a noodle having a nap. The sugar on him goes everywhere.',
   'Un, dos, tres, stomp your feet! Stomp, stomp, stomp! Rizo stomps, swings round and bonks Señora Pilar’s fan right out of her hand. Señora Pilar, who fans herself even in winter, fans herself very crossly with her other hand.',
   'Un, dos, tres, twirl around! Rizo twirls, and twirls, and twirls, and tangles himself in Ramón’s guitar strings. Twang, twing, twong! Ramón has played guitar for forty years and has never heard it make that sound before.',
   'Now, FREEZE in a pose! Everyone freezes. Rizo strikes his most dramatic pose ever, one arm up, chin high, and wobbles, and wobbles, and… splash! Right into a cup of hot chocolate. Only his feet stick out.',
@@ -84,7 +84,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'In a café under the stone arches of a big square in Madrid, churro dough is squeezed through a star-shaped nozzle into bubbling oil. Sizzle! That’s what gives churros their ridges. Cups of hot chocolate, so thick that a spoon almost stands up in them, wait on the counter for dipping.',
   'Out comes Rizo, a long, straight churro who does EVERYTHING dramatically, even yawning, even blinking. Across the square, people are clapping a quick, sharp flamenco rhythm with their palms. Rizo strikes a pose on the counter. “¡Olé!” He has made up his mind: he will dance flamenco!',
-  'Sing it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps along with all his might. But he is so long and so bendy that he flops right over, like a noodle having a nap. The sugar on him sprinkles everywhere.',
+  'Say it with me! Un, dos, tres, clap your hands! Clap, clap, clap-clap-clap! Rizo claps along with all his might. But he is so long and so bendy that he flops right over, like a noodle having a nap. The sugar on him sprinkles everywhere.',
   'Un, dos, tres, stomp your feet! Stomp, stomp, stomp! Rizo stomps, swings round and bonks Señora Pilar’s painted fan right out of her hand. Señora Pilar, who fans herself even in winter, even indoors, fans herself very crossly with her other hand.',
   'Un, dos, tres, twirl around! Rizo twirls, and twirls, and twirls, and tangles himself in Ramón’s guitar strings like a sugary spider. Twang, twing, twong! Ramón has played guitar for forty years and has never heard it make that sound before.',
   'Now, FREEZE in a pose! Everyone freezes. Rizo strikes his most dramatic pose ever, one arm up, chin high, eyes closed, and wobbles, and wobbles, and wobbles… splash! Right into a cup of hot chocolate. Only his feet stick out, pointing at the sky.',

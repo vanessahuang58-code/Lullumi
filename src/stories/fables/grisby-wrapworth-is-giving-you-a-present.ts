@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Grisby Wrapworth, a wolf. He loves giving presents.',
-  'Grisby gives {name} a present. It is one chewed sock.',
-  'The owl gets a soggy pinecone. “You’re welcome,” says Grisby.',
-  'Grisby finds a field of oats. Wolves do not eat oats. Bow!',
-  'Here comes Nelly the old horse. Her bell goes ding.',
-  '“Nelly, I saved all these oats for you!” Ding.',
-  '{name} sees the presents all have bows. The lunch tin does not.',
-  '“What is in your tin?” “Pie. My favourite. Nothing.”',
-  '“Grisby, do you like oats?” “No.” Ding, ding, ding.',
-  '“A present you don’t want is not a present.” Grisby goes home.',
-  'Grisby looks at his pie. The pie looks back.',
-  'Grisby wraps half his pie. It is for Nelly and {name}.',
-  '“Thank you, Grisby!” No ding at all. “Don’t get used to it.”',
+  'This is Grisby. He’s a wolf. He loves to give presents with big bows on them.',
+  'Here’s a present for {name}. It’s one old sock. Somebody chewed on it! “You’re welcome,” says Grisby.',
+  'Here’s a present for the owl. It’s a wet pinecone. “You’re welcome,” says Grisby. He gives away things he doesn’t want.',
+  'Grisby finds a field of oats. Horses like oats. But wolves don’t! So he puts a bow on it. It’s a present!',
+  'Here comes Nelly, an old horse. She has a bell. It goes ding when someone tells a fib!',
+  '“Nelly, I love oats,” says Grisby. He holds his lunch tin very tight. “But I saved them all for you!” Ding.',
+  '{name} looks around. There’s a bow on the sock. There’s a bow on the field. But there’s no bow on Grisby’s lunch tin. Hmm.',
+  '“What’s in there?” asks {name}. “It’s pie,” says Grisby. “I love pie! I mean… nothing. There’s nothing in there.”',
+  '“Grisby, do you really like oats?” asks Nelly. “Yes. A little. No.” Ding, ding, ding!',
+  '“You just give away things you don’t want,” says Nelly. “That’s not a real present.” Grisby goes home.',
+  'Grisby sits down with his pie. He wants to eat it all. He looks at it for a long time.',
+  'Then he cuts the pie in half. He puts a bow on one half. He walks all the way back up the hill.',
+  '“This is for Nelly and {name},” he says. “It’s really good.” The bell doesn’t ding! It’s a real present this time.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'Here is a present for the owl. It is a soggy pinecone. The snail gets an empty jar. “You’re welcome.”',
   'On Lantern Hill, Grisby finds a whole field of oats. He sniffs them. Wolves do not eat oats. He gets his ribbon.',
   'Now the field has a bow. It used all his ribbon. Here comes Nelly Hoofington, an old cart horse. Her bell goes ding.',
-  '“Nelly, I saved this whole field for you,” says Grisby. “I did not eat one oat. Not one.” Ding.',
+  '“Nelly, I saved this whole field for you,” says Grisby, with his lunch tin under his arm. “I did not eat one oat. Not one.” Ding.',
   '{name} looks at the presents. Sock, bow. Pinecone, bow. Jar, bow. Field, bow. Grisby’s lunch tin. No bow.',
   '“Grisby, what is in your lunch tin?” asks {name}. “Nothing,” says Grisby. “Blackberry pie. My favourite. Nothing.”',
   'Nelly chews slowly. “Grisby, if wolves liked oats, how many would be left?” “Lots.” Ding. “Some.” Ding. “…Fewer.”',

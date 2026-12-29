@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mama Owl flew off to fetch a moonbeam for Bobbin’s night-light.',
-  'Bobbin puffed up, worried. “Hurry up, Moonbeam, hurry up home!”',
-  'Along came {name} to keep Bobbin company in the nest.',
-  'Rustle! Was it Mama? No, a moth. “Hurry up home!”',
-  '“Let’s breathe in slow,” said {name}, “like smelling a flower.”',
-  '“Now out slow, like blowing a feather.” Bobbin got smaller.',
-  'Toot! A far-off train. Bobbin breathed all by himself.',
-  'Mama Owl had stopped for something shiny: a blue button!',
-  'Shout it all together: “Hurry up, Moonbeam, hurry up home!”',
-  'Without a sound, Mama landed with the glowing moonbeam.',
-  '“I always come back,” said Mama. “Always, always.”',
-  'The moonbeam glowed. Goodnight, {name}. Everyone’s home.',
+  'Bobbin was a baby owl. He wanted a night-light. So Mama Owl flew off to fetch him a glowing moonbeam.',
+  'Mama was gone a long time. Bobbin was so worried that he puffed up like a ball. “Hurry up, Moonbeam, hurry up home!”',
+  'Along came {name} and sat by the nest. “I’ll stay with you until Mama comes home.”',
+  'Rustle, rustle! Was it Mama? No, just a moth. Bobbin puffed up even bigger. “Hurry up home!”',
+  '“I know a way to feel better,” said {name}. “Breathe in slow, like smelling a flower.”',
+  '“Now breathe out slow, like blowing a feather.” Bobbin did it. He got smaller. He felt a little better.',
+  'Toot! What was that? Just a train, far away. Bobbin started to puff up. But then he breathed slowly, all by himself.',
+  'And where was Mama Owl? She had stopped to look at something shiny under a tree. It was a blue button!',
+  'Mama is still not home. Shout it all together: “Hurry up, Moonbeam, hurry up home!”',
+  'Owls fly without a sound. So nobody heard her, but there she was! Mama was home, with the glowing moonbeam in a jar.',
+  '“You took so long!” said Bobbin. “I know,” said Mama. “But I always come back. Always, always.”',
+  'The moonbeam glowed, a soft little night-light. Goodnight, Bobbin. Goodnight, {name}. Everyone’s home.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

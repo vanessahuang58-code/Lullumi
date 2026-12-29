@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is SO hot. Kizzy the crow pants. {name} fans with a leaf.',
-  'Bertil the hippo snores. Zzz. Beside him: a tall jug of lemonade!',
-  'Kizzy pecks in. Her beak is too short. Nope!',
-  'Kizzy pushes the jug. Heave! Too heavy. CLONK!',
-  'Kizzy puts her head in. Stuck! POP! Feathers everywhere.',
-  'Kizzy tries a reed straw. Slurrrp… nothing. Too short!',
-  'Kizzy flops down, cross. Her bag tips. Plink! A button falls in.',
-  '{name} points. “Look! The lemonade went up!” Kizzy blinks.',
-  '“Mine!” But Kizzy is thirsty. Plink! Plink! In go her treasures.',
-  'Then pebbles. Plink, plink, plink! {name} counts. Up, up, up!',
-  'The lemonade reaches the top. GULP, GULP! Ahhh! Hic!',
-  'Bertil wakes. “Hmm?” His jug is full of pebbles. Uh-oh.',
-  'Bertil laughs, gives back the treasures and pours more lemonade. Plink! Splash!',
+  'It’s SO hot today! Kizzy the crow needs a drink. {name} waves a leaf to keep Kizzy cool.',
+  'Bertil the hippo is asleep. Zzz! Next to him is a tall jug. Kizzy looks in. There’s a little lemonade at the bottom!',
+  'She puts her beak in. Peck, peck! But the jug is too tall, and her beak is too short. Hmph!',
+  'She tries to push the jug over. Heave! It’s too heavy. It wobbles back. CLONK! Bertil just snores.',
+  'Kizzy puts her whole head in. Uh-oh! Now she’s stuck! She pulls and pulls. POP! There are feathers everywhere.',
+  'She finds a straw to drink with. Slurrrp! But the straw is too short too. Kizzy is so mad! Stamp, stamp!',
+  'Kizzy sits down hard. Her bag of shiny beads and marbles tips over. Plink! A button falls into the jug.',
+  '“Look!” says {name}. “The button made the lemonade go up!” Kizzy looks. Oh! Now she knows what to do.',
+  'If she puts more things in, it will go up more! She loves her shiny things. But she’s so thirsty. Plink! Plink! In they go.',
+  'Now her bag is empty. So she puts in little stones. Plink, plink, plink! {name} counts them. The lemonade goes up, up, up!',
+  'At last it’s at the top! Kizzy drinks and drinks. GULP, GULP! Ahhh! Hic!',
+  'Bertil wakes up. He looks in his jug. It’s full of stones, and the lemonade is all gone! Uh-oh.',
+  'But Bertil just laughs! He gives her back her shiny things. Then he makes more lemonade for everyone. Splash!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -55,13 +55,13 @@ export default {
     '4-5': {
       simple: [
         'It’s Halloween night! {name} puts on a brand-new purple witch costume and goes trick-or-treating with friends.',
-        'In the pocket, {name} finds a note with a silly rhyme and reads it out loud. Sparkle, sparkle! Something magic is happening!',
-        'All the costumes come alive! Skeleton costumes dance, superhero capes fly away, and candy buckets hop down the street.',
+        'In the pocket, {name} finds a note with a silly rhyme and reads it out loud. It is a magic spell! Sparkle, sparkle! Something is happening!',
+        'The spell makes all the costumes come alive! Skeleton costumes dance, superhero capes fly away, and candy buckets hop down the street.',
         'Then a giant blow-up dinosaur jumps out of a front yard and bounces down the street. Boing, boing, boing!',
-        'The town is a silly mess! And if the magic isn’t undone by midnight, it will stay this way forever.',
-        'Then {name}’s pointy hat opens its eyes and talks! “The undo rhyme is on the dinosaur’s tag!”',
-        '{name} offers the dinosaur a lollipop. It bends down, and there’s the rhyme on its tag! Everyone holds hands.',
-        'Together they say the rhyme. Poof! Everything goes back to normal at midnight. Happy Halloween, {name}!',
+        'The town is a silly mess! {name} must undo the spell before midnight. If not, it will stay this way forever.',
+        'Then {name}’s pointy hat opens its eyes and talks! “You need another rhyme to stop the magic. It’s on the dinosaur’s tag!”',
+        'The dinosaur is too tall for {name} to read the tag. So {name} holds out a lollipop, and it bends down to sniff. There’s the rhyme! Everyone holds hands.',
+        'Together they say the rhyme. Poof! The magic stops just in time, and all the costumes are just costumes again. Happy Halloween, {name}!',
       ],
       harder: [
         "It’s Halloween night! The houses glow with jack-o'-lanterns. {name} puts on a brand-new purple witch costume with a pointy hat and goes trick-or-treating with friends.",

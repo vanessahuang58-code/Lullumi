@@ -7,7 +7,7 @@ const step1: PageTexts = [
   'Dull. Quiet.',
   'Water. Drip.',
   'Polish. Rub.',
-  'Sing. La la.',
+  'Lumi sings softly.',
   'Look up! Leaves.',
   'Lift the ivy.',
   'Sunshine!',
@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} finds a door in an old wall.',
-  'Inside, the flowers are made of glass.',
-  'But they are dull and very quiet.',
-  'They water the flowers. Just spots.',
-  'They polish every petal. Still dull.',
-  'Lumi sings to them. No answer.',
-  '{name} looks up. Ivy covers the roof!',
-  'They lift the ivy onto a trellis.',
-  'Sunshine pours into the greenhouse.',
-  'The flowers sparkle and make rainbows!',
-  'They chime a tinkly song. Ting, ting.',
-  'A new glass flower is named for {name}.',
+  '{name} finds a little door in an old wall. Lumi and Dream come to look.',
+  'They go in. The flowers in here are made of glass! A mole named Grandpa Fern takes care of them.',
+  '“My flowers used to sparkle and sing,” says Grandpa Fern. “But now they don’t.”',
+  'They give the flowers water. Drip, drip. It just makes spots.',
+  'They rub them with soft cloths. The flowers still don’t sparkle.',
+  'Lumi sings to them. The flowers don’t sing back.',
+  '{name} looks up. Ivy has grown all over the glass roof! The sun can’t get in!',
+  '“The ivy just wants to climb,” says {name}. So they move it to a new place to climb.',
+  'Now the sun shines in. It’s warm and bright!',
+  'Glass sparkles in the sun! The flowers make little rainbows on everyone.',
+  'The wind blows, and the flowers tap together. Ting, ting! They’re singing!',
+  'A new glass flower opens. “I’ll name it {name}!” says Grandpa Fern.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

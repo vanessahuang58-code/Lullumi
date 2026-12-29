@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the lane. Here is {name} with a lantern.',
-  'Here is Mr. Longstep the tapir. His coat has twelve buttons.',
-  'Here is the sleepy Sun. Here is the puffing Wind.',
-  '“I can blow that coat right off!” says the Wind.',
-  'Hoooo! “One, two, three,” counts Mr. Longstep, buttoning up.',
-  'HOOOO! “Seven, eight, nine.” He holds his coat tight.',
-  'HOOOOO! “TWELVE!” The coat stays on. The rope gets stuck.',
-  '{name} whispers, “Sun, it’s your turn. Be gentle.”',
-  'The Sun glows softly, warm as a bath. “How lovely.”',
-  '“Twelve, eleven, ten…” One by one, the buttons open.',
-  'The coat comes off! Gentle and warm wins the bet.',
-  'The bell rope is still stuck. {name} has an idea.',
-  'A tiny breeze, soft as a sigh. Down drops the rope.',
-  'Dong… dong… dong… goes the sleepy bell over the valley.',
-  'Goodnight, Sun. Goodnight, Wind. Goodnight, {name}. Shhh.',
+  'Here is a little road that goes up a hill. There’s a bell at the top. Here is {name} with a lantern.',
+  'Here is Mr. Longstep the tapir. He’s going up to ring the bell, so everyone goes to sleep. His coat has twelve buttons.',
+  'Here is the Sun. She’s sleepy. Here is the Wind. He likes to puff and blow.',
+  '“I can blow that coat right off him!” says the Wind. “Go on, then. Try,” says the Sun.',
+  'The Wind blows. Hoooo! Mr. Longstep is cold. So he does up his buttons. “One, two, three.”',
+  'The Wind blows more. HOOOO! Now he’s colder. “Seven, eight, nine.” He holds his coat tight.',
+  'The Wind blows as hard as he can. HOOOOO! “TWELVE!” The coat stays on. But the rope for the bell gets stuck in a tree!',
+  '“When he’s cold, he holds his coat tight,” says {name}. “Now it’s your turn, Sun. Be nice to him.”',
+  'The Sun shines on him. It’s as warm as a bath. “This is nice,” says Mr. Longstep.',
+  'Now he’s too warm for his coat. So he opens a button. “Twelve, eleven, ten…” One by one, they all open.',
+  'He takes off his coat! The Sun did it. “It’s better to be gentle than rough,” she says.',
+  'But he can’t ring the bell. The rope is still stuck in the tree! {name} has an idea. Gusterly the Wind can help.',
+  'The Wind blows very, very softly. The rope comes down from the tree! “I’m sorry I was so rough,” he says.',
+  'Now Mr. Longstep can ring the bell. Dong… dong… dong… It’s time for everyone to sleep.',
+  'Goodnight, Sun. Goodnight, Wind. Goodnight, Mr. Longstep. Goodnight, {name}. Shhh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

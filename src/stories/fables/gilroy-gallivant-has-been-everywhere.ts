@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Gilroy the stork comes home in his coat of patches.',
-  '“Gilroy, where have you been?” “To the moon! I jumped a crater!”',
-  'Ethelinda the toad points at a puddle. “Then show us here!”',
-  '“Gilroy, where have you been?” “I rode a shooting star!”',
-  '“Then show us here!” But Gilroy just sews another patch.',
-  '{name} asks, “Gilroy, where have you been?” “I swam a sea of stars!”',
-  '“Pah! Ponds are too small!” Gilroy walks backwards, looking up.',
-  '“Gilroy, look down!” calls {name}. “Down is boring,” says Gilroy.',
-  'KER-SPLUNK! Gilroy sits in the pond. His coat is so heavy!',
-  'He looks down. “I’m in the moon!” “You’re in the pond.”',
-  'He cannot get up. {name} sees why: all those boasting patches!',
-  'Gilroy wriggles out of the coat. Blub, blub! It sinks.',
-  '“I never went anywhere,” says Gilroy. “I only looked.” “Then show us here.”',
-  'So Gilroy shows them. The whole starry sky is in the pond!',
-  'Ethelinda sews him one true patch: “I fell in here.”',
-  '“Gilroy, where have you been?” “Right here.” Goodnight, Gilroy.',
+  'Gilroy is a tall bird called a stork. He tells everyone about his trips. He sews a patch on his coat for every trip.',
+  '“Gilroy, Gilroy, where have you been?” “To the moon! I jumped over a big hole!” He sews on a new patch.',
+  '“Then show us here,” says Ethelinda the toad. “Jump over this puddle!” But Gilroy won’t do it. Hmm.',
+  '“Gilroy, Gilroy, where have you been?” asks Quigley. He’s a little vole who brings the mail. “I took a ride on a shooting star!” Gilroy sews on a new patch.',
+  '“Then show us here! Ride down the hill!” But Gilroy won’t do it. Hmm. His coat is getting heavy.',
+  '“Gilroy, Gilroy, where have you been?” asks {name}. “I swam in a sea full of stars!” He sews on more patches.',
+  '“I don’t need to look at your little pond,” says Gilroy. He looks up at the stars, and he walks backwards. Uh-oh!',
+  'The pond is right behind him! “Gilroy, look down!” says {name}. “There’s nothing good down there,” says Gilroy.',
+  'KER-SPLUNK! He falls in! His coat has so many patches that it’s too heavy. He can’t get up!',
+  'Now he looks down. He sees two moons in the water. “I’m in the moon!” he says. “No, you’re in the pond,” says Ethelinda.',
+  '“Gilroy, Gilroy, what will you do?” “I don’t know,” he says. {name} knows why he’s stuck. It’s all those patches!',
+  '“Take off your coat!” says {name}. He wiggles out of it. Blub, blub! The coat sinks. Now Gilroy isn’t heavy!',
+  'They pull him out. “I never went to the moon,” says Gilroy. “I made it up. I just look at it a lot.” “Then show us that,” says Ethelinda.',
+  'So Gilroy shows them. “Look down!” All the stars are shining in the pond! He knows all their names.',
+  'Ethelinda gives him one new patch for his coat. It says, “I fell in here.” And that one is true!',
+  '“Gilroy, Gilroy, where have you been?” “Right here, with you.” Goodnight, Gilroy.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

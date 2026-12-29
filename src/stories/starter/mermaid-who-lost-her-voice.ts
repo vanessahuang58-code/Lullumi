@@ -54,14 +54,14 @@ export default {
     },
     '4-5': {
       simple: [
-        '{name} swims under the sea in a magic bubble and meets Coral, a mermaid who loves to sing.',
-        'But one morning, Coral opens her mouth and no song comes out! The coral gardens turn gray and droopy.',
-        '{name} and Coral swim through the seaweed forest, where glowing jellyfish light the way.',
-        'The kind Sea Witch looks into her crystal ball. “A little octopus swallowed your singing pearl!”',
-        'They find Octopus in a rocky cave. Hic! Music notes pop out of his mouth, and he hides his face.',
-        "“I thought the pearl was candy,” says Octopus. “I'm sorry. Nobody ever plays with me.”",
-        '“Come to the Ocean Festival with us!” says {name}. Octopus laughs. Hic! Out pops the pearl!',
-        'Coral sings, the coral glows every color, and Octopus plays eight drums. Goodnight, sleepy sea.',
+        '{name} swims under the sea in a magic bubble and meets Coral. Coral is a mermaid who loves to sing. Tomorrow she will sing at a big party!',
+        'But the next morning, Coral opens her mouth and no song comes out! Her songs keep the sea garden bright. Without them, it turns gray and droopy.',
+        "{name} will help find Coral's voice. They swim through tall seaweed. It is dark, but jellyfish glow to light the way.",
+        'They ask the kind Sea Witch. She looks into her magic ball. “Your voice comes from your singing pearl,” she tells Coral. “A little octopus ate it!”',
+        'They find Octopus in a cave. Hic! He has the hiccups. A music note pops out of his mouth, because the singing pearl is in his tummy!',
+        "“I thought the pearl was candy,” says Octopus. “I'm sorry. I was all alone. Nobody ever plays with me.”",
+        '“You can come to the party with us!” says {name}. Octopus is so happy that he laughs and laughs. Hic! The pearl pops out, and Coral can sing again!',
+        'That night, Coral sings, and the sea garden glows in every color. Octopus plays eight drums, one with each arm! Goodnight, sleepy sea.',
       ],
       harder: [
         '{name} dives under the sea inside a shimmering bubble and meets Coral, a mermaid who sings every day. Tomorrow is the Ocean Festival, and Coral will sing the big song!',

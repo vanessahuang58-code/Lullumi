@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Once upon a time, on a calm day— Ripple: “Excuse me!” “Ripple, I’m telling the story.”',
-  'Pip, Pebble and {name} had a picnic on the beach. Ripple: “And me, in the water!”',
-  'Pip wore her best red bow tie. Ripple: “I have something to say!” “Not now, Ripple.”',
-  'A big wave splashed up. When it went back out, Pip’s bow tie was gone!',
-  'Everyone searched. Pebble dived. Not there. Ripple: “Excuse me—” “We’re searching, Ripple!”',
-  'Pip looked in a crab’s shell. The crab looked back. Not there.',
-  'Ripple was so full of words, bubbles came out of his blowhole. Blub-blub-blub!',
-  'Then {name} said, “Wait. Let’s let Ripple talk.” Everyone stopped.',
-  'Ripple: “Dolphins can find things with sound! Click, click, click!”',
-  '“My clicks say the bow tie is under the big flat rock!”',
-  'And there it was! “Thank you, Ripple! Sorry we didn’t listen,” said Pip.',
-  'Back to the calm picnic— Ripple: “Excuse me. One more thing.”',
-  '“We’re listening.” Ripple: “The tide is coming in. Your picnic is floating!”',
-  'It was! Everyone splashed and saved the picnic, one soggy sandwich at a time.',
-  '“Ripple, would you like to tell the ending?” “And it was the best day ever!”',
-  '“That’s a good ending.” Ripple: “One more thing! See you tomorrow, {name}!”',
+  'One day, at the beach… “Excuse me!” says Ripple the dolphin. Ripple, I’m telling the story! “Oh, sorry,” says Ripple.',
+  '{name} was having a picnic on the beach. Pip the penguin and Pebble the otter were there too. “And me! I was in the water!” says Ripple. Yes, and Ripple.',
+  'Pip had on her best red bow tie. “I have something to say!” says Ripple. Not now, Ripple!',
+  'A big wave came up on the sand. Splash! Then it went back out to sea. Oh no! Pip’s bow tie was gone! The wave took it!',
+  'They all looked for it. Pebble looked under the water. It wasn’t there. “Excuse me…” says Ripple. Not now! We’re looking for the bow tie!',
+  'Pip looked inside a shell. There was a crab in there! The crab looked back at her. But there wasn’t a bow tie.',
+  'Ripple really, really wanted to talk! He was so full of words that bubbles came out of the hole on top of his head. Blub, blub, blub!',
+  '“Wait!” said {name}. “Let’s all stop. Let’s listen to Ripple.” So everyone got quiet.',
+  '“Thank you!” said Ripple. “I can find things with sound. I go click, click, click! The sound bounces off things and comes back to me. Then I know where they are!”',
+  '“My clicks found the bow tie!” said Ripple. “It’s under the big flat rock!” He knew it all this time!',
+  'And there it was, right under the rock! “Thank you, Ripple,” said Pip. “We’re sorry we didn’t listen to you.”',
+  'Then they went back to their picnic. “Excuse me,” says Ripple. “I have one more thing to say.”',
+  'Now we’re listening, Ripple! “The water is coming up the beach,” says Ripple. “It’s taking your picnic away!”',
+  'He was right! The sandwiches were floating away! They all ran in and got them back. Splash, splash! Everyone laughed.',
+  'Ripple, do you want to tell the end of the story? “Yes, please! We ate wet sandwiches, and it was the best day ever!”',
+  'That’s a very good ending, Ripple. “I have one more thing to say!” says Ripple. “See you tomorrow, {name}!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

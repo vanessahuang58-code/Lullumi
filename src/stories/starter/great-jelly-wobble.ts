@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} makes a big pink jelly.',
-  'It’s for Grandma’s birthday party!',
-  'Oops! Dream adds bouncy sprinkles.',
-  'The jelly starts to wobble and dance!',
-  'Boing! It bounces out the window!',
-  'It gets bigger with every bounce!',
-  'Kids bounce on it in the park!',
-  'Now it’s as big as a bus!',
-  'Oh no! It’s going to the pond!',
-  '{name} sees it loves music!',
-  'Everyone dances, and it calms down.',
-  'One little jelly still wobbles. Hee!',
+  '{name}, Lumi and Dream make a big pink jelly. Jelly is a wobbly, sweet treat.',
+  'It’s for Grandma’s birthday party! They put it on the table. Wiggle, wiggle!',
+  'Dream puts some sprinkles on top. Oops! They are Extra-Bouncy Sprinkles! They make things bounce.',
+  'The party music starts. The jelly starts to wobble and dance, all by itself!',
+  'Now the jelly is too bouncy. Boing! It bounces off the table and out the window!',
+  'It bounces down the street. Boing! Boing! And it gets bigger with every bounce!',
+  'The jelly bounces into the park. The kids jump on it, like a trampoline. Wheee!',
+  'Boing! It bounces into town. Now the jelly is as big as a bus!',
+  'Oh no! It’s bouncing to the duck pond! If the jelly gets wet, it will turn into goo!',
+  'An ice cream truck goes by, playing a song. The jelly wobbles to the song! “It loves music!” says {name}.',
+  'So {name} has a dance party. The jelly stops to dance. It dances slower and slower. Now it is calm and still.',
+  'Now everyone can eat the jelly. Yum! But one little bit still wobbles when Grandma hums. Hee!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name}, Lumi and Dream make a giant pink jelly in a fish-shaped bowl.',
+  '{name}, Lumi and Dream make a giant pink jelly in a fish-shaped bowl. It’s as big as a pillow.',
   'It’s for Grandma’s birthday party. Everyone claps when it wiggles onto the table.',
-  'Oops! Dream sprinkles on Grandpa’s Extra-Bouncy Sprinkles by mistake.',
-  'The music starts, and the jelly starts to wobble, all by itself!',
+  'Oops! Dream sprinkles on Grandpa’s Extra-Bouncy Sprinkles by mistake. They make anything they touch jump and bounce!',
+  'The music starts, and the jelly starts to wobble, all by itself! It’s dancing!',
   'Boing! It bounces off the plate, across the table and out the window!',
-  'Down the street it goes. Boing! Boing! It gets bigger with every bounce!',
+  'Down the street it goes. Boing! Boing! It gets bigger with every bounce! Those sprinkles are strong!',
   'In the park, kids bounce on it like a trampoline. Wheee!',
-  'In the town square, it’s as big as a bus, wobbling the fountain!',
+  'In the town square, it’s as big as a bus, wobbling the fountain! People stop and stare. “Is that a jelly?”',
   'Oh no! It’s bouncing toward the duck pond. It will melt into goo!',
-  '{name} notices it wobbles in time with the ice cream truck’s song. It loves music!',
-  'So {name} starts a dance party. The jelly dances, slower and slower, and settles down.',
+  'Then the ice cream truck drives by, playing its song. The jelly wobbles in time with it! “It loves music!” says {name}.',
+  'So {name} starts a dance party, far away from the pond. The jelly stops to dance, slower and slower, and settles down.',
   'Everyone eats jelly in the square. And one tiny jelly still wobbles when Grandma hums!',
 ];
 

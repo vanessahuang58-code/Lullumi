@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is the Grumpy Morning Club. The password is “Hmph.”',
-  'The rules: no singing, no bouncing, grumble all you like.',
-  '{name} knocks. “Password?” “…Hmph?” “Correct,” says Barnaby the bear.',
-  'Barnaby nods. “Very grumpy. Good.” Step one: open one eye.',
-  'Step two: stretch and grumble. Gumdrop the koala falls asleep.',
-  'Step three: honey for breakfast. But the jar is empty!',
-  'Everyone grumbles at once. The bees next door wake up.',
-  'The bees are grumpy too. “Hmph,” they buzz. They bring honey!',
-  'Now there is honey for everyone, warm and golden.',
-  'Barnaby takes a bite. His mouth wobbles. Is that a smile?',
-  'Then someone giggles. It’s {name}! Now everybody giggles.',
-  'Barnaby looks at his list. He gets his pencil.',
-  'New list: wake up slowly. Eat together. Smile when ready.',
-  '“Let’s call it the Slow Morning Club,” says {name}.',
-  'The password is still “Hmph.” But now everyone smiles.',
-  'Tomorrow, the club meets again. Slowly. Together. Good morning, {name}.',
+  'Some friends feel grumpy in the morning. So they made a club! It’s the Grumpy Morning Club. To get in, you have to say the password. It’s “Hmph.”',
+  'The club has rules. No singing. No bouncing. And you can grumble as much as you like!',
+  'Knock, knock! It’s {name}. “What’s the password?” asks Barnaby the bear. {name} thinks. “Hmph?” “That’s right,” says Barnaby. “Come in.”',
+  'Barnaby looks at {name}’s grumpy face. “Very grumpy. Good.” Then he reads his list of what to do. “First, open one eye.”',
+  '“Next, stretch and grumble.” So they all stretch and grumble. Gumdrop the koala is so sleepy that he falls back to sleep!',
+  '“Now we have honey for breakfast,” says Barnaby. He looks in the honey jar. Oh no! It’s empty!',
+  'No honey! Now everyone grumbles at once. It’s so loud that it wakes up the bees next door. Buzz!',
+  'The bees didn’t want to wake up. Now they are grumpy too! They fly over. “Hmph,” they buzz. “Can we be in your club?” And bees make honey, so they bring some!',
+  'Now there is warm, golden honey for everyone.',
+  'Barnaby takes a bite. It’s so good that his mouth starts to wobble. Is that a smile? “No,” says Barnaby. “It’s not.”',
+  'Then someone giggles. It’s {name}! That makes everybody giggle. Even the bees giggle!',
+  'Barnaby looks at his list. It says to grumble until lunch. But they are all having fun! So he gets his pencil.',
+  'He writes a new list. “Wake up slowly. Eat together. Smile when you are ready.”',
+  '“Now the club needs a new name,” says {name}. “Let’s call it the Slow Morning Club!”',
+  'The password is still “Hmph.” But now everyone smiles when they say it. Even Barnaby!',
+  'Tomorrow, the club will meet again. They will wake up slowly and eat together. Good morning, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

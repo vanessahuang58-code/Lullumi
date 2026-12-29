@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ivo the hedgehog farmer has a field of weeds.',
-  '“Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
-  '“Not me!” says Ivo. Out roll seven peas. Plop!',
-  'Old Moonrake sprinkles her can. Ivo shrinks into an ant!',
-  'Tiny Ivo marches along with the busy ants.',
-  'He takes their seed. “Prickle, prickle, pick-a-pea!”',
-  'But nothing sticks to ants! His pile grows very tall.',
-  '{name} asks, “Ivo, why do you keep taking things?”',
-  '“It’s not my prickles. It’s me. I must change.”',
-  'He gives it all back. “It’s yours, not for me!”',
-  'Ivo plants his very own seed. A bean sprout grows!',
-  'Sprinkle! Ivo is a prickly hedgehog again.',
-  'Now he rolls things back to their owners. Knock, knock!',
-  '“Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
+  'Ivo’s a hedgehog. “Hi, {name}! Hello!” He has a farm, but he never plants, so there’s nothing to grow!',
+  'He rolls on his neighbors’ food. It sticks to his prickles, you see! “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
+  '“Who took our food?” they say. “Not me!” Plop, plop, plop! Peas, a raisin and cake crumbs! They roll till they stop.',
+  'A kind silver hare has some magic to sprinkle. Ivo shrinks! Now he’s an ant, in a twinkle!',
+  'Now Ivo lives with the ants. They work all day. They carry little seeds back home. They like it that way.',
+  'But Ivo takes their seeds! He says, one, two, three, “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
+  'But ants have no prickles, so nothing sticks at all! He just took it. His pile gets tall.',
+  '“Nothing sticks to you now,” says {name}. “So why do you still take things?” Ivo wishes he knew.',
+  '“It’s not my prickles,” says Ivo. “It’s me. I have to stop. That’s how it must be.”',
+  'He gives it all back. “I’m sorry!” says he. “Prickle, prickle, pick-a-pea! It’s yours, it’s not for me!”',
+  'Then he plants his own seed. He waters it each day. Up comes a little bean! “Hooray!”',
+  'The hare comes back. “You changed! It’s true!” Sprinkle! He’s a hedgehog again, with his prickles too.',
+  'Now when things stick, he knows what to do. Knock, knock! “I think this belongs to you!”',
+  'Listen, {name}! He says, happy as can be, “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'The rabbits lost their carrots, the goat her cabbage crops. “Not me!” said Ivo. Out fell seven peas. Plop, plop!',
   'Then down a moonbeam came Old Moonrake, kind and silver hare. “Try being an ant!” Sprinkle! Ivo shrank right there.',
   'Now Ivo was an ant, in his daisy hat so small. He marched with busy ants who carried crumbs for all.',
-  'But Ivo took their seed, and he sang it, one, two, three: “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
+  'But Ivo took their seed, and he said it, one, two, three: “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
   'But ants have no prickles, so nothing sticks at all! His pile grew tall and taller. Their piles grew small.',
   '{name} saw the tiny ant and asked, “Ivo, nothing sticks to you. So why are you still taking things?” Ivo whispered, “Ooh.”',
   '“It never was the prickles. It’s me,” Ivo said. “A new shape didn’t change me. I must change instead.”',
@@ -51,7 +51,7 @@ const step3: PageTexts = [
   'He planted his own seed and watered it each day, till a curly bean sprout grew. Ivo shouted, “Hooray!”',
   'Old Moonrake came and smiled. “You changed yourself, it’s true.” Sprinkle! Back he grew, a hedgehog, hat and daisy too.',
   'Now when things stick on Ivo, he rolls them back, polite. And his own bean poles wobble in the light.',
-  'Listen, {name}! He sings it, with an ant upon his hat: “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
+  'Listen, {name}! He says it, with an ant upon his hat: “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -69,7 +69,7 @@ const step4: PageTexts = [
   'Then Ivo planted his own seed and watered it with dewdrops, drip by drip. A curly bean sprout grew! Ivo danced on all six feet.',
   'Old Moonrake came at harvest and smiled. “You changed yourself, it’s true.” Sprinkle! Up he grew, a hedgehog, hat and daisy too.',
   'Now when a carrot sticks on Ivo, he rolls it back, polite, and knocks. And in his field, his own bean poles wobble in the light.',
-  'Listen, and you’ll hear a hedgehog with an ant on his hat. Sing along, {name}! “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
+  'Listen, and you’ll hear a hedgehog with an ant on his hat. Say it too, {name}! “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
@@ -87,13 +87,13 @@ const step5: PageTexts = [
   'Then Ivo dug a tiny hole and planted his own seed, and dripped a dewdrop in. It grew a bean sprout, green and curly, and Ivo was the proudest ant you’ve seen.',
   'Old Moonrake came at harvest time and saw the bean sprout grow. “You changed yourself,” she smiled, “the only way, you know.” Sprinkle, sprinkle! Up he grew, a hedgehog, hat and daisy too.',
   'Now when a carrot sticks on Ivo, he rolls it back, polite, and knocks. He calls it his Bring-It-Back Roll. And his own bean poles wobble in the light.',
-  'So if you’re passing Beanrow, you’ll hear a hedgehog with an ant on his hat. Sing along, {name}! “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
+  'So if you’re passing Beanrow, you’ll hear a hedgehog with an ant on his hat. Say it too, {name}! “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'In Beanrow, where the bean poles wobble in a row, lived Ivo Nabwell, hedgehog farmer, prickly head to toe. His straw hat had a daisy, but his field had only weeds, for Ivo never bothered planting seeds.',
-  'Instead, each morning, Ivo rolled through all his neighbours’ rows, and radishes and beans stuck on, from nose to tail to toes. Then home he bounced and sang: “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
+  'Instead, each morning, Ivo rolled through all his neighbours’ rows, and radishes and beans stuck on, from nose to tail to toes. Then home he bounced and said: “Prickle, prickle, pick-a-pea! It stuck to me, so it’s for me!”',
   'The rabbits lost their carrots, and the moles their turnip tops. The goat lost all her cabbages, the hens their lettuce crops. “Not me!” said Ivo with a shrug. Out rolled seven peas, a plum and one surprised green bug.',
   'Then down a moonbeam came Old Moonrake, kind and silver hare, who waters all the stars with gentle, careful care. “Ants work hard,” she said. “Let’s see if that rubs off on you.” Sprinkle! Ivo shrank. It’s true!',
   'Now Ivo was an ant, with six thin legs and one brown tuft, and still his daisy hat, now very small and scuffed. He marched with busy ants beneath the wheat, each carrying a crumb home for everyone to eat.',
@@ -105,7 +105,7 @@ const step6: PageTexts = [
   'Then Ivo dug a hole the size of a pin, and planted a seed, and dripped a dewdrop in. It grew a bean sprout, green and curly as could be, and Ivo was the proudest ant you’ll ever see.',
   'Old Moonrake came at harvest time and saw the bean sprout grow. “You changed yourself,” she smiled, “the only way, you know.” Sprinkle, sprinkle, up he grew, a hedgehog, prickles, hat and daisy too.',
   'Now when Ivo rolls through Beanrow and a carrot sticks on tight, he rolls it back and knocks, extremely polite. He calls it his Bring-It-Back Roll, and in his field, his own beans wobble in a row.',
-  'So if you’re passing Beanrow, listen out, and you’ll hear a hedgehog with an ant on his hat, singing loud and clear. Sing along, {name}! “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
+  'So if you’re passing Beanrow, listen out, and you’ll hear a hedgehog with an ant on his hat, calling loud and clear. Join in, {name}! “Prickle, prickle, pick-a-pea! It stuck to me, but it’s not for me!”',
 ];
 
 export default {

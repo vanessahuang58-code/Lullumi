@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The young reindeer practice flying.',
-  'Juniper looks down and gets scared.',
-  '{name} finds Juniper hiding in the stable.',
-  '“Let’s try tiny steps,” says {name}.',
-  'First, a hop onto a snowbank.',
-  'Then a float over a little hill.',
-  '“Look up at the stars,” says {name}.',
-  'On Christmas Eve, a present falls off!',
-  'The sleigh is gone. Only Juniper can help.',
-  'Juniper flies, with {name} on her back!',
-  'They leave the present at a little cabin.',
-  'Brave Juniper! Merry Christmas, {name}!',
+  'It’s almost Christmas. The young reindeer are learning to fly.',
+  'Juniper goes up a little. She looks down. Oh no! She’s scared to be up high. Plop! She falls in the snow.',
+  '{name}, Lumi and Dream find Juniper hiding. She is sad.',
+  '“It’s okay to be scared,” says {name}. “Let’s try one tiny step at a time.”',
+  'First, Juniper hops onto a little pile of snow. That’s okay!',
+  'Next, she floats over a little hill. She breathes in and out.',
+  '“Don’t look down,” says {name}. “Look up at the stars.” It works! Juniper floats over the fence!',
+  'It’s Christmas Eve. Santa’s sleigh flies away. But one present falls off into the snow!',
+  'The sleigh is gone. The present is for a house far away. Only Juniper can take it there.',
+  'Juniper takes a big breath. She looks up at the stars. And she flies, with {name} on her back!',
+  'They put the present by the door of the little house. They did it!',
+  '“I was scared, but I did it anyway!” says Juniper. Merry Christmas, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

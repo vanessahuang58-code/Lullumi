@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s sports day! Leo loves to win.',
-  'In the sack race, Frog hops faster.',
-  'Leo stamps and roars and kicks his sack.',
-  'Leo throws the ball into the river!',
-  'Leo hides behind a rock, cross and sad.',
-  '“Losing feels yucky,” says {name} kindly.',
-  'They take big, slow lion breaths together.',
-  'Leo feels calmer inside now.',
-  'Leo says sorry and gets the ball back.',
-  'Leo and {name} fall over in a race!',
-  'They laugh. “Good game!” says Leo.',
-  'Leo wins a ribbon for Best Good Sport!',
+  'It’s sports day! Leo is a little lion. He wants to win every game.',
+  'First, they hop in sacks. Leo hops fast. But Frog hops faster, and Frog wins!',
+  'Leo is so mad! He stamps his feet. He roars and kicks his sack.',
+  'Next, they throw a ball. Leo misses. So he throws the ball into the river! Splash!',
+  'Leo runs away and hides behind a rock. “I hate losing!” he says.',
+  '{name}, Lumi and Dream find him. “Losing feels bad,” says {name}. “It’s okay to be mad.”',
+  '“When I’m mad, I breathe like a lion,” says {name}. Breathe in slowly. Let out a soft roar. They do it together.',
+  'Now Leo isn’t so mad. “But everyone saw me stamp and roar,” he says.',
+  '“You can say sorry,” says {name}. So Leo says sorry to Frog, and he gets the ball back.',
+  'The last race is for two. Leo and {name} tie their legs together. They wobble and fall over! They come last!',
+  'But Leo is laughing! “We lost, and it was fun! Good game!”',
+  'Leo gets a ribbon. It says he was the best good sport!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
