@@ -66,9 +66,10 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
 
   const steps = bookSteps(story);
-  // A place saved before the book changed shape may no longer exist: start over then.
-  const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
+  // Places are saved at the rest moment, so a book read by day, which has none, starts over. So does
+  // one whose saved place is gone because the book changed shape.
+  const resumeAt = restAt >= 0 && bookmark.step < steps.length - 1 ? bookmark.step : 0;
 
   /** Opens the book as `heroName`, the name box's text with any blocked words out. */
   function open(heroName: string, from: number, picks: readonly number[]) {

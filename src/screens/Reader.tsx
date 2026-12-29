@@ -6,15 +6,19 @@ import { Suspense } from 'react';
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
+import { moodsOf } from '@/stories/catalog';
 import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
 const opening = 'Opening the book…';
 
-/** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
+/**
+ * Reads one book, named in the address (`?book=`), from its cover to goodnight. A book for both
+ * day and bedtime is read for the one in the address (`?mood=`), as the shelf it came from sets.
+ */
 export function Reader() {
-  const params = useLocalSearchParams<{ book?: string }>();
+  const params = useLocalSearchParams<{ book?: string; mood?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
   if (!hydrated) return <Waiting text={opening} />;
@@ -22,21 +26,23 @@ export function Reader() {
   return (
     <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
       <Suspense fallback={<Waiting text={opening} />}>
-        <OpenBook id={params.book} />
+        <OpenBook id={params.book} mood={params.mood} />
       </Suspense>
     </ErrorBoundary>
   );
 }
 
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
-function OpenBook({ id }: { readonly id: string }) {
+function OpenBook({ id, mood }: { readonly id: string; readonly mood?: string }) {
   const { language } = useSuspense(getLanguage);
   const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
+  const { story } = book;
+  const readAs = moodsOf(story).find((kind) => kind === mood) ?? story.mood;
   return (
     <>
-      <Screen.Screen options={{ title: book.story.title }} />
-      <BookReader book={book} />
+      <Screen.Screen options={{ title: story.title }} />
+      <BookReader book={{ ...book, story: { ...story, mood: readAs } }} />
     </>
   );
 }

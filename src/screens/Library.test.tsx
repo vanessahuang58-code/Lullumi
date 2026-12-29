@@ -88,7 +88,8 @@ describe('Library', () => {
     const title = 'The Earth Day Garden';
     for (const mood of ['daytime', 'bedtime']) {
       renderLibrary(mood);
-      expect(screen.getByRole('link', { name: `Open ${title}` })).toBeTruthy();
+      const link = screen.getByRole('link', { name: `Open ${title}` });
+      expect(link.getAttribute('href')).toBe(`/read?book=earth-day-garden&mood=${mood}`);
       cleanup();
     }
   });

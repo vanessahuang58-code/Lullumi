@@ -112,6 +112,7 @@ export function Home() {
             </Inline>
             <Bookshelf
               stories={stories.filter((s) => moodsOf(s).includes(mood)).slice(0, shelfPeek)}
+              mood={mood}
             />
           </Stack>
         )}

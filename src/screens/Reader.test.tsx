@@ -7,7 +7,7 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Reader } from './Reader';
 
-const mockParams: { book?: string } = {};
+const mockParams: { book?: string; mood?: string } = {};
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -19,8 +19,9 @@ jest.mock('expo-router', () => ({
 jest.mock('@/stories/library');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
-function renderReader(book?: string) {
+function renderReader(book?: string, mood?: string) {
   mockParams.book = book;
+  mockParams.mood = mood;
   render(
     <DataProvider>
       <ThemeRoot>
@@ -133,5 +134,32 @@ describe('Reader', () => {
     renderReader('night-the-stars-fell-down');
     fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
     expect(await screen.findByText(/It was keeping my toes warm/)).toBeTruthy();
+  });
+
+  it('rests at bedtime, and not by day, in a book for both', async () => {
+    /** Reads on, answering each question, until `reached` shows. */
+    const readUntil = (reached: () => HTMLElement | null) => {
+      for (let step = 0; step < 40 && !reached(); step++) {
+        const answer = screen.queryAllByRole('radio')[0];
+        if (answer) fireEvent.click(answer);
+        else next();
+      }
+      expect(reached()).toBeTruthy();
+    };
+    const saveButton = () => screen.queryByRole('button', { name: /Save my place/ });
+
+    renderReader('earth-day-garden', 'bedtime');
+    await openAs('Arya');
+    readUntil(saveButton);
+    fireEvent.click(saveButton()!);
+    expect(await screen.findByText('Sweet dreams, Arya.')).toBeTruthy();
+
+    cleanup();
+    renderReader('earth-day-garden', 'daytime');
+    expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Keep reading/ })).toBeNull();
+    await openAs('Arya');
+    readUntil(() => screen.queryByRole('button', { name: /Read again/ }));
+    expect(saveButton()).toBeNull();
   });
 });
