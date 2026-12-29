@@ -176,6 +176,7 @@ import coverGoodnightThirteenSheep from '@/assets/covers/goodnight-thirteen-shee
 import coverGordonThistlebrayIsASuperstarInTheBarn from '@/assets/covers/gordon-thistlebray-is-a-superstar-in-the-barn.webp';
 import coverGrandadClemLikesHisPuddle from '@/assets/covers/grandad-clem-likes-his-puddle.webp';
 import coverGrandmaHasAHundredTricks from '@/assets/covers/grandma-has-a-hundred-tricks.webp';
+import coverGrandmaSaysTheMoonIsNotCheese from '@/assets/covers/grandma-says-the-moon-is-not-cheese.webp';
 import coverGrandmasTaxiToNowhere from '@/assets/covers/grandmas-taxi-to-nowhere.webp';
 import coverGrandpaOzwaldForgetsWhereHeBuriedIt from '@/assets/covers/grandpa-ozwald-forgets-where-he-buried-it.webp';
 import coverGrandparentsPretendParade from '@/assets/covers/grandparents-pretend-parade.webp';
@@ -213,6 +214,7 @@ import coverHopgoodHustlewickCannotHideAGlowingHorn from '@/assets/covers/hopgoo
 import coverHopwellJanglesHasNoQuietButton from '@/assets/covers/hopwell-jangles-has-no-quiet-button.webp';
 import coverHotelPillowFort from '@/assets/covers/hotel-pillow-fort.webp';
 import coverHowMuchForQuillbyStarwing from '@/assets/covers/how-much-for-quillby-starwing.webp';
+import coverHowTheLullumiFriendsFoundEachOther from '@/assets/covers/how-the-lullumi-friends-found-each-other.webp';
 import coverHowToBeAFancyFly from '@/assets/covers/how-to-be-a-fancy-fly.webp';
 import coverHowToBeEverythingAtOnce from '@/assets/covers/how-to-be-everything-at-once.webp';
 import coverHowToBuildATrapForABirthdayWish from '@/assets/covers/how-to-build-a-trap-for-a-birthday-wish.webp';
@@ -759,6 +761,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'gordon-thistlebray-is-a-superstar-in-the-barn': coverGordonThistlebrayIsASuperstarInTheBarn,
   'grandad-clem-likes-his-puddle': coverGrandadClemLikesHisPuddle,
   'grandma-has-a-hundred-tricks': coverGrandmaHasAHundredTricks,
+  'grandma-says-the-moon-is-not-cheese': coverGrandmaSaysTheMoonIsNotCheese,
   'grandmas-taxi-to-nowhere': coverGrandmasTaxiToNowhere,
   'grandpa-ozwald-forgets-where-he-buried-it': coverGrandpaOzwaldForgetsWhereHeBuriedIt,
   'grandparents-pretend-parade': coverGrandparentsPretendParade,
@@ -799,6 +802,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'hopwell-jangles-has-no-quiet-button': coverHopwellJanglesHasNoQuietButton,
   'hotel-pillow-fort': coverHotelPillowFort,
   'how-much-for-quillby-starwing': coverHowMuchForQuillbyStarwing,
+  'how-the-lullumi-friends-found-each-other': coverHowTheLullumiFriendsFoundEachOther,
   'how-to-be-a-fancy-fly': coverHowToBeAFancyFly,
   'how-to-be-everything-at-once': coverHowToBeEverythingAtOnce,
   'how-to-build-a-trap-for-a-birthday-wish': coverHowToBuildATrapForABirthdayWish,
