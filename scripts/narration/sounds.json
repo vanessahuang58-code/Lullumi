@@ -687,7 +687,14 @@
     "zoomsomest": "zˈuːmsəmɪst",
     "roarsomest": "ɹˈɔːɹsəmɪst",
     "roarsome": "ɹˈɔːɹsəm",
-    "he'e": "hˈeɪeɪ"
+    "he'e": "hˈeɪeɪ",
+    "odile": "oʊdˈiːl",
+    "rui": "ɹwˈeɪ",
+    "iokwe": "jˈɑːkweɪ",
+    "takin": "tˈɑːkɪn",
+    "bmmf": "bˈʌmf",
+    "yowww": "jˈaʊ",
+    "yowwww": "jˈaʊ"
   },
   "by_grammar": {
     "zzz": { "": "zˈɪz" },
@@ -910,9 +917,13 @@
     "should [^.?]* <use>:": "jˈuːz",
     "says with a <bow>": "bˈaʊ",
     "<bow> tie": "bˈoʊ",
-    "learn with, then <read> it": "ɹˈiːd"
+    "learn with, then <read> it": "ɹˈiːd",
+    "purple goat <bows>": "bˈaʊz",
+    "small <tear> in": "tˈɛɹ",
+    "with a <bow>, or with": "bˈaʊ"
   },
   "names": {
+    "IT": "ˈɪt",
     "Rabi": "ɹˈɑːbi",
     "Johannes": "joʊhˈɑːnɪs",
     "Cai": "tsˈaɪ",
