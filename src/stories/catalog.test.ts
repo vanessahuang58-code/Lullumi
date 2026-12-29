@@ -2,7 +2,15 @@ import { describe, expect, it } from '@jest/globals';
 
 import { paintedPages } from '@/reader/paintedPages';
 
-import { allStories, isIllustrated, onlyIllustratedBooks, shelfBlurb, stories } from './catalog';
+import { onBothShelves } from './bothShelves';
+import {
+  allStories,
+  isIllustrated,
+  moodsOf,
+  onlyIllustratedBooks,
+  shelfBlurb,
+  stories,
+} from './catalog';
 
 describe('stories', () => {
   it('shows a book only once every page has its picture, and loses none', () => {
@@ -19,6 +27,13 @@ describe('stories', () => {
     expect(first.map((story) => paintedPages.get(story.id)?.[0])).toEqual(
       first.map((story) => story.cover),
     );
+  });
+
+  it('offers every book listed for both times by day and at bedtime', () => {
+    const both = allStories.filter((story) => moodsOf(story).length === 2);
+    expect(both.map((story) => story.id).sort()).toEqual([...onBothShelves].sort());
+    // The list is only for daytime books that also suit the evening.
+    expect(both.filter((story) => story.mood !== 'daytime')).toEqual([]);
   });
 });
 
