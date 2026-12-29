@@ -239,6 +239,7 @@
 "“Ears up tall, breathe in slow,” he rumbles.": ["67bb86ea4e1154f7a5d70f9c9beb3eb8"],
 "“Eep,” says Bartrum.": ["5f780c7c21d10529a3ef12ee559ab1f5"],
 "“Forever is a very long time.”": ["1aaeedfa8ad4fb10ec319392a989144d"],
+"“Good m—“ says the teacher, and then it’s dark.": ["a5f0d84a9a3774340969471ab66dc07c"],
 "“Have you ever met him?” asks {name}.": ["aaaf2e2bbac601434906d436e0993078", 0.02, "{name}."],
 "“Help me chase that boar away!”": ["868f2e5cebeb6d1660f0bd16b27b72ee"],
 "“I don’t care,” he says about everything.": ["5008e0eea143e04e4776d0bcf7923ab3"],
@@ -247,6 +248,7 @@
 "“I watched for cats all day long,” sniffs Zaza.": ["4a4cc597898f4d3b13446b546cb4bbb2"],
 "“It was the squirrel!”": ["c29ebc5a251b20310aba6e951025beb0"],
 "“It’s been there for years,” says {name}.": ["844aa651b1c250f8047ced1fd8ef4a17", 0.02, "{name}."],
+"“It’s not my whole personality.”": ["f85adfcf39b724401ccc0ba5147dc595"],
 "“I’m always cold.": ["69b4849686bf0e3914f6267b19de3c38"],
 "“I’m sorry,” says Red.": ["23ec5060c099822c7b5129d9bfb7a0eb"],
 "“Let’s find out!”": ["3db48894a4f455d6ea77036a7a18afa7"],
@@ -266,9 +268,11 @@
 "“Tiny!” says Swoopsy.": ["67a4fa1103426f322b788a15d1fadb37"],
 "“To the moon,” says Nana, “and round it twice, and back for pie.”": ["1d468f662977ee091cf4e70f6a4742f3"],
 "“We’ll make it a bunny!": ["ae0862f825a885d095855198a39839f5"],
+"“We’re taking the bus.”": ["11c325cea5d6e7d6f88c82b3d305f2bc"],
 "“What if that duck’s not a duck?”": ["0355b8b369a71f629ccec61ffb7b9d6c"],
 "“What if there’s a bear?”": ["acdd541015bf7f13a5b7f09da5ad1d54"],
 "“What’s it FOR?”": ["225b81f0f4db8e5013bd06bfcc8a282d"],
+"“You looked twice, and you told us softly, and you were right.": ["6af544f0246287796bf8c72674a55077"],
 "“You thank the dirt, and blame me for rain.": ["22744478138da5e392aba1731466ddf2"],
 "": []
 }

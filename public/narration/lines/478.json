@@ -13,6 +13,7 @@
 "And a slide!”": ["60777a278255d7726a73bdc0f48ce62f"],
 "And brambles like the word please.": ["012a3b40f09392ab4fdcf46ad3b7fb62"],
 "And he gives the kite back to Barley.": ["66d38b6c52dda78ceb85f492798b02c9"],
+"And nobody even asked me.”": ["2d1e0ba658e93dc96d39b29c511f32eb"],
 "And the moon came too, all the way home.": ["d9dcd66611973fee0ef0d962e0b394b9"],
 "BUUUURP!": ["3f958095242170665e8e65d5eaf4fe42"],
 "Because it isn’t goodbye.": ["af11a9cf0d13c0ec7a0d357f8c6d0b94"],
@@ -154,6 +155,7 @@
 "The lullaby!": ["7ed8cbe7b21f"],
 "The marble stops.": ["adaad881f083d1c35e8420c27d7299b2"],
 "The monkey comes down.": ["b4950b095cf0df800d93a8a4a28779e6"],
+"The moon sits down in her own place, right in the middle.": ["871bb912963f61aeff36b77bcbce475e"],
 "The rocket bus blasts off.": ["9d61e2ef698240e3339e981aa2282cb5"],
 "The salt melts in the water, the sugar melts, and the sherbet bubbles away.": ["0bd866ba69e7fec49de808788cd83504"],
 "The sun is coming soon, and when it does, the stars will fade away one by one.": ["926992ecece7eb3ccaf5952d9cde3cb3"],
@@ -243,6 +245,7 @@
 "“I know a shorter way!”": ["8a388f2e7cfe17a49964e113a50fff23"],
 "“I was going to,” he says.": ["a7ba35b09163a1e157f5fe0006356d64"],
 "“If you sit still, the water will come clear, and they’ll come up.”": ["17bf73ac4826b7d0e25163c2bbb269f7"],
+"“It’ll look better by me.”": ["b995e1f9713a4ea338bdbff2391a2e09"],
 "“I’m sorry I ran off,” says Lumi.": ["f7477406eee0ffbc49c61243144c8253"],
 "“Let’s leave forever!”": ["9ae8b5dcb5c51072de6594cf1975c8a4"],
 "“May I listen?”": ["3ab43dcbdf8d87ffcbfd6590bcec4982"],
@@ -263,6 +266,7 @@
 "“That should be me,” Esmeralda whispers.": ["da2c2a7026c10611e41f7f5b5d056e2a"],
 "“Watch this!” cries Rocco, and he springs on the rail, with a wiggle, a wobble, a whirl of his tail.": ["1bfb09df53041b689a73bd3aa3a6b527"],
 "“Why does it glow?”": ["94c9e113377ee2c704a43fc759ac52d8"],
+"“You’re always looking at everybody,” says {name}.": ["0bce7f3fe77092e7e436de88cd53d79c", 0.02, "{name}."],
 "“…Mine!”": ["294be56f4a180b1417eefb0e8a2e76ea"],
 "": []
 }

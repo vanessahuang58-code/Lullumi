@@ -32,6 +32,7 @@
 "Dad listens.": ["795f2286728a16558dd8b385425fe17e"],
 "Dear {name}, I found Zippa!": ["54012b1f00b9604ffbb2a10a647d3fc6", 0.02, "{name}", 0.15, "ec752c6980205d86e99f4cd5b4a608aa"],
 "Dimple lands softly in the moon dust, light as a feather, with hardly a sound.": ["89c0da0f46f8c96bf3c6f1f4e3c8e1d1"],
+"Down on the hill, they all hold up their umbrellas, just to say hello.": ["4516b128bd5e7f817be3f30f5f4de8ab"],
 "Esmeralda sniffs.": ["7529e810b006703124c55ca3abfb93dd"],
 "Everybody in the bucket!”": ["629b856ad83710e89af18c8948fe3c4b"],
 "Everyone is helping except the sea.": ["fa003604579a53feec4660375cb0227a"],
@@ -152,6 +153,7 @@
 "What is the kite looking for?": ["ecef6998e2ba8e13a0efcf48fb6f1478"],
 "What should {name} name the snow-dog?": ["5c5901ca89b06bb760d43b1f4771bf05", 0.02, "{name}", 0.02, "5a1576c4b90714f617d0ed7937b23f7d"],
 "What should {name} play in Chloé’s band: the jingly tambourine, or the toy piano?": ["702f66e7f46f3377d01f41827d2cbd2d", 0.02, "{name}", 0.02, "2e356e265ff876e603e9fd658c6d4500"],
+"When we see it, it’s Eid!”": ["a3d79c4a55f0b07046c718e5fb1b56ff"],
 "Which word would {name} collect first: a tiny word or a very long word?": ["82058e6f795e8e3cf9bce612f1708836", 0.02, "{name}", 0.02, "b6b8e15a5990be033acf02c67d4ed514"],
 "Wibble, wobble, wibble, wobble, faster and faster, until the whole table shakes!": ["b5b846430f0a2e31e959d9d4268b635a"],
 "Wilkie the collie herds hens, fetches the paper and lines up the garden gnomes.": ["f8e72719c6571484512aefae8bf1a103"],
@@ -217,6 +219,7 @@
 "“But we can go back.”": ["88966364318315524c879ad10beb3c85"],
 "“Can I ask Aurelio something?”": ["8f985b80c43f7efdddb6dde602a12f3e"],
 "“Can I have a hug, Beep?” asks {name}.": ["7c580daf8152b6f913d166983758721c", 0.02, "{name}."],
+"“Can we laugh?”": ["2e598b4d0d559574e4b7ccb24854e9ea"],
 "“Don’t touch the net!” says Slipsy.": ["bdb590e17ea0a3f21dd80b04821b1bbd"],
 "“Dream needs a sound big enough to follow,” says {name} softly.": ["69793bdaa35010c03acb77669011679e", 0.02, "{name}", 0.02, "57066ef8065a93501d45c5fb832f83af"],
 "“Goodnight, Kitto.”": ["655cc1e656fe2d00bce0044c25ae4049"],
@@ -247,6 +250,8 @@
 "“Told you,” says Fennet.": ["7231a2ddc6a2fb5a2a13dce9d2e4a98e"],
 "“We’ll come!”": ["a1908d82767fcf49d40fa1cf2d8942d9"],
 "“We’ll help.”": ["794d2e9323c88d701007e9292e9c43a8"],
+"“What’s two and two?” asks Miss Prickle.": ["fff12b75f97c87c162a3b6d188777209"],
 "“Where’s our sunflower?” asks {name}.": ["b9355149783b1e260822457671f7c08a", 0.02, "{name}."],
+"“Why did you want to be first?” asks {name}.": ["1a2a86e9725e1829963c9c52c23c11fc", 0.02, "{name}."],
 "": []
 }

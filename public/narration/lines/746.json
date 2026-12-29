@@ -59,6 +59,7 @@
 "Hungry Fitz trudges home past the old well wall.": ["e1da77de6bcd201cc1ea8d26936d6680"],
 "Hush, Dustpan.": ["077b14d381b37562301d009ae2df2366"],
 "I call out what my family calls out every night.": ["969280cd3e59ddbd7e3b5e21fb5201a2"],
+"I don’t know what it IS!”": ["97760057d3a4a557089df33357fd33c3"],
 "I have very long arms, no tail and a chilly back.": ["aed34c3b3d847f10e6fbf5f671d62a38"],
 "If it rained, you got wet!": ["9de85ac8bd7070fb31ddac225ed3a04d"],
 "Inside is a note: THANK YOU FOR NOT BARGING IN.": ["03e913a9d521943413f75a83d509d90c"],
@@ -174,6 +175,7 @@
 "When my feelings get big, {name}, I try it his way: paws down, breathe slow, ask a question, then I’ll know.": ["7ce356c32b48461fb86c9ab35e9bdf28", 0.15, "{name}", 0.15, "94a9d2a0d99ce784c5db06c3a47b7a0e"],
 "Willow bounces off!": ["dda55167d033d99b6b19d68469da7565"],
 "With each name, he breathes a little slower, and each color settles down, until he’s a soft, calm, leafy green all over.": ["913170a62ced73ef2e98a61c05fa59f4"],
+"With suitcases!": ["ce0239e5fbd4df43c70310aa979bbccf"],
 "Wonky duck.": ["666180e334022a1a2fc1776999020b75"],
 "Woo-hoo!": ["41b60032492e2eb397b5774a67cf1768"],
 "Zipsy is a streak of glitter, then a dot, then gone.": ["25e30eb89d0a5a83b07998302787f64d"],
@@ -240,6 +242,7 @@
 "“Ask Bryony, {name}!”": ["ba762e2ec2d3387c9af75c5e775abb5c", 0.15, "{name}."],
 "“Aurelia, those looked perfectly fine.”": ["d1d72c12d49f1bdbbab399fc074442c7"],
 "“Cats tuck their claws in,” says {name}.": ["f7b47edc7e558c3495c4784ed3b8e9dc", 0.02, "{name}."],
+"“Cracks go TINK,” says {name}.": ["af215caf140fac6425e18612d6d9ca29", 0.02, "{name}."],
 "“Eleven,” says {name}, counting along.": ["2e5f9b778302548f51a9018c3fd21038", 0.02, "{name}", 0.15, "7e3ab7b2934fd911d4e929c30733acb9"],
 "“Figgis wins!": ["155e2ded39212b3928c940e0d7fd5907"],
 "“First we go to the… hmm.”": ["23313b0286fffa22d5277bcd6f3f8cd4"],
@@ -272,6 +275,7 @@
 "“Where is everything GOING?” she cries, hopping about the yard on one foot while the sheep pretend not to notice.": ["93f6f90b49746b285ff660230eeb1bff"],
 "“Whoever loses picks the snack.": ["b938b141145234e58bb189dc12c092f7"],
 "“You gave us shade.": ["4597dcb84f1bb90e2f1ce4642d385acd"],
+"“You get the sash with a little sprout on it.": ["a130332e08e3097848737b9c8fea15b5"],
 "“{name}!” he squeaks.": ["{name}.", 0.02, "24c592321db1625f75abb293bd64f91b"],
 "": []
 }

@@ -5,6 +5,7 @@
 "A magazine printed her poem.": ["ddd988d04fbe2d9ce10795262a92aa0d"],
 "A sponge.": ["0fbaca953898e93143c276ce8d8ade59"],
 "All four puppies run after it.": ["1e772aab958af59e4d319a00dfc5c7a6"],
+"All night long, he goes around the world, and it all goes very nicely.": ["2db0a5ecaba8e9559676ef796d23e3d1"],
 "All the colors!": ["bb77415b762576cc996367a310e673d7"],
 "And Kamal drinks and drinks and drinks, until his hump is wobbling like jelly.": ["c9753413736b8520e56c55a5dea70d09"],
 "And Nova the cat can hear everything everyone is thinking!": ["587f006a22c42b448b1743c095e4a95e"],
@@ -89,6 +90,7 @@
 "Mister Peerwell!": ["ae69d0449c71a57f2adce0e93bcb4e1f"],
 "Mr Hetzel asked for more.": ["2f0d021d6200971e5e741fce6b9d919d"],
 "Mum looks slowly around the kitchen.": ["f9e4aeabd22912efd179d23b0d53e8e1"],
+"Next, it’s counting.": ["0ba8a83e05560f51430d8f6d0f122bcf"],
 "Nobody asked.": ["246d1510184ed2107db7abe4b10ee950"],
 "Now Lachlan counts softly down from ten for everyone: seven bearded nannies, one wispy-bearded heron, the sleepy little kids and {name}.": ["8ca5089a2be4d954ff8afa8f2d84e09e", 0.02, "{name}."],
 "Now Zinnia’s engine is cold.": ["c320661598625c32935b52a091b146ed"],
@@ -125,6 +127,7 @@
 "She goes over a little red bridge.": ["0fd3cea95ad018b1110bc65fadef3abd"],
 "She shuts her notebook, snap.": ["2275e73b7acb7f705b5a17244e8a735a"],
 "She wrote very fast.": ["05887cef45b8c95fc872d81da6d79017"],
+"Snip, fold.": ["b7da688143eae0fb4ee56a133103e064"],
 "Snipsy, the squeezer.": ["fcf6dc34de27058b8a653076fb064b2c"],
 "Snore keeps snoring.": ["ede9b6e55efa70a27ff2c280fc2501c4"],
 "So the whole long snake turns round, and off the squad goes, tail first, with Scoopwell and {name} hurrying behind.": ["9a70baf8b087d74a21a74dead8495248", 0.02, "{name}", 0.02, "f7047271ae6f5e87818e30e9f23503d2"],
@@ -235,6 +238,7 @@
 "{name} leads the way through the tall ferns.": ["{name}", 0.04, "c4d5e5ee74e4c3b9e77f240b78ba0f9e"],
 "{name} only looks sad, and Maple can’t stand that.": ["{name}", 0.02, "92db7096c2ad963d99e1cc6dfc2a5486"],
 "{name} picks a juicy red strawberry, just in case Shellby is hungry.": ["{name}", 0.03, "5b49f971213837e2abdef9ba10caff9f"],
+"{name} runs to the ice cream truck.": ["{name}", 0.02, "ac7f5b158d7e2d2e43119d3f7d987f92"],
 "{name} spreads a soft blanket on the low branch.": ["{name}", 0.02, "f789b490791c25deeaeaabbfa91ff843"],
 "{name} takes the cake, safe in its tin.": ["{name}", 0.02, "bd627c16841e9261c78f74a1af8079b8"],
 "{name} zips into a sleeping bag on the wall.": ["{name}", 0.02, "c07856cce3f7e1795a049bb738abae3a"],
@@ -266,5 +270,6 @@
 "“We are the bravest pups in the whole fair!” they yap.": ["002c51358063d2d521d47a58dc973c1d"],
 "“Where are you, breakfast?”": ["a516f3a864c4163031f029a7b372cfec"],
 "“Where’s my prize?” asks Minnie.": ["dd1f4fdd9e2e7d1f16e60e53191f0187"],
+"“You’re first again.": ["e56b14c37cf1989541b27a822f6a8678"],
 "": []
 }
