@@ -279,6 +279,7 @@
 "“True, true.": ["c4f4539fe1e1dabe51c9cdd3dea23ad2"],
 "“What are you looking for?” asked {name}.": ["9ef5029084cf0f4730619d9393eb0a73", 0.02, "{name}."],
 "“Whoever finds the bean has to buy next year’s cake!”": ["b8293f2c38286b21d422483a42a6e8cb"],
+"“You can say no.”": ["a3fadcd6b737d9067c04ff790b24169a"],
 "“You’re the front of something!”": ["40878fc4ad854b1054875d3f5d420d9d"],
 "": []
 }

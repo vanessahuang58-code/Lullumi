@@ -2156,6 +2156,26 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/weaver-girl-and-the-magpie-bridge'),
   },
   {
+    id: 'fish-who-said-yes',
+    title: 'The Fish Who Said Yes',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'A shiny talking fish can never say no, so grumpy old Marta wishes for a roof, a house, a castle and a hundred trumpets. Only {name} sees that every wish costs the fish one of his rainbow scales, and asks the question nobody has ever asked him.',
+    pages: 16,
+    load: () => import('./starter/fish-who-said-yes'),
+  },
+  {
+    id: 'girl-who-came-in-with-the-tide',
+    title: 'The Girl Who Came In With the Tide',
+    mood: 'bedtime',
+    genre: 'fairytales',
+    blurb:
+      'Isla finds a silver coat on the beach and hides it. That night a girl with sea-dark eyes knocks at the door, looking for something she has lost. She becomes Isla’s best friend, and {name} begins to guess who she really is.',
+    pages: 18,
+    load: () => import('./starter/girl-who-came-in-with-the-tide'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

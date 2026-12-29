@@ -263,6 +263,7 @@
 "“Hello,” whispers {name}, to nobody in particular.": ["fb9a23d4827b1a711e4ffb0177b1d55a", 0.02, "{name}", 0.15, "b9d6ffe7f549ac9a7f246ac998039ae6"],
 "“I am sorry,” he says each time, and he means it.": ["a29986ec3e71a983b81164f674b4666c"],
 "“I came here before you were born,” says Orson.": ["b8a43d817663a6381a9c8111509d02d5"],
+"“I don’t eat fish who say please,” she says.": ["53c90343c89b3656044fa5baff1e9c45"],
 "“I wish I was tiny!” says {name}.": ["462a6fab86c53850dc7f17470d87feea", 0.02, "{name}."],
 "“If one is nice, then two is twice!”": ["609a28eaaad0bfe2129f5fc7fe6a78ae"],
 "“If you meant to give it away, why did you paint its name?”": ["2a8775ea25417aeebf5ec3af5bf55b3c"],

@@ -218,6 +218,7 @@
 "wheels": ["890ee286870af01852e32f84a071eba5"],
 "whisker[wide]": ["9cdc437f0a4cc5c0785c2dbc281a6ab6"],
 "{name} blows the whistle once.": ["{name}", 0.04, "f75b4fb80a9a69047540b12d5c2e4c9a"],
+"{name} climbs up on the tall gold chair.": ["{name}", 0.02, "20255b98c56f77f40991b69950516cba"],
 "{name} draws Lumpkin a face: a big, kind, smiley face, with round, happy eyes and one wonky tooth.": ["{name}", 0.02, "fdeb3ca542b3405a4b9db4d96f37a5b4"],
 "{name} finishes the drawing with a fat green marker.": ["{name}", 0.02, "50179cbeb6f18411138738055bda03b1"],
 "{name} floats home through the moonlit water.": ["{name}", 0.02, "101b16d176bf"],

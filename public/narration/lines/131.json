@@ -54,6 +54,7 @@
 "Holey has a lettuce leaf stuck right on his nose.": ["13743c921936c4a491e29ed5f7c2ab84"],
 "I am Bellisande, a plum velvet coat with gold braid and twelve brass buttons shaped like little moons.": ["3ab202c0ee33dbd85a611d134c0c75b7"],
 "I feel so happy!": ["091a3de8a9446ee813421446e007a96c"],
+"I hope somebody is writing this down.”": ["3824e9d0caf17a54bbbcede3f464ac1f"],
 "I look like a haystack!”": ["2aa303f6e5c13eeef22e29d1b90c532b"],
 "I stop being gloomy so fast that I nearly fall into the jam.": ["659e0df1b152e5a9dfd489e02957d3c4"],
 "I waited for a very long time.": ["150cb35a94be846ccf0e370a0d958f8a"],
@@ -262,6 +263,7 @@
 "“We will,” {name} promises, meaning every word.": ["1cf179054c3029d132f9daef5f24cb85", 0.02, "{name}", 0.02, "9d43a0ad3e8f4059903159584c048e10"],
 "“We’re going to win!” says Lumi.": ["b484613ff5d037f4ccfe67c9b075783b"],
 "“With just one more point.”": ["69432494f4089a04819aedfd0a18f94f"],
+"“Yes,” whispers Isla.": ["4dc93d61295a163fd90b2f701bee0f9a"],
 "“Yours was empty,” says {name}.": ["f8eeace17086493e28b7a8ffb37f3d87", 0.02, "{name}."],
 "": []
 }

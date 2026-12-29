@@ -21,6 +21,7 @@
 "But her leg is as thin as a straw!": ["7eb6d39d8917b69d2806e34ba7d3cae1"],
 "But his tail is too heavy, with all that stuff on it.": ["b487f9ff3fac91f3829151a2a8b55712"],
 "But it is the middle of summer, on a sizzling day.": ["4b85ae6561af0546438ba45ecea2ecee"],
+"But the stone is gone.": ["23305a868ca043b58c15ff7d548f7c89"],
 "Clue one: crumbs!": ["453a0cfed1628bfbbd0e56a2434dc43f"],
 "Dobbin rolls them out, one, two, three, slow and gentle, exactly the way he rolls Clodbert, down a long mossy slope and into a soft, deep bed of moss he has fluffed up specially.": ["5cf93aebfbe3ed8e8ef4b3d9fe06fe8f"],
 "Dogs talk with their tails, ears and wiggles.": ["42b1fb0ec12b58bf77e42c8fc97a43fa"],
@@ -271,5 +272,6 @@
 "“What if we can’t see the moon tonight?”": ["599218208b84eff4e122e0b9c2ce61bc"],
 "“What’s so heavy?” asks {name}.": ["03cf0afda5e1cc9ff75f4c3ef110acaa", 0.02, "{name}."],
 "“Worth the wait,” he says.": ["8a0f076d4d8c5cf44fd7d31e9c1f9489"],
+"“Yes, yes, of course, yes!” sings the fish, and he flips his tail.": ["b7b06658f1285f739a7b0785ea96a509"],
 "": []
 }

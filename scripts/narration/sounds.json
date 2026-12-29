@@ -702,6 +702,8 @@
     "echidna": "ɪkˈɪdnə",
     "habibti": "hæbˈiːbti",
     "cafe": "kæfˈeɪ",
+    "finnegan": "fˈɪnɪɡən",
+    "isla": "ˈaɪlə",
     "odile": "oʊdˈiːl",
     "rui": "ɹwˈeɪ",
     "iokwe": "jˈɑːkweɪ",
@@ -711,6 +713,7 @@
     "yowwww": "jˈaʊ"
   },
   "by_grammar": {
+    "y": { "": "wˈaɪ" },
     "zzz": { "": "zˈɪz" },
     "live": {
       "": "lˈɪv",
@@ -932,6 +935,9 @@
     "says with a <bow>": "bˈaʊ",
     "<bow> tie": "bˈoʊ",
     "learn with, then <read> it": "ɹˈiːd",
+    "<y>… y… y": "jˈɛ",
+    "y… <y>… y": "jˈɛ",
+    "y… y… <y>": "jˈɛ",
     "takes nine <bows>": "bˈaʊz",
     "<Bow> to a dog": "bˈaʊ",
     "open and <close>": "klˈoʊz",

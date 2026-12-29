@@ -248,6 +248,7 @@
 "“Because your tusk is wonderful!” said a little fish.": ["0c524cee3b231643aa149824efe47c98"],
 "“DIBS!”": ["39cb475740e9a65f59c51e5beac9d88e"],
 "“Dear Oswin, come and dance at the Moon-Fair!”": ["ec9691b68e62b544869a246a7877bbe6"],
+"“Do you still feel bad?” asks {name}.": ["f2cf8bbc599c761b6fe6ddf83ee8743f", 0.02, "{name}."],
 "“Everyone still talks about her.": ["aa3d02322d5b880a5c6c97bab43fddee"],
 "“Excuse me,” he says to the trees.": ["d31606eeeca9488609a46899d9e4ed6c"],
 "“Four minutes!” squeaks Jitterella.": ["86bddbec6f291e490062440d42a62a86"],

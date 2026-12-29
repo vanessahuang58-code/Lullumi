@@ -153,6 +153,7 @@
 "There it is, soft under the trees, like a secret being kept.": ["ab0c3143bc4002b286e08f916c719e57"],
 "There’s the nest, way up high!": ["b364f08b03c9bfd624dca4d9d3ef130b"],
 "They all have little socks on their feet!": ["6f1cfb9f5582024b09e988dd9e1875a3"],
+"They are looking at the cottage.": ["072e2bdf23e4b531f5d6b42079c7f1d9"],
 "They get ALL the honey-oat biscuits, warmed on a plate.": ["a10d59ffdd447cbb2c49c0ab6235345a"],
 "They take the dewdrop back.": ["0a1fbbd0a5246285e933d8315ac5d4cf"],
 "They went very, very slowly, leaving two shiny, silvery trails behind them in the grass, like ribbons.": ["e456c584e6d0ccd9774b63f779c297c6"],
@@ -262,5 +263,6 @@
 "“This is the WORST day ever!” says {name}, stamping so hard in a puddle that Koko gets splashed right up to his fluffy ears.": ["468bea7fe5dd9de0e501f0f1d7437547", 0.02, "{name}", 0.15, "a44f5009f89de885d76e22fd1c2012a3"],
 "“Tolly, what can YOU do?”": ["d986c763f16c501b323033bc02dea549"],
 "“We found a nest of dragon eggs!": ["052239dbd4dd92e5f6fd213db4c70c87"],
+"“You helped me look for it.": ["34dbdddee5ae692f861eb4213c1a11e5"],
 "": []
 }

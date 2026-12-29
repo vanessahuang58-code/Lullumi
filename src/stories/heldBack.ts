@@ -14,6 +14,7 @@ export const heldBack: ReadonlySet<string> = new Set([
   'collected-clouds', // 6
   'day-gravity-took-a-nap', // 5
   'dinosaur-who-ate-the-homework', // 4, 5
+  'dragon-who-only-blew-bubbles', // 3
   'dumpling-who-got-bored', // 12
   'elephant-who-sneezed-glitter', // 5, 6
   'forest-that-forgot-to-glow', // 7, 9
@@ -26,6 +27,7 @@ export const heldBack: ReadonlySet<string> = new Set([
   'how-animals-talk', // 10
   'jemima-jinglefeather-is-in-a-hurry', // 10, 14
   'kinara-candle-that-went-missing', // 12
+  'kind-old-lady-with-the-broom', // 4
   'kite-that-pulled-us-across-the-sea', // 6
   'lumi-can-do-it-all-by-myself', // 10
   'lunar-new-year-dragon', // 5
@@ -56,6 +58,7 @@ export const heldBack: ReadonlySet<string> = new Set([
   'twig-the-little-star-swan', // 3
   'vashti-rollaway-and-the-lazy-treasure', // 5, 9
   'very-rude-rutabaga', // 7
+  'villain-who-stole-the-giggles', // 5
   'we-are-not-babies', // 8, 15
   'whale-who-wanted-legs', // 6
   'where-did-blankie-go', // 8

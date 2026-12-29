@@ -130,6 +130,7 @@ import fireflyAfraidOfTheDark from './firefly-afraid-of-the-dark';
 import fireflyLanternWalk from './firefly-lantern-walk';
 import firstFootAtMidnight from './first-foot-at-midnight';
 import firstWordsFarmParade from './first-words-farm-parade';
+import fishWhoSaidYes from './fish-who-said-yes';
 import fiveLittleFrogsWentToBed from './five-little-frogs-went-to-bed';
 import floorIsLavaKingdom from './floor-is-lava-kingdom';
 import forestThatForgotToGlow from './forest-that-forgot-to-glow';
@@ -148,6 +149,7 @@ import giggleThatWouldntStop from './giggle-that-wouldnt-stop';
 import gingerbreadAstronaut from './gingerbread-astronaut';
 import giraffeWhoFeltTooTall from './giraffe-who-felt-too-tall';
 import giraffeWhoSawItComing from './giraffe-who-saw-it-coming';
+import girlWhoCameInWithTheTide from './girl-who-came-in-with-the-tide';
 import glassFlowerGarden from './glass-flower-garden';
 import glitterHairConcert from './glitter-hair-concert';
 import glowCrayonAtMidnight from './glow-crayon-at-midnight';
@@ -766,6 +768,8 @@ export const starterStories: readonly StarterStory[] = [
   twigTheLittleStarSwan,
   kaguyaTheMoonPrincess,
   weaverGirlAndTheMagpieBridge,
+  fishWhoSaidYes,
+  girlWhoCameInWithTheTide,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,

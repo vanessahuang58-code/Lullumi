@@ -245,6 +245,7 @@
 "{name} opens wide and tries, but nothing comes out!": ["{name}", 0.02, "3ab0fd10450c5346b0e370057f1e70d9"],
 "{name} says, “Shh, everybody.": ["{name}", 0.02, "093f0107b47ed3ca9770784e0ecfb18a"],
 "{name} swoops with a cozy mitten.": ["{name}", 0.02, "36f8068997f852d20f06fcf3f8ef29e5"],
+"{name} waves both arms in the air.": ["{name}", 0.02, "cc9162fc07307d8c38e7f64591660132"],
 "{name} will help everyone go to sleep.": ["{name}", 0.02, "b6a8359b4585786971e8ee4a2b2f60c8"],
 "{name}: “Leaves?”": ["{name}", 0.02, "e5f0de36779f9de0c80daec3225d0fc8"],
 "“About those pokes.”": ["018569de50596a46e6922b9d59233859"],

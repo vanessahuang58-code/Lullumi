@@ -225,6 +225,7 @@
 "{name} picks up the tissues, and holds them in a row.": ["{name}", 0.03, "9255f40734c1b1c75993cb769c20cd11"],
 "{name} puts the cherry back.": ["{name}", 0.02, "9196dc082eae444a9dc225dfea705feb"],
 "{name} puts the tooth in a tiny box and closes both eyes.": ["{name}", 0.03, "c8ba55bb9bea5ceaf3475206384619f5"],
+"{name} runs up all the castle stairs.": ["{name}", 0.02, "6816dbf633be0897e8aa07e73fb95652"],
 "{name} thinks and thinks.": ["{name}", 0.02, "9fe4f548a13531675138ad927cc253ac"],
 "“A lion,” says Rodney, measuring Mewford’s paw.": ["81ecde72ecc44a8fc8d7e780c83c5ec9"],
 "“And then you’ll be gone,” he says.": ["64866affbb926f2dadcb6a0d56da9295"],

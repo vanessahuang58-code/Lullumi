@@ -138,6 +138,7 @@
 "The Moon Train zooms off the main track and onto the loop-the-loop, with Super Gus still hanging on the back like a flag.": ["ab07b29f4c79e8c4e84d25127ed00559"],
 "The bus stops right by her.": ["b8850abe7fdc05ee140c7c303a766dbe"],
 "The cranes dance in their own corner.": ["dd3fc8567baa7ea2b51da2988ac3855e"],
+"The fish looks up at {name}.": ["ee7617d51a9f65f4718f8848cadbbc72", 0.02, "{name}."],
 "The garden gate went to jelly and wibbled at the postman.": ["a71481afeb4b8d9ea1bc193577298aec"],
 "The houses below look as tiny as breadcrumbs, and the clouds tickle their noses.": ["da20b85243551cd074903347d1b69a7e"],
 "The judge, a tall lady with tiny glasses on a beaded chain, looks at every single bread and writes in her notebook.": ["4fde952a7bfb4e73a98936ab452b2587"],

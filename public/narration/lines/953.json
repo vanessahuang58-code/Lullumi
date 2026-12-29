@@ -199,6 +199,7 @@
 "{name} blows one giant, wobbly bubble.": ["{name}", 0.05, "1f2c23692e429e6ecfcc3977d11fbd46"],
 "{name} gives Nova a gentle wave.": ["{name}", 0.02, "d3a1cb32ea7ce4007e9908c4a3be6544"],
 "{name} helps them dig a long tunnel.": ["{name}", 0.02, "6fb923799696bbdce24cf399fd2ff006"],
+"{name} isn’t sure that a bigger house would be less quiet.": ["{name}", 0.02, "0066fec69205d64c075c5fc9631f31c2"],
 "{name} opens the round window, just a crack.": ["{name}", 0.02, "4deba202cab9469e0081aeda1045cbfc"],
 "{name} pats the soil down gently.": ["{name}", 0.03, "8777b28b8a7f11aaa72c89857702bbbb"],
 "{name} sees droopy eyes and a belt buckled much too tight.": ["{name}", 0.02, "76df599225fcf64f87031c6dfafae7b5"],

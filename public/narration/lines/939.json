@@ -65,6 +65,7 @@
 "I say.": ["2ebb1f307318b5ff0c2af9527040cf9e"],
 "I won’t say it.": ["48934f3241c166d60315c6d9ca3a8c29"],
 "In goes Captain Teacup, into a dark maze of giant gears and springs.": ["b169e040e351fdd5b424125c18573fc8"],
+"In the dark bedroom, {name} finds Isla on the floor beside the open box, with the silver coat in her lap.": ["2880d0571636550584735a6edead048e", 0.15, "{name}", 0.02, "2d8e48a881e45931c3a5740eab198eef"],
 "In the tiniest pocket, behind the tiniest hammer, is a little pillow stitched “For Resting.": ["2d0f49c611f74705224c2515295ded3e"],
 "Is it a trick?": ["1a33f9536337396638a71314dee021b0"],
 "Is it done YET?” she sings, so big and bubbly that {name} covers both ears.": ["bba196962b0b3d3b413ee42285bdb49a", 0.02, "{name}", 0.02, "ea7004199d564cfd74f3ccbc76ca8a99"],
