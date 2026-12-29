@@ -193,7 +193,7 @@ export default {
   voice: 'tender-lyrical',
   touches: ['grumpy-heart', 'objects-with-feelings', 'feelings-strategy'],
   blurb:
-    'Every night, one more star is missing from the sky. {name} and Beauty follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
+    'Every night, one more star is missing from the sky. Beauty and {name} follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
   lesson:
     'Everyone is afraid of something. What helps isn’t having more things. It’s having someone who’s glad to see you.',
   artStyle:

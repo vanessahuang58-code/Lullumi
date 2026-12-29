@@ -2231,7 +2231,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'fairytales',
     blurb:
-      'Every night, one more star is missing from the sky. {name} and Beauty follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
+      'Every night, one more star is missing from the sky. Beauty and {name} follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
     pages: 26,
     load: () => import('./starter/beauty-the-beast-and-the-borrowed-stars'),
   },
