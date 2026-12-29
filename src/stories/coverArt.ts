@@ -26,6 +26,7 @@ import coverBartoloGrinwaterComesFromGrandCrocodiles from '@/assets/covers/barto
 import coverBartrumHushmaneMustNeverHearARooster from '@/assets/covers/bartrum-hushmane-must-never-hear-a-rooster.webp';
 import coverBeachDayThatKeptBlowingAway from '@/assets/covers/beach-day-that-kept-blowing-away.webp';
 import coverBearWhoWouldntShareTheSwing from '@/assets/covers/bear-who-wouldnt-share-the-swing.webp';
+import coverBeautyTheBeastAndTheBorrowedStars from '@/assets/covers/beauty-the-beast-and-the-borrowed-stars.webp';
 import coverBellamyRoarwellAndTheVeryLastDeckchair from '@/assets/covers/bellamy-roarwell-and-the-very-last-deckchair.webp';
 import coverBellowsBlusterbyCountsHisPuffs from '@/assets/covers/bellows-blusterby-counts-his-puffs.webp';
 import coverBeneditoStaysCoolAsAPuddle from '@/assets/covers/benedito-stays-cool-as-a-puddle.webp';
@@ -434,6 +435,7 @@ import coverRainbowReefRescueCrew from '@/assets/covers/rainbow-reef-rescue-crew
 import coverRainbowWhoLostHerColors from '@/assets/covers/rainbow-who-lost-her-colors.webp';
 import coverRainyDayPuddleParade from '@/assets/covers/rainy-day-puddle-parade.webp';
 import coverRainyDayRestaurant from '@/assets/covers/rainy-day-restaurant.webp';
+import coverRapunzelAndTheBlossomTower from '@/assets/covers/rapunzel-and-the-blossom-tower.webp';
 import coverRavellaVelvetstepRemembersWhoThrewWhat from '@/assets/covers/ravella-velvetstep-remembers-who-threw-what.webp';
 import coverRavelstonTalonbyWantsTheBiggerOne from '@/assets/covers/ravelston-talonby-wants-the-bigger-one.webp';
 import coverRecessOnTheMoon from '@/assets/covers/recess-on-the-moon.webp';
@@ -534,6 +536,7 @@ import coverTortoiseAndHare from '@/assets/covers/tortoise-and-hare.webp';
 import coverTummyButterflies from '@/assets/covers/tummy-butterflies.webp';
 import coverTurnMeUpsideDownSaidOzzieFlittermouse from '@/assets/covers/turn-me-upside-down-said-ozzie-flittermouse.webp';
 import coverTurtleWhoCarriedTheNight from '@/assets/covers/turtle-who-carried-the-night.webp';
+import coverTwelvePrincessesAndTheThirteenthSwan from '@/assets/covers/twelve-princesses-and-the-thirteenth-swan.webp';
 import coverTwoMoustachesAndAVerySweetLion from '@/assets/covers/two-moustaches-and-a-very-sweet-lion.webp';
 import coverUlyssesGlimmerdomeHasAMoonOnHisHead from '@/assets/covers/ulysses-glimmerdome-has-a-moon-on-his-head.webp';
 import coverUncleFitzroySaysThisTreeIsUseless from '@/assets/covers/uncle-fitzroy-says-this-tree-is-useless.webp';
@@ -610,6 +613,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'bartrum-hushmane-must-never-hear-a-rooster': coverBartrumHushmaneMustNeverHearARooster,
   'beach-day-that-kept-blowing-away': coverBeachDayThatKeptBlowingAway,
   'bear-who-wouldnt-share-the-swing': coverBearWhoWouldntShareTheSwing,
+  'beauty-the-beast-and-the-borrowed-stars': coverBeautyTheBeastAndTheBorrowedStars,
   'bellamy-roarwell-and-the-very-last-deckchair': coverBellamyRoarwellAndTheVeryLastDeckchair,
   'bellows-blusterby-counts-his-puffs': coverBellowsBlusterbyCountsHisPuffs,
   'benedito-stays-cool-as-a-puddle': coverBeneditoStaysCoolAsAPuddle,
@@ -1032,6 +1036,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'rainbow-who-lost-her-colors': coverRainbowWhoLostHerColors,
   'rainy-day-puddle-parade': coverRainyDayPuddleParade,
   'rainy-day-restaurant': coverRainyDayRestaurant,
+  'rapunzel-and-the-blossom-tower': coverRapunzelAndTheBlossomTower,
   'ravella-velvetstep-remembers-who-threw-what': coverRavellaVelvetstepRemembersWhoThrewWhat,
   'ravelston-talonby-wants-the-bigger-one': coverRavelstonTalonbyWantsTheBiggerOne,
   'recess-on-the-moon': coverRecessOnTheMoon,
@@ -1135,6 +1140,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'tummy-butterflies': coverTummyButterflies,
   'turn-me-upside-down-said-ozzie-flittermouse': coverTurnMeUpsideDownSaidOzzieFlittermouse,
   'turtle-who-carried-the-night': coverTurtleWhoCarriedTheNight,
+  'twelve-princesses-and-the-thirteenth-swan': coverTwelvePrincessesAndTheThirteenthSwan,
   'two-moustaches-and-a-very-sweet-lion': coverTwoMoustachesAndAVerySweetLion,
   'ulysses-glimmerdome-has-a-moon-on-his-head': coverUlyssesGlimmerdomeHasAMoonOnHisHead,
   'uncle-fitzroy-says-this-tree-is-useless': coverUncleFitzroySaysThisTreeIsUseless,

@@ -2206,6 +2206,36 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/hansel-gretel-and-the-forgetting-house'),
   },
   {
+    id: 'rapunzel-and-the-blossom-tower',
+    title: 'Rapunzel and the Blossom Tower',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'In a gray wood where nothing grows, Rapunzel is locked in a tower, and magic flowers open in her braid to show what she feels. She and {name} grow a secret staircase out of songs. Then the witch finds it, and the biggest storm in the world begins.',
+    pages: 26,
+    load: () => import('./starter/rapunzel-and-the-blossom-tower'),
+  },
+  {
+    id: 'twelve-princesses-and-the-thirteenth-swan',
+    title: 'The Twelve Princesses and the Thirteenth Swan',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every morning, twelve pairs of dancing shoes are full of holes, and {name} has three nights to find out why. Down a secret stair, on a lake under the ground, twelve swans turn into dancers. But the thirteenth swan won’t dance, and the lake is starting to freeze.',
+    pages: 26,
+    load: () => import('./starter/twelve-princesses-and-the-thirteenth-swan'),
+  },
+  {
+    id: 'beauty-the-beast-and-the-borrowed-stars',
+    title: 'Beauty, the Beast and the Borrowed Stars',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every night, one more star is missing from the sky. {name} and Beauty follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
+    pages: 26,
+    load: () => import('./starter/beauty-the-beast-and-the-borrowed-stars'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

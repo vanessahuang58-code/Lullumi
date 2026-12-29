@@ -38,4 +38,27 @@ export default {
     subjects: [S('house', 350, 440, 0.95), kid(115, 610, 0.58, { mouth: 'open' })],
     props: ['fireflies'],
   },
+  'rapunzel-and-the-blossom-tower': {
+    sky: 'dawn',
+    ground: 'garden',
+    subjects: [S('tower', 380, 430, 1), kid(130, 610, 0.62, { pose: 'point', mouth: 'smile' })],
+    props: ['petals'],
+  },
+  'twelve-princesses-and-the-thirteenth-swan': {
+    sky: 'night',
+    ground: 'garden',
+    moon: [450, 140, 55, true],
+    subjects: [
+      S('swan', 360, 470, 0.95),
+      S('swan', 480, 660, 0.4),
+      kid(130, 610, 0.62, { pose: 'up', mouth: 'smile' }),
+    ],
+    props: ['petals'],
+  },
+  'beauty-the-beast-and-the-borrowed-stars': {
+    sky: 'night',
+    ground: 'hills',
+    subjects: [S('castle', 380, 430, 0.9), kid(130, 610, 0.62, { pose: 'point', mouth: 'smile' })],
+    props: ['stars'],
+  },
 };
