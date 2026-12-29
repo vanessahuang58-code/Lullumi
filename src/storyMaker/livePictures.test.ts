@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import { AvatarLook } from '@/avatar/look';
 import { promiseVersion } from '@/family/promise';
-import { save } from '@/storage/device';
+import { forget, save } from '@/storage/device';
 
 import { picturesName, starName } from './endpoints';
 import {
@@ -137,6 +137,13 @@ describe('who stars in the pictures', () => {
   it('paints for a family without an account only what was made beside the note', async () => {
     expect(await mayPaint({ toldOfPainting: true })).toBe(true);
     expect(await mayPaint({})).toBe(false);
+  });
+
+  it('is a made-up child again once the OK is taken back, also in a book already begun', async () => {
+    agree(promiseVersion);
+    save(starName('made-1'), await star('made-1'));
+    forget('family');
+    expect(await star('made-1')).toBe(madeUp('made-1'));
   });
 
   it('stays the same child in a book that has painted pages', async () => {
