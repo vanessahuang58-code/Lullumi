@@ -161,5 +161,9 @@ describe('Reader', () => {
     await openAs('Arya');
     readUntil(() => screen.queryByRole('button', { name: /Read again/ }));
     expect(saveButton()).toBeNull();
+
+    cleanup();
+    renderReader('earth-day-garden', 'bedtime');
+    expect(await screen.findByRole('button', { name: /Keep reading/ })).toBeTruthy();
   });
 });

@@ -24,7 +24,7 @@ export function Reader() {
   if (!hydrated) return <Waiting text={opening} />;
   if (typeof params.book !== 'string') return <NoBook />;
   return (
-    <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
+    <ErrorBoundary key={`${params.book} ${params.mood}`} fallbackComponent={CouldNotOpen}>
       <Suspense fallback={<Waiting text={opening} />}>
         <OpenBook id={params.book} mood={params.mood} />
       </Suspense>
