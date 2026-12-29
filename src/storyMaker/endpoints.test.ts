@@ -43,6 +43,17 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
+  it('keeps the family’s picture with the story, and never hands it to the story maker', async () => {
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    const { made } = await makeStory({ ...input, photo: 'data:image/jpeg;base64,AAAA' });
+    await expect(getMadeStory({ id: made.id })).resolves.toMatchObject({
+      photo: 'data:image/jpeg;base64,AAAA',
+    });
+    expect(make.mock.calls[0]![0]).toMatchObject({ pictured: true });
+    expect(JSON.stringify(make.mock.calls)).not.toContain('AAAA');
+    make.mockRestore();
+  });
+
   it('never makes a story from a worrying idea, even if a screen lets one through', async () => {
     const make = jest.spyOn(storyMaker, 'make');
     make.mockResolvedValue(madeWith('The kite', 1));

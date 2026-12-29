@@ -11,11 +11,16 @@ import { paintedPages } from './paintedPages';
 /** A picture to show: a drawing in the app's own files (a number), or a painted page's address. */
 export type Picture = number | string;
 
+/** A character in front of a picture: our cut-out drawing, or the address of a family's own photo. */
+export type Visitor = number | string;
+
 /** A starter story with a picture for every page, ready to read in the app. */
 export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly Picture[];
+  /** Characters who stand in every picture (see `MovingPicture`). */
+  readonly visitors?: readonly Visitor[];
 }
 
 /** A round clock face painted in a (square) picture, as fractions of its side. */

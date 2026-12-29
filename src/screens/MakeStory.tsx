@@ -9,7 +9,9 @@ import {
   Spinner,
   Stack,
   Text,
+  Tooltip,
 } from '@reactive/silk-native';
+import { Image } from 'expo-image';
 import {
   Link,
   Stack as Screen,
@@ -27,7 +29,8 @@ import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { useKindWords } from '@/safety/useKindWords';
 import { getDailyLimit, storiesLeft, useToday } from '@/storyMaker/dailyLimit';
 import { getMadeStory, getStoryMakerReady, makeStory } from '@/storyMaker/endpoints';
-import { pictureOf } from '@/storyMaker/pictures';
+import { pickFriendPhoto } from '@/storyMaker/friendPhoto';
+import { pictureOf, visitorsIn } from '@/storyMaker/pictures';
 import { storyKindInfo, storyKinds, type StoryKind } from '@/storyMaker/types';
 import { brand } from '@/theme/palette';
 import { Notice } from '@/ui/Notice';
@@ -72,6 +75,7 @@ function MadeReader({ id }: { readonly id: string }) {
     // the story's kind of place, which drifts and twinkles like the shelf's
     // unpainted books.
     pictures: made.story.scenes.map(() => picture),
+    visitors: visitorsIn(made),
   };
   return (
     <>
@@ -135,6 +139,7 @@ function IdeaForm() {
   const left = storiesLeft(useSuspense(getDailyLimit), useToday());
   const [idea, setIdea] = useState('');
   const [kind, setKind] = useState<StoryKind | undefined>(undefined);
+  const [photo, setPhoto] = useState<string | undefined>(undefined);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
   // Load the word list while the child types, not after they tap Make.
   useEffect(getStoryMakerReady, []);
@@ -157,7 +162,7 @@ function IdeaForm() {
   /** Checks the idea and makes a story from it, unless it worried Lumi. */
   function make() {
     const checked = kindWords.finish();
-    if (!checked.worried) void makeFrom(checked.text, kind);
+    if (!checked.worried) void makeFrom(checked.text, kind, photo);
   }
 
   /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
@@ -166,12 +171,17 @@ function IdeaForm() {
     void makeFrom('', 'bedtime');
   }
 
-  async function makeFrom(storyIdea: string, storyKind: StoryKind | undefined) {
+  async function makeFrom(
+    storyIdea: string,
+    storyKind: StoryKind | undefined,
+    storyPhoto?: string,
+  ) {
     setStatus('making');
     try {
       const { made } = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
+        ...(storyPhoto && { photo: storyPhoto }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
@@ -234,6 +244,7 @@ function IdeaForm() {
             multiline
           />
           {kindWords.tuckedAway ? <TuckedAway /> : null}
+          <FriendPhoto photo={photo} onChange={setPhoto} disabled={making} />
         </Stack>
 
         <Stack gap="2">
@@ -297,10 +308,84 @@ function IdeaForm() {
   );
 }
 
+const aboutPhoto =
+  'Is there a friend Lumi may not know? Add a drawing, a toy or a character, and it joins the story. The picture stays on this device.';
+
+/** Adds the family's own picture of the friend to the story, shows it, and takes it off again. */
+function FriendPhoto({
+  photo,
+  onChange,
+  disabled,
+}: {
+  readonly photo: string | undefined;
+  readonly onChange: (photo: string | undefined) => void;
+  readonly disabled: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  async function pick() {
+    setFailed(false);
+    try {
+      const picked = await pickFriendPhoto();
+      // Choosing nothing keeps the picture already there.
+      if (picked) onChange(picked);
+    } catch (error) {
+      console.warn('Could not read the picture', error);
+      setFailed(true);
+    }
+  }
+
+  return (
+    <Stack gap="2">
+      <Inline gap="3" align="center" wrap="wrap">
+        {photo ? (
+          <Image
+            source={photo}
+            style={styles.photo}
+            accessibilityLabel="Your picture of a friend for the story"
+          />
+        ) : null}
+        <Button
+          tone="accent"
+          variant="soft"
+          disabled={disabled}
+          onPress={() => void pick()}
+          testID="add-photo"
+        >
+          {photo ? '📷 Change picture' : '📷 Add a picture'}
+        </Button>
+        {photo ? (
+          <Button
+            tone="neutral"
+            variant="ghost"
+            disabled={disabled}
+            accessibilityLabel="Take the picture off"
+            onPress={() => onChange(undefined)}
+          >
+            ✕
+          </Button>
+        ) : null}
+        <Tooltip.Root>
+          <Tooltip.Trigger accessibilityLabel="About pictures" accessibilityHint={aboutPhoto}>
+            <Text role="body">ⓘ</Text>
+          </Tooltip.Trigger>
+          <Tooltip.Content>{aboutPhoto}</Tooltip.Content>
+        </Tooltip.Root>
+      </Inline>
+      {failed ? (
+        <Text role="bodySm" tone="secondary" testID="photo-failed">
+          🦊 Lumi couldn’t open that picture. Try another one.
+        </Text>
+      ) : null}
+    </Stack>
+  );
+}
+
 const styles = StyleSheet.create({
   kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   kind: { flexGrow: 1, flexBasis: 260 },
   selected: { borderWidth: 2, borderColor: brand.violet },
   icon: { fontSize: 32, lineHeight: 40 },
+  photo: { width: 64, height: 64, borderRadius: 32, borderWidth: 2, borderColor: brand.violet },
   shrink: { flexShrink: 1 },
 });

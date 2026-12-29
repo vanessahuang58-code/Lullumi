@@ -10,6 +10,9 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
 
+const mockPick = jest.fn<() => Promise<string | undefined>>();
+jest.mock('@/storyMaker/friendPhoto', () => ({ pickFriendPhoto: () => mockPick() }));
+
 const mockPush = jest.fn();
 
 jest.mock('expo-router', () => ({
@@ -131,5 +134,36 @@ describe('MakeStory daily limit', () => {
     );
     expect(await screen.findByTestId('all-made')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Make my story/ })).toBeNull();
+  });
+});
+
+describe('MakeStory pictures', () => {
+  const picture = 'data:image/jpeg;base64,AAAA';
+  const add = async () => {
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('add-photo'));
+    });
+  };
+
+  it('shows the picture, keeps it when choosing nothing, and takes it off', async () => {
+    save('story-limit', { perDay: null, day: '', made: 0 });
+    await renderForm();
+    mockPick.mockResolvedValueOnce(picture);
+    await add();
+    expect(screen.getByAltText(/Your picture of a friend/)).toBeTruthy();
+    mockPick.mockResolvedValueOnce(undefined);
+    await add();
+    expect(screen.getByAltText(/Your picture of a friend/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Take the picture off' }));
+    expect(screen.queryByAltText(/Your picture of a friend/)).toBeNull();
+  });
+
+  it('says so when a picture can’t be opened', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    await renderForm();
+    mockPick.mockRejectedValueOnce(new Error('broken'));
+    await add();
+    expect(screen.getByTestId('photo-failed')).toBeTruthy();
+    warn.mockRestore();
   });
 });

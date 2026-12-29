@@ -6,6 +6,7 @@ import { decks, type DeckName, type Ingredient, type Setting } from './ingredien
 import givenNamesData from './givenNamesData';
 import { places } from './places';
 import { friendNames } from './recipes/shared';
+import { asksForTrend, findSillyFriends, withoutAccents, type SillyFriendId } from './sillyFriends';
 import { capitalize } from './template';
 import type { StoryKind } from './types';
 
@@ -24,6 +25,10 @@ export interface IdeaFriend {
 /** What the mixer understood from a child's idea. */
 export interface Idea {
   readonly friend?: IdeaFriend;
+  /** Characters from an internet trend the idea named; each comes along before any other friend. */
+  readonly trending: readonly SillyFriendId[];
+  /** Whether it asked for trend characters without saying which: "brain rot creatures". */
+  readonly anyTrending: boolean;
   readonly foods: readonly string[];
   readonly things: readonly string[];
   readonly toys: readonly string[];
@@ -309,7 +314,13 @@ export function isFriendlyName(given: string): boolean {
 export function readIdea(text: string, dictionary: Dictionary): Idea {
   const { text: clean, removed } = removeBlocked(text);
   const original = clean.replace(/[’]/g, "'");
-  const tokens = original.match(/[A-Za-z]+(?:'[a-z]+)?/g) ?? [];
+  const typed = withoutAccents(original).match(/[A-Za-z]+(?:'[a-z]+)?/g) ?? [];
+  // Trend characters come out first: "Rhino Toasterino" is not a rhino, or a friend named Rhino.
+  const trending = findSillyFriends(typed);
+  const trendWords = asksForTrend(typed);
+  const taken = new Set(trendWords);
+  for (const { start, end } of trending) for (let i = start; i <= end; i++) taken.add(i);
+  const tokens = typed.filter((_, i) => !taken.has(i));
   const lower = tokens.map((t) => t.toLowerCase());
 
   const heard: string[] = [];
@@ -405,6 +416,8 @@ export function readIdea(text: string, dictionary: Dictionary): Idea {
 
   return {
     ...(friend && { friend }),
+    trending: trending.map((match) => match.id),
+    anyTrending: trendWords.length > 0,
     foods: ofDeck('foods'),
     things: ofDeck('objects'),
     toys: ofDeck('play'),
