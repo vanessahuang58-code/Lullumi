@@ -6,6 +6,7 @@
 export const heldBack: ReadonlySet<string> = new Set([
   'bean-in-the-kings-cake', // 2
   'beauty-and-the-moon-beast', // 4
+  'big-robot-race', // 6
   'birthday-balloon-that-grew', // 1, 3
   'birthday-cake-that-ran-away', // 7
   'blanket-that-made-it-night', // 15
@@ -30,6 +31,7 @@ export const heldBack: ReadonlySet<string> = new Set([
   'kind-old-lady-with-the-broom', // 4
   'kite-that-pulled-us-across-the-sea', // 6
   'lumi-can-do-it-all-by-myself', // 10
+  'luna-is-not-scared-of-thunder', // 6
   'lunar-new-year-dragon', // 5
   'mochis-quiet-minute', // 3, 14
   'music-box-dancer', // 4
@@ -37,8 +39,10 @@ export const heldBack: ReadonlySet<string> = new Set([
   'night-the-stars-fell-down', // 7
   'ninja-who-was-too-loud', // 7
   'pants-that-wouldnt-stop-dancing', // 8
+  'passport-with-no-stamps', // 9
   'penguin-who-wanted-to-be-a-flamingo', // 6
   'pinata-that-wouldnt-open', // 4, 7, 12
+  'please-do-not-hug-nova', // 7
   'pom-pom-big-bubble-bath', // 11
   'puddle-kid-wont-copy', // 1 to 11
   'rakhi-that-rolled-away', // 12
@@ -63,6 +67,7 @@ export const heldBack: ReadonlySet<string> = new Set([
   'whale-who-wanted-legs', // 6
   'where-did-blankie-go', // 8
   'where-does-the-garbage-go', // 2
+  'why-do-we-sleep', // 10
   'why-why-wren', // 6
   'wise-good-luck-dumpling', // 3
   'yam-too-big-to-carry', // 4
