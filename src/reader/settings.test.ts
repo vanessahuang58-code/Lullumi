@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, bookLookOf, nameSoundOf, pageRestMs, ReaderSettings } from './settings';
+import {
+  Bookmark,
+  bookLengthOf,
+  bookLookOf,
+  nameSoundOf,
+  pageRestMs,
+  ReaderSettings,
+} from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -151,5 +158,13 @@ describe('pageRestMs', () => {
   it('keeps a saved choice it knows and drops one it does not', () => {
     expect(ReaderSettings.process({ pageRest: 'short' }).pageRest).toBe('short');
     expect(ReaderSettings.process({ pageRest: 'long' as never }).pageRest).toBeUndefined();
+  });
+});
+
+describe('bookLengthOf', () => {
+  it('is short for the youngest until the family picks', () => {
+    expect(bookLengthOf({ bookLength: null, grade: 'K' })).toBe('short');
+    expect(bookLengthOf({ bookLength: null, grade: '1' })).toBe('medium');
+    expect(bookLengthOf({ bookLength: 'long', grade: 'pre' })).toBe('long');
   });
 });
