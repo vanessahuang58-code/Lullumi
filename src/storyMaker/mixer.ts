@@ -290,6 +290,9 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     kind,
     heard: idea.heard.filter(isUsed),
     ...(place.habitat && { place: place.habitat }),
+    friends: [cast.friend, cast.pal].flatMap(({ look, later, kind }) =>
+      look ? [{ name: later, kind, look }] : [],
+    ),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
 }
@@ -1107,13 +1110,14 @@ function castFriend(
   if (idea.friend?.name) picker.note(`name:${name}`);
   const { look, features = [], about: does } = idea.details ?? {};
   const has = features.length ? `with ${inWords(features)}` : '';
-  const first = [
-    withArticle(look ? `${look} ${withoutLook(kind)}` : kind),
-    `named ${name}`,
-    has,
-    idea.friend?.about ?? does,
-  ];
-  return { first: first.filter(Boolean).join(' '), later: name, kind };
+  const what = withArticle(look ? `${look} ${withoutLook(kind)}` : kind);
+  const first = [what, `named ${name}`, has, idea.friend?.about ?? does];
+  return {
+    first: first.filter(Boolean).join(' '),
+    later: name,
+    kind,
+    look: [what, has].filter(Boolean).join(' '),
+  };
 }
 
 /** The second friend a family added, by the name they gave or a fresh one. */
@@ -1129,10 +1133,9 @@ function castExtraFriend(
       friendNames.filter((n) => n[0] !== taken[0]),
       (n) => `name:${n}`,
     );
-  const first = [withArticle([look, kind].filter(Boolean).join(' ')), `named ${name}`, about]
-    .filter(Boolean)
-    .join(' ');
-  return { first, later: name, kind: kind! };
+  const what = withArticle([look, kind].filter(Boolean).join(' '));
+  const first = [what, `named ${name}`, about].filter(Boolean).join(' ');
+  return { first, later: name, kind: kind!, look: what };
 }
 
 /** Up to three extra sentences per page for older readers, none used twice in a story. */

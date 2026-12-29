@@ -19,6 +19,7 @@ import {
   writeInNotebook,
   type MadeStory as MadeStoryValues,
   type Notebook,
+  type StoryFriend,
   type StoryKind,
   type StoryMaker,
   type StoryRequest,
@@ -54,6 +55,8 @@ export class MadeStory extends Entity {
   readonly heard: readonly string[] = [];
   /** The kind of place it happens, for its pictures. */
   readonly place?: Habitat;
+  /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
+  readonly friends: readonly StoryFriend[] = [];
 
   static override key = 'MadeStory';
 }
@@ -73,7 +76,8 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place'> &
+  Partial<Pick<MadeStory, 'friends'>>;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -145,6 +149,7 @@ export const makeStory = new Endpoint(
       kind: made.kind,
       heard: made.heard,
       place: made.place,
+      friends: made.friends,
     };
     const gone = keepStory(values.id).map((old) => ({ id: old }));
     save(storyName(values.id), values);

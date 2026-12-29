@@ -103,6 +103,7 @@ describe('Home story starter', () => {
       story: { title: 'The kite' } as MadeStory['story'],
       kind: 'silly',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'kite' },
     });
   });

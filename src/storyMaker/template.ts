@@ -24,6 +24,8 @@ export interface Mention {
   readonly later: string;
   /** The word for what it is, without "a" or "the": "narwhal", "golden key". */
   readonly kind: string;
+  /** What a picture of a new friend shows: "a shy bear with big wings". */
+  readonly look?: string;
   /**
    * True when it is one item that reads as many ("mittens", "building
    * blocks"), so it takes "were" and "are". Set only for our own list words:

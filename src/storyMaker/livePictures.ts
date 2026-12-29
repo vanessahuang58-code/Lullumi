@@ -5,13 +5,14 @@ import type { Picture } from '@/reader/books';
 import { loadSaved, save } from '@/storage/device';
 
 import type { MadeStory } from './endpoints';
-import { mascotKinds } from './types';
+import { paintedChild } from './paintedChild';
+import type { Companion, StoryFriend } from './types';
 
 /**
  * Real pictures for a story the family made, painted by our free picture maker
  * (cloudflare/painter.js). Every page starts with today's place picture and
- * swaps to its painting once it is ready; anything that goes wrong keeps today's
- * picture. Painted pictures are remembered on the device, so they come once.
+ * swaps to its painting once it is ready; a page that can't be painted borrows
+ * another page's painting. Painted pictures are remembered on the device, so they come once.
  */
 
 /** Where the picture maker answers: the same site on the web, the live site in the app. */
@@ -23,8 +24,16 @@ function painterAddress(): string | undefined {
     : undefined;
 }
 
-/** Words that start with a capital letter, in any alphabet. */
-const capitalised = /[\p{Lu}][\p{L}\p{M}'’]*/gu;
+/** What the painter draws for each mascot, the same on every page. It doesn't know our friends. */
+const mascotLooks: Readonly<Record<Companion, string>> = {
+  Lumi: 'a little orange fox with a white tail tip',
+  Luna: 'a little gray wolf pup with a gold star on the forehead',
+  Dream: 'a little white bunny',
+  Nova: 'a little purple cat',
+};
+
+/** Words that start with a capital letter, in any alphabet, without a "’s". */
+const capitalised = /[\p{Lu}][\p{L}\p{M}]*/gu;
 const startsSentence = (text: string, at: number) =>
   at === 0 || /[.!?]\s*["“]?$/.test(text.slice(0, at));
 
@@ -44,24 +53,71 @@ export function typedNames(scenes: readonly string[], heard: readonly string[]):
   return names;
 }
 
+/** The longest scene the picture maker takes (maxScene in cloudflare/painter.js). */
+const longestScene = 700;
+
+/** The whole sentences of a text that fit in `room` letters. */
+function sentencesWithin(text: string, room: number): string {
+  if (text.length <= room) return text;
+  const ends = [...text.matchAll(/[.!?]["”]?(?=\s)/g)].map((end) => end.index + end[0].length);
+  return text.slice(0, ends.filter((end) => end <= room).at(-1) ?? room);
+}
+
+/** What the painter needs to know about a story to paint any page of it. */
+export interface Painting {
+  /** Who plays the child: see `paintedChild`. */
+  readonly child: string;
+  readonly friends: readonly StoryFriend[];
+  /** Other names the family typed (see `typedNames`). */
+  readonly names: ReadonlySet<string>;
+}
+
 /**
- * A page's scene with nothing about the child in it: their name becomes "a child",
- * and the names the family typed (see typedNames) become "their friend".
+ * A page's scene for the painter, who sees one page at a time: it says how the story's child and
+ * friends look, the same way on every page. No name goes along: the child is "the child", a friend
+ * is what they are ("the bear"), and any other name the family typed is "their friend".
  */
-export function sceneForPainter(scene: string, names: ReadonlySet<string>): string {
-  const named = scene
-    .replace(/\{name\}/g, (_, at: number, text: string) =>
-      startsSentence(text, at) ? 'A child' : 'a child',
-    )
+export function sceneForPainter(scene: string, { child, friends, names }: Painting): string {
+  const roles = new Map([
+    ...[...names].map((name) => [name, 'their friend'] as const),
+    ...friends.map(({ name, kind }) => [name.toLowerCase(), `the ${kind}`] as const),
+  ]);
+  const said = (role: string, at: number, text: string) =>
+    startsSentence(text, at) ? role.charAt(0).toUpperCase() + role.slice(1) : role;
+  const named = friends
+    // "a shy bear named Dottie" is "a shy bear".
+    .reduce((text, { name }) => text.replaceAll(` named ${name}`, ''), scene)
+    .replace(/\{name\}/g, (_, at: number, text: string) => said('the child', at, text))
     .replace(capitalised, (word, at: number, text: string) => {
-      if (!names.has(word.toLowerCase())) return word;
-      return startsSentence(text, at) ? 'Their friend' : 'their friend';
+      const role = roles.get(word.toLowerCase());
+      return role ? said(role, at, text) : word;
     });
-  // The painter doesn't know our friends: say what each one is.
-  const kinds = Object.entries(mascotKinds)
-    .filter(([friend]) => new RegExp(`\\b${friend}\\b`).test(named))
-    .map(([friend, kind]) => `${friend} is a little ${kind}.`);
-  return [named, ...kinds].join(' ');
+  const looks = [
+    `The only child in the picture is ${child}.`,
+    // Only what the page's own words leave out: "the bear" is a shy bear with big wings.
+    ...friends
+      .filter(({ kind, look }) => named.includes(kind) && !look.endsWith(` ${kind}`))
+      .map(({ kind, look }) => `The ${kind} is ${look}.`),
+    ...Object.entries(mascotLooks)
+      .filter(([mascot]) => new RegExp(`\\b${mascot}\\b`).test(named))
+      .map(([mascot, look]) => `${mascot} is ${look}.`),
+  ].join(' ');
+  return `${sentencesWithin(named, longestScene - looks.length - 1)} ${looks}`;
+}
+
+/**
+ * The picture for each page. A page that isn't painted shows the story's nearest painted page, the
+ * one before it first, so the child never turns into the stand-in's; with none painted, all show
+ * the stand-in.
+ */
+export function picturesFor(
+  painted: readonly (string | null)[],
+  standIn: Picture,
+): readonly Picture[] {
+  const first = painted.find((url) => url !== null) ?? standIn;
+  return painted.map(
+    (_, page) => painted.slice(0, page + 1).findLast((url) => url !== null) ?? first,
+  );
 }
 
 export type PaintAnswer =
@@ -98,7 +154,7 @@ const savedName = (id: string) => `made-pictures:${id}`;
  * day once the picture maker's daily pictures are used up.
  */
 export function useLivePictures(
-  made: Pick<MadeStory, 'id' | 'story' | 'heard'>,
+  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends'>,
   fallback: Picture,
 ): readonly Picture[] {
   const pages = made.story.scenes.length;
@@ -111,12 +167,17 @@ export function useLivePictures(
     const address = painterAddress();
     if (!address) return;
     let stopped = false;
-    const names = typedNames(made.story.scenes, made.heard);
+    const painting: Painting = {
+      child: paintedChild({ id: made.id, mood: made.story.mood }),
+      // Stories saved before friends were kept have none.
+      friends: made.friends ?? [],
+      names: typedNames(made.story.scenes, made.heard),
+    };
     void (async () => {
       const found = [...painted];
       for (let page = 0; page < pages && !stopped; page++) {
         if (found[page]) continue;
-        const scene = sceneForPainter(made.story.scenes[page]!, names);
+        const scene = sceneForPainter(made.story.scenes[page]!, painting);
         const answer = await paintPage(address, scene, made.story.artStyle);
         if (stopped) return;
         if ('url' in answer) {
@@ -136,5 +197,5 @@ export function useLivePictures(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [made.id]);
 
-  return useMemo(() => painted.map((url) => url ?? fallback), [painted, fallback]);
+  return useMemo(() => picturesFor(painted, fallback), [painted, fallback]);
 }
