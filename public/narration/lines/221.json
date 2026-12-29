@@ -154,6 +154,7 @@
 "The dinner isn’t over until they find it and eat it.": ["e0f0e707ed09236badd3f55f47ebbbbe"],
 "The finished braid is as long as a train, full of flowers from top to bottom!": ["3abcb14704ee8950ae93e38f7ec47d4a"],
 "The firefighters have ladders.": ["c0a21bd645445c8ee1b56d3166ef5197"],
+"The fish turns his gray face up to {name}.": ["e1fed919633d17aae76f824da265c040", 0.02, "{name}."],
 "The hares skid, bump, and topple into one big furry heap.": ["6dd9653cf4b25c948c81cfe8a17ccd58"],
 "The harp sings a sleepy song.": ["c98d266c2b136d907f3579a4e3ca25a9"],
 "The houses below look as tiny as crumbs.": ["1fe1c31c773121f561982b0b5029a8d3"],

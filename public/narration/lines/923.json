@@ -263,6 +263,7 @@
 "“Just make it slow.": ["27803d72cef5c07a24b8a1ef26519c66"],
 "“Just one more puff!”": ["1f0450e0fc38e8468e45bdb38c7bb0ea"],
 "“Let’s stop squashing them.": ["f4ac3f9469f043970a7903b173152928"],
+"“Marta, please stop!": ["c007392609fc1e50b911dbe0d491c55b"],
 "“Maybe,” says Nova, admiring her silver claws.": ["1a7b9a4eb85eb0e54ea05c6c3fced8ee"],
 "“My daughter Marigold can spin straw into gold!”": ["c53a54ddc607066a0a82e0c5b279ccad"],
 "“No pro… no…”": ["abbf7934bd83cca8892450f54cb6832c"],
@@ -281,6 +282,7 @@
 "“Why did you chase her?” asks {name}.": ["c002fb7fc34f1caae059d254aaddf1d4", 0.02, "{name}."],
 "“Why don’t we tell her?”": ["1243dda8cbb574aeb0c6f3820fe63d72"],
 "“Wombats read upside down.”": ["cfccc46e9c311495ebe4dcee4bf5ac66"],
+"“You knew?” she says.": ["813beafe7185488d253abb134d7026b7"],
 "“You stopped your race for me?": ["3e880f441fb151521ce4f2ea4836b655"],
 "": []
 }

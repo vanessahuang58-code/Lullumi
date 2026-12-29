@@ -126,6 +126,7 @@
 "Sticky pole.": ["5206a442d4efb23b20a2ad17b14efdd2"],
 "Still there!": ["11abd1e895e331963dcd980aaf1c1066"],
 "Striped socks fly off like kites.": ["3560930bee0b577e86c0a9167915647c"],
+"That night a girl with sea-dark eyes knocks at the door, looking for something she has lost.": ["b17815b5d90ea0c9850819f41524d715"],
 "The Inspector walks sideways, so she reaches the ice cream hut first.": ["33818e70fdfe75e03cd77db349ab1932"],
 "The curly umbrella handle hooks the curly knob, and with one tug, it opens.": ["f9045ac055b0db8fe679bb4ed841d90e"],
 "The houses are old hats.": ["5db9623022d8ffb57af0699c7c01986d"],
@@ -259,6 +260,7 @@
 "“Would you like a bath?”": ["5870846aab17cadfaf7b93fd41f5fda7"],
 "“Yes,” says {name}.": ["fac16547d6b739f35980157102ff00e8", 0.02, "{name}."],
 "“You cried.”": ["d8353794f43f888a101ee9291403c680"],
+"“You were kind to me,” he says.": ["1b38dd6ef50c5b811779dbfa85b7402b"],
 "“You’ll come out thin when the buns go down.”": ["4ddea138b224848a39810253d4feae47"],
 "": []
 }

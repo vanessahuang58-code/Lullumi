@@ -221,6 +221,7 @@
 "uncom[for]table": ["d8cdd7b2f2f1fc628732f70efbefafb2"],
 "usually": ["962c6aaaf1407c2e562a2b4082a9a4bb"],
 "yai": ["1008cfc8bda7182ffa93e1b740260844"],
+"{name} and Nova the cat have come to help.": ["{name}", 0.06, "65bf4cfe1fddeed1dda159bb9675b6c6"],
 "{name} and Queen Grandma pull it round the block, and Mr. Quill pushes.": ["{name}", 0.02, "3f93b103b5e109d37ca8fb954e407cd2"],
 "{name} crawls over and sits beside Ignatius.": ["{name}", 0.02, "bd483545c0d75c36ca24b1986ce48d74"],
 "{name} has been listening carefully.": ["{name}", 0.02, "5da8cc2e730c237afa3a5dedea05123f"],
@@ -257,10 +258,12 @@
 "“Slide one.": ["e18199a42beef345acab445f91fe447d"],
 "“Somebody... must...": ["32e737c1c38a61e163e05b345c2d8f45"],
 "“The view is lovely!”": ["ae3dfefeea991408b091cbad7036f9f8"],
+"“Then it wasn’t a castle you wanted,” says {name}.": ["c37c9e31f9a676180466a4ffd0d3f38b", 0.02, "{name}."],
 "“WE are!” sing the three hens in their leg-warmers.": ["0981dd18097ba6c9326500ad3737dd6f"],
 "“What shall we stitch?”": ["90169d6b243f8bce7e6cd5fe907a64b4"],
 "“Why is the rug wet?” she asks.": ["16fbf6033fceaa1398d77c8961ce6d81"],
 "“Will I be tiny forever?”": ["bd1a705869e571ecdf0c83d395319b9b"],
 "“Will he?”": ["39d6704e87b7521be406c9320c245562"],
+"“You poor wee thing,” says Gran.": ["cb41fa8336e6c199bbfe2f308e14fe41"],
 "": []
 }

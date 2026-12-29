@@ -226,6 +226,7 @@
 "{name} plays a song.": ["{name}", 0.02, "80881d18adc95d8f1ffd6f854d8910fd"],
 "{name} reads a silly rhyme from the pocket.": ["{name}", 0.02, "b35ed3276e343b9582009be2aa0ecc52"],
 "{name} sees letters.": ["{name}", 0.02, "f5161c668f965cfc95d9eb30e34ed912"],
+"{name} sits there too.": ["{name}", 0.02, "4310dfd351226af3b26db5fbe224e5a6"],
 "{name} thinks how lonely that must be.": ["{name}", 0.04, "d110f3d769ed1f6d076a95e938b80bdf"],
 "{name} ties on a tiny silver bell.": ["{name}", 0.04, "3e1e0237acb53e16d15e408bf786a14f"],
 "{name} wants a treat too!": ["{name}", 0.02, "e7b342056bca22ff3432da982a2805ba"],

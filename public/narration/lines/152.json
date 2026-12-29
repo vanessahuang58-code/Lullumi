@@ -254,6 +254,7 @@
 "“There are too many tiny things.”": ["052a73ba39c4447996a3357735e3bda5"],
 "“They’re just growing chicks,” says Queenie.": ["ae83d299cc2ddfc5475873bbe8591b34"],
 "“Three acorns, dear.”": ["c839200391d3f9d1d42b3b3c660d2c0f"],
+"“Try again,” says {name}.": ["16f2bde6d5d33b9700930ecc1c3b8e15", 0.02, "{name}."],
 "“Utterly, totally, completely hopeless!”": ["eb813985742000ae56d5c2f2428c14dc"],
 "“We are far too grand to glow for a few little fishing boats,” sniffs Lady Glorabelle, and she turns her frilly back on the sea.": ["d98a449d90c736e2900aef7914cdeff9"],
 "“We’re sorry, Barnaby,” she says.": ["13d8cb6efa84f54e09dc75413c4bff8b"],
