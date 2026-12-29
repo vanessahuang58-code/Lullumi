@@ -32,6 +32,15 @@ export const storyKindInfo: Readonly<Record<StoryKind, StoryKindInfo>> = {
   },
 };
 
+/** The answers to "What kind of story?": every kind, or letting Lumi pick one. */
+export const kindChoices = [...storyKinds, 'surprise'] as const;
+export type KindChoice = (typeof kindChoices)[number];
+
+export const kindChoiceInfo: Readonly<Record<KindChoice, StoryKindInfo>> = {
+  ...storyKindInfo,
+  surprise: { label: 'Surprise me', icon: '🎁', feel: 'Lumi picks. Anything can happen!' },
+};
+
 export function isStoryKind(value: unknown): value is StoryKind {
   return typeof value === 'string' && Object.hasOwn(storyKindInfo, value);
 }

@@ -1,11 +1,26 @@
 import { ErrorBoundary, useSuspense } from '@data-client/react';
 import { Button, Stack } from '@reactive/silk-native';
-import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import {
+  Link,
+  Stack as Screen,
+  useFocusEffect,
+  useLocalSearchParams,
+  useRouter,
+} from 'expo-router';
+import {
+  Suspense,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useState,
+} from 'react';
 
 import { PromiseUpdateLink } from '@/account/PromiseUpdate';
-import { artStyles } from '@/artStyles/catalog';
+import { looksSeen, noteLooks } from '@/artStyles/looksSeen';
 import { recommend } from '@/artStyles/recommend';
+import { picturedStyles } from '@/artStyles/samples';
 import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
@@ -15,6 +30,7 @@ import { useLivePictures } from '@/storyMaker/livePictures';
 import { pictureOf } from '@/storyMaker/pictures';
 import { toldIdea } from '@/storyMaker/sparks';
 import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { storyKindInfo } from '@/storyMaker/types';
 import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { ChoiceChips } from '@/ui/ChoiceChips';
@@ -116,7 +132,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
     <SkyPage wide>
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Glass>
-        <Stack gap="5">
+        <Stack gap="7">
           <GlowHeading level="1" size="lg">
             {isTrue ? '🔎 Make a true book' : '✨ Make a new story'}
           </GlowHeading>
@@ -160,15 +176,26 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
 /** The looks that fit the idea, to pick one for the pictures, then the button that makes the story. */
 function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
   const { spark } = starter;
-  const idea = toldIdea(starter.idea, spark);
+  // What the child types, or the words so far while they say it.
+  const idea = toldIdea(starter.spoken.shown, spark);
   const kind = spark?.kind ?? starter.kind;
   const [picked, setPicked] = useState<number | undefined>(undefined);
   // Worked out again as the child types (without holding up typing).
   const lookFor = useDeferredValue(idea);
+  // Back from a story, the next one gets other looks.
+  const [seen, setSeen] = useState(looksSeen);
+  useFocusEffect(useCallback(() => setSeen(looksSeen()), []));
   const looks = useMemo(
-    () => recommend(lookFor, artStyles, { bedtime: (kind ?? kindHint(lookFor)) === 'bedtime' }),
-    [lookFor, kind],
+    () =>
+      recommend(kind ? `${lookFor} ${storyKindInfo[kind].feel}` : lookFor, picturedStyles, {
+        bedtime: (kind ?? kindHint(lookFor)) === 'bedtime',
+        seen,
+      }),
+    [lookFor, kind, seen],
   );
+  const shown = looks.top.map((r) => r.style);
+  const note = useEffectEvent(() => noteLooks(shown, seen));
+  useEffect(() => note(), [looks]);
   // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
   const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
     ? picked
@@ -176,7 +203,7 @@ function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
   return (
     <>
       <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
-      <MakeRow starter={starter} make={() => starter.make(pickedStyle)} />
+      <MakeRow starter={starter} make={() => starter.make(pickedStyle ?? shown[0]?.number)} />
     </>
   );
 }

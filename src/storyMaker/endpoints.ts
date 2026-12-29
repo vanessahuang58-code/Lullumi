@@ -3,6 +3,7 @@ import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint'
 import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
 import { styleForStory } from '@/artStyles/forStory';
+import { looksSeen } from '@/artStyles/looksSeen';
 import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
@@ -211,6 +212,7 @@ export const makeStory = new Endpoint(
               scenes: made.story.scenes,
             },
             pictureStyle,
+            looksSeen(),
           ),
         };
       },

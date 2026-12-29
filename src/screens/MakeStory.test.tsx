@@ -61,11 +61,11 @@ jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => mockParams,
   useRouter: () => ({ push: mockPush }),
-  useFocusEffect: (effect: () => () => void) =>
+  useFocusEffect: (effect: () => void | (() => void)) =>
     jest.requireActual<typeof import('react')>('react').useEffect(() => {
       const leave = effect();
       const [leaveBefore, returnBefore] = [mockLeave, mockReturn];
-      mockLeave = () => (leaveBefore(), leave());
+      mockLeave = () => (leaveBefore(), leave?.());
       mockReturn = () => (returnBefore(), void effect());
       return () => {
         [mockLeave, mockReturn] = [leaveBefore, returnBefore];
@@ -490,6 +490,42 @@ describe('MakeStory look picker', () => {
   it('uses the best fit when nothing is picked', async () => {
     const { cards, saved } = await makeWith();
     expect(saved?.pictureStyle).toBe(Number(cards[0]?.dataset.testid?.replace('style-', '')));
+  });
+
+  it('shows other looks for the next story', async () => {
+    const { cards } = await makeWith();
+    const first = cards.map((c) => c.dataset.testid);
+    cleanup();
+    mockPush.mockClear();
+    const { cards: next } = await makeWith();
+    expect(next.filter((c) => first.includes(c.dataset.testid))).toEqual([]);
+  });
+
+  it('only shows looks that have a picture', async () => {
+    await renderForm();
+    fireEvent.click(screen.getByRole('button', { name: /See more styles/ }));
+    const shown = screen.getAllByTestId(/^style-\d+$/);
+    const pictures = screen.getAllByRole('button', { name: /^See the .* picture big$/ });
+    expect(pictures).toHaveLength(shown.length);
+  });
+
+  it('picks the kind of story for "Surprise me"', async () => {
+    const make = jest.spyOn(storyMaker, 'make').mockRejectedValue(new Error('enough'));
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const box = await renderForm();
+    fireEvent.click(screen.getByRole('radio', { name: /Surprise me/ }));
+    for (const [idea, kinds] of [
+      ['a puppy finds a treasure', ['silly', 'mystery', 'teamwork', 'galaxy']],
+      ['a sleepy owl at bedtime', ['bedtime']],
+    ] as const) {
+      make.mockClear();
+      fireEvent.change(box, { target: { value: idea } });
+      fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+      await waitFor(() => expect(make).toHaveBeenCalledTimes(1));
+      expect(kinds).toContain(make.mock.calls[0]?.[0].kind);
+      await waitFor(() => expect(screen.getByTestId('make-failed')).toBeTruthy());
+    }
+    make.mockRestore();
   });
 
   it('keeps a pick from See more in sight', async () => {

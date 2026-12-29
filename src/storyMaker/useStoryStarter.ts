@@ -12,9 +12,10 @@ import { stretchedGrade } from '@/words/grades';
 
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory, makeTrueBook, type TrueBookInput } from './endpoints';
+import { surpriseKind } from './kindHints';
 import { planInWords, storyPlan } from './plan';
 import { newSpark, moreSparks, type Spark } from './sparks';
-import type { BookLength, StoryKind } from './types';
+import type { BookLength, KindChoice, StoryKind } from './types';
 import { useSpokenIdea } from './useSpokenIdea';
 
 /** Why no story can be started right now. */
@@ -38,7 +39,8 @@ export function useStoryStarter() {
   const { extra } = useSuspense(getStreak);
   const most = plan.most + (extra ? 1 : 0);
   const [idea, setIdea] = useState('');
-  const [kind, setKind] = useState<StoryKind | undefined>(undefined);
+  const [kindChoice, setKindChoice] = useState<KindChoice | undefined>(undefined);
+  const kind = kindChoice === 'surprise' ? undefined : kindChoice;
   // The sparks seen since the last story, newest last, to compare; closing them keeps them.
   const [sparks, setSparks] = useState<readonly Spark[]>([]);
   const [pickedSpark, setPickedSpark] = useState<Spark | undefined>(undefined);
@@ -130,8 +132,10 @@ export function useStoryStarter() {
     spoken,
     /** Whether Lumi has tucked away a word that isn't for stories. */
     tuckedAway: kindWords.tuckedAway,
+    /** The kind of story, once it is known: a surprise isn't until the story is made. */
     kind,
-    pickKind: setKind,
+    kindChoice,
+    pickKind: setKindChoice,
     length: bookLengthOf(settings),
     /** Kept for the next books too. */
     pickLength: (bookLength: BookLength) => void ctrl.fetch(saveReaderSettings, { bookLength }),
@@ -172,8 +176,9 @@ export function useStoryStarter() {
     /** Checks the idea and makes a story from it, unless it worried Lumi. */
     make: (pictureStyle?: number) => {
       const checked = kindWords.finish();
-      if (!checked.worried)
-        void makeFrom(checked.text, spark?.kind ?? kind, { pictureStyle, from: spark });
+      if (checked.worried) return;
+      const asked = kindChoice === 'surprise' ? surpriseKind(checked.text) : kind;
+      void makeFrom(checked.text, spark?.kind ?? asked, { pictureStyle, from: spark });
     },
     /** Checks what the child typed and makes a true book, unless it worried Lumi. */
     makeTrue: (book: TrueBookInput) => {

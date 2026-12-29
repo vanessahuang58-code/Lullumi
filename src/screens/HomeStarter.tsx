@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import lumi from '@/assets/crew/cutout/lumi.webp';
 import { getStoryMakerReady } from '@/storyMaker/endpoints';
 import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
-import { storyKindInfo } from '@/storyMaker/types';
+import { kindChoiceInfo } from '@/storyMaker/types';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -44,7 +44,7 @@ function Starter() {
 function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
   // The kinds take a lot of room, so they open only when asked for.
   const [kindsOpen, setKindsOpen] = useState(false);
-  const kind = starter?.kind;
+  const kind = starter?.kindChoice;
   const wide = useWide();
   return (
     <Glass vines={false} style={styles.frame}>
@@ -81,7 +81,7 @@ function StarterForm({ starter }: { readonly starter?: StoryStarter }) {
               >
                 {/* Shut, it still says which kind is picked. */}
                 {kind
-                  ? `${storyKindInfo[kind].icon} ${storyKindInfo[kind].label}`
+                  ? `${kindChoiceInfo[kind].icon} ${kindChoiceInfo[kind].label}`
                   : '🎭 Pick a kind of story'}
               </Button>
               {kindsOpen && starter ? <KindPicker starter={starter} /> : null}

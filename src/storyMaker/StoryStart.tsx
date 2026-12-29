@@ -1,7 +1,5 @@
 import {
-  a11yState,
   Button,
-  Card,
   Heading,
   Inline,
   Input,
@@ -30,15 +28,19 @@ import { longestSaid } from '@/safety/safetyNotes';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { themes } from '@/theme/themes';
+import { Image } from '@/ui/Image';
 import { InfoTip } from '@/ui/InfoTip';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
 import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { fluid } from '@/ui/wide';
 
+import { ChoiceCard } from './ChoiceCard';
 import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
-import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds, type BookLength } from './types';
+import { kindPictures } from './kindPictures';
+import { bookLengthInfo, bookLengths, kindChoiceInfo, kindChoices, type BookLength } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 const ideaQuestion = 'What should the story be about?';
@@ -48,7 +50,7 @@ const kindQuestion = 'What kind of story?';
 /** The question, then each kind to pick, for children who can't read the cards. */
 const kindsAloud = [
   kindQuestion,
-  ...storyKinds.map((kind) => `${storyKindInfo[kind].label}: ${storyKindInfo[kind].feel}`),
+  ...kindChoices.map((kind) => `${kindChoiceInfo[kind].label}: ${kindChoiceInfo[kind].feel}`),
 ].join(' ');
 
 /** The box for the story's idea. Without a starter it rests, while the page gets ready. */
@@ -76,7 +78,7 @@ export function IdeaBox({
   const spark = sparks ? starter?.spark : undefined;
   const question = spark ? addQuestion : ask;
   return (
-    <Stack gap="2">
+    <Stack gap="4">
       {starter && spark ? (
         <SparkCard starter={starter} picked={spark} />
       ) : sparks ? (
@@ -128,7 +130,7 @@ export function IdeaBox({
           autoComplete="off"
           maxLength={longestSaid}
           multiline
-          style={byDay && styles.mist}
+          style={[styles.idea, byDay && styles.mist]}
         />
       </ByDay>
       <SayIdea spoken={talk} onKeyboard={() => box.current?.focus()} />
@@ -146,7 +148,6 @@ function SparkCard({
   readonly starter: StoryStarter;
   readonly picked: Spark;
 }) {
-  const byDay = useByDay();
   return (
     <ByDay>
       <Stack gap="3" testID="sparks">
@@ -161,24 +162,16 @@ function SparkCard({
             return (
               <Inline key={spark.premise} gap="3" align="center" wrap="nowrap">
                 <ReadToMe size="small" text={spark.text} label="Read the story starter to me" />
-                <Card
-                  interactive="true"
+                <ChoiceCard
                   padding="4"
-                  radius="lg"
-                  style={[
-                    styles.spark,
-                    byDay && styles.mist,
-                    selected && styles.selected,
-                    byDay && selected && styles.pickedByDay,
-                  ]}
-                  accessibilityRole="radio"
+                  picked={selected}
+                  style={styles.spark}
                   accessibilityLabel={spark.text}
-                  {...a11yState({ checked: selected })}
                   onPress={() => pickSpark(spark)}
                   testID={selected ? 'spark' : undefined}
                 >
                   <Text role="body">{spark.text}</Text>
-                </Card>
+                </ChoiceCard>
               </Inline>
             );
           })}
@@ -232,14 +225,12 @@ function SayIdea({
   }, [byKeyboard]);
   if (mic === 'listening') {
     return (
-      <Stack gap="2">
-        <Inline gap="3" align="center" wrap="wrap">
-          <Button tone="accent" size="lg" onPress={spoken?.stop}>
-            👂 Listening… tap when done
-          </Button>
-        </Inline>
+      <Inline gap="3" align="center" wrap="wrap">
+        <Button tone="accent" size="lg" onPress={spoken?.stop}>
+          👂 Listening… tap when done
+        </Button>
         <VoicePromise mic={mic} />
-      </Stack>
+      </Inline>
     );
   }
   return (
@@ -266,18 +257,23 @@ function SayIdea({
           🎤 Say it out loud
         </Button>
         {mic === 'readying' ? <Spinner size="sm" /> : null}
+        {spoken ? <VoicePromise mic={mic} /> : null}
       </Inline>
-      {spoken ? <VoicePromise mic={mic} /> : null}
     </Stack>
   );
 }
 
-/** What happens to the child's voice, for a grown-up reading along. */
+/** What happens to the child's voice, starred beside the button for a grown-up reading along. */
 function VoicePromise({ mic }: { readonly mic: StoryStarter['spoken']['mic'] }) {
   return (
-    <Text role="bodySm" tone="secondary" testID="voice-promise">
-      {mic === 'keyboard' ? voicePromise.keyboard : voicePromise.beside}
-    </Text>
+    <Inline gap="2" align="center" wrap="nowrap" style={styles.promise}>
+      <Text role="body" accessible={false} aria-hidden>
+        ⭐
+      </Text>
+      <Text role="bodySm" tone="secondary" style={styles.shrink} testID="voice-promise">
+        {mic === 'keyboard' ? voicePromise.keyboard : voicePromise.beside}
+      </Text>
+    </Inline>
   );
 }
 
@@ -289,16 +285,15 @@ function ByDay({ children }: { readonly children: ReactNode }) {
 
 /** The kinds of story to pick from; picking the same one again lets it go. */
 export function KindPicker({
-  starter: { kind, pickKind },
+  starter: { kindChoice, pickKind },
   spoken = false,
 }: {
   /** Has a speaker that reads the question and the kinds, for children who can't. */
   readonly spoken?: boolean;
-  readonly starter: Pick<StoryStarter, 'kind' | 'pickKind'>;
+  readonly starter: Pick<StoryStarter, 'kindChoice' | 'pickKind'>;
 }) {
-  const byDay = useByDay();
   return (
-    <Stack gap="2">
+    <Stack gap="4">
       <Inline gap="3" align="center" wrap="nowrap">
         {spoken ? (
           <ReadToMe size="small" text={kindsAloud} label={`Read it to me: ${kindQuestion}`} />
@@ -313,38 +308,28 @@ export function KindPicker({
           accessibilityRole="radiogroup"
           accessibilityLabel="Kind of story"
         >
-          {storyKinds.map((k) => {
-            const selected = k === kind;
+          {kindChoices.map((k) => {
+            const selected = k === kindChoice;
             return (
-              <Card
+              <ChoiceCard
                 key={k}
-                interactive="true"
                 padding="3"
-                radius="lg"
-                style={[
-                  styles.kind,
-                  byDay && styles.mist,
-                  selected && styles.selected,
-                  byDay && selected && styles.pickedByDay,
-                ]}
-                accessibilityRole="radio"
-                {...a11yState({ checked: selected })}
+                picked={selected}
+                style={styles.kind}
                 onPress={() => pickKind(selected ? undefined : k)}
               >
                 <Inline gap="3" align="center" wrap="nowrap">
-                  <Text role="body" style={styles.icon}>
-                    {storyKindInfo[k].icon}
-                  </Text>
+                  <Image source={kindPictures[k]} style={styles.kindPicture} />
                   <Stack gap="1" style={styles.shrink}>
                     <Heading level="2" size="sm">
-                      {storyKindInfo[k].label}
+                      {kindChoiceInfo[k].label}
                     </Heading>
                     <Text role="bodySm" tone="secondary">
-                      {storyKindInfo[k].feel}
+                      {kindChoiceInfo[k].feel}
                     </Text>
                   </Stack>
                 </Inline>
-              </Card>
+              </ChoiceCard>
             );
           })}
         </View>
@@ -374,9 +359,8 @@ export function LengthPicker({
   /** Has a speaker that reads the question and the lengths, for children who can't. */
   readonly spoken?: boolean;
 }) {
-  const byDay = useByDay();
   return (
-    <Stack gap="2">
+    <Stack gap="4">
       <Inline gap="3" align="center" wrap="nowrap">
         {spoken ? (
           <ReadToMe size="small" text={lengthsAloud} label={`Read it to me: ${lengthQuestion}`} />
@@ -398,20 +382,12 @@ export function LengthPicker({
             const { label } = bookLengthInfo[b];
             const selected = b === starter?.length;
             return (
-              <Card
+              <ChoiceCard
                 key={b}
-                interactive="true"
-                padding="2"
-                radius="lg"
-                style={[
-                  styles.length,
-                  byDay && styles.mist,
-                  selected && styles.selected,
-                  byDay && selected && styles.pickedByDay,
-                ]}
-                accessibilityRole="radio"
+                padding="3"
+                picked={selected}
+                style={styles.length}
                 accessibilityLabel={`${label}, ${pagesInWords(b)}`}
-                {...a11yState({ checked: selected })}
                 disabled={!starter}
                 onPress={() => starter?.pickLength(b)}
               >
@@ -421,7 +397,7 @@ export function LengthPicker({
                 <Text role="bodySm" tone="secondary" style={styles.centered}>
                   {pagesInWords(b)}
                 </Text>
-              </Card>
+              </ChoiceCard>
             );
           })}
         </View>
@@ -552,18 +528,20 @@ export function StoryStopCard({
 }
 
 const styles = StyleSheet.create({
-  sparks: { gap: 10 },
+  // Room for a whole idea, without crowding the words.
+  idea: { minHeight: fluid(148, 13, 200), padding: 22, fontSize: 20, lineHeight: 30 },
+  sparks: { gap: 16 },
   spark: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
-  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
-  lengths: { flexDirection: 'row', gap: 8 },
+  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+  kind: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
+  lengths: { flexDirection: 'row', gap: 12 },
   length: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minHeight: 44 },
   centered: { textAlign: 'center' },
-  selected: { borderWidth: 2, borderColor: brand.violet },
   mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
-  pickedByDay: { backgroundColor: lavender.picked },
   make: { backgroundColor: lavender.mist, borderWidth: 1.5, borderColor: brand.violet },
   makeWords: { color: schemeSurfaces.light.textPrimary },
-  icon: { fontSize: 32, lineHeight: 40 },
+  // Beside the button, or under it where a phone has no room for that.
+  promise: { flexGrow: 1, flexShrink: 1, flexBasis: 200 },
+  kindPicture: { width: 72, height: 72, borderRadius: 18 },
   shrink: { flexShrink: 1 },
 });

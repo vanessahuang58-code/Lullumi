@@ -100,6 +100,30 @@ export const lavender = {
   edge: '#d5caf5',
 } as const;
 
+/**
+ * The story maker's answers to pick, by scheme: lit from above with a thick
+ * lower edge, so they stand off the page.
+ */
+export const choiceCard = {
+  light: {
+    face: 'linear-gradient(180deg, #ffffff, #f5f1ff 45%, #e9e1ff)',
+    pickedFace: 'linear-gradient(180deg, #f1ebff, #e4dbff 45%, #d3c5fd)',
+    edge: '#d5caf5',
+    raised: 'inset 0 2px 0 #ffffff, 0 5px 0 #c3b4ee, 0 10px 16px rgba(74, 56, 150, 0.22)',
+    faint: '0 0 12px 1px rgba(141, 111, 209, 0.28)',
+    bright: '0 0 22px 6px rgba(108, 92, 231, 0.55)',
+  },
+  dark: {
+    face: 'linear-gradient(180deg, #37307c, #262059 50%, #1c1847)',
+    pickedFace: 'linear-gradient(180deg, #5a4cc0, #41379a 50%, #332a80)',
+    edge: '#4a4292',
+    raised:
+      'inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 5px 0 #0f0c30, 0 11px 18px rgba(0, 0, 0, 0.4)',
+    faint: '0 0 14px 1px rgba(140, 126, 255, 0.28)',
+    bright: '0 0 24px 6px rgba(150, 136, 255, 0.6)',
+  },
+} as const;
+
 /** Stickers, stars and goals: gold for what is won, violet for what is picked. */
 export const reward = {
   /** Cards and words that stand out from a softened painting, and the soft light round them. */
