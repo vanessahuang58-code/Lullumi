@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tib the troll eats beige. Beige bread, beige noodles, beige beige beige!',
-  '{name} brings rainbow soup across the bridge: red, orange, green, purple!',
-  '“Try it, Tib!” “Not red! Not green! I’ll eat bread instead!”',
-  '“Not in a mug! Not on a rug!” Splash on his clean bridge!',
-  '“Not on a log with Wendell the frog!” Wendell slurps. “Yum!”',
-  '“Not on a kite!” Drip, drip! Rainbow drops on the bridge!',
-  'Tib stomps. STOMP! The pot flips. Soup everywhere! Tib sits, hungry.',
-  '{name} sees the bread in Tib’s hand. Beige bread!',
-  '{name} dunks the bread in the soup. “Look, Tib. It’s beige!”',
-  'Tib takes one tiny bite. It tastes like sunshine! “MORE!”',
-  '“In a mug! On a rug! With the frog! On a kite!”',
-  'And the rainbow on his bridge? Tib doesn’t sweep it. “It’s art.”',
+  'Tib is a troll. He lives under a bridge. He eats just one color of food. Bread, noodles, oatmeal. It’s all beige, a kind of light brown!',
+  'One day {name} comes over the bridge with a pot of soup. It’s red and orange and green and purple. It’s rainbow soup!',
+  '“Try it, Tib!” says {name}. “Not red! Not green! I’ll eat bread instead!”',
+  '“Not in a mug! Not on a rug!” Tib waves his arms. Splash! Soup spills on his clean bridge!',
+  '“Will you try it on a log with Wendell the frog?” Wendell eats some. “Yum!” But Tib says no.',
+  '“Will you try it on a kite?” Up goes the kite with the soup. Drip, drip! Now there are rainbow spots on the bridge!',
+  '“NO, NO, NO!” Tib stomps his foot. STOMP! The pot tips over. Now there’s soup everywhere! And Tib is still hungry.',
+  '{name} looks at Tib. He has some of his beige bread in his hand. {name} has an idea!',
+  '{name} dips the bread in the soup. “Look, Tib. It’s still your bread! It just has some soup on it.”',
+  'Tib takes one tiny bite. His eyes get big. It tastes like sunshine! “MORE!”',
+  '“I’ll eat it in a mug! On a rug! With the frog! On a kite!”',
+  'There are still rainbow spots on his bridge. But Tib doesn’t clean them off. “It’s art,” he says.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,7 +42,7 @@ const step3: PageTexts = [
   '“Try it on a kite?” Up goes the kite, and drip, drip, splat! Rainbow drops land all over his clean bridge.',
   'Tib stomps. “NO, NO, NO!” STOMP! The pot flips! Soup everywhere! Tib sits down, hungry and grumpy.',
   'Then {name} notices something. Tib is still holding a crust of his beige bread. Hmm!',
-  '{name} dunks the crust in the soup. “Look, Tib,” says {name}. “It’s beige on the outside.”',
+  '{name} dunks the crust in the soup. “Look, Tib,” says {name}. “It’s still your bread. It’s just wearing some soup.”',
   'Tib takes one tiny, tiny bite. His eyes go wide. It tastes like sunshine! “MORE!”',
   '“In a mug! On a rug! On a log with the frog! On a kite! I want rainbow soup EVERYWHERE!”',
   'And the rainbow splashes on his bridge? Tib doesn’t sweep them. “Leave them,” he says. “It’s art.”',

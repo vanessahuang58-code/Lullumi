@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Scotland, New Year’s Eve is called Hogmanay!',
-  'Isla will be Granny’s first visitor of the new year.',
-  'She has gifts, and she must knock right after midnight.',
-  'Dong! The kitchen clock rings. But it’s too early!',
-  'Cuckoo! The cuckoo clock rings. But it’s too late!',
-  'Every clock says something different!',
-  '“I’ll miss midnight,” says Isla.',
-  '{name} sees the big town clock tower through the window.',
-  'Bong! The tower rings twelve. Isla runs to Granny’s!',
-  'Knock, knock! “Happy New Year, Granny!”',
-  'Everyone sings and hugs. Fireworks light the sky.',
-  'Lumi falls asleep on the doormat. Goodnight, {name}.',
+  '{name} and Lumi visit Isla in Scotland. It’s the last night of the year. At midnight, the new year starts!',
+  'In Scotland, the first person to visit you in the new year brings good luck. This year, Isla will be the first to visit Granny!',
+  'She has a basket of gifts for Granny. She has to knock on the door right after midnight.',
+  'Dong! The clock in the kitchen rings. Isla runs out! “Come back!” says Mum. “That clock is too fast!”',
+  'Cuckoo! Then another clock rings. “That clock is too slow!” says Dad.',
+  'All the clocks in the house are wrong! How will they know when it’s midnight?',
+  '“I’ll miss it,” says Isla. She is sad.',
+  '{name} looks out the window. There’s a big clock on a tower. The whole town uses that one. It must be right!',
+  'Bong! Bong! The big clock rings. It’s midnight! Isla runs to Granny’s house, next door.',
+  'Knock, knock! “Happy New Year, Granny!” Isla is the first one! She gives Granny the gifts.',
+  'Everyone sings and hugs. Fireworks light up the sky!',
+  'And Lumi falls asleep by Granny’s door. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

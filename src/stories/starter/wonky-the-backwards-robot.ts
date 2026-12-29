@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Build-a-Bot Day! {name} and Lumi make a robot out of junk.',
-  '{name} calls it Wonky and presses ON. “Olleh!” says Wonky.',
-  '“Please sweep,” says {name}. Wonky un-sweeps. Dust everywhere!',
-  'Wonky makes a sandwich with the jam on the outside. Sticky!',
-  'At the Bot Show, Wonky walks backwards into a tower of cups. Crash!',
-  'Everyone giggles. {name} feels embarrassed.',
-  'But {name} doesn’t give up. “Let’s find out why.”',
-  'Then Lumi sees it. Wonky’s face is on the back. The head is backwards!',
-  'Twist! {name} turns the head around. “Hello!” says Wonky.',
-  'Now Wonky sweeps and stacks and makes perfect sandwiches!',
-  'The judges give {name} a prize for Never Giving Up.',
-  'On Sundays, {name} turns Wonky’s head around for Backwards Day!',
+  'Today, everyone at school gets to build a robot! {name} and Lumi find a bucket, a teapot and some springs. They put them all together.',
+  '{name} names the robot Wonky and pushes the ON button. “Olleh!” says Wonky. That’s “Hello” backwards!',
+  '“Please sweep the floor,” says {name}. But Wonky does that backwards too! Wonky throws dust all over the room!',
+  '“Please make a sandwich,” says {name}. Wonky puts the bread in the middle and the jam on the outside! It’s so sticky!',
+  'Now it’s time to show all the robots. Wonky walks in backwards and bumps into a big tower of cups. Crash!',
+  'Everyone giggles. {name}’s face feels hot. All the other robots work just right.',
+  'But {name} doesn’t give up. “Why is Wonky doing everything backwards? Let’s find out!”',
+  'Lumi looks at Wonky and sees it. Wonky’s face is on the wrong side! “We put the head on backwards!” says Lumi.',
+  'That’s why Wonky does everything backwards! {name} turns the head around. Twist, twist, click! “Hello!” says Wonky.',
+  'Now Wonky can sweep the floor and stack the cups. Wonky makes a sandwich with the jam on the inside!',
+  '{name} gets a prize. It isn’t for the best robot. It’s for never giving up!',
+  'On Sundays, {name} turns Wonky’s head around again, just for fun. It’s Backwards Day! They have dessert first!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

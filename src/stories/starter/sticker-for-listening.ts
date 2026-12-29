@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Welcome to the Acorn Club and Mr. Pemberton, a big, gentle dog.',
-  'Everyone collects stickers. Nobody has the shiny Listening Sticker yet.',
-  '“Ears on!” says Mr. Pemberton. “EARS ON!” everyone shouts. Time to bake!',
-  'Mr. Pemberton reads very, very slowly. Only {name} keeps listening.',
-  'In goes a whole cup of salt. That is a lot of salt.',
-  'Everyone takes a bite of cake. “BLEH!” It’s so salty!',
-  '“Did anybody listen?” asks Mr. Pemberton. {name} puts up a hand.',
-  '“How much flour?” asks {name}. “TWO CUPS!” everyone shouts back.',
-  'Teaspoon tips the salt jar. “Freeze!” says {name}. “Just a pinch!”',
-  'The new cake comes out golden and sweet. Mmm!',
-  'Mr. Pemberton gives {name} the Listening Sticker, and a big hug.',
-  'And the salt cake? Now it holds the door open.',
+  'This is the Acorn Club. Mr. Pemberton is in charge. He’s a big, gentle dog who talks very slowly.',
+  'The kids in the club can win stickers. But nobody has the shiny Listening Sticker yet. You have to listen really well to get it.',
+  '“Ears on!” says Mr. Pemberton. That means it’s time to listen. “EARS ON!” they all shout. Today they will bake a cake!',
+  'Mr. Pemberton tells them what goes in the cake. He reads very, very slowly. Soon nobody is listening. Only {name} is.',
+  'The cake needs a little bit of salt. But they didn’t listen. They put in a whole cup! That’s a lot of salt!',
+  'The cake looks good. Everyone takes a big bite. “BLEH!” It’s much too salty!',
+  '“Did anybody listen to me?” asks Mr. Pemberton. {name} puts up a hand. “I did!”',
+  'So {name} helps them make a new cake. “How much flour?” asks {name}. This time, they all listen. “TWO CUPS!” they shout.',
+  'A mouse named Teaspoon picks up the salt. “Freeze!” says {name}. “Just a tiny pinch!” Good listening, Teaspoon!',
+  'The new cake comes out of the oven. It’s golden and sweet. Mmm!',
+  'Mr. Pemberton gives {name} the shiny Listening Sticker. And he gives {name} a big hug.',
+  'What about the salty cake? It’s as hard as a rock! So they use it to hold the door open.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

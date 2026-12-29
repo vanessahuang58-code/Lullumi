@@ -1,5 +1,6 @@
-# Publishes the web app to GitHub Pages (the gh-pages branch): main at the
-# site root, and each open pull request at /pr-preview/pr-<N>/.
+# Publishes the web app to Cloudflare: main as the website, and each open pull
+# request at https://preview.lullumi.app/pr-<N>/. GitHub Pages (the gh-pages
+# branch), the site's old address, sends visitors to the new one.
 name: Web
 
 on:
@@ -11,9 +12,11 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # The pass that scripts/publisher.mjs shows Cloudflare.
+  id-token: write
 
 concurrency:
-  group: pages-deploy
+  group: web-${{ github.event.number || 'main' }}
   cancel-in-progress: false
 
 jobs:
@@ -40,11 +43,12 @@ jobs:
           node-version: 22
           cache: yarn
       - run: yarn install --immutable
+      # The site loads painted pages from there, so they go first.
+      - run: node scripts/upload-pages.mjs
       - run: yarn export:web
-        env:
-          EXPO_BASE_URL: /${{ github.event.repository.name }}
-      - run: cp dist/+not-found.html dist/404.html && touch dist/.nojekyll
-      - run: scripts/publish-pages.sh dist .
+      - run: node scripts/publish-site.mjs site dist
+      - run: cp github-pages/404.html github-pages/index.html && touch github-pages/.nojekyll
+      - run: scripts/publish-pages.sh github-pages .
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -74,12 +78,18 @@ jobs:
           cache: yarn
       - run: yarn install --immutable
         if: github.event.action != 'closed'
+      # The preview loads painted pages from there, so they go first.
+      - run: node scripts/upload-pages.mjs
+        if: github.event.action != 'closed'
       - run: yarn export:web
         if: github.event.action != 'closed'
         env:
-          EXPO_BASE_URL: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}
+          EXPO_BASE_URL: /pr-${{ github.event.number }}
           EXPO_PUBLIC_PREVIEW: ${{ github.event.number }}
-      - run: scripts/publish-pages.sh "${{ github.event.action != 'closed' && 'dist' || '' }}" pr-preview/pr-${{ github.event.number }}
+      # A closed pull request's preview is taken down.
+      - run: node scripts/publish-site.mjs previews/pr-${{ github.event.number }} ${{ github.event.action != 'closed' && 'dist' || '' }}
+      # Previews used to be on GitHub Pages: take the old copy down.
+      - run: scripts/publish-pages.sh "" pr-preview/pr-${{ github.event.number }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - uses: marocchino/sticky-pull-request-comment@v2
@@ -87,6 +97,6 @@ jobs:
         with:
           header: pr-preview
           message: |
-            **Preview:** https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}/
+            **Preview:** https://preview.lullumi.app/pr-${{ github.event.number }}/
 
-            Built from ${{ github.event.pull_request.head.sha }}. It is live once the latest GitHub Pages build finishes.
+            Built from ${{ github.event.pull_request.head.sha }}.

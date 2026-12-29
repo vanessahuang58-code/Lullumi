@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is raining. Nana brings down her old dollhouse. “Where are my glasses?”',
-  '“Let’s pretend we’re tiny,” says {name}. Shrink! And it’s real!',
-  '“Is that a teapot?” asks Nana, squinting. No, it’s a cat elevator. Purr!',
-  'In the kitchen, Chef Crumpkin the raccoon makes giant cupcakes.',
-  'The bathroom has a mermaid pool! Nerys the mermaid waves.',
-  'In the bedroom, it is always nighttime. Little stars glow.',
-  'But the attic at the very top is dark. No light!',
-  '“Every house needs a light at the top,” says Nana.',
-  '{name} asks the night room for help. One small star hops down.',
-  '{name} carries it up, up, up. The attic glows!',
-  'A tiny name is painted on the wall. “Nana, your glasses are on your head!”',
-  'Nana reads it: NANA! “I painted that!” Big again, {name} hugs Nana.',
+  'It’s raining. Nana shows {name} her old dollhouse. She played with it when she was little. “Now, where are my glasses?” she says.',
+  '“Let’s pretend we’re tiny,” says {name}. Shrink! It’s magic! Now {name} is so tiny that {name} can go in the dollhouse!',
+  'Nana looks in the window with one big eye. “Is that a teapot?” she asks. She can’t see well without her glasses. It’s a cat! It’s an elevator that looks like a cat!',
+  'The cat takes {name} up to the kitchen. A raccoon is making cupcakes. They’re as big as chairs!',
+  'Next is the bathroom. There’s a mermaid in the tub! She waves at {name}. “Nana! There’s a mermaid in your dollhouse!”',
+  'Next is the bedroom. It’s always night in there. Little stars glow up on the ceiling. The dolls are all asleep.',
+  'Now {name} goes to the very top of the house. It’s so dark up there! The lamp has no light.',
+  '“Every house needs a light at the top,” says Nana. “Can you find one?”',
+  '{name} thinks of the stars in the bedroom. “Can one of you help, please?” The smallest star hops down!',
+  '{name} goes up, up, up with the star, and puts it in the lamp. Now the room at the top is full of light!',
+  'There’s a word on the wall! “I can’t read it,” says Nana. “I need my glasses.” “Nana!” says {name}. “They’re on your head!”',
+  'Nana puts them on. The word is NANA! “I painted that when I was little!” Pop! {name} is big again and gives Nana a hug.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

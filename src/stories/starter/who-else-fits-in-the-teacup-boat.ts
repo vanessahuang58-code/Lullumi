@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sails down the river in a giant teacup boat.',
-  'A wriggly frog asks, “Is there room for one more?” Hop, hop!',
-  'A goose with LOTS of buns asks, “Is there room for one more?”',
-  'A knitting sheep asks, “Is there room for one more?” Click, click.',
-  'A big bear says, “So sorry! Is there room for one more?”',
-  'Frog, goose, sheep, bear and {name}. The teacup sits so low!',
-  'Fluff tickles the bear’s nose. He holds it in… AH-CHOO!',
-  'Water sloshes in. The teacup spins away from the bank.',
-  'The wriggly frog jumps in. His legs are ready to kick!',
-  'Kick, kick, kick! The frog pushes the boat to shore.',
-  'Tea and buns on the bank. The bear says sorry nine times.',
-  'A beetle asks, “Room for one more?” “ALWAYS!”',
+  '{name} has a very funny boat. It’s a giant teacup! {name} uses a spoon to row it down the river.',
+  'A little frog named Fennick calls, “Is there room for one more?” “Yes!” says {name}. He hops in. Hop, hop, hop! He can’t sit still!',
+  'Next, a goose calls, “Is there room for one more?” She has three baskets of buns! She gets in too. The teacup sinks down a little.',
+  'Then a sheep calls, “Is there room for one more?” She gets in and knits some socks. Click, click! The teacup sinks down a little more.',
+  'Last, a big bear says, “I’m so sorry. Is there room for one more?” “We’ll make room!” says {name}. The bear squeezes in.',
+  'Now there is a frog, a goose, a sheep, a bear and {name}, all in one teacup! It’s so heavy that it’s very low in the water.',
+  'Some fluff floats by and tickles the bear’s nose. He doesn’t want to sneeze on his friends. He holds it in and in… AH-CHOO!',
+  'What a big sneeze! The teacup rocks, and water splashes in. Now it’s spinning down the river, and {name} can’t stop it!',
+  '{name} looks at the frog. “You hop all day long! Your legs are so strong! Can you push us?” Plop! The frog jumps in the water.',
+  'Kick, kick, kick! Fennick pushes the teacup with his strong legs. Slowly, it turns around. Bump! They are safe on the grass!',
+  'They all sit on the grass and have tea and buns. “I’m sorry I sneezed,” says the bear. He says it nine times! Nobody is mad.',
+  'Then a little beetle peeks out. “Is there room for one more?” “ALWAYS!” they all say.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,11 +39,11 @@ const step3: PageTexts = [
   'Next came a goose with three baskets of buns. “Is there room for one more? And my buns?” In she flapped. The teacup sank a little more.',
   'Then a sheep, knitting green socks. “Is there room for one more?” In she bounced, still knitting. Click, click. The teacup sank lower.',
   'Last came a big bear. “So sorry. Sorry to ask. Is there room for one more?” “We’ll squeeze you in,” said {name}.',
-  'A frog on the handle, a goose on the spoon, a sheep on the saucer and a bear in the middle. The teacup sat so low!',
+  'A frog on the handle, a goose on the spoon, a sheep on the saucer and a bear in the middle. The teacup sat so low! It was very heavy.',
   'Then willow fluff tickled the bear’s nose. Sneezing is rude, he thought, so he held it in… and in… “AH-CHOO!”',
   'It was the biggest sneeze ever. Water sloshed in. Buns flew. The teacup spun away from the bank, too heavy to steer.',
-  '{name} looked at the wriggly frog. “Fennick! All that hopping! Your legs are ready!” And Fennick dived in. Plop!',
-  'Kick, kick, kick went his big webbed feet. Slowly the teacup turned, and bump! It nudged the soft grassy bank.',
+  '{name} looked at the wriggly frog. “Fennick! All that hopping has made your legs so strong! Can you push us?” And Fennick dived in. Plop!',
+  'Kick, kick, kick went Fennick’s big webbed feet as he pushed. Slowly the teacup turned, and bump! It nudged the soft grassy bank.',
   'Everyone had tea and buns on the bank. The bear said sorry nine times. The sheep had knitted a cosy for the teapot.',
   'Then a beetle in a bowler hat peeped out of the reeds. “Is there room for one more?” “ALWAYS!”',
 ];

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s the class picnic at Clover Hill Park. Yum, yum!',
-  'But here come the ants. March, march, march!',
-  'They carry off the sandwiches, the grapes, and the watermelon!',
-  '{name}, Lumi and Dream jump up. Lumi nibbles a cracker cape. “Snack up!”',
-  'Dream’s Raisin Radar beeps. Beep! Beep! “Ants, that way!”',
-  'Lumi boings on Jelly Boots. {name} zooms with Breadstick Binoculars.',
-  'The ants follow Lumi’s cracker crumbs to a tiny hill under a log.',
-  '{name} looks closer. “They’re not mean. They’re just hungry!”',
-  'So the squad sets up a tiny ant picnic on a napkin.',
-  'The ants put down the lunch and munch their own picnic.',
-  'Then the ants carry the sandwiches back, plus a wild strawberry!',
-  '“Crunch time!” Everyone eats together, big and small. Lunch saved!',
+  '{name}’s class is having a picnic in the park. They have sandwiches, grapes and watermelon. Yum, yum!',
+  'But look! Here come the ants! There are hundreds of them! March, march, march!',
+  'The ants pick up the sandwiches. They pick up the grapes. They even pick up the watermelon! “Our lunch!” everyone shouts.',
+  '{name}, Lumi and Dream the bunny are the Super Snack Squad! They put on their capes. Lumi’s cape is made of crackers. Crunch! “Snack up!”',
+  'They have snack tools to help them. Dream has a box of raisins that beeps. It can find food! Beep! Beep! “The ants went that way!”',
+  'Lumi has boots made of jelly. Boing, boing! {name} looks through two breadsticks to see far away. “I see them!”',
+  'The ants go into a tiny hill under a log. That’s their home. They push the sandwiches in the door.',
+  '“Do we chase them away?” asks Lumi. {name} looks at the ants. They’re so thin! They eat every crumb that falls from Lumi’s cape. “They’re not mean. They’re just hungry!”',
+  'So the squad makes a tiny picnic just for the ants. They put out a napkin, some honey and lots of crumbs.',
+  'The ants stop. They sniff. They put down the big lunch and eat their own little picnic. Munch, munch!',
+  'Now the ants are full and happy. So they carry the sandwiches back! And they bring a wild strawberry to say thank you.',
+  '“Crunch time!” shouts {name}. The kids eat on the big blanket. The ants eat on the little napkin. Everyone has lunch!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

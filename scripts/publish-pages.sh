@@ -3,7 +3,7 @@
 # Usage: publish-pages.sh <folder> <target>
 #   <target> "." replaces the site root and keeps pr-preview/; any other
 #   target (pr-preview/pr-<N>) is replaced alone. An empty <folder> ("")
-#   removes <target>. Previews share the live site's pictures and sounds
+#   removes <target>. Previews share the live site's files
 #   (share-assets.mjs). Needs GITHUB_TOKEN and GITHUB_REPOSITORY.
 # The deploy actions on the marketplace reject this repository's SHA-256
 # commit IDs, so this pushes with git directly.
@@ -22,10 +22,9 @@ git config http.https://github.com/.extraheader \
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-for attempt in 1 2 3; do
-  if git fetch -q --depth=1 origin gh-pages 2>/dev/null; then
-    git checkout -q -B gh-pages FETCH_HEAD
-  fi
+for attempt in 1 2 3 4 5 6; do
+  git fetch -q --depth=1 origin gh-pages
+  git checkout -q -B gh-pages FETCH_HEAD
   if [ "$target" = . ]; then
     find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
   else

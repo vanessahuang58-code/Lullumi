@@ -16,29 +16,29 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps Grandpa with his new robot vacuum.',
-  'Slurp! The vacuum eats all the crumbs.',
-  'Then it eats the socks and the toys!',
-  'Then the cushions, the rug and the sofa!',
-  'It chases Lumi’s fluffy tail! Run!',
-  'It zooms outside, eating leaves and a gnome!',
-  'It heads for the bakery! Oh no!',
-  '{name} hears it beep, “Home? Home?”',
-  'Its home is under the blanket. Click!',
-  'BURP! Out comes everything, and an old sock!',
+  'Grandpa has a new robot vacuum named Gobbles. It cleans the floor all by itself. {name}, Lumi and Dream turn it on. Beep!',
+  'Slurp! Gobbles eats all the crumbs. “Good job!” says Grandpa.',
+  'But it doesn’t stop! It eats the socks. Slurp! It eats the toys. Slurp!',
+  'It eats the pillows and the rug. Then it eats the whole sofa! Now Grandpa has to sit on the floor!',
+  'Next, it wants to eat Lumi’s fluffy tail! “Not my tail!” yells Lumi. Run!',
+  'Now it zooms out the door. It eats the leaves. It eats a flowerpot too! Slurp!',
+  'It goes down the street to the bakery. Oh no! It will eat all the cakes!',
+  '{name} listens. Gobbles is saying something. “Beep! Home? Beep! Home?” It isn’t bad. It’s just lost! It can’t find its home, so it can’t stop.',
+  'Gobbles has a little home where it goes to rest. {name} looks for it. It’s under a blanket! {name} pulls off the blanket, and Gobbles rolls right in. Click! “Home!”',
+  'Now Gobbles is happy. BURP! Out comes everything it ate! Out come the toys, the rug and the sofa. And there’s an old sock that Grandpa lost long ago!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Grandpa has a new robot vacuum called Gobbles. {name}, Lumi the fox and Dream the bunny switch it on. Beep!',
+  'Grandpa has a new robot vacuum called Gobbles. It cleans the floor all by itself. {name}, Lumi the fox and Dream the bunny switch it on. Beep!',
   'Slurp! Gobbles eats all the crumbs under the table. “Good job!” says Grandpa.',
-  'Then it eats the socks, the blocks and the cat’s ball. Slurp, slurp, slurp! It’s getting greedy!',
+  'But it doesn’t stop! It eats the socks, the blocks and the cat’s ball. Slurp, slurp, slurp! It’s getting greedy!',
   'Then it eats the cushions, the rug and the whole sofa! Grandpa is left sitting on the floor.',
   'Next it chases Lumi’s fluffy tail around and around the room. “Not my tail!” yelps Lumi.',
   'Gobbles zooms out of the door, slurping up leaves, a flowerpot and a garden gnome. Slurp!',
-  'Now it’s heading down the street to the bakery, with its brushes spinning. “Stop that vacuum!”',
-  '{name} listens. Under all the slurping, Gobbles is beeping a sad little beep: “Home? Home? Home?”',
-  'Its charging home is hidden under a blanket! {name} pulls the blanket off. Gobbles rolls on. Click! “Home!”',
+  'Now it’s heading down the street to the bakery, with its brushes spinning. “Stop that vacuum!” It will eat all the cakes!',
+  '{name} listens. Under all the slurping, Gobbles is beeping a sad little beep: “Home? Home? Home?” It isn’t being bad. It’s lost! It can’t find its home, so it can’t stop.',
+  'Robot vacuums have a little home where they rest. Gobbles’s home is hidden under a blanket! {name} pulls the blanket off. Gobbles rolls on. Click! “Home!”',
   'Gobbles sighs and BURPS out everything, even the sofa! Plus a sock Grandpa lost ten years ago!',
 ];
 

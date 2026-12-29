@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Clap, clap, {name}! Farmer Bigglesby measures EVERYTHING.',
-  'A big, sneezy lion wanders in. “Just a drink, please.”',
-  '“The biggest thing ever!” SLAM! The farmer shuts the gate.',
-  'Stomp, stomp! Hay tickles. AH-CHOO! The pigs fly. Splash!',
-  'When I say “Lion,” you say “ROAR!” Lion! ROAR!',
-  'Mrs. Bigglesby asks, “Why shut IN what you run FROM?”',
-  'Buzz, buzz! Here’s Fizzwick the gnat. “I’m the Champ!”',
-  'Fizzwick lands on the lion’s nose. Everybody… FREEZE!',
-  'Tickle, tickle… AH-CHOO! The lion spins and swats.',
-  '“You win,” sighs the lion. “I WON!” buzzes Fizzwick.',
-  'Zoom! Fizzwick flies into a spider web. Stuck!',
-  '{name} asks Madame Tangleby nicely. Snip! Fizzwick is free.',
-  'The farmer opens the gate at last. Creeeak.',
-  'Mrs. Bigglesby gives the lion a hanky. “Thank you. I suppose.”',
-  'Fizzwick scratches the lion’s itchy ear. Ahh!',
-  'Wave bye, {name}! Far away… AH-CHOO!',
+  'Clap, clap, {name}! We’re on a farm. Farmer Bigglesby loves big things. He writes them all down in a book.',
+  'Here comes a very big lion! His name is Grizwald, and he has a cold. “I just want a drink,” he says.',
+  '“You’re the biggest thing EVER!” says the farmer. He wants to keep him. SLAM! He shuts the gate!',
+  'Now the lion can’t get out. Hay tickles his nose. AH-CHOO! He blows the pigs right into the pond! Splash!',
+  'The hens hide. The cows hide. When I say “Lion,” you say “ROAR!” Ready? Lion! ROAR!',
+  'Mrs. Bigglesby comes out. “Why did you shut the lion IN here with us?” she asks. “We’re all scared of him!”',
+  'Buzz, buzz! Here’s Fizzwick. He’s a tiny bug. “I’m not scared of you, lion!” he says. “I’m the Champ!”',
+  'Fizzwick sits right on the lion’s nose! Everybody… FREEZE! Don’t move at all!',
+  'It tickles! Ah… ah… AH-CHOO! The lion tries to hit the bug. But he hits his own nose! Ow!',
+  '“Okay, you win,” says the lion. “I WON! I WON!” buzzes Fizzwick. He flies round and round.',
+  'But he doesn’t look where he’s going. Zoom! He flies into a spider web. Now he’s stuck!',
+  '“Please let him go,” {name} asks the spider. Snip, snip! Fizzwick is free. “Thank you!” he says.',
+  'The lion looks sad. “Does he even want to be here?” asks {name}. “Oh,” says the farmer. He opens the gate. Creeeak!',
+  'Mrs. Bigglesby gives the lion some water. She gives him a hanky for his nose too. “Thank you,” he says.',
+  'The lion has an itch by his ear, and he can’t reach it. But Fizzwick can! Scratch, scratch. “Ahhh!”',
+  'The lion goes home. Wave bye, {name}! From far away, they hear… AH-CHOO!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -108,7 +108,7 @@ const step6: PageTexts = [
   'Grizwald turns round to leave, but the yard is too small for him. His tail knocks over the milk cans. Clang, clang! Then the hay tickles his nose. Ah… ah… AH-CHOO! The sneeze blows three pigs into the duck pond. SPLASH!',
   'The hens hide on the roof. The cows squeeze into the water trough, which is much too small. The farmer hides in a wheelbarrow with his boots sticking out. Now, when I say “Lion,” you say “ROAR!” Lion! ROAR! Lion! ROAR!',
   'Mrs. Bigglesby marches out of the kitchen with her hands on her hips. “Bartle Bigglesby! Why on earth would you shut IN a lion you’d run away FROM?” The farmer peeks over the wheelbarrow. “To… measure him?”',
-  'Buzz, buzz! Fizzwick the gnat zooms in, doing tiny push-ups in midair, wearing a tiny red sweatband. “I’m small! I’m quick! I’m the Champ of the farm!” he sings. “And I am NOT scared of you, lion!”',
+  'Buzz, buzz! Fizzwick the gnat zooms in, doing tiny push-ups in midair, wearing a tiny red sweatband. “I’m small! I’m quick! I’m the Champ of the farm!” he says. “And I am NOT scared of you, lion!”',
   'Fizzwick lands right on the very tip of the lion’s enormous nose. Everybody, ready? FREEZE! Nobody move a whisker. Not a feather. Not a curly tail. Not a single toe. Not even you. Shhh…',
   'Tickle, tickle… AH-CHOO! Grizwald swats at his own nose, misses completely, and spins round and round like a furry spinning top. Hay flies everywhere, like a golden hay blizzard! Wiggle, wiggle, dodge the hay!',
   '“Fine. You win, tiny thing,” sighs Grizwald, flopping into the mud with a squelch. “I BEAT THE LION!” yells Fizzwick. He does a victory lap round and round the yard, singing his own theme song, very, very loudly.',
@@ -180,7 +180,7 @@ export default {
     },
     {
       afterPage: 11,
-      ask: 'The Champ is stuck in the web! How should {name} ask the spider for help: with a polite please or a little song?',
+      ask: 'The Champ is stuck in the web! How should {name} ask the spider for help: with a polite please or a little rhyme?',
       options: [
         {
           icon: '🙏',
@@ -189,8 +189,8 @@ export default {
         },
         {
           icon: '🎵',
-          label: 'A little song',
-          line: '“Spider, spider, please let go!” sings {name}.',
+          label: 'A little rhyme',
+          line: '“Spider, spider, thread so slow, please, oh please, let Fizzwick go!” says {name}.',
         },
       ],
     },

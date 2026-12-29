@@ -1,4 +1,4 @@
-import { drawnCover } from '@/reader/books';
+import { drawnCover, type Picture } from '@/reader/books';
 import { paintedPages } from '@/reader/paintedPages';
 
 import { library } from './library';
@@ -16,7 +16,7 @@ export interface Story {
   readonly genre?: Genre;
   readonly pages: number;
   /** Its first painted page, or its drawn cover until it is painted. */
-  readonly cover: number;
+  readonly cover: Picture;
   /** One line on what happens. */
   readonly blurb?: string;
 }

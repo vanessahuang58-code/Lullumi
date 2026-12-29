@@ -6,7 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 
 import { brand } from '@/theme/palette';
 
-import { clockFaces, type ClockFace } from './books';
+import { clockFaces, type ClockFace, type Picture } from './books';
 
 /**
  * Slow drift: the picture creeps closer and sideways and back with a soft
@@ -94,7 +94,7 @@ export function MovingPicture({
   label,
   night,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly label: string;
   readonly night: boolean;
 }) {
@@ -232,7 +232,7 @@ function TickingClock({
   still,
   pace,
 }: {
-  readonly picture: number;
+  readonly picture: Picture;
   readonly face: ClockFace;
   readonly still: boolean;
   readonly pace: number;

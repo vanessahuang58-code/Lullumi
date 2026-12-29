@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Turnip Patrol, ready! {name}, Lugsworth, Snipsy and Tugwell. No squeal too small!',
-  'Bartimus the goat squeals like a piglet. WEEEE! Everyone cheers.',
-  'Farmer Ebba whispers, “My piglet Trufflina is lost!” Mission time!',
-  'Lugsworth hears a WEEEE! The team runs. It is just Bartimus.',
-  'WEEEE! The team runs again. It is Bartimus again!',
-  'Then a tiny “wee-hic” comes from the hay maze. “Boo!” says the crowd.',
-  '{name} hears the hic. “Trufflina has hiccups! That’s her!”',
-  'Snipsy squeezes in. Tugwell pulls. POP! Out comes Trufflina!',
-  'Back at the stage, {name} says, “Let’s have a squeal contest!”',
-  'WEEEE! goes Bartimus. Hooray! Wee-hic! goes Trufflina. Boo!',
-  'Farmer Ebba lifts her up. “THIS is a real piglet!” Oops.',
-  'The crowd turns pink. Bartimus bows to Trufflina, and adds a hic.',
-  'Mission complete! Toffee apples for all. No squeal too small, {name}!',
+  'This is the Turnip Patrol! They help animals. {name} is the boss. Lugsworth the dog listens. Snipsy the mouse squeezes into small places. Tugwell the ox pulls.',
+  'They’re at a fair. Bartimus the goat can sound just like a baby pig. WEEEE! Everyone cheers for him.',
+  '“My baby pig is lost!” says Farmer Ebba. “Her name is Trufflina.” But she says it so quietly. Only {name} hears.',
+  'Lugsworth has long ears. He hears a WEEEE! They all run to it. But it’s just Bartimus!',
+  'WEEEE! They hear it again, and they run again. It’s Bartimus again! He sounds just like her.',
+  'Then there’s a tiny sound from the hay. “Wee-hic!” Everyone laughs. “Bartimus does it better!” they say.',
+  '“That one had a hiccup!” says {name}. “She ate too much candy, so she has hiccups! It’s really her!”',
+  'Snipsy squeezes into the hay. Trufflina is stuck in a bucket! Tugwell pulls. POP! Out she comes!',
+  'But everyone still cheers for Bartimus. So {name} has an idea. “Let’s see who sounds like a pig the best!”',
+  '“WEEEE!” goes Bartimus. They all cheer! “Wee-hic!” goes Trufflina. “Boo! That’s not a pig!” they say.',
+  'Farmer Ebba holds her up high. “But this IS a real pig!” she says. Oops! Now they’re all very quiet.',
+  'They said boo to the real pig! They feel so silly. Bartimus bows to her. “You’re the best one,” he says.',
+  'They found her! Now they all get candy apples. But not Trufflina. Hic! Good job, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

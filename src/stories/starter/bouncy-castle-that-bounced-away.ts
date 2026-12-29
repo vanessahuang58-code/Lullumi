@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s {name}’s party. There’s a bouncy castle!',
-  'Lumi adds more air. More bounce!',
-  'BOING! The castle bounces away, with everyone inside!',
-  'It bounces over cars in the street!',
-  'It bounces right over the school!',
-  'At the farm, cows and a goat jump in. Moo! Baa!',
-  'The castle keeps getting bigger!',
-  '{name} sees a squirrel sitting on the pump button!',
-  '{name} gives the squirrel a nut. Pump off!',
-  'The cows won’t get out. They love bouncing!',
+  'It’s {name}’s birthday party. There is a big bouncy castle to jump in!',
+  'Lumi wants more bounce. So Lumi turns up the air pump. Puff, puff! The castle gets bigger.',
+  'Now it has too much bounce. BOING! The castle bounces out of the garden, with everyone inside!',
+  'Boing, boing! The castle bounces down the street. It goes right over the cars!',
+  'Boing! Now it bounces right over the school. The teacher looks up. “Was that a castle?”',
+  'It lands at a farm. Some cows and a goat want to bounce too, so they jump in. Moo! Baa!',
+  'But the castle keeps getting bigger and bigger. It bounces higher and higher! Why won’t it stop?',
+  '{name} looks back. The air pump is still on! A squirrel is sleeping on the ON button.',
+  '{name} gives the squirrel a nut. It hops off the button to eat. Click! The pump stops, and so does the castle.',
+  'Now everyone can walk home. But the cows won’t get out. They love bouncing too much!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

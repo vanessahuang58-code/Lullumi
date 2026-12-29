@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mimi the turtle is very old. Some turtles live a hundred years!',
-  'Mimi does everything slowly. Gerald the snail lives on his mossy shell.',
-  'Tonight the Moon Lily opens. “Hurry, over the hill!” {name} stays with Mimi.',
-  'Mimi takes the long way, around the reeds. And Mimi kept going.',
-  'A tired ladybug climbs on his shell for a ride. And Mimi kept going.',
-  'Over the hill, Homer zooms ahead, chases a fish and forgets the way.',
-  'A baby frog is lost. “Follow… me,” says Mimi. And Mimi kept going.',
-  'Merlin lands at the wrong pond. Luna counts the stars and loses count.',
-  'Mimi stops to listen to a nightingale’s song. Then Mimi kept going.',
-  'Fog rolls over the hill. The friends can’t see the way!',
-  'Mimi hums his slow, low song. Mmm-mmm-mmm.',
-  'In the fog, the friends hear it. “That’s Mimi!”',
-  'Out of the fog they come, one by one. And Mimi kept going.',
-  'They reach the pond just as the moon rises. “Right… on… time.”',
-  'The Moon Lily opens, petal by petal. Nobody can hurry a flower.',
-  '“The long way is the way you don’t get lost.” Goodnight, {name}.',
+  'This is Mimi the turtle. He’s very, very old. Some turtles live for a hundred years!',
+  'Mimi does everything slowly. He walks slowly. He talks slowly. Soft green moss grows on his shell, and Gerald the snail lives there!',
+  'Tonight, a special flower will open at the pond. It only opens when the moon comes up! “Let’s run over the hill!” say his friends. “It’s faster!” But {name} stays with Mimi.',
+  'Mimi doesn’t go over the hill. He goes the long way, around the water. Step… step… step. And Mimi kept going.',
+  'They see a ladybug. She’s too tired to fly. So Mimi gives her a ride on his shell. And Mimi kept going.',
+  'The other friends are on the hill. Homer the otter runs fast. But then he sees a fish and chases it. Now he doesn’t know which way to go!',
+  'Mimi finds a baby frog who is lost. “Come… with… me,” says Mimi. The frog hops along behind him. And Mimi kept going.',
+  'Merlin the eagle flies ahead, but he goes to the wrong pond! Luna the wolf pup stops to count the stars. They are not at the flower yet!',
+  'A bird is singing a pretty song. Mimi stops to listen to all of it. Then Mimi kept going.',
+  'Uh-oh. Thick fog comes over the hill. The friends can’t see anything! They don’t know where the pond is.',
+  'Down below, Mimi hums a slow, low song as he walks. Mmm-mmm-mmm.',
+  'The friends can’t see. But they can hear! “That’s Mimi!” they say. They walk to the sound of his song.',
+  'They come out of the fog, one by one. Now they all walk in a line behind Mimi. And Mimi kept going.',
+  'They get to the pond. And look! The moon is just coming up. “Right… on… time,” says Mimi.',
+  'Now the flower opens, very slowly. It’s white, and it glows. You can’t make a flower hurry!',
+  '“How did you know the way?” asks {name}. “I go this way every time,” says Mimi. “If you take the long way, you don’t get lost.” Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -132,7 +132,7 @@ export default {
     'Everyone rushes over the hill to see the Moon Lily open, but Mimi the hundred-year-old turtle takes the long way, with {name} beside him. Guess who gets lost in the fog, and who knows the way?',
   lesson: 'Slow and steady, and kind along the way, gets you there.',
   artStyle:
-    'Slow, calm moonlit pond picture-book art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode). Mimi is a big, ancient, gentle green turtle with a mossy shell growing tiny ferns, sleepy kind eyes; Gerald is a tiny snail living in the moss; passengers collect on his shell along the way. Pages alternate between the long path (reeds, willow, stone bridge, fireflies) and the hill (Homer the otter zooming, Merlin the eagle at the wrong pond, Luna the wolf pup counting stars), then fog. The refrain “And Mimi kept going” in soft hand-lettering. The white Moon Lily glowing on the pond at moonrise.',
+    'Slow, calm moonlit pond picture-book art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode). Mimi is a big, ancient, gentle green turtle with a mossy shell growing tiny ferns, sleepy kind eyes; Gerald is a tiny snail living in the moss; passengers collect on his shell along the way. Pages alternate between the long path (reeds, willow, stone bridge, fireflies) and the hill (Homer the otter zooming, Merlin the eagle at the wrong pond, Luna the wolf pup with the gold star on her head counting stars), then fog. The refrain “And Mimi kept going” in soft hand-lettering. The white Moon Lily glowing on the pond at moonrise.',
   scenes: [
     'Mimi, ancient and kind, beside the pond.',
     'Close-up of Mimi’s mossy shell with Gerald the snail.',

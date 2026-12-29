@@ -23,29 +23,29 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Hurry up, Rasmus!” “…I am looking at a star.”',
-  '“Look what I found! A shiny pick! Fritzi the Finder!”',
-  '“…We found a pick?” “No. I found it. It’s mine.”',
-  'The pick is heavy. Fritzi wobbles. “I can carry it myself!”',
-  '{name} sees a star on the handle. Everyone is yawning.',
-  'Then a huge voice echoes. “YOO-HOO! WHO HAS MY PICK?”',
-  '“Rasmus! WE are in big trouble!” “…We?”',
-  '“You said I found it. So now… I am in trouble.”',
-  'Fritzi’s tail droops. “…Oh. That’s not fair, is it?”',
-  '“Rasmus, WE found a pick. Shall WE give it back?” “…Yes.”',
-  'A giant ibex with curly horns comes out of the mist. Eek!',
-  '“My pick! Thank you! I need it to ring the Moonbell.”',
-  'Rasmus lifts Fritzi up high. Tap! DINNNG!',
-  'The whole mountain yawns and goes to sleep.',
-  'Fritzi sings, “Fritzi AND Rasmus!” “…I like this song.”',
-  '“Whatever we find is ours.” “…And whatever trouble?” “Ours too.”',
-  '“Goodnight, Rasmus. Goodnight, {name}.” “…Good…night.” Zzz.',
+  '{name} is walking home with two friends. Fritzi is a lemur, and she’s very fast. Rasmus is an okapi, and he’s very slow. “Hurry up, Rasmus!” “…I’m looking at a star.”',
+  'Fritzi runs ahead. She finds something shiny! It’s a silver pick. “Look what I found!” she says.',
+  '“…We found a pick?” asks Rasmus. “No,” says Fritzi. “I found it. It’s mine.”',
+  'The pick is so heavy! Fritzi wobbles. “Can I help?” asks Rasmus. “No! It’s mine. I’ll carry it myself.”',
+  '{name} sees a little star on the handle. There’s a big bell up on the mountain too. Everyone here looks so tired.',
+  'Then they hear a very big voice. “YOO-HOO! WHO HAS MY PICK?”',
+  'Fritzi is scared. She jumps into Rasmus’s arms. “Rasmus! WE are in big trouble!” “…We?” says Rasmus.',
+  '“You said that YOU found it,” says Rasmus. “You didn’t say WE. So now YOU are in trouble.”',
+  '“Oh,” says Fritzi. “I didn’t want to share the pick. I just want to share the trouble. That’s not fair, is it?”',
+  '“Rasmus, WE found a pick,” she says. “Shall WE give it back?” “…Yes,” says Rasmus. And he smiles.',
+  'A giant goat comes out of the fog. He has big, curly horns. Eek! Fritzi hides. “Is this your pick?” she asks.',
+  '“My pick! Thank you!” says the goat, very softly. “I use it to ring the Moonbell. Nobody can sleep until it rings.”',
+  'There’s a star on the bell, just like the one on the pick! Rasmus lifts Fritzi up. Tap! DINNNG!',
+  'Now everyone on the mountain can sleep. The goats yawn. The birds yawn. Goodnight, mountain.',
+  'The goat gives them soft beds in his cave. Fritzi calls out her new song: “Fritzi AND Rasmus found a pick!” “…I like this song,” says Rasmus.',
+  '“Next time, whatever we find is ours,” says Fritzi. “…And the trouble?” asks Rasmus. “That’s ours too.”',
+  '“Goodnight, Rasmus. Goodnight, {name}.” “…Good… night.” Zzz.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Fritzi the lemur, Rasmus the okapi and {name} walk home over the mountain at sunset. “Hurry UP, Rasmus!” “…I am looking at a star.”',
-  'Fritzi zooms ahead and finds something shiny. “A silver pick! Da-da-DAAA! Fritzi the Finder strikes again!”',
+  'Fritzi zooms ahead and finds something shiny. “A silver pick! Ta-DA! Fritzi the Finder strikes again!”',
   '“…We found a pick?” asks Rasmus. “No,” says Fritzi. “I found it. My paws touched it first. It’s my pick.”',
   'The pick is very heavy. Fritzi wobbles left. Fritzi wobbles right. “Shall I help?” “No! I found it, I carry it!”',
   '{name} spots a little star on the handle. And up the mountain, a giant crystal bell hangs dark. Everyone is yawning.',
@@ -58,7 +58,7 @@ const step3: PageTexts = [
   '“My pick! Oh, thank you!” says Brannigan Crag, very softly now. “I need it to ring the Moonbell. Nobody can sleep without it.”',
   '{name} points up at the star on the bell. It matches the handle! Rasmus lifts Fritzi up high. Tap! DINNNG!',
   'The bell sings over the mountain. The marmots yawn. The goats yawn. Even the eagles tuck their heads under their wings.',
-  'Brannigan gives them mossy beds in his cave. Fritzi sings, “Fritzi AND Rasmus found a pick!” “…I like this song,” says Rasmus.',
+  'Brannigan gives them mossy beds in his cave. Fritzi calls out her new song: “Fritzi AND Rasmus found a pick!” “…I like this song,” says Rasmus.',
   '“Rasmus? Tomorrow, whatever we find is ours.” “…And whatever trouble?” “Ours too.” “…Good.”',
   '“Goodnight, Rasmus. Goodnight, {name}.” Rasmus takes a long, slow time. “…Good… night…” Zzzzz.',
 ];
@@ -66,7 +66,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Fritzi the ring-tailed lemur, Rasmus the okapi and {name} are walking home over Twinkle Pass at sunset. Fritzi bounces ahead. “Hurry UP, Rasmus!” “…I am looking at a star.” “AGAIN?”',
-  'Fritzi zooms round a big rock and finds something shiny in the snow. “A silver pick! Da-da-DAAA! Fritzi the Finder strikes again!” She always sings her own song when she finds things.',
+  'Fritzi zooms round a big rock and finds something shiny in the snow. “A silver pick! Ta-DA! Fritzi the Finder strikes again!” She always sings her own song when she finds things.',
   'Rasmus finally arrives. “…Oh. We found a pick?” “No,” says Fritzi. “I found it. My paws touched it first. It’s my pick, in my song.” “…There is no Rasmus in that song.”',
   'The pick is very heavy. Fritzi wobbles left. Fritzi wobbles right. Fritzi nearly sits in a snowdrift. “Shall I help?” asks Rasmus. “No! I found it, so I carry it!”',
   '{name} notices a little star painted on the handle. And high up the mountain, a giant crystal bell with the same star hangs dark and silent. All around, sleepy animals are yawning.',
@@ -87,7 +87,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Fritzi the ring-tailed lemur, Rasmus the okapi and {name} are walking home over Twinkle Pass at sunset. Fritzi bounces ahead like a spring. “Hurry UP, Rasmus!” “…I am looking at a star.” “AGAIN? You looked at one yesterday!”',
-  'Fritzi zooms round a big rock and finds something shiny poking out of the snow. “A silver pick! Da-da-DAAA! Fritzi the Finder strikes again!” Fritzi always sings her own song when she finds something.',
+  'Fritzi zooms round a big rock and finds something shiny poking out of the snow. “A silver pick! Ta-DA! Fritzi the Finder strikes again!” Fritzi always sings her own song when she finds something.',
   'Rasmus finally arrives, one slow hoof at a time. “…Oh. We found a pick?” “No,” says Fritzi. “I found it. My paws touched it first. It’s my pick, in my song.” “…There is no Rasmus in that song.”',
   'The pick is very heavy. Fritzi wobbles left. Fritzi wobbles right. Fritzi nearly sits down in a snowdrift. “Shall I help carry it?” asks Rasmus. “No, thank you! I found it, so I carry it!”',
   '{name} notices a little star painted on the handle. And high up the mountain, a giant crystal bell with exactly the same star hangs dark and silent. All around them, sleepy animals are yawning and rubbing their eyes.',
@@ -108,7 +108,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Fritzi the ring-tailed lemur, Rasmus the okapi and {name} are walking home over Twinkle Pass as the sun goes down. Fritzi bounces ahead like a spring. “Hurry UP, Rasmus!” “…I am looking at a star.” “AGAIN? You looked at one yesterday!” “…This is a different one.”',
-  'Fritzi zooms round a big rock and finds something shiny poking out of the snow. “A silver pick! Da-da-DAAA! Fritzi the Finder strikes again!” Fritzi always sings her own theme song when she finds something, even a button.',
+  'Fritzi zooms round a big rock and finds something shiny poking out of the snow. “A silver pick! Ta-DA! Fritzi the Finder strikes again!” Fritzi always sings her own theme song when she finds something, even a button.',
   'Rasmus finally arrives, one slow, careful hoof at a time. “…Oh. We found a pick?” “No,” says Fritzi. “I found it. My paws touched it first. It’s my pick, in my song.” Rasmus listens to the song again. “…There is no Rasmus in that song.”',
   'The pick is very heavy for a small lemur. Fritzi wobbles left. Fritzi wobbles right. Fritzi nearly sits down in a snowdrift. “Shall I help carry it?” asks Rasmus. “No, thank you! I found it, so I carry it!” Wobble, wobble.',
   '{name} notices a little star painted on the handle. And high up the mountain, a giant crystal bell with exactly the same star hangs dark and silent. All around them, sleepy animals are yawning, rubbing their eyes and looking up at the bell, waiting.',

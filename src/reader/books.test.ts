@@ -3,7 +3,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { coverArt } from '@/stories/coverArt';
 import { starterStories } from '@/stories/starter';
 
-import { BookLoadError, clockFaces, loadBook } from './books';
+import { BookLoadError, clockFaces, loadBook, type Picture } from './books';
 import { paintedPages } from './paintedPages';
 
 jest.mock('@/stories/library');
@@ -11,7 +11,7 @@ const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/storie
 
 describe('clockFaces', () => {
   it('marks only pictures a book shows, with the face inside the picture', () => {
-    const pictures = new Set([...paintedPages.values()].flat());
+    const pictures = new Set<Picture>([...paintedPages.values()].flat());
     for (const [picture, face] of clockFaces) {
       expect(pictures.has(picture)).toBe(true);
       expect(face.x - face.radius).toBeGreaterThanOrEqual(0);

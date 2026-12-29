@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Russia, at the end of winter, there’s a whole week of pancakes!',
-  'Round, golden pancakes look like the sun coming back.',
-  'Masha wants to make a hundred pancakes for the street.',
-  'But the first pancake sticks to the pan and rips!',
-  'The next one flips too high. Splat! On the ceiling!',
-  'After a long time, she has only one lumpy pancake.',
-  '“I’ll never make a hundred,” says Masha.',
-  '{name} sees half a potato on a fork by Babushka’s pan.',
-  'Babushka rubs the pan with oil on the potato. No sticking!',
-  'Pour, swirl, flip! Soon there’s a tall tower of pancakes!',
-  'Everyone shares pancakes with jam and sour cream.',
-  'And the lumpy first pancake? Lumi gobbles it up!',
+  '{name} and Lumi visit Masha in Russia. Winter is almost over, so people eat pancakes for a whole week!',
+  'Why pancakes? They are round and gold, just like the sun. They say that the warm sun is coming back!',
+  'Masha wants to make a hundred pancakes, for everyone on her street.',
+  'But the first pancake sticks to the pan. Rip! It breaks in half!',
+  'Masha flips the next one too hard. Splat! It sticks to the ceiling!',
+  'She works for a long time. But she has just one lumpy pancake.',
+  '“I’ll never make a hundred,” says Masha. She has flour all over her.',
+  '{name} looks at Grandma’s stove. There’s a potato on a fork, in a dish of oil. What is it for?',
+  '“We rub it on the pan!” says Grandma. The oil makes the pan slippery. Now the pancakes don’t stick!',
+  'Pour, flip! Pour, flip! Soon there’s a tall, tall pile of pancakes!',
+  'Everyone on the street eats them with jam. Yum!',
+  'And the first lumpy pancake? Lumi eats it up!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

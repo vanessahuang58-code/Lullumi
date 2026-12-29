@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Star City has two superheroes. Super Nova the cat has a super brain full of clever ideas and clicky gadgets. Captain Luna the wolf pup has super strength, a swishy silver cape and a big, brave heart.',
+  'Star City has two superheroes. Super Nova the cat has a super brain full of clever ideas and clicky gadgets. Captain Luna the wolf pup has super strength, a swishy red cape and a big, brave heart.',
   'One morning, Dream the bunny bounces into town waving a poster. “Big news! The Galaxy Hero Games are coming! The winner gets the shiny Golden Comet Cup, and their picture on the moon!”',
   '“Easy,” says Nova. “Brains will win.” “No way,” says Luna. “Strength will win.” They argue and argue, louder and louder, and then they stop talking to each other altogether, which is very awkward at lunch.',
   'Hero {name} and Lumi the fox train with both of them. Nova practices puzzles until midnight. Luna practices lifting before sunrise. Nobody cheats and nobody plays tricks on anybody. They just work really, really hard.',
@@ -106,9 +106,9 @@ export default {
   lesson:
     'Win by working hard, be a gracious winner and a good loser, and remember that friends are stronger together.',
   artStyle:
-    'Bright, bold galaxy comic-book picture art in glowing gouache: a friendly Star City of rounded towers under a purple sky, capes and masks, a stadium on a moon, a baby space whale with freckles of stars, motion lines and sparkles, warm and joyful, never scary. Lumi is a small orange fox with a softly glowing tail and a tiny cape; Dream a white bunny with long ears; Nova a fluffy grey cat with green eyes, goggles and a gadget belt as Super Nova; Luna a small grey wolf pup with a glowing gold star on her head, with a silver cape as Captain Luna. The child wears a hero cape and mask.',
+    'Bright, bold galaxy comic-book picture art in glowing gouache: a friendly Star City of rounded towers under a purple sky, capes and masks, a stadium on a moon, a baby space whale with freckles of stars, motion lines and sparkles, warm and joyful, never scary. Lumi is a small orange fox with a softly glowing tail and a tiny cape; Dream a white bunny with long ears; Nova a fluffy grey cat with green eyes, goggles and a gadget belt as Super Nova; Luna a calm silver wolf with a silver cape as Captain Luna. The child wears a hero cape and mask.',
   scenes: [
-    'Star City under a purple sky; Super Nova the grey cat with goggles and Captain Luna the grey wolf pup in her cape, striking hero poses.',
+    'Star City under a purple sky; Super Nova the grey cat with goggles and Captain Luna, the small grey wolf pup with a glowing gold star on her head, in her cape, striking hero poses.',
     'Dream the bunny waving a poster for the Galaxy Hero Games with the Golden Comet Cup.',
     'Nova and Luna arguing nose to nose, then turning their backs on each other.',
     'The child and Lumi in capes training with Nova (puzzles at night) and Luna (lifting at sunrise).',

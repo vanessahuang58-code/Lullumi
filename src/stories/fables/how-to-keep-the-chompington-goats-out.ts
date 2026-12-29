@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Step one, {name}: the goats are coming to the Pie Fair!',
-  'Granita the badger taps everything. “Stone is best!” Tap, tap.',
-  'Chipley the beaver says, “Wood!” Fluffina the sheep says, “Wool!”',
-  'Step two: build all three walls. Chipley measures everything twice.',
-  'Step three: wait. Not long! Here come the Chompington goats!',
-  'Crunch! The goats eat the wooden fence. “I measured that!”',
-  'Munch! The goats eat the woolly wall. Fluffina is shivering.',
-  'Hop! Goats are great climbers. They skip over the stone wall.',
-  'This step was not in the plan. {name} asks, “Why come here?”',
-  '“Pies!” say the goats. “But nobody ever invites us.”',
-  'Stone table, wooden benches, woolly bibs. A thistle pie picnic!',
-  'Step five, {name}: pass the pie. Everyone is good at something.',
+  'There’s a fair today, with lots of pies! But the goats are coming too. They eat everything! How can {name} keep them out?',
+  '“Let’s build a wall,” says Granita the badger. She likes to tap things. Tap, tap. “Stone is the best!”',
+  '“No, wood is the best!” says Chipley the beaver. “No, wool is the best!” says Fluffina the sheep.',
+  'So they make all three! There’s a stone wall, a wooden fence and a wall made of wool.',
+  'Now they wait. But not for long! Here come the goats, and they look very hungry!',
+  'Crunch, crunch! The goats eat the wooden fence. “But I measured it two times!” cries Chipley.',
+  'Munch, munch! They eat the wool wall too. It was Fluffina’s own wool! Now she’s cold.',
+  'There’s still the stone wall. They can’t eat that! But goats can climb. Hop, hop! They jump right over it.',
+  'The walls didn’t work. So {name} walks up to the oldest goat. “Why do you come here every year?” asks {name}.',
+  '“We smell the pies,” says the goat. He looks sad. “We like pie too. But nobody ever asks us to come in.”',
+  'So {name} asks them to come! They use the stones to make a table, and the wood to make seats. Now it’s a picnic!',
+  'Pass the pie! Stone is good, and wood is good, and wool is good too. It’s best when they all work together!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -152,8 +152,8 @@ export default {
       options: [
         {
           icon: '🎶',
-          label: 'Sing a song',
-          line: '{name} sings, “Goats, goats, come and eat with us!”',
+          label: 'Call them over',
+          line: '{name} calls, “Goats, goats, come and eat with us!”',
         },
         {
           icon: '🪧',

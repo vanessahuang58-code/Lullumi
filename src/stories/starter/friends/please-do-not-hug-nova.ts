@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Nova. Nova is a very soft cat. Please do not hug Nova.',
-  'I know you want to. Everybody does. Still, please don’t.',
-  'Rule one: no surprise hugs. Rule two: no picking up.',
-  'Barnaby the bear didn’t know the rules. BIG HUG! Nova goes stiff.',
-  'Nova squeezes through a tiny gap. If her whiskers fit, she fits!',
-  'Gumdrop the koala gives Nova a hug too. Nova runs up to the roof.',
-  'Nova sits all alone. She likes her friends. She just needs space.',
-  'Down below, Barnaby and Gumdrop are sad. “Nova doesn’t like us.”',
-  '{name} goes to the roof. “Nova, can I sit next to you?”',
-  'Nova blinks. “Nobody ever asked me before. Thank you!”',
-  '{name} has an idea. {name} and Nova make a sign: ASK FIRST!',
-  'Barnaby asks, “Can I hug you?” “Not now,” says Nova. “Okay!” says Barnaby.',
-  'Gumdrop learns the cat slow blink. It means “I like you.”',
-  'New rule: always ask first. “No” and “not now” are okay.',
-  'At the end of the day, Nova curls up on {name}’s lap. Nova chose to!',
-  'So please do not hug Nova. Unless she asks. Shh, she’s purring.',
+  'This is Nova. Nova is a cat. She’s very soft and fluffy. But please don’t hug Nova!',
+  'I know you want to! Look how soft she is. Everybody wants to hug Nova. But please don’t.',
+  'Here are the rules. One: no surprise hugs! Two: don’t pick Nova up! Nova likes these rules.',
+  'Barnaby the bear didn’t know the rules. He gave Nova a BIG HUG! Nova didn’t like it. Her whole body went stiff.',
+  'Nova wiggled away. There was a tiny hole in the fence. Could she fit? She checked it with her whiskers. Yes! She went right through!',
+  'Then Gumdrop the koala gave her a hug too. He wanted to make her feel better. But it didn’t help! Nova ran all the way up to the roof.',
+  'Now Nova sits on the roof all by herself. She likes her friends. She likes them a lot! But she doesn’t like it when they grab her.',
+  'Barnaby and Gumdrop are sad. “Nova doesn’t like us,” they say. But that isn’t true!',
+  '{name} climbs up the ladder and stops at the top. “Nova, can I sit next to you?” {name} asks first!',
+  'Nova is surprised. “Nobody ever asked me before,” she says. “Thank you! I like it when I can pick.”',
+  '{name} has an idea. They can make a sign, so everyone will know what to do. It says ASK FIRST!',
+  'Barnaby reads the sign. “Nova, can I hug you?” he asks. “Not now,” says Nova. “But you can sit with me.” “Okay!” says Barnaby.',
+  'Nova shows Gumdrop how to say “I like you” to a cat. Close your eyes slowly. Then open them. Now they both do it!',
+  'Here are the new rules. Always ask first! And it’s okay to say “no.” It’s okay to say “not now.” Everyone likes these rules.',
+  'Now the day is over. Nova walks over to {name}. She climbs up and curls into a ball on {name}’s lap. Nobody grabbed her. She wanted to!',
+  'So please don’t hug Nova, unless she says yes. Then she’s the best friend ever. Shh. She’s purring!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
