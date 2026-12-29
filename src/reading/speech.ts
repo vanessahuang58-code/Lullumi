@@ -1,4 +1,5 @@
 import * as Speech from 'expo-speech';
+import { Platform } from 'react-native';
 
 import type { Language } from '@/language/language';
 
@@ -17,7 +18,9 @@ export { narrateAs } from './recordedVoice';
 /**
  * Says words out loud: with Lullumi's recorded storyteller when the words
  * were recorded (see `recorded.ts`), else with the device's own voice. Both
- * are free, and nothing leaves the device. `slow` says them more slowly,
+ * are free, and nothing leaves the device: in a browser, only a voice that
+ * works on the device itself speaks, and without one the words stay quiet for
+ * as long as they take to read. `slow` says them more slowly,
  * for a word a child is learning. The recordings are in English, so words in
  * another `language` use the device's voice for it.
  * Returns how to stop these words, which leaves any said after them alone.
@@ -35,7 +38,7 @@ export function say(
   const pending = deviceOnly ? undefined : prepareNarration(recorded);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   if (pending) ends?.wait(loadMs);
-  const speak = (voice?: string) => {
+  const speak = () => {
     // Without a recording, the device says the words, not the name they are recorded under.
     const parts = deviceOnly
       ? [{ words: text }]
@@ -46,16 +49,28 @@ export function say(
       const part = parts[at];
       if (part === undefined) return ends?.onDone();
       const next = () => sayFrom(at + 1);
-      const withDevice = () =>
+      const speakAs = (voice: DeviceVoice) => {
+        if (turn !== sayings) return;
+        if (voice === 'none') {
+          setTimeout(next, readingMs(part.words, slow, language));
+          return;
+        }
         Speech.speak(part.words, {
           language: voiceCodes[language],
-          voice,
+          voice: voice.id,
           rate: slow ? 0.5 : 0.85,
           pitch: 1.05,
           onDone: next,
           onError: next,
           onStopped: ends?.onStopped,
         });
+      };
+      const withDevice = () => {
+        const known = deviceVoices.get(language);
+        // At once where possible: some browsers only speak right after a tap.
+        if (known !== undefined) speakAs(known);
+        else void deviceVoice(language).then(speakAs);
+      };
       if (part.clips === undefined) withDevice();
       else {
         ends?.wait(loadMs);
@@ -70,18 +85,6 @@ export function say(
     };
     sayFrom(0);
   };
-  if (language !== 'en') {
-    const known = deviceVoices.get(language);
-    // At once where possible: some browsers only speak right after a tap.
-    if (known !== undefined) speak(known);
-    else {
-      void deviceVoice(voiceCodes[language]).then((voice) => {
-        if (voice !== undefined) deviceVoices.set(language, voice);
-        speak(voice);
-      });
-    }
-    return stop;
-  }
   if (pending === undefined) speak();
   else {
     void pending.then(() => {
@@ -99,33 +102,62 @@ const slowSpeed = 0.7;
 /** The device's voice for each language. */
 const voiceCodes: Readonly<Record<Language, string>> = { en: 'en-US', es: 'es-US', zh: 'zh-CN' };
 
-/** The device's own voice found for each language so far. */
-const deviceVoices = new Map<Language, string>();
+/** A voice on the device, without an `id` where the device picks its own, or `none` that is private. */
+type DeviceVoice = { readonly id?: string } | 'none';
 
-/** How long to wait for the device to list its voices before leaving the choice to it. */
+/** The app's own voices are all on the device; a browser may also list ones that send words away. */
+const inBrowser = Platform.OS === 'web';
+
+/** The device's own voice for each language so far. The app's English one is the device's pick. */
+const deviceVoices = new Map<Language, DeviceVoice>(inBrowser ? [] : [['en', {}]]);
+
+/** How long to wait for the device to list its voices. */
 const voicesMs = 500;
 
 /**
- * A voice on this device for a language code: the exact one, else any voice of the same language
- * (an iPhone may have Spanish for Mexico but not for the US), so a Spanish story is never read in
- * an English voice. A voice that works on the device itself comes before one that sends the words
- * away to be spoken. None when the device doesn't list one; the code alone then picks.
+ * A voice on this device for a language: a calm one we know, else the device's usual one, else the
+ * exact language code, else any voice of the same language (an iPhone may have Spanish for Mexico
+ * but not for the US), so a Spanish story is never read in an English voice. In a browser only a
+ * voice that works on the device itself counts, since the others send the words, such as a child's
+ * name, to the browser's maker; one that lists none in time has none for now.
  */
-async function deviceVoice(code: string): Promise<string | undefined> {
-  const voices = await Promise.race([
+async function deviceVoice(language: Language): Promise<DeviceVoice> {
+  const code = voiceCodes[language];
+  const listed = Speech.getAvailableVoicesAsync()
+    .catch(() => [])
+    .then((voices): DeviceVoice | undefined => {
+      const speakers = voices.filter(
+        (voice) =>
+          base(voice.language) === base(code) &&
+          (!inBrowser || ('localService' in voice && voice.localService === true)),
+      );
+      const found =
+        speakers.find((voice) => calmVoices.test(voice.name)) ??
+        speakers.find((voice) => 'isDefault' in voice && voice.isDefault === true) ??
+        speakers.find((voice) => normal(voice.language) === normal(code)) ??
+        speakers[0];
+      if (found === undefined) return undefined;
+      // Kept even when it comes too late for these words, for the next ones.
+      const voice = { id: found.identifier };
+      deviceVoices.set(language, voice);
+      return voice;
+    });
+  const voice = await Promise.race([
     // Some browsers never answer when they have no voices.
-    Speech.getAvailableVoicesAsync().catch(() => []),
-    new Promise<[]>((resolve) => setTimeout(() => resolve([]), voicesMs)),
+    listed,
+    new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), voicesMs)),
   ]);
-  const normal = (language: string) => language.replace('_', '-').toLowerCase();
-  const base = (language: string) => normal(language).split('-')[0];
-  const speakers = voices.filter((voice) => base(voice.language) === base(code));
-  // Only browsers say where a voice works; the app's own voices are all on the device.
-  const here = speakers.filter((voice) => !('localService' in voice) || voice.localService);
-  const choices = here.length > 0 ? here : speakers;
-  const found = choices.find((voice) => normal(voice.language) === normal(code)) ?? choices[0];
-  return found?.identifier;
+  return voice ?? (inBrowser ? 'none' : {});
 }
+
+/** Apple lists joke voices, such as Bad News, before these. */
+const calmVoices = /^(Samantha|Paulina|Mónica|Ting-?ting)\b/i;
+
+const normal = (code: string) => code.replace('_', '-').toLowerCase();
+const base = (code: string) => normal(code).split('-')[0];
+
+// Found before the first tap, since some browsers only speak right after one.
+if (inBrowser && typeof document !== 'undefined') void deviceVoice('en');
 
 /** Counts `say` and `hush` calls, so words still waiting to start know when they are stale. */
 let sayings = 0;
@@ -136,9 +168,14 @@ const slackMs = 10_000;
 
 /** The longest the words can take to say before a silent voice counts as having said them. */
 function sayingMs(text: string, slow: boolean, language: Language): number {
+  return readingMs(text, slow, language) + slackMs;
+}
+
+/** How long the words take to read. */
+function readingMs(text: string, slow: boolean, language: Language): number {
   // Chinese has no spaces: about two characters to a word.
   const words = language === 'zh' ? text.length / 2 : tokens(text).length;
-  return words * wordMs * (slow ? 2 : 1) + slackMs;
+  return words * wordMs * (slow ? 2 : 1);
 }
 
 /**

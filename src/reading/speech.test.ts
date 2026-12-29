@@ -6,8 +6,9 @@ jest.mock('expo-speech', () => ({
   speak: jest.fn(),
   stop: jest.fn(async () => {}),
   isSpeakingAsync: jest.fn(async () => false),
-  // Like a browser with no voices, which never answers.
-  getAvailableVoicesAsync: jest.fn(() => new Promise(() => {})),
+  getAvailableVoicesAsync: jest.fn(async () => [
+    { identifier: 'here', name: 'Here', language: 'en-US', localService: true },
+  ]),
 }));
 
 const { speak, stop, getAvailableVoicesAsync } = jest.requireMock<{
@@ -63,21 +64,12 @@ describe('say', () => {
 
   it('picks a voice on the device over one that sends the words away', async () => {
     getAvailableVoicesAsync.mockImplementationOnce(async () => [
-      { identifier: 'away', language: 'zh-CN', localService: false },
-      { identifier: 'here', language: 'zh-TW', localService: true },
+      { identifier: 'away', name: 'Away', language: 'zh-CN', localService: false },
+      { identifier: 'here', name: 'Here', language: 'zh-TW', localService: true },
     ]);
     say('从前', { language: 'zh' });
     await jest.advanceTimersByTimeAsync(0);
     expect(speak.mock.lastCall?.[1]).toMatchObject({ voice: 'here' });
-  });
-
-  it('leaves the voice to the device when it never lists its voices', async () => {
-    say('Buenas noches', { language: 'es' });
-    await jest.advanceTimersByTimeAsync(1000);
-    expect(speak.mock.lastCall).toMatchObject([
-      'Buenas noches',
-      { language: 'es-US', voice: undefined },
-    ]);
   });
 
   it('hands back a stop that leaves words said later alone', () => {
@@ -126,5 +118,72 @@ describe('say', () => {
     expect(onDone).not.toHaveBeenCalled();
     jest.advanceTimersByTime(700);
     expect(onDone).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('the voice of say', () => {
+  /** A fresh copy of say(), in a browser that lists these voices. */
+  const sayWith = (voices: () => Promise<object[]>) => {
+    getAvailableVoicesAsync.mockImplementation(voices);
+    let fresh!: typeof import('./speech');
+    jest.isolateModules(() => {
+      jest.doMock('expo-speech', () => ({
+        speak,
+        stop,
+        getAvailableVoicesAsync,
+        isSpeakingAsync: async () => false,
+      }));
+      jest.doMock('./recordedVoice', () => ({
+        prepareNarration: () => undefined,
+        partsOf: (words: string) => [{ words }],
+        stopClips: () => {},
+      }));
+      fresh = require('./speech');
+    });
+    return fresh.say;
+  };
+  const away = { identifier: 'away', name: 'Google', language: 'en-US', localService: false };
+  const joke = { identifier: 'joke', name: 'Bad News', language: 'en-US', localService: true };
+  const calm = { identifier: 'calm', name: 'Samantha', language: 'en-US', localService: true };
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    speak.mockClear();
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('reads English in a calm voice on the device, and at once the next time', async () => {
+    const freshSay = sayWith(async () => [away, joke, calm]);
+    freshSay('Mia waved.');
+    await jest.advanceTimersByTimeAsync(0);
+    expect(speak.mock.lastCall).toMatchObject(['Mia waved.', { voice: 'calm' }]);
+    freshSay('Goodnight.');
+    expect(speak.mock.lastCall).toMatchObject(['Goodnight.', { voice: 'calm' }]);
+  });
+
+  it.each([
+    ['lists only voices that send words away', async () => [away], 0],
+    ['never lists its voices', () => new Promise<object[]>(() => {}), 500],
+  ])('stays quiet for the reading time when it %s', async (_, voices, listMs) => {
+    const onDone = jest.fn();
+    sayWith(voices)('Mia waved.', { onDone });
+    await jest.advanceTimersByTimeAsync(listMs + 2 * 700 - 1);
+    expect(onDone).not.toHaveBeenCalled();
+    await jest.advanceTimersByTimeAsync(1);
+    expect(onDone.mock.calls).toEqual([['said']]);
+    expect(speak).not.toHaveBeenCalled();
+  });
+
+  it('uses a voice that was listed late for the next words', async () => {
+    const freshSay = sayWith(
+      () => new Promise((resolve) => setTimeout(() => resolve([calm]), 900)),
+    );
+    freshSay('Mia waved.');
+    await jest.advanceTimersByTimeAsync(1000);
+    expect(speak).not.toHaveBeenCalled();
+    freshSay('Goodnight.');
+    expect(speak.mock.lastCall).toMatchObject(['Goodnight.', { voice: 'calm' }]);
   });
 });
