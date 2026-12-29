@@ -27,6 +27,14 @@ We rubbed them, and rubbed them, all down every line.`,
 and Dream hummed along, keeping time with her feet.
 But never one chime. And his whiskers hung low.
 “You’ve tried,” said the mole. “And I thank you, you know.”`,
+  `“They might need some cheering,” said Dream. So she chose
+a feather, and tickled a tulip’s glass toes,
+and Lumi puffed both of his cheeks at a rose.
+We laughed, even Fern! But not one of them glows.`,
+  `We sat down for tea, on the pots, in a row.
+“They sang every morning,” said Fern, “long ago,
+so bright that I shut both my eyes!” You looked, too.
+It’s dim here, and greenish. The sky, though, is blue.`,
   `You lay on the floor, on your back, for a think,
 and looked at the roof. And you saw, in a blink:
 it’s dark! And it’s green! There is ivy, all grown,

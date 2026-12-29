@@ -95,7 +95,7 @@ const pages: MovingPages = new Map([
       cutOuts: {
         sheet: { picture: sheet6, size: [1200, 203] },
         water: [{ box: [0, 1081, 1200, 119], crop: [0, 0, 1200, 119], flow: [14, 0] }],
-        glow: [{ box: [250, 282, 140, 140], crop: [732, 123, 64, 64] }],
+        glow: [{ box: [592, 551, 170, 170], crop: [732, 123, 64, 64] }],
         vapor: [
           { box: [700, 20, 280, 90], crop: [0, 123, 240, 80], flow: [140, 0] },
           { box: [124, 520, 253, 80], crop: [244, 123, 240, 80], flow: [127, 0] },
@@ -110,7 +110,7 @@ const pages: MovingPages = new Map([
       cutOuts: {
         sheet: { picture: sheet7, size: [1061, 455] },
         water: [{ box: [0, 1073, 1061, 127], crop: [0, 244, 1061, 127], flow: [14, 0] }],
-        glow: [{ box: [610, 705, 280, 280], crop: [488, 375, 64, 64] }],
+        glow: [{ box: [348, 723, 240, 240], crop: [488, 375, 64, 64] }],
         vapor: [
           { box: [296, 170, 267, 90], crop: [0, 375, 240, 80], flow: [133, 0] },
           { box: [875, 380, 220, 90], crop: [244, 375, 240, 80], flow: [110, 0] },

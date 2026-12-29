@@ -19,6 +19,7 @@ export interface StickerLook {
 
 /** The frames of a page's child sheet, and of a hair or worn-thing sheet. */
 const kidFrame = { head: 0, headLines: 1, skin: 2, pajamas: 3, lines: 4, count: 5 } as const;
+const darkFrame = { headLines: 0, lines: 1, count: 2 } as const;
 const hairFrame = { edge: 0, back: 1, backLines: 2, front: 3, frontLines: 4, count: 5 } as const;
 const wornFrame = { edge: 0, drawing: 1, count: 2 } as const;
 
@@ -39,6 +40,11 @@ export interface Layer {
 export function stickerLayers(scene: Scene, look: StickerLook): readonly Layer[] {
   const { hair, ears, over } = look;
   const kid = { source: scene.kid, box: scene.box, count: kidFrame.count };
+  /** A frame of the child's lines, in the ink that shows on their skin. */
+  const lines = (name: 'headLines' | 'lines'): Layer =>
+    isDark(look.skin)
+      ? { source: scene.dark, box: scene.box, count: darkFrame.count, index: darkFrame[name] }
+      : { ...kid, index: kidFrame[name] };
   /** One frame of the hair, unless the head is bald. */
   const strand = (index: number, tint?: string): readonly Layer[] =>
     hair === null
@@ -52,14 +58,14 @@ export function stickerLayers(scene: Scene, look: StickerLook): readonly Layer[]
     ...strand(hairFrame.back, look.hairColor),
     ...strand(hairFrame.backLines),
     { ...kid, index: kidFrame.head, tint: look.skin },
-    { ...kid, index: kidFrame.headLines },
+    lines('headLines'),
     ...ears.map((source) => ({ ...thing, source, index: wornFrame.drawing })),
     ...strand(hairFrame.front, look.hairColor),
     ...strand(hairFrame.frontLines),
     ...over.map((source) => ({ ...thing, source, index: wornFrame.drawing })),
     { ...kid, index: kidFrame.skin, tint: look.skin },
     { ...kid, index: kidFrame.pajamas, tint: look.pajamas },
-    { ...kid, index: kidFrame.lines },
+    lines('lines'),
   ];
 }
 
@@ -68,6 +74,15 @@ export function headSteps(head: readonly number[]) {
   const [a, , c, d, x, y] = head as [number, number, number, number, number, number];
   const scale = Math.hypot(c, d);
   return { x, y, turn: Math.atan2(-c, d), scaleX: Math.sign(a) * scale, scaleY: scale };
+}
+
+/** Whether brown lines are hard to see on a colour, `#rrggbb` or `rgb(r, g, b)`. */
+function isDark(color: string): boolean {
+  const parts = color.startsWith('#')
+    ? [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16))
+    : color.match(/\d+/g)!.map(Number);
+  const [r, g, b] = parts as [number, number, number];
+  return 0.3 * r + 0.6 * g + 0.1 * b < 130;
 }
 
 /** Mixes a colour towards white, `by` of the way. */

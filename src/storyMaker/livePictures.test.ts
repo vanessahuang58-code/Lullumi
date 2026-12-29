@@ -1,0 +1,150 @@
+import { beforeEach, describe, expect, it } from '@jest/globals';
+
+import { AvatarLook } from '@/avatar/look';
+import { promiseVersion } from '@/family/promise';
+import { save } from '@/storage/device';
+
+import { picturesName, starName } from './endpoints';
+import {
+  mayPaint,
+  paintPage,
+  picturesFor,
+  sceneForPainter,
+  starOf,
+  typedNames,
+} from './livePictures';
+import { paintedChild } from './paintedChild';
+
+const painting = {
+  child: 'a 6-year-old girl in a yellow dress',
+  friends: [],
+  names: new Set<string>(),
+};
+const theChild = 'The only child in the picture is a 6-year-old girl in a yellow dress.';
+
+it("takes the child's name and typed names out of a scene", () => {
+  const scenes = ['{name} and Zara the dragon fly.', 'Zara’s wings touch Zoë.', 'Then Zoë waves.'];
+  const names = typedNames(scenes, ['dragon', 'zara', 'zoë']);
+  expect(names).toEqual(new Set(['zara', 'zoë']));
+  expect(scenes.map((scene) => sceneForPainter(scene, { ...painting, names }))).toEqual([
+    `The child and their friend the dragon fly. ${theChild}`,
+    `Their friend’s wings touch their friend. ${theChild}`,
+    `Then their friend waves. ${theChild}`,
+  ]);
+});
+
+it('says how the child, the friends and the mascots look on every page they are on', () => {
+  const friends = [
+    { name: 'Dottie', kind: 'bear', look: 'a shy bear with big wings' },
+    { name: 'Mo', kind: 'snail', look: 'a snail' },
+    { name: 'Zoe', kind: 'dragon', look: 'a blue dragon' },
+  ];
+  const paint = (scene: string) => sceneForPainter(scene, { ...painting, friends });
+  expect(paint('A shy bear named Dottie with big wings met {name}.')).toBe(
+    `A shy bear with big wings met the child. ${theChild} The bear is a shy bear with big wings.`,
+  );
+  expect(paint('Dottie hugged Mo. Lumi clapped.')).toBe(
+    `The bear hugged the snail. Lumi clapped. ${theChild} The bear is a shy bear with big wings. Lumi is a little orange fox with a white tail tip.`,
+  );
+  expect(paint('Zoe flew.')).toContain('The dragon is a blue dragon.');
+});
+
+it('keeps a long page short enough for the painter, with the looks whole', () => {
+  const scene = sceneForPainter('{name} jumped over the big moon. '.repeat(40).trim(), painting);
+  expect(scene.length).toBeLessThanOrEqual(700);
+  expect(scene).toMatch(/moon\. The only child in the picture/);
+  expect(scene.endsWith(theChild)).toBe(true);
+});
+
+it('keeps a typed word that only starts sentences, which is not a name', () => {
+  const scenes = ['Pancakes fall from the sky.', 'Everyone loves pancakes.'];
+  const names = typedNames(scenes, ['pancakes']);
+  expect(sceneForPainter(scenes[0]!, { ...painting, names })).toContain('Pancakes fall');
+});
+
+it('picks one made-up child per story, the same every time', () => {
+  const childOf = (id: string, mood = 'daytime') => paintedChild({ id, mood });
+  expect(childOf('made-1')).toBe(childOf('made-1'));
+  expect(childOf('made-1', 'bedtime')).toMatch(/pajamas$/);
+  const seen = new Set(Array.from({ length: 200 }, (_, i) => childOf(`made-${i}`)));
+  expect(seen.size).toBe(8);
+});
+
+it('shows another painted page where one is missing, so the child stays the same', () => {
+  const standIn = 'stand-in';
+  expect(picturesFor([null, 'two', null, 'four', null], standIn)).toEqual([
+    'two',
+    'two',
+    'two',
+    'four',
+    'four',
+  ]);
+  expect(picturesFor([null, null], standIn)).toEqual([standIn, standIn]);
+});
+
+const reply = (status: number, body: unknown) =>
+  (async () => ({ ok: status < 300, json: async () => body })) as unknown as typeof fetch;
+
+it('turns every answer into a picture or a reason, never an error', async () => {
+  const at = 'https://test.lullumi.app/api/paint';
+  expect(await paintPage(at, 's', 'st', reply(200, { url: 'https://p/x.jpg' }))).toEqual({
+    url: 'https://p/x.jpg',
+  });
+  expect(await paintPage(at, 's', 'st', reply(429, { reason: 'daily-limit' }))).toEqual({
+    reason: 'daily-limit',
+  });
+  expect(await paintPage(at, 's', 'st', reply(503, { reason: 'painter-unavailable' }))).toEqual({
+    reason: 'unavailable',
+  });
+  const offline = (async () => {
+    throw new Error('offline');
+  }) as unknown as typeof fetch;
+  expect(await paintPage(at, 's', 'st', offline)).toEqual({ reason: 'unavailable' });
+});
+
+describe('who stars in the pictures', () => {
+  const story = { mood: 'daytime' } as Parameters<typeof starOf>[0]['story'];
+  const look = AvatarLook.fromJS({ ...AvatarLook.process({ kid: 'boy', skin: 14 }), made: true });
+  const star = (id: string, by = look) => starOf({ id, story }, by);
+  const madeUp = (id: string) => paintedChild({ id, mood: 'daytime' });
+  const agree = (consentVersion: string) =>
+    save('family', { consentedAt: '2026-12-29T10:00:00Z', consentVersion });
+  beforeEach(() => localStorage.clear());
+
+  it("is the family's own character once a grown-up agreed to today's promise", async () => {
+    agree(promiseVersion);
+    const words = await star('made-1');
+    expect(words).toMatch(/^a 6-year-old boy with very dark brown skin and .* wearing /);
+    expect(await star('made-2')).toBe(words);
+  });
+
+  it('is a made-up child without that OK, or without a character', async () => {
+    expect(await star('made-1')).toBe(madeUp('made-1'));
+    agree('2026-12-27b');
+    expect(await star('made-1')).toBe(madeUp('made-1'));
+    agree(promiseVersion);
+    expect(await star('made-1', AvatarLook.fromJS({}))).toBe(madeUp('made-1'));
+  });
+
+  it('sends nothing for a family that agreed to an earlier promise, until they agree again', async () => {
+    agree('2026-12-27b');
+    expect(await mayPaint({ toldOfPainting: true })).toBe(false);
+    agree(promiseVersion);
+    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
+    expect(await mayPaint({})).toBe(true);
+  });
+
+  it('paints for a family without an account only what was made beside the note', async () => {
+    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
+    expect(await mayPaint({})).toBe(false);
+  });
+
+  it('stays the same child in a book that has painted pages', async () => {
+    agree(promiseVersion);
+    save(starName('made-1'), madeUp('made-1'));
+    expect(await star('made-1')).toBe(madeUp('made-1'));
+    // Painted before the child's description was kept.
+    save(picturesName('made-2'), ['https://pictures.lullumi.app/painter/pages/a.jpg', null]);
+    expect(await star('made-2')).toBe(madeUp('made-2'));
+  });
+});

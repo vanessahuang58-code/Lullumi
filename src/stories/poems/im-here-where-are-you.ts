@@ -1,9 +1,9 @@
 import type { PageTexts } from '../starter/types';
 
 export default [
-  `Luna’s the smallest. A star on her head,
-as bright as a lantern. (Her brothers have said
-that’s why they don’t lose her.) But one thing is small,
+  `Luna’s the smallest. She sleeps in a boot.
+She’s fluffy as mittens, from forehead to foot.
+Her brothers are big ones. But one thing is small,
 as small as her toes are. Her howl. That is all.`,
   `Her brothers go “OWOOOO!” like the wind on a height.
 And Luna goes “Owip!” And she howls it all right,

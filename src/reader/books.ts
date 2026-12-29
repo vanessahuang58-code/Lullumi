@@ -1,6 +1,8 @@
 import { Endpoint } from '@data-client/endpoint';
 
 import type { Language } from '@/language/language';
+import { heroBooks } from '@/heroes/books';
+import { HeroArt } from '@/heroes/heroArt';
 import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
@@ -29,9 +31,12 @@ export interface Book {
   /**
    * How the child's character shows around the pages: as painted in the builder
    * in a story the child made, or drawn the book's way in a book that stars
-   * them. A book in any other style leaves the character out.
+   * them, as saved or as `cast` draws them. A book in any other style leaves
+   * the character out.
    */
-  readonly hero?: 'painted' | StarringViews | undefined;
+  readonly hero?: 'painted' | 'cast' | StarringViews | undefined;
+  /** Draws a visitor's own child into every page, in the books that star them. */
+  readonly cast?: HeroArt | undefined;
   /** A picture of each answer at its choice moments, one list per moment; none for a made story. */
   readonly answers?: readonly (readonly Picture[])[] | undefined;
   /** The language its words are in; English when the book isn't translated. */
@@ -105,7 +110,7 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   const entry = libraryById.get(id);
   if (!entry) return null;
   const translation = translationOf(id, language);
-  const [story, moving, answers, poem] = await Promise.all([
+  const [story, moving, answers, drawings, poem] = await Promise.all([
     Promise.all([entry.load(), translation?.()]).then(
       ([english, words]) => (words ? inLanguage(english.default, words.default) : english.default),
       (cause: unknown) => {
@@ -124,6 +129,13 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
       (file) => file.default,
       () => undefined,
     ),
+    heroBooks
+      .get(id)?.()
+      .then(
+        (file) => file.default,
+        // Without them the book still opens, as it was painted.
+        () => undefined,
+      ),
     // Poems are written in English. Without its poem a book is still told as a story.
     translation
       ? undefined
@@ -134,9 +146,16 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   ]);
   const read = { story, answers, poem, language: translation ? language : 'en' } as const;
   // A book that stars the child keeps the pages made for them over any painted since.
+  // The painted answers hold another child, so its cards show each answer's emoji instead.
   const starring = starringPages(id);
-  if (starring) return { ...read, pictures: starring, hero: starringViews(id) };
+  if (starring) {
+    return { ...read, answers: undefined, pictures: starring, hero: starringViews(id) };
+  }
   const painted = paintedPages.get(id);
+  if (painted && drawings) {
+    const cast = new HeroArt(id, drawings);
+    return { ...read, answers: undefined, pictures: painted, moving, cast, hero: 'cast' };
+  }
   if (painted) return { ...read, pictures: painted, moving };
   const cover = drawnCover(id);
   return { ...read, pictures: story.scenes.map(() => cover) };

@@ -1,11 +1,16 @@
 import { afterEach, expect, it, jest } from '@jest/globals';
-import { render } from '@testing-library/react';
+import { render, renderHook, waitFor } from '@testing-library/react';
 import { useEffect } from 'react';
 
-import { narrateAs, prepareName } from './recordedVoice';
-import { useStoryteller } from './useStoryteller';
+import { narrateAs, partsOf, prepareName } from './recordedVoice';
+import { useRecorded, useStoryteller } from './useStoryteller';
 
-jest.mock('./recordedVoice', () => ({ narrateAs: jest.fn(), prepareName: jest.fn() }));
+jest.mock('./recordedVoice', () => ({
+  narrateAs: jest.fn(),
+  partsOf: jest.fn(),
+  prepareName: jest.fn(),
+  prepareNarration: () => Promise.resolve(),
+}));
 
 afterEach(() => {
   jest.clearAllMocks();
@@ -43,4 +48,13 @@ it('gets the name ready once it is typed, not each name on the way to it', () =>
   jest.advanceTimersByTime(100);
   expect(prepareName).toHaveBeenCalledTimes(1);
   jest.useRealTimers();
+});
+
+it('knows which of the words were recorded, once their lists are here', async () => {
+  jest
+    .mocked(partsOf)
+    .mockImplementation((text) => [{ words: text, clips: text === 'Peek!' ? [] : undefined }]);
+  const { result } = renderHook(() => useRecorded(['Hello, Zed.', 'Peek!']));
+  expect(result.current).toBeUndefined();
+  await waitFor(() => expect(result.current).toEqual(new Set(['Peek!'])));
 });

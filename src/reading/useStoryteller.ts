@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { narrateAs, prepareName, prepareNarration } from './recordedVoice';
+import { narrateAs, partsOf, prepareName, prepareNarration } from './recordedVoice';
 
 /**
  * Gets ready to say `text` with the storyteller, so a tap plays it at once. Text
@@ -10,6 +10,28 @@ import { narrateAs, prepareName, prepareNarration } from './recordedVoice';
  */
 export function useRecordings(text: string, asWritten = false): void {
   useEffect(() => void prepareNarration(text, asWritten), [text, asWritten]);
+}
+
+/**
+ * Gets ready to say each of `texts`, and tells which of them the storyteller
+ * recorded; undefined until that is known.
+ */
+export function useRecorded(texts: readonly string[]): ReadonlySet<string> | undefined {
+  const [known, setKnown] = useState<{ all: string; recorded: ReadonlySet<string> }>();
+  const all = texts.join('\n');
+  useEffect(() => {
+    let wanted = true;
+    const each = all.split('\n');
+    void Promise.all(each.map((text) => prepareNarration(text))).then(() => {
+      if (!wanted) return;
+      const recorded = each.filter((text) => partsOf(text).every(({ clips }) => clips));
+      setKnown({ all, recorded: new Set(recorded) });
+    });
+    return () => {
+      wanted = false;
+    };
+  }, [all]);
+  return known?.all === all ? known.recorded : undefined;
 }
 
 /** How long a name stays the same before it counts as typed. */

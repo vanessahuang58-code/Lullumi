@@ -31,6 +31,14 @@ and found it. There’s nothing that bunny can’t hear.`,
 It’s lovely. But something was missing, inside.
 A gap in the middle, a hole in the song.
 One note was still lost there. It still sounded wrong.`,
+  `So out we all tiptoed, to find it, once more.
+Is that it, beneath the big leaf? It’s a snore!
+A hedgehog’s asleep there. He’s ever so small.
+We tucked the leaf round him, the edges and all.`,
+  `You sat on a stone, and you thought about bed:
+the small yellow lamp, and the place for your head,
+and somebody’s sound, when they tuck you in tight,
+that hasn’t a word in it, soft in the night.`,
   `You closed both your eyes, and you listened. And then,
 you hummed it, so softly. You hummed it again.
 Hmmm… “That is it!” all the flowers said, low.

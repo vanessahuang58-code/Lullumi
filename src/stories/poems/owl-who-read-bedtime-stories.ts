@@ -11,7 +11,7 @@ But Grandma is fluttering. “Oh dear, oh my.
 I can’t find my glasses, as hard as I try.”`,
   `“Don’t worry. We’ll help you to look for them, too.”
 And Lumi’s tail glowed, as his tail likes to do,
-and Dream gave a nod, with her ears hanging down.
+and lit up the leaves, and the bark, old and brown.
 So off we all went, for a good look around.
 
 Thank you, {name}.`,
@@ -41,7 +41,7 @@ with pictures, and one yellow ribbon inside.`,
 The mice in the moss made a knot, and were warmed.
 The squirrels wrapped tails all around, like a shawl,
 till noses, and toes, weren’t showing at all.`,
-  `The Moonmoths turned down their own wings, one by one,
+  `The fireflies turned down their lights, one by one,
 like lamps in a house when the evening is done.
 The wood was so quiet, so cozy, so dark.
 You couldn’t have heard even one bit of bark.`,
@@ -51,7 +51,7 @@ who helped an old owl find her glasses one night.
 Your eyes had gone heavy. The book had gone light.
 
 The name in the story was {name}.`,
-  `So Lumi and Dream walked you home, to your bed,
+  `So Lumi walked with you, back home, to your bed,
 and tucked in your blanket, from toes to your head.
 And, soft, from the oak tree, came one more hoo-hoo:
 “Sweet dreams, little one. And a good night to you.”

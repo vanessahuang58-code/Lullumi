@@ -196,7 +196,6 @@ export const poems: Readonly<Record<string, () => Promise<{ readonly default: Pa
   'lighthouse-that-hummed': () => import('./lighthouse-that-hummed'),
   'lion-who-hated-losing': () => import('./lion-who-hated-losing'),
   'little-boat-that-kept-floating-back': () => import('./little-boat-that-kept-floating-back'),
-  'little-kangaroos-first-day': () => import('./little-kangaroos-first-day'),
   'little-lamp-diwali': () => import('./little-lamp-diwali'),
   'little-red-and-the-kind-wolf': () => import('./little-red-and-the-kind-wolf'),
   'little-whales-bath-bubble-song': () => import('./little-whales-bath-bubble-song'),

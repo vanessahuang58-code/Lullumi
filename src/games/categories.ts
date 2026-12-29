@@ -1,6 +1,6 @@
 import { difficulty } from '@/reading/vocab';
 
-import { shuffle, type Random } from './rounds';
+import { shuffle, type Random } from './shuffle';
 
 /**
  * Word topics for Picture Match: every word comes with a picture a child
