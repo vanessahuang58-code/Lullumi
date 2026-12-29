@@ -12,6 +12,7 @@ import {
 } from './printedBook';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/poems');
 jest.mock('@/reader/moving');
 jest.mock('@/heroes/books');
 

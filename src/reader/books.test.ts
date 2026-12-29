@@ -14,6 +14,8 @@ import { pageSide, scenes, starringPages } from './starring';
 import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
+jest.mock('@/stories/poems');
+jest.mock('@/stories/translations');
 jest.mock('./moving');
 jest.mock('@/heroes/books');
 jest.mock('@/stories/choiceArt');
@@ -48,6 +50,12 @@ describe('loadBook', () => {
     const book = await loadBook(id);
     expect(book?.pictures).toBe(pages);
     expect(pages).toHaveLength(book?.story.scenes.length ?? -1);
+  });
+
+  it('opens a book with its poem, but not one read in another language', async () => {
+    expect((await loadBook('whale-with-the-hiccups'))?.poem).toBeDefined();
+    const spanish = await loadBook('whale-with-the-hiccups', 'es');
+    expect(spanish).toMatchObject({ language: 'es', poem: undefined });
   });
 
   it('shows an unpainted book its own drawn cover on every page', async () => {

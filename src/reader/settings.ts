@@ -69,6 +69,10 @@ export function pageRestMs(rest: PageRest, words: number): number {
   return Math.min(most, Math.max(least, words * perWord));
 }
 
+/** How a book that has a poem version is told: in its usual words, or in rhyme. */
+export const tellings = ['story', 'poem'] as const;
+export type Telling = (typeof tellings)[number];
+
 /** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
 export interface NameSound {
   readonly name: string;
@@ -101,6 +105,8 @@ export class ReaderSettings extends Entity {
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
   readonly words: WordStretch = 'right';
+  /** Kept from book to book; a book with no poem version is always told as a story. */
+  readonly telling: Telling = 'story';
   /** How books look, once a grown-up picks; until then it goes by the grade. */
   readonly bookLook: BookLook | null = null;
   /** A tap on a word says it, sounds it out and tells what it means. */
@@ -137,6 +143,7 @@ export class ReaderSettings extends Entity {
       ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
+      ...(tellings.includes(input.telling!) && { telling: input.telling }),
       ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
       ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
       ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
@@ -170,6 +177,7 @@ export type ReaderSettingsValues = Pick<
   | 'nameSound'
   | 'grade'
   | 'words'
+  | 'telling'
   | 'bookLook'
   | 'wordHelp'
   | 'markNewWords'
@@ -180,7 +188,10 @@ export type ReaderSettingsValues = Pick<
 >;
 
 /** The choices in the reading help box. */
-export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings | 'bookLook'>;
+export type ReadingHelpValues = Omit<
+  ReaderSettingsValues,
+  keyof ChildSettings | 'telling' | 'bookLook'
+>;
 
 /** The child's part of the settings, which setup asks for. */
 export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' | 'words'>;

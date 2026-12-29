@@ -10,6 +10,7 @@ import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
+import { poems } from '@/stories/poems';
 import clouds from '@/stories/starter/collected-clouds';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
@@ -85,6 +86,7 @@ jest.mock('@/reader/settings', () => {
 });
 jest.mock('@/stories/choiceArt');
 jest.mock('@/stories/translations');
+jest.mock('@/stories/poems');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 
 /** Saves settings as another page would while the book stays open. */
@@ -234,6 +236,39 @@ describe('Reader', () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
     expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('tells a book as a poem once that is picked, and remembers it for the next poem', async () => {
+    renderReader('whale-with-the-hiccups');
+    fireEvent.click(await screen.findByRole('radio', { name: /Easier/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Poem/ }));
+    // A poem has one set of words.
+    expect(screen.getByRole('radio', { name: /Easier/ }).getAttribute('aria-checked')).toBe(
+      'false',
+    );
+    expect(screen.getByRole('radio', { name: /Easier/ }).getAttribute('aria-disabled')).toBe(
+      'true',
+    );
+    await openAs('Arya');
+    expect(
+      await screen.findByText(words(/^Above the sleepy seaside town\na big blue whale/)),
+    ).toBeTruthy();
+    cleanup();
+    renderReader('pancake-mountain');
+    fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+    expect(await screen.findByText(words(/^Dream has an apron/))).toBeTruthy();
+  });
+
+  it('tells a book without its poem as a story, whatever was picked before', async () => {
+    const load = jest.spyOn(poems, 'collected-clouds').mockRejectedValue(new Error('offline'));
+    save('reader-settings', { name: 'Arya', telling: 'poem' });
+    renderReader('collected-clouds');
+    await pastHero();
+    const open = screen.getByRole('button', { name: /Open the book/ });
+    expect(screen.queryByRole('radio', { name: /Poem/ })).toBeNull();
+    fireEvent.click(open);
+    expect(await screen.findByText(words(/^Arya collects clouds in glass jars!/))).toBeTruthy();
+    load.mockRestore();
   });
 
   it('shows two pages with both pictures from 3rd grade, and reads both aloud', async () => {

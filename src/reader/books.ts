@@ -6,7 +6,8 @@ import { HeroArt } from '@/heroes/heroArt';
 import { choiceArt } from '@/stories/choiceArt';
 import { coverArt } from '@/stories/coverArt';
 import { library } from '@/stories/library';
-import type { StarterStory } from '@/stories/starter/types';
+import { poems } from '@/stories/poems';
+import type { PageTexts, StarterStory } from '@/stories/starter/types';
 import { inLanguage, translationOf } from '@/stories/translations';
 import { madePictures } from '@/storyMaker/madePictures';
 
@@ -23,6 +24,8 @@ export interface Book {
   readonly story: StarterStory;
   /** One picture per page, in page order; the first is the cover. */
   readonly pictures: readonly Picture[];
+  /** The same pages told in rhyme, for a book that has a poem version. */
+  readonly poem?: PageTexts | undefined;
   /** What moves by itself in its painted pages, if anything does. */
   readonly moving?: MovingPages;
   /**
@@ -107,7 +110,7 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   const entry = libraryById.get(id);
   if (!entry) return null;
   const translation = translationOf(id, language);
-  const [story, moving, answers, drawings] = await Promise.all([
+  const [story, moving, answers, drawings, poem] = await Promise.all([
     Promise.all([entry.load(), translation?.()]).then(
       ([english, words]) => (words ? inLanguage(english.default, words.default) : english.default),
       (cause: unknown) => {
@@ -133,8 +136,15 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
         // Without them the book still opens, as it was painted.
         () => undefined,
       ),
+    // Poems are written in English. Without its poem a book is still told as a story.
+    translation
+      ? undefined
+      : poems[id]?.().then(
+          (file) => file.default,
+          () => undefined,
+        ),
   ]);
-  const read = { story, answers, language: translation ? language : 'en' } as const;
+  const read = { story, answers, poem, language: translation ? language : 'en' } as const;
   // A book that stars the child keeps the pages made for them over any painted since.
   // The painted answers hold another child, so its cards show each answer's emoji instead.
   const starring = starringPages(id);

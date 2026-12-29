@@ -64,7 +64,7 @@ export function PageWords({
           lit && { backgroundColor: light.subtle, color: light.text },
         ];
         const mark = star ? <Words style={styles.star}>⭐</Words> : null;
-        const space = at > 0 ? ' ' : '';
+        const space = token.breaks ? '\n'.repeat(token.breaks) : at > 0 ? ' ' : '';
         const press = onWord !== undefined && token.word !== '';
         return (
           <Words key={at}>

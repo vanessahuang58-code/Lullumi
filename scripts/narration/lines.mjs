@@ -3,6 +3,7 @@
 //   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { registerHooks } from 'node:module';
 
 import { answerAsked } from '../../src/reader/answerAsked.ts';
@@ -37,23 +38,31 @@ const books = new Set([
   ...Object.keys(JSON.parse(readFileSync(`${root}/src/reader/paintedPages.json`, 'utf8'))),
 ]);
 
+const storyOf = async (id) => {
+  const [file] = globSync(`src/stories/{starter,starter/*,fables}/${id}.ts`, { cwd: root });
+  if (!file) throw new Error(`No book found named ${id}`);
+  return (await import(`${root}/${file}`)).default;
+};
+
 /** The books recorded in little bits too, for repeating a few words at a time (`src/learn/`). */
 const echoBooks = ['fox-cub-who-followed-the-moon'];
 
 const [out, ...more] = process.argv.slice(2);
 const lines = [];
-for (const id of books) {
-  const [file] = globSync(`src/stories/{starter,starter/*,fables}/${id}.ts`, { cwd: root });
-  const { default: story } = await import(`${root}/${file}`);
-  // The cover's speaker, and the ending's.
+/** What a book says besides its pages: the cover's speaker, the ending's, and the choices. */
+const addCoverAndChoices = (story) => {
   lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
-  for (const levels of Object.values(story.text))
-    for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])
     lines.push(
       ask,
       ...options.flatMap(({ label, line }, index) => [answerAsked(label, index), line]),
     );
+};
+for (const id of books) {
+  const story = await storyOf(id);
+  addCoverAndChoices(story);
+  for (const levels of Object.values(story.text))
+    for (const pages of Object.values(levels)) lines.push(...pages);
   if (!echoBooks.includes(id)) continue;
   const said = Object.values(story.text).flatMap((levels) => Object.values(levels).flat());
   // An answer's line is repeated with the page it opens.
@@ -62,6 +71,13 @@ for (const id of books) {
     // A stand-in for the name, as the app cuts a page once the name is in it.
     for (const bit of echoBits(text.replaceAll('{name}', 'NAME')))
       lines.push(bit.say.replaceAll('NAME', '{name}'));
+}
+// Every poem, also of a book whose pictures are not in the app yet.
+for (const file of globSync('src/stories/poems/*.ts', { cwd: root })) {
+  if (/(^index|\.test)\.ts$/.test(basename(file))) continue;
+  const { default: poem } = await import(`${root}/${file}`);
+  addCoverAndChoices(await storyOf(basename(file, '.ts')));
+  lines.push(...poem);
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
 const all = [...new Set(lines.flatMap(sentences))];
