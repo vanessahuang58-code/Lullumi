@@ -188,17 +188,17 @@ export default {
     },
     {
       afterPage: 10,
-      ask: '{name} and Nova go to wait, just the two of them. What should {name} bring: a soft blanket, or nothing at all?',
+      ask: '{name} and Nova go to wait, just the two of them. What should {name} do first: whisper hello, or say nothing at all?',
       options: [
         {
-          icon: '🧺',
-          label: 'A soft blanket',
-          line: '{name} puts a soft blanket down on the steps, and then moves away from it.',
+          icon: '🤫',
+          label: 'Whisper hello',
+          line: '“Hello,” whispers {name}, to nobody in particular. Nothing answers. But nothing runs away.',
         },
         {
           icon: '🤲',
-          label: 'Nothing at all',
-          line: '{name} brings two empty hands, and holds them open, so that anybody could see.',
+          label: 'Say nothing',
+          line: '{name} says nothing at all, and sits with two empty hands, where anybody could see them.',
         },
       ],
     },

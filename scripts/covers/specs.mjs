@@ -7,7 +7,6 @@ import { S, kid, pal } from './shorthands.mjs';
 import batchCovers from './batches/index.mjs';
 import fableCovers from './fables/index.mjs';
 import { friendsSpecs } from './friends-specs.mjs';
-import { lumiverseSpecs } from './lumiverse-specs.mjs';
 
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
 const bunny = (x, y, s, o) => pal('bunny', x, y, s, o);
@@ -2904,4 +2903,4 @@ const library = {
 };
 
 /** Every cover, by story id. */
-export const specs = { ...library, ...batchCovers, ...fableCovers, ...lumiverseSpecs };
+export const specs = { ...library, ...batchCovers, ...fableCovers };

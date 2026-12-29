@@ -5486,16 +5486,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/friends/how-the-lullumi-friends-found-each-other'),
   },
   {
-    id: 'moon-is-closed-on-tuesdays',
-    title: 'The Moon Is Closed on Tuesdays',
-    mood: 'bedtime',
-    genre: 'friends',
-    blurb:
-      'One Tuesday night, there’s no moon. There’s only a hook in the sky, and a sign that says CLOSED. Cheddar the mouse is sure that somebody has eaten it. {name} thinks that they should go up and ask. But the moon’s old caretaker has a sore back, a bucket of polish, and one very interesting question about a bite mark.',
-    pages: 18,
-    load: () => import('./starter/lumiverse/moon-is-closed-on-tuesdays'),
-  },
-  {
     id: 'star-in-the-lost-and-found',
     title: 'The Star in the Lost and Found',
     mood: 'bedtime',
@@ -5516,16 +5506,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/lumiverse/barnabys-dream-got-out'),
   },
   {
-    id: 'red-sock-in-with-the-clouds',
-    title: 'Who Put a Red Sock in with the Clouds?',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Every Monday, the clouds come down to be washed. Dream the bunny has a list, a bell and a perfect plan. But somebody’s red sock has got into the tub, and now every cloud in the sky is pink, giggling, and raining lemonade on the mayor. Whose sock was it? {name} has only one sock on, and doesn’t want to talk about it.',
-    pages: 18,
-    load: () => import('./starter/lumiverse/red-sock-in-with-the-clouds'),
-  },
-  {
     id: 'case-of-the-green-moon',
     title: 'The Case of the Green Moon',
     mood: 'daytime',
@@ -5534,16 +5514,6 @@ export const library: readonly LibraryEntry[] = [
       'Somebody has painted the moon green. They’ve painted the pond purple, and they’ve done something terrible to the mayor’s hat. Nova the cat is on the case, with her whiskers, her notebook and her very good assistant, {name}. There are clues everywhere. But the more that they chase the painter, the more colorful it gets.',
     pages: 18,
     load: () => import('./starter/lumiverse/case-of-the-green-moon'),
-  },
-  {
-    id: 'machine-that-put-things-back',
-    title: 'The Machine That Put Things Back',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Rascal the raccoon has broken Grandma’s best cup, so he builds a machine that puts things back to how they were before. It works! It works a bit too well. The cake goes back to being flour and eggs. The sweaters go back to being sheep. And now the mayor is a baby, and somebody has to hold her.',
-    pages: 18,
-    load: () => import('./starter/lumiverse/machine-that-put-things-back'),
   },
   {
     id: 'cloud-on-stretchs-head',
@@ -5564,56 +5534,6 @@ export const library: readonly LibraryEntry[] = [
       'Gumdrop the koala has never slept one single night without his soft blue blanket. Then he finds a note on his pillow. The blanket has gone on vacation. It sends postcards: “I was a sail!” and “I was a cape!” Gumdrop tries a towel, a scarf and a pancake. Nothing works. And then comes a postcard that says HELP.',
     pages: 17,
     load: () => import('./starter/lumiverse/blanket-that-wanted-a-day-off'),
-  },
-  {
-    id: 'who-let-the-sounds-out',
-    title: 'Who Let the Sounds Out?',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Every night, Hazel the owl puts all the sounds to bed in jars. That’s why nighttime is so quiet. But this morning, {name} sneezes, the shelf falls down, and every sound jumps into the wrong place. Now the cow says ding-dong, the baby roars, and the mayor can only quack. Well, she always did that. But now she squeaks, too.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/who-let-the-sounds-out'),
-  },
-  {
-    id: 'homers-ideas-need-feeding',
-    title: 'Homer’s Ideas Need Feeding',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Every time that Homer the otter has an idea, it hatches. Now there are forty-one of them living in his house: a kite with no string, a boat with one side, and something with six legs that he can’t remember. They’re hungry, and they’re eating the curtains. What do you feed an idea? {name} finds out.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/homers-ideas-need-feeding'),
-  },
-  {
-    id: 'welcome-to-the-iceberg-hotel',
-    title: 'Welcome to the Iceberg Hotel',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Pip the penguin runs the finest hotel in the northern sea. There are nine rooms, there’s fish on every pillow, and it’s all carved out of one iceberg. The trouble is that the iceberg’s floating south. On Monday there are nine rooms. On Tuesday there are seven. “Nothing is wrong,” says Pip. “It’s just getting cozier.”',
-    pages: 17,
-    load: () => import('./starter/lumiverse/welcome-to-the-iceberg-hotel'),
-  },
-  {
-    id: 'very-small-merlin',
-    title: 'The Very Small Merlin',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Merlin the eagle has a hat, a Big Book of Plans, and very strong opinions about your parade. He wants a spell to make his problems smaller. He gets the words a tiny bit wrong. Now he’s the size of a ladybug, but his bossy voice is as big as ever. And the parade is coming right down the road that he’s standing on.',
-    pages: 18,
-    load: () => import('./starter/lumiverse/very-small-merlin'),
-  },
-  {
-    id: 'volcano-says-its-fine',
-    title: 'The Volcano Says It’s Fine',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      '“I’m FINE,” says the volcano. Its lid is rattling. There’s smoke coming out of its ears. The whole island tells it to calm down, and nothing in history has ever calmed down because somebody told it to. Mochi the panda doesn’t say anything at all. She just brings a cushion, and sits, and waits for the real answer.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/volcano-says-its-fine'),
   },
   {
     id: 'all-the-way-down-in-maples-bag',
@@ -5646,36 +5566,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/lumiverse/bramble-goes-to-the-end-of-the-world'),
   },
   {
-    id: 'dark-is-afraid-of-lulu',
-    title: 'The Dark Is Afraid of Lulu',
-    mood: 'bedtime',
-    genre: 'friends',
-    blurb:
-      'Lulu the firefly is afraid of the dark. So when night doesn’t come, she’s delighted. But the sun’s exhausted, the owls are in their pajamas at noon, and somebody very big and very soft is hiding under {name}’s bed. It’s the Dark. And it won’t come out, because it’s scared of Lulu.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/dark-is-afraid-of-lulu'),
-  },
-  {
-    id: 'dont-tell-hypa',
-    title: 'Don’t Tell Hypa',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'It’s a surprise party, and whatever you do, don’t tell Hypa. He’s a dolphin, and he’s never kept a secret in his life. But somebody tells him. Now the secret’s getting bigger inside him, and he’s swelling up like a balloon, and he’s starting to float. He’s got to hold on until sunset. He’s already over the lighthouse.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/dont-tell-hypa'),
-  },
-  {
-    id: 'keyhole-at-the-bottom-of-the-sea',
-    title: 'The Keyhole at the Bottom of the Sea',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Nori the narwhal doesn’t see what her long, twisty tusk is for. It only gets stuck in things. Then she and {name} find a keyhole at the very bottom of the sea, and it’s just the right size. Something’s knocking on the other side. Knock. Knock. Knock. Everybody says to leave it alone. But it doesn’t sound angry. It sounds like it’s asking.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/keyhole-at-the-bottom-of-the-sea'),
-  },
-  {
     id: 'tinys-egg-hatches-a-moon',
     title: 'Tiny’s Egg Hatches a Moon',
     mood: 'bedtime',
@@ -5704,86 +5594,6 @@ export const library: readonly LibraryEntry[] = [
       'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine.',
     pages: 16,
     load: () => import('./starter/lumiverse/asked-for-a-plumber-got-a-unicorn'),
-  },
-  {
-    id: 'rory-and-the-valley-where-nobody-roars',
-    title: 'Rory and the Valley Where Nobody Roars',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'In Hush Valley, the horses wear slippers and the doors wear socks, because there’s a giant asleep on the hill, and nobody must ever wake him up. It’s the worst place in the world for a lion with a very big roar. Rory holds it in. He holds it in some more. And then {name} finds a note, tied to the giant’s toe.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/rory-and-the-valley-where-nobody-roars'),
-  },
-  {
-    id: 'letters-got-loose',
-    title: 'The Letters Got Loose',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'In Signtown, a thing is whatever its sign says it is. So when the letters wriggle off the signs and run away, there’s trouble. The SHOP loses its S, and it starts to HOP. The BREAD loses its B, and it wants to READ. Everybody chases the letters. Only Braille the axolotl knows what to do with letters that won’t hold still. She’s had a lot of practice.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/letters-got-loose'),
-  },
-  {
-    id: 'letter-for-whoever-needs-it',
-    title: 'A Letter for Whoever Needs It',
-    mood: 'bedtime',
-    genre: 'friends',
-    blurb:
-      'The three Moonmoths deliver the night mail. One night, there’s a letter with no name on it. It only says, “For whoever needs it.” So who needs it? The baker does. But he knows somebody who needs it more. And she knows somebody who needs it more than that. And all night long, the letter gets fatter, and warmer, until there’s only one door left.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/letter-for-whoever-needs-it'),
-  },
-  {
-    id: 'thing-under-the-bridge',
-    title: 'The Thing Under the Bridge Is Coming to Dinner',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Dream the bunny has sent out her dinner invitations. One of them blew away, and somebody’s answered it. “I shall be delighted to come,” says the note. It’s wet, it’s got a claw mark on it, and it’s from under the bridge. Nobody has ever seen what lives under there. It’s coming at seven. And it’s bringing a dish.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/thing-under-the-bridge'),
-  },
-  {
-    id: 'sun-doesnt-want-to-get-up',
-    title: 'The Sun Doesn’t Want to Get Up',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'It’s morning, and it’s still dark. The sun won’t get up. He wants five more minutes. He’s got a tummy ache. He’s lost a shoe. So Lumi and one sleepy child climb all the way down to where the sun sleeps, to get him out of bed. It turns out that it’s hard work, getting somebody up. Ask any grown-up.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/sun-doesnt-want-to-get-up'),
-  },
-  {
-    id: 'map-that-didnt-want-to-end',
-    title: 'The Map That Didn’t Want to End',
-    mood: 'daytime',
-    genre: 'friends',
-    blurb:
-      'Lumi has found a map that talks. “Turn left,” it says. “Now turn left. Now go around the pond twice.” There’s an X at the end, and it can’t be far. But every time that they get close, the map finds a new way to go. Somebody doesn’t want this trip to be over.',
-    pages: 17,
-    load: () => import('./starter/lumiverse/map-that-didnt-want-to-end'),
-  },
-  {
-    id: 'one-too-many-on-the-night-boat',
-    title: 'One Too Many on the Night Boat',
-    mood: 'bedtime',
-    genre: 'friends',
-    blurb:
-      'Luna counts everybody onto the night boat. She always does. There are seven tickets, and seven seats. But tonight, she keeps on counting eight. Somebody’s on board who shouldn’t be. You can’t see him. But when he’s sitting next to you, you’ll know. (You might want to cover your mouth.)',
-    pages: 17,
-    load: () => import('./starter/lumiverse/one-too-many-on-the-night-boat'),
-  },
-  {
-    id: 'stars-came-down-for-soup',
-    title: 'The Night the Stars Came Down for Soup',
-    mood: 'bedtime',
-    genre: 'friends',
-    blurb:
-      'There’s a knock at the door, and it’s a star. It’s small, it’s cold, and it’s hungry. So are the four hundred behind it. Stars live on wishes, and nobody’s been making any. So Lumi, Luna and one very kind cook get out the biggest pot in the Lumiverse. But what do you put in soup, for a star?',
-    pages: 17,
-    load: () => import('./starter/lumiverse/stars-came-down-for-soup'),
   },
   {
     id: 'cinderella',
