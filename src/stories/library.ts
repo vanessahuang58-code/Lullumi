@@ -2186,6 +2186,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/tin-soldier-and-the-paper-dancer'),
   },
   {
+    id: 'twelve-princesses-and-the-thirteenth-swan',
+    title: 'The Twelve Princesses and the Thirteenth Swan',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every morning, twelve pairs of dancing shoes are full of holes, and {name} has three nights to find out why. Down a secret stair, on a lake under the ground, twelve swans turn into dancers. But the thirteenth swan won’t dance, and the lake is starting to freeze.',
+    pages: 26,
+    load: () => import('./starter/twelve-princesses-and-the-thirteenth-swan'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

@@ -495,6 +495,7 @@ import treehouseThatVisitedTheDinosaurs from './treehouse-that-visited-the-dinos
 import tryItTib from './try-it-tib';
 import tummyButterflies from './tummy-butterflies';
 import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
+import twelvePrincessesAndTheThirteenthSwan from './twelve-princesses-and-the-thirteenth-swan';
 import twelvePrincessesWhoDancedWithTheStars from './twelve-princesses-who-danced-with-the-stars';
 import twigTheLittleStarSwan from './twig-the-little-star-swan';
 import twoSnailsDisagree from './two-snails-disagree';
@@ -771,6 +772,7 @@ export const starterStories: readonly StarterStory[] = [
   fishWhoSaidYes,
   girlWhoCameInWithTheTide,
   tinSoldierAndThePaperDancer,
+  twelvePrincessesAndTheThirteenthSwan,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,
