@@ -2176,6 +2176,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/girl-who-came-in-with-the-tide'),
   },
   {
+    id: 'tin-soldier-and-the-paper-dancer',
+    title: 'The Tin Soldier and the Paper Dancer',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Private Spoon is a tin soldier with one leg who stands very well, thank you. Then the wind blows him out of the window, and he must sail home past a bossy rat, a waterfall and a hungry fish, back to the paper dancer who needs him.',
+    pages: 18,
+    load: () => import('./starter/tin-soldier-and-the-paper-dancer'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

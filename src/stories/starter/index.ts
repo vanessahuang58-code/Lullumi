@@ -481,6 +481,7 @@ import thereItIsItsAMelon from './there-it-is-its-a-melon';
 import thisBookIsNotSleepy from './this-book-is-not-sleepy';
 import thumbelinaAndTheStarSwallow from './thumbelina-and-the-star-swallow';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
+import tinSoldierAndThePaperDancer from './tin-soldier-and-the-paper-dancer';
 import tiniestSuperhero from './tiniest-superhero';
 import tinyPlanetCouldntSleep from './tiny-planet-couldnt-sleep';
 import tiptoeThroughTheSleepingTown from './tiptoe-through-the-sleeping-town';
@@ -769,6 +770,7 @@ export const starterStories: readonly StarterStory[] = [
   weaverGirlAndTheMagpieBridge,
   fishWhoSaidYes,
   girlWhoCameInWithTheTide,
+  tinSoldierAndThePaperDancer,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,
