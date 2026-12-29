@@ -104,7 +104,10 @@ interface PagePlan {
   readonly extras: readonly string[];
   /** The question asked after it, if any: the first starts them off, the others help them on. */
   readonly asks?: 'first' | 'next';
-  /** On the page that closes the story's threads, where a kind word fits: how many of its lines do. */
+  /**
+   * On the page that closes the story's threads, where a kind word fits: how many of its last lines
+   * do that, which a true thing about the friend comes before.
+   */
   readonly closes?: 1 | 2;
 }
 
@@ -682,9 +685,9 @@ function planPages({
     ending,
   ];
   const [first = [], ...others] = scenesFor(Math.floor(extra / 2));
-  // A question more once enough happens between that one and the next.
-  const halves = others.length > 1 ? asking(middle, 'next') : middle;
-  return [...start, ...first, ...toBigMoment([...halves, ...others.flat()]), ...beforeEnd];
+  // With two more adventures before the big moment's question, there is room for one here.
+  const shaped = others.length > 1 ? asking(middle, 'next') : middle;
+  return [...start, ...first, ...toBigMoment([...shaped, ...others.flat()]), ...beforeEnd];
 }
 
 /** The pages of a short book with no twist and no small adventure. */
