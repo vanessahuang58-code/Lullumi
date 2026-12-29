@@ -1,7 +1,7 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 
-import { world, worldBooks } from '@/info/content';
+import { world, worldBooks, worldShelfSize } from '@/info/content';
 import { moodList, stories } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
 import { CloudCastle } from '@/ui/CloudCastle';
@@ -31,10 +31,12 @@ export function World() {
           </Text>
           <ShelfRow
             name="Stories to open"
-            books={worldBooks[mood].flatMap((id) => {
-              const story = byId.get(id);
-              return story ? [{ story }] : [];
-            })}
+            books={worldBooks[mood]
+              .flatMap((id) => {
+                const story = byId.get(id);
+                return story ? [{ story }] : [];
+              })
+              .slice(0, worldShelfSize)}
           />
         </Stack>
       ))}

@@ -48,16 +48,16 @@ export const mascotKinds: Readonly<Record<Companion, string>> = {
   Nova: 'cat',
 };
 
-/** How long a made book can be. A longer one has more happen in it, not more words for the same. */
+/** How long a made book can be; `pagesFor` picks its pages within that. A longer one has more happen in it, not more words for the same. */
 export const bookLengths = ['short', 'medium', 'long'] as const;
 export type BookLength = (typeof bookLengths)[number];
 
 export const bookLengthInfo: Readonly<
-  Record<BookLength, { readonly label: string; readonly pages: number }>
+  Record<BookLength, { readonly label: string; readonly fewest: number; readonly most: number }>
 > = {
-  short: { label: 'Short', pages: 7 },
-  medium: { label: 'Medium', pages: 10 },
-  long: { label: 'Long', pages: 16 },
+  short: { label: 'Short', fewest: 8, most: 10 },
+  medium: { label: 'Medium', fewest: 10, most: 14 },
+  long: { label: 'Long', fewest: 14, most: 18 },
 };
 
 /** What a family asks for when they make a story. */

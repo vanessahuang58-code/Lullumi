@@ -26,7 +26,7 @@ import { readerWords, type ReaderWords } from './readerWords';
 export interface Answer {
   readonly icon: string;
   readonly label: string;
-  /** A drawing of the child doing this answer; without one, the icon shows on a moon. */
+  /** A painting of the child doing this answer; without one, the icon shows on a moon. */
   readonly picture?: Picture | undefined;
 }
 
@@ -334,7 +334,7 @@ const breathe = css.keyframes({
   to: { transform: [{ scale: 1.05 }], boxShadow: `0 0 34px 12px ${brand.starGlow}` },
 });
 
-/** A drawn answer drifts a little closer and back, so the scene feels alive. */
+/** A painted answer drifts a little closer and back, so the scene feels alive. */
 const zoom = css.keyframes({
   from: { transform: [{ scale: 1.02 }] },
   to: { transform: [{ scale: 1.08 }, { translateY: -4 }] },
@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
     boxShadow: '0 8px 20px rgba(11, 14, 54, 0.35)',
     transform: [{ scale: 1 }],
   },
-  /** A drawn card: the whole picture, shaped like a storybook page, then its words. */
+  /** A painted card: the whole picture, shaped like a storybook page, then its words. */
   drawn: {
     minHeight: 0,
     justifyContent: 'flex-start',

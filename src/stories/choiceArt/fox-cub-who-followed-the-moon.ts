@@ -4,7 +4,7 @@ import choiceFoxCubWhoFollowedTheMoon01 from '@/assets/choices/fox-cub-who-follo
 import choiceFoxCubWhoFollowedTheMoon10 from '@/assets/choices/fox-cub-who-followed-the-moon/1-0.webp';
 import choiceFoxCubWhoFollowedTheMoon11 from '@/assets/choices/fox-cub-who-followed-the-moon/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceFoxCubWhoFollowedTheMoon00, choiceFoxCubWhoFollowedTheMoon01],
   [choiceFoxCubWhoFollowedTheMoon10, choiceFoxCubWhoFollowedTheMoon11],

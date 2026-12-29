@@ -81,6 +81,12 @@ describe('loadBook', () => {
     expect(book?.answers).toHaveLength(book?.story.choices?.length ?? -1);
   });
 
+  it('shows no other child on the answers of a book that stars the visitor', async () => {
+    const book = await loadBook('sock-monster-who-wanted-a-pair');
+    expect(book?.story.choices).toBeDefined();
+    expect(book?.answers).toBeUndefined();
+  });
+
   it('still opens a book whose answer pictures could not download', async () => {
     const answers = jest
       .spyOn(choiceArt, 'whale-with-the-hiccups')

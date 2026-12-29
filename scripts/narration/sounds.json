@@ -1,5 +1,6 @@
 {
   "words": {
+    "t-t-trick": "tətətɹˈɪk",
     "f-f-fine": "fəfˈaɪn",
     "f-f-feel": "fəfˈiːl",
     "d-d-d": "dədədˈʌ",
@@ -687,9 +688,32 @@
     "zoomsomest": "zˈuːmsəmɪst",
     "roarsomest": "ɹˈɔːɹsəmɪst",
     "roarsome": "ɹˈɔːɹsəm",
-    "he'e": "hˈeɪeɪ"
+    "he'e": "hˈeɪeɪ",
+    "achooo+": "ɐtʃˈuː",
+    "aaagh": "ˈɑːɡ",
+    "grrreat": "ɡɹˈeɪt",
+    "hummm+": "hˈʌm",
+    "errr+": "ˈɜː",
+    "ew": "ˈuː",
+    "t-trick": "tətɹˈɪk",
+    "id": "ˈɪd",
+    "th": "ðˈʌ",
+    "wo": "wˈʊ",
+    "echidna": "ɪkˈɪdnə",
+    "habibti": "hæbˈiːbti",
+    "cafe": "kæfˈeɪ",
+    "finnegan": "fˈɪnɪɡən",
+    "isla": "ˈaɪlə",
+    "odile": "oʊdˈiːl",
+    "rui": "ɹwˈeɪ",
+    "iokwe": "jˈɑːkweɪ",
+    "takin": "tˈɑːkɪn",
+    "bmmf": "bˈʌmf",
+    "yowww": "jˈaʊ",
+    "yowwww": "jˈaʊ"
   },
   "by_grammar": {
+    "y": { "": "wˈaɪ" },
     "zzz": { "": "zˈɪz" },
     "live": {
       "": "lˈɪv",
@@ -910,9 +934,19 @@
     "should [^.?]* <use>:": "jˈuːz",
     "says with a <bow>": "bˈaʊ",
     "<bow> tie": "bˈoʊ",
-    "learn with, then <read> it": "ɹˈiːd"
+    "learn with, then <read> it": "ɹˈiːd",
+    "<y>… y… y": "jˈɛ",
+    "y… <y>… y": "jˈɛ",
+    "y… y… <y>": "jˈɛ",
+    "takes nine <bows>": "bˈaʊz",
+    "<Bow> to a dog": "bˈaʊ",
+    "open and <close>": "klˈoʊz",
+    "purple goat <bows>": "bˈaʊz",
+    "small <tear> in": "tˈɛɹ",
+    "with a <bow>, or with": "bˈaʊ"
   },
   "names": {
+    "IT": "ˈɪt",
     "Rabi": "ɹˈɑːbi",
     "Johannes": "joʊhˈɑːnɪs",
     "Cai": "tsˈaɪ",

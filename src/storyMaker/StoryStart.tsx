@@ -25,7 +25,7 @@ import { StyleSheet, Text as Words, View, type TextInput } from 'react-native';
 import { AccountPerks } from '@/account/AccountPerks';
 import { accounts } from '@/account/accounts';
 import { SignUpButton } from '@/account/SignUpButton';
-import { voicePromise } from '@/family/promise';
+import { paintingPromise, voicePromise } from '@/family/promise';
 import { longestSaid } from '@/safety/safetyNotes';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
@@ -38,7 +38,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 
 import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
-import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds } from './types';
+import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds, type BookLength } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
 
 const ideaQuestion = 'What should the story be about?';
@@ -356,8 +356,14 @@ export function KindPicker({
 const lengthQuestion = 'How long?';
 const lengthsAloud = [
   lengthQuestion,
-  ...bookLengths.map((b) => `${bookLengthInfo[b].label}: ${bookLengthInfo[b].pages} pages.`),
+  ...bookLengths.map((b) => `${bookLengthInfo[b].label}: ${pagesInWords(b)}.`),
 ].join(' ');
+
+/** "8 to 10 pages" */
+function pagesInWords(length: BookLength): string {
+  const { fewest, most } = bookLengthInfo[length];
+  return `${fewest} to ${most} pages`;
+}
 
 /** How long the book is. Without a starter it rests, while the page gets ready. */
 export function LengthPicker({
@@ -378,6 +384,9 @@ export function LengthPicker({
         <Text role="label" style={styles.shrink}>
           {lengthQuestion}
         </Text>
+        <InfoTip label={`About: ${lengthQuestion}`}>
+          The more you tell Lumi, the more pages the story has. Older children get a few more, too.
+        </InfoTip>
       </Inline>
       <ByDay>
         <View
@@ -386,7 +395,7 @@ export function LengthPicker({
           accessibilityLabel="How long the book is"
         >
           {bookLengths.map((b) => {
-            const { label, pages } = bookLengthInfo[b];
+            const { label } = bookLengthInfo[b];
             const selected = b === starter?.length;
             return (
               <Card
@@ -401,7 +410,7 @@ export function LengthPicker({
                   byDay && selected && styles.pickedByDay,
                 ]}
                 accessibilityRole="radio"
-                accessibilityLabel={`${label}, ${pages} pages`}
+                accessibilityLabel={`${label}, ${pagesInWords(b)}`}
                 {...a11yState({ checked: selected })}
                 disabled={!starter}
                 onPress={() => starter?.pickLength(b)}
@@ -410,7 +419,7 @@ export function LengthPicker({
                   {label}
                 </Text>
                 <Text role="bodySm" tone="secondary" style={styles.centered}>
-                  {pages} pages
+                  {pagesInWords(b)}
                 </Text>
               </Card>
             );
@@ -457,6 +466,9 @@ export function MakeRow({
         </Text>
       ) : null}
       {starter ? <Stars starter={starter} /> : null}
+      <Text role="bodySm" tone="secondary" testID="painting-promise">
+        {paintingPromise.beside}
+      </Text>
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap {label} to try again.

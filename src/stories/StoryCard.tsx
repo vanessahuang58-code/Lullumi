@@ -3,7 +3,7 @@ import { Image } from '@/ui/Image';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
-import { moodLabel, type Story } from './catalog';
+import { moodLabel, moodsOf, type Story } from './catalog';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
@@ -17,7 +17,7 @@ export function StoryCard({
 }: {
   readonly story: Story;
   readonly href?: Href;
-  /** For a wide book: bigger words, and the whole title however long. */
+  /** For a wide book: bigger words. */
   readonly big?: boolean;
 }) {
   return (
@@ -29,7 +29,7 @@ export function StoryCard({
             style={styles.cover}
             accessibilityLabel={`Cover of ${story.title}`}
           />
-          <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
+          <Text role="label" style={big && styles.bigTitle}>
             {story.title}
           </Text>
           {story.blurb ? (
@@ -44,13 +44,16 @@ export function StoryCard({
             align={big ? 'center' : 'start'}
             style={!big && styles.stacked}
           >
-            <Badge
-              tone={story.mood === 'bedtime' ? 'accent' : 'neutral'}
-              variant="soft"
-              size={big ? 'md' : 'sm'}
-            >
-              {moodLabel(story.mood)}
-            </Badge>
+            {moodsOf(story).map((kind) => (
+              <Badge
+                key={kind}
+                tone={kind === 'bedtime' ? 'accent' : 'neutral'}
+                variant="soft"
+                size={big ? 'md' : 'sm'}
+              >
+                {moodLabel(kind)}
+              </Badge>
+            ))}
             <Text role={big ? 'body' : 'caption'} tone="secondary">
               {story.pages} pages
             </Text>

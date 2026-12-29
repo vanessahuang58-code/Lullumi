@@ -80,9 +80,11 @@
 "It’s a rainy night.": ["ec80268656c339a18a752f9893a58e5a"],
 "It’s so easy.": ["50c7ce6a3f7325a714d0941c7e9eae05"],
 "It’s so loud that they all stop running around.": ["f4f85df2d9f092219ea9a48e52af903c"],
+"It’s the best splash that there’s ever been on that street.": ["8130cc7a4106357db0d279bac262af07"],
 "I’ll wait.": ["84a9dffc16b8c12f5637e57ef4ce46a4"],
 "I’m only saying this once.": ["1125ca01251c29fc14be026d5c6b5e78"],
 "Kiko puts both paws over his mouth.": ["824fe3c0d222a0fe3c1d2112e53789d8"],
+"Kip pats her on the arm.": ["23440686bd5f442e8c235dcc6aa739c7"],
 "Knock ONCE, and wipe your feet (Flo).”": ["ccce947d9175a504d9cf56705a8d17c4"],
 "Lucky sneakers?": ["47c00166564424944be10c43e6bfbd01"],
 "Lumi notices the bubble floats wherever they look.": ["21626babf70034736b7ae396cc68ba1f"],
@@ -280,6 +282,7 @@
 "“Shall I ask the sheep?": ["0b621b22c3fae3b2e82115dc69b46f36"],
 "“Shh, everybody!": ["010070617ea6ce390f2c3a6d9a6bfb47"],
 "“Shine, shine, ours,” sings Cora.": ["cf2654ca7da04b1f9e600702da424847"],
+"“Somebody else is lost, too!”": ["28b22cf182c380e1d121268e69df4cdc"],
 "“Sorry, Papa.": ["75dd23c71731fac35af289d4e206b815"],
 "“Still fine,” said Wenna, and grabbed her broom to fly off to market.": ["1b74cfdc5251e00ea29fc25172213bf1"],
 "“Swappity-swoo!” says the Swapperoo.": ["5c4ae4a4a5fad634428a6eaa6ffd4e8f"],
@@ -294,6 +297,7 @@
 "“Watch your feet!” says {name}.": ["1388dcea641ec8cf11d5d1fb59a87725", 0.02, "{name}."],
 "“We’re not broken, dear,” says Mother Duck.": ["5ea0f20e6ad27aba153cace9f4bef96d"],
 "“What can you really do?” asks {name} kindly.": ["b2c19f0b496a6f96bc47c091d6aee5b8", 0.02, "{name}", 0.02, "33472f33126cc168f0bf5a4d45b9b999"],
+"“Who?” he says.": ["cbab7d19c4abd91d9960d74d5c6d15e2"],
 "“Will she?": ["1936cb6614d7199791a2aab1b8241ffd"],
 "": []
 }

@@ -129,6 +129,8 @@ BODY = {
 }
 NEAR = {}
 HANDS = {1: [FAR[1]]}
+# the room between the ear and the jaw, whose light passes for skin
+CHINKS = {6: [box(184, 392, 209, 408)]}
 # A spot in each bare patch of arm, hand and leg: the ink around it closes it off. As printed.
 SPOTS = {
     1: [(290, 656), (190, 715), (395, 718), (235, 950), (330, 950), (218, 1008), (355, 993)],

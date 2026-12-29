@@ -145,35 +145,39 @@ export const world = {
 
 /**
  * Books whose pictures show the hero a visitor makes, in the front page's order.
- * The first has its own page to make the hero on. The boldest looks come next, each unlike
- * the one before it.
+ * The first has its own page to make the hero on. It and the next four show before
+ * the arrow is tapped, so each has a different child, with their own face and hair.
  */
 export const starringBooks: readonly string[] = [
   'sock-monster-who-wanted-a-pair',
-  'hush-goes-the-wheat',
+  'journey-of-a-raindrop',
+  'day-the-colors-got-mixed-up',
+  'butterflys-big-change',
+  'bubblegum-bubble-ride',
+  'great-galaxy-bubble',
+  'great-jelly-wobble',
+  'moonmoths-lost-lullaby',
   'mermaid-who-lost-her-voice',
+  'hush-goes-the-wheat',
+  'collected-clouds',
+  'captain-whiskers',
+  'hero-school-test-day',
+  'haunted-house-pumpkin-street',
   'easter-egg-mystery',
   'why-do-we-sleep',
   'robot-who-couldnt-follow-instructions',
-  'great-jelly-wobble',
-  'haunted-house-pumpkin-street',
-  'moonmoths-lost-lullaby',
-  'captain-whiskers',
-  'great-galaxy-bubble',
-  'dinosaur-who-ate-the-homework',
-  'collected-clouds',
-  'forest-that-forgot-to-glow',
-  'bubblegum-bubble-ride',
   'dragon-who-only-blew-bubbles',
-  'hero-school-test-day',
-  'butterflys-big-change',
-  'day-the-colors-got-mixed-up',
-  'journey-of-a-raindrop',
+  'dinosaur-who-ate-the-homework',
+  'forest-that-forgot-to-glow',
 ];
+
+/** The most books on each half of our world's shelf. */
+export const worldShelfSize = 12;
 
 /**
  * Each half of our world's shelf, in order: painted books, short ones among long
- * ones, that look different from their neighbors.
+ * ones, that look different from their neighbors. The shelf shows the first
+ * `worldShelfSize` that families can find now, so the last few fill in for a book held back.
  */
 export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
   bedtime: [
@@ -189,6 +193,9 @@ export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
     'star-queen-and-the-frozen-garden',
     'cloud-that-followed-lumi',
     'dream-boat-on-the-milky-way',
+    'mermaid-sleepover',
+    'whale-with-the-hiccups',
+    'mother-holle-and-the-snow-quilts',
   ],
   daytime: [
     'haunted-house-pumpkin-street',
@@ -203,5 +210,8 @@ export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
     'kite-that-pulled-us-across-the-sea',
     'great-galaxy-bubble',
     'secret-garden-kingdom',
+    'puddle-kid-wont-copy',
+    'treehouse-that-visited-the-dinosaurs',
+    'royal-tea-party-and-the-dragon',
   ],
 };

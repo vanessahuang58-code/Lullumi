@@ -4,7 +4,7 @@ import choiceLanternThatWouldntLetGo01 from '@/assets/choices/lantern-that-would
 import choiceLanternThatWouldntLetGo10 from '@/assets/choices/lantern-that-wouldnt-let-go/1-0.webp';
 import choiceLanternThatWouldntLetGo11 from '@/assets/choices/lantern-that-wouldnt-let-go/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceLanternThatWouldntLetGo00, choiceLanternThatWouldntLetGo01],
   [choiceLanternThatWouldntLetGo10, choiceLanternThatWouldntLetGo11],
