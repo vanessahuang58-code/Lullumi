@@ -36,4 +36,12 @@ describe('recommend', () => {
     expect(artStyles.some((s) => s.profile.off)).toBe(false);
     expect(artStyles.map((s) => s.number)).not.toContain(75);
   });
+
+  it('offers the fairy tale looks for princess, Renaissance and magic forest ideas', () => {
+    const names = (idea: string) => recommend(idea, artStyles).top.map((r) => r.style.name);
+    expect(names('a princess in a tower')).toContain('Blossom Tower Pastel');
+    expect(names('a renaissance painter')).toContain('Flower Crown Watercolour');
+    expect(names('a kind witch in a mushroom cottage')).toContain('Candy Cottage Twilight');
+    expect(names('a swan princess who dances')).toContain('Moonlit Swan Ballet');
+  });
 });

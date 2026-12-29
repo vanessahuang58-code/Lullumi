@@ -1237,7 +1237,8 @@ export const addedStyles = [
 ];
 
 // Styles 228-232, added 12-26 from cover pictures Vanessa loved. Numbers 213-227 belong to
-// the famous-art styles kept in the project files, so these carry their own numbers.
+// the famous-art styles kept in the project files, so these carry their own numbers
+// (219 is one of them: it joined the matcher when Vanessa sent a picture in that look).
 export const laterStyles = {
   228: [
     'Shiny Balloon Candy World',
@@ -1322,5 +1323,78 @@ export const laterStyles = {
     'glowing glass figurines magical night sky children illustration',
     'Never show broken or sharp glass.',
     'magical,wonder,exciting,joyful,grand | magic,sky,space,star,flying,castle,ocean,sea-creature,wish,adventure,fairy,dream | sleepy,spooky,sad | 5 4 4 c 5 3 | 2-8 | a,h,c | ',
+  ],
+  // 219 and 235-239: the seven fairy tale, holiday and dreamy pictures Vanessa sent on 12-29.
+  219: [
+    'Klimt Golden Patterns',
+    'world',
+    'Trees, robes and little towns covered in gold spirals, stars and tiny squares, like treasure.',
+    'Holidays, kings and queens, family love, old cities',
+    'both',
+    '#c9a227 #22315f #3e6e5a #e9d7a0',
+    'gold leaf',
+    'gustav klimt tree of life gold pattern',
+    'Check patterns at full size: no hooked crosses and no eye shapes.',
+    'festive,magical,tender,grand,wonder | holiday,festival,winter,snow,family,castle,princess,history,art,legend,city | silly,loud,robot,spooky | 2 5 3 w 4 3 | 4-9 | h,a | ',
+  ],
+  235: [
+    'Moonlit Swan Ballet',
+    'dream',
+    'Swirling petal skirts, white swans and rose petals glowing on a dark, sparkling pond.',
+    'Princess tales, dancing, swans, enchanted gardens',
+    'both',
+    '#1f4a4d #e58fb8 #6aa9dc #f5f3f0',
+    'glow',
+    'swan lake ballet storybook digital painting pond',
+    'Dresses stay modest; never a sad or sinking figure.',
+    'magical,dreamy,wonder,tender,grand,festive | princess,dance,magic,bird,river,garden,fairy,wish,music,castle | silly,loud,robot,food | 2 4 2 c 3 3 | 3-9 | h,a | ',
+  ],
+  236: [
+    'Candy Cottage Twilight',
+    'dream',
+    'Crooked purple cottages with glowing windows, candy lamps and giant spotted mushrooms.',
+    'Fairy tale forests, kind witches, gnomes, Halloween fun',
+    'both',
+    '#5b3a8c #e0559b #2f7f86 #ffd98a',
+    'glow',
+    'whimsical purple mushroom cottage night illustration',
+    'Check for faces hiding in windows, stones and trees.',
+    'magical,mysterious,cozy,playful,wonder,tender | fairy,forest,magic,village,home,candy,night,halloween,legend,monster | robot,sport,city,sad | 3 5 2 c 5 3 | 3-9 | h,a,c,o | ',
+  ],
+  237: [
+    'Blossom Tower Pastel',
+    'wash',
+    'Fine pastel lines, long flowery braids and curtains of lilac blossom on clean white paper.',
+    'Princess tales, spring, gardens, quiet kindness',
+    'day',
+    '#c3a6dc #f3b9cc #f6e7c8 #8d93b8',
+    'wash',
+    'pastel princess wisteria watercolor illustration',
+    'Never copy a film princess; nobody sits unsafely on a high ledge.',
+    'tender,dreamy,calm,magical | princess,garden,spring,castle,feelings,friendship,fairy,wish,bird | loud,robot,monster,spooky | 1 2 5 n 1 3 | 3-9 | h,a | ',
+  ],
+  238: [
+    'Flower Crown Watercolour',
+    'wash',
+    'Rich old-fashioned watercolor of flower crowns, lace, satin and sparkles.',
+    'Princess tales, Renaissance courts, balls, true stories from long ago',
+    'both',
+    '#6f5494 #6e93c8 #e8c069 #e6e1ec',
+    'wash',
+    'renaissance princess flower crown watercolor painting',
+    'Eyes always visible, modest necklines, no film princess likeness.',
+    'grand,tender,magical,wonder,nostalgic | princess,history,castle,art,magic,wish,garden,dance,legend | silly,loud,robot,monster,vehicle | 2 4 4 n 3 3 | 4-9 | h,a | ',
+  ],
+  239: [
+    'Starry Golden Kingdom',
+    'world',
+    'A golden castle, a flower pond and a sky of big golden stars, like an old tapestry.',
+    'Kingdoms, wishes, legends, folk tales from many lands',
+    'both',
+    '#14264d #d9a441 #2f4a3a #f3e3c3',
+    'gouache',
+    'folk art golden castle starry night gouache painting',
+    'Keep characters big enough to see.',
+    'wonder,grand,magical,calm,dreamy | castle,princess,legend,star,moon,night,wish,mountain,forest,festival,magic | loud,robot,silly | 1 5 2 n 3 3 | 3-9 | h,a,c | ',
   ],
 };

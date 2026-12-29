@@ -96,6 +96,7 @@ export const inspiration = {
   207: { by: 'picture books made from cut, hand-painted paper shapes' },
   208: { by: 'softly glowing digital portraits in modern picture books' },
   209: { pd: false, by: 'Jerry Pinkney, who painted golden, true-to-life animals and children' },
+  219: { pd: true, by: 'Gustav Klimt\'s "Tree of Life" in the Stoclet Frieze (1909)' },
 };
 
 // The sentence the star page adds to the fun fact.
