@@ -14,7 +14,7 @@ registerHooks({
     return next(/^\.{1,2}\/[^.]+$/.test(name) ? `${name}.ts` : name, context);
   },
 });
-const { echoBits, echoSizes } = await import('../../src/reading/echo.ts');
+const { echoBits } = await import('../../src/reading/echo.ts');
 
 const root = `${import.meta.dirname}/../..`;
 
@@ -37,7 +37,7 @@ const books = new Set([
   ...Object.keys(JSON.parse(readFileSync(`${root}/src/reader/paintedPages.json`, 'utf8'))),
 ]);
 
-/** The books recorded in little bits too, for "Repeat after me". */
+/** The books recorded in little bits too, for repeating a few words at a time (`src/learn/`). */
 const echoBooks = ['fox-cub-who-followed-the-moon'];
 
 const [out, ...more] = process.argv.slice(2);
@@ -59,10 +59,9 @@ for (const id of books) {
   // An answer's line is repeated with the page it opens.
   said.push(...(story.choices ?? []).flatMap(({ options }) => options.map(({ line }) => line)));
   for (const text of said)
-    for (const size of echoSizes)
-      // A stand-in for the name, as the app cuts a page once the name is in it.
-      for (const bit of echoBits(text.replaceAll('{name}', 'NAME'), size))
-        lines.push(bit.say.replaceAll('NAME', '{name}'));
+    // A stand-in for the name, as the app cuts a page once the name is in it.
+    for (const bit of echoBits(text.replaceAll('{name}', 'NAME')))
+      lines.push(bit.say.replaceAll('NAME', '{name}'));
 }
 for (const file of more) lines.push(...JSON.parse(readFileSync(file, 'utf8')));
 const all = [...new Set(lines.flatMap(sentences))];

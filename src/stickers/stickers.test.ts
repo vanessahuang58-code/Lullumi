@@ -5,6 +5,7 @@ import { save } from '@/storage/device';
 import {
   addReading,
   chooseFriend,
+  winSticker,
   earnedBy,
   pageStars,
   StickerBook,
@@ -70,5 +71,14 @@ describe('the claw machine', () => {
     expect(stickers.map(({ friend }) => friend)).toEqual(['pip', 'luna']);
     save('stickers', { stickers: [{ ...old, at }], reads: {} });
     expect((await chooseFriend.fetch('luna')).stickers[0]!.friend).toBe('pip');
+  });
+
+  it('gives one more sticker for a won quiz', async () => {
+    const old = { friend: 'pip', gold: true } as const;
+    save('stickers', { stickers: [old], reads: {} });
+    expect((await winSticker.fetch('luna')).stickers).toEqual([
+      old,
+      { friend: 'luna', gold: false },
+    ]);
   });
 });

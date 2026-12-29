@@ -12,10 +12,16 @@ export function useWide() {
 }
 
 /**
+ * A size only a browser can work out, such as `50vh`; it takes any CSS length
+ * where React Native's types want a number. Phones' apps use `otherwise`.
+ */
+export const cssSize = <T>(css: string, otherwise: T) =>
+  Platform.OS === 'web' ? (css as unknown as number) : otherwise;
+
+/**
  * A size that grows with the browser's window, between `least` and `most`:
  * `share` is its percentage of the window's width. The browser works it out, so
  * the pre-rendered page is right from its first look. Phones' apps use `least`.
  */
 export const fluid = (least: number, share: number, most: number) =>
-  // The browser takes any CSS length where React Native's types want a number.
-  Platform.OS === 'web' ? (`clamp(${least}px, ${share}vw, ${most}px)` as unknown as number) : least;
+  cssSize(`clamp(${least}px, ${share}vw, ${most}px)`, least);

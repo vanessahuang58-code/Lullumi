@@ -148,6 +148,11 @@ nightingale,Forest and woodland
 cuckoo,Forest and woodland
 tawny owl,Forest and woodland
 badger cub,Forest and woodland
+fox,Forest and woodland
+wolf,Forest and woodland
+panda,Forest and woodland
+bee,Forest and woodland
+worm,Forest and woodland
 jaguar,Jungle and rainforest
 ocelot,Jungle and rainforest
 margay,Jungle and rainforest
@@ -315,6 +320,9 @@ klipspringer,Savanna and grassland
 honey badger,Savanna and grassland
 rock hyrax,Savanna and grassland
 lappet-faced vulture,Savanna and grassland
+elephant,Savanna and grassland
+hippo,Savanna and grassland
+rhino,Savanna and grassland
 Bactrian camel,Desert
 fennec fox,Desert
 sand cat,Desert
@@ -407,6 +415,7 @@ Svalbard reindeer,Polar and mountain
 sea otter,Polar and mountain
 krill,Polar and mountain
 ice fish,Polar and mountain
+whale,Ocean
 blue whale,Ocean
 humpback whale,Ocean
 orca,Ocean

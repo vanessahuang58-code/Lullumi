@@ -15,6 +15,7 @@
 "Bettony Beaver carves wood.": ["bb1f4f48677b7da1f2eccfcfcbe53e9c"],
 "Bramble opens her umbrella, and everyone squeezes underneath it, giggling.": ["411254f5f3b6c6b65dcdd15228a32a49"],
 "Breezle stares at the shiny buttons.": ["a41f0535911ccccab9d2a8ff6b64d02e"],
+"But I have a question.": ["97e961cfbc6fb2b9074583c4aa6b28be"],
 "But Tagalong jingles and jingles.": ["f1e51f8bd19f6c203f40528505b61c32"],
 "But everything for the picnic is down at the bottom of the cliff, and nobody can carry it up!": ["13346fe2e66ffff2bfa0555cdb6d8dab"],
 "But it comes out a squeak, like a squeaky dog toy.": ["91030153ec342fa57e819eb59d751755"],
@@ -25,6 +26,7 @@
 "Comb each one before you return it.": ["8b903ea354a1c4baedc5281aede4ce8b"],
 "Dahlia only walks when somebody says a rhyme.": ["41d3558fd77ccdd5e592d07f2175f703"],
 "Every last wisp.”": ["9f1286e6e5ac5eda164ed61806dcddb7"],
+"Everybody goes very still.": ["54897bbf8e21ed6472236747676f076b"],
 "Fidget can’t remember which spot is the seed, and the sprout is wobbling.": ["5b395fb71554604fb7d29136c053f18d"],
 "Fireflies blink in the long grass.": ["4734cdd6070fdb73e20a862d2d5622bf"],
 "Goodnight, Peekabella.": ["bb8f271bfc9de14a9019b6a1fce9b9aa"],
@@ -183,6 +185,7 @@
 "[ti]dyup": ["b4138ff32123d70830dc8b39b1d35cde"],
 "[twit]ches": ["7961d081e5a54286615760508138b281"],
 "[yoo]hoowhooo": ["e0590cb1211b42c18324c541edd8755f"],
+"a[ris]tocles": ["37ff280adafcb3fc85c46ed950b7ca5b"],
 "achoochoo[choo]choo": ["d2e096b140f5627839522b1d364551a2"],
 "ad[just]ing": ["ca74075bf7cfda3fd0e63026a41dd885"],
 "alger[nons]": ["70221e4f3cad1f2a889f8e186765d51d"],
@@ -211,6 +214,7 @@
 "slices": ["684c1716d72ef39cbc0f01f0535af336"],
 "stolen": ["cc363eb5eff15ac773a7b85fc567c50e"],
 "under[stands]": ["1d318d8836ce437ba4c533748c0808f6"],
+"united": ["ee2c8cbf9c74f42b32bf6a149a9d1b77"],
 "washes": ["ee5ee1d2c27bf9e977e99962a9c284da"],
 "wea[thered]": ["2db7bb54843e222859c245e9000ea32c"],
 "wipe": ["606ed05ef479784554efb25aed27c128"],
@@ -259,5 +263,6 @@
 "“YOISHO!” shouts Grandpa Tetsu, much too loudly, every single time, so loudly that the icicles wobble.": ["12b4e901425c69b7441ac58ef13ea1b1"],
 "“Yes, just a bat,” says Pipistrella.": ["db999fecd34269b5960ed02132254c57"],
 "“You don’t?”": ["3e7844dfd7e021ab7bc75bcea207b9b5"],
+"“You had a long day at work,” says {name}.": ["c5ba74ab6d2bf9e76f22aa389bba1bf3", 0.02, "{name}."],
 "": []
 }

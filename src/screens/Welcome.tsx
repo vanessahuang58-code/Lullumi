@@ -120,7 +120,8 @@ function Setup() {
 
   const at = grownUpSteps.indexOf(step);
   return (
-    <Page>
+    // Each step opens at its top, however far down the last one was read.
+    <Page key={step}>
       <Stack gap="5">
         {at >= 0 ? (
           <Text role="caption" tone="secondary" style={styles.center}>

@@ -42,6 +42,7 @@
 "Here is his mane, thin and silver as dandelion fluff.": ["f6814d9f73e4a9d42abe421df380075e"],
 "Here is the heavy black pan, ticking as it heats.": ["2bb6a830b7a516f4b3beda36141e54ca"],
 "He’s a cat, and he makes a newspaper.": ["a7d95360c32fe49e5ee8f5259df60fbf"],
+"He’s wrinkled, and he has nineteen stamps.": ["609eba55529b44c9a119060fb6bd5cbc"],
 "Huge.": ["eb8a47f3440dd9badd3dae285f2c9c1d"],
 "I feel faint!” she says.": ["dacfa5dead01bb4e3180ad3f3fa37aa7"],
 "I live under the old windmill.": ["df29b118e8b7a6df4b1054df3cb48d89"],
@@ -75,6 +76,7 @@
 "Mr. Waverly, the lighthouse keeper with the very long beard, calls with a puzzle: “The water in Moonshell Bay is glowing!": ["071b72c5de399aeac781b396357284b7"],
 "Mrs Gruntle sniffs a long sniff.": ["527b321679bddd328d5f9def84d03d5d"],
 "Mum tucks a tea towel under her chin like a napkin.": ["6ed80a5dbb70fd574b19d1b01f0f21e0"],
+"Mustard leans over.": ["db195bbf837af410e1c429bd52a96936"],
 "Next night, the shape nibbles one thistle, very politely.": ["3cf2a7e95d71b86746f1da5836dc244f"],
 "Next year, I’ll go first.”": ["328bf8dce7c56df6928937e2261ed187"],
 "Nobody wants her.": ["60eac75be081b08792a89c7e29c3e9d3"],
@@ -147,8 +149,10 @@
 "We just have to catch it!”": ["71ed3500be150044e3de5eefe4068664"],
 "What should {name} give the little hermit crabs: a pearly shell to try, or a smooth pebble to rest on?": ["2b5c72c54e4804942eb4f1a83c8e8f7f", 0.02, "{name}", 0.02, "6e49100b98a88123cfeb8b3f27befd25"],
 "You’re on a hill at night.": ["59e36be7e2c53b08001854df809a2904"],
+"[ban]gladesh": ["8893744606b1bbb077cc4f5337ee23a3"],
 "[bra]very": ["372dfb5a209ef360b0f9a7ad31f47c7d"],
 "[dam]bert": ["c4c6100a8d47face41f01ae64582ff8f"],
+"[ed]ward": ["af8eda94f671c06f5320296824fb8d37"],
 "[fol]low": ["4868638f283171ee91ffbd61fb63eb2f"],
 "[gnat]sized": ["d3946722851c3bb205a853c140a988db"],
 "[grum]pleton": ["8f249a81273dc7c85b5da0f95447e02f"],
@@ -224,5 +228,6 @@
 "“Want to chase that stag right off the hill?": ["5f8af65a724a43c115a5dac0bcec3fd9"],
 "“We’ll rain down again someday.": ["ea757e30848464b57ee0ca45831ec1ee"],
 "“Who would like to go first?”": ["33ceebd88a884ca411a8f177099119b9"],
+"“You were mad that you were losing,” says {name}.": ["9a4c51c476c4f7f3b325a2f2e2c9a542", 0.02, "{name}."],
 "": []
 }

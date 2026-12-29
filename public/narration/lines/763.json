@@ -29,6 +29,7 @@
 "For grown-ups: When a friend asks you to share a heavy load, help: if you don’t, you might end up carrying all of it.": ["ae84e016b6f8ffc908c7c121ce688b60"],
 "Four hundred and thirteen ideas.": ["9c66ff95d2e0af0ced449ffa47010102"],
 "Frankie laughs so hard that he hiccups an enormous, crackling spark straight into the lantern!": ["fddec5829940"],
+"Good night, {name}.": ["7f269f8742463c9ddd94f1fa4e251b5d", 0.15, "{name}."],
 "Goodnight, Jin.": ["c3867f7c343ffad01b5e8e6961f19b59"],
 "Goodnight, antlers.": ["b09d2e3d526490864276eef43cbb55ff"],
 "Grab on!": ["0f45fc6abcd73580266f9d49488f2bf9"],
@@ -44,6 +45,7 @@
 "High above them, the big Ferris wheel turns slowly, all alone, under the moon.": ["79b64b79b4a59b76ee672bfd622d9305"],
 "I hadn’t got that far.”": ["062094fab19deae5b4a8f66cd9c1f533"],
 "I only meant, could you help me carry this basket?”": ["5534efbed83c83b0aad8216e769e98af"],
+"I turn over my own pages.": ["9546d2796726bb4f6507bab349a1ab83"],
 "I want to swim in it!”": ["e0d8617154e68566b9af5e8e7b5f2834"],
 "In Cloudmeadow, where the grass is soft and the sky is full of rainbows, Comet is the fastest unicorn of all.": ["7bf77c8da8b7acdd4bb7f9dc89381ba2"],
 "In bright letters, it says: “Earth Day Garden.": ["af9c707bbf21a4960cec05756b08eac3"],
@@ -162,6 +164,7 @@
 "[jack]inthebox": ["7e16f9e99f450cc0eb47d549d6ac801c"],
 "[mor]decai": ["b2f1ff641aff0d5974013efaa06b6a4a"],
 "[need]ing": ["7c75f541037002d254e80627db1d94e6"],
+"[slip]periest": ["5af3b62b73ba86e0f280209c4298f72c"],
 "[stag]gers": ["9cb1bb70e2c8953c013e7cab8278b2a3"],
 "[sun]ken": ["496e56046fb226950d70b8727c5812f3"],
 "[toast]popping": ["a7ae775decf0fc548b91f99d530f4a76"],
@@ -194,6 +197,7 @@
 "peep[peep]peep": ["9b852f2bf306dd632f7ed88b5bec43da"],
 "quen[by]": ["2c611053413590ba16cca3d14f21b13b"],
 "re[fuse]": ["9e64e2b3516522e8e8dce6c8e5852db6"],
+"ridicu[lou]sly": ["f4393565da3ae21a3fd4805cf2ed19c6"],
 "secondsof[test]": ["1f16ca81112544f798ec98805c419997"],
 "seol[lal]": ["543ee9ad3f1ed74b7c70178bd73d1dff"],
 "shades": ["ad6de61c4260f8ae009143a335bd422f"],
@@ -248,5 +252,6 @@
 "“YES, it is!”": ["1a7b37061d01db15e7e6b0b7623e6509"],
 "“You need a sorry sandwich,” says Dad.": ["8f9e151b5e0453cdd3ae4564c493d92b"],
 "“You took too much,” she says.": ["4250fed273dc4db85c99528233950b84"],
+"“You’re the best too, Mustard!”": ["7912c887c18447a14155239ba5ef08a2"],
 "": []
 }

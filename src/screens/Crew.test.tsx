@@ -91,9 +91,9 @@ describe('Friend', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Animal sounds' }));
   });
 
-  it('says when a friend’s book has no pictures yet', () => {
+  it('leaves the book shelf out while a friend has no painted book', () => {
     show(<Friend />, { id: 'fizz' });
-    expect(screen.getByText(/Sparky’s own book is coming soon/)).toBeTruthy();
+    expect(screen.queryByText(/Sparky’s (story|stories|own book)/)).toBeNull();
   });
 
   it('offers the whole crew when nobody has that name', () => {
