@@ -270,7 +270,7 @@ export const eyeColors: readonly Named[] = [
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
 /** Face shapes, in the order of each kid's `faces` in ./art. */
-export const faceShapes = ['Round', 'Slim', 'Angular', 'Round cheeks'] as const;
+export const faceShapes = ['Round', 'Slim', 'Round cheeks'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [

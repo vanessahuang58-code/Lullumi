@@ -488,7 +488,10 @@ const oldAccessories: Readonly<Record<string, string>> = { 'Pink flowers': 'Hibi
 /** Eye colours no longer offered, and the nearest one that is. */
 const oldEyes: Readonly<Record<string, string>> = { Emerald: 'Dark green' };
 /** Face shapes no longer offered, and the one that takes their place. */
-const oldFaces: Readonly<Record<string, string>> = { 'Wide cheeks': 'Round cheeks' };
+const oldFaces: Readonly<Record<string, string>> = {
+  'Wide cheeks': 'Round cheeks',
+  Angular: 'Slim',
+};
 /** Cloth patterns no longer offered, and the nearest one that is. */
 const oldPatterns: Readonly<Record<string, string>> = {
   Pinstripes: 'Stripes',

@@ -274,11 +274,12 @@ describe('saved looks', () => {
     });
   });
 
-  it('give a face shape no longer offered the round cheeks', () => {
-    expect(
-      lookFromSaved({ kid: 'girl', outfit: 'Star dress', faceShape: 'Wide cheeks' }),
-    ).toMatchObject({
-      faceShape: faceShapes.indexOf('Round cheeks'),
+  it.each([
+    ['Wide cheeks', 'Round cheeks'],
+    ['Angular', 'Slim'],
+  ] as const)('turn the %s face, no longer offered, into %s', (old, now) => {
+    expect(lookFromSaved({ kid: 'girl', outfit: 'Star dress', faceShape: old })).toMatchObject({
+      faceShape: faceShapes.indexOf(now),
     });
   });
 
