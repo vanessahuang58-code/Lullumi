@@ -1,11 +1,12 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
+import { getBookmark } from '@/reader/settings';
 import { moodsOf } from '@/stories/catalog';
 import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
@@ -16,6 +17,7 @@ const opening = 'Opening the book…';
 /**
  * Reads one book, named in the address (`?book=`), from its cover to goodnight. A book for both
  * day and bedtime is read for the one in the address (`?mood=`), as the shelf it came from sets.
+ * From a shelf of every book, one with a place saved at bedtime opens for bedtime, to keep reading.
  */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string; mood?: string }>();
@@ -36,9 +38,13 @@ export function Reader() {
 function OpenBook({ id, mood }: { readonly id: string; readonly mood?: string }) {
   const { language } = useSuspense(getLanguage);
   const book = useSuspense(getBook, { book: id, language });
+  const bookmark = useSuspense(getBookmark, { book: id });
+  // Fixed when the book opens: finishing it clears the saved place, and must not turn night to day.
+  const [placeSaved] = useState(bookmark.step > 0);
   if (!book) return <NoBook />;
   const { story } = book;
-  const readAs = moodsOf(story).find((kind) => kind === mood) ?? story.mood;
+  const asked = mood ?? (placeSaved ? 'bedtime' : story.mood);
+  const readAs = moodsOf(story).find((kind) => kind === asked) ?? story.mood;
   return (
     <>
       <Screen.Screen options={{ title: story.title }} />

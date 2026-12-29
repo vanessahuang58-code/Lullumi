@@ -165,5 +165,17 @@ describe('Reader', () => {
     cleanup();
     renderReader('earth-day-garden', 'bedtime');
     expect(await screen.findByRole('button', { name: /Keep reading/ })).toBeTruthy();
+
+    // From a shelf of every book, the saved place opens too, and reads as bedtime to the end.
+    cleanup();
+    renderReader('earth-day-garden');
+    fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
+    readUntil(() => screen.queryByRole('button', { name: /Read again/ }));
+    expect(screen.getByText('Goodnight, Arya.')).toBeTruthy();
+
+    cleanup();
+    renderReader('earth-day-garden');
+    expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Keep reading/ })).toBeNull();
   });
 });
