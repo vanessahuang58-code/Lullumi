@@ -9,14 +9,17 @@ const page = new URL('offline', scope).href;
 
 /** Runs in the game's page: opens the real one once it answers, which can be a while after the
     browser says it is online. */
-function reopen() {
-  const look = () =>
-    fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(
-      () => location.reload(),
-      () => {},
-    );
-  addEventListener('online', look);
-  setInterval(look, 3000);
+async function reopen() {
+  for (;;) {
+    try {
+      const signal = AbortSignal.timeout(8000);
+      const { status } = await fetch(location.href, { method: 'HEAD', cache: 'no-store', signal });
+      if (status < 500) return location.reload();
+    } catch {
+      // Still no internet.
+    }
+    await new Promise((next) => setTimeout(next, 3000));
+  }
 }
 
 /** Keeps the game and its pictures on the device, and lets go of an older version's. */
