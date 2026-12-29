@@ -62,11 +62,11 @@ export function PaintedFriend({
   const colors = petEyeColors.length - 1;
   const lashes = colors;
   const markings = colors + 1;
-  const lids = markings + markingsFor(look.companion).length - 1;
+  const shutEyes = markings + markingsFor(look.companion).length - 1;
   const layer = (sheetSource: number, frame: number) => (
     <Crop
       source={sheetSource}
-      sheet={[size, size * (lids + 1)]}
+      sheet={[size, size * (shutEyes + 1)]}
       from={[0, frame * size]}
       at={[0, 0]}
       size={[size, size]}
@@ -101,7 +101,7 @@ export function PaintedFriend({
           )}
           {blinks ? (
             <Animated.View style={[{ position: 'absolute', inset: 0, opacity: 0 }, eyeMotion.lids]}>
-              {layer(sheet, lids)}
+              {layer(sheet, shutEyes)}
             </Animated.View>
           ) : null}
         </>

@@ -186,6 +186,7 @@ export function Companion({
                 {
                   position: 'absolute',
                   inset: 0,
+                  // Both wings fold toward the middle of the body, so their roots stay behind it.
                   transformOrigin: '67.5% 52%',
                 },
                 on && loopMotion.flutter,

@@ -10,10 +10,13 @@ pictures, and nothing is drawn where the outfit covers the friend.
 
 It writes assets/avatar/pets/layers/<name>-<outfit>.webp (0 is no outfit), frames
 stacked top to bottom: one per eye colour after Natural, eyelashes, one per
-marking, then the closed eyes it blinks with; and src/avatar/pet-layers.json, with each friend's markings and the colour its own eyes glow in.
+marking, then the closed
+eyes it blinks with; and src/avatar/pet-layers.json, with each friend's markings
+and the colour its own eyes glow in.
 """
 
 import json
+import re
 from pathlib import Path
 
 import cv2
@@ -40,7 +43,7 @@ def patch(*points):
 
 # Each friend: its near eye's outline from the outer corner over the top, the irises
 # as (centre x, centre y, half width, half height), the closed lids over both eyes as
-# (centre x, centre y, half width, half height, turn), and its markings: a colour and shapes.
+# (centre x, centre y, half width, half height, turn; the near eye has no turn), and its markings: a colour and shapes.
 FRIENDS = {
     'fox': dict(
         cut='lumi',
@@ -121,6 +124,7 @@ FRIENDS = {
     ),
     'panda': dict(
         cut='mochi',
+        shut_line='#D6BEC4',  # light, on its dark eye patches
         eye=[(148, 156), (145, 142), (148, 129), (159, 122), (172, 122), (184, 131), (186, 145), (178, 156), (164, 160)],
         irises=[(170, 141, 16, 17), (239.5, 118, 11.5, 14)],
         lids=[(165.5, 141.5, 23, 23, 0), (238, 116.5, 18, 14, 60)],
@@ -333,9 +337,7 @@ def layers(friend, variant):
     frames = [eyes(im, friend['irises'], M, color, np.maximum(cv2.erode(eye, np.ones((3, 3), np.uint8)), draw([patch(*far)], M))) for _, color in EYES]
     frames.append(lashes(friend, M))
     frames += [recolor(im, draw(shapes, M) * fur, color) for color, shapes in friend['marks'].values()]
-    # Shut eyes on the panda's dark patches are drawn in a light line.
-    ink = rgb('#D6BEC4' if friend['cut'] == 'mochi' else '#3E2020')
-    frames.append(cv2.warpAffine(closed(base, friend['lids'], ink), M, (SIZE, SIZE)))
+    frames.append(cv2.warpAffine(closed(base, friend['lids'], rgb(friend.get('shut_line', '#3E2020'))), M, (SIZE, SIZE)))
     return np.vstack(frames).clip(0, 1), n
 
 
@@ -360,7 +362,9 @@ def main():
         glow = im[y + ry // 2:y + ry - 3, x - rx // 3:x + rx // 3, :3].reshape(-1, 3)
         own = np.median(glow, 0) * 255
         info[name] = {'markings': list(friend['marks']), 'eye': '#%02X%02X%02X' % tuple(int(v) for v in own)}
-    (ROOT / 'src/avatar/pet-layers.json').write_text(json.dumps(info, indent=2) + '\n')
+    # Lists on one line, as Prettier keeps them.
+    text = re.sub(r'\[[^\]]*\]', lambda m: ' '.join(m[0].split()).replace('[ ', '[').replace(' ]', ']'), json.dumps(info, indent=2))
+    (ROOT / 'src/avatar/pet-layers.json').write_text(text + '\n')
 
 
 if __name__ == '__main__':

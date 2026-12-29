@@ -276,8 +276,8 @@ export const moth = {
   /** Shut eyes, laid over the body for a blink. */
   lids: mothLids,
   wings: [mothWingA, mothWingB],
-  w: 704,
-  h: 466,
+  w: 528,
+  h: 350,
 } as const;
 /** Friends painted in the final style, each one cut-out on a 360 × 360 frame, feet at the bottom middle. */
 export const cutPets = {
