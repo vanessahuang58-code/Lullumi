@@ -42,6 +42,11 @@ avocado toast,Breakfast
 smoothie bowl,Breakfast
 fruit salad,Breakfast
 banana bread,Breakfast
+cereal,Breakfast
+bread,Breakfast
+honey,Breakfast
+milk,Breakfast
+juice,Breakfast
 pizza,Lunch and dinner
 pasta,Lunch and dinner
 spaghetti,Lunch and dinner
@@ -136,6 +141,13 @@ koshari,Lunch and dinner
 injera and stew,Lunch and dinner
 bobotie,Lunch and dinner
 chakalaka,Lunch and dinner
+noodles,Lunch and dinner
+cheese,Lunch and dinner
+pickles,Lunch and dinner
+fries,Lunch and dinner
+rice,Lunch and dinner
+sushi,Lunch and dinner
+peanut butter,Lunch and dinner
 ice cream,Treats and sweets
 gelato,Treats and sweets
 cupcakes,Treats and sweets
@@ -230,6 +242,8 @@ malva pudding,Treats and sweets
 puff-puff,Treats and sweets
 chin chin,Treats and sweets
 halva,Treats and sweets
+candy,Treats and sweets
+lollipops,Treats and sweets
 apple,Fruits and vegetables
 banana,Fruits and vegetables
 orange,Fruits and vegetables

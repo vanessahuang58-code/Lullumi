@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} finds a little spoon with a star on the handle. “It’s magic!”',
-  '{name} taps Mum on the nose. Tink! “Shrinky-shrink!”',
-  'Mum is as small as a peanut! “Help!” she squeaks. “Everything is HUGE!”',
-  '{name} puts the spoon down, just for a second, and lifts Mum up the table.',
-  'The sugar bowl is a snowy hill. The salt shaker is a tower!',
-  'Tiny Mum explores. “What a view!” she squeaks.',
-  '“Time to grow back,” squeaks Mum. But where is the magic spoon?',
-  '{name} looks in the drawer. In the sink. In the bread bin. No spoon!',
-  '{name} shines a torch under the couch. A little star twinkles back!',
-  'Tink! “Unshrinky-unshrink!” Mum grows and grows and GROWS.',
-  'Mum is big again! She gives {name} the biggest hug.',
-  'Then Dad walks in. Tink! “Shrinky-shrink!” says Mum. “Squeak!” says Dad.',
+  '{name} finds a little spoon in the kitchen. It has a star on it. “Mum! I think it’s a magic spoon! It makes people small!”',
+  '“Really?” says Mum. “Try it on me!” {name} taps her on the nose. Tink! “Shrinky-shrink!”',
+  'Mum gets smaller and smaller. Now she’s as small as a peanut! “Help!” she squeaks. “Everything is HUGE!”',
+  '{name} puts the spoon down for a second and helps tiny Mum. Tiny Mum climbs up onto the table.',
+  'To tiny Mum, the table is a whole new world! The bowl of sugar is a snowy hill. The salt shaker is a tall tower!',
+  'Tiny Mum looks all around. She jumps over the crumbs. “What a view!” she squeaks.',
+  '“I want to be big again,” squeaks Mum. “Tap me with the spoon, please!” But where is the spoon?',
+  '{name} looks in the drawer. {name} looks in the sink. {name} even looks in the dog’s bowl. No spoon! Where did {name} put it down?',
+  '{name} looks under the couch with a flashlight. Something shines! It’s the little star on the spoon! It fell down there.',
+  '{name} taps Mum on the nose. Tink! “Unshrinky-unshrink!” Mum grows and grows and GROWS!',
+  'Now Mum is big again! “Thank you, {name}!” She gives {name} the biggest hug.',
+  'Then Dad walks in. Mum has the spoon. Tink! “Shrinky-shrink!” “Squeak!” says Dad.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

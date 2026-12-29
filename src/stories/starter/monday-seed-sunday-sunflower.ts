@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Monday, {name} plants one stripy seed by the blue fence.',
-  'On Tuesday, {name} gives it water. Why? Seeds need a drink!',
-  'On Wednesday, a root pokes down and a sprout pokes up.',
-  'That night, a squirrel named Fidget sniffs the soil. Fidget forgets where things are buried!',
-  'Dig here! Dig there! Fidget can’t remember which spot is the seed!',
-  '{name} counts out five seeds just for Fidget. One, two, three, four, five!',
-  'On Thursday, there are four green leaves. Leaves make food from sunlight!',
-  'On Friday, the sunflower is as tall as {name}!',
-  'On Saturday, a fat green bud sits right on top.',
-  'All day the bud turns slowly, following the sun.',
-  'On Sunday, it opens! A sunflower taller than the fence!',
-  'And by the gate? A tiny sunflower! Fidget forgot one seed.',
+  'On Monday, {name} makes a little hole by the blue fence. {name} drops in one stripy seed and covers it up. Goodnight, seed.',
+  'On Tuesday, {name} gives it water. Why? Seeds need to drink so they can grow!',
+  'On Wednesday, the seed starts to grow. A little root goes down into the soil. A little green sprout pokes up!',
+  'That night, a squirrel named Fidget comes to sniff the soil. Fidget hides seeds in the ground to eat later. But then Fidget forgets where they are!',
+  'Now Fidget is hungry. Dig here! Dig there! Fidget makes lots of holes. Oh no! What if Fidget digs up {name}’s seed?',
+  '{name} has an idea. If Fidget has other seeds to eat, Fidget won’t dig! {name} counts out five seeds. One, two, three, four, five!',
+  'On Thursday, the little plant is safe. It has four green leaves. Leaves use sunlight to make food for the plant!',
+  'On Friday, the plant is as tall as {name}!',
+  'On Saturday, there is a fat green bud on top. The flower is folded up inside it.',
+  'All day long, the bud turns slowly to face the sun. It wants lots of light.',
+  'On Sunday, the bud opens. It’s a big yellow sunflower! It is taller than the fence!',
+  'And look by the gate. There’s a tiny sunflower too! Fidget hid one of the five seeds there and forgot all about it. So it grew!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

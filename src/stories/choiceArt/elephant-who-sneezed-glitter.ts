@@ -4,7 +4,7 @@ import choiceElephantWhoSneezedGlitter01 from '@/assets/choices/elephant-who-sne
 import choiceElephantWhoSneezedGlitter10 from '@/assets/choices/elephant-who-sneezed-glitter/1-0.webp';
 import choiceElephantWhoSneezedGlitter11 from '@/assets/choices/elephant-who-sneezed-glitter/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceElephantWhoSneezedGlitter00, choiceElephantWhoSneezedGlitter01],
   [choiceElephantWhoSneezedGlitter10, choiceElephantWhoSneezedGlitter11],

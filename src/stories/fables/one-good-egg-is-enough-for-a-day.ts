@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Floursie bakes on Toastcrumb Lane. {name} comes to help again.',
-  'Pernilla the hen lays one egg a day. One good egg! Cluck hooray!',
-  'One egg, one pancake. {name} flips it. “One is nice,” says Floursie. “Two is twice!”',
-  '“Two scoops of corn! Then I’ll get two!” “Cluck?” says Pernilla. “Will that do?”',
-  'Floursie dreams of a big cake shop, with buns and pies and cream on top.',
-  'She curtsies low. BUMP! Oh no! Down the bucket of corn goes.',
-  'Pernilla is much too full to stretch. No egg today. Hic!',
-  'Four scoops! Eight! Pernilla is sleepy. Her hat pops off. Ping!',
-  'Floursie builds a Corn-o-Chute. Crank, crank! Toot, toot!',
-  'No egg, no pancake. Peck, peck, flop. Oh dear, oh dear!',
-  'Pernilla rolls out of the nest and off down the lane. Bumpity, bump!',
-  '{name} thinks hard. “One scoop and a stretch made one egg!”',
-  '“I grabbed for lots and ended with none. Sorry, Pernilla,” says Floursie.',
-  'One scoop of corn. Then stretch with {name}! Down, and up.',
-  'Wait… wait… Peck, stretch, POP! An egg at eight!',
-  'One pancake to share. One good egg is enough for a day! Hooray!',
+  'Floursie’s a baker on Toastcrumb Lane. She bakes pies all day. {name} is here again!',
+  'Her hen eats one scoop, and she lays one egg each day. Peck, peck, stretch! Cluck hooray! One good egg is enough for a day!',
+  'One egg makes one pancake, golden and round. {name} flips it up, and it comes back down.',
+  '“Two scoops,” Floursie says, “and I’ll get two eggs too! More corn makes more eggs! That’s what I’ll do!”',
+  '“I’ll sell lots of cakes with those eggs,” she thinks. “Then I’ll have a big shop! With cherries on top!”',
+  'She bows to the people she’ll have in her shop. BUMP! Down goes the corn, with a very big plop!',
+  'Pernilla the hen eats two scoops. She’s too full! No stretch and no egg today. Oh, what a full, full hen!',
+  'Four scoops, and then eight! She just eats and sleeps. She’s too full for eggs. She sleeps in a heap.',
+  'Floursie says, “I’ll make a machine!” And that day, it drops lots of corn down. Toot, toot! “Eat away!”',
+  'No egg means no pancake. The pan is all bare. Peck, peck, flop! Cluck, oh dear! There’s no egg anywhere!',
+  'The hen is so round that she rolls out of bed. Bump, bump, down the lane! {name} runs up ahead.',
+  '{name} catches the hen, and she’s safe on the ground. “Too much corn,” she says. “I just roll around!”',
+  '“I wanted so many,” says Floursie. “Now I have none! I’m sorry, Pernilla. I should have fed you just one.”',
+  'So now it’s one scoop, in a little tin cup. Then stretch with Pernilla! Go down, and then up!',
+  'They wait and they wait. Then, POP! Look! Hooray! Peck, peck, stretch! Cluck hooray! One good egg is enough for a day!',
+  'One egg and one pancake. They share it today. Peck, peck, stretch! Cluck hooray! One good egg is enough for a day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

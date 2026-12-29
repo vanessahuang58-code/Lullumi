@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ellie the elephant is big and bouncy.',
-  'Squish! Ellie stomps on Monkey’s castle.',
-  'Splash! Ellie soaks Zebra, then runs off.',
-  'Later, nobody wants to play with Ellie.',
-  'Ellie feels confused and lonely.',
-  '{name} helps Ellie think back.',
-  'Ellie remembers the castle and the splash.',
-  '“Saying sorry helps,” says {name}.',
-  'Ellie says sorry to Monkey.',
-  'Ellie says sorry to Zebra too.',
-  'They build a giant castle and play!',
-  'Ellie will never forget to say sorry now.',
+  'Ellie is a big, bouncy elephant. People say that elephants never forget.',
+  'Ellie runs to the water. Squish! She steps on Monkey’s sandcastle! She doesn’t even stop.',
+  'Then she sprays water with her trunk. Splash! Zebra gets all wet. Ellie laughs and runs away.',
+  'Later, Ellie wants to play. But Monkey and Zebra don’t want to play with her.',
+  '“Why won’t anyone play with me?” asks Ellie. She is sad.',
+  '{name}, Lumi and Dream sit with her. “Let’s think,” says {name}. “What did you do today?”',
+  'Ellie thinks. “Oh no! I stepped on Monkey’s castle! And I got Zebra wet! I didn’t mean to.”',
+  '“They still feel sad about it,” says {name}. “When you say sorry, it helps.”',
+  'It’s hard to say sorry. Ellie takes a big breath. “I’m sorry, Monkey.”',
+  '“I’m sorry, Zebra.” Zebra smiles. Monkey smiles too!',
+  'Ellie helps them build a new castle. It’s giant! Then they all play together.',
+  '“Elephants never forget,” says Ellie. “Now I’ll never forget to say sorry!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

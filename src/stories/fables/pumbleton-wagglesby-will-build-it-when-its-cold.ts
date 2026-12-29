@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Pumbleton the dog is long. His sign says HOUSE (SOON). Hi, {name}!',
-  'Then comes snow. He curls up small. Brrr-wibbleflap!',
-  '“Tomorrow I’ll build a house! With a snore room and a slide!”',
-  'Zaza the kingfisher lives on a rock. “Safest house! Build yours now!”',
-  'Then comes the sun! Pumbleton stretches long, longer, LONGEST!',
-  '“A house this long? Too much work! And it’s warm!”',
-  'Summer is splashy and snoozy. He naps on the planks.',
-  'Leaves fall. Rain plinks. The sign says HOUSE (LATER).',
-  'The river rises. Gloop-a-gloop! Zaza’s house floats away!',
-  'Snow again! Two shivery friends. Brrr-wibbleflap!',
-  'Warm at last. “I forgot the cold,” says Pumbleton.',
-  '{name} draws Pumbleton shivering. “This is the Brrr-Note. Keep it!”',
-  'In the sun, Pumbleton sees the Brrr-Note. “Oh! Build now!”',
-  'Bonk-a-bonk! {name} and Zaza help build a long, long house.',
-  'Zaza builds high on the hill. “I looked both ways!”',
-  'Snow falls. Pumbleton is snug inside. Goodnight, {name}!',
+  'Pumbleton is a very long dog. He has no house yet. His sign says HOUSE (SOON). Hi, {name}!',
+  'Then the snow comes down. He’s so cold! He curls up in a little ball. Brrr-wibbleflap!',
+  '“I’ll build a house tomorrow!” he says. “It will have a room to snore in. And a slide!”',
+  'Zaza is a bird. She has a house on a rock in the river. “Build your house now!” she tells him.',
+  'Then the sun comes out. Now it’s warm. Pumbleton stretches out. He gets long, longer, LONGEST!',
+  '“A house this long is too much work,” he says. “And I’m not cold now!” So he doesn’t build it.',
+  'Now it’s summer. {name} brings Pumbleton some wood for his house. But he just takes a nap on it!',
+  'Now the leaves fall, and it rains. He still has no house! The sign says HOUSE (LATER).',
+  'It rains so much that the river goes up and up. Gloop-a-gloop! Zaza’s house floats away!',
+  'Here comes the snow again! The two friends have no house. Brrr-wibbleflap!',
+  '{name} lets them sit by the warm stove. “When it’s sunny, I forget about the cold,” says Pumbleton.',
+  'So {name} draws a picture of Pumbleton in the snow, all cold. “Look at this, and you won’t forget!”',
+  'The sun comes out again. “I don’t need a house!” he says. Then he sees the picture. “Oh! Yes, I do!”',
+  'Bonk-a-bonk! {name} and Zaza help him build it. It’s a long, long house for a long, long dog.',
+  'Zaza builds a new house too. It’s up on a hill. Now the river can’t get it!',
+  'The snow comes back. But Pumbleton is warm in his house! The sign says HOUSE (DONE)! Goodnight, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

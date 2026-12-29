@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Teo both want the red truck with the wobbly wheel.',
-  'They tug. “Mine!” Pop! The wobbly wheel comes off.',
-  'At home, {name} tells Dad, “Teo grabbed. Well… I grabbed too.”',
-  'Dad says, “Sounds like a job for a sorry sandwich.”',
-  '“A kind word, a real sorry, and a kind thing to do.”',
-  '“Can there be pickles?” asks {name}. “Pickles are optional.”',
-  'They make Teo a real sandwich too. Teo only eats triangles!',
-  'Dad is a delivery van. “Beep beep! Sandwich coming through!”',
-  '“You’re my best friend, Teo. I’m sorry I grabbed.”',
-  'Teo says, “I’m sorry too.” He has the wheel! Click!',
-  'They share the truck and play a sandwich delivery game.',
-  'Dad gets a sand sandwich. “Mm. Crunchy,” he says.',
+  '{name} and Teo are at the park. They both want to play with the same red truck.',
+  'They both pull on it. “Mine!” “No, mine!” Pop! The wheel comes off!',
+  '{name} goes home and tells Dad. “Teo grabbed the truck,” says {name}. “And… I grabbed it too.”',
+  '“You need a sorry sandwich,” says Dad. “What’s that?” asks {name}.',
+  '“A sandwich has bread, then a middle, then bread,” says Dad. “First you say something kind. Then you say sorry. Then you do something kind.”',
+  '“Can it have pickles?” asks {name}. “Yes,” says Dad. “But it has to have the sorry!”',
+  '“I know something kind to do!” says {name}. They make Teo a real sandwich. Teo likes triangles, so they cut it into triangles.',
+  'Dad crawls on the floor and pretends to be a truck. “Beep beep! Here comes a sandwich!” They go to see Teo.',
+  '“You’re my best friend, Teo,” says {name}. “I’m sorry I grabbed the truck.”',
+  '“I’m sorry too,” says Teo. He has the wheel in his hand! They put it back on. Click!',
+  'They eat the sandwich. Then they play with the truck together. Now it’s a truck that brings people sandwiches!',
+  'They bring Dad a sandwich made of sand. “Mm,” says Dad. “It’s so crunchy!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

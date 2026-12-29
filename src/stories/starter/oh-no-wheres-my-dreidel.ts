@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Hanukkah in Jerusalem! Candles glow in windows.',
-  'There are potato latkes and jelly doughnuts. Yum!',
-  'Dreidel time! “Oh no! I lost my dreidel!”',
-  'They look under the table and in the slippers.',
-  'Lumi looks in the sugar bowl. Achoo! Poof!',
-  'The cousins look under every cushion.',
-  '“It was my dreidel from home,” says {name} sadly.',
-  '{name} sees a latke on the pile spinning!',
-  'The dreidel is under the latke!',
-  'They play with two dreidels. Spin, spin!',
-  'Candles glow in every window in Jerusalem.',
-  'Lumi tries spinning a latke. Then eats it!',
+  'It’s Hanukkah, the festival of lights! {name} and Lumi are visiting Noa in Jerusalem. {name} brought a dreidel from home. A dreidel is a little toy that spins.',
+  'There are potato pancakes, called latkes, and doughnuts with jelly inside. Yum!',
+  'Now it’s time to play with the dreidel. {name} looks in one pocket, and then the other. “Oh no! I lost my dreidel!”',
+  'They look under the table. They look in Grandpa’s slippers. It’s not there!',
+  'Lumi looks in the bowl of sugar. Achoo! Poof! The sugar flies up. Now Lumi is all white!',
+  'Noa’s cousins look under every cushion. They find a sock, but no dreidel.',
+  '“It was my special dreidel from home,” says {name} sadly.',
+  'Then {name} looks at the big pile of latkes. One latke is spinning around, all by itself! How can a latke spin?',
+  'They pick it up. The dreidel is under it! It was still spinning, and it made the latke spin too.',
+  'Noa has a dreidel too. Now they can play with two! Spin, spin!',
+  'Outside, there are candles in all the windows. The whole city glows.',
+  'Lumi tries to spin a latke like a dreidel. Round and round it goes! Then Lumi eats it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

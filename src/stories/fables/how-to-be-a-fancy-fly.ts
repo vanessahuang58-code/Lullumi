@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello, {name}! I’m Lady Fizz the fly. Here’s how to be fancy!',
-  'Step 1: Never work. Ants work. How dull, says Fizz.',
-  'Step 2: Land on the cake first. SPLAT! Into the custard.',
-  'Step 3: Sit on the queen’s head. Swish! Into the gravy.',
-  'Step 4: Taste everything. The chef flaps a towel. Out you go!',
-  'Step 5: Boast to an ant. Grubbina the ant says, “Winter is coming.”',
-  'Step 6: Forget winter. Then frost comes. The palace shuts. Brrr!',
-  'Step 7? There is no step 7. Fizz shivers on a leaf.',
-  '{name} sees a warm door: GRUBBINA’S PANTRY. Knock, knock!',
-  '“Come in, but everyone helps.” Fizz polishes dishes. Squeak, squeak!',
-  'All winter, Fizz helps and saves. She labels her boa too.',
-  'In spring they go to the feast, invited! “Simply DIVINE!”',
+  'Hello, {name}! I’m Lady Fizz. I’m a fly, and I’m fancy! This book tells you how to be fancy too.',
+  'Step 1: Never work! Ants work all day. See Grubbina the ant pushing a crumb? How boring! I’m going to a feast. That’s a big party with lots of food!',
+  'Step 2: Go to the feast at the palace. Land on the cake before anyone else! SPLAT! Oops, I fell in the custard.',
+  'Step 3: Sit on the queen’s head, like a pretty hat! Swish goes her fan! I fall in the gravy.',
+  'Step 4: Taste all the food first! But the cook waves his towel at me. Out the window I go!',
+  'Step 5: Show off to an ant! “I sit on queens!” I say. “They chase you away,” says Grubbina. “And winter is coming.”',
+  'Step 6: Don’t think about winter. Oh no! It gets very cold. The palace shuts its windows. Brrr!',
+  'Step 7? I don’t have a step 7. I just sit on a leaf, and I shake. It’s so cold.',
+  '{name} sees a little door. It looks warm in there! It says GRUBBINA’S HOUSE. Knock, knock!',
+  '“Come in,” says Grubbina. “But in here, everyone helps.” So Lady Fizz washes plates. Squeak, squeak!',
+  'All winter, Lady Fizz works with the ants. They saved lots of food. Now she’s warm, and she isn’t hungry.',
+  'In spring, Lady Fizz makes a new book. Step 1: Help! And now the queen asks them BOTH to her party!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

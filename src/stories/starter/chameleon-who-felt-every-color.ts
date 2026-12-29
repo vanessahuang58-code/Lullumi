@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Coco the chameleon at a party.',
-  'Coco is happy. He turns yellow!',
-  'A balloon pops! Coco turns white!',
-  'Coco wants the big present. He turns green!',
-  'Coco feels so much. He flashes every color!',
-  'Now Coco has stripes, spots and checks!',
-  'Everyone stares. Coco hides under the table.',
-  '{name} says, “Let’s name them one at a time.”',
-  'Coco feels calm. He turns soft colors.',
-  'At the dance, Coco is the disco light!',
+  '{name}, Lumi and Dream go to a birthday party. They meet a little lizard named Coco.',
+  'Coco is a chameleon. When he has a feeling, he changes color! Now he is happy, so he turns yellow!',
+  'BANG! A balloon pops. Coco is scared, so he turns white!',
+  'The birthday girl opens a big present. Coco wants it too! He feels jealous, so he turns green!',
+  'Now Coco has lots of feelings, one after another. He flashes every color!',
+  'Then he feels everything at the same time! Now he has stripes and spots and squares!',
+  'Everyone looks at him. Coco feels shy. He hides under the table.',
+  '{name} goes under the table too. “All your colors are okay,” says {name}. “Let’s name your feelings, one at a time.”',
+  '“Happy. Scared. Jealous,” says Coco. Each time he names one, he feels better. Now he is soft green.',
+  'The music starts. Coco flashes all his colors on purpose. Now he’s the party light, and everyone dances!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

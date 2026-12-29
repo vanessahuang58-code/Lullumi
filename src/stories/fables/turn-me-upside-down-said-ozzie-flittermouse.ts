@@ -24,30 +24,30 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Hello, {name}! I’m Ozzie the bat. Turn the book upside down!”',
-  'Ozzie flies home, reading his map upside down. Oops.',
-  'BUMP! A sign says NO BIRDS. “A bird!” shouts Edwina Weasel.',
-  '“I’ll post you over the hills!” “Help me, {name}!”',
-  '“I’m not a bird! Look, fur! Say SQUEAK, {name}!”',
-  '“A mouse,” says Edwina. “Mice are fine.” Phew!',
-  '“Turn the book again, please!” Ozzie takes the wrong door.',
-  'A sign says NO MICE. Fairfax Weasel guards his cheeses.',
-  '“A MOUSE! Near my cheese!” Fairfax grabs a big lid.',
-  '“Uh-oh,” whispers Ozzie. “What am I now, {name}?”',
-  '“I’m a bird! Look, wings!” “Birds are fine,” says Fairfax.',
-  'Ozzie tiptoes out. Two doors open. Edwina AND Fairfax!',
-  '“A mouse!” “No, a bird!” “Mouse!” “Bird!” “Help, {name}!”',
-  '{name} looks closely. “A BAT!” “Yes! Furry AND flappy!”',
-  'The signs say no birds and no mice. Nothing about bats!',
-  'Edwina draws a map. Fairfax offers cheese. “No, thanks!”',
-  '“Turn the book the right way, {name}!” Ozzie flies home.',
-  'Ozzie hangs upside down in his cave. “Night-night. Well… good morning!”',
+  '“Hello, {name}! I’m Ozzie. I’m a bat, and bats hang upside down. So turn the book upside down! That’s better!”',
+  'Ozzie is flying home to Shushmurmur Cave. He looks at his map. But he holds it upside down! So he goes the wrong way.',
+  'BUMP! He falls into a weasel’s house. The sign says NO BIRDS. “A BIRD!” yells Edwina Weasel.',
+  '“Birds make a mess!” she says. “I’ll mail you far away!” “Help me, {name}!” whispers Ozzie.',
+  '“I’m not a bird!” says Ozzie. “Look, I have fur! I’m a mouse! Say SQUEAK, {name}!”',
+  'Edwina looks at him. He does have fur. “Okay, you’re a mouse,” she says. “I like mice.” Phew!',
+  '“Turn the book again, please!” Ozzie looks for the way out. But he goes in the wrong door!',
+  'This room is Fairfax Weasel’s. He has lots of cheese. And his sign says NO MICE. Uh-oh!',
+  '“A MOUSE!” yells Fairfax. “You want my cheese!” He gets a big glass lid, to catch Ozzie in it.',
+  '“I just said that I’m a mouse,” whispers Ozzie. “And he doesn’t like mice! What can I be now, {name}?”',
+  '“I’m not a mouse!” he says. “Look, I have wings! I’m a bird!” “Okay,” says Fairfax. “Birds don’t eat cheese.”',
+  'Phew! Ozzie walks out on his toes. But then two doors open. It’s Edwina AND Fairfax!',
+  '“It’s the mouse!” says Edwina. “No, it’s the bird!” says Fairfax. “Help, {name}! What am I REALLY?”',
+  '{name} looks at Ozzie. He has fur, AND he has wings! “You’re a BAT!” “Yes!” says Ozzie. “I’m a bat!”',
+  'The signs say NO BIRDS and NO MICE. They don’t say anything about bats! So Ozzie can stay.',
+  'Now they’re all friends. Edwina draws him a new map. Fairfax gives him some cheese. “No, thank you!” says Ozzie.',
+  '“Now turn the book the right way up, {name}! My map is the right way up too!” Now he can fly home.',
+  'Ozzie hangs upside down in his cave. Bats sleep all day! “Goodnight, {name}. Well… good morning!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '“Hello, {name}! I’m Ozzie Flittermouse, and I’m a bit upside down. Please turn the book over. Ahh, much better.”',
-  '“It’s nearly morning, so I’m flying home. I read my map upside down. Left at the oak? Or right? Oops.”',
+  '“It’s nearly morning, so I’m flying home to Shushmurmur Cave. I read my map upside down. Left at the oak? Or right? Oops.”',
   'BUMP! Ozzie lands in a very clean burrow. A sign says NO BIRDS. “A BIRD!” shouts Edwina Quickfur. “Ah-CHOO!”',
   '“Birds drop feathers on my floor! I’m posting you over the hills!” Ozzie whispers, “Help, {name}! Think fast!”',
   '“A bird? Me? Look, fur! Not one feather! I’m a mouse.” Then, quietly: “Quick, {name}, say SQUEAK!”',
@@ -174,7 +174,7 @@ export default {
   choices: [
     {
       afterPage: 10,
-      ask: 'Ozzie needs to look like a bird, fast! How should {name} help: flap like wings or sing tweet-tweet?',
+      ask: 'Ozzie needs to look like a bird, fast! How should {name} help: flap like wings or go tweet-tweet?',
       options: [
         {
           icon: '🪽',
@@ -183,8 +183,8 @@ export default {
         },
         {
           icon: '🐦',
-          label: 'Sing tweet-tweet',
-          line: '{name} sings, “Tweet-tweet!” Ozzie tweets along, very loudly.',
+          label: 'Go tweet-tweet',
+          line: '{name} calls, “Tweet-tweet!” Ozzie tweets along, very loudly.',
         },
       ],
     },

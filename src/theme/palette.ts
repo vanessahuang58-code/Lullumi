@@ -100,6 +100,41 @@ export const lavender = {
   edge: '#d5caf5',
 } as const;
 
+/** Stickers, stars and goals: gold for what is won, violet for what is picked. */
+export const reward = {
+  /** Cards and words that stand out from a softened painting, and the soft light round them. */
+  light: '#ffffff',
+  lightPanel: 'rgba(255, 255, 255, 0.94)',
+  cardGlow: '0 0 10px 2px rgba(255, 255, 255, 0.72), 0 0 28px 6px rgba(255, 255, 255, 0.44)',
+  pickedGlow: '0 0 12px 3px #ffffff, 0 0 36px 10px rgba(255, 255, 255, 0.66)',
+  meterTrack: 'rgba(255, 255, 255, 0.28)',
+  star: '#ffc23d',
+  wonPaper: '#fff3cf',
+  wonGlow: 'rgba(255, 224, 143, 0.8)',
+  picked: '#574bb8',
+  /** An empty place, waiting for a sticker or a step. */
+  slot: '#b9a5cf',
+  track: '#e3e2f6',
+  /** The edge round a white title on a painting. */
+  titleEdge: '#3b3a8d',
+  /** Behind the cheer for a star. */
+  cheer: 'rgba(42, 32, 104, 0.92)',
+  /** The golden light behind something just won. */
+  prizeLight:
+    'radial-gradient(circle at 50% 46%, #ffeeb0 0%, #f7c862 20%, rgba(224, 150, 58, 0.72) 44%, rgba(190, 116, 52, 0.32) 66%, rgba(160, 90, 60, 0) 88%)',
+  /** What shows before the softened painting loads. */
+  haze: '#b9a5d8',
+} as const;
+
+/** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
+export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
+  Pink: ['#ff8fb8', '#ff5d9e', '#ffc2da', '#ffffff', '#ffc93c'],
+  Blue: ['#67a9f0', '#3b82e0', '#b5dbff', '#ffffff', '#ffc93c'],
+  Purple: ['#a98ae8', '#7f57d6', '#d9c8ff', '#ffffff', '#ff8fb8'],
+  Gold: ['#ffc93c', '#f0a51f', '#ffe9a3', '#ffffff', '#ff9d5c'],
+  Rainbow: ['#ff8fb8', '#ffc93c', '#67a9f0', '#8fd8b8', '#a98ae8', '#ff9d5c'],
+};
+
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
   /** The claw machine's capsules, one per slot. */
@@ -108,8 +143,6 @@ export const modeColors = {
   clawRail: '#3b3480',
   /** The claw's string. */
   clawString: '#c9c0ea',
-  /** An empty place in the sticker book. */
-  stickerSlot: '#c9b48f',
   /** Lights-off listening: the darkest sky. */
   lightsOff: '#04051a',
   /** The sleepy moon in the dark. */
@@ -162,6 +195,12 @@ export const storybook = {
   tilePicked: '#9A92EA',
   gold: '#FFD675',
   goldGlow: 'rgba(255, 205, 110, 0.6)',
+} as const;
+
+/** The games' line of icy blue and purple light around a card. */
+export const icyLine = {
+  borderColor: 'rgba(170, 190, 255, 0.85)',
+  boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
 /** Body text: Nunito, rounded and easy for early readers. */

@@ -14,15 +14,24 @@ import { fluid } from './wide';
 export function Page({
   children,
   pictureFirst = false,
+  wide = false,
 }: {
   readonly children: ReactNode;
   /** Opens with a picture, which may run under the music button. */
   readonly pictureFirst?: boolean;
+  /**
+   * Uses more of a big screen, for a picture beside its choices; an 'open' book
+   * takes all it can, in the middle of the screen.
+   */
+  readonly wide?: boolean | 'open';
 }) {
+  const open = wide === 'open';
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
-      <ScrollView>
-        <Column underCorner={pictureFirst}>{children}</Column>
+      <ScrollView contentContainerStyle={open && styles.middle}>
+        <Column underCorner={pictureFirst} style={open ? styles.open : wide && styles.beside}>
+          {children}
+        </Column>
         <MusicCorner />
       </ScrollView>
     </Surface>
@@ -103,11 +112,14 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   // As tall as the window even with little in it, so its last band can reach the bottom.
   whole: { flexGrow: 1 },
+  middle: { flexGrow: 1, justifyContent: 'center' },
   margins: { alignItems: 'center', padding: 16, paddingBottom: 40 },
   // Clears the music button.
   belowCorner: { paddingTop: 60 },
   belowBar: { paddingTop: topBarHeight },
   column: { width: '100%', maxWidth: 760 },
   roomy: { maxWidth: fluid(760, 50, 940) },
+  beside: { maxWidth: 1080 },
+  open: { maxWidth: 1560 },
   wide: { maxWidth: fluid(760, 88, 1560) },
 });

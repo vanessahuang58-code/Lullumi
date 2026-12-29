@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is a moon mole. It digs holes in the moon.',
-  'Fact: moon moles LOVE pancakes. Big ones, small ones, all ones.',
-  'They love pancake parties. And they wear pancakes as hats.',
-  'Warning: NEVER give a moon mole maple syrup. Never ever.',
-  'Syrup makes moon moles sticky. Sticky moon moles float. Hic!',
-  '{name} throws a pancake party. The sign says NO SYRUP.',
-  'Twelve moon moles slide down a moonbeam. Hats on!',
-  'But Great-Aunt Philippa brings syrup. Glug, glug, glug!',
-  'Uh-oh. The moon moles float up to the ceiling. Hic!',
-  '{name} dangles a string of pancakes. The moles sniff and grab!',
-  'So the party moves to the ceiling. Hats and all!',
-  'Remember: pancakes, yes. Pancake hats, yes. Syrup? NEVER.',
+  'This is a moon mole. It’s small and silver. Do you see the holes in the moon? Moon moles dig them!',
+  'Moon moles LOVE pancakes! They love big ones and small ones. They love them all.',
+  'They can’t see very well. So they sniff to find their pancakes. And they wear pancakes as hats, so they always have one!',
+  'But look out! NEVER give a moon mole syrup. Never, ever!',
+  'Syrup makes a moon mole float up in the air, like a balloon! Then it gets the hiccups. Hic!',
+  '{name} has a pancake party for the moon moles. {name} puts up a sign. It says NO SYRUP.',
+  'Twelve moon moles slide down from the moon. They all have their pancake hats on!',
+  'But then Great-Aunt Philippa comes. She didn’t see the sign! She pours syrup on all the pancakes. Glug, glug, glug!',
+  'Uh-oh. The moon moles eat the pancakes. Up they float, up to the ceiling! Hic! Hic! “Quick, I need a long string!” says {name}.',
+  'How can {name} get them back? They love to sniff pancakes! So {name} ties pancakes to the string and holds it up. The moles grab it!',
+  'But they’re still too floaty to come down. So the party goes up to them! {name} sends up more pancakes on the string.',
+  'So now you know. Pancakes? Yes! Pancake hats? Yes! Syrup? NEVER!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

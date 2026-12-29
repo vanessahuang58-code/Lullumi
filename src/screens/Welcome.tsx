@@ -34,6 +34,7 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -100,6 +101,7 @@ function Setup() {
   const reader = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
+    nameSound: reader.nameSound,
     grade: reader.grade,
     words: reader.words,
   });
@@ -115,7 +117,8 @@ function Setup() {
 
   const at = grownUpSteps.indexOf(step);
   return (
-    <Page>
+    // Each step opens at its top, however far down the last one was read.
+    <Page key={step}>
       <Stack gap="5">
         {at >= 0 ? (
           <Text role="caption" tone="secondary" style={styles.center}>
@@ -445,6 +448,12 @@ function AboutChild({
           accessibilityLabelledBy="child-name"
           autoComplete="off"
           maxLength={nameMaxLength}
+        />
+        <NameSoundBox
+          name={child.name}
+          value={child.nameSound}
+          onChange={(nameSound) => onChild({ ...child, nameSound })}
+          grownUpHere
         />
       </Stack>
       <Stack gap="2">

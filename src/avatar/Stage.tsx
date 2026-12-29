@@ -20,6 +20,7 @@ import {
   kidNames,
   type Accessory,
 } from './options';
+import { pieceFor } from './pieces';
 import { Sparkles } from './Sparkles';
 import { Zoom } from './zoom';
 
@@ -133,12 +134,17 @@ export function Stage({
   // Hair that stands higher than the painting's frame needs room, as a tall hat or flames do.
   const layers = kidLayers[look.kid];
   const magic = hairMagic(look.accessories);
-  const hairTop = -(magic ? layers[magic] : layers.heads)[look.hairStyle]![1];
+  const hairTop = -(magic ? layers[magic.kind] : layers.heads)[look.hairStyle]![1];
   const headroom =
     friendOnly || focus === 'shoes'
       ? 0
       : worn.some((a) => a.tall)
-        ? 60
+        ? Math.max(
+            60,
+            ...worn.flatMap(({ frame, back = frame, parts = [] }) =>
+              [frame, back, ...parts].map((name) => 10 - (pieceFor(name, look.kid)?.box[1] ?? 0)),
+            ),
+          )
         : focus === 'body'
           ? Math.max(0, hairTop)
           : 0;

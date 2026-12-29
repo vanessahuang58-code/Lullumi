@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is a snowman. He is grumpy. “Hmph,” he says.',
-  'His carrot is crooked. His scarf is itchy. “Hmph.”',
-  'The kids give him buttons. Red ones. Not straight. “Hmph.”',
-  'The kids give him a tall hat. It slides down. “Hmph.”',
-  'The kids do a big stomping dance. Snow flies. “Hmph.”',
-  'The kids tell a snowman joke. It is a good one. “Hmph.”',
-  'The kids go in for lunch. The snowman stands alone.',
-  '{name} stays. {name} asks, “What do you want?”',
-  'A long wait. “Someone to stand next to,” he says.',
-  '{name} pats and rolls and builds a snow-dog.',
-  'The snow-dog sits right next to the snowman.',
-  'The snowman looks at the snow-dog. “Hmph.” He is smiling.',
+  'This is a snowman. He stands in a front yard. He is very grumpy. “Hmph,” he says.',
+  'His carrot nose isn’t straight. His scarf is itchy. And a bird sits on his nose! “Hmph.”',
+  'The kids want to make him happy. So they give him three red buttons. But the buttons aren’t straight. “Hmph.”',
+  'So the kids give him a tall hat. But it falls down over his eyes. Now he can’t see! “Hmph.”',
+  'The kids do a big, stomping dance for him. But the snow flies all over him. “Hmph.”',
+  'The kids tell him a joke. “What does a snowman call his kids? Chill-dren!” It’s a good joke. But he just says, “Hmph.”',
+  'The kids give up and go in for lunch. Now the snowman is all alone.',
+  'But {name} doesn’t go in. Nobody asked the snowman what HE wants! So {name} asks him. “What do you want?”',
+  'The snowman doesn’t talk for a long time. Then he says, very quietly, “I want someone to stand next to.” He’s lonely!',
+  'So {name} gets to work. {name} rolls the snow and pats it. It has four legs and a tail. It’s a snow-dog!',
+  '{name} puts the snow-dog right next to the snowman. Now he isn’t alone.',
+  'The snowman looks down at his new friend. “Hmph,” he says. But look at him! He’s smiling.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

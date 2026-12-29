@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dream grows carrots in her garden.',
-  'One carrot top is as tall as a tree!',
-  'Dream pulls. {name} pulls. Stuck!',
-  'Lumi helps pull too. Still stuck!',
-  'The ground rumbles. Worms pop up!',
-  'Grandpa, the cow and the ducks help!',
-  'Heave! The garden shed tips over!',
-  'Everyone gets ready for one big pull.',
-  '{name} sees a tiny window in the dirt!',
-  'A mole family lives in the carrot!',
-  'They help the moles move house.',
-  'Giant carrot cake for weeks! Yum!',
+  'Dream wants to make carrot cake. She goes to her garden to get carrots.',
+  'One carrot has leaves as tall as a tree! It must be a giant carrot!',
+  'Dream pulls. {name} pulls too. The carrot is stuck!',
+  'Lumi helps them pull. Heave, ho! It’s still stuck!',
+  'The ground shakes. Worms pop up. “What’s all that noise?” they ask.',
+  'Grandpa comes to help. The cow and the ducks help too!',
+  'They all pull on a rope. Heave! The garden shed falls over!',
+  'Everyone gets ready for one more BIG pull.',
+  'Wait! {name} sees something in the dirt. The carrot has a tiny window!',
+  'A mole looks out. “Please stop! We live in this carrot!” It’s a house!',
+  'So the friends dig a new home for the moles.',
+  'Now they can eat the giant carrot. They make a giant carrot cake! Yum!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

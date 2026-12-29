@@ -1,13 +1,17 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { kidLayers, kids } from './options';
-import { nextPose, poseArt, poseNames } from './poses';
+import { startingLook } from './look';
+import { accessories, kidLayers, kids } from './options';
+import { canPose, nextPose, poseArt, poseNames } from './poses';
 
 describe.each(poseNames)('the %s pose', (pose) => {
   // A new top, bottom or shoe in the builder needs its painting in every pose.
   it.each(kids)('has every top, bottom and shoe of the %s, in the builder’s order', (kid) => {
     const { sheets, layers } = poseArt(pose, kid);
-    const { outfits, bottoms, shoeStyles } = kidLayers[kid];
+    const { bottoms } = kidLayers[kid];
+    // A shop outfit is a painted one in other colours, and nobody poses in shop shoes.
+    const outfits = kidLayers[kid].outfits.filter(({ like }) => !like);
+    const shoeStyles = kidLayers[kid].shoeStyles.filter(({ sold }) => !sold);
     const names = (all: readonly { readonly name: string }[]) => all.map(({ name }) => name);
     expect(names(layers.tops)).toEqual(names(outfits));
     expect(names(layers.bottoms)).toEqual(names(bottoms));
@@ -37,4 +41,13 @@ it('never strikes the same pose twice in a row', () => {
     expect(pose).not.toBe(before);
     before = pose;
   }
+});
+
+it.each(kids)('leaves a %s standing in shoes and wings that no pose has', (kid) => {
+  const look = startingLook(kid);
+  expect(canPose(look)).toBe(true);
+  const shoeStyle = kidLayers[kid].shoeStyles.findIndex(({ sold }) => sold);
+  expect(canPose({ ...look, shoeStyle })).toBe(false);
+  const wings = accessories.findIndex(({ place }) => place === 'back');
+  expect(canPose({ ...look, accessories: [wings] })).toBe(false);
 });

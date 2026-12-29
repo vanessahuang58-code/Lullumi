@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'High on the moon stands Moonbeam Castle. {name} and Lumi help Queen Mira and Prince Orrin.',
-  'One stormy night, knock, knock! A girl stands at the gate, dripping wet. “I am Princess Wren.”',
-  'The queen has a plan. She puts one tiny pea on the bed. “A real princess will feel it!”',
-  '{name} and Lumi pile mattresses on top of the pea. One, two, three… twenty mattresses!',
-  'Then twenty fluffy quilts! The bed is so tall, Wren needs a ladder to climb up.',
+  'There is a castle on the moon. Queen Mira lives there with her son, Prince Orrin. {name} and Lumi live there too, and they help the queen.',
+  'One night, there is a big storm. Knock, knock! A girl is at the gate. She’s all wet. “I am Princess Wren. I got lost in the storm.”',
+  'Is she a real princess? The queen has a plan to find out. She puts one tiny pea on the bed. “A real princess will feel it!”',
+  '{name} and Lumi put a mattress on top of the pea. Then they put on another one, and another. Now there are twenty!',
+  'Then they put twenty fluffy blankets on top! The bed is so tall that Wren needs a ladder to climb up.',
   'Wren snuggles in at the very top. “Goodnight!” Everyone tiptoes off to bed.',
-  'But Wren tosses and turns. Something is lumpy! She counts stars. She still can’t sleep.',
+  'But Wren can’t sleep. Something in the bed is lumpy! She rolls this way and that way, all night long.',
   'In the morning Wren yawns. “Thank you for the bed. But something hard was under me all night!”',
-  'The queen claps. {name} and Lumi pull out the pea. It glows. A star pea!',
+  'The queen claps. “You felt the pea! You are a real princess!” {name} and Lumi pull out the pea. It glows! It’s a star pea!',
   'Prince Orrin and Wren play in the moon gardens all day. Now they are best friends!',
-  'The tiny pea goes in the castle museum on a velvet pillow.',
-  'That night, Wren sleeps on one soft mattress. She sleeps all night long. Goodnight!',
+  'The star pea goes on a soft pillow in the castle museum. Now everyone can see it!',
+  'That night, Wren sleeps on one soft mattress with no pea. She sleeps all night long. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

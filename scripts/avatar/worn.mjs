@@ -1,4 +1,4 @@
-// Draws the glasses, earrings, cozy scarf and smiles, shaped around the head
+// Draws the glasses, cozy scarf and smiles, shaped around the head
 // itself: each is drawn in one shared frame whose origin is the point between
 // the eyes and whose unit is the distance between them, so it sits on the face
 // instead of floating on it. Hats, crowns, clips and bags are paintings: see
@@ -27,11 +27,6 @@ const painted = (name, [x, y, w, h]) =>
 /** Worn round the head or neck: turned back upright, since the frame turns with the head. */
 const paintedOn = (name, box) =>
   `<g transform="rotate(${-model.tilt}) scale(${1 / model.gap}) translate(${-model.x} ${-model.y})">${painted(name, box)}</g>`;
-/** Hung from the ear: the origin is the hole in the lobe, and gravity keeps it upright. */
-const lobe = [142.5, 181.5];
-const paintedEarring = (name, box) =>
-  `<g transform="scale(${1 / model.gap}) translate(${-lobe[0]} ${-lobe[1]})">${painted(name, box)}</g>`;
-
 /** The girl's and boy's eyes lie here on the shared frame; glasses sit around them, the far lens turned away. */
 const nearEye = [-0.542, 0.005, 0.45, 0.445];
 const farEye = [0.535, -0.025, 0.355, 0.43];
@@ -162,23 +157,6 @@ const pieces = {
     <linearGradient id="heartTint" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#8E2C6E"/><stop offset=".6" stop-color="#D2578F"/><stop offset="1" stop-color="#F59DBE"/></linearGradient>
     ${glasses({ shape: heartLens, rim: '#FF9DC0', edge: '#8E2C5C', glass: 'url(#heartTint)', glint: 0.28, id: 'love' })}`,
   scarf: paintedOn('scarf', [167.5, 180, 85, 105]),
-  starEarring: paintedEarring('star-earring', [131.25, 176.25, 25, 38.75]),
-  // In at the front of the lobe, down, and up again behind it.
-  hoop: `
-    <ellipse cx=".03" cy=".2" rx=".14" ry=".17" fill="none" stroke="#4A2418" stroke-width=".05" opacity=".25" filter="url(#soft)"/>
-    ${['#7A4A1C .06', '#F0B850 .034']
-      .map((c) => c.split(' '))
-      .map(
-        ([color, wide]) =>
-          `<path d="M-.03 -.01 C-.14 .02 -.17 .12 -.15 .21 C-.12 .33 .1 .34 .15 .22 C.17 .16 .16 .11 .13 .07" fill="none" stroke="${color}" stroke-width="${wide}" stroke-linecap="round"/>`,
-      )
-      .join('')}
-    <path d="M-.145 .14 C-.15 .2 -.12 .26 -.06 .285" fill="none" stroke="#FFF1C0" stroke-width=".016" stroke-linecap="round"/>`,
-  // One small round stone inside the lobe, inked and shaded flat like the ear.
-  stud: `
-    <circle cx=".06" cy=".05" r=".046" fill="#EEF3FF" stroke="#2B1A24" stroke-width=".018"/>
-    <path d="M.02 .062 A.041 .041 0 0 0 .1 .062 A.052 .052 0 0 1 .02 .062Z" fill="#B3BFE6"/>
-    <circle cx=".045" cy=".036" r=".012" fill="#fff"/>`,
   blackShades: browline(),
   aviators: aviators(),
   wrapShades: wrap(),

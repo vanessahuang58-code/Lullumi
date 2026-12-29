@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Grandma Hedgehog plans a Thank-You Feast.',
-  '{name} helps set the long table.',
-  'Friends bring bread, honey cake and soup.',
-  '{name} carries a warm, yummy pie.',
-  'Little Mouse has nothing to bring.',
-  '“You can bring something else,” says {name}.',
-  'Mouse writes everyone’s name on a leaf.',
-  'Everyone says what they are thankful for.',
-  'Bear says honey. Rabbit says sunshine.',
-  'Mouse is thankful they made room for her.',
-  'Everyone shares the yummy food.',
-  'Happy Thanksgiving, {name}!',
+  'It’s fall. Grandma Hedgehog asks all her friends to come to a big dinner. It’s a Thank-You Feast!',
+  '{name}, Lumi and Dream help set a long table under a tree.',
+  'The friends come with food. They bring bread, honey cake and soup.',
+  '{name} brings a warm pie. Yum!',
+  'Then Little Mouse comes. She hides. “I didn’t have anything to bring,” she says.',
+  '“You can bring something that isn’t food,” says {name}.',
+  'Little Mouse has an idea! She writes everyone’s name on a pretty leaf. Now they all know where to sit!',
+  '“Before we eat, let’s all say what we are thankful for,” says Grandma Hedgehog.',
+  'Bear is thankful for honey. Rabbit is thankful for sunshine.',
+  '“I’m thankful you made room for me,” says Little Mouse.',
+  'Then they all share the food. They eat until they are full!',
+  'Everyone feels warm inside. Happy Thanksgiving, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

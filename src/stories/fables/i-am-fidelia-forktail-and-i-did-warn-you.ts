@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Fidelia, a swallow. I notice things. Hello, {name}.',
-  'Farmer Hobart the stork plants tiny seeds. Plip, plip.',
-  'I know what flax seeds grow into. String. Nets!',
-  'I call the birds together. I bring a chalkboard.',
-  'Chubbins eats my chalk. The twins squabble. Croonsby sings.',
-  'The seeds sprout. I do a puppet show. They laugh.',
-  'The flax grows tall, with little blue flowers.',
-  'Farmer Hobart spins string and weaves a big net.',
-  'He puts the net over his cherry tree. Hmm.',
-  'The birds dive for cherries. Now they’re stuck!',
-  'I almost say, “I told you so.” I don’t.',
-  'I untie every knot, very carefully. They are free!',
-  'Farmer Hobart comes with a lantern. The birds say sorry.',
-  '“Next time, we’ll listen to you,” they promise.',
+  'I’m Fidelia. I’m a swallow, a little bird, and I see everything. But nobody listens to me! Only {name} does.',
+  'Farmer Hobart is planting some seeds. He’s a tall stork. Plip, plip. I know what those seeds are!',
+  'They grow into flax. That’s a plant that you can make string from. String makes nets. And nets catch birds!',
+  'I have to tell the birds! I ask them all to come. I draw a lot of pictures to show them.',
+  'But nobody listens. Chubbins the pigeon eats my chalk! The twins fight. Another bird sings. Then they all fly away.',
+  'The seeds start to grow. So I put on a puppet show about nets. The birds just laugh at me.',
+  'Now the plants are tall. They have pretty blue flowers. I move to the barn, so I can watch.',
+  'Farmer Hobart cuts the plants. He makes string. Then he makes a big net out of it. I told them!',
+  'He puts the net over his cherry tree. He doesn’t want the birds to eat all his cherries.',
+  'The birds fly down to get some cherries. Oh no! Now they’re all stuck in the net!',
+  'I want to say, “I told you so!” But {name} looks at me. So I don’t say it. I help them.',
+  'I pull the knots open with my beak, one by one. It takes a long time. Now they’re all free!',
+  'Farmer Hobart comes out. “We’re sorry,” say the birds. “Next time, just ask me for some,” he says.',
+  '“You told us about the seeds,” the birds tell me. “Next time, we’ll listen to you!”',
   'The moon comes up. Goodnight, birds. Goodnight, farm.',
-  'I tuck in my wings. Goodnight, {name}. Shh.',
+  'I tuck in my wings. Goodnight, {name}. I told you so! (I said it very quietly.) Shh.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

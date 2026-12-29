@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Under the big red slide lives Grumbo, a fuzzy monster.',
-  'Grumbo is scared of kids. Too loud! Too sticky! Too fast!',
-  'Here come the kids! Grumbo makes a scary face. GRR! “Awww!”',
-  'He tries a big ROAR. It comes out a squeak. “Awww!”',
-  'He holds his arms up high. The kids shout, “HUGS!”',
-  'Grumbo hides under the slide, shivering like jelly.',
-  '{name} sees him shaking. “He’s not scary. He’s scared!”',
-  '{name} kneels down and whispers, “Too loud?” Grumbo nods.',
-  '{name} shows him quiet games. Statues! Grumbo is GREAT at it.',
-  'Then hide-and-seek. Grumbo has been hiding all his life!',
-  'The kids look everywhere. “Grumbo, where are you?”',
-  'He’s the lost-property box! The best hider ever!',
+  'Grumbo is a fuzzy green monster. He lives under the big red slide in the park.',
+  'Kids are scared of monsters. But Grumbo is scared of kids! They’re too loud! They’re too sticky! They’re too fast!',
+  'Here come the kids! Grumbo makes a scary face to make them go away. GRR! “Awww!” say the kids.',
+  'He tries a big ROAR. But it comes out as a tiny squeak. “Awww! He’s so cute!” they say.',
+  'He puts his arms up to look big. The kids think he wants a hug. “HUGS!” They all run at him!',
+  'Oh no! Grumbo runs back under the slide and hides. He shakes and shakes.',
+  '{name} looks at him. He’s shaking. His eyes are shut tight. “He’s not scary,” says {name}. “He’s SCARED!”',
+  '{name} sits down and whispers, “Are we too loud?” Grumbo nods.',
+  '“Let’s play a quiet game,” whispers {name}. “We all stand very still.” Grumbo is GREAT at that!',
+  'Then they play hide-and-seek. Grumbo hides from kids every day. So he’s great at that too!',
+  'The kids walk softly and whisper, “Grumbo, where are you?” Now Grumbo isn’t scared. He smiles.',
+  'Where is he? He looks just like a box full of lost hats! Nobody can find him. He’s the best hider ever!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

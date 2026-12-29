@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On Monday, grumpy Ozwin the lion naps by his twelve cacti.',
-  'Midge the mouse carries a huge parcel. She runs over his nose!',
-  '“Let me go! I’ll help you one day.” “Ha!” He lets her go.',
-  'On Tuesday, a cactus pricks Ozwin’s paw. OW! One big thorn.',
-  'He is too proud to ask for help. He roars all day.',
-  'On Wednesday, Midge comes back. She sees the sore paw.',
-  'One tug, two tugs, three tugs. Out pops the thorn!',
-  'On Thursday, Inspector Stiffwhisker hangs a net. Ozwin is stuck!',
-  'Midge nibbles seven knots. Snip! Ozwin is free.',
-  'On Friday, the inspector puts Midge in a jar!',
-  '{name} tells Ozwin. “Not my problem,” he grumbles. Hmm.',
-  'On Saturday, everyone waits. “Roar her away!” says the inspector.',
-  'Ozwin opens his mouth wide… and purrs. He opens the jar.',
-  '“She helped me twice,” says Ozwin. “Now I help her.”',
-  'On Sunday, Midge gives Ozwin the parcel. Gloves! For him!',
-  'Thirteen cacti, two gloves, and one very happy lion.',
+  'It’s Monday. {name} sees Ozwin, a very grumpy lion. He sleeps by his twelve cactus plants. “I like them. They don’t talk.”',
+  'Here comes Midge. She’s a mouse who brings parcels, or boxes. Hers is so big that she can’t see. She runs right over his nose!',
+  'He grabs her. “Please let me go!” she says. “I’ll help you one day.” “Ha! You’re so tiny!” says Ozwin. But he lets her go. Then he slams his door.',
+  'It’s Tuesday. Ozwin takes care of his plants. OW! He gets a big thorn stuck in his paw.',
+  'It hurts so much! But he doesn’t want to ask for help. So he roars and roars, all day. The whole town can hear him.',
+  'It’s Wednesday. Midge comes back up the hill. She sees his sore paw. He roars at her. But she doesn’t run away!',
+  'She pulls on the thorn. One, two, three… pop! It’s out! Ozwin looks at his paw. “Thank you,” he says.',
+  'It’s Thursday. An inspector comes. He’s a stoat, and he’s mad about all the roaring. He hangs up a net. Ozwin walks right into it!',
+  'Midge is back! She nibbles on the knots. Snip, snip! Ozwin is free. “I told you I would help!”',
+  'It’s Friday. The inspector finds out that Midge helped. He puts her in a jar, up on Prickle Hill! “Tomorrow, the lion will roar at you!”',
+  '“Midge is in a jar!” {name} tells Ozwin. “That’s not my problem.” But that night, he can’t sleep. He thinks about Midge.',
+  'It’s Saturday. Everyone comes to see. “Roar at her!” says the inspector. They all cover their ears.',
+  'Ozwin opens his mouth very wide. And then he purrs! He opens the jar, and Midge jumps out.',
+  '“I let her go one time,” says Ozwin. “Then she helped me two times. Now I’m helping her.” “I’m sorry,” says the inspector.',
+  'It’s Sunday. Midge still has that big box. It’s for Ozwin! There are thick gloves in it. Now the thorns can’t hurt his paws!',
+  'Ozwin has a new plant. He named it Midge! And his door is open now. Everyone can come and see him.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

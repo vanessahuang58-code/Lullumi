@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bom-ba-bom! Down by the river, it’s Jungle Dance Day!',
-  'Flamingos twirl. Monkeys flip. Meerkats hop in a row.',
-  'Helga the hippo hums when she’s nervous. Hmm-hmm-hmm!',
-  'She hums so hard she forgets her feet. BOOM! Everyone laughs.',
-  'Helga hides in the river reeds. “I can’t dance.”',
-  '{name} sits by Helga. She hums. Plip, plop! The frogs hum back!',
-  '{name} sees Helga’s head go swish and her tail go sway.',
-  '“Swish-sway, Helga! Dance your way!” Into the river she goes.',
-  'Splish to the left, splash to the right, she twirls around!',
-  'The dancers stop and stare. “Ooh,” says a flamingo. “Teach us!”',
-  'Dance break! The whole jungle jumps in. Swish, sway, splash!',
-  'Swish-sway, Helga! Swish-sway, {name}! Dance YOUR way!',
+  'Bom-ba-bom! The drums play down by the river. It’s Jungle Dance Day!',
+  'The flamingos twirl. The monkeys flip. The meerkats hop, all in a row.',
+  'Helga the hippo wants to dance too. But she’s nervous. So she hums. Hmm, hmm, hmm!',
+  'She hums so loud that she can’t think about her feet! BOOM! She falls down. All the animals laugh.',
+  'Helga goes to hide in the tall grass by the river. “I’m too big. I can’t dance,” she says.',
+  '{name} sits with her. Helga hums. Plip, plop! The frogs like her song, and they sing back!',
+  '{name} looks at Helga. Her head goes swish. Her tail goes sway. She’s dancing to the frogs, and she doesn’t even know it!',
+  '“Swish-sway, Helga!” says {name}. “Dance your way!” Helga smiles. She goes into the river. SPLOOSH!',
+  'She isn’t heavy in the water! She floats! She splishes and splashes and twirls around!',
+  'The other dancers stop and look. “Ooh!” says a flamingo. “Will you teach us that dance?”',
+  'They all jump in the river with her. Swish, sway, splash!',
+  'Swish-sway, Helga! Swish-sway, {name}! We can all dance our own way!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Bom-ba-bom! Down where the brown river bends, it’s Jungle Dance Day, and everyone comes with all their friends.',
   'The flamingos twirl on one pink leg. The monkeys flip up high. The meerkats hop in a tidy row and wave at passers-by.',
-  'Helga the hippo hums when she’s nervous. Hmm-hmm-hmm! “I want to twirl like that,” she says. “Here I go! Everybody clap!”',
+  'Helga the hippo hums when she’s nervous. Hmm, hmm, hmm! “I want to twirl like that,” she says. “Here I go! Everybody clap!”',
   'She hums so loud she loses count. She wibbles, she wobbles, then BOOM! She sits down hard. The whole jungle laughs. Helga’s cheeks go pink.',
   'Helga tiptoes off to the river and hides among the reeds. “I’m too big,” she sighs. “Fancy steps are what a dancer needs.”',
   '{name} sits by the reeds. Helga hums, hmm-hmm, and the frogs, shiny as beads, hum back with a beat: plip, plop, ploomp!',
-  'And {name} sees something. Helga’s head goes swish. Her tail goes sway. She’s dancing to the frogs, in her very own way!',
+  'And {name} sees something. Helga’s head goes swish. Her tail goes sway. She’s dancing to the frogs, and she doesn’t even know it!',
   '“Swish-sway, Helga! Dance your way!” Helga smiles. She slides off the bank and into the cool brown river. SPLOOSH!',
   'In the water, Helga floats as light as a leaf. Splish to the left, splash to the right, she twirls in a ring!',
   'The drum goes quiet. The dancers creep down to the river and stare. “Ooh,” says a flamingo. “That’s the best dance anywhere!”',
   '“Dance break!” calls {name}. In jump the meerkats, the monkeys and the flamingos too. Swish-sway, splash! Everyone dances the Helga way!',
-  'Now each Dance Day starts with a hum in the river, with Helga leading the way. “Swish-sway!” everyone sings. “Dance YOUR way!”',
+  'Now each Dance Day starts with a hum in the river, with Helga leading the way. “Swish-sway!” everyone calls. “Dance YOUR way!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
@@ -89,7 +89,7 @@ const step6: PageTexts = [
   'Helga tiptoes off to the river and hides among the tall green reeds, with only her two small ears and her two round nostrils poking out. “I’m too big to twirl,” she sighs, “too heavy to hop. And fancy steps are what a dancer needs.”',
   'The jungle goes quiet. Then {name} comes and sits on the muddy bank, right there beside the reeds. Helga hums, hmm-hmm, very softly. And out on the lily pads, the little frogs, all shiny green as beads, hum back and start up a beat of their very own: plip, plop, ploomp! Plip, plop, ploomp!',
   'Then {name} sees something wonderful. Helga’s big head goes swish, swish, swish. Her little round tail goes sway, sway, sway. She is dancing to the frogs’ soft song without even trying, in her very own, very Helga way! “Helga,” whispers {name}, “look at you. You CAN dance!”',
-  '“Swish-sway, Helga! Swish-sway, dance your way!” sings {name}. Helga peeks out of the reeds and smiles a wide, slow, hippo smile. Then she slides off the muddy bank, down, down, down, into the cool brown river. SPLOOSH! Up go the waves.',
+  '“Swish-sway, Helga! Swish-sway, dance your way!” says {name}. Helga peeks out of the reeds and smiles a wide, slow, hippo smile. Then she slides off the muddy bank, down, down, down, into the cool brown river. SPLOOSH! Up go the waves.',
   'In the cool water, big Helga is light as a floating leaf. Splish to the left! Splash to the right! She twirls in a slow, wide, wonderful ring, and the drops fly up and shine in the sun like beads on a string. Plip, plop, ploomp, the frogs keep time.',
   'The drum goes quiet. One by one, the dancers creep down to the river and stare. The meerkats gasp. The monkeys gape and drop their bananas. And the tallest pink flamingo says, very softly, “Ooh. That’s the best dance anywhere. Helga, would you teach us, please?”',
   '“Dance break!” calls {name}, and in they jump: the meerkats, the monkeys, the parrots, the beetles and the flamingos too. Swish to the left, sway to the right, splash, splash, splash! The whole jungle dances the Helga way, and the river shines silver and bright.',

@@ -1,3 +1,5 @@
+import type { Mood } from '@/stories/catalog';
+
 /** The words on the pages about Lullumi. First drafts: change them here. */
 
 /** The first things a new parent asks: these are on the front page too. */
@@ -5,7 +7,7 @@ export const firstQuestions = [
   {
     question: 'Who is Lullumi for?',
     answer:
-      'Children ages 2 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
+      'Children ages 3 to 8 and the grown-ups who read with them. Bedtime stories are slow and cozy. Daytime stories are playful adventures.',
   },
   {
     question: 'What does it cost?',
@@ -41,18 +43,19 @@ export const questions = [
   {
     question: 'How do you keep my child safe?',
     answer:
-      'Words that aren’t for stories are kept out of new ones. If a child types something worrying, Lullumi gently asks them to talk to a grown-up and leaves you a note under For grown-ups.',
+      'Words that aren’t for stories are kept out of new ones. If a child types something worrying, Lullumi gently asks them to talk to a grown-up and leaves you a note in Settings.',
   },
   {
     question: 'Where is our information kept?',
-    answer: 'Names, settings and the stories you make stay on your own device.',
+    answer:
+      'Names, settings and the stories you make stay on your own device. To paint pictures for a story you make, we send our picture maker short descriptions, never your child’s name.',
   },
 ] as const;
 
 /** The first words on the front page. */
 export const welcome = {
   headline: 'Stories where your child is the hero',
-  line: 'Calm, read-along adventures for ages 2 to 8, for bedtime and for big afternoons.',
+  line: 'Calm, read-along adventures for ages 3 to 8, for bedtime and for big afternoons.',
 } as const;
 
 /** The front page's three steps of how a story works. */
@@ -84,31 +87,43 @@ export const promises = [
   },
 ] as const;
 
-export const mission = {
-  promise: 'We help every child fall in love with reading, by making them the hero of the story.',
-  beliefs: [
-    {
-      icon: '🦊',
-      title: 'Every child is the hero',
-      text: 'Children lean in when the story is about them. Their name and their ideas belong on the page.',
-    },
-    {
-      icon: '🌙',
-      title: 'Calm comes first',
-      text: 'Relaxing first, fun second, with learning woven in. Our stories have clear endings, and nothing pushes a child to keep going.',
-    },
-    {
-      icon: '📚',
-      title: 'Reading grows with them',
-      text: 'Words fit the grade your child is in, and stretch as they do.',
-    },
-    {
-      icon: '💛',
-      title: 'Families read together',
-      text: 'The best part of a story is sharing it. Lullumi is made for grown-ups and children side by side.',
-    },
+/** Why the founder started Lullumi, a paragraph at a time, and the two lines it ends on. */
+export const ourStory = {
+  paragraphs: [
+    'It started with my son.',
+    'He loves seeing himself in stories.',
+    'All around us, I saw kids spending more time watching TV and less time wondering, learning and thinking for themselves. I wanted to give my son, and every child, something better.',
+    'So I started Lullumi, a world where children step inside the story. They become the hero, choose what happens next, and learn as they play, surrounded by beautiful art.',
+    'I also want to bring back the magic of paper books, the kind you can hold in your hands.',
+    'And my favorite part? Children can create stories of their own and live out their dreams on every page.',
   ],
+  belief: 'Every child deserves to be the hero of their own story.',
+  tagline: 'Lullumi. Screen time you can feel good about.',
 } as const;
+
+/** What Lullumi stands for. */
+export const beliefs = [
+  {
+    icon: '🦊',
+    title: 'Every child is the hero',
+    text: 'Children lean in when the story is about them. Their name and their ideas belong on the page.',
+  },
+  {
+    icon: '🌙',
+    title: 'Calm comes first',
+    text: 'Relaxing first, fun second, with learning woven in. Our stories have clear endings, and nothing pushes a child to keep going.',
+  },
+  {
+    icon: '📚',
+    title: 'Reading grows with them',
+    text: 'Words fit the grade your child is in, and stretch as they do.',
+  },
+  {
+    icon: '💛',
+    title: 'Families read together',
+    text: 'The best part of a story is sharing it. Lullumi is made for grown-ups and children side by side.',
+  },
+] as const;
 
 /** The page about Lullumi's world, by night and by day. */
 export const world = {
@@ -117,23 +132,86 @@ export const world = {
   bedtime: {
     title: 'The galaxy at night',
     text: 'Quiet stars, soft light and gentle stories that end with goodnight.',
-    picture: 'A soft violet galaxy full of glowing stars.',
+    picture:
+      'A girl and a wolf pup in glass helmets float through a violet galaxy, reaching for a star.',
   },
   daytime: {
     title: 'The castle in the clouds',
     text: 'Morning comes, the castle wakes up, and big adventures begin.',
-    picture: 'A castle above pink and gold clouds in the morning.',
+    picture:
+      'A boy climbs a beanstalk above the clouds and Lumi the fox leaps toward him, with a castle and a rainbow behind them.',
   },
 } as const;
 
-/** Books that show what Lullumi's stories are like, by their ids in the library. */
-export const exampleBooks: readonly string[] = [
-  'night-the-stars-fell-down',
+/**
+ * Books whose pictures show the hero a visitor makes, in the front page's order.
+ * The first has its own page to make the hero on. The boldest looks come next, each unlike
+ * the one before it.
+ */
+export const starringBooks: readonly string[] = [
+  'sock-monster-who-wanted-a-pair',
+  'hush-goes-the-wheat',
+  'mermaid-who-lost-her-voice',
+  'easter-egg-mystery',
+  'why-do-we-sleep',
+  'robot-who-couldnt-follow-instructions',
+  'great-jelly-wobble',
+  'haunted-house-pumpkin-street',
+  'moonmoths-lost-lullaby',
+  'captain-whiskers',
+  'great-galaxy-bubble',
+  'dinosaur-who-ate-the-homework',
   'collected-clouds',
   'forest-that-forgot-to-glow',
-  'moon-who-lost-her-slippers',
-  'secret-tunnel-under-the-garden',
-  'dinosaur-who-ate-the-homework',
-  'haunted-house-pumpkin-street',
-  'cloud-that-followed-lumi',
+  'bubblegum-bubble-ride',
+  'dragon-who-only-blew-bubbles',
+  'hero-school-test-day',
+  'butterflys-big-change',
+  'day-the-colors-got-mixed-up',
+  'journey-of-a-raindrop',
 ];
+
+/** The most books on each half of our world's shelf. */
+export const worldShelfSize = 12;
+
+/**
+ * Each half of our world's shelf, in order: painted books, short ones among long
+ * ones, that look different from their neighbors. The shelf shows the first
+ * `worldShelfSize` that families can find now, so the last few fill in for a book held back.
+ */
+export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
+  bedtime: [
+    'forest-that-forgot-to-glow',
+    'beauty-and-the-moon-beast',
+    'night-the-stars-fell-down',
+    'hazel-hears-a-tiny-something',
+    'mermaid-who-lost-her-voice',
+    'rapunzel-and-the-comet-tower',
+    'moon-who-lost-her-slippers',
+    'tiny-planet-couldnt-sleep',
+    'ten-moons-sleeping',
+    'star-queen-and-the-frozen-garden',
+    'cloud-that-followed-lumi',
+    'dream-boat-on-the-milky-way',
+    'mermaid-sleepover',
+    'whale-with-the-hiccups',
+    'mother-holle-and-the-snow-quilts',
+  ],
+  daytime: [
+    'haunted-house-pumpkin-street',
+    'secret-tunnel-under-the-garden',
+    'dinosaur-who-ate-the-homework',
+    'rocket-that-forgot-how-to-land',
+    'collected-clouds',
+    'jack-and-the-starstalk',
+    'who-else-fits-in-the-teacup-boat',
+    'camel-and-the-moving-oasis',
+    'quiet-fox-knows-where-the-acorn-is',
+    'kite-that-pulled-us-across-the-sea',
+    'great-galaxy-bubble',
+    'secret-garden-kingdom',
+    'puddle-kid-wont-copy',
+    'treehouse-that-visited-the-dinosaurs',
+    'royal-tea-party-and-the-dragon',
+  ],
+};

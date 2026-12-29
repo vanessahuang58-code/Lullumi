@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sir Slowly the snail lives in {name}’s window box. He is hungry!',
-  'On Monday he eats one lettuce leaf. “Splendid. But still peckish.”',
-  'On Tuesday he eats two strawberries. “Splendid. But still peckish.”',
-  'On Wednesday he eats three pea pods. Still peckish!',
-  'On Thursday he eats four crunchy carrot coins. Still peckish!',
-  'On Friday he eats five curly apple peels. STILL peckish!',
-  'On Saturday he nibbles a party hat, a napkin and a sock!',
-  'That night, Sir Slowly has a very sore tummy.',
-  'On Sunday, {name} brings one cool cucumber slice.',
-  'Sir Slowly eats it slowly. “Ahh. Not peckish at all.”',
-  'And look! His shell has grown one spiral bigger!',
-  'He colors a purple stripe on it. “Splendid,” says {name}.',
+  'Sir Slowly is a tiny snail. He lives in a box of flowers by {name}’s window. And he is very hungry!',
+  'On Monday, he eats one green leaf. “Yum,” says Sir Slowly. “But I’m still hungry.”',
+  'On Tuesday, he eats two strawberries. “Yum. But I’m still hungry.”',
+  'On Wednesday, he eats three pea pods. Pop, pop, pop! He’s still hungry!',
+  'On Thursday, he eats four slices of carrot. Crunch, crunch! He’s still hungry!',
+  'On Friday, he eats five curly apple peels. He’s STILL hungry!',
+  'On Saturday, {name} has a party. Sir Slowly eats a paper hat, a napkin and a sock! Those aren’t food!',
+  'That night, his tummy hurts. “Ohhh,” says Sir Slowly.',
+  'On Sunday, {name} gives him just one thing to eat. It’s a cool slice of cucumber.',
+  'Sir Slowly eats it very slowly. “Ahh. Now my tummy feels good. And I’m not hungry!”',
+  'And look! All that good food helped him grow. His shell is bigger now!',
+  'There’s a purple crayon left from the party. Sir Slowly draws a stripe on his new, big shell. He loves it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

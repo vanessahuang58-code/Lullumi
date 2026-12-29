@@ -125,11 +125,7 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
                 ))}
               </ScrollView>
             </Stack>
-          ) : (
-            <Text role="body" tone="secondary">
-              {`📖 ${friend.name}’s own book is coming soon!`}
-            </Text>
-          )}
+          ) : null}
         </Stack>
       </Glass>
 

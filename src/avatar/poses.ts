@@ -1,4 +1,5 @@
-import type { Kid } from './options';
+import type { LookValues } from './look';
+import { accessories, kidLayers, type Kid } from './options';
 import bookLayers from './poses/book-layers.json';
 import { sheets as book } from './poses/book';
 import fistLayers from './poses/fist-layers.json';
@@ -105,6 +106,11 @@ export const poseArt = (pose: PoseName, kid: Kid) => ({
   layers: layers[pose][kid],
 });
 export type PoseArt = ReturnType<typeof poseArt>;
+
+/** Whether all a kid wears is painted in the poses. Shoes and wings from the Lumi shop are not. */
+export const canPose = ({ kid, shoeStyle, accessories: worn }: LookValues): boolean =>
+  !kidLayers[kid].shoeStyles[shoeStyle]!.sold &&
+  worn.every((a) => accessories[a]?.place !== 'back');
 
 let last: PoseName | undefined;
 /** A pose at random, never the one shown the time before when there are others. */

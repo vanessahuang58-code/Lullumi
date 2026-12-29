@@ -9,6 +9,7 @@ import friends from '@/assets/brand/home/welcome/friends.webp';
 import hero from '@/assets/brand/home/welcome/hero.webp';
 import readingInTheLeaves from '@/assets/brand/home/welcome/reading-in-the-leaves.webp';
 import { firstQuestions, howItWorks, promises } from '@/info/content';
+import { FounderStory } from '@/info/FounderStory';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
@@ -78,6 +79,10 @@ export function HomeWelcome() {
             </View>
           ))}
         </View>
+      </Section>
+
+      <Section ground="cream" title="Our story">
+        <FounderStory />
       </Section>
 
       <Section ground="violet" title="Parents ask">

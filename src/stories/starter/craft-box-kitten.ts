@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dad’s craft box is very neat. Every jar has a label.',
-  '{name} makes a kitten with paper, pom-poms and googly eyes.',
-  'The kitten blinks. “Mew!” Dad drops his glue stick.',
-  'Snippet watches Dad stick on labels. Snippet wants to stick too!',
-  'Snippet glues the spoon to the bowl. Stick!',
-  'Snippet glues Dad’s slipper to the floor. “Well. That’s stuck.”',
-  'Then Snippet glues Snippet to the big sticky heap. Mew!',
-  '{name} sees Snippet trying to chase that pom-pom tail.',
-  'Warm water unsticks the glue. Drip, drip. Free!',
-  'Dad’s pom-pom jars are sorted by color. {name} shows Snippet a bed.',
-  'One pom-pom, one dab of glue. Snippet curls up. Purr.',
-  'Dad’s slipper is still stuck. Dad makes a label: SLIPPER (STUCK).',
+  'Dad has a box of things for making art. It’s very neat. Every jar has a label that tells what’s in it.',
+  '{name} makes a kitten out of paper. It has a fluffy pom-pom for a tail and big googly eyes.',
+  'Then the kitten blinks! “Mew!” It’s alive! Dad is so surprised that he drops his glue.',
+  '{name} names the kitten Snippet. Snippet sees Dad stick a label on a jar. That looks fun! Snippet wants to stick things too!',
+  'Snippet gets the glue. Snippet glues a spoon to a bowl. Snippet glues a banana to the bread!',
+  'Then Snippet glues Dad’s slipper to the floor. Dad’s foot is still in it! “Well,” says Dad. “That’s stuck.”',
+  'Oh no! Now Snippet is stuck too! “Mew,” says Snippet, in a very small voice.',
+  '{name} looks at Snippet. Snippet isn’t being bad. Snippet is just tired. Snippet needs a soft place to sleep.',
+  '“Warm water makes the glue let go,” says Dad. They put warm water on it. Drip, drip. Snippet is free!',
+  '“Let’s make you a bed,” says {name}. They can make it out of soft pom-poms! Dad knows just which jar they’re in.',
+  'They glue the pom-poms together, one by one. Now it’s a soft, round bed. Snippet curls up in it. Purr.',
+  'But Dad’s slipper is still stuck to the floor! So Dad makes a new label for it. It says, “SLIPPER (STUCK).”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

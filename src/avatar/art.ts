@@ -234,17 +234,6 @@ export const headFit: Readonly<
   girl: { scale: 1, up: 0, neckUp: 0 },
   boy: { scale: 1.1, up: 0.05, neckUp: 0.17 },
 };
-/** The hole in each kid's visible ear lobe, where an earring hangs. */
-export const earLobe: Readonly<Record<Kid, readonly [number, number]>> = {
-  girl: [142.5, 181.5],
-  boy: [86, 222],
-};
-/** Hairstyles that fall over the lobe: the earring hangs a little further back, partly under the hair. */
-export const hairOverLobe: Readonly<Record<string, readonly [number, number]>> = {
-  'Curly pigtails': [131, 179],
-  'Spiral curls': [131, 179],
-};
-
 /** A painted companion: its body and its nodding head, drawn the same size. */
 export interface PaintedPet {
   readonly body: number;

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Onam, a harvest festival in India!',
-  'Anjali makes a big flower carpet.',
-  'Rings of orange, yellow and white. So pretty!',
-  'Munch, munch! Bella the goat is eating it!',
-  'Lumi chases Bella. Petals fly everywhere!',
-  'Munch, munch! Half the flowers are gone!',
-  'The guests are coming soon! Oh no!',
-  '{name} sees Bella’s empty food bowl.',
-  'Bella eats breakfast. Everyone makes new flowers!',
-  'Grandpa comes dressed as the kind old king!',
-  'They eat a big feast on banana leaves.',
-  'Munch! Bella eats the king’s umbrella!',
+  '{name} and Lumi visit Anjali in India. It’s a happy day called Onam. People say a kind old king comes to visit on this day.',
+  'Anjali wants to welcome him. So she makes a carpet on the ground. It’s made of flowers!',
+  'She makes rings of orange, yellow and white flowers. It’s so pretty! Then everyone goes in to cook.',
+  'Munch, munch! Bella the goat comes by. She’s eating the flower carpet!',
+  '“Bella, no!” Lumi runs after Bella. Lumi’s tail sweeps the flowers all over the place!',
+  'Munch, munch! Bella is still eating. Now half the flowers are gone!',
+  '“Oh no!” says Anjali. “Everyone is coming soon, and my carpet is ruined!”',
+  '{name} sees Bella’s food bowl. There’s no food in it! Everyone was so busy that they forgot to feed her!',
+  'So they give Bella a big breakfast. Now she won’t eat the flowers! The kids bring more flowers and make the carpet again.',
+  'Here comes Grandpa! He is dressed as the kind old king, with a crown. Everyone cheers!',
+  'They eat lots of good food. Their plates are big green leaves!',
+  'Munch! Uh-oh! Now Bella is eating the king’s umbrella! It’s made of leaves too! Happy Onam, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

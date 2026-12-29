@@ -5,6 +5,7 @@ import { save } from '@/storage/device';
 
 import {
   AccountProblem,
+  changePassword,
   deleteAccount,
   dropPendingConsent,
   finishGoogle,
@@ -49,7 +50,7 @@ jest.mock('@supabase/supabase-js', () => ({
   },
 }));
 
-const user = { email: 'parent@example.com' };
+const user = { email: 'parent@example.com', created_at: '2027-01-05T09:00:00Z' };
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -66,6 +67,9 @@ describe('who is signed in', () => {
       signedIn: true,
       email: 'parent@example.com',
       consented: false,
+      hasPassword: true,
+      consentVersion: '',
+      createdAt: '2027-01-05T09:00:00Z',
     });
   });
 
@@ -84,6 +88,9 @@ describe('signUp', () => {
       signedIn: true,
       email: 'parent@example.com',
       consented: false,
+      hasPassword: true,
+      consentVersion: '',
+      createdAt: '2027-01-05T09:00:00Z',
     });
     expect(mockAuth.signUp).toHaveBeenCalledWith({
       email: 'parent@example.com',
@@ -190,6 +197,46 @@ describe('deleteAccount', () => {
     mockRpc.mockResolvedValue({ error: { message: 'Network error' } });
     await expect(deleteAccount()).rejects.toBeInstanceOf(AccountProblem);
     expect(mockAuth.signOut).not.toHaveBeenCalled();
+  });
+});
+
+describe('hasPassword', () => {
+  const having = async (providers: string[]) => {
+    mockAuth.getSession.mockResolvedValue({
+      data: { session: { user: { ...user, app_metadata: { providers } } } },
+    });
+    return (await getAccount()).hasPassword;
+  };
+
+  it('is false only for a parent who never made one', async () => {
+    expect(await having(['google'])).toBe(false);
+    expect(await having(['email', 'google'])).toBe(true);
+  });
+});
+
+describe('changePassword', () => {
+  const values = { current: 'moonbeam', password: 'starlight' };
+
+  it('checks the password they have now, then saves the new one', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
+    mockAuth.signInWithPassword.mockResolvedValue({ data: { user }, error: null });
+    mockAuth.updateUser.mockResolvedValue({ data: { user }, error: null });
+    await expect(changePassword(values)).resolves.toMatchObject({ signedIn: true });
+    expect(mockAuth.signInWithPassword).toHaveBeenCalledWith({
+      email: 'parent@example.com',
+      password: 'moonbeam',
+    });
+    expect(mockAuth.updateUser).toHaveBeenCalledWith({ password: 'starlight' });
+  });
+
+  it('changes nothing when the password they have now is wrong', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
+    mockAuth.signInWithPassword.mockResolvedValue({
+      data: { user: null },
+      error: { message: 'Invalid login credentials', code: 'invalid_credentials' },
+    });
+    await expect(changePassword(values)).rejects.toThrow('isn’t the password you have now');
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
   });
 });
 

@@ -9,7 +9,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 
 import { Confetti } from './Confetti';
 import type { LookValues } from './look';
-import { nextPose, type PoseName } from './poses';
+import { canPose, nextPose, type PoseName } from './poses';
 import { Stage } from './Stage';
 
 /** What the speaker button says: everything on the screen. Its recording is listed in scripts/narration/app-lines.json. */
@@ -68,7 +68,7 @@ export function Tada({
   readonly onBack: () => void;
 }) {
   const still = useReducedMotion();
-  const [pose] = useState(nextPose);
+  const [pose] = useState(() => (canPose(look) ? nextPose() : undefined));
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const [stage, setStage] = useState({ w: 0, h: 0 });
   const wide = stage.w > 700 && stage.w > stage.h * 1.15;
@@ -98,10 +98,10 @@ export function Tada({
       >
         {stage.w > 0 ? (
           <>
-            <Stage look={look} {...stage} cheering pose={pose} />
+            <Stage look={look} {...stage} cheering {...(pose && { pose })} />
             {cheers[wide ? 'wide' : 'narrow'].map(({ word, turn, color, ...cheer }, i) => {
               const size = cheer.size * fit;
-              const { x, y } = (!wide && madeRoom[pose]?.[word]) || cheer;
+              const { x, y } = (!wide && pose && madeRoom[pose]?.[word]) || cheer;
               return (
                 <Animated.View
                   key={word}

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am the smallest pea on {name}’s plate. Brave? Mostly.',
-  'Through the window, I can see the garden. I want to go.',
-  'Mashed Potato Mountain. Squish! I count my steps. One, two…',
-  'Next, the Gravy River. Wobble, wobble. Brave-ish.',
-  'Then, the Fork Forest. A big fork swoops down. Gulp!',
-  'I stand very still and count, like a crumb of parsley.',
-  'Now the plate edge. It is SO high. My knees wobble.',
-  'A hand reaches down. It’s {name}! “Hello, little pea.”',
-  'I roll to the window and point with my whole self.',
-  '{name} digs a little hole and tucks me in.',
-  'I count in the dark. Then, pop! A green curl!',
-  'Now I’m a whole pea plant. Brave. Mostly.',
+  'I am a pea. I’m the smallest pea on {name}’s plate. Am I brave? A little bit. When I’m scared, I count.',
+  'I can see the garden out the window. It’s green and sunny. I want to go there!',
+  'First, I have to climb over the mashed potatoes. It’s like a mountain! Squish! I count my steps. One, two… Next, I see the gravy. It’s like a river!',
+  'I go across the gravy. Wobble, wobble. Don’t fall in! Wobble, wobble. I did it!',
+  'Next, I have to get past the fork. Oh no! The fork comes down! It wants to pick me up!',
+  'I stand very, very still. I count. One, two, three… The fork picks up some potato instead. Phew!',
+  'Now I’m at the edge of the plate. It’s so high up! I’m scared.',
+  'Then a hand comes down. It’s {name}! “Hello, little pea. Where are you going?”',
+  'I can’t talk. So I roll to the window and point at the garden.',
+  '{name} knows what I want! {name} takes me outside, digs a little hole and puts me in it.',
+  'It’s dark under the dirt. So I count the days. Then, pop! I start to grow! A little green leaf comes up!',
+  'Now I’m a big, tall pea plant. I was small and scared, and I did it anyway. That’s brave!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

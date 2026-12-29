@@ -4,7 +4,7 @@ import choiceHedgehogWhoCarriedEverything01 from '@/assets/choices/hedgehog-who-
 import choiceHedgehogWhoCarriedEverything10 from '@/assets/choices/hedgehog-who-carried-everything/1-0.webp';
 import choiceHedgehogWhoCarriedEverything11 from '@/assets/choices/hedgehog-who-carried-everything/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceHedgehogWhoCarriedEverything00, choiceHedgehogWhoCarriedEverything01],
   [choiceHedgehogWhoCarriedEverything10, choiceHedgehogWhoCarriedEverything11],
