@@ -172,7 +172,7 @@ export interface Flight {
 }
 
 /** Where the reaching hand is from the child's middle: how far, for the child's length, and how many degrees above straight ahead. */
-const hand = { reach: 0.487, above: 5 };
+export const hand = { reach: 0.487, above: 5 };
 /** The steepest climb and dive the child can make, in degrees. */
 const steepest = { up: -36, down: 40 };
 
@@ -208,7 +208,7 @@ export function flightTo(
         const cost =
           crowding * 3 +
           outside * 6 +
-          // As painted, a little below and climbing, looks most like flying.
+          // The painting already climbs, so it looks most like flying unturned.
           Math.abs(tilt) * size * 0.004 +
           gap * size * 0.5 +
           // The bright heart stays in view.
