@@ -248,6 +248,7 @@ import libraryBookThatOpenedAVolcano from './library-book-that-opened-a-volcano'
 import libraryOfLostYawns from './library-of-lost-yawns';
 import lifeguardSeals from './lifeguard-seals';
 import lighthouseThatHummed from './lighthouse-that-hummed';
+import linFloatsOffAgain from './lin-floats-off-again';
 import lionWhoHatedLosing from './lion-who-hated-losing';
 import littleBoatThatKeptFloatingBack from './little-boat-that-kept-floating-back';
 import littleKangaroosFirstDay from './little-kangaroos-first-day';
@@ -264,6 +265,7 @@ import lostLeafBoat from './lost-leaf-boat';
 import lostSlipperInTheMarket from './lost-slipper-in-the-market';
 import lullabyGarden from './lullaby-garden';
 import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
+import { lumiverseBooks } from './lumiverse';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import lunasStarRescueSquad from './lunas-star-rescue-squad';
@@ -320,6 +322,7 @@ import nightTheStarsFellDown from './night-the-stars-fell-down';
 import nightTheStarsWentMissing from './night-the-stars-went-missing';
 import nightTrainToDreamland from './night-train-to-dreamland';
 import nightWatchOwls from './night-watch-owls';
+import nightWeListenedToTheWaves from './night-we-listened-to-the-waves';
 import ninjaWhoWasTooLoud from './ninja-who-was-too-loud';
 import noJobTooTiny from './no-job-too-tiny';
 import nobodyFixedIt from './nobody-fixed-it';
@@ -412,6 +415,7 @@ import shrinkDownToSnackSize from './shrink-down-to-snack-size';
 import shrinkingSpoonGame from './shrinking-spoon-game';
 import shySingerMoonStage from './shy-singer-moon-stage';
 import sidekickWhoSavedTheDay from './sidekick-who-saved-the-day';
+import sistersWhoKnittedTheSnow from './sisters-who-knitted-the-snow';
 import sleepySeaCliff from './sleepy-sea-cliff';
 import sleepySnowGlobe from './sleepy-snow-globe';
 import sleepyStatueGame from './sleepy-statue-game';
@@ -1068,12 +1072,16 @@ export const starterStories: readonly StarterStory[] = [
   nettieBravoVolunteersEverybody,
   thirteenthStair,
   bellUnderTheLake2,
+  sistersWhoKnittedTheSnow,
+  nightWeListenedToTheWaves,
+  linFloatsOffAgain,
   merlinIsNotLost,
   novaDoesNotFall,
   rascalNeverLoses,
   stretchIsNotATree,
   ...worldBooks,
   ...friendsBooks,
+  ...lumiverseBooks,
   cinderella,
   ...fableStories,
 ];
