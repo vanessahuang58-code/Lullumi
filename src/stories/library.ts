@@ -3176,6 +3176,76 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/brave-little-pea'),
   },
   {
+    id: 'i-am-about-to-pop',
+    title: 'I Am About to Pop!',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Big Boom, the world’s most confident popcorn seed, tells {name} to cover both ears, because it is about to POP. Any second now. Any second. Then all the others pop first.',
+    pages: 16,
+    load: () => import('./starter/i-am-about-to-pop'),
+  },
+  {
+    id: 'best-by-friday',
+    title: 'Best by Friday',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Margo the milk carton reads “BEST BY FRIDAY” on her own top and thinks she has four days to become the best at something. Mustard, who has been in the fridge for years, tries to explain.',
+    pages: 16,
+    load: () => import('./starter/best-by-friday'),
+  },
+  {
+    id: 'we-are-not-babies',
+    title: 'We Are Not Babies!',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'When {name} opens a bag of baby carrots and says “Aww,” it is a big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
+    pages: 16,
+    load: () => import('./starter/we-are-not-babies'),
+  },
+  {
+    id: 'great-toastini',
+    title: 'The Great Toastini (Always Lands Butter Side Down)',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. This time, {name} runs the show, and everyone guesses before each splat.',
+    pages: 16,
+    load: () => import('./starter/great-toastini'),
+  },
+  {
+    id: 'more-cake-please-love-your-tooth',
+    title: 'More Cake, Please! Love, Your Tooth',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Harriet the hippo gets a letter from her own tooth, and all he wants is cake, toffee and candy. Then Monty gets a little hole, and nine hundred Sugar Bugs move in.',
+    pages: 16,
+    load: () => import('./starter/more-cake-please-love-your-tooth'),
+  },
+  {
+    id: 'i-dont-like-kids',
+    title: 'I Don’t Like Kids (I’ve Never Tried One)',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then {name} sits down right in front of him, and they both say “Yuck!” at the very same time.',
+    pages: 16,
+    load: () => import('./starter/i-dont-like-kids'),
+  },
+  {
+    id: 'dumpling-who-got-bored',
+    title: 'The Dumpling Who Ran Away From Grandma’s',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Tuck the dumpling is tired of counting spoons in Grandma Lin’s warm kitchen, so he rolls out into the snow to find some fun. The world is big and cold, and everyone he meets thinks he’s a snack.',
+    pages: 16,
+    load: () => import('./starter/dumpling-who-got-bored'),
+  },
+  {
     id: 'muffin-who-bragged',
     title: 'The Muffin Who Bragged',
     mood: 'daytime',
