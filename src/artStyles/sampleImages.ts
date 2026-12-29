@@ -203,6 +203,7 @@ import sample208 from '@/assets/style-samples/208.webp';
 import sample209 from '@/assets/style-samples/209.webp';
 import sample211 from '@/assets/style-samples/211.webp';
 import sample212 from '@/assets/style-samples/212.webp';
+import sample219 from '@/assets/style-samples/219.webp';
 import sample228 from '@/assets/style-samples/228.webp';
 import sample229 from '@/assets/style-samples/229.webp';
 import sample230 from '@/assets/style-samples/230.webp';
@@ -420,6 +421,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   209: sample209,
   211: sample211,
   212: sample212,
+  219: sample219,
   228: sample228,
   229: sample229,
   230: sample230,
