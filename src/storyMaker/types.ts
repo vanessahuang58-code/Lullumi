@@ -52,6 +52,14 @@ export const bookLengthInfo: Readonly<
   long: { label: 'Long', pages: 16 },
 };
 
+/** What each mascot is, for "Lumi the fox". */
+export const mascotKinds: Readonly<Record<Companion, string>> = {
+  Lumi: 'fox',
+  Luna: 'star pup',
+  Dream: 'bunny',
+  Nova: 'cat',
+};
+
 /** What a family asks for when they make a story. */
 export interface StoryRequest {
   /** The idea, typed or said: "a dragon who loves pancakes". May be empty. */
