@@ -252,6 +252,7 @@ import lostLeafBoat from './lost-leaf-boat';
 import lostSlipperInTheMarket from './lost-slipper-in-the-market';
 import lullabyGarden from './lullaby-garden';
 import lumiAndTheLostSuperGlow from './lumi-and-the-lost-super-glow';
+import { lumiverseBooks } from './lumiverse';
 import lunaAndTheMissingEcho from './luna-and-the-missing-echo';
 import lunarNewYearDragon from './lunar-new-year-dragon';
 import lunasStarRescueSquad from './lunas-star-rescue-squad';
@@ -1050,6 +1051,7 @@ export const starterStories: readonly StarterStory[] = [
   stretchIsNotATree,
   ...worldBooks,
   ...friendsBooks,
+  ...lumiverseBooks,
   cinderella,
   ...fableStories,
 ];
