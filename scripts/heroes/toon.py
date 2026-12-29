@@ -166,6 +166,7 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
+    ears &= ~P(getattr(B, "CHINKS", {}).get(p, []))
     clear &= ~(ears & ~H | friends | brows)
     if getattr(B, "WORN", False):
         # clothes are never background
@@ -339,6 +340,8 @@ def skinmask(B, p, b):
     # limbs traced so well that all in them but the clothes is skin
     if hasattr(B, "SOLID"):
         m |= P(B.SOLID.get(p, [])) & ~B.cloth(h, s, v)
+    # skin so bright beside a lamp that its color looks like the lamp's
+    m |= P(getattr(B, "BRIGHT", {}).get(p, [])) & (v > 150) & (h < 25) & ~never
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
@@ -429,6 +432,7 @@ def pieces(B, p, b, m, keep):
         ink = rim & (b.max(-1) < 130) & (cv2.absdiff(b, room).max(-1) > 40)
         ink &= ni.binary_dilation(whole, iterations=5)
         whole |= ink if hasattr(B, "cloth") else ni.binary_dilation(ink)
+    whole |= poly(getattr(B, "FULL", {}).get(p, []), sh)
     hero = whole | keep | near | (m > 0.5)
     for name, q in ("hero", hero), ("near", near), ("hand", keep & ~near):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))

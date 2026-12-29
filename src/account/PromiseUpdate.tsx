@@ -3,7 +3,6 @@ import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-nativ
 import { Link } from 'expo-router';
 import { useState } from 'react';
 
-import { getAvatarLook } from '@/avatar/look';
 import { getFamilyProfile, saveConsent, withConsent } from '@/family/profile';
 import { ParentOk, PromiseList } from '@/family/PromiseList';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
@@ -35,9 +34,10 @@ export function PromiseUpdate() {
           Our promise changed
         </Heading>
         <Text role="body">
-          Your child’s own character can now star in the pictures of stories your family makes. For
-          that, we send our picture maker the character’s hair, skin and clothes, and whether it is
-          a girl or a boy, never a name. Until you agree, those pictures show a child we made up.
+          An AI picture service can now paint the stories your family makes, with your child’s own
+          character in them. For that, we send it a short description of each page and of the
+          character: hair, skin and clothes, and whether it is a girl or a boy, never your child’s
+          name. Until you agree, we send nothing, and new stories keep our ready-made pictures.
         </Text>
         <PromiseList />
         <ParentOk checked={ticked} onChange={setTicked} />
@@ -56,17 +56,16 @@ export function PromiseUpdate() {
   );
 }
 
-/** In the story maker, for a family with a character: where a grown-up gives that fresh OK. */
+/** In the story maker: where a grown-up gives that fresh OK. */
 export function PromiseUpdateLink() {
   const family = useSuspense(getFamilyProfile);
   const account = useSuspense(getAccount);
-  const look = useSuspense(getAvatarLook);
-  if (!look.made || !agreedToOlderPromise(family, account)) return null;
+  if (!agreedToOlderPromise(family, account)) return null;
   return (
     <Inline>
       <Link href="/grown-ups" asChild>
         <Button variant="soft" tone="accent" size="sm">
-          🎨 Grown-ups: put their character in the pictures
+          🎨 Grown-ups: turn on painted pictures
         </Button>
       </Link>
     </Inline>

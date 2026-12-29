@@ -5,7 +5,14 @@ import { promiseVersion } from '@/family/promise';
 import { save } from '@/storage/device';
 
 import { picturesName, starName } from './endpoints';
-import { paintPage, picturesFor, sceneForPainter, starOf, typedNames } from './livePictures';
+import {
+  mayPaint,
+  paintPage,
+  picturesFor,
+  sceneForPainter,
+  starOf,
+  typedNames,
+} from './livePictures';
 import { paintedChild } from './paintedChild';
 
 const painting = {
@@ -117,6 +124,19 @@ describe('who stars in the pictures', () => {
     expect(await star('made-1')).toBe(madeUp('made-1'));
     agree(promiseVersion);
     expect(await star('made-1', AvatarLook.fromJS({}))).toBe(madeUp('made-1'));
+  });
+
+  it('sends nothing for a family that agreed to an earlier promise, until they agree again', async () => {
+    agree('2026-12-27b');
+    expect(await mayPaint({ toldOfPainting: true })).toBe(false);
+    agree(promiseVersion);
+    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
+    expect(await mayPaint({})).toBe(true);
+  });
+
+  it('paints for a family without an account only what was made beside the note', async () => {
+    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
+    expect(await mayPaint({})).toBe(false);
   });
 
   it('stays the same child in a book that has painted pages', async () => {

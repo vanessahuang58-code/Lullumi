@@ -4,15 +4,15 @@ import { findBlocked } from '@/safety/blockedWords';
 import { ageGroups, readingLevels } from '@/stories/starter/types';
 import { readDictionary } from '@/words/dictionary';
 import words from '@/words/dictionaryData';
-import type { SchoolGrade } from '@/words/grades';
+import { schoolGrades, type SchoolGrade } from '@/words/grades';
 
+import { pagesFor } from './bookPages';
 import { mixStory, skeletonOfCombo, skeletonsFor } from './mixer';
 import { recipes } from './recipes';
 import { scenes } from './scenes';
 import { quirks, shapeSuits, twists, twistSuits } from './skeletons';
 import { storyText } from './storyText';
 import {
-  bookLengthInfo,
   bookLengths,
   emptyNotebook,
   storyKinds,
@@ -105,29 +105,55 @@ describe('the Story mixer', () => {
     );
   });
 
-  it('makes every version as long as asked', () => {
-    for (const length of bookLengths) {
-      for (const kind of storyKinds) {
-        const { story } = make({ kind, length, seed: 11 });
-        const { pages } = bookLengthInfo[length];
-        expect(story.scenes).toHaveLength(pages);
-        for (const age of ageGroups) {
-          for (const level of readingLevels) {
-            expect(story.text[age][level]).toHaveLength(pages);
+  /** Two ideas and every grade, which together reach every number of pages a length allows. */
+  const pagesOf = (length: BookLength) =>
+    schoolGrades.flatMap((grade) =>
+      ['', 'a shy blue dragon named Sparkle with a red kite who bakes pancakes at the beach'].map(
+        (idea) => ({ grade, idea, length, pages: pagesFor(length, idea, grade) }),
+      ),
+    );
+
+  it('makes every version as long as its pages, whatever the kind', () => {
+    const lengths = bookLengths.map((length) => {
+      const all = pagesOf(length);
+      for (const { pages, ...request } of all) {
+        for (const kind of storyKinds) {
+          const { story } = make({ kind, ...request, seed: 11 });
+          expect(story.scenes).toHaveLength(pages);
+          for (const age of ageGroups) {
+            for (const level of readingLevels) {
+              expect(story.text[age][level]).toHaveLength(pages);
+              expect(story.text[age][level].every((page) => page.trim())).toBe(true);
+            }
           }
+          // The questions come in order, with story left after the last.
+          const asks = story.choices!.map((c) => c.afterPage);
+          expect(asks).toEqual([...new Set(asks)].toSorted((a, b) => a - b));
+          expect(asks.at(-1)).toBeLessThan(pages - 1);
         }
       }
-    }
-    const asks = (kind: StoryKind, length: BookLength) =>
-      make({ kind, length, seed: 5 }).story.choices?.map((c) => c.afterPage);
-    expect(asks('silly', 'short')).toEqual([2, 4]);
-    expect(asks('silly', 'long')).toEqual([2, 8, 12]);
-    expect(asks('mystery', 'long')).toEqual([2, 7, 12]);
+      return [...new Set(all.map(({ pages }) => pages))].toSorted((a, b) => a - b);
+    });
+    expect(lengths).toEqual([
+      [8, 9, 10],
+      [10, 11, 12, 13, 14],
+      [14, 15, 16, 17, 18],
+    ]);
+  });
+
+  it('asks more in a longer book', () => {
+    const asks = (length: BookLength, grade: SchoolGrade) =>
+      make({ kind: 'silly', length, grade, seed: 5 }).story.choices?.map((c) => c.afterPage);
+    expect(asks('short', 'pre')).toEqual([2, 4]);
+    expect(asks('medium', '3')).toEqual([2, 6]);
+    expect(asks('medium', '5')).toEqual([2, 8]);
+    expect(asks('long', '5')).toEqual([2, 8, 12]);
   });
 
   it('tells more in a long book, saying no page twice', () => {
     for (let s = 0; s < 60; s++) {
-      const { story, entry } = make({ kind: storyKinds[s % 5]!, length: 'long', seed: 400 + s });
+      const kind = storyKinds[s % 5]!;
+      const { story, entry } = make({ kind, length: 'long', grade: '5', seed: 400 + s });
       expect(entry.keys.filter((k) => k.startsWith('scene:'))).toHaveLength(3);
       const pages = story.text['4-5'].simple;
       expect(new Set(pages).size).toBe(pages.length);
@@ -160,13 +186,16 @@ describe('the Story mixer', () => {
       expect(plots).toEqual(expect.arrayContaining([...notWith]));
   });
 
-  it('has three small adventures left for every plot, at night too', () => {
+  it('has four small adventures left for every plot, at night too', () => {
     for (const kind of storyKinds) {
       for (const premise of recipes[kind].premises) {
         const spark = { premise: premise.id, kind, text: '' };
-        const { entry } = make({ kind, spark, mood: 'bedtime', length: 'long', seed: 31 });
+        const idea = 'shy blue sparkly fluffy funny kind clever gentle';
+        const { entry } = make({
+          ...{ kind, spark, idea, mood: 'bedtime', length: 'long', grade: '5', seed: 31 },
+        });
         const told = entry.keys.filter((k) => k.startsWith('scene:'));
-        expect(new Set(told).size).toBe(3);
+        expect(new Set(told).size).toBe(4);
       }
     }
   });

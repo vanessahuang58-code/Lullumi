@@ -214,11 +214,42 @@ BARE = np.array(
     float,
 )
 
+# worried brows, higher than on the other pages, the creases beside them, and a drop of sweat
+WORRY = {
+    4: [
+        [(374, 520), (400, 507), (425, 496), (438, 487), (448, 491), (445, 502), (430, 514)],
+        [(451, 484), (459, 485), (461, 496), (453, 507), (447, 505)],
+        [(344, 512), (348, 526), (354, 540), (353, 552), (344, 559), (336, 552), (336, 540)],
+        [(538, 483), (546, 480), (570, 491), (600, 499), (600, 505), (575, 508), (552, 501)],
+        [(529, 482), (535, 483), (540, 497), (535, 500), (529, 492)],
+    ],
+    5: [
+        [(368, 528), (376, 515), (400, 507), (435, 492), (443, 497), (438, 509), (420, 518)],
+        [(446, 490), (453, 490), (452, 503), (444, 507)],
+        [(543, 490), (549, 484), (570, 493), (590, 499), (605, 511), (580, 510), (555, 505)],
+        [(535, 484), (540, 485), (546, 498), (541, 501), (535, 492)],
+    ],
+}
+WORRY[4][0] += [(405, 522), (375, 524)]
+WORRY[5][0] += [(395, 523), (372, 531)]
+# curls so thin and pale that color misses them
+LOOSE = {
+    5: [
+        [(92, 446), (100, 440), (215, 480), (216, 508), (200, 525), (176, 524), (165, 511)],
+        [(217, 542), (228, 542), (242, 590), (230, 588), (216, 572)],
+    ]
+}
+LOOSE[5][0] += [(135, 510), (120, 492), (118, 476), (100, 472)]
+# a mark LaMa leaves in the haze
+HAZE = {5: [(104, 466), (185, 466), (188, 524), (106, 524)]}
+
 
 def bald(p, at):
     im = cv2.imread(B % p)
     sh = im.shape[:2]
     H, box, face = masks(im, at)
+    for q in LOOSE.get(p, []):
+        H |= poly(np.array(q, float), sh) & ~face
     G = ni.binary_dilation(H, iterations=max(6, int(11 * at[0]))) & ~face
     G0 = G
     bare = poly(put(BARE, at), sh)
@@ -232,6 +263,10 @@ def bald(p, at):
     if not os.path.exists(c):
         cv2.imwrite(c, lama(im, G))
     bg = cv2.imread(c)
+    if p in HAZE:
+        a = cv2.GaussianBlur(poly(np.array(HAZE[p], float), sh).astype(np.float32), (0, 0), 6)
+        far = cv2.GaussianBlur(cv2.medianBlur(bg, 41), (0, 0), 9)
+        bg = (bg * (1 - a[..., None]) + far * a[..., None]).astype(np.uint8)
     sk = smooth(put(SK, at))
     low = put(np.array([(600, 600), (500, 640), (350, 640)], float), at)
     S = poly(np.vstack([sk, low]), sh)
@@ -282,6 +317,9 @@ def bald(p, at):
     if p == 8:
         la = la * ~t[..., None]
     out = out * (1 - la) + np.array([28, 34, 86.0]) * la
+    for q in WORRY.get(p, []):
+        a = cv2.GaussianBlur(poly(np.array(q, float), sh).astype(np.float32), (0, 0), 1)[..., None]
+        out = out * (1 - a) + im * a
     return out.clip(0, 255).astype(np.uint8), H
 
 
