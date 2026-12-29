@@ -14,7 +14,7 @@ const promises = [
   {
     icon: '📱',
     text: 'Your child’s name, age and reading stay on this device.',
-    more: 'One thing does leave: to paint a story your family makes, we send our picture maker a short description of each page and of your child’s character: the hair, skin and clothes, never a name. We don’t send anything else about your child, so removing Lullumi or clearing its data on this device deletes them for good. They don’t move to another phone or tablet yet, even when you log in.',
+    more: 'One thing does leave: to paint a story your family makes, we send our picture maker a short description of each page and of your child’s character: the hair, skin and clothes, and girl or boy, never a name. We don’t send anything else about your child, so removing Lullumi or clearing its data on this device deletes them for good. They don’t move to another phone or tablet yet, even when you log in.',
   },
   {
     icon: '🎙️',

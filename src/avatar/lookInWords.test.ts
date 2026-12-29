@@ -58,6 +58,18 @@ describe('a character in words', () => {
     }
   });
 
+  it('gives shop shoes their own colors, whatever color the pair before had', () => {
+    for (const kid of kids) {
+      const { shoeStyles } = kidLayers[kid];
+      const sold = every(shoeStyles).filter((shoeStyle) => shoeStyles[shoeStyle]!.sold);
+      expect(sold.length).toBeGreaterThan(0);
+      for (const shoeStyle of sold) {
+        const look = { ...startingLook(kid), shoeStyle };
+        expect(lookInWords({ ...look, shoeColor: 3, shoes: 2 })).toBe(lookInWords(look));
+      }
+    }
+  });
+
   it('has short, plain words for every option', () => {
     for (const kid of kids) {
       const start = startingLook(kid);

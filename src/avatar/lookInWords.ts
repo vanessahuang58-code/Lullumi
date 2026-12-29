@@ -208,7 +208,7 @@ function inOrder(things: readonly string[]): string {
  * can't see it: "with tan skin and curly black hair in two puffs, wearing a red hoodie, ...".
  *
  * These words leave the device (storyMaker/paintedChild.ts), so they are all from the lists here
- * and in ./options, never from a family. The rest of the character stays: girl or boy, face,
+ * and in ./options, never from a family. `paintedChild` adds girl or boy. The rest of the character stays: face,
  * eyes, height, friend, and things held or worn that aren't clothes. Say more only together with
  * the privacy policy and the promise families agree to.
  */
@@ -231,6 +231,7 @@ export function lookInWords(look: LookValues): string {
   // A costume keeps its own colors and has no patterns.
   const recolored = (pick: number) => !outfit.own && pick > 0;
   const pattern = (pick: number) => (outfit.own ? undefined : clothPatterns[pick]);
+  // Shoes from the shop keep theirs too, whatever was picked for the pair before.
   const clothes = [
     garment(
       outfitWords[outfit.name] ?? outfit.name.toLowerCase(),
@@ -253,9 +254,9 @@ export function lookInWords(look: LookValues): string {
       : [
           garment(
             shoes.name.toLowerCase(),
-            garmentColor(look, 'shoes', look.shoeColor),
-            look.shoeColor > 0,
-            shoePatterns[look.shoes],
+            shoes.sold ? shoes.color : garmentColor(look, 'shoes', look.shoeColor),
+            !shoes.sold && look.shoeColor > 0,
+            shoes.sold ? undefined : shoePatterns[look.shoes],
           ),
         ]),
     ...(hat ? [hat.name.toLowerCase()] : []),
