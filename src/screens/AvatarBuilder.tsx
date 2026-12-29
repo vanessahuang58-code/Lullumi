@@ -70,6 +70,7 @@ import { Zoom } from '@/avatar/zoom';
 import tada from '@/assets/sounds/tada.mp3';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
+import { dashboard } from '@/dashboard/places';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
 import { useTimeOfDay } from '@/modes/useMode';
 import { ownAccessories, ownHairColors, ownOutfits, ownShoes } from '@/prizes/prizes';
@@ -239,8 +240,7 @@ function Builder({
 }) {
   const ctrl = useController();
   const router = useRouter();
-  const asked = useLocalSearchParams<{ first?: string; tada?: string; friend?: string }>();
-  const first = asked.first === '1';
+  const asked = useLocalSearchParams<{ tada?: string; friend?: string }>();
   /** The finished character is taking a bow. */
   const done = asked.tada === '1';
   const music = useTimeOfDay().settings?.music ?? true;
@@ -458,8 +458,8 @@ function Builder({
         next={
           <MainButton
             label="Let’s Go!"
-            // On the first visit, the library tour comes next.
-            onPress={() => router.replace(first ? '/tour' : '/')}
+            // Straight to their own planet, to stand on it (Vanessa, 12-29).
+            onPress={() => router.replace(dashboard)}
           />
         }
       />

@@ -180,7 +180,7 @@ function Setup() {
             canMakeCharacter={canMakeCharacter}
             onGo={() =>
               canMakeCharacter
-                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                ? router.replace('/avatar')
                 : router.replace(startWithoutAccount as never)
             }
           />
