@@ -151,15 +151,29 @@ function Avatar() {
     const [other] = Object.values(looks);
     return looks[k] ?? (other ? startAs(k, other) : startingLook(k));
   };
+  // Whoever came to change a character they already had can leave from any page.
+  const [canClose] = useState(saved.made);
   const pick = (picked: Kid) => {
     setKid(picked);
     void ctrl.fetch(saveAvatarLook, lookOf(picked));
   };
-  if (!kid) return <GirlOrBoy lookOf={lookOf} onPick={pick} />;
+  if (!kid) {
+    return (
+      <>
+        {canClose ? (
+          <View style={styles.whoClose}>
+            <CloseButton />
+          </View>
+        ) : null}
+        <GirlOrBoy lookOf={lookOf} onPick={pick} />
+      </>
+    );
+  }
   return (
     <Builder
       key={kid}
       start={lookOf(kid)}
+      canClose={canClose}
       onKid={(look) => {
         setLooks((all) => ({ ...all, [kid]: look }));
         setKid(null);
@@ -231,9 +245,12 @@ function GirlOrBoy({
 
 function Builder({
   start,
+  canClose,
   onKid,
 }: {
   readonly start: LookValues;
+  /** Shows the X that saves the character and leaves. */
+  readonly canClose: boolean;
   /** Goes back to girl or boy, handing over the look so far. */
   readonly onKid: (look: LookValues) => void;
 }) {
@@ -297,6 +314,7 @@ function Builder({
   });
 
   const onFriend = page === lastPage;
+  const shortTitle = width < (canClose ? 420 : 360);
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const top = () => scroller.current?.scrollTo({ y: 0, animated: false });
   const openTab = (next: KidTab) => {
@@ -339,7 +357,7 @@ function Builder({
       </RoundButton>
       <View style={styles.titles}>
         <Text role="heading" style={styles.title} numberOfLines={1}>
-          {onFriend ? 'Your Companion' : width < 420 ? 'Your Avatar' : 'Create Your Avatar'}
+          {onFriend ? 'Your Companion' : shortTitle ? 'Your Avatar' : 'Create Your Avatar'}
         </Text>
         <View
           style={styles.steps}
@@ -379,6 +397,7 @@ function Builder({
           </Text>
         </RoundButton>
         <MusicButton />
+        {canClose ? <CloseButton look={look} /> : null}
       </View>
     </View>
   );
@@ -1064,6 +1083,30 @@ function RoundButton({
   );
 }
 
+/** Leaves the builder for the page the child came from, once `look` is saved. */
+function CloseButton({ look }: { readonly look?: LookValues }) {
+  const ctrl = useController();
+  const router = useRouter();
+  const [close, closing, failed] = useSubmit(async () => {
+    if (look) await ctrl.fetch(saveAvatarLook, look);
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  });
+  return (
+    <View>
+      <RoundButton label="Save and close" onPress={close} disabled={closing}>
+        <View style={[styles.cross, { transform: [{ rotate: '45deg' }] }]} />
+        <View style={[styles.cross, { transform: [{ rotate: '-45deg' }] }]} />
+      </RoundButton>
+      {failed ? (
+        <Text role="bodySm" accessibilityLiveRegion="polite" style={styles.closeFailed}>
+          {saveFailedMessage}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
 function MainButton({
   label,
   onPress,
@@ -1112,6 +1155,7 @@ const styles = StyleSheet.create({
   whoGlow: { position: 'absolute', inset: 0 },
   whoName: { color: storybook.onGlass, fontSize: 28, lineHeight: 36 },
   bar: {
+    zIndex: 1,
     height: barHeight,
     flexDirection: 'row',
     alignItems: 'center',
@@ -1146,6 +1190,25 @@ const styles = StyleSheet.create({
     borderColor: storybook.onGlass,
     transform: [{ rotate: '45deg' }],
   },
+  cross: {
+    position: 'absolute',
+    width: 20,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: storybook.onGlass,
+  },
+  closeFailed: {
+    position: 'absolute',
+    top: 50,
+    right: 0,
+    width: 200,
+    padding: 10,
+    borderRadius: 14,
+    textAlign: 'center',
+    color: storybook.onGlass,
+    backgroundColor: storybook.sky,
+  },
+  whoClose: { position: 'absolute', top: 6, right: 12, zIndex: 1 },
   stage: { alignItems: 'center' },
   beside: { flex: 1, flexDirection: 'row', gap: 16, paddingHorizontal: 16 },
   glass: {

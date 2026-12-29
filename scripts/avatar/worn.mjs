@@ -141,6 +141,8 @@ function wrap() {
     ${line('M-.96 -.4 C-.7 -.49 -.34 -.49 -.06 -.41', '#6B6473', 0.022)}${line('M.14 -.43 C.36 -.5 .62 -.52 .84 -.47', '#6B6473', 0.022)}`;
 }
 
+/** Where the cozy scarf lies on the girl, in every color. */
+const scarfBox = [167.5, 180, 85, 105];
 const pieces = {
   shades: `
     <linearGradient id="lensTint" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2B2552"/><stop offset=".6" stop-color="#5A4796"/><stop offset="1" stop-color="#A884D8"/></linearGradient>
@@ -156,7 +158,9 @@ const pieces = {
   heartShades: `
     <linearGradient id="heartTint" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#8E2C6E"/><stop offset=".6" stop-color="#D2578F"/><stop offset="1" stop-color="#F59DBE"/></linearGradient>
     ${glasses({ shape: heartLens, rim: '#FF9DC0', edge: '#8E2C5C', glass: 'url(#heartTint)', glint: 0.28, id: 'love' })}`,
-  scarf: paintedOn('scarf', [167.5, 180, 85, 105]),
+  scarf: paintedOn('scarf', scarfBox),
+  scarfBlue: paintedOn('scarf-blue', scarfBox),
+  scarfTieDye: paintedOn('scarf-tie-dye', scarfBox),
   blackShades: browline(),
   aviators: aviators(),
   wrapShades: wrap(),

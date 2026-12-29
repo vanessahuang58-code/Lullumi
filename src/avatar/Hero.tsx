@@ -69,26 +69,50 @@ const vapor = css.keyframes({
   '100%': { opacity: 0, transform: [{ scale: 1.17 }] },
 });
 
-/** Eyelids close and open: once, then later a quick double blink. */
-const blinkFor = (h: number) =>
+/** When the eyes blink, in percent of the loop: once, then later a quick double blink. */
+const blinkTimes = [
+  { closing: 0.4, shut: 1.7, opening: 2.5, open: 5 },
+  { closing: 63, shut: 64.2, opening: 64.8, open: 66.6 },
+  { closing: 67.6, shut: 68.8, opening: 69.5, open: 71.9 },
+] as const;
+type EyeState = { opacity: number; transform: { scaleY: number }[] };
+const blink = (open: EyeState, almost: EyeState, shut: EyeState) =>
   css.keyframes({
-    '0%': { height: 0 },
-    '1.3%': { height: h },
-    '2.1%': { height: h },
-    '4.2%': { height: 0 },
-    '63%': { height: 0 },
-    '64.2%': { height: h },
-    '64.8%': { height: h },
-    '66.4%': { height: 0 },
-    '67.6%': { height: h },
-    '68.2%': { height: h },
-    '70.2%': { height: 0 },
-    '100%': { height: 0 },
+    '0%': open,
+    ...Object.fromEntries(
+      blinkTimes.flatMap((t) => [
+        [`${t.closing}%`, open],
+        [`${t.shut - 0.2}%`, almost],
+        [`${t.shut}%`, shut],
+        [`${t.opening}%`, shut],
+        [`${t.opening + 0.2}%`, almost],
+        [`${t.open}%`, open],
+      ]),
+    ),
+    '100%': open,
   });
+const eyeState = (opacity: number, scaleY: number): EyeState => ({
+  opacity,
+  transform: [{ scaleY }],
+});
+/** The open eye narrows down to its lower lid; there the closed lashes take its place. */
 const blinks = {
-  girl: faces.girl.map(({ lids }) => lids.map(([, , , h]) => blinkFor(h))),
-  boy: faces.boy.map(({ lids }) => lids.map(([, , , h]) => blinkFor(h))),
+  eye: blink(eyeState(1, 1), eyeState(1, 0.3), eyeState(0, 0.22)),
+  lashes: blink(eyeState(0, 0.8), eyeState(0, 0.8), eyeState(1, 1)),
 };
+const blinking = {
+  position: 'absolute',
+  left: 0,
+  top: 0,
+  right: 0,
+  bottom: 0,
+  // Where the lashes of a closed eye lie.
+  transformOrigin: '50% 86%',
+  animationDuration: '7.4s',
+  animationDelay: '1.2s',
+  animationIterationCount: 'infinite',
+  animationTimingFunction: 'ease-in-out',
+} as const;
 
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
 const headFrame = {
@@ -118,7 +142,7 @@ const jawFrame = { skin: 0, ink: 1, count: 2 } as const;
 const faceFrame = {
   iris: 1,
   eyes: 2,
-  lids: 3,
+  // 3 is an eyelid, which nothing draws.
   lashes: 4,
   blush: [0, 6, 8],
   marks: [5, 7, 9],
@@ -533,8 +557,7 @@ function Head({
       ) : null}
       <Frame {...paint} box={box} index={faceFrame.blush[depth]} />
       <Freckles kid={look.kid} face={face} amount={look.freckles} />
-      <Frame {...paint} box={box} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
-      <Frame {...paint} box={box} index={faceFrame.eyes} />
+      <Eyes look={look} still={still || pose !== undefined} closed={pose?.layers.closed} />
       <Frame {...paint} box={box} index={faceFrame.marks[depth]} />
       {pose?.layers.laughs ? null : (
         <Fitted
@@ -546,54 +569,12 @@ function Head({
           scale={1}
         />
       )}
-      {pose?.layers.closed.map((eye) => {
-        const [x, y, w, h] = face.lids[eye]!;
-        return (
-          <View
-            key={eye}
-            style={{
-              position: 'absolute',
-              left: box[0] + x,
-              top: box[1] + y,
-              width: w,
-              height: h,
-              overflow: 'hidden',
-            }}
-          >
-            <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lids} tint={skin} />
-          </View>
-        );
-      })}
       {pose ? (
         <>
           <PoseFace {...{ look, pose }} index={poseFaceFrame.eyes} />
           <PoseFace {...{ look, pose }} index={poseFaceFrame.mouth} />
         </>
       ) : null}
-      {still || pose
-        ? null
-        : face.lids.map(([x, y, w], eye) => (
-            <Animated.View
-              key={x}
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                left: box[0] + x,
-                top: box[1] + y,
-                width: w,
-                height: 0,
-                overflow: 'hidden',
-                animationName: blinks[look.kid][look.faceShape]![eye],
-                animationDuration: '7.4s',
-                animationDelay: '1.2s',
-                animationIterationCount: 'infinite',
-                animationTimingFunction: 'ease-in-out',
-              }}
-            >
-              <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lids} tint={skin} />
-              <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lashes} />
-            </Animated.View>
-          ))}
       <Without corner={pose?.layers.hairOff?.[kidLayers[look.kid].hair[look.hairStyle]!]}>
         <Frame {...sheet} index={headFrame.hair} tint={hair} />
         {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
@@ -603,6 +584,61 @@ function Head({
       </Without>
     </>
   );
+}
+
+/** Both eyes but the `closed` ones; each blinks inside its own box unless `still`. */
+function Eyes({
+  look,
+  still,
+  closed = [],
+}: {
+  readonly look: LookValues;
+  readonly still: boolean;
+  readonly closed: readonly number[] | undefined;
+}) {
+  const { box, lids } = faces[look.kid][look.faceShape]!;
+  const paint = {
+    source: kidSheets[look.kid].faces[look.faceShape]!.face,
+    count: faceFrame.count,
+  };
+  const eyes = (at: Face['box']) => (
+    <>
+      <Frame {...paint} box={at} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
+      <Frame {...paint} box={at} index={faceFrame.eyes} />
+    </>
+  );
+  if (still && closed.length === 0) return eyes(box);
+  return lids.map(([x, y, width, height], eye) => {
+    if (closed.includes(eye)) return null;
+    const at: Face['box'] = [-x, -y, box[2], box[3]];
+    return (
+      <View
+        key={x}
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          left: box[0] + x,
+          top: box[1] + y,
+          width,
+          height,
+          overflow: 'hidden',
+        }}
+      >
+        {still ? (
+          eyes(at)
+        ) : (
+          <>
+            <Animated.View style={[blinking, { animationName: blinks.eye }]}>
+              {eyes(at)}
+            </Animated.View>
+            <Animated.View style={[blinking, { animationName: blinks.lashes }]}>
+              <Frame {...paint} box={at} index={faceFrame.lashes} />
+            </Animated.View>
+          </>
+        )}
+      </View>
+    );
+  });
 }
 
 /**

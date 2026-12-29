@@ -1,3 +1,4 @@
+import { faces } from './art';
 import type { LookValues } from './look';
 import { accessories, kidLayers, type Kid } from './options';
 import bookLayers from './poses/book-layers.json';
@@ -91,13 +92,13 @@ const layers = {
 export const poseNames = Object.keys(sheets) as readonly PoseName[];
 
 /** How much higher the head sits for each face, so every chin meets the pose's neck. */
-const headUp: Readonly<Record<Kid, readonly number[]>> = {
-  girl: [0, 6, 14, 7, 10],
-  boy: [0, 13, 18, 13, 15],
+const headUp: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
+  girl: { Slim: 14, Angular: 7, 'Round cheeks': 10 },
+  boy: { Slim: 18, Angular: 13, 'Round cheeks': 15 },
 };
 
 export const poseArt = (pose: PoseName, kid: Kid) => ({
-  headUp: headUp[kid],
+  headUp: faces[kid].map(({ name }) => headUp[kid][name] ?? 0),
   /** The fist goes up beside the face, not in front of it. */
   cheekOverArm: pose === 'fist',
   /** The raised arm is where the far lock would hang over the clothes, so it goes behind them. */

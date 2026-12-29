@@ -487,6 +487,8 @@ const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
 const oldAccessories: Readonly<Record<string, string>> = { 'Pink flowers': 'Hibiscus' };
 /** Eye colours no longer offered, and the nearest one that is. */
 const oldEyes: Readonly<Record<string, string>> = { Emerald: 'Dark green' };
+/** Face shapes no longer offered, and the one that takes their place. */
+const oldFaces: Readonly<Record<string, string>> = { 'Wide cheeks': 'Round cheeks' };
 /** Cloth patterns no longer offered, and the nearest one that is. */
 const oldPatterns: Readonly<Record<string, string>> = {
   Pinstripes: 'Stripes',
@@ -495,6 +497,10 @@ const oldPatterns: Readonly<Record<string, string>> = {
   Gingham: 'Plaid',
   Clouds: 'Moons',
 };
+
+const renamedChoices: Partial<
+  Record<(typeof choiceKeys)[number], Readonly<Record<string, string>>>
+> = { top: oldPatterns, bottom: oldPatterns, eye: oldEyes, faceShape: oldFaces };
 
 /**
  * Brings a look saved before outfits (it has none) up to date. The girl's star
@@ -526,7 +532,7 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   if (typeof saved.kid === 'string') look.kid = saved.kid;
   for (const key of choiceKeys) {
     const name = saved[key];
-    const renamed = key === 'top' || key === 'bottom' ? oldPatterns : key === 'eye' ? oldEyes : {};
+    const renamed = renamedChoices[key] ?? {};
     const i = typeof name === 'string' ? choiceNames[key].indexOf(renamed[name] ?? name) : -1;
     if (i >= 0) look[key] = i;
   }

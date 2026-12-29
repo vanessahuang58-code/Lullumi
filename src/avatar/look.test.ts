@@ -18,19 +18,20 @@ import {
 } from './look';
 import { fitted, petLayerSheets } from './art';
 import {
-  type Accessory,
   accessories,
   accessoriesFor,
   bottomWith,
   clothPatterns,
   companions,
   cutOf,
+  faceShapes,
   freeShoes,
   kidLayers,
   kids,
   markingsFor,
   styleUnderHat,
   thingsFor,
+  type Accessory,
 } from './options';
 import { bagFor, pieceFor } from './pieces';
 
@@ -270,6 +271,14 @@ describe('saved looks', () => {
       hairStyle: kidLayers.boy.hair.indexOf('Fluffy curtains'),
       outfit: kidLayers.boy.outfits.findIndex((o) => o.name === 'Varsity jacket'),
       accessories: [named('Star cap')],
+    });
+  });
+
+  it('give a face shape no longer offered the round cheeks', () => {
+    expect(
+      lookFromSaved({ kid: 'girl', outfit: 'Star dress', faceShape: 'Wide cheeks' }),
+    ).toMatchObject({
+      faceShape: faceShapes.indexOf('Round cheeks'),
     });
   });
 

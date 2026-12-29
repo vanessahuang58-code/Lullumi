@@ -270,7 +270,7 @@ export const eyeColors: readonly Named[] = [
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
 /** Face shapes, in the order of each kid's `faces` in ./art. */
-export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Round cheeks'] as const;
+export const faceShapes = ['Round', 'Slim', 'Angular', 'Round cheeks'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -624,6 +624,21 @@ const freeAccessories = [
   { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
+  { name: 'Blue scarf', place: 'neck', sheet: 'worn', frame: 'scarfBlue', under: true },
+  {
+    name: 'Lavender scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitScarf',
+    back: 'knitScarfBehind',
+  },
+  {
+    name: 'Pink knit scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitPink',
+    back: 'knitPinkBehind',
+  },
   { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag', low: true },
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse', low: true },
   {
