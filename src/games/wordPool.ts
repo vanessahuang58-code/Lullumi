@@ -3,7 +3,7 @@ import { knowItAfter, type SavedWord } from '@/reading/wordBank';
 import { baseWord } from '@/reading/words';
 
 import { meaningWords, sayWords, type Grade } from './content';
-import { shuffle, type Random } from './rounds';
+import { shuffle, type Random } from './shuffle';
 
 /** Words a word game draws its round from: enough for every question and its wrong choices. */
 export const poolSize = 8;

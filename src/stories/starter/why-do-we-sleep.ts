@@ -16,27 +16,27 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} asks, “Why do we sleep?”',
-  'When it’s dark, your body feels sleepy.',
-  'Sleep tidies your brain, like a toy box.',
-  'You grow while you sleep!',
-  'Sleep helps your body get strong.',
-  'Dreams come when your eyes wiggle.',
-  'Dolphins sleep with half their brain!',
-  'Koalas sleep most of the day.',
-  'Kids need lots of sleep.',
-  'Dream the bunny is already asleep. Zzz.',
+  'It’s bedtime. {name} asks, “Why do we have to sleep?” Luna the star pup curls up on the bed. “I’ll tell you!” she says.',
+  '“When it gets dark, your brain tells your body that it’s time to rest,” says Luna. “Then your eyes feel heavy, and you yawn.”',
+  '“When you sleep, your brain cleans up, like you put toys back in the toy box. It puts away all the things you did today. That helps you remember them!”',
+  '“You grow when you sleep! Your body does a lot of its growing at night.”',
+  '“Sleep helps your body fix little cuts and fight germs. Then you wake up strong!”',
+  '“When you dream, your eyes are shut, but they wiggle around! That’s when most dreams come.”',
+  '“Animals sleep too,” says Luna. “Dolphins sleep with just half of their brain. The other half stays awake, so they can keep swimming!”',
+  '“Koalas sleep most of the day and most of the night! And flamingos can sleep standing on one leg!”',
+  '“Kids need more sleep than grown-ups do,” says Luna. “That’s because you are busy growing and learning.”',
+  '{name} yawns. Lumi yawns too. And look at Dream the bunny. She’s already asleep! Zzz. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At bedtime, {name} asks, “Why do we have to sleep?” Luna the star pup curls up on the blanket. “Let me tell you a secret.”',
-  '“When it gets dark,” says Luna, “your brain makes a sleepy signal. Your eyes get heavy. Yawn!”',
-  '“While you sleep, your brain tidies up the day, like putting toys back in the box. That helps you remember things!”',
-  '“You grow while you sleep! Your body makes a growing helper, mostly when you’re in deep sleep.”',
+  '“When it gets dark,” says Luna, “your brain tells your body that it’s time to rest. Your eyes get heavy. Yawn!”',
+  '“While you sleep, your brain tidies up the day, like putting toys back in the box. It puts away what you learned, and that helps you remember it!”',
+  '“You grow while you sleep! Your body makes a special growing helper, mostly when you’re in deep sleep. So every night, you get a tiny bit bigger.”',
   '“Sleep helps your body fix little scrapes and fight off germs. You wake up strong!”',
   '“Most dreams happen when your eyes wiggle under your eyelids. That’s called dream sleep.”',
-  '“Animals sleep too. Dolphins sleep with only half their brain at a time, so they can keep swimming!”',
+  '“Animals sleep too. Dolphins sleep with only half their brain at a time. The other half stays awake, so they can keep swimming!”',
   '“Koalas sleep most of the day and night. Giraffes sleep only a little. Flamingos can sleep on one leg!”',
   '“Kids need more sleep than grown-ups, because they’re busy growing and learning,” says Luna softly.',
   '{name} yawns. Lumi the fox yawns. Dream the bunny is already fast asleep. Goodnight, growing brain. Zzz.',

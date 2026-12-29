@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s bedtime in the little village. {name} yawns.',
-  'SNORE! The windows rattle!',
-  'Nobody can sleep. Who is snoring?',
-  '{name} walks up the hill with a lantern.',
-  'In a cave sleeps Ember, a little dragon.',
-  'He sleeps on hard, cold rocks.',
-  '{name} brings a soft moss pillow.',
-  'Lumi wraps him in a warm scarf.',
-  'Now his snore is a soft, sleepy purr.',
-  'Little smoke rings float over the village.',
+  'It’s bedtime in the little village by the mountain. {name}, Lumi and Dream get cozy in bed.',
+  'Then they hear a big sound. SNORE! It is so loud that the windows shake!',
+  'SNORE! Nobody in the village can sleep. “Who is making that noise?” they ask.',
+  'The noise is coming from the mountain. So {name} takes a lantern, and the friends tiptoe up the hill to see.',
+  'They look in a cave. A little dragon is sleeping there! His name is Ember. SNORE! It was him!',
+  '{name} looks closely. Ember is sleeping on hard, cold rocks. That is not a good bed! That’s why he snores.',
+  '{name} finds some moss. It is green and very soft. They make a pillow out of it and put it under Ember’s head.',
+  'Ember is cold too. So Lumi wraps a warm scarf around his neck.',
+  'Now Ember is warm and comfy. His big snore turns into a soft purr, like a sleepy cat.',
+  'At last, everyone in the village can sleep. Ember’s little smoke rings float over the houses. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -34,12 +34,12 @@ const step3: PageTexts = [
   'Then: SNOOORE! The windows rattle. The teacups clink. Dream’s ears pop straight up.',
   'SNOOORE! Nobody in the village can sleep. “Where is that noise coming from?” everyone asks.',
   '{name} takes a lantern, and the friends tiptoe up the hill toward the mountain.',
-  'In a cave, curled up, is Ember, a little green dragon. Every snore puffs out a cloud of smoke.',
-  '{name} looks closely. Ember is sleeping on hard, cold, bumpy rocks, and his nose is all stuffy.',
+  'In a cave, curled up, is Ember, a little green dragon. Every snore puffs out a cloud of smoke. He’s the one making all that noise!',
+  '{name} looks closely. Ember is sleeping on hard, cold, bumpy rocks, and his nose is all stuffy. No wonder he snores!',
   '“He’s uncomfortable,” whispers {name}. So they gather soft green moss and make him a pillow.',
   'Lumi wraps a warm, woolly scarf around his neck. Dream tucks a blanket of leaves around his toes.',
   'Ember sighs and rolls onto his side. His big snore turns into a soft purr, like a lullaby.',
-  'Back home, everyone sleeps. And little smoke rings float over the village, glowing like halos.',
+  'Back home, everyone sleeps. And little smoke rings float over the village, glowing like halos. Shh. Goodnight, {name}.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

@@ -7,6 +7,7 @@ import {
   isMood,
   moodLabel,
   moodList,
+  moodsOf,
   shelfList,
   shelfNames,
   shelfOf,
@@ -44,7 +45,8 @@ export function Library() {
   const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
   const asked = params.mood === 'all' || isMood(params.mood) ? params.mood : undefined;
   const shelf: Shelf = hydrated && asked ? asked : fallback;
-  const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
+  const mood = shelf === 'all' ? undefined : shelf;
+  const shown = mood ? stories.filter((s) => moodsOf(s).includes(mood)) : stories;
 
   return (
     <SkyPage wide>
@@ -76,7 +78,7 @@ export function Library() {
           {/* Saved stories are only known once the page is running. */}
           {hydrated ? (
             <Suspense fallback={null}>
-              <MadeShelf mood={shelf === 'all' ? undefined : shelf} />
+              <MadeShelf mood={mood} />
             </Suspense>
           ) : null}
 

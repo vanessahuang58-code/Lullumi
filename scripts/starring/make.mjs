@@ -11,6 +11,7 @@
  *
  * Skin, pajamas and hair come out as white shapes for the app to tint, with
  * their lines and shading in a frame of their own.
+ * Then run `python scripts/starring/darker.py`, which draws the lines for dark skin.
  */
 import { Buffer } from 'node:buffer';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

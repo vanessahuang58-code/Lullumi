@@ -4,7 +4,7 @@ import choiceDinosaurUnderTheBed01 from '@/assets/choices/dinosaur-under-the-bed
 import choiceDinosaurUnderTheBed10 from '@/assets/choices/dinosaur-under-the-bed/1-0.webp';
 import choiceDinosaurUnderTheBed11 from '@/assets/choices/dinosaur-under-the-bed/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceDinosaurUnderTheBed00, choiceDinosaurUnderTheBed01],
   [choiceDinosaurUnderTheBed10, choiceDinosaurUnderTheBed11],

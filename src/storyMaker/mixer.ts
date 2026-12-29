@@ -6,10 +6,12 @@ import {
   type ReadingLevel,
   type StarterStory,
 } from '@/stories/starter/types';
+import { wovenFor, type WovenFact } from '@/facts/library';
 import { loadDictionary, type Dictionary } from '@/words/dictionary';
 import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
 
-import { readIdea, isNamedThing, type Idea } from './ideas';
+import { readDetails, withoutLook, type FriendDetails } from './friendDetails';
+import { readIdea, isNamedThing, type Idea, type IdeaFriend } from './ideas';
 import {
   decks,
   group,
@@ -19,7 +21,7 @@ import {
   type Setting,
 } from './ingredients';
 import { places } from './places';
-import { seededRandom, type Random } from './random';
+import { newSeed, numberFrom, seededRandom, type Random } from './random';
 import {
   mixerSkeletons,
   quirks,
@@ -29,6 +31,8 @@ import {
   type Skeleton,
   type Twist,
 } from './skeletons';
+import { plainThing, sizes } from './looks';
+import { scenes, sceneSlots, sceneWhere, wayBack, type Scene, type SceneWhere } from './scenes';
 import { storyText } from './storyText';
 import {
   calmTones,
@@ -55,29 +59,25 @@ import {
 } from './recipes';
 import {
   fill,
+  line,
   Mentions,
   readsAsMany,
+  slotsIn,
   withArticle,
   type Cast,
   type Line,
   type Mention,
 } from './template';
 import {
+  mascotKinds,
   storyKinds,
+  type BookLength,
   type Companion,
   type MadeStory,
   type StoryKind,
   type StoryMaker,
   type StoryRequest,
 } from './types';
-
-/** What each mascot is, for "Lumi the fox". */
-const mascotKinds: Readonly<Record<Companion, string>> = {
-  Lumi: 'fox',
-  Luna: 'star pup',
-  Dream: 'bunny',
-  Nova: 'cat',
-};
 
 /** How the art of a mixed story is described, for a future painter. */
 const artStyle =
@@ -89,7 +89,7 @@ const artStyle =
  */
 export const storyMixer: StoryMaker = {
   async make(request) {
-    const seed = Math.floor(Math.random() * 2 ** 32);
+    const seed = newSeed();
     return mixStory({ ...request, seed }, await loadDictionary());
   },
   prepare: loadDictionary,
@@ -102,6 +102,10 @@ export type MixRequest = StoryRequest & { readonly seed: number };
 interface PagePlan {
   readonly lines: readonly Line[];
   readonly extras: readonly string[];
+  /** The question asked after it, if any: the first starts them off, the others help them on. */
+  readonly asks?: 'first' | 'next';
+  /** The page that closes the story's threads, where a kind word fits. */
+  readonly closes?: true;
 }
 
 /** Keeps track of what this story uses and what is resting. */
@@ -179,8 +183,9 @@ class Picker {
 /** Makes one story. Exported for tests, which pass the dictionary in. */
 export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory {
   const random = seededRandom(request.seed);
-  const idea = readIdea(request.idea, dictionary);
-  const kind: StoryKind = request.kind ?? idea.kindHint ?? random.pick(storyKinds);
+  const { spark } = request;
+  const { idea, extraFriend } = understand(request, dictionary);
+  const kind: StoryKind = spark?.kind ?? request.kind ?? idea.kindHint ?? random.pick(storyKinds);
   const recipe = recipes[kind];
   const night = kind === 'bedtime' || request.mood === 'bedtime';
   const picker = new Picker(
@@ -189,19 +194,58 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   );
   const fits = gradeFilter(dictionary, request.grade);
 
-  const { premise, tone, parts } = pickShape(recipe, idea, night, picker, request.notebook.combos);
+  const { premise, tone, parts } = pickShape(
+    { recipe, idea, night, picker, premiseId: spark?.premise },
+    request.notebook.combos,
+  );
 
   const place = pickPlace(kind, night, premise, idea, picker);
-  const cast = castStory({ night, premise, place, idea, picker, fits, request });
+  // A mystery keeps someone hidden until its discovery. When the family's own idea names a
+  // friend, that friend helps look from page 1, and someone else is found.
+  const helpsLook = kind === 'mystery' && !spark && idea.friend !== undefined;
+  const cast = castStory({
+    night,
+    premise,
+    place,
+    idea,
+    extraFriend,
+    helpsLook,
+    picker,
+    fits,
+    request,
+  });
 
-  const pages = planPages({ recipe, premise, parts, tone, night, picker });
+  const length = request.length ?? 'medium';
+  const plan = planPages({
+    recipe,
+    premise,
+    where: place.habitat === 'space' ? 'space' : sceneWhere[kind],
+    parts,
+    tone,
+    night,
+    picker,
+    idea,
+    length,
+  });
+  const pages = withSaid(weaveFact(plan, { place, cast, picker, length }), idea, {
+    palAsked: helpsLook || extraFriend !== undefined,
+    helpsLook,
+    isMystery: kind === 'mystery',
+  });
   const pageExtras = pickExtras(pages, cast, random);
 
-  // The two questions come after pages 2 and 6: once the trouble starts, and before the big moment.
-  const choiceTemplates = [
-    pickKeyed(firstChoices, picker, 'choice:first'),
-    pickKeyed(secondChoices, picker, 'choice:second'),
-  ];
+  const choiceTemplates = pages.flatMap((page, i) =>
+    page.asks
+      ? {
+          afterPage: i + 1,
+          choice: pickKeyed(
+            page.asks === 'first' ? firstChoices : secondChoices,
+            picker,
+            page.asks === 'first' ? 'choice:first' : 'choice:second',
+          ),
+        }
+      : [],
+  );
 
   const text = Object.fromEntries(
     ageGroups.map((age) => [
@@ -224,8 +268,8 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     // What each page's picture shows: the plain full version of the page.
     scenes: text['4-5'].simple,
     text,
-    choices: choiceTemplates.map((choice, i) =>
-      choiceMoment(choice, choicePages[i]!, cast, allSaid),
+    choices: choiceTemplates.map(({ choice, afterPage }) =>
+      choiceMoment(choice, afterPage, cast, allSaid),
     ),
   };
 
@@ -239,7 +283,7 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   const said = new Set(
     tokens.flatMap((t) => (contractions.has(t) ? [t] : [t, t.replace(/['’]s$/, '')])),
   );
-  const used = (word: string) =>
+  const isUsed = (word: string) =>
     word
       .toLowerCase()
       .split(' ')
@@ -247,10 +291,163 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
   return {
     story,
     kind,
-    heard: idea.heard.filter(used),
+    heard: idea.heard.filter(isUsed),
     ...(place.habitat && { place: place.habitat }),
+    friends: [cast.friend, cast.pal].flatMap(({ look, later, kind }) =>
+      look ? [{ name: later, kind, look }] : [],
+    ),
     entry: { keys: picker.keys(), combo: parts.combo },
   };
+}
+
+/** What the family's words ask for: the idea, how its friend looks, and a second friend. */
+interface Understood {
+  readonly idea: Idea & { readonly details?: FriendDetails };
+  /** Another animal or creature the family added to a spark, who comes along too. */
+  readonly extraFriend?: IdeaFriend;
+}
+
+/** "It's a dragon", "make it a dragon": the family swaps the spark's friend for another. */
+const swapsFriend =
+  /\b(?:it['’]?s|it is|he is|she is|make (?:it|him|her)|change (?:it|him|her) to) an? /i;
+
+/** Reads the family's words, on top of the spark they built on, if any. */
+function understand({ idea: text, spark }: StoryRequest, dictionary: Dictionary): Understood {
+  const plain = readIdea(text, dictionary);
+  // With a swapped friend, or a mystery's own, "it" is the friend the family named.
+  const swapped = !spark?.friend || (plain.friend?.kind && swapsFriend.test(text));
+  const about = swapped ? plain.friend : spark.friend;
+  const second = plain.secondFriend && { extraFriend: plain.secondFriend };
+  if (!about && !spark) return { idea: plain };
+  const details = readDetails(text, about ?? {});
+  if (!spark) {
+    if (!details.heard.length) return { idea: plain, ...second };
+    const rest = readIdea(details.rest, dictionary);
+    // What the friend is and does was read with all the words there.
+    const friend = { ...plain.friend, ...(details.name && { name: details.name }) };
+    return {
+      idea: { ...rest, friend, details, words: plain.words, ...heardOf(details, rest) },
+      ...second,
+    };
+  }
+  const own = swapped ? '' : `${spark.friend!.kind}|${spark.friend!.name}`;
+  const rest = readIdea(
+    own ? details.rest.replace(new RegExp(`\\b(?:${own})\\b`, 'gi'), '') : details.rest,
+    dictionary,
+  );
+  const friend = swapped ? plain.friend : spark.friend;
+  // "She is named Rosie": a name with no other animal is the friend's own.
+  const given = details.name ?? (rest.friend?.kind ? undefined : rest.friend?.name);
+  const name = given ?? friend?.name ?? spark.friend?.name;
+  const slot = (theirs: string | undefined, added: readonly string[]) =>
+    theirs ? [theirs, ...added] : added;
+  const { friend: _added, ...others } = rest;
+  return {
+    idea: {
+      ...others,
+      ...((friend || name) && { friend: { ...friend, ...(name && { name }) } }),
+      foods: slot(spark.food, rest.foods),
+      things: slot(spark.thing, rest.things),
+      toys: slot(spark.toy, rest.toys),
+      instruments: slot(spark.instrument, rest.instruments),
+      details,
+      ...heardOf(details, rest),
+    },
+    ...(swapped ? second : rest.friend?.kind && { extraFriend: rest.friend }),
+  };
+}
+
+const heardOf = (details: FriendDetails, rest: Idea) => ({
+  heard: [...new Set([...details.heard, ...rest.heard])],
+});
+
+/**
+ * The pages with lines that make sure what the family asked for is there, when
+ * the plot itself has no room for it: who else came along and what was brought
+ * (page 1), that friend again later on, and a kind word about how the asked-for friend looks.
+ */
+function withSaid(
+  pages: readonly PagePlan[],
+  idea: Understood['idea'],
+  {
+    palAsked,
+    helpsLook,
+    isMystery,
+  }: {
+    /** Whether the family asked for the pal, and it isn't one of our mascots. */
+    readonly palAsked: boolean;
+    /** Whether the pal is the friend the family's idea is about. */
+    readonly helpsLook: boolean;
+    /** A mystery's quirk is about the pal, so its pages name the pal already. */
+    readonly isMystery: boolean;
+  },
+): readonly PagePlan[] {
+  const plot = pages.flatMap((page) => page.lines.map((l) => l.core)).join(' ');
+  /** What was said for a slot and the plot doesn't tell; the slot's own first one stays a slot. */
+  const untold = (slot: string, said: readonly string[]) =>
+    said.flatMap((text, i) => {
+      if (i > 0) return readsAsMany(text) ? text : withArticle(text);
+      return plot.includes(`{${slot}`) ? [] : `{${slot}}`;
+    });
+  const brought = [
+    ...untold('thing', idea.things),
+    ...untold('toy', idea.toys),
+    ...untold('ride', idea.rides),
+    ...untold('instrument', idea.instruments),
+  ].slice(0, mostBrought);
+  const packed = idea.foods.filter((_, i) => i > 0 || !plot.includes('{food'));
+  const first = [
+    ...(palAsked ? [line('{pal} came too!', '{pal} had come along to play, too.')] : []),
+    ...(brought.length
+      ? [
+          line(
+            `{name} had ${inWords(brought)}.`,
+            `{name} had brought along ${inWords(brought)}, just in case.`,
+          ),
+        ]
+      : []),
+    ...(packed.length
+      ? [line(`Yum, ${inWords(packed)}!`, `{name} had packed some ${inWords(packed)} to share.`)]
+      : []),
+  ];
+  const palAgain = palAsked && !isMystery;
+  const later = palAgain
+    ? [line('{pal} stays close.', '{pal} stayed close to {name} the whole time.')]
+    : [];
+  const last = [
+    ...(palAgain ? [line('{pal} hugs you!', '{pal} gave {name} a great big hug.')] : []),
+    ...kindWord(idea.details, helpsLook ? '{pal}' : '{friend}'),
+  ];
+  return pages.map((page, i) => {
+    if (i === 0) return { ...page, lines: [...page.lines, ...first] };
+    if (i === halfway) return { ...page, lines: [...page.lines, ...later] };
+    if (page.closes) return { ...page, lines: [...page.lines, ...last] };
+    return page;
+  });
+}
+
+/** The plot's own last page, by its place in the list: who came along is met again there. */
+const halfway = 3;
+
+/** How many things the child brings along at most, so page 1 stays a page. */
+const mostBrought = 4;
+
+/** "a kite", "a kite and a drum", "a kite, a drum and a teapot". */
+const inWords = (items: readonly string[]) => items.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+/** What the child says about how `friend` looks, near the end. */
+function kindWord(details: FriendDetails | undefined, friend: '{friend}' | '{pal}'): Line[] {
+  const feature = inWords((details?.features ?? []).map((f) => f.replace(/^an? /, '')));
+  const praise = feature
+    ? `I love your ${feature}`
+    : details?.look && `You are my favorite ${details.look} friend`;
+  if (!praise) return [];
+  return [
+    line(
+      `“${praise}!”`,
+      `“${praise},” {name} told ${friend}, and ${friend} smiled the biggest smile.`,
+    ),
+  ];
 }
 
 /** The lists a story's thing, toy, helper, ride and instrument come from. */
@@ -289,10 +486,20 @@ const contractions = new Set(
  * Writes down what it keeps.
  */
 function pickShape(
-  recipe: Recipe,
-  idea: Idea,
-  night: boolean,
-  picker: Picker,
+  {
+    recipe,
+    idea,
+    night,
+    picker,
+    premiseId,
+  }: {
+    recipe: Recipe;
+    idea: Idea;
+    night: boolean;
+    picker: Picker;
+    /** The one plot to use, when the family built on a spark. */
+    premiseId: string | undefined;
+  },
   combos: readonly string[],
 ): { premise: Premise; tone: Tone; parts: Parts } {
   // A mystery's clever moment is its own (page 6), so it is solved another way.
@@ -302,8 +509,9 @@ function pickShape(
   // Skeletons this child has ever had: a fresh one is picked while any are left.
   const hadSkeletonIds = new Set(combos.map(skeletonOfCombo));
   const forKind = skeletonsFor(recipe.kind, night);
+  const sparked = recipe.premises.find((p) => p.id === premiseId);
   const draw = () => {
-    const premise = drawPremise(recipe, idea, picker);
+    const premise = sparked ?? drawPremise(recipe, idea, picker);
     const tone = pickTone(recipe, night, picker.random);
     const skeleton = drawSkeleton(forKind, premise, picker, hadSkeletonIds);
     return {
@@ -367,27 +575,37 @@ function drawSkeleton(
 }
 
 /**
- * The ten pages: what each says, and where its extra sentences for older
- * readers come from. The plot starts the story (pages 2 to 4), the skeleton's
- * shape carries it on (5, 6), its twist turns it (7), the solution fixes it
- * (8), and page 9 settles the twist's own muddle (when it left one), closes
- * the shape and pays off the friend's quirk. A mystery turns on page 6
- * instead of reading the shape's page 6, and makes its discovery on page 7.
+ * The pages: what each says, and where its extra sentences for older readers
+ * come from. The plot starts the story (pages 2 to 4), the skeleton's shape
+ * carries it on, its twist turns it, the solution fixes it, and the page after
+ * settles the twist's own muddle (when it left one), closes the shape and pays
+ * off the friend's quirk. A mystery reads only the shape's first page, and
+ * makes its discovery before the solution.
+ *
+ * A short book goes from the plot straight to its solution. A long one has
+ * three more small adventures on the way (`scenes`).
  */
 function planPages({
   recipe,
   premise,
+  where,
   parts,
   tone,
   night,
   picker,
+  idea,
+  length,
 }: {
   recipe: Recipe;
   premise: Premise;
+  /** Where a long book's scenes happen. */
+  where: SceneWhere;
   parts: Parts;
   tone: Tone;
   night: boolean;
   picker: Picker;
+  idea: Idea;
+  length: BookLength;
 }): PagePlan[] {
   const isMystery = recipe.kind === 'mystery';
   const { shape, twist } = parts.skeleton;
@@ -398,32 +616,178 @@ function planPages({
     Line,
     Line,
   ];
-  return [
+  const start: PagePlan[] = [
     { lines: [opening], extras: ['place', 'smell'] },
-    { lines: [premise.trigger], extras: ['sound', 'buddy'] },
+    { lines: [premise.trigger], extras: ['sound', 'buddy'], asks: 'first' },
     { lines: [premise.grow[0]], extras: ['buddy', 'worry'] },
     { lines: [premise.grow[1], slip], extras: ['worry', 'place'] },
-    { lines: [shape.pages[0]], extras: ['place', 'smell'] },
-    ...(isMystery && premise.reveal
+  ];
+  // A mystery's clever find, and the surprise it uncovers.
+  const reveal: PagePlan[] =
+    isMystery && premise.reveal
       ? [
-          // A mystery's twist comes first, then its clever find and the surprise it uncovers.
-          { lines: twist.lines, extras: ['buddy', 'worry'] },
           {
             lines: [picker.random.pick(cleverStarts), premise.clever, premise.reveal],
             extras: ['worry'],
           },
         ]
-      : [
-          { lines: [shape.pages[1]], extras: ['buddy', 'worry'] },
-          { lines: twist.lines, extras: ['worry'] },
-        ]),
-    { lines: parts.solution, extras: ['happy'] },
+      : [];
+  const solution: PagePlan = { lines: parts.solution, extras: ['happy'] };
+  const ending: PagePlan = { lines: [parts.ending], extras: ['happy'] };
+
+  if (length === 'short') {
+    const close = { extras: ['food', 'happy'], closes: true } as const;
+    return [
+      ...asking(start, 'next'),
+      ...reveal,
+      ...(reveal.length
+        ? [{ ...close, lines: [...parts.solution, payoff] }]
+        : [solution, { ...close, lines: [payoff] }]),
+      ending,
+    ];
+  }
+
+  const middle: PagePlan[] = [
+    { lines: [shape.pages[0]], extras: ['place', 'smell'] },
+    ...(reveal.length ? [] : [{ lines: [shape.pages[1]], extras: ['buddy', 'worry'] }]),
+  ];
+  const turn: PagePlan = { lines: twist.lines, extras: ['buddy', 'worry'] };
+  const beforeEnd: PagePlan[] = [
+    ...reveal,
+    solution,
     {
       lines: [...(twist.settles ? [twist.settles] : []), shape.pages[2], payoff],
       extras: ['food', 'happy'],
+      closes: true,
     },
-    { lines: [parts.ending], extras: ['happy'] },
+    ending,
   ];
+  // The big moment is a mystery's reveal, and any other story's twist.
+  const toBigMoment = (way: PagePlan[]) =>
+    reveal.length ? asking([...way, turn], 'next') : [...asking(way, 'next'), turn];
+
+  if (length === 'medium') return [...start, ...toBigMoment(middle), ...beforeEnd];
+
+  const [first, second, third] = pickScenes({
+    premise,
+    where,
+    night,
+    isMystery,
+    picker,
+    idea,
+  });
+  return [
+    ...start,
+    ...first!,
+    ...asking(middle, 'next'),
+    ...toBigMoment([...second!, ...third!]),
+    ...beforeEnd,
+  ];
+}
+
+/** The pages, with a question after the last one. */
+function asking(pages: readonly PagePlan[], asks: 'first' | 'next'): PagePlan[] {
+  return pages.map((page, i) => (i === pages.length - 1 ? { ...page, asks } : page));
+}
+
+/** A long book's scenes: two pages each. */
+const scenesInLong = 3;
+
+/**
+ * Small adventures for a long book, ones about what the family added first.
+ * None is about something the plot already tells its own story of, and a
+ * mystery's hidden friend stays hidden.
+ */
+function pickScenes({
+  premise,
+  where,
+  night,
+  isMystery,
+  picker,
+  idea,
+}: {
+  premise: Premise;
+  where: SceneWhere;
+  night: boolean;
+  isMystery: boolean;
+  picker: Picker;
+  idea: Idea;
+}): PagePlan[][] {
+  const told = slotsIn(
+    [premise.trigger, ...premise.grow, premise.clever, premise.reveal]
+      .map((l) => l?.core)
+      .join(' '),
+  );
+  const usable = scenes.filter(
+    (scene) =>
+      (scene.calm || !night) &&
+      (!scene.where || scene.where === where) &&
+      !scene.notWith?.includes(premise.id) &&
+      sceneSlots(scene).every((slot) =>
+        slot === 'friend' ? !isMystery : slot === 'pal' || !told.includes(slot),
+      ),
+  );
+  // The friend and the pal are in every plot already, so a scene about them is not special.
+  const added = (scene: Scene) =>
+    sceneSlots(scene).some(
+      (slot) => slot !== 'friend' && slot !== 'pal' && ideaHas(idea, slot as LeanSlot),
+    );
+  const key = (scene: Scene) => `scene:${scene.id}`;
+  const backKey = (l: Line) => `back:${l.tiny}`;
+  return Array.from({ length: scenesInLong }, () => {
+    const left = usable.filter((scene) => !picker.hasUsed(key(scene)));
+    const asked = left.filter(added);
+    const scene = picker.pick(asked.length ? asked : left, key);
+    const [meets, turnsOut] = scene.lines;
+    const back = picker.pick(
+      wayBack.filter((l) => !picker.hasUsed(backKey(l))),
+      backKey,
+    );
+    return [
+      { lines: [meets], extras: ['buddy', 'place'] },
+      { lines: [turnsOut, back], extras: ['buddy', 'place'] },
+    ];
+  });
+}
+
+/**
+ * The pages with one true thing slipped in, when the fact library has one that
+ * fits the place or the new friend and has rested. It happens in the story, so
+ * the story never says that it is a fact.
+ */
+function weaveFact(
+  pages: readonly PagePlan[],
+  {
+    place,
+    cast,
+    picker,
+    length,
+  }: { place: Setting; cast: Cast; picker: Picker; length: BookLength },
+): readonly PagePlan[] {
+  const key = ({ id }: WovenFact) => `fact:${id}`;
+  const rested = wovenFor(place.id, cast.friend.kind).filter(
+    (fact) => !picker.isResting(key(fact)),
+  );
+  if (!rested.length) return pages;
+  const { line } = picker.pick(rested, key);
+  // In the quiet moments, where nothing is at stake: a place's while the story looks around on
+  // page 1, a friend's while everyone is happy near the end, before that page's closing lines.
+  const [at, linesAfter] =
+    line.when === 'friend'
+      ? [pages.findIndex((page) => page.closes), length === 'short' ? 1 : 2]
+      : [0, 0];
+  return pages.map((page, i) =>
+    i === at
+      ? {
+          ...page,
+          lines: [
+            ...page.lines.slice(0, page.lines.length - linesAfter),
+            line,
+            ...page.lines.slice(page.lines.length - linesAfter),
+          ],
+        }
+      : page,
+  );
 }
 
 /** A quirk line about the pal instead of the new friend. */
@@ -431,9 +795,6 @@ function quirkOfPal(line: Line): Line {
   const swap = (text: string) => text.replaceAll('{friend}', '{pal}');
   return { tiny: swap(line.tiny), core: swap(line.core) };
 }
-
-/** The pages (counted from 1) after which the story asks the child a question. */
-const choicePages = [2, 6] as const;
 
 /**
  * Draws a list item from those `usable` allows (any item when none is),
@@ -452,14 +813,9 @@ function drawKeyed<T>(
   return picker.draw(fitting.length ? fitting : keyed, ([, key]) => key);
 }
 
-/** A short, stable name for a story part, from its words (FNV-1a). */
+/** A short, stable name for a story part, from its words. */
 function fingerprint(item: unknown): string {
-  const text = JSON.stringify(item);
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
-  }
-  return (hash >>> 0).toString(36);
+  return numberFrom(JSON.stringify(item)).toString(36);
 }
 
 /** Like `drawKeyed`, and writes it down. */
@@ -650,13 +1006,26 @@ interface CastInputs {
   readonly night: boolean;
   readonly premise: Premise;
   readonly place: Setting;
-  readonly idea: Idea;
+  readonly idea: Understood['idea'];
+  readonly extraFriend: IdeaFriend | undefined;
+  /** Whether the idea's friend is the pal who helps look, and a mystery finds someone else. */
+  readonly helpsLook: boolean;
   readonly picker: Picker;
   readonly fits: (text: string) => boolean;
   readonly request: StoryRequest;
 }
 
-function castStory({ night, premise, place, idea, picker, fits, request }: CastInputs): Cast {
+function castStory({
+  night,
+  premise,
+  place,
+  idea,
+  extraFriend,
+  helpsLook,
+  picker,
+  fits,
+  request,
+}: CastInputs): Cast {
   const random = picker.random;
   const buddyName: Companion = request.companion ?? (night ? 'Luna' : 'Lumi');
   const palName = random.pick(
@@ -678,11 +1047,16 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
     return item.text;
   };
   const named = (text: string): Mention => {
-    const many = listedThings().has(text.toLowerCase()) && readsAsMany(text);
+    const many = listedThings().has(plainThing(text).toLowerCase()) && readsAsMany(text);
     return { first: many ? text : withArticle(text), later: `the ${text}`, kind: text, many };
   };
 
-  const friend = castFriend(place, idea, picker, fits);
+  const asked = castFriend(place, idea, picker, fits);
+  const second = extraFriend && castExtraFriend(extraFriend, asked.later, picker);
+  // Someone the family didn't ask for gets nothing the idea says about its own friend.
+  const { friend: _asked, details: _details, ...noFriend } = idea;
+  const friend = helpsLook ? (second ?? castFriend(place, noFriend, picker, fits)) : asked;
+  const palAsked = helpsLook ? asked : second;
   const toys = group('play', 'Classic toys');
   const rides = decks.travel.filter(isNamedThing);
   const instruments = group('music', 'Instruments');
@@ -697,13 +1071,20 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
       later: buddyName,
       kind: mascotKinds[buddyName],
     },
-    pal: {
+    pal: palAsked ?? {
       first: `${palName} the ${mascotKinds[palName]}`,
       later: palName,
       kind: mascotKinds[palName],
     },
     friend,
-    thing: named(choose(idea.things, decks.objects, 'thing')),
+    // In the plot where it grows and grows, its size is the plot's to tell.
+    thing: named(
+      choose(
+        premise.id === 'giant-thing' ? idea.things.map((t) => plainThing(t, sizes)) : idea.things,
+        decks.objects,
+        'thing',
+      ),
+    ),
     toy: named(choose(idea.toys, toys, 'toy')),
     // Not the friend's own job: "a firefighter named Sam" has no second firefighter.
     helper: named(
@@ -739,7 +1120,7 @@ function castStory({ night, premise, place, idea, picker, fits, request }: CastI
  */
 function castFriend(
   place: Setting,
-  idea: Idea,
+  idea: Understood['idea'],
   picker: Picker,
   fits: (text: string) => boolean,
 ): Mention {
@@ -766,8 +1147,34 @@ function castFriend(
   }
   const name = idea.friend?.name ?? picker.pick(friendNames, (n) => `name:${n}`);
   if (idea.friend?.name) picker.note(`name:${name}`);
-  const about = idea.friend?.about ? ` ${idea.friend.about}` : '';
-  return { first: `${withArticle(kind)} named ${name}${about}`, later: name, kind };
+  const { look, features = [], about: does } = idea.details ?? {};
+  const has = features.length ? `with ${inWords(features)}` : '';
+  const what = withArticle(look ? `${look} ${withoutLook(kind)}` : kind);
+  const first = [what, `named ${name}`, has, idea.friend?.about ?? does];
+  return {
+    first: first.filter(Boolean).join(' '),
+    later: name,
+    kind,
+    look: [what, has].filter(Boolean).join(' '),
+  };
+}
+
+/** The second friend a family added, by the name they gave or a fresh one. */
+function castExtraFriend(
+  { kind, name: given, look, about }: IdeaFriend,
+  taken: string,
+  picker: Picker,
+): Mention {
+  const name =
+    given ??
+    picker.pick(
+      // No shared first letter, so nobody mixes up "Mo" and "Momo".
+      friendNames.filter((n) => n[0] !== taken[0]),
+      (n) => `name:${n}`,
+    );
+  const what = withArticle([look, kind].filter(Boolean).join(' '));
+  const first = [what, `named ${name}`, about].filter(Boolean).join(' ');
+  return { first, later: name, kind: kind!, look: what };
 }
 
 /** Up to three extra sentences per page for older readers, none used twice in a story. */

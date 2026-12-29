@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is the Muddiest Puddle Contest on the village green!',
-  'Mrs. Quibble is the judge. “Rule one: nobody splash the judge.”',
-  'Grandad Coggins stretches. And stretches. And stretches.',
-  'Ready, steady… SPLOSH! Grandad’s splash is huge!',
-  'Trundle the dog does a belly flop. SPLOSH! Now the puddle is small.',
-  'Mossbottom the frog does a tiny jump. Plip.',
-  'Little cousin Wilf shouts, “Me next!” He sits in the last of the mud.',
-  'Grandad tells a long story. Then the rain comes back! A bigger puddle!',
-  'It is {name}’s turn. Ready, steady… SPLOSH!',
-  'Mud flies everywhere. It covers Mrs. Quibble. Oh dear.',
-  'Then Mrs. Quibble laughs. “I can’t see a thing! Everyone wins!”',
-  'The prize is a bath, for everybody. “Me next!” says Wilf.',
+  'It rained all night. Now there’s a big, muddy puddle in town. So they have a contest! Who can make the biggest splash?',
+  'Mrs. Quibble picks who wins. She has a very white coat. “Here’s my rule,” she says. “Nobody splash ME!”',
+  'Grandad goes first. He has to stretch before he jumps. He stretches. And he stretches. And he stretches!',
+  'Ready, set… SPLOSH! Grandad’s splash is huge! So much water flies out of the puddle!',
+  'Next is Trundle the dog. He lands on his belly. SPLOSH! Even more water flies out. Now the puddle is small.',
+  'Next is a little frog. He does a tiny jump. Plip. What a tiny splash!',
+  '“Me next!” shouts little Wilf. He sits down in the last of the mud. Squish! Oh no. There’s no puddle left for {name}!',
+  'Everyone has to wait. Grandad tells a very long story. Then, drip, drop! It rains again! The puddle gets bigger and bigger!',
+  'Now it’s {name}’s turn. Ready, set… SPLOSH!',
+  'It’s the biggest splash of all! Mud flies all over. It lands on Mrs. Quibble! Her white coat isn’t white anymore. Oh dear!',
+  'Is she mad? No! Mrs. Quibble laughs and laughs. “I have mud in my eyes! I can’t see who won. So everyone wins!”',
+  'What do they win? A big bubble bath! They all need one! “Me next!” says Wilf.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A sign on the bakery says: one bun each, night friends.',
-  '“I see eleven buns,” says Granville. “There are three of us,” says Sproutling.',
-  '“I’ll just check they’re fresh,” says Granville. He squeezes in.',
-  '“Munch. Fresh. Munch. Fresh.” “Granville, how many?” “All of them.”',
-  'Granville’s head pops out. His tummy does not. “Stuck!”',
-  'Sproutling and {name} pull. Heave! The flap only squeaks.',
-  '“Wait till the buns go down,” says Sproutling. “All night?”',
-  'Sproutling finds a jar of hazelnuts. “Just a few…” Grab!',
-  '“Granville? My paw is stuck too.” “How stuck?” “Very.”',
-  '“Let go of some!” says Granville. “Now who is greedy?”',
-  'Sproutling lets go and takes two nuts. Out comes the paw!',
-  'Sproutling offers Granville a nut. “No, thank you. I need room!”',
-  'They wait. {name} counts stars. “Am I smaller?” “A tiny bit.”',
-  'Sproutling curls up on Granville’s head. {name} brings a tea towel.',
-  'Pop! Granville slides out, softly, onto the doormat.',
-  '“One bun each, next time.” Goodnight, Granville, Sproutling and {name}.',
+  'It’s night, and the bakery is closed. There’s a plate of buns inside. A note says, “One bun for each of you, night friends.”',
+  '“I see eleven buns,” says Granville the raccoon. “But there are three of us,” says Sproutling the mouse. “So we get one each.”',
+  '“I’ll just see if they’re good,” says Granville. There’s a little cat door. He squeezes in.',
+  'Munch. “This one’s good.” Munch. “This one’s good too.” “Granville, how many did you eat?” “All of them.”',
+  'Granville tries to come out. His head fits. But his tummy is full of buns! “Uh-oh. I’m stuck!”',
+  'Sproutling pulls on one arm. {name} pulls on the other. Heave! He doesn’t move at all.',
+  '“Your tummy is too big,” says Sproutling. “We have to wait until it’s small again.” “How long?” “All night.”',
+  'Sproutling sees a jar of nuts. “Take a few,” it says. Sproutling puts a paw in and grabs a whole lot!',
+  '“Granville? Now I’m stuck too. My paw won’t come out of the jar!” It’s too full of nuts!',
+  '“Let go of some nuts!” says Granville. “But I want them all!” says Sproutling. “Hmm,” says Granville. “Now who’s greedy?”',
+  'Sproutling lets go. The paw comes right out! “I’ll just take two,” says Sproutling.',
+  '“Do you want a nut?” asks Sproutling. “No, thank you,” says Granville. “I have to get small!”',
+  'So they wait. {name} counts the stars. “Am I small yet?” asks Granville. “A little bit.”',
+  'Sproutling falls asleep on Granville’s head. {name} puts a blanket on them both.',
+  'The sun is almost up. Pop! Granville slides right out of the door. He’s still asleep!',
+  '“Next time, one bun each,” says Granville. Goodnight, Granville. Goodnight, Sproutling. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

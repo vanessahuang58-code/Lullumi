@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Once, in the icy northern sea, there lived a little narwhal named Nori.',
-  'Nori had a long, twisty tusk. And the fish, oh, the fish: they stared.',
-  'The cod stared. The halibut stared. The whole school of herring stared!',
-  'Nori hid her tusk in a seaweed scarf. It floated off. They stared more.',
-  'She tried an ice hat. It melted, drip, drip. They stared even more.',
-  'She swam backwards. Bonk! An iceberg. And still the fish stared.',
-  'One night, {name} came to the edge of the ice with Pip the penguin.',
-  '“Please don’t stare,” said Nori. “I won’t,” said {name}. “What’s your tusk for?”',
-  '“It’s really a long tooth,” said Nori. “It can feel the water.”',
-  'That night the ice spread, and the herring were lost under it.',
-  '“Help!” cried the herring. Nori felt the water with her tusk. That way!',
-  '“Follow me!” said Nori. And all the fish followed, in a silver line.',
-  'Out to the open sea they swam, under the northern lights. Safe!',
-  '“We stare because your tusk is wonderful,” said the little cod.',
-  'So Nori let them touch it. From then on, she held her tusk high.',
-  'On the far shore, a unicorn bowed to Nori. Goodnight, {name}.',
+  'Far away, in a very cold sea, there lived a little narwhal. A narwhal is a kind of whale. Her name was Nori.',
+  'Nori had a long, twisty tusk on the front of her head. It looked like a horn. And the fish, oh, the fish: they stared.',
+  'Little fish stared at it. Big fish stared at it. Even a thousand silver fish stared, all at once! Nori didn’t like it.',
+  'So Nori wanted to hide her tusk. She put a scarf on it, made of seaweed. But the scarf floated away. The fish stared even more.',
+  'Then she made a hat out of ice. But the hat melted. Drip, drip! The fish stared even more.',
+  'Then she swam backwards, so they couldn’t see it. But she couldn’t see where she was going! Bonk! She hit some ice. And still the fish stared.',
+  'One night, {name} and Pip the penguin came to sit on the ice. They saw Nori. She was all alone, and she looked sad.',
+  'Nori looked up at them. “Please don’t stare at me,” she said. “I won’t,” said {name}. “But can I ask you something? What is your tusk for?”',
+  '“It’s really a very long tooth,” said Nori. “It can feel the water. It tells me if the water is warm or cold.”',
+  'That night, it got very cold. More and more of the sea turned to ice. The silver fish were stuck under it! They couldn’t find the way out.',
+  '“Help!” they cried. Nori didn’t hide her tusk now. She used it to feel the water. The water was warmer that way. So that was the way out!',
+  '“Follow me!” said Nori. All the fish swam behind her in a long, silver line.',
+  'They swam out from under the ice, into the open sea. Green and pink lights danced in the sky. All the fish were safe!',
+  'The fish looked at her tusk again. “Why do you always stare at me?” asked Nori. “Because your tusk is wonderful!” said a little fish. “We want to touch it!”',
+  'So Nori let them touch it, one by one. She didn’t hide her tusk ever again. She held it up high!',
+  'Far away on the land, a unicorn saw Nori. The unicorn has a horn too! It bowed its head to say hello. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

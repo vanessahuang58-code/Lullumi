@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Wigmore the monkey. He is very important. He says so.',
-  'A wave. Plop. Wigmore is in the sea. Here comes a bus, with {name}.',
-  'The bus is a dolphin. “Do you live in Shellbury?” “Yes. I’m the Mayor.”',
-  '“Hop on,” says Norma. Wigmore gives her a card. It is soggy.',
-  '“Then you know Barnacle Bend.” “My best friend! Lovely fellow. Tall.”',
-  'Norma stops at a small rock. “Your stop.” Wigmore gets off. So does {name}.',
-  'A kingfisher lives on the rock. “Nothing ever comes from the sea.”',
-  'Wigmore gives her a card. “I am the Mayor.” “No,” she says.',
-  'Slosh. The sea is coming up the rock. “Oh,” says Mrs Dartle.',
-  '“I’m not the Mayor,” says Wigmore. “But I can climb.” Up goes the nest.',
-  'Norma comes back. “Do you know Barnacle Bend?” “No.” “Hop on.”',
-  'Wigmore makes a new card: “Wigmore. Monkey. Good at climbing.”',
-  'They pass Barnacle Bend. It is a bend. Wigmore waves at it anyway.',
+  'This is Wigmore. He’s a monkey. He says that he’s very important. He even has cards that say so!',
+  'He’s on a boat. A wave hits it. Plop! Now Wigmore is in the sea. Here comes a bus that swims! {name} is on it.',
+  'The bus is a dolphin named Norma. “Do you live in Shellbury?” she asks. That’s the town by the sea. “Yes,” says Wigmore. “I’m the Mayor.”',
+  'The Mayor is the boss of the town. But that’s not true! Wigmore isn’t the Mayor. “Hm. Hop on,” says Norma.',
+  '“Then you know Barnacle Bend,” says Norma. “Yes! He’s my best friend!” says Wigmore. “He’s very tall.” {name} looks at Norma.',
+  'Norma stops at a small rock in the sea. “This is your stop,” she says. Wigmore gets off. So does {name}. The bus swims away.',
+  'A bird sits on her nest here. “I put my nest here because it’s quiet,” she says. “Nothing ever comes from the sea.”',
+  'But a monkey just did! Wigmore gives her a card. “I’m the Mayor,” he says. “No, you’re not,” says the bird.',
+  'Slosh. The sea gets higher and higher. Soon it will be over the rock! “Oh no, my nest!” says the bird.',
+  '“I’m not the Mayor,” Wigmore says. “I’m just a monkey. But I can climb!” So he takes the nest up a tall pole. Now it’s safe!',
+  'Norma comes back. “Do you live in Shellbury?” “No,” says Wigmore. “Do you know Barnacle Bend?” “No. I think it’s a place.” “It is. Hop on!”',
+  'On the way home, Wigmore makes a new card. It says, “Wigmore. Monkey. Good at climbing.” And that’s all true!',
+  'They swim past Barnacle Bend. It’s not a friend. It’s just a bend in the sea! But Wigmore waves at it anyway.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

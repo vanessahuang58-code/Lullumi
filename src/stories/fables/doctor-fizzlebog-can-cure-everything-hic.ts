@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Doctor Fizzlebog, what can you cure? “Hic! Everything!”',
-  'A duck on a post looks at the frog. “Quack.”',
-  'Dormouse, Dormouse, why are you awake? “I can’t sleep!”',
-  '“Hic! Count spiders!” Too many legs! Wide awake. “Quack.”',
-  'Hedgehog, Hedgehog, why are you awake? “My prickles itch!”',
-  '“Hic! Sleep upside down!” Now Hedgehog rocks. “Quack.”',
-  'Owl, Owl, why are you awake? “My hoots are too loud!”',
-  '“Hic! Hoot in a jar!” BOOM! Even louder! “Quack.”',
-  'Old Tortoise asks, “Can you cure your own hiccups?” “Hic… no.”',
-  '{name} notices: every big boast makes a bigger hic!',
-  '“I can’t cure everything,” says the frog. The hics get small.',
-  '{name} says, “Slow sip, count to ten.” The hics stop!',
-  '“What I can do,” says the frog, “is hum.” Hmmm.',
-  'Dormouse yawns. Hedgehog curls. Owl tucks in. “quack.”',
-  'Goodnight, Doctor. Goodnight, Marsh. Goodnight, {name}.',
+  '{name} sees a frog in a bow tie. “I’m a doctor!” he says. “I can fix everything! Hic!” Oh! He has the hiccups.',
+  'A duck looks at the frog. “Quack,” says the duck. {name} thinks the duck doesn’t believe him.',
+  'Here comes a little mouse. Mouse, Mouse, why are you awake? “I can’t sleep!” “Hic! Count some spiders!” says the frog.',
+  'The mouse counts the spiders’ legs. But there are too many! Now she’s even more awake. “Quack,” says the duck.',
+  'Here comes a hedgehog. Hedgehog, Hedgehog, why are you awake? “My back is itchy!” “Hic! Sleep upside down!” says the frog.',
+  'The hedgehog lies upside down. But he rocks and rocks and rocks! He can’t sleep like that. “Quack,” says the duck.',
+  'Here comes an owl. Owl, Owl, why are you awake? “My hoots are too loud!” “Hic! Hoot into a jar!” says the frog.',
+  'HOOOOT! The jar makes it even louder! Now everybody is awake. “Quack,” says the duck.',
+  'Here comes an old tortoise. “Doctor,” he says, “can you fix your own hiccups?” The frog looks down. “Hic… no.”',
+  '{name} sees something! When the frog says he can fix everything, his hiccups get bigger. “What can you REALLY do?” asks {name}.',
+  '“I can’t fix everything,” says the frog. “I can’t even fix my hiccups.” And now his hiccups get smaller!',
+  '“I know a trick,” says {name}. “Take a slow sip of water, and count to ten.” One, two, three… ten. The hiccups are gone!',
+  '“There’s one thing I can really do,” says the frog. “I can hum.” Hmmm, hmmm. It’s so soft.',
+  'The mouse yawns. The hedgehog curls up. The owl shuts his eyes. “Quack,” says the duck, very softly.',
+  'Goodnight, frog. You’re not a doctor, but you’re very good at humming. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

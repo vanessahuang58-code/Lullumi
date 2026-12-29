@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Angus the badger counts sheep. “Sheep, sheep! Too woolly for me!”',
-  'Hush, says the sea. But the sea has a temper!',
-  'Angus swaps his wool for a boat full of dates. “Mind my sheep, {name}!”',
-  '“Your whiskers are drooping!” says {name}. “Nonsense!” says Angus.',
-  'The wind blows. Wibble, wobble goes the boat.',
-  'CRASH, says the sea! Plop go the dates. Remember that!',
-  'A seal and the fish gobble up all the dates.',
-  '{name} shines a lantern. Angus lands with a squelch.',
-  'His sheep run to meet him. “My sheep! My lovely sheep!”',
-  'Next day, a gull says, “What a calm, lovely sea!”',
-  '“Hmph,” says Angus. “It just wants more dates.”',
-  'Now Angus listens to his whiskers. He counts his sheep, happy.',
-  'Hush, says the sea. But Angus remembers.',
-  'Goodnight, sheep. Goodnight, sea. Goodnight, {name}.',
+  'Old Angus the badger has sheep by the sea. “Sheep, sheep, sheep! They’re too woolly for me!”',
+  '“Hush,” says the sea. It looks calm. It looks flat. But the sea can get mad! Remember that!',
+  'He trades his wool for a boat and some dates. Dates are sweet fruit. “Watch my sheep, {name}! I won’t be late!”',
+  '“Your whiskers droop down! That means rain!” {name} says. “No, no!” says old Angus. He goes anyway!',
+  'The wind starts to blow. Up and down the boat goes. Wibble and wobble! And harder it blows!',
+  'CRASH! says the sea. It’s not calm! It’s not flat! The dates all fall in. Plop! Remember that!',
+  'A seal eats up three, and a crab eats up four. The fish eat the rest. Then they look for some more!',
+  '{name} holds up a light, so that Angus can see. Squelch! He gets home. He’s as wet as can be!',
+  'His sheep run to meet him. They’re soft, and they’re warm. “My sheep!” He hugs them. He’s safe from the storm.',
+  'The next day, the sea is as calm as can be. “How nice!” says a bird. “What a very nice sea!”',
+  '“Hmph!” says old Angus. “It looks very nice. It won’t trick me twice!”',
+  'When his whiskers droop down, now he knows it means rain. He’s happy at home with his sheep once again.',
+  '“Hush,” says the sea. It looks calm. It looks flat. “Yes,” says old Angus. “But I remember that.”',
+  'The stars are all out now. The sheep are asleep. Goodnight, {name}. Goodnight, sheep.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

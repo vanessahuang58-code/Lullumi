@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}’s birthday wish always flies off in the smoke. Not this year!',
-  'Step 1: hold a jar over the candle. Blow. Missed!',
-  'Step 2: a fan blows the smoke into a net. Ozzie hides.',
-  'Step 3: add a funnel. The jar, the fan, the net, the funnel.',
-  'Step 4: add a toy train to carry the jar away.',
-  'Step 5: add a slide and a bell. “Is it done?” “Almost.”',
-  'The trap is as tall as the fridge. It wobbles a bit.',
-  '{name} makes a wish and blows. Whirr, choo, DING! Caught!',
-  'The fan scares Ozzie. Ozzie runs. The trap falls. Crash!',
-  'The wish glows in the jar. But a jarred wish can’t come true.',
-  '{name} opens the lid. The wish floats up and away.',
-  'Ding-dong! Everyone came! The wish came true after all.',
+  'When you blow out a birthday candle, you make a wish. {name} thinks the wish flies away in the smoke! This year, {name} will catch it.',
+  'Step 1: Get a jar. Hold it over the candle and blow. Oh no! The smoke goes around the jar. Missed!',
+  'Step 2: Get a fan and a net. The fan blows the smoke into the net. But Ozzie the dog doesn’t like the fan. He hides!',
+  'Step 3: Put a funnel under the net. Now the smoke will go down into the jar.',
+  'Step 4: Get a toy train. It will take the jar away, so the wish is safe. Choo, choo!',
+  'Step 5: Add a slide and a bell. The bell will ring when we catch the wish. “Is it done?” asks Cousin Ike. “Almost,” says {name}.',
+  'Now the trap is as tall as the fridge! It wobbles a little.',
+  'It’s {name}’s birthday! {name} makes a wish and blows out the candles. Whirr! Choo! DING! The jar is glowing. The wish is in there!',
+  'But the fan blows on Ozzie’s ears. Ozzie runs away and bumps into the trap. It all falls down. CRASH!',
+  'The jar is okay. The wish is still in there, glowing. Tap, tap! It wants to get out. A wish can’t come true in a jar!',
+  'So {name} opens the lid. The wish flies up, up and out the window.',
+  'Ding-dong! Who’s at the door? It’s all of {name}’s family and friends! That was the wish. And it came true!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

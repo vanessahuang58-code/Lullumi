@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} floats on a raft in a quiet bay.',
-  'A baby otter called Pebble swims up.',
-  'Pebble is scared she will drift away in her sleep.',
-  'Mama otter says, “We hold paws.”',
-  'The otters wrap up in soft, green kelp.',
-  'The waves rock them, gently.',
-  'One by one, the stars come out.',
-  'The sea whispers, “Hush, hush.”',
-  '{name} holds Lumi’s paw, just like the otters.',
-  'Everyone floats together, fast asleep.',
+  'The sun is going down. {name}, Lumi and Dream float on a little raft in the quiet sea.',
+  'A baby otter swims up to them. She floats on her back. “Hello! I’m Pebble,” she says.',
+  'Pebble is worried. Otters sleep on top of the water. “What if I float away from Mama when I’m asleep?” she asks.',
+  '“We hold paws when we sleep,” says Mama otter. “Then nobody can float away.”',
+  'Next, the otters wrap long, green seaweed around them. It grows up from the bottom of the sea, so it holds them in one place. It’s like a cozy blanket.',
+  'The waves rock them gently. Up and down. Up and down.',
+  'It gets dark. One by one, the stars come out.',
+  'The sea says, “Hush, hush.” Pebble holds Mama’s paw. She isn’t worried now. Her eyes start to close.',
+  '{name} holds Lumi’s paw, and Lumi holds Dream’s paw, just like the otters. Now nobody will float away.',
+  'They all float together under the moon, fast asleep. Goodnight, Pebble. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

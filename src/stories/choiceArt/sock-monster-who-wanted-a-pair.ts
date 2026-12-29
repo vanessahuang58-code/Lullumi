@@ -4,7 +4,7 @@ import choiceSockMonsterWhoWantedAPair01 from '@/assets/choices/sock-monster-who
 import choiceSockMonsterWhoWantedAPair10 from '@/assets/choices/sock-monster-who-wanted-a-pair/1-0.webp';
 import choiceSockMonsterWhoWantedAPair11 from '@/assets/choices/sock-monster-who-wanted-a-pair/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceSockMonsterWhoWantedAPair00, choiceSockMonsterWhoWantedAPair01],
   [choiceSockMonsterWhoWantedAPair10, choiceSockMonsterWhoWantedAPair11],

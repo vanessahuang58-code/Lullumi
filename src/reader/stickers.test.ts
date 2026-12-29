@@ -14,6 +14,13 @@ describe('stickerParts', () => {
         return place === 'head' && over.length === 0;
       })
       .map(({ name }) => name);
-    expect(missing).toEqual(['Fire hair', 'Electric hair', 'Energy crown']);
+    expect(missing).toEqual([
+      'Fire hair',
+      'Electric hair',
+      'Energy crown',
+      'Violet energy crown',
+      'Blue fire hair',
+      'Rainbow fire hair',
+    ]);
   });
 });

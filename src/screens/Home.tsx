@@ -8,9 +8,10 @@ import { SignUpButton } from '@/account/SignUpButton';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
-import { StickerShelf } from '@/modes/StickerShelf';
+import { GoalShelf } from '@/goals/GoalShelf';
+import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
-import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
@@ -70,7 +71,8 @@ export function Home() {
       <Band ground="violet">
         <View style={styles.stories}>
           <TimeOfDay />
-          <StickerShelf />
+          <PrizeShelf />
+          <GoalShelf />
           <HomeStarter />
         </View>
       </Band>
@@ -89,8 +91,13 @@ export function Home() {
             <SparkLink href="/try">Try your own story</SparkLink>
             <SignUpButton />
           </Inline>
-          <Inline justify="center">
+          <Inline justify="center" align="center" gap="2" wrap="wrap">
             <GrownUpsLink />
+            <Link href="/privacy" asChild>
+              <Button variant="ghost" tone="neutral" size="sm">
+                Privacy policy
+              </Button>
+            </Link>
           </Inline>
         </Stack>
       </Band>
@@ -173,7 +180,7 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
             </Link>
           }
           books={stories
-            .filter((story) => story.mood === mood)
+            .filter((story) => moodsOf(story).includes(mood))
             .slice(0, shelfPeek)
             .map((story) => ({ story }))}
         />
@@ -183,7 +190,7 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
 }
 
 /**
- * The way into the grown-ups area. A quiet dot asks for a look when the story
+ * The way into the grown-ups' settings. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
  */
 function GrownUpsLink() {
@@ -208,9 +215,9 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
         variant="ghost"
         tone="neutral"
         size="sm"
-        accessibilityLabel={alert ? 'For grown-ups: new notes to read' : undefined}
+        accessibilityLabel={alert ? 'Account settings: new notes to read' : undefined}
       >
-        {alert ? '🔒 For grown-ups ●' : '🔒 For grown-ups'}
+        {alert ? '⚙️ Account settings ●' : '⚙️ Account settings'}
       </Button>
     </Link>
   );

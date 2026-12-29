@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} walks into a golden wheat field.',
-  'The wind blows. The wheat says, “Hush.”',
-  'Mr. Button the scarecrow waves hello.',
-  'Tiny mice sleep in round nests.',
-  'The wheat moves like soft waves.',
-  'Crickets sing a sleepy song.',
-  'The farmhouse lights go out, one by one.',
-  'The stars peek out above.',
-  'The wheat whispers, “Hush, hush.”',
-  '{name} feels sleepy and safe.',
+  'The day is almost over. {name}, Lumi and Dream walk into a big field of golden wheat.',
+  'The wind blows, and the tall wheat bends. It makes a soft sound. “Hush… hush…”',
+  'Mr. Button is a kind old scarecrow. He stands in the field all day. He waves his straw hand to say hello.',
+  'Down low in the wheat, there are little round nests made of grass. Tiny mice are going to sleep in them.',
+  'The wind blows again. The wheat moves up and down, like soft waves in the sea.',
+  'The crickets sing a sleepy song. Chirr, chirr. Chirr, chirr.',
+  'Far away, the lights in the farmhouse go out, one by one. The people are going to sleep too.',
+  'The friends lie down in the soft wheat and look up. The first stars peek out.',
+  'Mr. Button hums a quiet song. And the wheat whispers, “Hush… hush…”',
+  '{name}’s eyes close. {name} feels sleepy and safe. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

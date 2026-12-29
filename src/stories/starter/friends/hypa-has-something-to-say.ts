@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Once upon a time, on a calm day— Hypa: “Excuse me!” “Hypa, I’m telling the story.”',
-  'Pip, Homer and {name} had a picnic on the beach. Hypa: “And me, in the water!”',
-  'Pip wore her best red bow tie. Hypa: “I have something to say!” “Not now, Hypa.”',
-  'A big wave splashed up. When it went back out, Pip’s bow tie was gone!',
-  'Everyone searched. Homer dived. Not there. Hypa: “Excuse me—” “We’re searching, Hypa!”',
-  'Pip looked in a crab’s shell. The crab looked back. Not there.',
-  'Hypa was so full of words, bubbles came out of his blowhole. Blub-blub-blub!',
-  'Then {name} said, “Wait. Let’s let Hypa talk.” Everyone stopped.',
-  'Hypa: “Dolphins can find things with sound! Click, click, click!”',
-  '“My clicks say the bow tie is under the big flat rock!”',
-  'And there it was! “Thank you, Hypa! Sorry we didn’t listen,” said Pip.',
-  'Back to the calm picnic— Hypa: “Excuse me. One more thing.”',
-  '“We’re listening.” Hypa: “The tide is coming in. Your picnic is floating!”',
-  'It was! Everyone splashed and saved the picnic, one soggy sandwich at a time.',
-  '“Hypa, would you like to tell the ending?” “And it was the best day ever!”',
-  '“That’s a good ending.” Hypa: “One more thing! See you tomorrow, {name}!”',
+  'One day, at the beach… “Excuse me!” says Hypa the dolphin. Hypa, I’m telling the story! “Oh, sorry,” says Hypa.',
+  '{name} was having a picnic on the beach. Pip the penguin and Homer the otter were there too. “And me! I was in the water!” says Hypa. Yes, and Hypa.',
+  'Pip had on her best red bow tie. “I have something to say!” says Hypa. Not now, Hypa!',
+  'A big wave came up on the sand. Splash! Then it went back out to sea. Oh no! Pip’s bow tie was gone! The wave took it!',
+  'They all looked for it. Homer looked under the water. It wasn’t there. “Excuse me…” says Hypa. Not now! We’re looking for the bow tie!',
+  'Pip looked inside a shell. There was a crab in there! The crab looked back at her. But there wasn’t a bow tie.',
+  'Hypa really, really wanted to talk! He was so full of words that bubbles came out of the hole on top of his head. Blub, blub, blub!',
+  '“Wait!” said {name}. “Let’s all stop. Let’s listen to Hypa.” So everyone got quiet.',
+  '“Thank you!” said Hypa. “I can find things with sound. I go click, click, click! The sound bounces off things and comes back to me. Then I know where they are!”',
+  '“My clicks found the bow tie!” said Hypa. “It’s under the big flat rock!” He knew it all this time!',
+  'And there it was, right under the rock! “Thank you, Hypa,” said Pip. “We’re sorry we didn’t listen to you.”',
+  'Then they went back to their picnic. “Excuse me,” says Hypa. “I have one more thing to say.”',
+  'Now we’re listening, Hypa! “The water is coming up the beach,” says Hypa. “It’s taking your picnic away!”',
+  'He was right! The sandwiches were floating away! They all ran in and got them back. Splash, splash! Everyone laughed.',
+  'Hypa, do you want to tell the end of the story? “Yes, please! We ate wet sandwiches, and it was the best day ever!”',
+  'That’s a very good ending, Hypa. “I have one more thing to say!” says Hypa. “See you tomorrow, {name}!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

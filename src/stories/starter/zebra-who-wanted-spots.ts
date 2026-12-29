@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Zuri the zebra.',
-  'Zuri wants spots like Leo the leopard.',
-  '{name} helps paint spots on her. Dot, dot!',
-  'Then Zuri wants a long neck. Stilts!',
-  'Then she wants a trunk. A hose! Toot!',
-  'Now nobody knows who Zuri is!',
-  'Even Zuri’s mama can’t find her!',
-  '{name} washes off the spots in the river.',
-  'Mama knows Zuri’s stripes! Hug!',
-  'Look! Leo has painted on stripes!',
+  '{name}, Lumi and Dream meet a little zebra. Her name is Zuri.',
+  'Zuri sees Leo the leopard. He has spots! “I want spots too,” says Zuri. “Stripes are boring.”',
+  'So {name} helps her paint big spots on top of her stripes. Dot, dot, dot!',
+  'Then she sees a giraffe. “I want to be tall too!” So she stands on two tall sticks. Wobble, wobble!',
+  'Then she sees an elephant. “I want a trunk too!” So she puts a garden hose on her nose. Toot!',
+  'Now Zuri doesn’t look like Zuri at all. All the animals stare at her. Nobody knows who she is!',
+  'It’s time to go home. “Where’s Zuri?” asks her mama. She can’t find her!',
+  '“Your mama knows you by your stripes!” says {name}. So they wash off the spots in the river.',
+  'Mama sees her stripes. “There you are!” she says. She gives Zuri a big hug.',
+  'Now Zuri loves her stripes. And look at Leo! He painted stripes on himself!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

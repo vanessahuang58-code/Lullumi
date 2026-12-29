@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Notice: “Come in your finest feathers! Ask {name} for lost ones.”',
-  'Letter: “Dear {name}, I’m grey. Spare feathers, please? Tchak!”',
-  'Note back: “Sorry. These feathers belong to other birds. From {name}.”',
-  'A note on the empty box: “IOU four feathers. Lord Shimmerplume.”',
-  'A form: “Name: Lord Shimmerplume. Tuft: NONE.” The tuft pokes up.',
-  'Queen Nimbula writes: “Splendid! Come early. Two hot suns tomorrow!”',
-  '“My blue feather is missing!” “My pink one too!”',
-  '“My gold one! SQUAWK!” “My white one, please.”',
-  'The answer: “I’ll give them back after I win! Tchak!”',
-  'Parade day. Two hot suns. The sticky gum goes soft…',
-  'Notes: “That’s mine!” Plink! Plink! Plink! Plink! Home they go.',
-  'A note: “It’s just me, Jarvis. A plain grey jackdaw. Sorry.”',
-  '{name} writes: “Look! Silver eyes, like two little moons!”',
-  '“Sorry,” writes Jarvis. Sign: “Leader: everyone! Tuft at the front!”',
-  'Postcard: “Dear {name}, All given back. Love, Jarvis. Tchak!”',
+  'There’s a sign. “Who will lead the big parade? Come on Saturday in your best feathers! Love, the Queen.”',
+  '{name} gets a letter. “I’m just grey. I want pretty feathers, so I can win! Do you have some for me? Tchak! From a stranger.”',
+  '{name} writes back. “I’m sorry. I have a box of lost feathers. But they belong to other birds.”',
+  'The next day, the box is empty! There’s a note. “I took four feathers. I’ll give them back on Sunday. From Lord Shimmerplume.”',
+  'He writes to the Queen too. “My name is Lord Shimmerplume! I have blue, pink, gold and white feathers! I want to win!”',
+  'The Queen writes back. “You sound so pretty! Come on Saturday. It will be very hot. There will be two suns!”',
+  'Now {name} gets more letters. “My blue feather is gone!” says the peacock. “My pink one is gone too!” says the flamingo.',
+  '“My gold one is gone! SQUAWK!” says the parrot. “My white one too,” says the swan. So {name} writes to Lord Shimmerplume.',
+  'He writes back. “I’ll give them all back AFTER I win. I promise! Tchak!” Tchak? The grey stranger said that too! Hmm.',
+  'It’s Saturday. He stuck the feathers on with sticky gum. But it’s so hot that the gum gets soft! Uh-oh.',
+  'The feathers all fall off! Plink! Plink! “That one’s mine!” The birds all get their feathers back. Now there’s just a plain grey bird. His name is Jarvis!',
+  'Jarvis feels so sad. He writes a note. “It’s just me. I’m not a lord. I’m only a grey bird. I’m sorry.”',
+  '{name} writes to the Queen. “Look at his eyes! They’re silver, like two little moons. And they’re really his own!”',
+  'Jarvis says he’s sorry to all four birds. Then the Queen puts up a new sign. “You can ALL lead the parade! Jarvis goes in the middle.”',
+  'Now {name} gets a card. “I gave them all back. I like being grey. Thank you! Love, Jarvis. Tchak!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

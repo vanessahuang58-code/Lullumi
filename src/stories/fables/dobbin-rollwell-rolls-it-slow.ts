@@ -23,33 +23,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dobbin the beetle rolls a mud ball. “Roll it slow, let it go.”',
-  'Skipsy the hare hops up. “Hide me! The eagle is coming!”',
-  'Aldous the eagle lands. “Call me Your Altitude!” Nobody does.',
-  '“Please leave her be,” says Dobbin. “I don’t listen to bugs!”',
-  'Swoop! Aldous drops Skipsy on top of Lonely Peak. Stuck!',
-  'Dobbin climbs to the eagle’s nest. There are three eggs.',
-  'He rolls them out, slow and gentle, into soft moss. Safe!',
-  'SQUAWK! “My eggs!” “Safe,” says Dobbin. “Skipsy is still stuck.”',
-  'Aldous builds a higher nest. Dobbin climbs higher. Roll, roll!',
-  'Aldous flies his eggs up to the clouds.',
-  'Queen Cumula holds the eggs in her soft cloud lap.',
-  'But beetles can fly! Dobbin buzzes up with a mud ball.',
-  'Plop! Mud in her lap! The eggs roll down to the moss. Safe!',
-  '“Nobody is too small to listen to,” says the Queen.',
-  'Aldous carries Skipsy down. “Sorry, Skipsy. Sorry, Dobbin.”',
-  '{name} hears crack, crack, crack! Three eaglets hatch in the moss.',
-  'They call Aldous “Dad,” and he likes it. Roll it slow!',
+  'Dobbin is a tiny beetle. He rolls a ball of mud. “Roll it slow, let it go,” he says. {name} watches him.',
+  'Here comes Skipsy. She’s a hare, and she’s scared. “Please hide me!” she says. “The eagle is coming!”',
+  'Down comes Aldous the eagle. He’s very big and very grumpy. “You didn’t bow to me, Skipsy!” he says.',
+  '“Please leave Skipsy alone,” says Dobbin. But Aldous just laughs. “I don’t listen to little bugs!”',
+  'Swoop! Aldous picks up Skipsy. He puts her on top of Lonely Peak. It’s a tall, tall mountain. Now she can’t get down!',
+  'Dobbin wants Aldous to listen. So he climbs up to the eagle’s nest. There are three eggs in it!',
+  'Dobbin rolls the eggs out, very slowly. They roll into soft moss down below. They’re safe and warm.',
+  '“Where are my eggs?” shouts Aldous. “They’re safe,” says Dobbin. “But Skipsy is still stuck. Please help her.” “NO!” says Aldous.',
+  'Aldous makes a new nest, way up high. It takes Dobbin two days to climb it! Roll, roll, roll. The eggs are in the moss again!',
+  'So Aldous flies his eggs up to the Queen of the Clouds. “No bug can get up here!” he says.',
+  'The Queen holds the eggs in her soft lap. She’s very careful with them.',
+  'But beetles have wings! Dobbin flies up, up, up to the clouds. He takes his ball of mud with him.',
+  'Plop! The mud lands on the Queen. “Oh!” she says, and she stands up. The eggs roll off and float down on a cloud. They’re safe in the moss!',
+  '“Why did you do that?” asks the Queen. Dobbin tells her about Skipsy. “Aldous, you have to listen to everyone,” she says. “Even if they’re small.”',
+  'Aldous feels bad. He flies to the mountain and brings Skipsy down. “I’m sorry, Skipsy,” he says. “I’m sorry, Dobbin.”',
+  'Crack, crack, crack! {name} hears it first. The eggs open! Three baby eagles are in the moss.',
+  'Now the baby eagles roll mud balls too! They call Dobbin “Uncle,” and they call Aldous “Dad.” Roll it slow!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'This is Dobbin Rollwell, a tiny beetle in Bluebell Hollow. He rolls a mud ball called Clodbert. “Roll it slow, let it go,” he sings.',
+  'This is Dobbin Rollwell, a tiny beetle in Bluebell Hollow. He rolls a mud ball called Clodbert. “Roll it slow, let it go,” he says.',
   'Skipsy Bounceaway the hare bounds up, counting her hops and losing count. “Hide me! Aldous is coming!”',
   'Down lands Aldous Cragmantle, the grumpiest eagle around. “Call me Your Altitude!” he says. Nobody ever does. It makes him grumpier.',
   '“Please leave Skipsy be, Mr. Eagle,” says Dobbin, calm as a pond. “It’s YOUR ALTITUDE! And I don’t listen to bugs!”',
   'Swoop! Aldous scoops up Skipsy and plonks her on top of Lonely Peak. “Stay up there and learn some manners!”',
-  '“Roll it slow, let it go,” sings Dobbin. But this time he does not let it go. He climbs to the eagle’s nest. Three speckled eggs!',
+  '“Roll it slow, let it go,” says Dobbin. But this time he does not let it go. He climbs to the eagle’s nest. Three speckled eggs!',
   'Dobbin rolls them out, one, two, three, slow and gentle, down a mossy slope, into a soft bed of moss. Safe and snug.',
   'SQUAWK! “My eggs!” “They’re safe and snug,” says Dobbin. “But Skipsy is still stuck.” “I don’t take orders from bugs!”',
   'Aldous builds a higher nest. It takes Dobbin two whole days to climb it. Roll, roll, roll. The eggs are snug in the moss again.',
@@ -65,12 +65,12 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'This is Dobbin Rollwell, a tiny green beetle in Bluebell Hollow. He rolls a mud ball called Clodbert. He names every mud ball. He is never in a hurry. “Roll it slow, let it go,” he sings.',
+  'This is Dobbin Rollwell, a tiny green beetle in Bluebell Hollow. He rolls a mud ball called Clodbert. He names every mud ball. He is never in a hurry. “Roll it slow, let it go,” he says.',
   'Skipsy Bounceaway the hare comes bounding up, counting her hops out loud and losing count. “Forty-two, forty-eight… hide me, Dobbin! Aldous is coming!”',
   'Down lands Aldous Cragmantle, the grumpiest eagle in the sky, chest puffed out. “Call me Your Altitude!” he says. Nobody ever does. That is why he is so grumpy.',
   '“Please leave Skipsy be, Mr. Eagle,” says Dobbin, calm as a pond. Aldous glares. “It’s YOUR ALTITUDE! And I don’t listen to bugs. Bugs are far too small.”',
   'Swoop! Aldous scoops Skipsy up and plonks her on top of Lonely Peak, the tallest, pointiest rock in the hollow. “Stay up there,” he says, “and learn some manners!”',
-  '“Roll it slow, let it go,” sings Dobbin. But this time, he does not let it go. He climbs, slow and steady, up to the eagle’s nest. Inside are three speckled eggs.',
+  '“Roll it slow, let it go,” says Dobbin. But this time, he does not let it go. He climbs, slow and steady, up to the eagle’s nest. Inside are three speckled eggs.',
   'Dobbin rolls them out, one, two, three, slow and gentle, the way he rolls Clodbert, down a mossy slope and into a soft bed of moss. Safe and snug.',
   'SQUAWK! “My eggs!” cries Aldous. “They’re safe and snug in the moss,” says Dobbin. “But Skipsy is still stuck.” “I don’t take orders from bugs!” Aldous snaps.',
   'Aldous builds a higher nest. It takes Dobbin two whole days to climb it, humming all the way. Roll, roll, roll. The eggs are snug in the moss again. “Skipsy is still stuck.”',
@@ -86,12 +86,12 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'This is Dobbin Rollwell, a tiny green beetle who lives in Bluebell Hollow. He rolls a mud ball called Clodbert. He names every single mud ball. He is never, ever in a hurry. “Roll it slow, let it go,” he sings.',
+  'This is Dobbin Rollwell, a tiny green beetle who lives in Bluebell Hollow. He rolls a mud ball called Clodbert. He names every single mud ball. He is never, ever in a hurry. “Roll it slow, let it go,” he says.',
   'Skipsy Bounceaway the hare comes bounding up the hollow, counting her hops out loud and losing count, as usual. “Forty-two, forty-eight, ninety… hide me, Dobbin! Aldous is coming!”',
   'Down lands Aldous Cragmantle, the grumpiest eagle in the whole sky, with his chest puffed out. “Call me Your Altitude!” he says. Nobody ever does. That is exactly why he is so grumpy.',
   '“Please leave Skipsy be, Mr. Eagle,” says Dobbin, calm as a pond on a still day. Aldous glares down his hooked beak. “It’s YOUR ALTITUDE! And I don’t listen to bugs. Bugs are far too small.”',
   'Swoop! Aldous scoops Skipsy up and plonks her on top of Lonely Peak, the tallest, pointiest rock in the whole hollow. “Stay up there,” he calls, “and learn some manners for once!”',
-  '“Roll it slow, let it go,” sings Dobbin. But this time, he does not let it go. Not this time. He climbs, slow and steady, all the way up to the eagle’s nest. Inside are three speckled eggs.',
+  '“Roll it slow, let it go,” says Dobbin. But this time, he does not let it go. Not this time. He climbs, slow and steady, all the way up to the eagle’s nest. Inside are three speckled eggs.',
   'Dobbin rolls them out, one, two, three, slow and gentle, exactly the way he rolls Clodbert, down a long mossy slope and into a soft, deep bed of moss. Safe and snug. Not even a wobble.',
   'SQUAWK! “My eggs!” cries Aldous. “They’re safe and snug in the moss,” says Dobbin calmly. “But Skipsy is still stuck up on Lonely Peak.” “I don’t take orders from bugs!” Aldous snaps.',
   'Aldous builds a higher nest. It takes Dobbin two whole days to climb it, humming all the way. Roll, roll, roll. The eggs are snug in the moss again. “Skipsy,” says Dobbin, “is still stuck.”',
@@ -107,12 +107,12 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'This is Dobbin Rollwell, a tiny green beetle who lives in Bluebell Hollow, under a sky where a ringed planet floats by in the daytime. He rolls a mud ball called Clodbert. He names every single one. He is never, ever in a hurry. “Roll it slow, let it go,” he sings.',
+  'This is Dobbin Rollwell, a tiny green beetle who lives in Bluebell Hollow, under a sky where a ringed planet floats by in the daytime. He rolls a mud ball called Clodbert. He names every single one. He is never, ever in a hurry. “Roll it slow, let it go,” he says.',
   'Skipsy Bounceaway the hare comes bounding up the hollow, counting her hops out loud and losing count, as she always does. “Forty-two, forty-eight, ninety-something… hide me, Dobbin! Aldous is coming!”',
   'Down lands Aldous Cragmantle, the grumpiest eagle in the whole sky, with his chest puffed out like a cushion. “Call me Your Altitude!” he says. Nobody ever does. That is exactly why he is so very grumpy.',
   '“Please leave Skipsy be, Mr. Eagle,” says Dobbin, calm as a pond on a still day. Aldous glares down his hooked yellow beak. “It’s YOUR ALTITUDE! And I don’t listen to bugs. Bugs are far, far too small to matter.”',
   'Swoop! Aldous scoops Skipsy up and plonks her on top of Lonely Peak, the tallest, pointiest rock in the whole hollow, where only clouds and eagles go. “Stay up there,” he calls, “and learn some manners for once!”',
-  '“Roll it slow, let it go,” sings Dobbin. But this time, he does not let it go. Not this time. He climbs, slow and steady, one tiny foot after another, all the way up to the eagle’s nest. Inside are three speckled eggs.',
+  '“Roll it slow, let it go,” says Dobbin. But this time, he does not let it go. Not this time. He climbs, slow and steady, one tiny foot after another, all the way up to the eagle’s nest. Inside are three speckled eggs.',
   'Dobbin rolls them out, one, two, three, slow and gentle, exactly the way he rolls Clodbert, down a long mossy slope and into a soft, deep bed of moss he has fluffed up specially. Safe and snug. Not even a wobble.',
   'SQUAWK! “My eggs!” cries Aldous, flapping in circles. “They’re safe and snug in the moss,” says Dobbin calmly. “But Skipsy is still stuck up on Lonely Peak.” “I do NOT take orders from bugs!” Aldous snaps.',
   'Aldous builds a higher nest, right at the top of a crag. It takes Dobbin two whole days to climb it, humming all the way. Roll, roll, roll. The eggs are snug in the moss again. “Skipsy,” says Dobbin, “is still stuck.”',
@@ -193,8 +193,8 @@ export default {
         },
         {
           icon: '🎵',
-          label: 'Sing his song',
-          line: '“Roll it slow, let it go!” sings {name}.',
+          label: 'Say his rhyme',
+          line: '“Roll it slow, let it go!” says {name}.',
         },
       ],
     },

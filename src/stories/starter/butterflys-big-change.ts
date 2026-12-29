@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} finds a tiny egg on a leaf.',
-  'Out comes a caterpillar called Munch!',
-  'Munch eats leaves all day long.',
-  'His skin gets too tight. He wriggles out!',
-  'Munch grows bigger and bigger.',
-  'Munch makes a chrysalis and hangs still.',
-  'Inside, Munch is changing. Wait!',
-  'Crack! Out comes a butterfly!',
-  'He waits for his wings to dry. Flap!',
-  'Munch tastes Dream’s nose with his feet!',
+  '{name} finds a tiny egg on a leaf. It is as small as a dot. What could be inside?',
+  'A tiny caterpillar comes out of the egg! “I’m Munch,” he says. “What will I be when I grow up?”',
+  'Munch eats leaves all day and all night. Munch, munch, munch! Eating helps him grow.',
+  'Munch grows so fast that his skin gets too tight. So he wriggles out of it! There is new skin under the old skin.',
+  'Munch eats more and more, and he grows bigger and bigger. Now he is a sleepy caterpillar.',
+  'Munch hangs upside down. He makes a hard green shell around himself. It is called a chrysalis. Then he hangs very still.',
+  'It looks like nothing is happening. But inside the shell, Munch is changing! They wait and wait.',
+  'Crack! The shell opens. Out comes Munch. He isn’t a caterpillar now. He is a butterfly!',
+  'His new wings are wet. He sits in the sun until they are dry. Then flap, flap! He can fly!',
+  'Munch lands on Dream’s nose. Butterflies taste with their feet! “Hmm,” he says. “You are not a flower.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

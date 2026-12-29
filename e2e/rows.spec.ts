@@ -7,7 +7,12 @@ test('front page books stay in one row of whole books at every width', async ({ 
   test.skip(info.project.name !== 'tablet', 'sets its own window sizes');
   await page.goto('./');
   await page.getByRole('button', { name: 'Skip the opening' }).click();
-  await page.getByRole('radio', { name: /Time for bed/ }).click();
+  const bed = page.getByRole('radio', { name: /Time for bed/ });
+  // A tap on the prebuilt page is lost until its script runs, so tap until it takes.
+  await expect(async () => {
+    await bed.click();
+    await expect(bed).toBeChecked({ timeout: 500 });
+  }).toPass();
   const row = page.getByLabel(/^Time for bed, \d+ stories$/);
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });

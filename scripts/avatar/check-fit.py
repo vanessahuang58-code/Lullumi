@@ -81,8 +81,8 @@ def dress(kid, outfit, bottom, shoes):
     tucked = not bare and boots and bottom and bottom.get('slim')
 
     def put_shoes():
-        sheet = frames(kid, 'shoes-' + slug(shoes['name']), 6 if boots else 3)
-        at = 3 if boots and not bare and not tucked else 0
+        sheet = frames(kid, 'shoes-' + slug(shoes['name']), 6 if boots or shoes.get('socks') else 3)
+        at = 3 if len(sheet) == 6 and not bare and not tucked else 0
         c.put(sheet[at], shoes['box'], SKIN)
         c.put(sheet[at + 1], shoes['box'], rgb(shoes['color']))
         c.put(sheet[at + 2], shoes['box'])
@@ -164,7 +164,7 @@ def faults(args):
                 break
 
     # The neck stands up out of the collar, solid all the way to the chin. A turtleneck covers its foot.
-    neck = np.abs(c.rgb[row(rows['chin'] - 14) : row(rows['chin'] + 4)] - SKIN).sum(2) < 90
+    neck = np.abs(c.rgb[row(rows['chin'] - 14) : row(rows['chin'] + 6)] - SKIN).sum(2) < 90
     if neck.sum(1).max() < 14 * SCALE:
         found.append(('no neck under the chin', (0, rows['chin'], 0, 0), int(neck.sum(1).max())))
 

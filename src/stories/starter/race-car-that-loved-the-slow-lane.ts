@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Zinnia is the fastest race car around. But she loves the slow lane.',
-  'She sniffs flowers and beeps hello to everyone. {name} is her pit crew.',
-  'Race day! “I never stop!” brags Blitz. Ready, set, VROOM!',
-  'Zinnia zooms out in front. Zoom, zoom, zoom!',
-  'Past the cows. “Beep!” says Zinnia. “Moo!” say the cows.',
-  'Then she sees Mrs. Puddleford the turtle, right in the road!',
-  'Zinnia stops. {name} hops out and holds up a hand. “STOP!”',
-  'Step by step, Mrs. Puddleford crosses. All the cars zoom past.',
-  'Zinnia’s engine coughs. The cows lean in and push. Moo-heave! Vroom!',
-  'Zinnia comes in last. Blitz wins the gold cup.',
-  'Then everyone votes for Best Racer. They pick Zinnia!',
-  'Next day, Blitz drives slow too. “Moo,” says a cow. “Beep,” says Blitz.',
+  'Zinnia is a little red race car. She’s the fastest car around! But she loves to go slow.',
+  'When she goes slow, she can smell the flowers. She can say beep to everyone! {name} helps take care of her.',
+  'It’s race day! Blitz is a big silver car. “I never stop!” he says. Ready, set, VROOM!',
+  'Off they go! Zinnia is in front of all the other cars. Zoom, zoom, zoom!',
+  'She goes past the cows. She says hello, even in a race! “Beep!” says Zinnia. “Moo!” say the cows.',
+  'Then she sees Mrs. Puddleford. She’s a turtle, and she’s right in the middle of the road!',
+  'Screech! Zinnia stops. {name} jumps out and holds up a hand. “STOP!” Now all the cars stop too.',
+  'Mrs. Puddleford walks across. Step… by… step. Then all the other cars zoom off! They go right past Zinnia.',
+  'Now Zinnia can’t start. Cough, cough! But the cows come to help their friend. They push and push. Moo-heave! Vroom! Off she goes!',
+  'Zinnia comes in last. Blitz wins the race, and he gets the big gold cup.',
+  'But there’s one more prize. Everyone picks the best racer. They pick Zinnia! She stopped to help a turtle.',
+  'The next day, Blitz drives slow too. “Moo,” says a cow. “Beep,” says Blitz. He likes it!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

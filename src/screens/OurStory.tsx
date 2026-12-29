@@ -1,18 +1,16 @@
 import { Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-import { mission } from '@/info/content';
-import { GlowHeading } from '@/ui/GlowHeading';
+import { beliefs } from '@/info/content';
+import { FounderStory } from '@/info/FounderStory';
 import { InfoPage } from '@/ui/InfoPage';
 
 /** Why Lullumi exists and what it stands for. */
 export function OurStory() {
   return (
     <InfoPage title="Our story">
-      <GlowHeading level="2" size="md">
-        {mission.promise}
-      </GlowHeading>
-      {mission.beliefs.map(({ icon, title, text }) => (
+      <FounderStory />
+      {beliefs.map(({ icon, title, text }) => (
         <Inline key={title} gap="3" align="start" wrap="nowrap">
           <Text role="body" style={styles.icon} accessible={false}>
             {icon}

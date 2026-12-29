@@ -8,12 +8,16 @@ import type { SchoolGrade } from '@/words/grades';
 
 import { mixStory, skeletonOfCombo, skeletonsFor } from './mixer';
 import { recipes } from './recipes';
+import { scenes } from './scenes';
 import { quirks, shapeSuits, twists, twistSuits } from './skeletons';
 import { storyText } from './storyText';
 import {
+  bookLengthInfo,
+  bookLengths,
   emptyNotebook,
   storyKinds,
   writeInNotebook,
+  type BookLength,
   type MadeStory,
   type Notebook,
   type StoryKind,
@@ -49,22 +53,138 @@ describe('the Story mixer', () => {
     for (const idea of ideas) {
       for (const grade of grades) {
         for (const mood of ['daytime', 'bedtime'] as const) {
-          made.push(make({ kind, idea, grade, mood, seed: seed++ }));
+          const length = bookLengths[seed % bookLengths.length]!;
+          made.push(make({ kind, idea, grade, mood, length, seed: seed++ }));
         }
       }
     }
   }
 
-  it('makes a ten-page book in every version, with two questions', () => {
-    for (const { story } of made) {
-      for (const age of ageGroups) {
-        for (const level of readingLevels) {
-          expect(story.text[age][level]).toHaveLength(10);
-        }
+  it('keeps every detail of a whale who loves blueberry pancakes and a tiny red bus', () => {
+    const idea = 'A sleepy whale who loves blueberry pancakes and a tiny red bus';
+    for (const kind of storyKinds) {
+      for (let seed = 1; seed < 25; seed++) {
+        const text = make({ kind, idea, seed }).story.text['4-5'].simple.join(' ');
+        expect(text).toContain('tiny red bus');
+        expect(text).toContain('blueberry pancakes');
+        expect(text).toMatch(/a sleepy whale named/i);
+        expect(text).not.toMatch(/who loved blueberry pancakes, who/);
       }
+    }
+  });
+
+  it('keeps a thing’s color where the plot makes it grow, and leaves its size to the plot', () => {
+    const spark = { premise: 'giant-thing', kind: 'silly' as const, text: '' };
+    const { story } = make({ idea: 'a tiny red kite', spark, seed: 4 });
+    const text = story.text['4-5'].simple.join(' ');
+    expect(text).toContain('a red kite on the path');
+  });
+
+  it('makes a ten-page book with two questions when no length is picked', () => {
+    for (const kind of storyKinds) {
+      const { story } = make({ kind, seed: 3 });
       expect(story.scenes).toHaveLength(10);
       expect(story.choices?.map((c) => c.afterPage)).toEqual([2, 6]);
     }
+  });
+
+  it('slips a true thing into a story that has a fit for it, once, then rests it', () => {
+    const facts = (story: MadeStory) => story.entry.keys.filter((key) => key.startsWith('fact:'));
+    const octopus = { kind: 'silly', idea: 'an octopus named Inky' } as const;
+    let notebook = emptyNotebook;
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const story = make({ ...octopus, notebook, seed: i });
+      expect(facts(story)).toHaveLength(1);
+      seen.push(...facts(story));
+      notebook = writeInNotebook(notebook, story.entry);
+    }
+    expect(new Set(seen).size).toBe(4);
+    expect(facts(make({ ...octopus, idea: 'a robot named Bolt at the farm', seed: 1 }))).toEqual(
+      [],
+    );
+  });
+
+  it('makes every version as long as asked', () => {
+    for (const length of bookLengths) {
+      for (const kind of storyKinds) {
+        const { story } = make({ kind, length, seed: 11 });
+        const { pages } = bookLengthInfo[length];
+        expect(story.scenes).toHaveLength(pages);
+        for (const age of ageGroups) {
+          for (const level of readingLevels) {
+            expect(story.text[age][level]).toHaveLength(pages);
+          }
+        }
+      }
+    }
+    const asks = (kind: StoryKind, length: BookLength) =>
+      make({ kind, length, seed: 5 }).story.choices?.map((c) => c.afterPage);
+    expect(asks('silly', 'short')).toEqual([2, 4]);
+    expect(asks('silly', 'long')).toEqual([2, 8, 12]);
+    expect(asks('mystery', 'long')).toEqual([2, 7, 12]);
+  });
+
+  it('tells more in a long book, saying no page twice', () => {
+    for (let s = 0; s < 60; s++) {
+      const { story, entry } = make({ kind: storyKinds[s % 5]!, length: 'long', seed: 400 + s });
+      expect(entry.keys.filter((k) => k.startsWith('scene:'))).toHaveLength(3);
+      const pages = story.text['4-5'].simple;
+      expect(new Set(pages).size).toBe(pages.length);
+    }
+  });
+
+  it('keeps a long book’s small adventures where the story is', () => {
+    const ids = (kind: StoryKind, idea = '') =>
+      Array.from({ length: 30 }, (_, s) =>
+        make({ kind, idea, length: 'long', seed: 900 + s }),
+      ).flatMap(({ entry }) =>
+        entry.keys.filter((k) => k.startsWith('scene:')).map((k) => k.slice('scene:'.length)),
+      );
+    const where = (id: string) => scenes.find((scene) => scene.id === id)!.where;
+    expect(ids('galaxy').map(where)).not.toContain('outdoors');
+    expect(ids('galaxy').map(where)).not.toContain('cozy');
+    expect(ids('bedtime').map(where)).not.toContain('outdoors');
+    for (const kind of ['silly', 'teamwork', 'mystery'] as const) {
+      expect(ids(kind).map(where)).not.toContain('cozy');
+      // A place in space has space adventures, whatever the kind.
+      const inSpace = ids(kind, 'a cat on the rings of saturn').map(where);
+      expect(inSpace).toContain('space');
+      expect(inSpace).not.toContain('outdoors');
+    }
+  });
+
+  it('names only plots there are in what a small adventure would contradict', () => {
+    const plots = storyKinds.flatMap((kind) => recipes[kind].premises.map((p) => p.id));
+    for (const { notWith = [] } of scenes)
+      expect(plots).toEqual(expect.arrayContaining([...notWith]));
+  });
+
+  it('has three small adventures left for every plot, at night too', () => {
+    for (const kind of storyKinds) {
+      for (const premise of recipes[kind].premises) {
+        const spark = { premise: premise.id, kind, text: '' };
+        const { entry } = make({ kind, spark, mood: 'bedtime', length: 'long', seed: 31 });
+        const told = entry.keys.filter((k) => k.startsWith('scene:'));
+        expect(new Set(told).size).toBe(3);
+      }
+    }
+  });
+
+  it('uses no blocked word in any small adventure', () => {
+    for (const { lines } of scenes) {
+      for (const { tiny, core } of lines) expect(findBlocked(`${tiny} ${core}`)).toEqual([]);
+    }
+  });
+
+  it('gives what the family added its own part of a long book', () => {
+    const { story } = make({
+      idea: 'a dragon with a tuba',
+      kind: 'galaxy',
+      length: 'long',
+      seed: 21,
+    });
+    expect(story.text['4-5'].simple.join(' ')).toMatch(/took out a tuba and played/);
   });
 
   it('fills every slot, and leaves only the child’s name for the reader', () => {
@@ -91,7 +211,9 @@ describe('the Story mixer', () => {
       }
       const pages = story.story.text['6-7'].harder.join(' ');
       const intros = pages.match(/ named [A-Z]\w+/g) ?? [];
-      expect([story.entry.combo, intros.length]).toEqual([story.entry.combo, 1]);
+      // A mystery finds someone besides the friend the family's idea named.
+      const friends = story.kind === 'mystery' && pages.includes('had come along') ? 2 : 1;
+      expect([story.entry.combo, intros.length]).toEqual([story.entry.combo, friends]);
     }
   });
 
@@ -311,17 +433,38 @@ describe('the Story mixer', () => {
     expect(settled).toBeGreaterThan(0);
   });
 
-  it('keeps a mystery’s new friend hidden until the discovery on page 7', () => {
+  it('hides who a mystery is about until the discovery on page 7', () => {
     for (let s = 0; s < 40; s++) {
-      const story = make({ idea: 'a dragon named Sparkle', kind: 'mystery', seed: 1600 + s });
+      const idea = 'a snail named Sue and a dragon named Sparkle';
+      const { story } = make({ idea, kind: 'mystery', seed: 1600 + s });
       for (const age of ageGroups) {
         for (const level of readingLevels) {
-          const pages = story.story.text[age][level];
-          expect([s, pages.slice(0, 6).join(' ')]).not.toEqual([
-            s,
-            expect.stringContaining('Sparkle'),
-          ]);
+          const pages = story.text[age][level];
+          // The friend the idea is about helps look from page 1; the other one is found.
+          expect(pages[0]).toContain('Sue');
+          expect(pages.slice(0, 6).join(' ')).not.toContain('Sparkle');
           expect(pages.slice(6).join(' ')).toContain('Sparkle');
+        }
+      }
+    }
+  });
+
+  it('tells of both friends a family asks for, from the start, in every kind and length', () => {
+    const idea = 'A shy bear and a snail who build a boat to reach the moon';
+    for (const kind of storyKinds) {
+      for (const length of bookLengths) {
+        for (let seed = 1; seed < 15; seed++) {
+          const made = make({ idea, kind, length, seed });
+          const pages = made.story.text['4-5'].simple;
+          expect(pages.slice(0, 4).join(' ')).toMatch(/a shy bear named/i);
+          const [, snail] = pages.join(' ').match(/a snail named (\w+)/i) ?? [];
+          expect(snail).toBeDefined();
+          // Met again near the end, not only named once.
+          expect(pages.slice(-4).join(' ')).toContain(snail);
+          const shy = pages.join(' ').match(/a shy bear named (\w+)/i)?.[1];
+          expect(pages.join(' ')).toContain(`my favorite shy friend,” {name} told ${shy}`);
+          expect(pages.join(' ')).toMatch(/\bboat\b/);
+          expect(made.heard).toEqual(expect.arrayContaining(['bear', 'snail', 'boat', 'moon']));
         }
       }
     }

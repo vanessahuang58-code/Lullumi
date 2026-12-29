@@ -22,27 +22,27 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sits by Plopwater Pond. The frogs sing, “Hop, hop, splash!”',
-  'Sir Gulpwell says, “We want a king! Clap, clap! Stomp, stomp!”',
-  'Nimbella the cloud sighs. Down falls a big log. SPLOOSH!',
-  'The log does nothing. Frogs nap on it. Gulpwell says, “Boring!”',
-  'Clap, clap! Stomp, stomp! “We want a BETTER king!” Pitter, patter!',
-  'The big hill rumbles! FREEZE, everybody! A huge king is coming!',
-  'The frogs hang flags and blow trumpets. Rumble! Rumble! Bonk!',
-  'But wait. The rumble goes in and out. {name} says, “That’s snoring!”',
-  'Out comes a tiny mouse in a nightcap. “Who woke me?”',
-  '“Too small!” says Gulpwell. “We want a BIG king!” Clap! Stomp!',
-  'Down flaps a stork with a whistle. TWEET! “Stand on one leg!”',
-  'No singing. No splashing. Just wobbling. The frogs are sad.',
-  '{name} asks, “What did you love before?” “Singing! Splashing! Our log!”',
-  '“We had a good thing!” The stork becomes a crossing guard. TWEET!',
-  'Clap, clap! Stomp, stomp! “We had a good thing!” Dance!',
-  'Gulpwell puts his crown on the log. One, two, three… SPLASH!',
+  '{name} sits by a pond. The frogs are so happy. They croak, “Hop, hop, splash!” Can you hop too?',
+  'Sir Gulpwell is a frog with a paper crown. “We need a king to tell us what to do!” Clap, clap! Stomp, stomp! “We want a KING!”',
+  'Nimbella is a cloud who takes care of the pond. “Are you sure?” she asks. “YES!” So she drops a big log in the water. SPLOOSH!',
+  'The log is the king! It doesn’t do anything. It just floats. The frogs can sleep on it. “This king is boring!” says Gulpwell.',
+  'Clap, clap! Stomp, stomp! “We want a BETTER king!” Nimbella sighs, and it rains a little. Make rain with your fingers! Pitter, patter!',
+  'RUMBLE! The big hill shakes. FREEZE, everybody! “There’s a king in there!” whispers Gulpwell. “He must be HUGE!”',
+  'The frogs get ready for him. They hang up flags, and they make him a big chair. Rumble! Rumble! It goes on for three days!',
+  'But wait. The rumble goes in, and out. In, and out. {name} looks in a little cave. “That’s not a king. Someone is snoring!”',
+  'Out comes a tiny mouse. “Who woke me up?” she asks. It was just a mouse! She has a very loud snore.',
+  '“She’s too small!” says Gulpwell. “We want a BIG king, who tells us what to do!” Clap! Stomp! So Nimbella sends them a stork.',
+  'A stork is a big bird with long legs. He has a whistle. TWEET! “Stand on one leg!” he yells. Can you do it too? Wobble!',
+  'He won’t let them sing. He won’t let them splash. They just stand there on one leg. The frogs are so sad now.',
+  '“What did you love before you had a king?” asks {name}. “We loved singing!” they say. “And splashing! And our old log!”',
+  '“So we don’t need a king!” says Gulpwell. But the stork loves to use his whistle. So now he helps ducks cross the road! TWEET!',
+  'Clap, clap! Stomp, stomp! “We were happy before!” The frogs all dance on the old log. The mouse dances too.',
+  'Gulpwell puts his crown on the log. It’s a good king, because it lets them play! One, two, three… SPLASH!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond sing, “Hop, hop, splash!” {name} hops along on the bank. Hop with them!',
+  'Under three moons, the frogs of Plopwater Pond croak, “Hop, hop, splash!” {name} hops along on the bank. Hop with them!',
   'Sir Gulpwell wears a paper crown that slips over his eyes. “Every pond needs a king!” Clap, clap! Stomp, stomp! “We want a KING!”',
   'Nimbella the Weather Keeper, a big cloud in yellow boots, sighs a little drizzle. “Are you sure?” “YES!” Down falls a log. SPLOOSH!',
   'The log has moss and a mushroom like a tiny hat. It does nothing at all. The frogs sunbathe on it. “Boring!” says Gulpwell.',
@@ -62,7 +62,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond are singing, “Hop, hop, splash!” {name} hops along on the muddy bank. Everybody hop! Hop, hop, splash! What a happy pond.',
+  'Under three moons, the frogs of Plopwater Pond are croaking, “Hop, hop, splash!” {name} hops along on the muddy bank. Everybody hop! Hop, hop, splash! What a happy pond.',
   'But Sir Gulpwell Puddlesby, who wears a paper crown that keeps slipping over his eyes, is grumbling. “Every pond needs a king!” Clap, clap! Stomp, stomp! “We want a KING!” Clap and stomp with them!',
   'Up above floats Nimbella the Weather Keeper, a big kind cloud in yellow rain boots, knitting a rainbow. She sighs a little drizzle. “Are you sure?” “YES!” So down falls a king: a log. SPLOOSH!',
   'The log has soft green moss and a mushroom like a tiny hat. It does nothing at all. The frogs sunbathe on it, nap on it and dive off it. “Boring!” says Gulpwell.',
@@ -82,7 +82,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond are singing, “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green plates. Everybody hop! Hop, hop, splash! What a happy pond.',
+  'Under three moons, the frogs of Plopwater Pond are croaking, “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green plates. Everybody hop! Hop, hop, splash! What a happy pond.',
   'But Sir Gulpwell Puddlesby, who made his own paper crown and it keeps slipping over his eyes, is grumbling. “Every proper pond has a king!” Clap, clap! Stomp, stomp! “We want a KING!” Clap and stomp along!',
   'High above floats Nimbella the Weather Keeper, a big kind cloud in yellow rain boots, knitting a rainbow. She sighs a little drizzle. “Are you quite sure?” “YES!” So down falls a king: a great big log. SPLOOSH!',
   'The log has soft green moss and a mushroom on top like a tiny hat. It does nothing at all. The frogs sunbathe on it, nap on it and dive off it. “A king who does nothing? Boring!” says Gulpwell.',
@@ -102,7 +102,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Under three moons, the frogs of Plopwater Pond are singing their favourite song: “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green dinner plates. Everybody hop! Hop, hop, splash! What a happy, noisy pond.',
+  'Under three moons, the frogs of Plopwater Pond are chanting their favourite song: “Hop, hop, splash!” {name} hops along on the muddy bank, and the lily pads bob like green dinner plates. Everybody hop! Hop, hop, splash! What a happy, noisy pond.',
   'But Sir Gulpwell Puddlesby, who made his own paper crown and it keeps slipping over his eyes, is grumbling. “Every proper pond has a king, and we don’t. It’s not fair!” Clap, clap! Stomp, stomp! “We want a KING!” Clap and stomp along!',
   'High above floats Nimbella the Weather Keeper, a big kind cloud in yellow rain boots, knitting a rainbow. She sighs a little drizzle. “Are you quite sure, my dears?” “YES!” So down falls a king: a great big, heavy log. SPLOOSH! Waves everywhere!',
   'The frogs hide under lily pads. But the log has soft green moss and a mushroom on top like a tiny hat, and it does nothing at all. Soon the frogs sunbathe on it, nap on it and dive off it. “A king who does nothing? Boring!” says Gulpwell.',
@@ -132,7 +132,7 @@ export default {
     origin: 'Aesop’s Fables (two fables woven together)',
   },
   blurb:
-    'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Sing, stomp and freeze along with {name} until the frogs remember what they had all along.',
+    'Clap, clap! Stomp, stomp! The frogs want a KING! They get a log (boring), a rumbling mountain (exciting!) that turns out to be one snoring mouse, and then a stork with a whistle who makes everyone stand on one leg. Croak, stomp and freeze along with {name} until the frogs remember what they had all along.',
   lesson:
     'Notice the good things you already have before you wish them away for something “better”.',
   artStyle:

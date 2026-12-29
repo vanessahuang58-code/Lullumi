@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On a beach in Hawaii, Kalo the pineapple naps on a towel.',
-  'Auntie Makana teaches surfing. {name} and Lumi join in!',
-  'Kalo pops up on the sand… and tips over. “Hang loose, try again.”',
-  'A wave splashes Kalo right off the board. “Hang loose, try again.”',
-  'Kalo stands up too fast. Wipeout! “Hang loose, try again.”',
-  'A sea turtle swims by. Kalo waves from far away. No touching.',
-  'The wind spins Kalo’s leafy top like a sail! “Hang loose, try again.”',
-  '{name} notices Auntie Makana always looks at the beach, not her feet.',
-  'A wave comes. Kalo pops up slowly and looks at the beach.',
-  'Kalo rides the wave all the way to the sand! Hooray!',
-  'Auntie Makana gives Kalo a flower necklace. Shave ice for everyone!',
-  'Lumi wipes out. Kalo smiles. “Hang loose, try again.” Aloha!',
+  '{name} and Lumi are on a beach in Hawaii. They meet Kalo. Kalo is a pineapple! Kalo loves to nap on a towel.',
+  'Auntie Makana teaches people to surf. When you surf, you stand on a board and ride on a wave! {name}, Lumi and Kalo want to learn.',
+  'First, they try it on the sand. Kalo stands up on the board… and falls over. Plop! Kalo isn’t mad. “Hang loose, try again.” That means take it easy!',
+  'Now they go in the water. Splash! A wave knocks Kalo off the board. Kalo isn’t mad. “Hang loose, try again.”',
+  'Kalo tries to stand up. But that was too fast! Splash! Kalo falls in. “Hang loose, try again.”',
+  'A big sea turtle swims by! We don’t touch sea turtles. We give them lots of room. So Kalo waves from far away.',
+  'Now the wind blows. It pushes the big leaves on Kalo’s head, and Kalo spins around and around! “Hang loose, try again.”',
+  '{name} watches Auntie Makana surf. She never looks down at her feet. She looks at the beach. She looks where she wants to go! But Kalo always looks down.',
+  'Here comes a little wave! Kalo stands up slowly. This time, Kalo looks far ahead and not down.',
+  'It works! Kalo rides the wave all the way to the sand! {name} rides one too. Hooray!',
+  'Auntie Makana gives Kalo a necklace made of flowers. It’s called a lei. Then everyone eats cold, sweet shaved ice.',
+  'Splash! Now Lumi falls off the board. And what does Kalo say? “Hang loose, try again.” Aloha! That means hello, goodbye and love.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -52,9 +52,9 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   'On Waikīkī Beach in Hawaii, with a big green mountain behind, a pineapple named Kalo naps on a striped towel. A little crab moves into Kalo’s leafy crown, unpacks and settles in. Kalo doesn’t notice.',
   'Auntie Makana, the surf teacher, wears a lei of yellow flowers. “Hawaiians were surfing these waves long, long ago, even kings and queens,” she says. {name} and Lumi grab boards and join the lesson.',
-  'First, practice on the sand. Paddle, paddle, pop up! Kalo pops up… gets a little too relaxed, dozes off standing, and tips over. Plop. Did Kalo fuss? Nope. Kalo just sang, “Hang loose, try again.”',
+  'First, practice on the sand. Paddle, paddle, pop up! Kalo pops up… gets a little too relaxed, dozes off standing, and tips over. Plop. Did Kalo fuss? Nope. Kalo just said, “Hang loose, try again.”',
   'Now into the warm blue water. Paddle, paddle, paddle. A wave splashes Kalo right off the board and into the foam. Did Kalo grumble? Not one bit. “Hang loose, try again.”',
-  'This time Kalo stands up way too fast. WIPEOUT! Lumi stands up too fast too. Splash! Splash! Did Kalo sulk? Not even a little. Kalo floated on the water and sang, “Hang loose, try again.”',
+  'This time Kalo stands up way too fast. WIPEOUT! Lumi stands up too fast too. Splash! Splash! Did Kalo sulk? Not even a little. Kalo floated on the water and said, “Hang loose, try again.”',
   'A big green sea turtle swims slowly by. Kalo wants to say hello up close. “Give the honu lots of room,” says Auntie Makana. “We watch, but we never touch.” So Kalo waves from far away, calm and happy.',
   'Then the wind catches Kalo’s leafy crown like a sail and spins Kalo round and round in circles! The little crab holds on very tight. Did Kalo panic? Nope. “Hang loose, try again.”',
   '{name} watches Auntie Makana ride a wave and notices something small. Kalo always looks down at the board. But Auntie Makana always looks at the beach, right where she wants to go.',
@@ -68,9 +68,9 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   'On Waikīkī Beach in Hawaii, with a big green mountain called Diamond Head behind, a pineapple named Kalo naps on a striped towel. A little crab moves into Kalo’s leafy crown, unpacks and settles in. Kalo doesn’t notice.',
   'Auntie Makana, the surf teacher, wears a lei of yellow flowers. “Hawaiians were surfing these waves long, long ago, even kings and queens,” she says. “It’s our gift to the world.” {name} and Lumi grab boards and join the lesson.',
-  'First, practice on the sand. Paddle, paddle, pop up! Kalo pops up… gets a little too relaxed, dozes off standing, and tips over. Plop. Did Kalo fuss? Nope. Kalo just sang, “Hang loose, try again.”',
-  'Now into the warm blue water. Paddle, paddle, paddle. A wave splashes Kalo right off the board and into the bubbly white foam. Did Kalo grumble? Not one bit. Kalo just sang, “Hang loose, try again.”',
-  'This time Kalo stands up way too fast. WIPEOUT! Lumi stands up too fast too. Splash! Splash! Did Kalo sulk? Not even a little. Kalo floated on the water like a happy cork and sang, “Hang loose, try again.”',
+  'First, practice on the sand. Paddle, paddle, pop up! Kalo pops up… gets a little too relaxed, dozes off standing, and tips over. Plop. Did Kalo fuss? Nope. Kalo just said, “Hang loose, try again.”',
+  'Now into the warm blue water. Paddle, paddle, paddle. A wave splashes Kalo right off the board and into the bubbly white foam. Did Kalo grumble? Not one bit. Kalo just said, “Hang loose, try again.”',
+  'This time Kalo stands up way too fast. WIPEOUT! Lumi stands up too fast too. Splash! Splash! Did Kalo sulk? Not even a little. Kalo floated on the water like a happy cork and said, “Hang loose, try again.”',
   'A big green sea turtle swims slowly by, flapping like it’s flying. Kalo wants to say hello up close. “Give the honu lots of room,” says Auntie Makana. “We watch, but we never touch.” So Kalo waves from far away.',
   'Then the wind catches Kalo’s leafy crown like a sail and spins Kalo round and round in circles! The little crab holds on very tight, eyes spinning too. Did Kalo panic? Nope. “Hang loose, try again.”',
   '{name} watches Auntie Makana ride a wave and notices something small. Kalo always looks down at the board, at Kalo’s own feet. But Auntie Makana always looks at the beach, right where she wants to go.',
@@ -84,9 +84,9 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   'On Waikīkī Beach in Hawaii, with a big green mountain called Diamond Head behind, a pineapple named Kalo naps on a striped towel. A little crab moves into Kalo’s leafy crown, unpacks its things and settles in. Kalo doesn’t notice. Kalo rarely notices anything before lunch.',
   'Auntie Makana, the surf teacher, wears a lei of yellow flowers. “Hawaiians were surfing these waves long, long ago, even kings and queens,” she says. “They called it he’e nalu, wave sliding. It’s our gift to the world.” {name} and Lumi grab boards and join the lesson.',
-  'First, practice on the sand. Paddle, paddle, pop up! Kalo pops up… gets a little too relaxed, dozes off standing, and tips slowly over. Plop. Did Kalo fuss? Nope. Kalo just lay there in the sand and sang, “Hang loose, try again.”',
-  'Now into the warm blue water. Paddle, paddle, paddle. A wave rolls in and splashes Kalo right off the board and into the bubbly white foam. Did Kalo grumble? Not one bit. Kalo just bobbed back up and sang, “Hang loose, try again.”',
-  'This time Kalo stands up way too fast. WIPEOUT! Lumi stands up too fast too, because Lumi always wants to go first. Splash! Splash! Did Kalo sulk? Not even a little. Kalo floated on the water like a happy cork and sang, “Hang loose, try again.”',
+  'First, practice on the sand. Paddle, paddle, pop up! Kalo pops up… gets a little too relaxed, dozes off standing, and tips slowly over. Plop. Did Kalo fuss? Nope. Kalo just lay there in the sand and said, “Hang loose, try again.”',
+  'Now into the warm blue water. Paddle, paddle, paddle. A wave rolls in and splashes Kalo right off the board and into the bubbly white foam. Did Kalo grumble? Not one bit. Kalo just bobbed back up and said, “Hang loose, try again.”',
+  'This time Kalo stands up way too fast. WIPEOUT! Lumi stands up too fast too, because Lumi always wants to go first. Splash! Splash! Did Kalo sulk? Not even a little. Kalo floated on the water like a happy cork and said, “Hang loose, try again.”',
   'A big green sea turtle swims slowly by, flapping its flippers like it’s flying. Kalo wants to say hello up close. “Give the honu lots of room,” says Auntie Makana. “They’re protected here. We watch, but we never touch.” So Kalo waves from far away.',
   'Then the wind catches Kalo’s leafy crown like a sail and spins Kalo round and round in circles, like a top! The little crab holds on very tight, its eyes spinning too. Did Kalo panic? Nope. “Hang loose, try again.”',
   '{name} watches Auntie Makana ride a wave and notices something small but important. Kalo always looks down at the board, at Kalo’s own feet. But Auntie Makana always looks at the beach, right where she wants to go. Surfers go where they look.',

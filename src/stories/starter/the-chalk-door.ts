@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is a gray day. {name} has one blue chalk.',
-  '{name} draws a door on the sidewalk. It opens!',
-  'Inside is a soft chalk world, waiting for lines.',
-  'Up, up it goes, over the chalk hills!',
-  '{name} draws a curly bridge. It wobbles, but it holds.',
-  'A little curl wiggles and becomes a chalk dragon!',
-  'Smudge the dragon sneezes. Achoo! Pink dust everywhere!',
-  'Plip. Rain! The colors start to run.',
-  '{name} draws an umbrella, big enough for two.',
-  'Then {name} draws one more door, the door home.',
-  'Small, sleepy Smudge curls up in {name}’s pocket.',
-  'The rain washes the door away. But Smudge stays.',
+  'It’s a gray, boring day. {name} has one blue chalk to draw with.',
+  '{name} draws a door on the sidewalk. Knock, knock. The door opens! It’s a magic chalk door!',
+  'Inside is a world made of chalk. Everything {name} draws here turns real!',
+  'It lifts {name} up into the sky! Up, up, over the chalk hills!',
+  'Then {name} comes to a river. How can {name} get across? {name} draws a bridge with curly lines. It wobbles, but it holds!',
+  'One of the curly lines starts to wiggle. It grows a nose. It grows feet. It’s a baby dragon made of chalk!',
+  'The dragon’s name is Smudge. When he’s happy, he sneezes. Achoo! Pink chalk dust goes everywhere!',
+  'Plip. Plip. Oh no, it’s rain! Water washes chalk away. The hills start to drip. Smudge’s tail starts to fade!',
+  'Quick! {name} draws an umbrella. It’s big enough for two. Now Smudge is dry.',
+  'There’s only a little bit of chalk left. {name} uses it to draw one more door. It’s the door home!',
+  'Smudge can’t stay out in the rain. So he gets very small and curls up in {name}’s pocket.',
+  'Now they’re home. The rain washes the door away. But Smudge is safe in the pocket. Achoo! Pink dust!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
