@@ -6,6 +6,9 @@ import { Suspense } from 'react';
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
+import { LockedBook } from '@/reader/LockedBook';
+import { allStories } from '@/stories/catalog';
+import { useLocked } from '@/stories/useLocked';
 import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
@@ -31,8 +34,10 @@ export function Reader() {
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
   const { language } = useSuspense(getLanguage);
+  const locked = useLocked(allStories.find((story) => story.id === id) ?? { id });
   const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
+  if (locked) return <LockedBook id={id} title={book.story.title} />;
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />

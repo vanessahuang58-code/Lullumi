@@ -89,6 +89,11 @@ export interface StarterStory {
   };
   /** For a bonus classic: the public-domain tale it retells, and where it comes from. */
   readonly source?: { readonly tale: string; readonly origin: string };
+  /**
+   * A scary book, or a mysterious one that is also scary: locked until 3rd
+   * grade (`src/stories/spooky.ts`). Mildly mysterious books stay open.
+   */
+  readonly spooky?: true;
   /** One line for parents on what happens. */
   readonly blurb: string;
   /** What the story gently teaches, in one line for parents. */

@@ -1,9 +1,10 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { Link, type Href } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { moodLabel, type Story } from './catalog';
+import { LockedCover } from './LockedCover';
 
 /**
  * A book on the shelf: its cover, title, what happens and what kind of story
@@ -24,11 +25,14 @@ export function StoryCard({
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
-          <Image
-            source={story.cover}
-            style={styles.cover}
-            accessibilityLabel={`Cover of ${story.title}`}
-          />
+          <View>
+            <Image
+              source={story.cover}
+              style={styles.cover}
+              accessibilityLabel={`Cover of ${story.title}`}
+            />
+            <LockedCover story={story} />
+          </View>
           <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
             {story.title}
           </Text>
@@ -40,7 +44,7 @@ export function StoryCard({
           {/* One under the other in a narrow book, where "10 pages" wouldn't fit beside the kind. */}
           <Inline
             gap="2"
-            wrap="nowrap"
+            wrap={big ? 'wrap' : 'nowrap'}
             align={big ? 'center' : 'start'}
             style={!big && styles.stacked}
           >
@@ -51,6 +55,11 @@ export function StoryCard({
             >
               {moodLabel(story.mood)}
             </Badge>
+            {story.spooky ? (
+              <Badge tone="accent" variant="soft" size={big ? 'md' : 'sm'}>
+                👻 Spooky
+              </Badge>
+            ) : null}
             <Text role={big ? 'body' : 'caption'} tone="secondary">
               {story.pages} pages
             </Text>
