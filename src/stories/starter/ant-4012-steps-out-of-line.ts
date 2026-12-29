@@ -202,17 +202,17 @@ export default {
     },
     {
       afterPage: 14,
-      ask: 'Ants have very small voices. What can {name} find to make them louder: a flowerpot, or the watering can?',
+      ask: 'Ants have small voices, so they’ll shout inside a flowerpot. What should {name} tell them: take a big breath, or squeeze up close?',
       options: [
         {
-          icon: '🪴',
-          label: 'A flowerpot',
-          line: '{name} puts a flowerpot on its side. The ants climb in. “HELLO,” says the pot.',
+          icon: '🌬️',
+          label: 'Take a big breath',
+          line: '“Take a big breath,” says {name}. Into the flowerpot they go, and they all puff up like peas.',
         },
         {
-          icon: '🚿',
-          label: 'The watering can',
-          line: '{name} brings the watering can. The ants climb in, and shout up the spout.',
+          icon: '🐜',
+          label: 'Squeeze up close',
+          line: '“Squeeze up close,” says {name}. Into the flowerpot they go, all of them, and nobody minds the elbows.',
         },
       ],
     },

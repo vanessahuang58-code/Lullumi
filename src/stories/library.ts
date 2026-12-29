@@ -5169,7 +5169,7 @@ export const library: readonly LibraryEntry[] = [
     id: 'blanket-that-made-it-night',
     title: 'The Blanket That Made It Night',
     mood: 'daytime',
-    genre: 'silly',
+    genre: 'funny',
     blurb:
       'Grandma sends {name} a blanket made of night. Pull it up, and it’s night for the whole town. Kick it off, and it’s morning. It would be the best present ever, except that {name} kicks. By midnight, the baker has made breakfast four times, and he’d like a word.',
     pages: 20,
@@ -5189,7 +5189,7 @@ export const library: readonly LibraryEntry[] = [
     id: 'puddle-kid-wont-copy',
     title: 'The Puddle Kid Won’t Copy',
     mood: 'daytime',
-    genre: 'silly',
+    genre: 'funny',
     blurb:
       'Every day of its life, {name}’s reflection has copied whatever {name} does. Today, in a puddle, it folds its arms and says no. It wants to go first. So {name} has to copy the puddle kid, and that’s how the boot ends up on {name}’s head.',
     pages: 20,
@@ -5229,7 +5229,7 @@ export const library: readonly LibraryEntry[] = [
     id: 'my-shadow-had-ice-cream-without-me',
     title: 'My Shadow Had Ice Cream Without Me',
     mood: 'daytime',
-    genre: 'silly',
+    genre: 'funny',
     blurb:
       'One sunny day in the park, {name} looks down, and there’s no shadow there. It’s over by the ice cream truck, and it’s having a chocolate cone. Then it’s dancing in the fountain. It’s having the best day of its life, and it’s doing it without {name}. What on earth is going on?',
     pages: 20,
@@ -5249,7 +5249,7 @@ export const library: readonly LibraryEntry[] = [
     id: 'do-not-water-the-naps',
     title: 'Do Not Water the Naps',
     mood: 'daytime',
-    genre: 'silly',
+    genre: 'funny',
     blurb:
       'In Miss Drowse’s garden, naps grow on stems, and there’s only one rule. Do not water the naps. Then {name} gives a droopy one a drink. By three o’clock, there are naps as big as houses floating over the village, everybody’s asleep in the middle of something, and there’s only one person left awake to fix it.',
     pages: 18,

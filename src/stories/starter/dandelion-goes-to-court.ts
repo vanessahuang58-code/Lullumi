@@ -108,7 +108,7 @@ const step5: PageTexts = [
   'Next comes a finch. “I have the seeds for lunch,” she says. Next comes a rabbit. “I have the leaves,” he says. “They’re very good with a bit of dew.” And then there’s a worm, in a tiny hard hat. “It’s the ROOT that you want to look at,” says the worm. “It goes straight down, as long as your arm. It breaks up the hard ground, and that lets the rain in. And me. I couldn’t get into that lawn with a hammer.” {name} is running out of leaf to write on.',
   'Then Dandy goes up, teacup and all, and puts one leaf on a seed packet, and promises to tell the truth. “Why did you pick MY lawn?” asks Mr. Prout. “You don’t get to PICK,” says Dandy. “I was a seed. The wind had me for three days, and it never once asked where I was going. I saw roofs, and I saw roads, and I saw a parking lot, and it was all hard. And then I saw one soft, green square. I thought, somebody nice must live there. Look how they look after it.” Mr. Prout looks down at his shoes. “But right in the MIDDLE?” he says. “I’ve got very good aim,” says Dandy. Nobody has ever said that about his lawn before.',
   '“That’s all very well,” says Mr. Prout, going red, “but it’s MY lawn! I water it. I trim it. I say goodnight to it. It’s all that I’ve GOT!” And then it’s very quiet. Mr. Prout looks as surprised as anybody. He hadn’t meant to say that bit out loud. {name} was just about to win. But {name} puts down the leaf, and looks at him properly, for the first time all day.',
-  '“Mr. Prout,” says {name}, “who comes to see you in your garden?” “Nobody,” says Mr. Prout. “There’s a sign.” “And who came today?” says {name}. Mr. Prout looks around the court. There’s a bee, and a finch. There’s a rabbit, and a worm, and twelve snails, and a mole in a wig. There’s {name}, in the wrong size of clothes. He counts them, twice. “Oh,” says Mr. Prout. “They came about the dandelion,” says {name}. “But they came.”',
+  '“Mr. Prout,” says {name}, “who comes to see you in your garden?” “Nobody,” says Mr. Prout. “There’s a sign.” “And who came today?” says {name}. Mr. Prout looks around the court. There’s a bee, and a finch. There’s a rabbit, and a worm, and twelve snails, and a mole in a wig. There’s {name}, holding a great many papers. He counts them, twice. “Oh,” says Mr. Prout. “They came about the dandelion,” says {name}. “But they came.”',
   'At the end, a lawyer gets to talk to the jury one more time. It’s the biggest bit of the job. {name} stands on a brick, and looks at twelve snails, and forgets every one of the long words. “Dandy didn’t break anything,” says {name}. “And Dandy didn’t take anything. Dandy only grew, in a place where nobody was expecting it. That isn’t bad. That’s how most good things turn up.” The bee nods so hard that her lunchbox rattles. “And Mr. Prout isn’t bad, either. He just likes things to be straight. I think that he was looking after that lawn until somebody came. And now somebody has. So please think about it as hard as you can. Thank you.”',
   'Now the jury has to decide. The snails put all of their shells together, and whisper. It takes a very long time, as they’re snails. The judge has a nap. The shadows get longer. Dandy’s going a bit yellow around the leaves. So Mr. Prout gives the teacup some water, and hopes that nobody saw him. {name} saw him, and doesn’t say so. Then, at last, one snail puts up an eye. “We’ve decided,” she says. “We think.”',
   '“It IS Mr. Prout’s lawn,” says the snail, “and he looks after it nicely. So he keeps it. But the middle bit is for Dandy. It’s a circle, about so big, and there are no scissors allowed in it.” BANG! goes the trowel. “That’s fair,” says Judge Mole, waking up. “And that sign has got to go.” Everybody looks at Mr. Prout. He looks at Dandy, and Dandy looks at him. “A circle?” says Mr. Prout. “Well. It would have to be a very neat circle.”',
@@ -186,17 +186,17 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'A lawyer has to look like a lawyer. What should {name} put on: a big coat, or a very serious tie?',
+      ask: 'A lawyer needs to practice. What should {name} try first: a very serious face, or a very big word?',
       options: [
         {
-          icon: '🧥',
-          label: 'A big coat',
-          line: '{name} puts on Dad’s coat. The sleeves go down to the ground, and it looks very important.',
+          icon: '🧐',
+          label: 'A serious face',
+          line: '{name} tries a very serious face. Dandy says that it looks a bit like hiccups.',
         },
         {
-          icon: '👔',
-          label: 'A serious tie',
-          line: '{name} puts on a tie. It has ducks on it, but they’re serious ducks.',
+          icon: '📚',
+          label: 'A big word',
+          line: '{name} tries a very big word. “OBJECTION!” says {name}. It means, “Hang on a minute!”',
         },
       ],
     },

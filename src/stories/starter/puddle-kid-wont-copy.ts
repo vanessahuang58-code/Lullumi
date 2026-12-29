@@ -148,7 +148,7 @@ export default {
   id: 'puddle-kid-wont-copy',
   title: 'The Puddle Kid Won’t Copy',
   mood: 'daytime',
-  genre: 'silly',
+  genre: 'funny',
   blurb:
     'Every day of its life, {name}’s reflection has copied whatever {name} does. Today, in a puddle, it folds its arms and says no. It wants to go first. So {name} has to copy the puddle kid, and that’s how the boot ends up on {name}’s head.',
   lesson:

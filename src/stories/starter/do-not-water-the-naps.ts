@@ -136,7 +136,7 @@ export default {
   id: 'do-not-water-the-naps',
   title: 'Do Not Water the Naps',
   mood: 'daytime',
-  genre: 'silly',
+  genre: 'funny',
   blurb:
     'In Miss Drowse’s garden, naps grow on stems, and there’s only one rule. Do not water the naps. Then {name} gives a droopy one a drink. By three o’clock, there are naps as big as houses floating over the village, everybody’s asleep in the middle of something, and there’s only one person left awake to fix it.',
   lesson:
@@ -204,5 +204,5 @@ export default {
     },
   ],
   voice: 'deadpan',
-  touches: ['tall-tale'],
+  touches: ['pile-up'],
 } satisfies StarterStory;

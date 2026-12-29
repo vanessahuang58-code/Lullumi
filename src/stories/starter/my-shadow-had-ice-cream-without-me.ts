@@ -148,7 +148,7 @@ export default {
   id: 'my-shadow-had-ice-cream-without-me',
   title: 'My Shadow Had Ice Cream Without Me',
   mood: 'daytime',
-  genre: 'silly',
+  genre: 'funny',
   blurb:
     'One sunny day in the park, {name} looks down, and there’s no shadow there. It’s over by the ice cream truck, and it’s having a chocolate cone. Then it’s dancing in the fountain. It’s having the best day of its life, and it’s doing it without {name}. What on earth is going on?',
   lesson:

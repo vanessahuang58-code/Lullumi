@@ -148,7 +148,7 @@ export default {
   id: 'blanket-that-made-it-night',
   title: 'The Blanket That Made It Night',
   mood: 'daytime',
-  genre: 'silly',
+  genre: 'funny',
   blurb:
     'Grandma sends {name} a blanket made of night. Pull it up, and it’s night for the whole town. Kick it off, and it’s morning. It would be the best present ever, except that {name} kicks. By midnight, the baker has made breakfast four times, and he’d like a word.',
   lesson:
