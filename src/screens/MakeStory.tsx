@@ -3,6 +3,7 @@ import { Button, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
 
+import { PromiseUpdateLink } from '@/account/PromiseUpdate';
 import { artStyles } from '@/artStyles/catalog';
 import { recommend } from '@/artStyles/recommend';
 import { StylePicker } from '@/artStyles/StylePicker';
@@ -147,6 +148,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
               {starter.spark ? null : <KindPicker spoken starter={starter} />}
               <LengthPicker spoken starter={starter} />
               <LookAndMake starter={starter} />
+              <PromiseUpdateLink />
             </>
           )}
         </Stack>

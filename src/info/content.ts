@@ -47,7 +47,8 @@ export const questions = [
   },
   {
     question: 'Where is our information kept?',
-    answer: 'Names, settings and the stories you make stay on your own device.',
+    answer:
+      'Names, settings and the stories you make stay on your own device. To paint pictures for a story you make, we send our picture maker short descriptions, never your child’s name.',
   },
 ] as const;
 
