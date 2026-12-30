@@ -52,6 +52,7 @@ import {
   withName,
 } from '@/stories/starter/reading';
 import { buttonGlow } from '@/ui/buttonGlow';
+import { quietTaps } from '@/ui/quietTaps';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -707,7 +708,7 @@ function BookFlow({
           </Pager.Page>
         ))}
       </Pager.Root>
-      <Inline justify="between" align="center" style={styles.bar}>
+      <Inline justify="between" align="center" style={styles.bar} {...quietTaps}>
         <Button
           variant="ghost"
           tone="neutral"

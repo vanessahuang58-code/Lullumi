@@ -77,6 +77,7 @@ export function HeartButton({
   );
 }
 
+/** How wide the round button is. */
 const size = 52;
 
 const popping = css.keyframes({

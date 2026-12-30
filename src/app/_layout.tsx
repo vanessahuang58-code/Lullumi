@@ -8,6 +8,7 @@ import { ModeRoot } from '@/modes/ModeRoot';
 import { ClickStars } from '@/ui/ClickStars';
 import { Sky } from '@/ui/Sky';
 import { TabTitle } from '@/ui/TabTitle';
+import { TapSound } from '@/ui/TapSound';
 
 /** Screens are see-through, so the sky shows behind the pages that don't paint their own surface. */
 const seeThrough = {
@@ -28,6 +29,7 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
           </ThemeProvider>
           <ClickStars />
+          <TapSound />
         </ModeRoot>
       </GestureHandlerRootView>
     </DataProvider>

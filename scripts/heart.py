@@ -20,9 +20,8 @@ step = BIG * 0.92 / 34
 points = [(BIG / 2 + a * step, BIG * 0.475 - u * step) for a, u in zip(across, up)]
 
 
-
 def soft(values, by):
-    """A Gaussian blur, in full precision so the red has no steps in it."""
+    """A Gaussian blur as wide as `by` of the picture, in full precision so the red has no steps in it."""
     f = np.fft.fftfreq(BIG)
     fade = np.exp(-2 * (np.pi * by * BIG) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))
     return np.fft.ifft2(np.fft.fft2(values) * fade).real
