@@ -208,19 +208,22 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
-/** The gold light round the heart of a book the child loves; `night` is dimmer, for bedtime. */
+/**
+ * A loved book's heart button: a `face` the red heart stands out from, and gold
+ * light round it. `night` is dimmer, for bedtime.
+ */
 export const heartGlow = {
   day: {
     edge: '#f6b94a',
-    face: '#fff3cf',
-    near: 'rgba(246, 185, 74, 0.75)',
-    far: 'rgba(255, 205, 110, 0.5)',
+    face: '#fff6dc',
+    near: 'rgba(246, 176, 50, 0.85)',
+    far: 'rgba(255, 196, 90, 0.55)',
   },
   night: {
-    edge: 'rgba(236, 179, 125, 0.55)',
-    face: 'rgba(236, 179, 125, 0.16)',
-    near: 'rgba(236, 179, 125, 0.4)',
-    far: 'rgba(236, 179, 125, 0.18)',
+    edge: 'rgba(246, 185, 74, 0.85)',
+    face: '#070518',
+    near: 'rgba(236, 170, 90, 0.5)',
+    far: 'rgba(236, 170, 90, 0.22)',
   },
 };
 

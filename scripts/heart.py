@@ -1,6 +1,6 @@
-"""Paints the golden heart on books a child loves.
+"""Paints the red heart on books a child loves.
 
-Needs Pillow and NumPy. Writes assets/stickers/heart.webp, a puffy gold heart with a
+Needs Pillow and NumPy. Writes assets/stickers/heart.webp, a puffy red heart with a
 shine, so it looks the same on every device. Never edit the picture by hand.
 """
 
@@ -22,7 +22,7 @@ points = [(BIG / 2 + a * step, BIG * 0.475 - u * step) for a, u in zip(across, u
 
 
 def soft(values, by):
-    """A Gaussian blur, in full precision so the gold has no steps in it."""
+    """A Gaussian blur, in full precision so the red has no steps in it."""
     f = np.fft.fftfreq(BIG)
     fade = np.exp(-2 * (np.pi * by * BIG) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))
     return np.fft.ifft2(np.fft.fft2(values) * fade).real
@@ -43,9 +43,9 @@ down, right = np.gradient(soft(inside, 0.07) * BIG * 0.16)
 rim = np.clip(1.1 - soft(inside, 0.02), 0, 0.5)
 light = np.clip(0.55 + (right * 0.7 + down) * 0.45 - rim * 0.9, 0, 1)[..., None]
 
-shade, gold, bright = (np.array(c, float) for c in ((214, 126, 18), (255, 194, 61), (255, 240, 178)))
+shade, red, bright = (np.array(c, float) for c in ((150, 14, 44), (236, 47, 72), (255, 158, 158)))
 low, high = np.clip(light * 2, 0, 1), np.clip(light * 2 - 1, 0, 1)
-color = shade * (1 - low) + gold * low
+color = shade * (1 - low) + red * low
 color = color * (1 - high) + bright * high
 
 spot = np.stack(np.meshgrid(np.arange(BIG), np.arange(BIG))) / BIG - np.array([0.29, 0.27])[:, None, None]

@@ -187,7 +187,7 @@ describe('Library', () => {
     save('favorites', { books: [day!.id, night!.id] });
     mockSignedIn = true;
     await openLibrary();
-    const row = screen.getByLabelText('💛 My Favorites, 1 story');
+    const row = screen.getByLabelText('❤️ My Favorites, 1 story');
     expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
     expect(screen.queryByText(/^Books you give a heart/)).toBeNull();
     forget('favorites');

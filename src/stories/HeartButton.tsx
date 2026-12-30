@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import goldHeart from '@/assets/stickers/heart.webp';
+import redHeart from '@/assets/stickers/heart.webp';
 import { Sparkles } from '@/avatar/Sparkles';
 import { heartGlow } from '@/theme/palette';
 import { Image } from '@/ui/Image';
@@ -13,7 +13,7 @@ import { getFavorites, setFavorite } from './favorites';
 
 /**
  * Keeps a book in the child's My Library, or takes it out again. A loved book's
- * heart is gold and glows softly. Giving the heart also makes it shine once,
+ * heart is red, in a soft golden glow. Giving the heart also makes it shine once,
  * which `night` softens and reduced motion skips.
  */
 export function HeartButton({
@@ -62,9 +62,9 @@ export function HeartButton({
           </Text>
           {/* Always there, so it is loaded by the first tap. */}
           <Animated.View
-            style={[styles.gold, !loved && styles.hidden, shines && !night && styles.pop]}
+            style={[styles.red, !loved && styles.hidden, shines && !night && styles.pop]}
           >
-            <Image source={goldHeart} style={styles.picture} accessible={false} />
+            <Image source={redHeart} style={styles.picture} accessible={false} />
           </Animated.View>
         </View>
       </Button>
@@ -95,11 +95,11 @@ const spreading = css.keyframes({
 const lit = StyleSheet.create({
   day: {
     backgroundColor: heartGlow.day.face,
-    boxShadow: `0 0 0 1.5px ${heartGlow.day.edge}, 0 0 12px 3px ${heartGlow.day.near}, 0 0 26px 4px ${heartGlow.day.far}`,
+    boxShadow: `0 0 0 2.5px ${heartGlow.day.edge}, 0 0 12px 3px ${heartGlow.day.near}, 0 0 26px 4px ${heartGlow.day.far}`,
   },
   night: {
     backgroundColor: heartGlow.night.face,
-    boxShadow: `0 0 0 1px ${heartGlow.night.edge}, 0 0 12px 2px ${heartGlow.night.near}, 0 0 22px 3px ${heartGlow.night.far}`,
+    boxShadow: `0 0 0 2px ${heartGlow.night.edge}, 0 0 12px 2px ${heartGlow.night.near}, 0 0 22px 3px ${heartGlow.night.far}`,
   },
 });
 
@@ -112,10 +112,10 @@ const styles = css.create({
     justifyContent: 'center',
     paddingHorizontal: 0,
   },
-  hearts: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  hearts: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   white: { fontSize: 26, lineHeight: 32 },
-  gold: { position: 'absolute', left: 0, top: 0, width: 32, height: 32 },
-  picture: { width: 32, height: 32 },
+  red: { position: 'absolute', left: 0, top: 0, width: 38, height: 38 },
+  picture: { width: 38, height: 38 },
   hidden: { opacity: 0 },
   pop: { animationName: popping, animationDuration: '0.5s', animationTimingFunction: 'ease-out' },
   light: {
