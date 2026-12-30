@@ -86,7 +86,7 @@ export function Choices({
             <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => step(1)} />
           </View>
         ) : (
-          <Text role="caption" style={[styles.says, styles.worn]} numberOfLines={2}>
+          <Text role="caption" style={[styles.says, styles.worn]} numberOfLines={3}>
             {says}
           </Text>
         )}
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     minWidth: 104,
   },
-  worn: { flexShrink: 1, textAlign: 'right' },
+  worn: { flexShrink: 1, minWidth: 0, textAlign: 'right' },
   strip: { gap, paddingHorizontal: 16, paddingVertical: 6 },
   grid: {
     flexDirection: 'row',

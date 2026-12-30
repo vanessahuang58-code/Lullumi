@@ -12,7 +12,9 @@ export function WholeHero({ look, still }: { readonly look: LookValues; readonly
   return (
     <View style={{ width: w, height: h }}>
       <Sway still={still}>
-        <Whole look={look}>{(shown) => <Hero look={shown} still={still} sways={false} />}</Whole>
+        <Whole busy look={look}>
+          {(shown) => <Hero look={shown} still={still} sways={false} />}
+        </Whole>
       </Sway>
     </View>
   );

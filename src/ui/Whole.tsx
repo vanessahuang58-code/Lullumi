@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Spinner } from '@reactive/silk-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Drawing } from './drawing';
 
 /**
- * After this long, in ms, a look shows with whatever has loaded: soon when the
- * place is empty, and only for a connection that hangs when an older look fills it.
+ * After this long, in ms, a look shows with whatever has loaded, for a connection that
+ * hangs. Slow ones need up to half a minute, and half a face is worse than a wait.
  */
-const patience = { empty: 8000, filled: 60000 };
+const patience = 60000;
+/** An empty place says it is busy after this long, so quick loads don't flash. */
+const busyAfter = 1200;
 
 /**
  * A drawing of many pictures, never half changed: the look shown before stays
@@ -16,35 +19,49 @@ const patience = { empty: 8000, filled: 60000 };
  */
 export function Whole<Look>({
   look,
+  busy = false,
   children,
 }: {
   /** What is drawn; plain data, so that two equal ones count as the same. */
   readonly look: Look;
+  /** Whether a slow first load shows a spinner in the empty place. */
+  readonly busy?: boolean;
   readonly children: (look: Look) => ReactNode;
 }) {
   const wanted = JSON.stringify(look);
   const [shown, setShown] = useState<{ readonly key: string; readonly look: Look }>();
   const layers =
     shown && shown.key !== wanted ? [shown, { key: wanted, look }] : [{ key: wanted, look }];
-  return layers.map((layer) => (
-    <Layer
-      key={layer.key}
-      patience={shown ? patience.filled : patience.empty}
-      hidden={layer.key !== shown?.key}
-      onDrawn={() => setShown(layer)}
-    >
-      {children(layer.look)}
-    </Layer>
-  ));
+  return (
+    <>
+      {layers.map((layer) => (
+        <Layer key={layer.key} hidden={layer.key !== shown?.key} onDrawn={() => setShown(layer)}>
+          {children(layer.look)}
+        </Layer>
+      ))}
+      {busy && !shown ? <Busy /> : null}
+    </>
+  );
+}
+
+function Busy() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const later = setTimeout(() => setSlow(true), busyAfter);
+    return () => clearTimeout(later);
+  }, []);
+  return slow ? (
+    <View style={[StyleSheet.absoluteFill, styles.busy]} pointerEvents="none">
+      <Spinner size="lg" />
+    </View>
+  ) : null;
 }
 
 function Layer({
-  patience: most,
   hidden,
   onDrawn,
   children,
 }: {
-  readonly patience: number;
   readonly hidden: boolean;
   readonly onDrawn: () => void;
   readonly children: ReactNode;
@@ -60,9 +77,9 @@ function Layer({
   }, []);
   useEffect(() => {
     // The parts have begun by now, unless this device draws them itself.
-    const late = setTimeout(() => setDrawn(true), waiting.current === 0 ? 0 : most);
+    const late = setTimeout(() => setDrawn(true), waiting.current === 0 ? 0 : patience);
     return () => clearTimeout(late);
-  }, [most]);
+  }, []);
   useEffect(() => {
     if (drawn && hidden) onDrawn();
   }, [drawn, hidden, onDrawn]);
@@ -73,4 +90,7 @@ function Layer({
   );
 }
 
-const styles = StyleSheet.create({ hidden: { opacity: 0 } });
+const styles = StyleSheet.create({
+  hidden: { opacity: 0 },
+  busy: { alignItems: 'center', justifyContent: 'center' },
+});
