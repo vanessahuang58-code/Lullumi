@@ -68,6 +68,7 @@ const sentTo = () => {
 
 describe('Dashboard', () => {
   afterEach(() => {
+    jest.restoreAllMocks();
     mockSession = null;
   });
 
@@ -140,7 +141,6 @@ describe('Dashboard', () => {
     }
     expect(screen.queryByTestId('tips')).toBeNull();
     expect(loadSaved(tipsSeen)).toBe(true);
-    jest.restoreAllMocks();
   });
 
   it('closes the tips early, and shows them again from Settings', async () => {

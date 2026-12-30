@@ -1,7 +1,7 @@
 import type { TimeOfDay } from '@/modes/time';
 
 import type { Scene } from './arch';
-import { library, openPlaces } from './places';
+import { openPlaces, placeWidth } from './places';
 
 /** Part of the dashboard, in its pixels. */
 export interface Box {
@@ -38,10 +38,6 @@ export const tipsSeen = 'dashboardTipsSeen';
 
 const placeNames = Object.keys(openPlaces) as PlaceName[];
 
-/** How wide each floating place is: the library is a little bigger. */
-export const placeWidth = (scene: Scene, href: unknown) =>
-  scene.place * (href === library ? 1.12 : 1);
-
 /** Where the child with their pet, or a floating place, stands. The rest is measured on the page. */
 export function boxIn(scene: Scene, at: PlaceName | 'hero', time: TimeOfDay): Box {
   if (at === 'hero') {
@@ -49,7 +45,7 @@ export function boxIn(scene: Scene, at: PlaceName | 'hero', time: TimeOfDay): Bo
     return { x: feet.x - child * 0.5, y: feet.y - child, width: child * 1.1, height: child * 1.03 };
   }
   const spot = scene.spots[placeNames.indexOf(at)]!;
-  const width = placeWidth(scene, openPlaces[at].href);
+  const width = placeWidth(scene, openPlaces[at]);
   // A galaxy's name hangs under it, close to the next one's; a cloud holds its own.
   const top = width * (time === 'night' ? 0.33 : 0.41);
   return { x: spot.x - width / 2, y: spot.y - top, width, height: width * 0.83 };
@@ -69,7 +65,8 @@ export function layTip(box: Box, screen: { readonly width: number; readonly heig
   const width = Math.min(320, screen.width - 32);
   // Leaning towards the middle of the screen, so the arrow bends on its way there.
   const wanted = middle + (screen.width / 2 - middle) * 0.5 - width / 2;
-  // Close enough for the arrow to start at them, clear of their corners and close button.
+  // The arrow starts 40 to the side of `middle`: at least 32 in from their left, and 60 from
+  // their right, where the close button is.
   const near = Math.min(Math.max(wanted, middle + 20 - width), middle + 8);
   const left = Math.min(Math.max(near, 16), screen.width - 16 - width);
   /** Whether the arrow comes from the right of what it points at. */

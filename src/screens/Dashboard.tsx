@@ -11,10 +11,10 @@ import { clay, FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
 import { Livens } from '@/ui/Livens';
 import { GoalBox, OpenGoal } from '@/dashboard/GoalBox';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
-import { dashboard, openPlaces } from '@/dashboard/places';
+import { dashboard, openPlaces, placeWidth } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
 import { Tips } from '@/dashboard/Tips';
-import { placeWidth, tipsSeen } from '@/dashboard/tipList';
+import { tipsSeen } from '@/dashboard/tipList';
 import { checkGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
@@ -29,7 +29,7 @@ import { useWide } from '@/ui/wide';
 const floating = Object.values(openPlaces);
 
 /** The least height everything has room in. A phone on its side has less, so the tips wait there. */
-const least = 560;
+const leastHeight = 560;
 
 /**
  * Where a family lands once logged in (Vanessa, 12-28): the child and their
@@ -58,6 +58,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   const [goalOpen, setGoalOpen] = useState(false);
   // Shown by themselves on the first visit, and again when asked for in Settings.
   const [showTips, setShowTips] = useState(() => !loadSaved<boolean>(tipsSeen));
+  const fitsTips = height >= leastHeight;
   const goals = useRef<ComponentRef<typeof View>>(null);
   const parents = useRef<ComponentRef<typeof View>>(null);
   const goalBox = (
@@ -65,7 +66,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
       <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />
     </View>
   );
-  const scene = useMemo(() => sceneFor(width, Math.max(height, least)), [width, height]);
+  const scene = useMemo(() => sceneFor(width, Math.max(height, leastHeight)), [width, height]);
   return (
     <View style={styles.scene}>
       <View testID="lumiverse" style={StyleSheet.absoluteFill}>
@@ -78,7 +79,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
             time={time}
             index={i}
             at={scene.spots[i]!}
-            width={placeWidth(scene, place.href)}
+            width={placeWidth(scene, place)}
           />
         ))}
       </View>
@@ -102,9 +103,9 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         <ParentControls />
       </View>
       <View style={[styles.rightCorner, under && styles.closer]}>
-        <QuickSettings time={time} onTips={() => setShowTips(true)} />
+        <QuickSettings time={time} onTips={fitsTips ? () => setShowTips(true) : undefined} />
       </View>
-      {showTips && height >= least && (
+      {showTips && fitsTips && (
         <Tips
           scene={scene}
           time={time}
@@ -177,7 +178,7 @@ function Rainbow({ arch }: { readonly arch: ReturnType<typeof sceneFor>['arch'] 
 }
 
 const styles = StyleSheet.create({
-  scene: { flex: 1, minHeight: least, overflow: 'hidden' },
+  scene: { flex: 1, minHeight: leastHeight, overflow: 'hidden' },
   top: {
     position: 'absolute',
     top: 0,

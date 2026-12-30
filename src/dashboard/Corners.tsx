@@ -53,8 +53,8 @@ export function QuickSettings({
   onTips,
 }: {
   readonly time: TimeOfDay;
-  /** Shows the first visit's tips again. */
-  readonly onTips: () => void;
+  /** Shows the first visit's tips again; none while the window is too low for them. */
+  readonly onTips: (() => void) | undefined;
 }) {
   const { pointed, pointing } = usePointed();
   const ctrl = useController();
@@ -80,9 +80,10 @@ export function QuickSettings({
             <Button
               tone="accent"
               variant="soft"
+              disabled={!onTips}
               onPress={() => {
                 setOpen(false);
-                onTips();
+                onTips?.();
               }}
             >
               💡 Show the tips

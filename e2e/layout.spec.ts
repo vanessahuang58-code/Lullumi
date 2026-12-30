@@ -136,7 +136,7 @@ test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
   const shown = page.getByTestId('tips');
   await expect(shown).toBeVisible();
   let count = 0;
-  for (; await shown.isVisible(); count++) {
+  for (; count < 20 && (await shown.isVisible()); count++) {
     const [box, light] = [page.getByTestId('tip-words'), page.getByTestId('tip-light')];
     // Once the words have popped up and the light has moved there.
     for (const moving of [box, light])
@@ -152,7 +152,7 @@ test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
     // A tap on a corner of the screen is enough: anywhere shows the next.
     await page.mouse.click(5, height / 2);
   }
-  expect(count).toBeGreaterThan(5);
+  expect(count).toBe(8);
 });
 
 for (const path of pages) {

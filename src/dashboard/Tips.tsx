@@ -11,7 +11,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
-import { arrow, boxIn, layTip, tips, type Box } from './tipList';
+import { arrow, boxIn, layTip, tips, type Box, type TipTarget } from './tipList';
 
 /**
  * A first visit's tour of the dashboard: everything goes dim but one thing, and
@@ -33,21 +33,26 @@ export function Tips({
   readonly onDone: () => void;
 }) {
   const still = useReducedMotion();
-  const window = useWindowDimensions();
+  const screen = useWindowDimensions();
   const [index, setIndex] = useState(0);
   const { at, say } = tips[index]!;
-  const { goals, parents } = measured;
-  const [found, setFound] = useState<Box>();
-  const ref = at === 'goals' ? goals : at === 'parents' ? parents : undefined;
+  /** Where the thing last measured is; `of` keeps it from standing in for the next. */
+  const [found, setFound] = useState<{ readonly of: TipTarget; readonly box: Box }>();
+  const ref = at === 'goals' || at === 'parents' ? measured[at] : undefined;
   useLayoutEffect(() => {
     ref?.current?.measureInWindow((x, y, width, height) =>
-      setFound({ x: x - 6, y: y - 6, width: width + 12, height: height + 12 }),
+      setFound({ of: at, box: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 } }),
     );
-  }, [ref, window.width, window.height]);
-  const box = at === 'goals' || at === 'parents' ? found : boxIn(scene, at, time);
+  }, [ref, at, screen.width, screen.height]);
+  const box =
+    at === 'goals' || at === 'parents'
+      ? found?.of === at
+        ? found.box
+        : undefined
+      : boxIn(scene, at, time);
   const last = index === tips.length - 1;
   const next = () => (last ? onDone() : setIndex(index + 1));
-  const lay = box && layTip(box, window);
+  const lay = box && layTip(box, screen);
   return (
     <View style={styles.over} accessibilityViewIsModal testID="tips">
       {box && (
@@ -128,7 +133,7 @@ const styles = StyleSheet.create({
   // Its shadow is what dims the rest of the page.
   light: {
     position: 'absolute',
-    boxShadow: `0 0 0 3px ${brand.goldEdge}, 0 0 26px 10px ${reward.wonGlow}, 0 0 0 3000px rgba(16, 9, 58, 0.72)`,
+    boxShadow: `0 0 0 3px ${brand.goldEdge}, 0 0 26px 10px ${reward.wonGlow}, 0 0 0 3000px ${reward.tipDim}`,
   },
   arrow: { position: 'absolute', width: arrow.width, height: arrow.height },
   words: {
@@ -137,7 +142,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 26,
     borderWidth: 3,
-    borderColor: '#ffd98a',
+    borderColor: reward.tipEdge,
     backgroundColor: brand.moonlight,
     boxShadow: `0 0 26px 4px ${brand.violetGlow}`,
   },
@@ -158,7 +163,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,
-    borderColor: '#ffd98a',
+    borderColor: reward.tipEdge,
     backgroundColor: reward.titleEdge,
   },
   x: { fontFamily: playful, fontSize: 18, lineHeight: 24, color: brand.moonlight },
