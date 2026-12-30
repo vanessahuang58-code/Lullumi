@@ -9,6 +9,7 @@ const base = process.env.EXPO_BASE_URL ?? '';
 
 const faces = [
   ['"Macondo Swash Caps"', 400, 'MacondoSwashCaps_400Regular'],
+  ['Fondamento', 400, 'Fondamento_400Regular'],
   ['Nunito', 400, 'Nunito_400Regular'],
   ['Nunito', 500, 'Nunito_500Medium'],
   ['Nunito', 600, 'Nunito_600SemiBold'],

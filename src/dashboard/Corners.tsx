@@ -6,12 +6,15 @@ import { StyleSheet, View } from 'react-native';
 
 import { setSoundsOff, useSoundsOff } from '@/crew/sounds';
 import { getModeSettings, saveModeSettings } from '@/modes/settings';
+import type { TimeOfDay } from '@/modes/time';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { brand, playful } from '@/theme/palette';
 import { SettingSwitch } from '@/ui/InfoTip';
 import { Livens } from '@/ui/Livens';
+import { usePointed } from '@/ui/usePointed';
 import { useWide } from '@/ui/wide';
 
+import { lettering } from './FloatingPlace';
 import { pane } from './pane';
 
 /** With the mark that asks for a plain character: iPhones would draw a gray emoji. */
@@ -40,10 +43,13 @@ export function ParentControls() {
   );
 }
 
-/** What anyone may change, even the child: music and sounds. */
-export function QuickSettings() {
+/**
+ * What anyone may change, even the child: music and sounds. Just a big cog; its
+ * name shows while it is pointed at (Vanessa, 12-29).
+ */
+export function QuickSettings({ time }: { readonly time: TimeOfDay }) {
+  const { pointed, pointing } = usePointed();
   const ctrl = useController();
-  const wide = useWide();
   const [open, setOpen] = useState(false);
   const { music } = useSuspense(getModeSettings);
   const soundsOff = useSoundsOff();
@@ -63,20 +69,28 @@ export function QuickSettings() {
           />
         </View>
       )}
-      <Livens round={24}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Settings"
-          accessibilityState={{ expanded: open }}
-          onPress={() => setOpen(!open)}
-          style={styles.button}
-        >
-          <Text style={styles.gear} accessible={false}>
-            {gear}
+      {pointed && !open && (
+        <View pointerEvents="none" style={styles.says}>
+          <Text style={styles.name} numberOfLines={1}>
+            Settings
           </Text>
-          {wide && <Text style={styles.name}>Settings</Text>}
-        </Pressable>
-      </Livens>
+        </View>
+      )}
+      <View {...pointing}>
+        <Livens>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Settings"
+            accessibilityState={{ expanded: open }}
+            onPress={() => setOpen(!open)}
+            style={styles.cog}
+          >
+            <Text style={[styles.bigGear, lettering(time, 30, '#c9b8ff')]} accessible={false}>
+              {gear}
+            </Text>
+          </Pressable>
+        </Livens>
+      </View>
     </View>
   );
 }
@@ -96,7 +110,19 @@ const styles = StyleSheet.create({
     backgroundColor: brand.noteGlass,
   },
   lock: { fontSize: 17, lineHeight: 24 },
-  gear: { color: brand.moonlight, fontSize: 25, lineHeight: 32 },
+  cog: { width: 60, height: 56, alignItems: 'center', justifyContent: 'center' },
+  bigGear: { fontSize: 54, lineHeight: 56 },
+  says: {
+    position: 'absolute',
+    right: 0,
+    bottom: 62,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 18,
+    borderWidth: 1.5,
+    borderColor: brand.silverEdge,
+    backgroundColor: brand.noteGlass,
+  },
   name: { fontFamily: playful, fontSize: 16, lineHeight: 22, color: brand.moonlight },
   alert: {
     position: 'absolute',
@@ -111,7 +137,7 @@ const styles = StyleSheet.create({
   panel: {
     position: 'absolute',
     right: 0,
-    bottom: 58,
+    bottom: 66,
     width: 220,
     gap: 14,
     padding: 18,

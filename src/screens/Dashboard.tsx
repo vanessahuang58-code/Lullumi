@@ -1,14 +1,15 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Text, useReducedMotion } from '@reactive/silk-native';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
 import { meterOverCorners, sceneFor } from '@/dashboard/arch';
 import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
-import { FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
+import { clay, FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
 import { Livens } from '@/ui/Livens';
+import { GoalBox, OpenGoal } from '@/dashboard/GoalBox';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
 import { dashboard, library, openPlaces } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
@@ -17,6 +18,7 @@ import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
 import { getReaderSettings } from '@/reader/settings';
+import { Puffy } from '@/ui/Puffy';
 import { StickerRow } from '@/stickers/StickerMeter';
 import { playful } from '@/theme/palette';
 import { useWide } from '@/ui/wide';
@@ -45,6 +47,10 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   // Gives what was reached since the last look, so its present shows here.
   useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
   const { width, height } = useWindowDimensions();
+  /** Whether the goals sit under the star chart, between the corners, for lack of room beside it. */
+  const under = meterOverCorners(width);
+  const [goalOpen, setGoalOpen] = useState(false);
+  const goalBox = <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />;
   const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
   return (
     <View style={styles.scene}>
@@ -67,20 +73,24 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         <Name account={account} time={time} />
         <StarCount />
       </View>
-      <View
-        style={[styles.foot, meterOverCorners(width) && styles.overCorners]}
-        pointerEvents="box-none"
-      >
+      <View style={[styles.foot, under && styles.overCorners]} pointerEvents="box-none">
         <Livens round={27} style={styles.row}>
           <StickerRow />
         </Livens>
+        {!under && goalBox}
       </View>
+      {under && (
+        <View style={styles.goals} pointerEvents="box-none">
+          {goalBox}
+        </View>
+      )}
       <View style={styles.leftCorner}>
         <ParentControls />
       </View>
-      <View style={styles.rightCorner}>
-        <QuickSettings />
+      <View style={[styles.rightCorner, under && styles.closer]}>
+        <QuickSettings time={time} />
       </View>
+      {goalOpen && <OpenGoal onClose={() => setGoalOpen(false)} />}
     </View>
   );
 }
@@ -88,16 +98,25 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
 /** Whose planet it is: the child's first name, or until setup has one the email up to the @. */
 function Name({ account, time }: { readonly account: Account; readonly time: TimeOfDay }) {
   const wide = useWide();
+  const { width } = useWindowDimensions();
   const settings = useSuspense(getReaderSettings);
   const name = settings.name.split(/\s/)[0] || account.email.split('@')[0]!;
+  // A long name gets smaller letters, so all of it fits beside the star count.
+  const size = Math.min(wide ? 58 : 34, (width - 150) / (name.length * 0.6));
   return (
-    <Text
-      role="heading"
-      numberOfLines={1}
-      style={[styles.name, wide && styles.wideName, lettering(time, wide ? 58 : 34, '#ffb95c')]}
-    >
-      {name}
-    </Text>
+    <Puffy look={clay(time, size, time === 'night' ? '#ffd0ae' : '#e8743b', '#ffb95c')}>
+      <Text
+        role="heading"
+        numberOfLines={1}
+        style={[
+          styles.name,
+          { fontSize: size, lineHeight: size * 1.2 },
+          lettering(time, size, '#ffb95c'),
+        ]}
+      >
+        {name}
+      </Text>
+    </Puffy>
   );
 }
 
@@ -150,21 +169,19 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     fontFamily: playful,
     fontWeight: 700,
-    fontSize: 40,
-    lineHeight: 50,
-    // Room for the glow, which the one-line cut would otherwise slice off.
-    padding: 18,
-    margin: -18,
   },
-  wideName: { fontSize: 58, lineHeight: 68 },
+  goals: { position: 'absolute', left: 134, right: 74, bottom: 18, alignItems: 'center' },
   leftCorner: { position: 'absolute', left: 18, bottom: 18 },
-  rightCorner: { position: 'absolute', right: 18, bottom: 18 },
+  rightCorner: { position: 'absolute', right: 18, bottom: 14 },
+  closer: { right: 10 },
   foot: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 10,
     paddingBottom: 18,
     paddingHorizontal: 16,

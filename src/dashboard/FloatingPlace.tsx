@@ -7,16 +7,22 @@ import type { TimeOfDay } from '@/modes/time';
 import { playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { Livens } from '@/ui/Livens';
+import { usePointed } from '@/ui/usePointed';
+import { Puffy } from '@/ui/Puffy';
+import type { PuffLook } from '@/ui/puffLook';
 
 import { afloat } from './afloat';
 import type { Place } from './arch';
 import type { Floating } from './places';
 
 /** How flat a galaxy lies, seen from the child's planet. */
-const flat = 0.64;
+const flat = 0.56;
+
+/** A galaxy's picture, for a place one wide, and how far down it the middle is: over the name, so the whole swirl shows. */
+const galaxy = { width: 1.5, middle: 0.34 };
 
 /** A cloud's picture, for a place one wide, and how far down it the middle of the puff is. */
-const cloud = { width: 1.28, height: 0.92, middle: 0.47 };
+const cloud = { width: 1.36, height: 1.06, middle: 0.5 };
 
 /**
  * One place to go: a turning galaxy at night and a cloud by day, with its name
@@ -39,8 +45,15 @@ export function FloatingPlace({
   const still = useReducedMotion();
   const night = time === 'night';
   const letters = Math.max(17, width * 0.12);
-  const symbol = letters * 1.75;
+  const symbol = letters * (night ? 1.45 : 1.75);
   const height = width * 0.72;
+  const { pointed, pointing } = usePointed();
+  const title = night ? twoLines(place.title) : place.title;
+  /** The name's own box at night, just under the galaxy. */
+  const tall = letters * 1.24 * title.split('\n').length;
+  const top = height * 0.74;
+  const small = Math.max(0.7, 15 / letters);
+  const disk = width * galaxy.width;
   const tilt = -14 + (index - 2) * 7;
   return (
     <Animated.View
@@ -52,7 +65,10 @@ export function FloatingPlace({
         !still && across[index % across.length],
       ]}
     >
-      <Animated.View style={[StyleSheet.absoluteFill, !still && up[index % up.length]]}>
+      <Animated.View
+        {...pointing}
+        style={[StyleSheet.absoluteFill, !still && up[index % up.length]]}
+      >
         <Livens light={place.glow} style={StyleSheet.absoluteFill}>
           <Pressable
             accessibilityRole="link"
@@ -66,26 +82,22 @@ export function FloatingPlace({
                 style={[
                   styles.spot,
                   {
-                    width,
-                    height: width,
-                    top: (height - width) / 2,
+                    width: disk,
+                    height: disk,
+                    top: height * galaxy.middle - disk / 2,
                     transform: [{ rotate: `${tilt}deg` }, { scaleY: flat }],
                   },
                 ]}
               >
-                {/* The middle turns faster than the arms, so the whole galaxy swirls. */}
-                {(['arms', 'middle'] as const).map((part) => (
-                  <Animated.View
-                    key={part}
-                    style={[
-                      StyleSheet.absoluteFill,
-                      !still && swirling[part],
-                      { animationDelay: `${-5 * index}s` },
-                    ]}
-                  >
-                    <Image source={place.shape.night} accessible={false} style={styles[part]} />
-                  </Animated.View>
-                ))}
+                <Animated.View
+                  style={[StyleSheet.absoluteFill, !still && swirling[index % swirling.length]]}
+                >
+                  <Image
+                    source={place.shape.night}
+                    accessible={false}
+                    style={StyleSheet.absoluteFill}
+                  />
+                </Animated.View>
               </View>
             ) : (
               <Image
@@ -102,28 +114,73 @@ export function FloatingPlace({
                 ]}
               />
             )}
-            <View pointerEvents="none" style={styles.words}>
-              <Image
-                source={place.icon[time]}
-                accessible={false}
-                style={[{ width: symbol, height: symbol, marginBottom: letters * -0.22 }]}
-              />
-              <Text
-                style={[
-                  styles.name,
-                  { fontSize: letters, lineHeight: letters * 1.24 },
-                  lettering(time, letters, place.glow),
-                ]}
+            <Animated.View
+              pointerEvents="none"
+              style={
+                night
+                  ? [
+                      styles.under,
+                      !still && motion.rising,
+                      { top, height: tall },
+                      // Small under its galaxy, then big and bright over it (Vanessa, 12-29).
+                      {
+                        transform: pointed
+                          ? [
+                              { translateY: height * galaxy.middle - top - tall / 2 },
+                              { scale: 1.25 },
+                            ]
+                          : [{ translateY: ((small - 1) * tall) / 2 }, { scale: small }],
+                      },
+                    ]
+                  : styles.words
+              }
+            >
+              {night && (
+                <Animated.View
+                  style={[
+                    styles.halo,
+                    {
+                      backgroundImage: `radial-gradient(closest-side, ${place.glow}, transparent)`,
+                    },
+                    motion.lighting,
+                    { opacity: pointed ? 0.5 : 0 },
+                  ]}
+                />
+              )}
+              <Puffy
+                look={{ ...clay(time, letters, place.clay[time], place.glow), icon: place.drawing }}
               >
-                {place.title}
-              </Text>
-            </View>
+                <View style={night && styles.row}>
+                  <Image
+                    source={place.icon[time]}
+                    accessible={false}
+                    style={[
+                      { width: symbol, height: symbol },
+                      !night && styles.top,
+                      !night && { marginBottom: letters * -0.22 },
+                    ]}
+                  />
+                  <Text
+                    style={[
+                      styles.name,
+                      { fontSize: letters, lineHeight: letters * 1.24 },
+                      lettering(time, letters, place.glow),
+                    ]}
+                  >
+                    {title}
+                  </Text>
+                </View>
+              </Puffy>
+            </Animated.View>
           </Pressable>
         </Livens>
       </Animated.View>
     </Animated.View>
   );
 }
+
+/** A long name breaks before its last word, so its symbol sits right beside it. */
+const twoLines = (title: string) => (title.length > 13 ? title.replace(/ (?=\S+$)/, '\n') : title);
 
 /** A crisp border round letters, drawn as copies of them in a circle. */
 const bordered = (color: string, thick: number) =>
@@ -155,30 +212,54 @@ export function lettering(time: TimeOfDay, size: number, light: string) {
   });
 }
 
+/** Puffy letters like the sticker chart's stars (Vanessa, 12-29), with the border and light of `lettering`. */
+export function clay(time: TimeOfDay, size: number, color: string, light: string): PuffLook {
+  return time === 'night'
+    ? { size, color, edge: '#1f0d5c', glow: light }
+    : { size, color, edge: '#ffffff', glow: light };
+}
+
 const styles = StyleSheet.create({
   spot: { position: 'absolute' },
-  arms: { flex: 1 },
-  middle: { flex: 1, transform: [{ scale: 0.6 }], opacity: 0.75 },
   button: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   // A long name takes two lines, so it stays on its cloud.
   words: { alignItems: 'center', width: '92%' },
-  name: { fontFamily: playful, fontWeight: 700, textAlign: 'center' },
+  under: {
+    position: 'absolute',
+    left: '-15%',
+    width: '130%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  halo: { position: 'absolute', left: '-8%', right: '-8%', top: '-55%', bottom: '-55%' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  top: { alignSelf: 'center' },
+  name: { flexShrink: 1, fontFamily: playful, fontWeight: 700, textAlign: 'center' },
+});
+
+const soft = { transitionDuration: '0.35s', transitionTimingFunction: 'ease-out' } as const;
+const motion = css.create({
+  rising: { ...soft, transitionProperty: 'transform' },
+  lighting: { ...soft, transitionProperty: 'opacity' },
 });
 
 const turn = css.keyframes({
   '0%': { transform: [{ rotate: '0deg' }] },
   '100%': { transform: [{ rotate: '-360deg' }] },
 });
-const swirl = (seconds: number) =>
-  css.create({
-    swirl: {
-      animationName: turn,
-      animationDuration: `${seconds}s`,
-      animationIterationCount: 'infinite',
-      animationTimingFunction: 'linear',
-    },
-  }).swirl;
-const swirling = { arms: swirl(30), middle: swirl(17) };
+/** One slow turn, its arms trailing; no two galaxies face the same way. */
+const swirling = [0, 1, 2, 3, 4].map(
+  (i) =>
+    css.create({
+      swirl: {
+        animationName: turn,
+        animationDuration: '28s',
+        animationIterationCount: 'infinite',
+        animationTimingFunction: 'linear',
+        animationDelay: `${-5 * i}s`,
+      },
+    }).swirl,
+);
 
 const upName = css.keyframes({
   '0%': { transform: [{ translateY: 8 }] },
