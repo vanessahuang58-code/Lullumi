@@ -27,10 +27,8 @@ import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
-import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
-import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
 import { chooseFriend, earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -219,9 +217,6 @@ function BookFlow({
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);
-  const prizes = useSuspense(getPrizes);
-  const avatar = useSuspense(getAvatarLook);
-  const prizeWaits = nextToOpen(prizes, avatar) !== undefined;
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.
@@ -507,9 +502,8 @@ function BookFlow({
   }
 
   // What bedtime saves for the day, in one calm line.
-  const inTheMorning = prizeWaits
-    ? copy.prizeInTheMorning
-    : earned === 'tryAloud'
+  const inTheMorning =
+    earned === 'tryAloud'
       ? stickerWords[language].earned.tryAloud
       : stickerWords[language].inTheMorning;
 
@@ -609,18 +603,26 @@ function BookFlow({
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
             {night ? (
-              // Bedtime ends calmly: the boxes wait on the home page for the day.
-              <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                <Text role="body" style={[styles.center, styles.shrink]}>
-                  {inTheMorning}
-                </Text>
-                <ReadToMe
-                  size="small"
+              // Bedtime ends calmly: only a prize just won opens now, and stickers wait for the day.
+              <Suspense fallback={null}>
+                <MysteryPrize
+                  words={copy.prize}
                   language={language}
-                  text={inTheMorning}
-                  label={copy.readItToMe}
+                  otherwise={
+                    <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                      <Text role="body" style={[styles.center, styles.shrink]}>
+                        {inTheMorning}
+                      </Text>
+                      <ReadToMe
+                        size="small"
+                        language={language}
+                        text={inTheMorning}
+                        label={copy.readItToMe}
+                      />
+                    </Inline>
+                  }
                 />
-              </Inline>
+              </Suspense>
             ) : (
               <>
                 {earned ? (

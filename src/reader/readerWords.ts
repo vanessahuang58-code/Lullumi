@@ -71,8 +71,6 @@ export interface ReaderWords {
   readonly bookStar: string;
   readonly claw: ClawWords;
   readonly prize: PrizeWords;
-  /** At bedtime, when a mystery prize was earned. */
-  readonly prizeInTheMorning: string;
   readonly tellAGrownUp: string;
   /** Said when a word that isn't for stories vanishes from the name box. */
   readonly tuckedAway: string;
@@ -134,8 +132,6 @@ const en: ReaderWords = {
     won: (friend) => `You got ${friend}!`,
   },
   prize: englishPrizeWords,
-  prizeInTheMorning:
-    '🎁 A mystery prize is waiting for you! It will be on the home page in the morning.',
   tuckedAway,
   tellAGrownUp,
 };
@@ -227,8 +223,6 @@ const es: ReaderWords = {
     another: 'Abrir otra caja',
     readItToMe: 'Léemelo',
   },
-  prizeInTheMorning:
-    '🎁 ¡Te espera un premio sorpresa! Estará en la página de inicio por la mañana.',
   tuckedAway: 'Lumi guardó una palabra que no es para cuentos.',
   tellAGrownUp:
     'Eso suena muy importante. Si alguien te está haciendo daño, o te sientes triste o con miedo, por favor cuéntaselo a un adulto de confianza, como tu maestra o maestro, tu mamá, tu papá u otro adulto que te cuide. No vas a tener problemas por contarlo.',
@@ -316,7 +310,6 @@ const zh: ReaderWords = {
     another: '再开一个盒子',
     readItToMe: '读给我听',
   },
-  prizeInTheMorning: '🎁 有一份神秘奖品在等你！明天早上在首页就能打开。',
   tuckedAway: 'Lumi把一个不适合故事的词收起来了。',
   tellAGrownUp:
     '这听起来很重要。如果有人伤害你，或者你觉得难过、害怕，请告诉一个你信任的大人，比如老师、爸爸妈妈，或者其他保护你的大人。你没有做错事。',
