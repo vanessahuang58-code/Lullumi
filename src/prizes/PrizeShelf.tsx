@@ -21,8 +21,9 @@ export function PrizeShelf() {
 }
 
 /**
- * Whether a mystery box waits to be opened, by day only: a prize earned at
- * bedtime is opened in the morning, so nights stay calm.
+ * Whether a mystery box waits to be opened. A prize earned at bedtime is opened
+ * in the morning, so nights stay calm; only the very first one shows at any
+ * hour, so a child who makes a character in the evening gets the gift for it.
  */
 export function usePrizeWaiting(): boolean {
   const hydrated = useHydrated();
@@ -32,5 +33,6 @@ export function usePrizeWaiting(): boolean {
   useFetch(getAvatarLook, ...args);
   const prizes = useCache(getPrizes, ...args);
   const look = useCache(getAvatarLook, ...args);
-  return mode !== 'night' && !!(prizes && look && nextToOpen(prizes, look));
+  if (!prizes || !look || !nextToOpen(prizes, look)) return false;
+  return mode !== 'night' || prizes.won.length === 0;
 }
