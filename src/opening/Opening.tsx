@@ -69,11 +69,16 @@ export function Opening() {
   const hydrated = useHydrated();
   const still = useReducedMotion();
   const [loaded, setLoaded] = useState(0);
+  // Stays off when the opening leaves without having played, so the first moment fades as it is.
+  const [going, setGoing] = useState(false);
   const shows = phase === 'waiting' || phase === 'playing';
   if (phase === 'waiting' && hydrated && playedToday()) setPhase('gone');
   // Someone who goes to another page meanwhile, with the Back button say, wants that page.
   else if (shows && (path !== '/' || (hydrated && still))) setPhase('leaving');
-  else if (phase === 'waiting' && hydrated && loaded >= awaited) setPhase('playing');
+  else if (phase === 'waiting' && hydrated && loaded >= awaited) {
+    setPhase('playing');
+    setGoing(true);
+  }
 
   useEffect(() => {
     if (phase === 'gone') return;
@@ -103,7 +108,7 @@ export function Opening() {
           setPhase('leaving');
         }}
       >
-        <Scene going={phase !== 'waiting' && !still} later={hydrated && !still} onLoad={onLoad} />
+        <Scene going={going && !still} later={hydrated && !still} onLoad={onLoad} />
         {hydrated && <Text style={styles.skip}>Skip</Text>}
       </Pressable>
     </Animated.View>
