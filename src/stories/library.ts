@@ -2206,6 +2206,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/beauty-the-beast-and-the-borrowed-stars'),
   },
   {
+    id: 'rapunzel-and-the-blossom-tower',
+    title: 'Rapunzel and the Blossom Tower',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'In a gray wood where nothing grows, Rapunzel is locked in a tower, and magic flowers open in her braid to show what she feels. She and {name} grow a secret staircase out of songs. Then the witch finds it, and the biggest storm in the world begins.',
+    pages: 26,
+    load: () => import('./starter/rapunzel-and-the-blossom-tower'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

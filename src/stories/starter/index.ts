@@ -385,6 +385,7 @@ import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import rainyDayRestaurant from './rainy-day-restaurant';
 import rakhiThatRolledAway from './rakhi-that-rolled-away';
+import rapunzelAndTheBlossomTower from './rapunzel-and-the-blossom-tower';
 import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import rascalNeverLoses from './rascal-never-loses';
 import recessOnTheMoon from './recess-on-the-moon';
@@ -775,6 +776,7 @@ export const starterStories: readonly StarterStory[] = [
   tinSoldierAndThePaperDancer,
   twelvePrincessesAndTheThirteenthSwan,
   beautyTheBeastAndTheBorrowedStars,
+  rapunzelAndTheBlossomTower,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,
