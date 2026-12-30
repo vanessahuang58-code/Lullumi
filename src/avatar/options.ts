@@ -538,6 +538,13 @@ export const accessories = [
     back: 'backpackBehind',
     only: 'boy',
   },
+  {
+    name: 'Starry backpack',
+    place: 'bag',
+    sheet: 'piece',
+    frame: 'starPack',
+    back: 'starPackBehind',
+  },
   { name: 'Guitar', place: 'bag', sheet: 'strap', frame: 'guitar' },
   { name: 'Ice cream', place: 'bag', sheet: 'hand', frame: 'cone' },
   { name: 'Ice pop', place: 'bag', sheet: 'hand', frame: 'pop' },

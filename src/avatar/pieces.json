@@ -27,7 +27,8 @@
         "Orange tracksuit",
         "Basketball set",
         "Star hero",
-        "Wizard student"
+        "Wizard student",
+        "Space hoodie"
       ]
     }
   },
@@ -59,7 +60,8 @@
         "Orange tracksuit",
         "Basketball set",
         "Star hero",
-        "Wizard student"
+        "Wizard student",
+        "Space hoodie"
       ]
     }
   },
@@ -186,7 +188,8 @@
         "Golden ball gown",
         "Starry ball gown",
         "Ocean gown",
-        "Moon hero"
+        "Moon hero",
+        "Space hoodie"
       ],
       "boy": [
         "Zip hoodie",
@@ -213,7 +216,8 @@
         "Orange tracksuit",
         "Basketball set",
         "Star hero",
-        "Wizard student"
+        "Wizard student",
+        "Space hoodie"
       ]
     },
     "boy": [137.0, 253.0, 74.0, 67.0]
@@ -330,7 +334,8 @@
         "Golden ball gown",
         "Starry ball gown",
         "Ocean gown",
-        "Moon hero"
+        "Moon hero",
+        "Space hoodie"
       ],
       "boy": [
         "Zip hoodie",
@@ -357,7 +362,8 @@
         "Orange tracksuit",
         "Basketball set",
         "Star hero",
-        "Wizard student"
+        "Wizard student",
+        "Space hoodie"
       ]
     },
     "boy": [130.0, 266.0, 87.0, 56.0]
@@ -413,7 +419,8 @@
         "Golden ball gown",
         "Starry ball gown",
         "Ocean gown",
-        "Moon hero"
+        "Moon hero",
+        "Space hoodie"
       ],
       "boy": [
         "Zip hoodie",
@@ -440,7 +447,8 @@
         "Orange tracksuit",
         "Basketball set",
         "Star hero",
-        "Wizard student"
+        "Wizard student",
+        "Space hoodie"
       ]
     },
     "boy": [135.0, 255.0, 78.0, 58.0]
@@ -473,7 +481,8 @@
         "Golden ball gown",
         "Starry ball gown",
         "Ocean gown",
-        "Moon hero"
+        "Moon hero",
+        "Space hoodie"
       ],
       "boy": [
         "Zip hoodie",
@@ -500,7 +509,8 @@
         "Orange tracksuit",
         "Basketball set",
         "Star hero",
-        "Wizard student"
+        "Wizard student",
+        "Space hoodie"
       ]
     },
     "boy": [136.0, 252.0, 76.0, 59.0]
@@ -699,5 +709,82 @@
   "knitPink": { "girl": [167.0, 181.0, 78.0, 104.0], "boy": [107.0, 231.0, 129.0, 166.0] },
   "knitPinkBehind": { "girl": [167.0, 181.0, 78.0, 104.0], "boy": [107.0, 231.0, 129.0, 166.0] },
   "knitGalaxy": { "girl": [167.0, 181.0, 78.0, 104.0], "boy": [107.0, 231.0, 129.0, 166.0] },
-  "knitGalaxyBehind": { "girl": [167.0, 181.0, 78.0, 104.0], "boy": [107.0, 231.0, 129.0, 166.0] }
+  "knitGalaxyBehind": { "girl": [167.0, 181.0, 78.0, 104.0], "boy": [107.0, 231.0, 129.0, 166.0] },
+  "starPack": {
+    "boy": [100, 236, 176, 156],
+    "girl": [152.854, 182.64, 130.24, 115.44],
+    "under": {
+      "boy": [
+        "Zip hoodie",
+        "Star jacket",
+        "Polo shirt",
+        "Fleece denim jacket",
+        "Varsity jacket",
+        "Flannel shirt",
+        "Star sweatshirt",
+        "Sporty tee",
+        "Quarter-zip sweater",
+        "Suit jacket",
+        "Leather jacket",
+        "Tropical shirt",
+        "Striped polo",
+        "Slate suit jacket",
+        "Cable sweater",
+        "Turtleneck",
+        "Wolf polo look",
+        "Karate uniform",
+        "Pirate outfit",
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Basketball set",
+        "Star hero",
+        "Wizard student",
+        "Space hoodie"
+      ],
+      "girl": [
+        "Star blouse",
+        "Moon hoodie",
+        "Cable knit sweater",
+        "Flutter top",
+        "Star tee",
+        "Soft long sleeve",
+        "Star sweater",
+        "Chunky cardigan",
+        "Bomber jacket",
+        "Zip hoodie",
+        "Denim jacket",
+        "Leather jacket",
+        "Star dress",
+        "Ruffle dress",
+        "Collar dress",
+        "Pinafore",
+        "Overalls",
+        "Long overalls",
+        "Karate uniform",
+        "Pirate outfit",
+        "Pink princess gown",
+        "Golden ball gown",
+        "Starry ball gown",
+        "Ocean gown",
+        "Moon hero",
+        "Space hoodie"
+      ]
+    }
+  },
+  "starPackBehind": {
+    "boy": [36, 239, 179.2, 210.0],
+    "girl": [123, 183, 128.667, 153.0],
+    "under": {
+      "boy": [
+        "Windbreaker",
+        "Puffer vest",
+        "Orange tracksuit",
+        "Wizard student",
+        "Karate uniform",
+        "Star hero"
+      ],
+      "girl": ["Moon hero", "Chunky cardigan", "Moon hoodie", "Zip hoodie", "Space hoodie"]
+    }
+  }
 }
