@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { a11yState, Pressable, SilkProvider, Text } from '@reactive/silk-native';
+import { SilkProvider, Text } from '@reactive/silk-native';
 import { Stack as Screen, type Href } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -7,23 +7,22 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
 import { getAvatarLook } from '@/avatar/look';
-import { goalInfo, goalNow, goalTabs, nextGoal, type GoalNow } from '@/goals/goalInfo';
-import { checkGoals, getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
+import { GoalCard, goalPaper } from '@/goals/GoalCard';
+import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
+import { checkGoals, getGoals, pickGoal, weekOf } from '@/goals/goals';
+import { NightVeil } from '@/modes/NightVeil';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { getPrizes, prizesLeft } from '@/prizes/prizes';
-import { stickerArt } from '@/stickers/art';
 import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
-import { brand, playful, schemeSurfaces, reward } from '@/theme/palette';
+import { playful, reward, schemeSurfaces } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { Image } from '@/ui/Image';
 import { SkyPage } from '@/ui/Page';
 import { PillTabs } from '@/ui/PillTabs';
-import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 import { paintedTitle } from '@/ui/paintedTitle';
-import { StarIcon } from '@/ui/StarIcon';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
@@ -86,7 +85,13 @@ function GoalsPage() {
             </View>
             <LumiHello hello={tab.hello} line={tab.line} />
             {/* Bedtime stays calm: presents wait for the day. */}
-            {mode === 'night' ? null : (
+            {mode === 'night' ? (
+              prizes.waiting.length > 0 ? (
+                <Text style={[goalPaper, styles.present, styles.waits]}>
+                  🎁 Your present is waiting. You can open it in the morning!
+                </Text>
+              ) : null
+            ) : (
               <Suspense fallback={null}>
                 <Presents />
               </Suspense>
@@ -119,6 +124,7 @@ function GoalsPage() {
             </View>
           </View>
         </SkyPage>
+        <NightVeil />
       </View>
     </SilkProvider>
   );
@@ -127,73 +133,7 @@ function GoalsPage() {
 /** A present won and not opened yet; the page keeps showing the one just opened. */
 function Presents() {
   return (
-    <MysteryPrize
-      frame={(present) => <View style={[styles.card, styles.present]}>{present}</View>}
-    />
-  );
-}
-
-function GoalCard({
-  now,
-  on,
-  onPick,
-}: {
-  readonly now: GoalNow;
-  readonly on: boolean;
-  readonly onPick: (goal: GoalId) => void;
-}) {
-  const { goal, title, at, of, done, gives } = now;
-  const { friend, how } = goalInfo[goal];
-  const win = done
-    ? gives === 'star'
-      ? 'You won a star!'
-      : 'You won a present!'
-    : gives === 'star'
-      ? 'Win a star'
-      : 'Win a present';
-  return (
-    <View style={[styles.card, styles.goal, on && styles.goalOn, done && styles.goalDone]}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${title}. ${win}. ${at} of ${of} done`}
-        {...a11yState({ selected: on, disabled: done })}
-        disabled={done}
-        onPress={() => onPick(goal)}
-        style={styles.pick}
-      >
-        <Image
-          source={stickerArt[friend][done ? 1 : 0]}
-          style={styles.friend}
-          contentFit="contain"
-          accessible={false}
-        />
-        <View style={styles.words}>
-          <Text style={styles.name}>{title}</Text>
-          <View style={styles.win}>
-            {gives === 'star' ? <StarIcon size={24} /> : <Text accessible={false}>🎁</Text>}
-            <Text style={styles.small}>{win}</Text>
-          </View>
-          {of <= 10 ? (
-            <View style={styles.dots}>
-              {Array.from({ length: of }, (_, i) => (
-                <View key={i} style={[styles.dot, i < at && styles.dotOn]} />
-              ))}
-            </View>
-          ) : (
-            <View style={styles.bar}>
-              <View style={[styles.barFill, { width: `${(at / of) * 100}%` }]} />
-            </View>
-          )}
-        </View>
-      </Pressable>
-      <View>
-        <ReadToMe
-          size="small"
-          text={`${title}. ${done ? 'You did it!' : `${how} ${win}.`}`}
-          label={`Read this goal out loud: ${title}`}
-        />
-      </View>
-    </View>
+    <MysteryPrize frame={(present) => <View style={[goalPaper, styles.present]}>{present}</View>} />
   );
 }
 
@@ -201,54 +141,13 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: reward.haze },
   column: { width: '100%', maxWidth: 680, alignSelf: 'center', gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  words: { flex: 1, gap: 4 },
-  name: {
+  goals: { gap: 20, marginVertical: 6 },
+  present: { padding: 16 },
+  waits: {
     fontFamily: playful,
     fontSize: 19,
     lineHeight: 23,
     color: schemeSurfaces.light.textPrimary,
   },
-  small: { fontSize: 15, lineHeight: 20, color: schemeSurfaces.light.textPrimary, flexShrink: 1 },
-  goals: { gap: 20, marginVertical: 6 },
-  // The soft light keeps a card in front of the painting.
-  card: {
-    borderRadius: 26,
-    borderWidth: 4,
-    borderColor: reward.light,
-    backgroundColor: reward.light,
-    boxShadow: reward.cardGlow,
-  },
-  present: { padding: 16 },
-  goal: { flexDirection: 'row', alignItems: 'center', paddingRight: 12 },
-  goalOn: {
-    borderColor: reward.picked,
-    boxShadow: reward.pickedGlow,
-  },
-  goalDone: {
-    backgroundColor: reward.wonPaper,
-    borderColor: reward.star,
-    boxShadow: `0 0 12px 3px ${reward.wonGlow}, 0 0 32px 8px ${brand.starGlow}`,
-  },
-  pick: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 4, paddingRight: 8 },
-  friend: { width: 104, height: 104 },
-  win: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 3 },
-  dot: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 2.5,
-    borderStyle: 'dashed',
-    borderColor: reward.slot,
-  },
-  dotOn: { borderStyle: 'solid', borderColor: reward.star, backgroundColor: reward.star },
-  bar: {
-    height: 14,
-    borderRadius: 7,
-    overflow: 'hidden',
-    backgroundColor: reward.track,
-    marginTop: 3,
-  },
-  barFill: { height: '100%', borderRadius: 7, backgroundColor: reward.star },
   go: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
 });

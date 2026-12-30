@@ -17,13 +17,19 @@ export function agreedToOlderPromise(family: DeviceOk, account: AccountOk): bool
   return (family.consentVersion !== '' || account.consented) && !isCurrent(family, account);
 }
 
-/** Whether this family's OK covers today's promise. When that can't be read, it doesn't. */
-export async function familyAgrees(): Promise<boolean> {
+/** Which privacy promise a grown-up last agreed to: today's, an earlier one, or none yet. */
+export type FamilyOk = 'today' | 'earlier' | 'none' | 'unknown';
+
+/** This family's OK, wherever it is kept; `unknown` when that can't be read. */
+export async function familyOk(): Promise<FamilyOk> {
   try {
     const { consentVersion = '' } = await getFamilyProfile();
     // The device's own answer first: the account service can be slow.
-    return agreedToPromise({ consentVersion }) || agreedToPromise(await getAccount());
+    if (agreedToPromise({ consentVersion })) return 'today';
+    const account = await getAccount();
+    if (agreedToPromise(account)) return 'today';
+    return agreedToOlderPromise({ consentVersion }, account) ? 'earlier' : 'none';
   } catch {
-    return false;
+    return 'unknown';
   }
 }

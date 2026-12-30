@@ -1,3 +1,4 @@
+import { HeartButton } from '@/stories/HeartButton';
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link, useIsFocused } from 'expo-router';
@@ -38,6 +39,7 @@ import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
+import { markStoryRead } from '@/crew/storyGalaxy';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord, tokens } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
@@ -64,6 +66,7 @@ import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
 import type { Book } from './books';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
+import { useWayBack } from './useWayBack';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { Question } from './Question';
@@ -105,7 +108,7 @@ export function BookReader({ book }: { readonly book: Book }) {
   const { mode } = useTimeOfDay();
   const [night] = useState(mode === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
-  const [limited] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
+  const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
   const [look, setLook] = useState<HeroLookValues>(kept);
@@ -206,12 +209,13 @@ function BookFlow({
   const { story } = book;
   const language = book.language ?? 'en';
   const copy = readerWords[language];
+  const wayBack = useWayBack(copy);
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const nightKey = useClock(nightOf);
+  const nightKey = useClock((now) => nightOf(now, modes.dayFrom), `${modes.dayFrom}`);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);
@@ -321,6 +325,8 @@ function BookFlow({
     setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
+    // A companion story lights its star in the story galaxy on the companions page.
+    void ctrl.fetch(markStoryRead, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
   }
 
@@ -428,7 +434,7 @@ function BookFlow({
             <SparkButton soft onPress={() => setPlace({ at: 'cover' })}>
               {copy.readAgain}
             </SparkButton>
-            <SparkLink href="/library">{copy.shelf}</SparkLink>
+            <SparkLink href={wayBack.href}>{wayBack.button}</SparkLink>
           </Inline>
         }
       />
@@ -961,6 +967,7 @@ function Cover({
 }) {
   const { story } = book;
   const copy = readerWords[book.language ?? 'en'];
+  const wayBack = useWayBack(copy);
   const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
@@ -978,7 +985,7 @@ function Cover({
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back="/library" backLabel={copy.backToShelf} replace dim={night}>
+    <PageTitle back={wayBack.href} backLabel={wayBack.label} replace dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1002,6 +1009,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
     </Inline>
   );
   const reading = (
@@ -1186,6 +1194,7 @@ function Ending({
   readonly children?: ReactNode;
 }) {
   const copy = readerWords[book.language ?? 'en'];
+  const wayBack = useWayBack(copy);
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
@@ -1212,9 +1221,9 @@ function Ending({
               {copy.readAgain}
             </Button>
           ) : null}
-          <Link href="/library" replace asChild>
+          <Link href={wayBack.href} replace asChild>
             <Button tone="accent" size="lg">
-              {copy.shelf}
+              {wayBack.button}
             </Button>
           </Link>
         </Inline>

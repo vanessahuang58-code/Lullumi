@@ -623,9 +623,10 @@ describe('MakeStory story starters', () => {
   it('makes the book as long as picked, and keeps the pick', async () => {
     await renderForm();
     const length = (name: RegExp) => screen.getByRole('radio', { name });
-    expect(length(/Medium, 10 pages/).getAttribute('aria-checked')).toBe('true');
-    fireEvent.click(length(/Long, 16 pages/));
-    await waitFor(() => expect(length(/Long, 16 pages/).getAttribute('aria-checked')).toBe('true'));
+    expect(length(/Short, 8 to 10 pages/).getAttribute('aria-checked')).toBe('true');
+    const long = length(/Long, 14 to 18 pages/);
+    fireEvent.click(long);
+    await waitFor(() => expect(long.getAttribute('aria-checked')).toBe('true'));
     expect(loadSaved('reader-settings')).toMatchObject({ bookLength: 'long' });
     forget('reader-settings');
   });

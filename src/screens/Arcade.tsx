@@ -11,9 +11,10 @@ import { games, type GameInfo } from '@/games/games';
 import { paintedPages } from '@/reader/paintedPages';
 import { mightHear } from '@/reading/listen';
 import { getVocab, saveVocab, startLevel, vocabValues } from '@/reading/vocab';
-import { icyLine, storybook } from '@/theme/palette';
+import { icyLine, playful, storybook } from '@/theme/palette';
 import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
+import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { Glass } from '@/ui/Glass';
@@ -28,7 +29,7 @@ export function Arcade() {
       <Screen.Screen options={{ title: 'Star Arcade' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle>🕹️ Star Arcade</PageTitle>
+          <PageTitle cute>🕹️ Star Arcade</PageTitle>
           {/* The grade and stars are saved on the device, so they wait for the page to run. */}
           {hydrated ? (
             <Suspense fallback={<Waiting text="Opening the arcade…" />}>
@@ -70,11 +71,13 @@ function Machines() {
         />
       </Inline>
       <Stack gap="3">
-        <Link href="/words" asChild>
-          <Button tone="accent" variant="soft" size="lg" style={styles.words}>
-            ⭐ My word stars
-          </Button>
-        </Link>
+        <Livens round={999} style={styles.words}>
+          <Link href="/words" asChild>
+            <Button tone="accent" variant="soft" size="lg">
+              ⭐ My word stars
+            </Button>
+          </Link>
+        </Livens>
         <LearnCard />
         {forGrade.map((game) => (
           <Machine key={game.id} game={game} canPlay={!game.listens || canListen} />
@@ -84,6 +87,9 @@ function Machines() {
   );
 }
 
+/** How a wide card lights up when it is pointed at. */
+const lights = { round: 24, grow: 1.012, light: '#c9b6ff' } as const;
+
 const foxCover = paintedPages.get('fox-cub-who-followed-the-moon')![0]!;
 const learnBlurb = 'Pick a book and learn its words!';
 
@@ -91,7 +97,7 @@ const learnBlurb = 'Pick a book and learn its words!';
 function LearnCard() {
   return (
     <Inline gap="3" align="center" wrap="nowrap">
-      <View style={styles.grow}>
+      <Livens {...lights} style={styles.grow}>
         <Link href="/learn" asChild>
           <Card
             interactive="true"
@@ -102,15 +108,17 @@ function LearnCard() {
             <Inline gap="4" align="center" wrap="nowrap">
               <Image source={foxCover} contentFit="cover" alt="" style={styles.cover} />
               <Stack gap="1" style={styles.shrink}>
-                <Heading level="2" size="sm">
+                <Heading level="2" size="sm" style={styles.title}>
                   📖 Learn with a book
                 </Heading>
-                <Text role="bodySm">{learnBlurb}</Text>
+                <Text role="bodySm" style={styles.blurb}>
+                  {learnBlurb}
+                </Text>
               </Stack>
             </Inline>
           </Card>
         </Link>
-      </View>
+      </Livens>
       <ReadToMe size="small" text={`Learn with a book. ${learnBlurb}`} />
     </Inline>
   );
@@ -135,13 +143,13 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           style={[styles.host, !canPlay && styles.faded]}
         />
         <Stack gap="1" style={styles.shrink}>
-          <Heading level="2" size="sm">
+          <Heading level="2" size="sm" style={styles.title}>
             {game.title}
           </Heading>
-          <Text role="bodySm" tone="secondary">
+          <Text role="bodySm" tone="secondary" style={styles.blurb}>
             {game.blurb}
           </Text>
-          <Text role="label" tone="accent">
+          <Text role="label" tone="accent" style={styles.friend}>
             {`${game.icon} with ${game.host.name}`}
           </Text>
           {canPlay ? null : (
@@ -180,11 +188,11 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
   }
   return (
     <Inline gap="3" align="center" wrap="nowrap">
-      <View style={styles.grow}>
+      <Livens {...lights} style={styles.grow}>
         <Link href={{ pathname: '/play', params: { game: game.id } }} asChild>
           {card}
         </Link>
-      </View>
+      </Livens>
       {hear}
     </Inline>
   );
@@ -195,7 +203,10 @@ const styles = StyleSheet.create({
   grow: { flex: 1, flexShrink: 1 },
   off: { borderStyle: 'dashed' },
   faded: { opacity: 0.45 },
-  host: { width: 72, height: 88 },
+  host: { width: 96, height: 96 },
+  title: { fontFamily: playful, fontSize: 22, lineHeight: 28 },
+  blurb: { fontFamily: playful, fontSize: 16, lineHeight: 22 },
+  friend: { fontFamily: playful, fontSize: 15, lineHeight: 20 },
   // The Lullumi line of icy blue and purple light.
   machine: {
     borderWidth: 1.5,

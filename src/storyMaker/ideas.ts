@@ -77,7 +77,7 @@ const gentlePeople = new Set(
 const clauseStarts = new Set(['who', 'which', 'can', 'could', 'to']);
 
 /** Small words that never pick an ingredient. */
-const skipWords = new Set(
+export const skipWords: ReadonlySet<string> = new Set(
   'a an the and or but of to in on at by for with from about story stories who that which can could loves love likes like wants want is was has had named called very really big little small tiny one two some lots it its they them he she his her my me we our you your i this there when then so not no yes go goes went make makes made day'.split(
     ' ',
   ),

@@ -2,18 +2,41 @@ import type { ModeChoice } from './settings';
 
 export type TimeOfDay = 'day' | 'night';
 
-/** When Auto turns to Night in the evening, and back to Day in the morning (24-hour clock). */
-export const nightHours = { from: 19, to: 6 } as const;
+/** When Night starts and when Day does, on the 24-hour clock; 19.5 is half past seven. */
+export interface DayHours {
+  readonly nightFrom: number;
+  readonly dayFrom: number;
+}
 
-/** An hour of the 24-hour clock as people say it, such as "7 pm". */
-export function clockHour(hour: number): string {
+/** What a family starts with, until a grown-up picks their own. */
+export const usualHours: DayHours = { nightFrom: 18, dayFrom: 6 };
+
+/** The usual hours for a child this old: under 5, bedtime comes an hour sooner. */
+export function usualHoursAt(age: number): DayHours {
+  return age < 5 ? { ...usualHours, nightFrom: 17 } : usualHours;
+}
+
+/** How far each start can be moved: an evening and a morning, never crossing. */
+export const hoursRange = {
+  nightFrom: { min: 16, max: 23 },
+  dayFrom: { min: 4, max: 11 },
+} as const;
+
+/** A time of the 24-hour clock as people say it, such as "7 pm" or "7:30 pm". */
+export function clockHour(time: number): string {
+  const hour = Math.floor(time);
   const twelve = hour % 12 === 0 ? 12 : hour % 12;
-  return `${twelve} ${hour < 12 ? 'am' : 'pm'}`;
+  const minutes = Math.round((time - hour) * 60);
+  return `${twelve}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''} ${hour < 12 ? 'am' : 'pm'}`;
 }
 
 /** Day or Night right now: what the grown-up picked, or by the clock for Auto. */
-export function timeOfDay(choice: ModeChoice, now: Date): TimeOfDay {
+export function timeOfDay(
+  choice: ModeChoice,
+  now: Date,
+  { nightFrom, dayFrom }: DayHours = usualHours,
+): TimeOfDay {
   if (choice !== 'auto') return choice;
-  const hour = now.getHours();
-  return hour >= nightHours.from || hour < nightHours.to ? 'night' : 'day';
+  const time = now.getHours() + now.getMinutes() / 60;
+  return time >= nightFrom || time < dayFrom ? 'night' : 'day';
 }

@@ -20,6 +20,7 @@ import starFilm from '@/assets/brand/opening/star-moves.webp';
 import starWord from '@/assets/brand/opening/star-word.webp';
 import trail from '@/assets/brand/opening/trail.webp';
 import { brand, sans } from '@/theme/palette';
+import { ownGlow } from '@/ui/glowMarks';
 import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -87,6 +88,8 @@ export function Opening() {
     <Animated.View
       style={[StyleSheet.absoluteFill, styles.opening, phase === 'leaving' && moves.leaving]}
       testID="opening"
+      // The button is the whole film, and lighting that up stutters.
+      {...ownGlow}
     >
       <Pressable
         accessibilityRole="button"

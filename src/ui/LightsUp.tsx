@@ -1,7 +1,10 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { brand } from '@/theme/palette';
+
+import { ownGlow } from './glowMarks';
+import { usePointed } from './usePointed';
 
 /** The light round a button that is under a mouse, a finger or keyboard focus. */
 const lights = StyleSheet.create({
@@ -27,16 +30,9 @@ export function LightsUp({
   readonly style?: StyleProp<ViewStyle>;
   readonly children: ReactNode;
 }) {
-  const [touched, setTouched] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const { pointed, pointing } = usePointed();
   return (
-    <View
-      onPointerEnter={() => setTouched(true)}
-      onPointerLeave={() => setTouched(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      style={[styles.box, (touched || focused) && lights[light], style]}
-    >
+    <View {...ownGlow} {...pointing} style={[styles.box, pointed && lights[light], style]}>
       {children}
     </View>
   );

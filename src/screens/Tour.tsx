@@ -18,7 +18,8 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
 
 /**
- * The library tour, after the child makes their character: Lumi by day or
+ * The library tour. Nothing leads here since the character builder opens the
+ * dashboard instead (Vanessa, 12-29). Lumi by day or
  * Luna at night shows the child, and the grown-up beside them, each part of
  * the library, then opens it.
  */

@@ -12,6 +12,7 @@ import { accessories, skinTones } from '@/avatar/options';
 import { alonePrizeArt } from '@/avatar/prizeArt';
 import { AccessoryAlone } from '@/avatar/swatches';
 import { pretendStars } from '@/goals/goals';
+import { NightVeil } from '@/modes/NightVeil';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
 import { byDesign, getShop, itemsFor, priceNow, type ShopItem } from '@/shop/shop';
 import { shopChoice, TryOn } from '@/shop/TryOn';
@@ -159,6 +160,7 @@ function ShopPage() {
             onClose={() => setTrying(undefined)}
           />
         ) : null}
+        <NightVeil />
       </View>
     </SilkProvider>
   );

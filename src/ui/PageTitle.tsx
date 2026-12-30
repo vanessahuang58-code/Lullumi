@@ -2,6 +2,8 @@ import { Button, Inline } from '@reactive/silk-native';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
+import { playful } from '@/theme/palette';
+
 import { buttonGlow } from './buttonGlow';
 import { GlowHeading } from './GlowHeading';
 
@@ -12,6 +14,7 @@ export function PageTitle({
   backLabel = 'Back home',
   replace,
   dim = false,
+  cute = false,
 }: {
   readonly children: string;
   readonly back?: Href;
@@ -20,6 +23,8 @@ export function PageTitle({
   readonly replace?: boolean;
   /** For bedtime books, where nothing glows brightly. */
   readonly dim?: boolean;
+  /** In the round, playful letters of the pages for children. */
+  readonly cute?: boolean;
 }) {
   return (
     <Inline gap="2" align="center" wrap="nowrap">
@@ -34,11 +39,14 @@ export function PageTitle({
           ←
         </Button>
       </Link>
-      <GlowHeading level="1" size="lg" style={styles.shrink}>
+      <GlowHeading level="1" size="lg" style={[styles.shrink, cute && styles.cute]}>
         {children}
       </GlowHeading>
     </Inline>
   );
 }
 
-const styles = StyleSheet.create({ shrink: { flexShrink: 1 } });
+const styles = StyleSheet.create({
+  shrink: { flexShrink: 1 },
+  cute: { fontFamily: playful },
+});

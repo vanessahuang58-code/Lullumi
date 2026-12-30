@@ -10,6 +10,7 @@ import { wovenFor, type WovenFact } from '@/facts/library';
 import { loadDictionary, type Dictionary } from '@/words/dictionary';
 import { schoolGrades, wordGrades, type SchoolGrade } from '@/words/grades';
 
+import { pagesFor } from './bookPages';
 import { readDetails, withoutLook, type FriendDetails } from './friendDetails';
 import { readIdea, isNamedThing, type Idea, type IdeaFriend } from './ideas';
 import {
@@ -71,7 +72,6 @@ import {
 import {
   mascotKinds,
   storyKinds,
-  type BookLength,
   type Companion,
   type MadeStory,
   type StoryKind,
@@ -104,8 +104,11 @@ interface PagePlan {
   readonly extras: readonly string[];
   /** The question asked after it, if any: the first starts them off, the others help them on. */
   readonly asks?: 'first' | 'next';
-  /** The page that closes the story's threads, where a kind word fits. */
-  readonly closes?: true;
+  /**
+   * On the page that closes the story's threads, where a kind word fits: how many of its last lines
+   * do that, which a true thing about the friend comes before.
+   */
+  readonly closes?: 1 | 2;
 }
 
 /** Keeps track of what this story uses and what is resting. */
@@ -225,9 +228,10 @@ export function mixStory(request: MixRequest, dictionary: Dictionary): MadeStory
     night,
     picker,
     idea,
-    length,
+    isShort: length === 'short',
+    pages: pagesFor(length, request.idea, request.grade),
   });
-  const pages = withSaid(weaveFact(plan, { place, cast, picker, length }), idea, {
+  const pages = withSaid(weaveFact(plan, { place, cast, picker }), idea, {
     palAsked: helpsLook || extraFriend !== undefined,
     helpsLook,
     isMystery: kind === 'mystery',
@@ -582,8 +586,9 @@ function drawSkeleton(
  * off the friend's quirk. A mystery reads only the shape's first page, and
  * makes its discovery before the solution.
  *
- * A short book goes from the plot straight to its solution. A long one has
- * three more small adventures on the way (`scenes`).
+ * A short book has no shape: it goes from the plot to its solution, with a
+ * twist or a small adventure (`scenes`) on the way, or both. Any other has two
+ * pages more for each small adventure, and one more when it closes unhurried.
  */
 function planPages({
   recipe,
@@ -594,18 +599,21 @@ function planPages({
   night,
   picker,
   idea,
-  length,
+  isShort,
+  pages,
 }: {
   recipe: Recipe;
   premise: Premise;
-  /** Where a long book's scenes happen. */
+  /** Where the book's scenes happen. */
   where: SceneWhere;
   parts: Parts;
   tone: Tone;
   night: boolean;
   picker: Picker;
   idea: Idea;
-  length: BookLength;
+  isShort: boolean;
+  /** How many pages to plan. */
+  pages: number;
 }): PagePlan[] {
   const isMystery = recipe.kind === 'mystery';
   const { shape, twist } = parts.skeleton;
@@ -635,14 +643,26 @@ function planPages({
   const solution: PagePlan = { lines: parts.solution, extras: ['happy'] };
   const ending: PagePlan = { lines: [parts.ending], extras: ['happy'] };
 
-  if (length === 'short') {
-    const close = { extras: ['food', 'happy'], closes: true } as const;
+  const turn: PagePlan = { lines: twist.lines, extras: ['buddy', 'worry'] };
+  const settled = twist.settles ? [twist.settles] : [];
+  // The big moment is a mystery's reveal, and any other story's twist.
+  const toBigMoment = (way: readonly PagePlan[]) =>
+    reveal.length ? asking([...way, turn], 'next') : [...asking(way, 'next'), turn];
+  const scenesFor = (count: number) =>
+    pickScenes({ count, premise, where, night, isMystery, picker, idea });
+  const close = { extras: ['food', 'happy'], closes: 1 } as const;
+
+  if (isShort) {
+    const extra = pages - barestPages;
+    const way = [...start, ...scenesFor(Math.floor(extra / 2)).flat()];
+    const turns = extra % 2 === 1;
+    const lastLines = [...(turns ? settled : []), payoff];
     return [
-      ...asking(start, 'next'),
+      ...(turns ? toBigMoment(way) : asking(way, 'next')),
       ...reveal,
       ...(reveal.length
-        ? [{ ...close, lines: [...parts.solution, payoff] }]
-        : [solution, { ...close, lines: [payoff] }]),
+        ? [{ ...close, lines: [...parts.solution, ...lastLines] }]
+        : [solution, { ...close, lines: lastLines }]),
       ending,
     ];
   }
@@ -651,54 +671,43 @@ function planPages({
     { lines: [shape.pages[0]], extras: ['place', 'smell'] },
     ...(reveal.length ? [] : [{ lines: [shape.pages[1]], extras: ['buddy', 'worry'] }]),
   ];
-  const turn: PagePlan = { lines: twist.lines, extras: ['buddy', 'worry'] };
+  const extra = pages - shapedPages;
+  const unhurried = extra % 2 === 1;
   const beforeEnd: PagePlan[] = [
     ...reveal,
     solution,
-    {
-      lines: [...(twist.settles ? [twist.settles] : []), shape.pages[2], payoff],
-      extras: ['food', 'happy'],
-      closes: true,
-    },
+    ...(unhurried
+      ? [
+          { lines: [...settled, shape.pages[2]], extras: ['happy'] },
+          { ...close, lines: [payoff] },
+        ]
+      : [{ ...close, lines: [...settled, shape.pages[2], payoff], closes: 2 as const }]),
     ending,
   ];
-  // The big moment is a mystery's reveal, and any other story's twist.
-  const toBigMoment = (way: PagePlan[]) =>
-    reveal.length ? asking([...way, turn], 'next') : [...asking(way, 'next'), turn];
-
-  if (length === 'medium') return [...start, ...toBigMoment(middle), ...beforeEnd];
-
-  const [first, second, third] = pickScenes({
-    premise,
-    where,
-    night,
-    isMystery,
-    picker,
-    idea,
-  });
-  return [
-    ...start,
-    ...first!,
-    ...asking(middle, 'next'),
-    ...toBigMoment([...second!, ...third!]),
-    ...beforeEnd,
-  ];
+  const [first = [], ...others] = scenesFor(Math.floor(extra / 2));
+  // With two more adventures before the big moment's question, there is room for one here.
+  const shaped = others.length > 1 ? asking(middle, 'next') : middle;
+  return [...start, ...first, ...toBigMoment([...shaped, ...others.flat()]), ...beforeEnd];
 }
+
+/** The pages of a short book with no twist and no small adventure. */
+const barestPages = 7;
+
+/** The pages of any other book with no small adventure. */
+const shapedPages = 10;
 
 /** The pages, with a question after the last one. */
 function asking(pages: readonly PagePlan[], asks: 'first' | 'next'): PagePlan[] {
   return pages.map((page, i) => (i === pages.length - 1 ? { ...page, asks } : page));
 }
 
-/** A long book's scenes: two pages each. */
-const scenesInLong = 3;
-
 /**
- * Small adventures for a long book, ones about what the family added first.
+ * Small adventures for a book, two pages each, ones about what the family added first.
  * None is about something the plot already tells its own story of, and a
  * mystery's hidden friend stays hidden.
  */
 function pickScenes({
+  count,
   premise,
   where,
   night,
@@ -706,6 +715,7 @@ function pickScenes({
   picker,
   idea,
 }: {
+  count: number;
   premise: Premise;
   where: SceneWhere;
   night: boolean;
@@ -734,7 +744,7 @@ function pickScenes({
     );
   const key = (scene: Scene) => `scene:${scene.id}`;
   const backKey = (l: Line) => `back:${l.tiny}`;
-  return Array.from({ length: scenesInLong }, () => {
+  return Array.from({ length: count }, () => {
     const left = usable.filter((scene) => !picker.hasUsed(key(scene)));
     const asked = left.filter(added);
     const scene = picker.pick(asked.length ? asked : left, key);
@@ -757,12 +767,7 @@ function pickScenes({
  */
 function weaveFact(
   pages: readonly PagePlan[],
-  {
-    place,
-    cast,
-    picker,
-    length,
-  }: { place: Setting; cast: Cast; picker: Picker; length: BookLength },
+  { place, cast, picker }: { place: Setting; cast: Cast; picker: Picker },
 ): readonly PagePlan[] {
   const key = ({ id }: WovenFact) => `fact:${id}`;
   const rested = wovenFor(place.id, cast.friend.kind).filter(
@@ -772,10 +777,8 @@ function weaveFact(
   const { line } = picker.pick(rested, key);
   // In the quiet moments, where nothing is at stake: a place's while the story looks around on
   // page 1, a friend's while everyone is happy near the end, before that page's closing lines.
-  const [at, linesAfter] =
-    line.when === 'friend'
-      ? [pages.findIndex((page) => page.closes), length === 'short' ? 1 : 2]
-      : [0, 0];
+  const at = line.when === 'friend' ? pages.findIndex((page) => page.closes) : 0;
+  const linesAfter = pages[at]?.closes ?? 0;
   return pages.map((page, i) =>
     i === at
       ? {
