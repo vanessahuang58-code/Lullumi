@@ -14,7 +14,7 @@ import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
 import { dashboard, openPlaces, placeWidth } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
 import { Tips } from '@/dashboard/Tips';
-import { tipsSeen } from '@/dashboard/tipList';
+import { getTipsSeen, markTipsSeen } from '@/dashboard/tipsSeen';
 import { checkGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
@@ -22,7 +22,6 @@ import { Present } from '@/dashboard/Present';
 import { getReaderSettings } from '@/reader/settings';
 import { Puffy } from '@/ui/Puffy';
 import { StickerRow } from '@/stickers/StickerMeter';
-import { loadSaved, save } from '@/storage/device';
 import { playful } from '@/theme/palette';
 import { useWide } from '@/ui/wide';
 
@@ -57,7 +56,8 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   const under = meterOverCorners(width);
   const [goalOpen, setGoalOpen] = useState(false);
   // Shown by themselves on the first visit, and again when asked for in Settings.
-  const [showTips, setShowTips] = useState(() => !loadSaved<boolean>(tipsSeen));
+  const { seen } = useSuspense(getTipsSeen);
+  const [askedTips, setAskedTips] = useState(false);
   const fitsTips = height >= leastHeight;
   const goals = useRef<ComponentRef<typeof View>>(null);
   const parents = useRef<ComponentRef<typeof View>>(null);
@@ -103,16 +103,16 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         <ParentControls />
       </View>
       <View style={[styles.rightCorner, under && styles.closer]}>
-        <QuickSettings time={time} onTips={fitsTips ? () => setShowTips(true) : undefined} />
+        <QuickSettings time={time} onTips={fitsTips ? () => setAskedTips(true) : undefined} />
       </View>
-      {showTips && fitsTips && (
+      {(askedTips || !seen) && fitsTips && (
         <Tips
           scene={scene}
           time={time}
           measured={{ goals, parents }}
           onDone={() => {
-            save(tipsSeen, true);
-            setShowTips(false);
+            setAskedTips(false);
+            void ctrl.fetch(markTipsSeen);
           }}
         />
       )}

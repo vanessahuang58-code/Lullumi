@@ -4,7 +4,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
-import { tips, tipsSeen } from '@/dashboard/tipList';
+import { tips } from '@/dashboard/tipList';
+import { tipsSeen } from '@/dashboard/tipsSeen';
 import { forget, loadSaved, save } from '@/storage/device';
 import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -139,7 +140,7 @@ describe('Dashboard', () => {
       expect(loadSaved(tipsSeen)).toBeUndefined();
       fireEvent.click(screen.getByRole('button', { name: /^(Next tip|Start exploring)$/ }));
     }
-    expect(screen.queryByTestId('tips')).toBeNull();
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
     expect(loadSaved(tipsSeen)).toBe(true);
   });
 
@@ -148,7 +149,7 @@ describe('Dashboard', () => {
     mockSession = { user: parent };
     await open('dashboard');
     fireEvent.click(screen.getByRole('button', { name: 'Close the tips' }));
-    expect(screen.queryByTestId('tips')).toBeNull();
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
     expect(loadSaved(tipsSeen)).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: /Show the tips/ }));

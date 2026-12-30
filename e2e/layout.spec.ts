@@ -129,14 +129,25 @@ async function logIn(page: Page) {
   ] as const);
 }
 
+/** What each of the dashboard's tips is about, in order. */
+const tipTargets = [
+  'Dress up my character',
+  'My Library',
+  'Make a Story',
+  'Lumiverse Stories',
+  'Games & Learning',
+  'Star Shop',
+  /^My goals/,
+  'Parent controls',
+];
+
 test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
   if (accountsReady) await logIn(page);
   await page.goto('./dashboard');
   const { width, height } = page.viewportSize()!;
   const shown = page.getByTestId('tips');
   await expect(shown).toBeVisible();
-  let count = 0;
-  for (; count < 20 && (await shown.isVisible()); count++) {
+  for (const name of tipTargets) {
     const [box, light] = [page.getByTestId('tip-words'), page.getByTestId('tip-light')];
     // Once the words have popped up and the light has moved there.
     for (const moving of [box, light])
@@ -147,12 +158,18 @@ test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
     expect(words.y).toBeGreaterThanOrEqual(0);
     expect(words.x + words.width).toBeLessThanOrEqual(width);
     expect(words.y + words.height).toBeLessThanOrEqual(height);
+    // The light is on the thing itself.
+    const about = page.getByRole(name instanceof RegExp ? 'button' : 'link', { name });
+    const thing = (await about.boundingBox())!;
+    const [x, y] = [thing.x + thing.width / 2, thing.y + thing.height / 2];
+    expect(x > lit.x && x < lit.x + lit.width, `${name} is lit`).toBe(true);
+    expect(y > lit.y && y < lit.y + lit.height, `${name} is lit`).toBe(true);
     // They never cover what they are about.
     expect(words.y >= lit.y + lit.height || words.y + words.height <= lit.y).toBe(true);
     // A tap on a corner of the screen is enough: anywhere shows the next.
     await page.mouse.click(5, height / 2);
   }
-  expect(count).toBe(8);
+  await expect(shown).toBeHidden();
 });
 
 for (const path of pages) {

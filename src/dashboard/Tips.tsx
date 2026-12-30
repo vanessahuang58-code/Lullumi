@@ -7,11 +7,12 @@ import arrowPicture from '@/assets/dashboard/tip-arrow.svg';
 import type { TimeOfDay } from '@/modes/time';
 import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
+import { ownGlow } from '@/ui/glowMarks';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
-import { arrow, boxIn, layTip, tips, type Box, type TipTarget } from './tipList';
+import { arrow, boxIn, isMeasured, layTip, tips, type Box, type MeasuredTarget } from './tipList';
 
 /**
  * A first visit's tour of the dashboard: everything goes dim but one thing, and
@@ -27,9 +28,7 @@ export function Tips({
   readonly scene: Scene;
   readonly time: TimeOfDay;
   /** What stands where the page puts it, instead of in the scene. */
-  readonly measured: Readonly<
-    Record<'goals' | 'parents', RefObject<ComponentRef<typeof View> | null>>
-  >;
+  readonly measured: Readonly<Record<MeasuredTarget, RefObject<ComponentRef<typeof View> | null>>>;
   readonly onDone: () => void;
 }) {
   const still = useReducedMotion();
@@ -37,19 +36,15 @@ export function Tips({
   const [index, setIndex] = useState(0);
   const { at, say } = tips[index]!;
   /** Where the thing last measured is; `of` keeps it from standing in for the next. */
-  const [found, setFound] = useState<{ readonly of: TipTarget; readonly box: Box }>();
-  const ref = at === 'goals' || at === 'parents' ? measured[at] : undefined;
+  const [found, setFound] = useState<{ readonly of: MeasuredTarget; readonly box: Box }>();
   useLayoutEffect(() => {
-    ref?.current?.measureInWindow((x, y, width, height) =>
+    if (!isMeasured(at)) return;
+    measured[at].current?.measureInWindow((x, y, width, height) =>
       setFound({ of: at, box: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 } }),
     );
-  }, [ref, at, screen.width, screen.height]);
-  const box =
-    at === 'goals' || at === 'parents'
-      ? found?.of === at
-        ? found.box
-        : undefined
-      : boxIn(scene, at, time);
+  }, [measured, at, screen.width, screen.height]);
+  const seen = found?.of === at ? found.box : undefined;
+  const box = isMeasured(at) ? seen : boxIn(scene, at, time);
   const last = index === tips.length - 1;
   const next = () => (last ? onDone() : setIndex(index + 1));
   const lay = box && layTip(box, screen);
@@ -61,18 +56,25 @@ export function Tips({
           pointerEvents="none"
           style={[
             styles.light,
+            // Its shadow is what dims the rest: as wide as the screen is long, to reach every corner.
+            {
+              boxShadow: `${glow}, 0 0 0 ${Math.max(screen.width, screen.height)}px ${reward.tipDim}`,
+            },
             { left: box.x, top: box.y, width: box.width, height: box.height },
             { borderRadius: Math.min(box.width, box.height) * 0.42 },
             !still && motion.gliding,
           ]}
         />
       )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={last ? 'Start exploring' : 'Next tip'}
-        onPress={next}
-        style={StyleSheet.absoluteFill}
-      />
+      {/* The whole screen shouldn't light up under the mouse. */}
+      <View {...ownGlow} style={StyleSheet.absoluteFill}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={last ? 'Start exploring' : 'Next tip'}
+          onPress={next}
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
       {lay && (
         <>
           <Animated.View
@@ -126,15 +128,14 @@ export function Tips({
   );
 }
 
+/** The bright ring round what a tip is about. */
+const glow = `0 0 0 3px ${brand.goldEdge}, 0 0 26px 10px ${reward.wonGlow}`;
+
 const letters = { fontFamily: playful, color: reward.titleEdge } as const;
 
 const styles = StyleSheet.create({
   over: { ...StyleSheet.absoluteFill, zIndex: 2, overflow: 'hidden' },
-  // Its shadow is what dims the rest of the page.
-  light: {
-    position: 'absolute',
-    boxShadow: `0 0 0 3px ${brand.goldEdge}, 0 0 26px 10px ${reward.wonGlow}, 0 0 0 3000px ${reward.tipDim}`,
-  },
+  light: { position: 'absolute' },
   arrow: { position: 'absolute', width: arrow.width, height: arrow.height },
   words: {
     position: 'absolute',

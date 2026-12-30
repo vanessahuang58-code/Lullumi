@@ -14,7 +14,11 @@ export interface Box {
 type PlaceName = keyof typeof openPlaces;
 
 /** What a tip points at: a floating place, or something in the middle or along the bottom. */
-export type TipTarget = PlaceName | 'hero' | 'goals' | 'parents';
+export type TipTarget = PlaceName | 'hero' | MeasuredTarget;
+/** What stands where the page puts it, so it is measured there. */
+export type MeasuredTarget = 'goals' | 'parents';
+export const isMeasured = (at: TipTarget): at is MeasuredTarget =>
+  at === 'goals' || at === 'parents';
 
 export interface Tip {
   readonly at: TipTarget;
@@ -32,9 +36,6 @@ export const tips: readonly Tip[] = [
   { at: 'goals', say: 'Not sure what to do next? Tap here!' },
   { at: 'parents', say: 'Grown-ups, set bedtime and more here.' },
 ];
-
-/** Saved once the tips were seen or closed, so they show by themselves only once. */
-export const tipsSeen = 'dashboardTipsSeen';
 
 const placeNames = Object.keys(openPlaces) as PlaceName[];
 
