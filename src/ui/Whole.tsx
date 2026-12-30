@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Spinner } from '@reactive/silk-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Drawing } from './drawing';
+import { Twinkle } from './Twinkle';
 
 /**
  * After this long, in ms, a look shows with whatever has loaded, for a connection that
@@ -24,7 +24,7 @@ export function Whole<Look>({
 }: {
   /** What is drawn; plain data, so that two equal ones count as the same. */
   readonly look: Look;
-  /** Whether a slow first load shows a spinner in the empty place. */
+  /** Whether a slow first load shows a twinkling star in the empty place. */
   readonly busy?: boolean;
   readonly children: (look: Look) => ReactNode;
 }) {
@@ -51,9 +51,7 @@ function Busy() {
     return () => clearTimeout(later);
   }, []);
   return slow ? (
-    <View style={[StyleSheet.absoluteFill, styles.busy]} pointerEvents="none">
-      <Spinner size="lg" />
-    </View>
+    <Twinkle light="star" size={150} seconds={1} wait={0} still={false} style={styles.busy} />
   ) : null;
 }
 
@@ -92,5 +90,5 @@ function Layer({
 
 const styles = StyleSheet.create({
   hidden: { opacity: 0 },
-  busy: { alignItems: 'center', justifyContent: 'center' },
+  busy: { left: '50%', top: '25%' },
 });
