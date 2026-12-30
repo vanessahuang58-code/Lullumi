@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { CountVisits } from '@/account/CountVisits';
 import { dayOf } from '@/family/days';
+import { forgetPin, setPin } from '@/grownUpPin/pin';
 import { forget, loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -49,12 +50,11 @@ const show = (page: ReactNode) =>
   );
 
 async function openGrownUps() {
-  const random = jest.spyOn(Math, 'random').mockReturnValue(0);
+  setPin('2468');
   show(<GrownUps />);
-  fireEvent.change(screen.getByRole('textbox'), { target: { value: '36' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+  for (const digit of '2468') fireEvent.click(screen.getByRole('button', { name: digit }));
   const made = await screen.findByTestId('made-today');
-  random.mockRestore();
+  forgetPin();
   return made.textContent;
 }
 

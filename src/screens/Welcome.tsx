@@ -12,13 +12,12 @@ import {
 } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
 import { startWithoutAccount } from '@/account/RequireAccount';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { ParentOk, PromiseList } from '@/family/PromiseList';
 import {
   agreedToPromise,
@@ -34,6 +33,8 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { EnterPin, MakePin } from '@/grownUpPin/GrownUpGate';
+import { hasPin, resettingPin } from '@/grownUpPin/pin';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
@@ -50,15 +51,15 @@ import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { schoolGradeLabels, schoolGrades, type SchoolGrade } from '@/words/grades';
 
-type Step = 'who' | 'kid' | 'check' | 'promise' | 'account' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'promise' | 'account' | 'pin' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const allGrownUpSteps: readonly Step[] = ['check', 'promise', 'account', 'child', 'goals'];
+const allGrownUpSteps: readonly Step[] = ['promise', 'account', 'pin', 'child', 'goals'];
 
 /**
- * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the parent's OK to our privacy promise, a free parent
- * account (once accounts are open, unless already signed in), the child's first name,
+ * First-time setup, about a minute: who is holding the device, the parent's
+ * OK to our privacy promise, a free parent account (once accounts are open,
+ * unless already signed in), the grown-up PIN, the child's first name,
  * birth month and school grade, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
@@ -82,8 +83,10 @@ function Setup() {
   // Back from signing in with Google, setup goes on where the grown-up left it.
   const { from } = useLocalSearchParams<{ from?: string }>();
   const backFromSignIn = from === 'account' && account.signedIn;
+  // A PIN to pick: none on this device yet, or a signed-in parent who forgot theirs.
+  const [pickPin] = useState(() => !hasPin() || (resettingPin() && account.signedIn));
   const [step, setStep] = useState<Step>(
-    !backFromSignIn ? 'who' : agreedToPromise(saved) ? 'child' : 'promise',
+    !backFromSignIn ? 'who' : !agreedToPromise(saved) ? 'promise' : pickPin ? 'pin' : 'child',
   );
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
@@ -129,21 +132,18 @@ function Setup() {
           </Text>
         ) : null}
         {step === 'who' ? (
-          <Who onGrownUp={() => setStep('check')} onKid={() => setStep('kid')} />
+          <Who onGrownUp={() => setStep('promise')} onKid={() => setStep('kid')} />
         ) : null}
-        {step === 'kid' ? <GetAGrownUp onHere={() => setStep('check')} /> : null}
-        {step === 'check' ? (
-          <GrownUpCheck onPassed={() => setStep('promise')} onBack={() => setStep('who')} />
-        ) : null}
+        {step === 'kid' ? <GetAGrownUp onHere={() => setStep('promise')} /> : null}
         {step === 'promise' ? (
           <OurPromise
             agreed={agreedToPromise(family)}
-            onBack={() => setStep('check')}
+            onBack={() => setStep('who')}
             onAgree={() => {
               const agreed = withConsent(family, new Date());
               setFamily(agreed);
               void ctrl.fetch(saveConsent, agreed);
-              setStep(needsAccount ? 'account' : 'child');
+              setStep(needsAccount ? 'account' : 'pin');
             }}
           />
         ) : null}
@@ -151,8 +151,16 @@ function Setup() {
           <GrownUpAccount
             consentedAt={family.consentedAt}
             onBack={() => setStep('promise')}
-            onDone={() => setStep('child')}
+            onDone={() => setStep('pin')}
           />
+        ) : null}
+        {step === 'pin' ? (
+          pickPin ? (
+            <MakePin onDone={() => setStep('child')} />
+          ) : (
+            // Setup again on a device that has a PIN: it opens with that PIN.
+            <EnterPin title="Welcome back, grown-up" onPass={() => setStep('child')} />
+          )
         ) : null}
         {step === 'child' ? (
           <AboutChild
@@ -257,55 +265,6 @@ function GetAGrownUp({ onHere }: { readonly onHere: () => void }) {
       <Button tone="accent" size="lg" style={styles.middle} onPress={onHere}>
         🧑 My grown-up is here
       </Button>
-    </Stack>
-  );
-}
-
-function GrownUpCheck({
-  onPassed,
-  onBack,
-}: {
-  readonly onPassed: () => void;
-  readonly onBack: () => void;
-}) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPassed);
-  return (
-    <Stack gap="4" align="center">
-      <Heading level="1" size="lg" style={styles.center}>
-        Quick grown-up check
-      </Heading>
-      <Text role="body" tone="secondary" style={styles.center}>
-        So little hands don’t change the settings.
-      </Text>
-      <Text role="label" nativeID="sum" style={styles.sum}>
-        What is {question}?
-      </Text>
-      <View style={styles.narrowField}>
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={(text) => setAnswer(text.replace(/[^0-9]/g, ''))}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          keyboardType="number-pad"
-          maxLength={3}
-          accessibilityLabelledBy="sum"
-          placeholder="Answer"
-        />
-      </View>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary" style={styles.center}>
-          Not quite. Here’s a new one to try.
-        </Text>
-      ) : null}
-      <Inline gap="3" justify="center" wrap="wrap">
-        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
-          Back
-        </Button>
-        <Button tone="accent" size="lg" disabled={answer === ''} onPress={check}>
-          Check
-        </Button>
-      </Inline>
     </Stack>
   );
 }
@@ -627,8 +586,6 @@ const styles = StyleSheet.create({
   middle: { alignSelf: 'center' },
   big: { flexBasis: 220, flexGrow: 1, maxWidth: 300 },
   bigIcon: { fontSize: 48, lineHeight: 58 },
-  sum: { fontSize: 28, lineHeight: 36 },
-  narrowField: { width: 200 },
   goal: { flexGrow: 1, flexBasis: 240, borderWidth: 2, borderColor: 'transparent' },
   goalOn: { borderColor: brand.honey },
   goalIcon: { fontSize: 28, lineHeight: 34 },

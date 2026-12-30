@@ -35,7 +35,7 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { sourcesOf } from '@/facts/sourcesOf';
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { BookLookSettings } from '@/reader/BookLookSettings';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import {
@@ -68,7 +68,7 @@ const confirmMs = 4000;
  * Settings, for grown-ups: the parent's account, the child's name, grade and
  * character, how books look, reading help, the books' language, Day and Night,
  * how many new stories a day, safety notes from the story maker, and where true facts come from,
- * behind a quick question a young child can't answer.
+ * behind the grown-up PIN.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
@@ -79,7 +79,7 @@ export function GrownUps() {
       <Glass>
         <Stack gap="5">
           <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
-          {/* The question is random, so it waits for the page to run. */}
+          {/* The PIN is saved on the device, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />
           ) : open ? (
@@ -87,6 +87,7 @@ export function GrownUps() {
               <Stack gap="6">
                 <PromiseUpdate />
                 <YourAccount />
+                <YourPin />
                 <YourChild />
                 <BookLooks />
                 <ReadingHelp />
@@ -98,7 +99,7 @@ export function GrownUps() {
               </Stack>
             </Suspense>
           ) : (
-            <GrownUpQuestion onPass={() => setOpen(true)} />
+            <GrownUpGate onPass={() => setOpen(true)} />
           )}
         </Stack>
       </Glass>
@@ -106,35 +107,24 @@ export function GrownUps() {
   );
 }
 
-function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
-
+/** A way to change the grown-up PIN; the PIN page asks for the old one first. */
+function YourPin() {
   return (
-    <Stack gap="3">
-      <Text role="label" nativeID="grown-up-question">
-        Grown-ups only: what is {question}?
-      </Text>
-      <Inline gap="3" align="center" wrap="wrap">
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={setAnswer}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          accessibilityLabelledBy="grown-up-question"
-          autoComplete="off"
-          maxLength={3}
-        />
-        <Button tone="accent" size="lg" disabled={!answer.trim()} onPress={check}>
-          Open
-        </Button>
-      </Inline>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary" testID="wrong-answer">
-          Not quite. Here is a new one.
+    <Card padding="4" radius="lg">
+      <Stack gap="3">
+        <Heading level="2" size="md">
+          Your grown-up PIN
+        </Heading>
+        <Text role="bodySm" tone="secondary">
+          Four numbers that open these settings. Only a scrambled copy is kept, on this device.
         </Text>
-      ) : null}
-    </Stack>
+        <Link href={{ pathname: '/grown-up-pin', params: { next: '/grown-ups' } }} asChild>
+          <Button variant="soft" tone="accent" style={styles.trigger}>
+            Change PIN
+          </Button>
+        </Link>
+      </Stack>
+    </Card>
   );
 }
 

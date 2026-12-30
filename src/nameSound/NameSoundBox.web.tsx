@@ -1,9 +1,9 @@
 import { useController } from '@data-client/react';
-import { Button, Card, Inline, Input, Stack, Text } from '@reactive/silk-native';
+import { Button, Card, Inline, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 
 import { voicePromise } from '@/family/promise';
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { nameSlot, nameSlug } from '@/reading/recorded';
 import { prepareNarration, sayName } from '@/reading/recordedVoice';
 import { hush, say } from '@/reading/speech';
@@ -261,32 +261,10 @@ function OneName({
 }
 
 function GrownUpFirst({ onPass }: { readonly onPass: () => void }) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
   return (
     <Stack gap="2">
-      <Text role="label" nativeID="name-sound-question">
-        This uses the microphone, so get your grown-up! What is {question}?
-      </Text>
-      <Inline gap="3" align="center" wrap="wrap">
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={setAnswer}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          accessibilityLabelledBy="name-sound-question"
-          autoComplete="off"
-          maxLength={3}
-        />
-        <Button tone="accent" size="lg" disabled={answer.trim() === ''} onPress={check}>
-          Okay
-        </Button>
-      </Inline>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary">
-          Not quite. Here is a new one.
-        </Text>
-      ) : null}
+      <Text role="body">This uses the microphone, so get your grown-up!</Text>
+      <GrownUpGate onPass={onPass} />
     </Stack>
   );
 }
