@@ -24,7 +24,7 @@ describe('Opening', () => {
   it('plays and then makes way, even when its pictures never arrive', async () => {
     render(<Opening />);
     await wait(4000);
-    await wait(8000);
+    await wait(9000);
     expect(screen.queryByTestId('opening')).not.toBeNull();
     await wait(1000);
     await wait(500);

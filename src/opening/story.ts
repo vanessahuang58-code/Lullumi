@@ -1,3 +1,4 @@
+import { kidClips, pairClips, starTurns } from './clips';
 import { pen } from './writing';
 
 /**
@@ -29,12 +30,14 @@ export const times = {
   written: 6.1,
   kidReturns: 5.85,
   together: 6.55,
-  waves: 7.7,
-  end: 8.9,
+  waves: 8.2,
+  end: 9.4,
 };
 
 export const kidSize = { width: 245, height: 313 };
 export const starSize = 250;
+/** Of the picture with both, at the same scale as the kid's. */
+export const pairSize = { width: 435, height: 313 };
 /** From the middle of the kid's picture down to the soles. */
 const soles = 116;
 
@@ -82,8 +85,8 @@ function run(t: number) {
 }
 
 /** Squashed flat as the feet touch down, stretched in the air. */
-const springy = (part: number) => {
-  const flat = Math.max(0, 1 - Math.min(part, 1 - part) / 0.18) * 0.12;
+const springy = (part: number, most = 0.1) => {
+  const flat = Math.max(0, 1 - Math.min(part, 1 - part) / 0.18) * most;
   return { wide: 1 + flat, tall: 1 - flat };
 };
 
@@ -92,17 +95,16 @@ const last = landings.at(-1)!;
 const dot = { x: 1628, y: 140 };
 const reach = 174;
 
-/** Which way the two face as they twirl: from 1 through -1 and back, twice around. */
-const twirl = (t: number) =>
-  Math.cos(4 * Math.PI * smooth(share(t, times.together + 0.1, times.waves - 0.05)));
-/** The pair turns around the point between them. */
-const middle = dot.x + reach / 2;
+/** How many times the two have twirled around each other: twice in the end. */
+const twirl = (t: number) => 2 * smooth(share(t, times.together + 0.1, times.waves));
 const drift = (t: number) => Math.sin((t - times.together) * 3) * 7;
 
 export function kid(t: number): Place {
   if (t < last.at) {
     const { x, y, part } = run(t);
-    return { x, y: y - soles, turn: t < times.run ? 0 : 7, ...springy(part) };
+    // Before the first hop the kid only just crouches for it.
+    const ready = 0.1 * share(t, times.run - 0.15, times.run);
+    return { x, y: y - soles, ...springy(part, ready) };
   }
   if (t < times.kidLeaves) {
     // One big trampoline bounce on the "i", then a deep crouch.
@@ -112,8 +114,8 @@ export function kid(t: number): Place {
     return {
       x: last.x,
       y: last.y - soles - hop(up) * 130 + crouch * 130,
-      wide: wide + crouch * 0.8,
-      tall: tall - crouch,
+      wide: wide + crouch * 0.2,
+      tall: tall - crouch * 0.4,
     };
   }
   if (t < times.kidReturns) {
@@ -129,13 +131,12 @@ export function kid(t: number): Place {
       turn: between(16, 0, here),
     };
   }
-  const face = twirl(t);
-  return {
-    x: middle + (reach / 2) * face,
-    y: dot.y + 16 + drift(t),
-    wide: face,
-    turn: t > times.waves ? Math.sin((t - times.waves) * 6) * 3 : 0,
-  };
+  return { x: dot.x + reach, y: dot.y + 16 };
+}
+
+/** Where the two are once they hold hands: around the point between them. */
+export function pair(t: number): Place {
+  return { x: dot.x + reach / 2, y: dot.y + 16 + (t > times.together ? drift(t) : 0) };
 }
 
 /** The way the star zips in from below and around, up to where the "L" begins. */
@@ -180,18 +181,18 @@ export function star(t: number): Place {
     return {
       x: between(560, x + 40, ahead),
       y: between(70, y - 82, ahead),
-      turn: ahead * (t - times.run) * 200,
+      turn: ahead * Math.sin((t - times.run) * 7) * 12,
     };
   }
   if (t < times.starReturns) {
     const aside = smooth(share(t, landed, landed + 0.3));
     const gone = share(t, times.starLeaves, times.starLeaves + 0.5);
-    const turned = (landed - times.run) * 200;
+    const turned = Math.sin((landed - times.run) * 7) * 12;
     return {
       x: last.x + 40 + aside * 120,
       y: last.y - 82 - aside * 90,
       sky: -1.2 * gone ** 1.7,
-      turn: between(turned, 360, aside),
+      turn: between(turned, 0, aside),
     };
   }
   if (t < times.writes) {
@@ -204,11 +205,11 @@ export function star(t: number): Place {
         part,
       ),
     );
-    return { x: x!, y: y!, sky, turn: part * 720 };
+    return { x: x!, y: y!, sky, turn: smooth(part) * -20 };
   }
   if (t < times.written) {
     const part = share(t, times.writes, times.written);
-    return { ...penAt(part), turn: part * 1440 };
+    return { ...penAt(part), turn: -20 };
   }
   if (t < times.together) {
     const part = smooth(share(t, times.written, times.written + 0.35));
@@ -216,11 +217,20 @@ export function star(t: number): Place {
     return {
       x: between(x, dot.x, part),
       y: between(y, dot.y, part) - hop(part) * 50,
-      turn: part * 360,
+      turn: between(-20, 0, part),
     };
   }
-  const face = twirl(t);
-  return { x: middle - (reach / 2) * face, y: dot.y + drift(t), wide: face };
+  return dot;
+}
+
+/** How many times the star has turned around its own middle: a glance back at the kid and a
+    pirouette on the clouds, and spinning all the way as it flies and writes. */
+function starSpin(t: number): number {
+  const pirouette = smooth(share(t, 1.05, 1.75));
+  const glance = 0.1 * Math.sin(share(t, times.run, last.at - lead) * Math.PI);
+  const flight = share(t, times.starReturns, times.written + 0.35);
+  // Fast at first, and still facing us when it takes its place.
+  return pirouette + glance + 6 * (1 - (1 - flight) ** 1.6);
 }
 
 /** How big the star is: small as it writes, so the letters show. */
@@ -230,16 +240,36 @@ export function starScale(t: number): number {
   return 1 - 0.4 * small;
 }
 
-export type Pose = 'smiling' | 'laughing' | 'striding' | 'leaping' | 'flying';
-
-/** The picture of the kid that shows at `t`. */
-export function pose(t: number): Pose {
-  if (t < times.run) return 'smiling';
+/** Which moment of `kid-moves.webp` shows, while the kid is alone. */
+export function kidMoment(t: number): number {
+  if (t < times.run - 0.18) return moment(kidClips.idle, 0);
+  if (t < times.run) return moment(kidClips.turn, share(t, times.run - 0.18, times.run));
   if (t < last.at) {
-    const step = landings.filter(({ at }) => at <= t).length;
-    return step % 2 ? 'leaping' : 'striding';
+    // A step is half a stride.
+    const step = landings.filter(({ at }) => at <= t).length - 1;
+    return moment(kidClips.run, ((step + run(t).part) / 2) % 1);
   }
-  if (t < times.kidLeaves) return 'laughing';
-  if (t < times.together) return 'flying';
-  return 'laughing';
+  if (t < times.kidLeaves) return moment(kidClips.bounce, share(t, last.at, times.kidLeaves));
+  if (t < times.kidLeaves + 0.22)
+    return moment(kidClips.launch, share(t, times.kidLeaves, times.kidLeaves + 0.22));
+  if (t < times.together - 0.36) return moment(kidClips.fly, (t * 3) % 1);
+  return moment(kidClips.arrive, share(t, times.together - 0.36, times.together));
 }
+
+/** Which moment of `pair-moves.webp` shows, once the two hold hands. */
+export function pairMoment(t: number): number {
+  if (t < times.waves) return moment(pairClips.twirl, twirl(t) % 1);
+  if (t < times.waves + 0.1)
+    return moment(pairClips.raise, share(t, times.waves, times.waves + 0.1));
+  return moment(pairClips.wave, ((t - times.waves - 0.1) * 2.2) % 1);
+}
+
+/** Which moment of `star-moves.webp` shows: how far the star has turned around. */
+export function starMoment(t: number): number {
+  const turns = starSpin(t);
+  return Math.round((turns - Math.floor(turns)) * starTurns) % starTurns;
+}
+
+/** The moment at `part`, from 0 to 1, of a clip. */
+const moment = ([first, count]: readonly [number, number], part: number) =>
+  first + Math.min(count - 1, Math.floor(part * count));

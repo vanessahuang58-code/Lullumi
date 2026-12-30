@@ -1,7 +1,19 @@
 import { css } from 'react-native-reanimated';
 import type { ViewStyle } from 'react-native';
 
-import { kid, pose, star, starScale, times, word, type Place, type Pose } from './story';
+import { columns, kidClips, pairClips, starTurns } from './clips';
+import {
+  kid,
+  kidMoment,
+  pair,
+  pairMoment,
+  star,
+  starMoment,
+  starScale,
+  times,
+  word,
+  type Place,
+} from './story';
 import { pieces } from './writing';
 
 // The story as the CSS animations that play it, worked out once.
@@ -59,9 +71,47 @@ export function movesOf(who: (t: number) => Place) {
 
 export const kidMoves = movesOf(kid);
 export const starMoves = movesOf(star);
+export const pairMoves = movesOf(pair);
 
-/** Shows a picture of the kid while the kid strikes that pose. */
-export const poseShows = (name: Pose) => onlyWhile((t) => pose(t) === name);
+/** Slides a sheet of `count` moments behind its window, so that `momentAt` shows. */
+function film(momentAt: (t: number) => number, count: number) {
+  const rows = Math.ceil(count / columns);
+  const at = (moment: number): Look => ({
+    transform: [
+      { translateX: percent(-(moment % columns) / columns) },
+      { translateY: percent(-Math.floor(moment / columns) / rows) },
+    ],
+  });
+  const keyframes: Record<`${number}%`, Look> = {};
+  const frames = Math.round(times.end * 60);
+  let shown = -1;
+  for (let i = 0; i < frames; i++) {
+    const moment = momentAt((i / frames) * times.end);
+    if (moment !== shown) keyframes[percent(i / frames)] = at(moment);
+    shown = moment;
+  }
+  keyframes['100%'] = at(shown);
+  return {
+    rows,
+    start: at(momentAt(0)),
+    plays: {
+      animationName: css.keyframes(keyframes),
+      animationDuration: `${times.end}s`,
+      // Each moment stays until the next one.
+      animationTimingFunction: 'step-end',
+      animationFillMode: 'both',
+    } as const,
+  };
+}
+
+const countOf = (clips: Record<string, readonly [first: number, count: number]>) =>
+  Object.values(clips).reduce((sum, [, count]) => sum + count, 0);
+
+export const films = {
+  kid: film(kidMoment, countOf(kidClips)),
+  star: film(starMoment, starTurns),
+  pair: film(pairMoment, countOf(pairClips)),
+};
 
 /** When a piece of the gold word is written: as the star passes. */
 export const pieceAt = (n: number) =>
@@ -75,11 +125,6 @@ const once = (name: Record<`${number}%`, Look>, seconds: number, from = 0) =>
     animationTimingFunction: 'ease-in-out',
     animationFillMode: 'both',
   }) as const;
-
-export const raised = -108;
-export const armAt = (degrees: number): Look => ({
-  transform: [{ rotate: `${degrees.toFixed(1)}deg` }, { scale: 1.25 }],
-});
 
 export const moves = {
   leaving: once({ '0%': { opacity: 1 }, '100%': { opacity: 0 } }, fadeOut / 1000),
@@ -116,6 +161,8 @@ export const moves = {
     0.4,
     times.waves,
   ),
+  alone: onlyWhile((t) => t < times.together),
+  handInHand: onlyWhile((t) => t >= times.together),
   tail: throughout((t) => ({
     opacity: t > times.starReturns && t < times.written + 0.25 ? 0.9 : 0,
   })),
@@ -125,10 +172,5 @@ export const moves = {
     (t) =>
       (t > times.kidLeaves && t < times.kidLeaves + 0.8) ||
       (t > times.kidReturns && t < times.together - 0.05),
-  ),
-  // The arm belongs to the pictures that face us; the others have their own two.
-  armShows: onlyWhile((t) => ['smiling', 'laughing'].includes(pose(t))),
-  waves: throughout((t) =>
-    armAt(t > times.waves ? raised + Math.sin((t - times.waves) * 15) * 20 : raised),
   ),
 };

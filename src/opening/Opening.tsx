@@ -4,50 +4,41 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import arm from '@/assets/brand/opening/arm.webp';
 import cloudBank from '@/assets/brand/opening/cloud-bank.webp';
 import cloudWord from '@/assets/brand/opening/cloud-word.webp';
 import day from '@/assets/brand/opening/day.webp';
-import flying from '@/assets/brand/opening/flying.webp';
 import goldWord from '@/assets/brand/opening/gold-word.webp';
 import hi from '@/assets/brand/opening/hi.webp';
-import laughing from '@/assets/brand/opening/laughing.webp';
-import leaping from '@/assets/brand/opening/leaping.webp';
+import kid from '@/assets/brand/opening/kid.webp';
+import kidFilm from '@/assets/brand/opening/kid-moves.webp';
 import night from '@/assets/brand/opening/night.webp';
+import pairFilm from '@/assets/brand/opening/pair-moves.webp';
 import puff from '@/assets/brand/opening/puff.webp';
-import smiling from '@/assets/brand/opening/smiling.webp';
 import spark from '@/assets/brand/opening/spark.webp';
-import starFriend from '@/assets/brand/opening/star.webp';
+import star from '@/assets/brand/opening/star.webp';
+import starFilm from '@/assets/brand/opening/star-moves.webp';
 import starWord from '@/assets/brand/opening/star-word.webp';
-import striding from '@/assets/brand/opening/striding.webp';
 import trail from '@/assets/brand/opening/trail.webp';
 import { brand, sans } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { useHydrated } from '@/ui/useHydrated';
 
 import { FirstPicture } from './FirstPicture';
+import { columns } from './clips';
 import {
-  armAt,
   fadeOut,
+  films,
   kidMoves,
   moves,
+  pairMoves,
   percent,
   pieceAt,
-  poseShows,
-  raised,
   starMoves,
   type movesOf,
 } from './moves';
-import { kidSize, landings, starSize, times, word, type Pose } from './story';
+import { kidSize, landings, pairSize, starSize, times, word } from './story';
 import { playedToday, rememberPlayed } from './today';
 import { pieces } from './writing';
-
-const poses: Record<Pose, number> = { smiling, laughing, striding, leaping, flying };
-const poseNames = Object.keys(poses) as Pose[];
-const poseMoves = Object.fromEntries(poseNames.map((name) => [name, poseShows(name)])) as Record<
-  Pose,
-  ReturnType<typeof poseShows>
->;
 
 /** The longest the opening waits for its pictures before it starts anyway, in milliseconds. */
 const patience = 4000;
@@ -125,7 +116,6 @@ function Scene({
   readonly onLoad: () => void;
 }) {
   const when = (move: object) => going && move;
-  const kidIn = later ? poseNames : (['smiling'] as const);
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none" aria-hidden>
       {later && (
@@ -205,48 +195,52 @@ function Scene({
             </Animated.View>
           </Actor>
         ))}
-      <Actor moves={starMoves} going={going} size={[starSize, starSize]}>
-        {later && <Trail going={going} show={moves.starJets} />}
-        <Animated.View style={[StyleSheet.absoluteFill, when(moves.starSize)]}>
-          <FirstPicture source={starFriend} />
-        </Animated.View>
-      </Actor>
-      <Actor moves={kidMoves} going={going} size={[kidSize.width, kidSize.height]}>
-        {later && <Trail going={going} show={moves.kidJets} />}
-        <Animated.View style={[styles.arm, when(moves.waves)]}>
-          <Animated.View style={[StyleSheet.absoluteFill, when(moves.armShows)]}>
-            <FirstPicture source={arm} />
+      <Animated.View style={[StyleSheet.absoluteFill, when(moves.alone)]}>
+        <Actor moves={starMoves} going={going} size={[starSize, starSize]}>
+          {later && <Trail going={going} show={moves.starJets} />}
+          <Animated.View style={[StyleSheet.absoluteFill, when(moves.starSize)]}>
+            <Figure
+              still={star}
+              film={films.star}
+              source={starFilm}
+              later={later}
+              going={going}
+              onLoad={onLoad}
+            />
           </Animated.View>
+        </Actor>
+        <Actor moves={kidMoves} going={going} size={[kidSize.width, kidSize.height]}>
+          {later && <Trail going={going} show={moves.kidJets} />}
+          <Figure
+            still={kid}
+            film={films.kid}
+            source={kidFilm}
+            later={later}
+            going={going}
+            onLoad={onLoad}
+          />
+        </Actor>
+      </Animated.View>
+      {later && (
+        <Animated.View
+          style={[StyleSheet.absoluteFill, !going && styles.hidden, when(moves.handInHand)]}
+        >
+          <Actor moves={pairMoves} going={going} size={[pairSize.width, pairSize.height]}>
+            <Film film={films.pair} source={pairFilm} going={going} onLoad={onLoad} />
+          </Actor>
         </Animated.View>
-        {kidIn.map((name) => (
-          <Animated.View
-            key={name}
-            style={[
-              StyleSheet.absoluteFill,
-              name !== 'smiling' && styles.hidden,
-              when(poseMoves[name]),
-            ]}
-          >
-            {name === 'smiling' ? (
-              <FirstPicture source={smiling} />
-            ) : (
-              <Picture source={poses[name]} onLoad={onLoad} />
-            )}
-          </Animated.View>
-        ))}
-      </Actor>
+      )}
     </View>
   );
 }
 
-const firstPictures = [day, cloudBank, cloudWord, smiling, arm, starFriend];
+const firstPictures = [day, cloudBank, cloudWord, kid, star];
 
 /** How many pictures report in: the first ones and every other one with an `onLoad`. */
 const awaited =
   firstPictures.length +
   pieces.length +
-  [night, goldWord, starWord, hi].length +
-  poseNames.filter((name) => name !== 'smiling').length;
+  [night, goldWord, starWord, hi, kidFilm, starFilm, pairFilm].length;
 
 /** The sizes of the sparks that follow the star. */
 const tail = [120, 96, 76, 58, 42];
@@ -269,6 +263,44 @@ function Picture({
       onLoad={onLoad}
       onError={onLoad}
     />
+  );
+}
+
+/** A figure: `still` until the opening starts, so it's there at once, and then its film. */
+function Figure({
+  still,
+  later,
+  ...film
+}: { readonly still: number; readonly later: boolean } & Parameters<typeof Film>[0]) {
+  return (
+    <>
+      <View style={[StyleSheet.absoluteFill, film.going && styles.hidden]}>
+        <FirstPicture source={still} />
+      </View>
+      {later && <Film {...film} />}
+    </>
+  );
+}
+
+/** Plays a sheet of moments, one after the other. It loads out of sight before the start. */
+function Film({
+  film: { rows, start, plays },
+  source,
+  going,
+  onLoad,
+}: {
+  readonly film: (typeof films)[keyof typeof films];
+  readonly source: number;
+  readonly going: boolean;
+  readonly onLoad: () => void;
+}) {
+  const size = { width: percent(columns), height: percent(rows) };
+  return (
+    <View style={[StyleSheet.absoluteFill, styles.window, !going && styles.hidden]}>
+      <Animated.View style={[size, start, going && plays]}>
+        <Picture source={source} onLoad={onLoad} />
+      </Animated.View>
+    </View>
   );
 }
 
@@ -364,15 +396,7 @@ const styles = StyleSheet.create({
   asking: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   bank: { position: 'absolute', left: 0, right: 0, bottom: -10, height: '30%' },
   hidden: { opacity: 0, width: '100%', height: '100%' },
-  // Its middle is the shoulder.
-  arm: {
-    position: 'absolute',
-    left: percent((236 - 100) / 360),
-    top: percent((238 - 100) / 460),
-    width: percent(200 / 360),
-    height: percent(200 / 460),
-    transform: armAt(raised).transform,
-  },
+  window: { overflow: 'hidden' },
   trail: { position: 'absolute', left: '15%', width: '70%', top: '62%', height: '260%' },
   skip: {
     position: 'absolute',

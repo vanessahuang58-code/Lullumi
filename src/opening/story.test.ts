@@ -1,6 +1,18 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { kid, landings, star, times, word, type Place } from './story';
+import { kidClips, pairClips, starTurns } from './clips';
+import {
+  kid,
+  kidMoment,
+  landings,
+  pair,
+  pairMoment,
+  star,
+  starMoment,
+  times,
+  word,
+  type Place,
+} from './story';
 
 const everyFrame = Array.from({ length: Math.ceil(times.end * 60) }, (_, i) => i / 60);
 
@@ -29,4 +41,23 @@ describe.each([
 
 it('lands on the "i" before the big bounce ends', () => {
   expect(landings.at(-1)!.at).toBeLessThan(times.kidLeaves - 0.3);
+});
+
+it('hands over from one figure to the pair without a jump', () => {
+  const [left, right, both] = [star, kid, pair].map((who) => who(times.together));
+  expect(both!.x).toBeCloseTo((left!.x + right!.x) / 2);
+  expect(both!.y).toBeCloseTo(right!.y);
+  // The star faces us, as it does in the pair's first moment.
+  expect(starMoment(times.together)).toBe(0);
+  expect(pairMoment(times.together)).toBe(pairClips.twirl[0]);
+});
+
+it('only shows moments that the sheets have', () => {
+  const [lastKid, kids] = kidClips.arrive;
+  const [lastPair, pairs] = pairClips.wave;
+  for (const t of everyFrame) {
+    expect(kidMoment(t)).toBeLessThan(lastKid + kids);
+    expect(starMoment(t)).toBeLessThan(starTurns);
+    expect(pairMoment(t)).toBeLessThan(lastPair + pairs);
+  }
 });

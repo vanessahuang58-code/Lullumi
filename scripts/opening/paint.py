@@ -1,13 +1,12 @@
 """Paints the pictures of the opening (src/opening/Opening.tsx) into assets/brand/opening/.
 
-Needs Pillow, NumPy, SciPy, scikit-image, Node and the repository's packages (`yarn install`).
+The astronaut kid and the star come from film.py. Needs Pillow, NumPy, SciPy and scikit-image.
   cloud-word.webp, gold-word.webp   "Lullumi" in white clouds and in gold light, the same shapes in
                                     the same places. The letters are Vanessa's own lettering
                                     (assets/brand/source/lullum-lettering.png); the "i" is added here.
   star-word.webp                    little stars along the same letters
   day.webp, night.webp              the pink and blue sky, and the purple galaxy
   cloud-bank.webp                   the clouds along the bottom of the day
-  smiling, laughing, striding, leaping, arm, flying, star (.webp)   the astronaut kid and the star
   spark.webp                        a golden spark
   hi.webp                           "Hi!" in the same gold
   trail.webp, puff.webp             the stardust behind them, and a puff of cloud they kick up
@@ -16,9 +15,7 @@ Needs Pillow, NumPy, SciPy, scikit-image, Node and the repository's packages (`y
 Never edit these by hand.
 """
 
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -262,34 +259,7 @@ def night():
     save("night", layer[..., :3], quality=84)
 
 
-# --- The astronaut -----------------------------------------------------------------------------
-
-
-def characters():
-    with tempfile.TemporaryDirectory() as folder:
-        subprocess.run(["node", str(Path(__file__).with_name("astronaut.mjs")), folder], check=True)
-        for name in ("smiling", "laughing", "striding", "leaping", "arm", "flying", "star"):
-            picture = Image.open(Path(folder) / f"{name}.png").convert("RGBA")
-            pixels = np.asarray(picture, float)
-            grain = chalk(pixels.shape[:2])
-            alpha = pixels[..., 3] / 255
-            colors = pixels[..., :3] + grain[..., None] * (26 if name == "star" else 13)
-            # A warm rim of light for the astronaut, a wide glow for the star; painted in, because
-            # an iPhone draws shadows on moving pictures badly.
-            far = 46 if name == "star" else 9
-            tint = [255, 176, 60] if name == "star" else [255, 250, 240]
-            glow = np.clip(ndimage.gaussian_filter(alpha, far) * (1.3 if name == "star" else 0.9), 0, 1)
-            if name == "arm":
-                glow = glow * 0
-            both = alpha + glow * (1 - alpha)
-            mixed = (np.clip(colors, 0, 255) * alpha[..., None] + np.array(tint) * (glow * (1 - alpha))[..., None]) / (
-                np.maximum(both, 1e-3)[..., None]
-            )
-            finished = Image.fromarray(np.dstack([mixed, both * 255]).clip(0, 255).astype("uint8"))
-            finished.resize((picture.width * 2 // 3, picture.height * 2 // 3), Image.LANCZOS).save(
-                OUT / f"{name}.webp", quality=90, method=6
-            )
-
+# --- The gold word, piece by piece --------------------------------------------------------------
 
 # The way a pen writes the word, through the middle of its strokes.
 PEN = [
@@ -398,7 +368,7 @@ def hi():
     save("hi", mixed / np.maximum(alpha, 1e-3)[..., None], alpha, 85)
 
 
-PICTURES = (gold_word, star_word, cloud_word, day, cloud_bank, night, characters, trail, puff, spark, hi, writing)
+PICTURES = (gold_word, star_word, cloud_word, day, cloud_bank, night, trail, puff, spark, hi, writing)
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
