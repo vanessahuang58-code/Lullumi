@@ -8,6 +8,7 @@ import libraryLit from '@/assets/dashboard/library-night.svg';
 import libraryInk from '@/assets/dashboard/library-day.svg';
 import lumiverseLit from '@/assets/dashboard/lumiverse-night.svg';
 import lumiverseInk from '@/assets/dashboard/lumiverse-day.svg';
+import lumiverseIcon from '@/assets/dashboard/lumiverse.svg';
 import makeIcon from '@/assets/dashboard/make.svg';
 import makeLit from '@/assets/dashboard/make-night.svg';
 import makeInk from '@/assets/dashboard/make-day.svg';
@@ -53,6 +54,10 @@ export interface Floating {
   /** Its symbol, bordered to stand out: dark at night, white by day. */
   readonly icon: Readonly<Record<TimeOfDay, number>>;
   readonly shape: Readonly<Record<TimeOfDay, number>>;
+  /** The symbol alone, to puff up with the name. */
+  readonly drawing: number;
+  /** The color of its puffy name. */
+  readonly clay: Readonly<Record<TimeOfDay, string>>;
   /** The light round its name at night. */
   readonly glow: string;
 }
@@ -64,6 +69,8 @@ export const openPlaces = {
     href: '/make',
     icon: { night: makeLit, day: makeInk },
     shape: { night: makeGalaxy, day: makeCloud },
+    drawing: makeIcon,
+    clay: { night: '#ffc4e0', day: '#d9519a' },
     glow: '#ff6cc8',
   },
   games: {
@@ -71,6 +78,8 @@ export const openPlaces = {
     href: '/arcade',
     icon: { night: gamesLit, day: gamesInk },
     shape: { night: gamesGalaxy, day: gamesCloud },
+    drawing: gamesIcon,
+    clay: { night: '#a4f7dc', day: '#12957c' },
     glow: '#38e0c0',
   },
   /** At the top: daytime and nighttime books are inside (Vanessa, 12-28). */
@@ -79,6 +88,8 @@ export const openPlaces = {
     href: library,
     icon: { night: libraryLit, day: libraryInk },
     shape: { night: libraryGalaxy, day: libraryCloud },
+    drawing: libraryIcon,
+    clay: { night: '#d3ccff', day: '#6b57d6' },
     glow: '#8f80ff',
   },
   shop: {
@@ -86,6 +97,8 @@ export const openPlaces = {
     href: '/shop',
     icon: { night: shopLit, day: shopInk },
     shape: { night: shopGalaxy, day: shopCloud },
+    drawing: shopIcon,
+    clay: { night: '#ffe49a', day: '#d98a14' },
     glow: '#ffb52e',
   },
   lumiverse: {
@@ -93,6 +106,8 @@ export const openPlaces = {
     href: storyMap,
     icon: { night: lumiverseLit, day: lumiverseInk },
     shape: { night: crewGalaxy, day: crewCloud },
+    drawing: lumiverseIcon,
+    clay: { night: '#efcbff', day: '#9a4fd0' },
     glow: '#c070ff',
   },
 } satisfies Record<string, Floating>;

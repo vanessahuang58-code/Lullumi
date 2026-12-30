@@ -1017,7 +1017,7 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
       </View>
     );
   return (
-    <View>
+    <View style={styles.friendCard}>
       <View style={styles.tabs} accessibilityRole="tablist">
         {friendTabs.map(([name, icon]) => (
           <Tab key={name} label={name} on={tab === name} onPress={() => setTab(name)}>
@@ -1302,6 +1302,8 @@ const styles = StyleSheet.create({
   savedNote: { color: storybook.onGlassQuiet, textAlign: 'center' },
   failedOnSky: { color: storybook.buttonText, textAlign: 'center' },
   friendPanel: { width: '100%', maxWidth: 560, alignItems: 'center', gap: 16 },
+  // Never wider than a small phone, whatever the tabs' words ask for.
+  friendCard: { maxWidth: '100%' },
   tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 10, marginBottom: -4 },
   tab: {
     flex: 1,

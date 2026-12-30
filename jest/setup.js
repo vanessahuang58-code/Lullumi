@@ -9,3 +9,11 @@ if (typeof window !== 'undefined')
     addListener() {},
     removeListener() {},
   });
+
+// jsdom lays nothing out, so nothing ever changes size.
+if (!globalThis.ResizeObserver)
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
