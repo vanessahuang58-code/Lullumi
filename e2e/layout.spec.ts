@@ -95,6 +95,9 @@ test.beforeEach(async ({ page }) => {
   ] as const);
 });
 
+/** The dashboard's first-visit tips count as seen, so what they cover is checked. */
+const tipsKey = storageKey('dashboardTipsSeen');
+
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
 const accountOnly = ['avatar', 'dashboard', 'stories'];
 
@@ -117,17 +120,46 @@ function madeUpLogin() {
   });
 }
 
+async function logIn(page: Page) {
+  const key = storageKey(`sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`);
+  await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [
+    key,
+    // Saved the app's way: the account service's text, inside the app's own JSON.
+    JSON.stringify(madeUpLogin()),
+  ] as const);
+}
+
+test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
+  if (accountsReady) await logIn(page);
+  await page.goto('./dashboard');
+  const { width, height } = page.viewportSize()!;
+  const shown = page.getByTestId('tips');
+  await expect(shown).toBeVisible();
+  let count = 0;
+  for (; await shown.isVisible(); count++) {
+    const [box, light] = [page.getByTestId('tip-words'), page.getByTestId('tip-light')];
+    // Once the words have popped up and the light has moved there.
+    for (const moving of [box, light])
+      await moving.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    const words = (await box.boundingBox())!;
+    const lit = (await light.boundingBox())!;
+    expect(words.x).toBeGreaterThanOrEqual(0);
+    expect(words.y).toBeGreaterThanOrEqual(0);
+    expect(words.x + words.width).toBeLessThanOrEqual(width);
+    expect(words.y + words.height).toBeLessThanOrEqual(height);
+    // They never cover what they are about.
+    expect(words.y >= lit.y + lit.height || words.y + words.height <= lit.y).toBe(true);
+    // A tap on a corner of the screen is enough: anywhere shows the next.
+    await page.mouse.click(5, height / 2);
+  }
+  expect(count).toBeGreaterThan(5);
+});
+
 for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
     const needsLogin = accountsReady && accountOnly.includes(path.split('?')[0]!);
-    if (needsLogin) {
-      const key = storageKey(`sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`);
-      await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [
-        key,
-        // Saved the app's way: the account service's text, inside the app's own JSON.
-        JSON.stringify(madeUpLogin()),
-      ] as const);
-    }
+    if (needsLogin) await logIn(page);
+    await page.addInitScript((key) => localStorage.setItem(key, 'true'), tipsKey);
     await page.goto(`./${path}`);
     if (needsLogin) await expect(page).toHaveURL(new RegExp(path.split('?')[0]!));
     await page.evaluate(() => document.fonts.ready);
