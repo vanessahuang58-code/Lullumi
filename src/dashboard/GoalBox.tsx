@@ -79,8 +79,10 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const router = useRouter();
   const next = useMyGoal();
   const go = next && (goalInfo[next.goal].href as Href);
-  const [all, setAll] = useState(false);
-  if (all) return <GoalScroll next={next?.goal} onClose={onClose} />;
+  const { toCheer } = useSuspense(getGoals);
+  // A goal just reached is checked off on the scroll, before anything else.
+  const [all, setAll] = useState(toCheer.length > 0);
+  if (all) return <GoalScroll onClose={onClose} />;
   return (
     <View style={styles.over} accessibilityViewIsModal>
       <Animated.View pointerEvents="none" style={[styles.burst, !still && motion.bursting]}>

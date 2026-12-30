@@ -1,14 +1,15 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter, type Href } from 'expo-router';
-import { Fragment } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import paper from '@/assets/dashboard/scroll/paper.webp';
 import roller from '@/assets/dashboard/scroll/roller.webp';
-import { goalInfo, goalNow, goalTabs, type GoalNow } from '@/goals/goalInfo';
-import { getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
+import { GoalDone } from '@/goals/GoalDone';
+import { goalInfo, goalRows, type GoalNow } from '@/goals/goalInfo';
+import { cheerNext, getGoals, pickGoal, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
 import { quill } from '@/theme/palette';
 import { Image } from '@/ui/Image';
@@ -22,19 +23,15 @@ import { goalPictures } from './goalPictures';
  * three, each with a picture and a line between them (Vanessa, 12-29). Tapping
  * one goes to do it.
  */
-export function GoalScroll({
-  next,
-  onClose,
-}: {
-  /** The goal the child is going for; none once they reached them all. */
-  readonly next: GoalId | undefined;
-  readonly onClose: () => void;
-}) {
+export function GoalScroll({ onClose }: { readonly onClose: () => void }) {
+  const ctrl = useController();
   const still = useReducedMotion();
   const window = useWindowDimensions();
   const goals = useSuspense(getGoals);
   const week = useClock(weekOf);
-  const tab = goalTabs.find(({ goals: ids }) => next && ids.includes(next)) ?? goalTabs.at(-1)!;
+  const { won, rows } = goalRows(goals, week);
+  /** Holds the paper's length while a goal goes and the next ones move up. */
+  const [tall, setTall] = useState(0);
   // Three goals make it a fifth taller than it is wide, and all of it should show.
   const width = Math.min(window.width - 12, 720, Math.max(300, window.height * 0.8));
   const rod = width * rodShape;
@@ -67,7 +64,16 @@ export function GoalScroll({
               contentFit="fill"
               style={StyleSheet.absoluteFill}
             />
-            <View style={{ paddingVertical: rod * 0.5, paddingHorizontal: width * 0.05 }}>
+            <View
+              onLayout={({ nativeEvent: { layout } }) =>
+                setTall((before) => Math.max(before, layout.height))
+              }
+              style={{
+                minHeight: tall,
+                paddingVertical: rod * 0.5,
+                paddingHorizontal: width * 0.05,
+              }}
+            >
               <Text
                 accessibilityRole="header"
                 aria-level={1}
@@ -75,11 +81,20 @@ export function GoalScroll({
               >
                 My Goals
               </Text>
-              {tab.goals.map((goal, i) => (
-                <Fragment key={goal}>
+              {won && (
+                <GoalDone
+                  key={`${won.goal} ${goals.toCheer.length}`}
+                  onGone={() => void ctrl.fetch(cheerNext)}
+                >
+                  <GoalRow now={won} size={width} />
+                  <Line />
+                </GoalDone>
+              )}
+              {rows.map((now, i) => (
+                <Animated.View key={now.goal} style={!still && motion.arriving}>
                   {i > 0 && <Line />}
-                  <GoalRow now={goalNow(goals, goal, week)} size={width} />
-                </Fragment>
+                  <GoalRow now={now} size={width} />
+                </Animated.View>
               ))}
             </View>
           </Animated.View>
@@ -107,7 +122,13 @@ function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }
   const router = useRouter();
   const { goal, title, at, of, done, gives } = now;
   const picture = size * 0.165;
-  const win = done ? 'You did it!' : gives === 'star' ? 'Win a star' : 'Win a present';
+  const win = done
+    ? gives === 'star'
+      ? 'You won a star!'
+      : 'You won a present!'
+    : gives === 'star'
+      ? 'Win a star'
+      : 'Win a present';
   const go = () => {
     void ctrl.fetch(pickGoal, goal);
     router.push(goalInfo[goal].href as Href);
@@ -138,11 +159,7 @@ function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }
             {title}
           </Text>
           <View style={styles.win}>
-            {done || gives === 'star' ? (
-              <StarIcon size={22} />
-            ) : (
-              <Text style={styles.gift}>🎁</Text>
-            )}
+            {gives === 'star' ? <StarIcon size={22} /> : <Text style={styles.gift}>🎁</Text>}
             <Text style={[styles.ink, styles.small, { fontSize: Math.max(16, size * 0.032) }]}>
               {of > 1 && !done ? `${win}: ${at}\u00a0of\u00a0${of}` : win}
             </Text>
@@ -217,6 +234,13 @@ const styles = StyleSheet.create({
 });
 
 const motion = css.create({
+  arriving: {
+    animationName: css.keyframes({
+      '0%': { opacity: 0, transform: [{ translateY: 40 }] },
+      '100%': { opacity: 1, transform: [{ translateY: 0 }] },
+    }),
+    animationDuration: '0.7s',
+  },
   dropping: {
     animationName: css.keyframes({
       '0%': { opacity: 0, transform: [{ translateY: -60 }, { scale: 0.8 }] },

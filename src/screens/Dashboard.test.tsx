@@ -26,6 +26,7 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useRouter: () => ({ push: mockPush }),
   useFocusEffect: () => {},
+  useIsFocused: () => true,
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
 }));
 
@@ -107,11 +108,24 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
     fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
     expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /of \d+ done$/ })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /of \d+ done$/ })).toHaveLength(3);
     fireEvent.click(screen.getByRole('button', { name: /^Finish your first book/ }));
     expect(mockPush).toHaveBeenLastCalledWith('/library');
     fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
     expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+  });
+
+  it('unrolls by itself to check off a goal just reached', async () => {
+    save('goals', {
+      big: { character: 1 },
+      given: { character: 1 },
+      toCheer: [{ goal: 'character', gave: 'present' }],
+    });
+    mockSession = { user: parent };
+    await open('dashboard');
+    expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Make your character\. You won a present!/ }));
+    forget('goals');
   });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {

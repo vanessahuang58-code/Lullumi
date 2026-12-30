@@ -69,6 +69,8 @@ export class Goals extends Entity {
   readonly animalBooks: readonly string[] = [];
   /** The goal the child picked. */
   readonly picked: GoalId | undefined = undefined;
+  /** Goals reached that the child has not seen checked off yet, oldest first. */
+  readonly toCheer: readonly GoalNews[] = [];
   /** What the last look gave, for a cheer. Not saved. */
   readonly news: readonly GoalNews[] = [];
 
@@ -97,6 +99,9 @@ export class Goals extends Entity {
       shelves: names(input.shelves),
       animalBooks: names(input.animalBooks),
       picked: known.includes(input.picked!) ? input.picked : undefined,
+      toCheer: Array.isArray(input.toCheer)
+        ? input.toCheer.filter((news) => known.includes(news?.goal))
+        : [],
       news: Array.isArray(input.news) ? input.news : [],
     };
   }
@@ -104,7 +109,7 @@ export class Goals extends Entity {
 
 export type GoalValues = Pick<
   Goals,
-  'small' | 'big' | 'given' | 'stars' | 'words' | 'shelves' | 'animalBooks' | 'picked'
+  'small' | 'big' | 'given' | 'stars' | 'words' | 'shelves' | 'animalBooks' | 'picked' | 'toCheer'
 >;
 
 /** The Monday a moment's week began, as a name for the week. */
@@ -219,7 +224,8 @@ export function settle(
       news.push({ goal, gave: present ? 'present' : 'star' });
     }
   }
-  return { goals: now, presents, news };
+  const reached = news.filter(({ goal }) => goal !== 'books');
+  return { goals: { ...now, toCheer: [...now.toCheer, ...reached] }, presents, news };
 }
 
 /** Animals children meet in our books, as whole words. */
@@ -303,6 +309,15 @@ export const getGoals = new Endpoint(async () => ({ id: 'goals', ...savedGoals()
 export const pickGoal = new Endpoint(
   async (picked: GoalId) => saveGoals({ ...savedGoals(), picked }),
   { schema: Goals, name: 'pickGoal', sideEffect: true },
+);
+
+/** Takes the oldest goal reached off the list, once the child saw it checked off. */
+export const cheerNext = new Endpoint(
+  async () => {
+    const goals = savedGoals();
+    return saveGoals({ ...goals, toCheer: goals.toCheer.slice(1) });
+  },
+  { schema: Goals, name: 'cheerNext', sideEffect: true },
 );
 
 /** Every star so far: one for each full sticker page, and those from goals. */
