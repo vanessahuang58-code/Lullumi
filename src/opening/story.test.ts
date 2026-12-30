@@ -4,9 +4,11 @@ import { kidClips, pairClips, starTurns } from './clips';
 import {
   kid,
   kidMoment,
+  kidSize,
   landings,
   pair,
   pairMoment,
+  pairSize,
   star,
   starMoment,
   times,
@@ -46,7 +48,8 @@ it('lands on the "i" before the big bounce ends', () => {
 it('hands over from one figure to the pair without a jump', () => {
   const [left, right, both] = [star, kid, pair].map((who) => who(times.together));
   expect(both!.x).toBeCloseTo((left!.x + right!.x) / 2);
-  expect(both!.y).toBeCloseTo(right!.y);
+  // The pair's picture has more room above.
+  expect(both!.y + pairSize.height / 2).toBeCloseTo(right!.y + kidSize.height / 2);
   // The star faces us, as it does in the pair's first moment.
   expect(starMoment(times.together)).toBe(0);
   expect(pairMoment(times.together)).toBe(pairClips.twirl[0]);

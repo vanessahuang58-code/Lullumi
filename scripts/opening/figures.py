@@ -94,11 +94,23 @@ def painted(name, shade, color, bright):
     nodes = Nodes(name)
     brush = nodes.math("MULTIPLY", nodes.math("SUBTRACT", nodes.noise((3, 3, 22), 3), 0.5), 0.35)
     amount = nodes.math("ADD", nodes.lit(), brush)
-    return nodes.shows(nodes.colors(amount, (0.14, shade), (0.52, color), (0.95, bright)))
+    return nodes.shows(nodes.colors(amount, (0.22, shade), (0.44, color), (0.90, bright)))
 
 
 def suit():
-    return painted("suit", (178, 168, 228), (238, 235, 252), (255, 255, 255))
+    return painted("suit", (186, 176, 234), (240, 237, 253), (255, 255, 255))
+
+
+def band():
+    return painted("band", (148, 132, 216), (190, 178, 240), (222, 214, 252))
+
+
+def thumb():
+    return painted("thumb", (92, 66, 168), (128, 98, 206), (168, 142, 236))
+
+
+def sole():
+    return painted("sole", (64, 46, 128), (84, 62, 156), (110, 86, 190))
 
 
 def purple():
@@ -386,8 +398,13 @@ def helmet(face, blink=0.0):
         else:
             draw(arch(x, 0.05, 0.13, 0.12), 0.036, light())
         fill(oval(side * 0.47, -0.13, 0.085, 0.05), blush())
-    # A soft shine along the top of the glass.
-    draw(arch(-0.36, 0.33, 0.13, 0.05), lambda v: 0.012 + 0.02 * math.sin(v * math.pi), flat("shine", (170, 172, 226)))
+    # The sky in the glass: a long shine, a short one, and two far stars.
+    shine = flat("shine", (166, 170, 232))
+    draw([(-0.60 + 0.02 * k, 0.10 + 0.30 * math.sin(k / 16 * math.pi / 2)) for k in range(17)], lambda v: 0.010 + 0.028 * math.sin(v * math.pi), shine)
+    fill(oval(-0.17, 0.43, 0.045, 0.024), shine)
+    for x, z, wide in ((0.50, 0.27, 0.035), (0.40, 0.37, 0.018)):
+        points = [(x + math.cos(k * math.pi / 4) * wide * (1 if k % 2 == 0 else 0.3), z + math.sin(k * math.pi / 4) * wide * (1.3 if k % 2 == 0 else 0.3)) for k in range(8)]
+        fill(points, shine)
     if face < 0.5:
         draw(arch(0, -0.15, 0.15, -0.10), 0.032, light())
     else:
@@ -425,16 +442,18 @@ def kid(
     d = math.radians
 
     def upper():
-        # The body: an egg with a soft waist, and a purple belt.
+        # The body: an egg down to its belt, where the trousers begin.
         def point(u, v):
             a = u * math.tau
             b = (0.002 + v * 0.996) * math.pi
             r = math.sin(b) ** 0.72
             z = -math.cos(b)
             wide = 0.70 - 0.07 * z
-            return V((math.cos(a) * r * wide, math.sin(a) * r * 0.55, 1.96 + z * 0.76))
+            return V((math.cos(a) * r * wide, math.sin(a) * r * 0.55, 2.09 + z * 0.65))
 
         grid(point, 56, 40, suit())
+        loop((0, 0, 1.55), (0.60, 0.46), 0.085, band())
+        loop((0, 0, 2.56), (0.50, 0.42), 0.13, band())
         plump_star((0, -0.565, 1.98), 0.21, 0.07, gold())
         # The backpack and its straps.
         ball((0, 0.70, 2.02), (0.52, 0.30, 0.56), leather(), square=0.6)
@@ -458,9 +477,9 @@ def kid(
 
     def shoe():
         # The ankle is at (0, 0, 0) and the sole 0.28 below.
-        tube([(0, 0, 0.13), (0, 0, 0.22)], 0.27, suit())
+        ball((0, -0.15, -0.20), (0.30, 0.42, 0.095), sole())
         tube([(0, 0, 0.10), (0, -0.01, -0.06)], 0.235, purple())
-        ball((0, -0.15, -0.09), (0.285, 0.41, 0.19), purple())
+        ball((0, -0.16, -0.08), (0.28, 0.40, 0.20), purple())
 
     def arm(n, side):
         shoulder = lean_turn @ V((side * 0.50, 0, 2.30))
@@ -475,21 +494,25 @@ def kid(
         )
         way = (hand - joint).normalized()
         face_way = way.to_track_quat("Z", "Y").to_matrix().to_4x4()
-        # A round mitten with a thumb.
-        ball(hand + way * 0.04, (0.225, 0.21, 0.235), purple(), face_way)
-        thumb = hand + V((0, -0.12, 0.17))
-        ball(thumb, 0.10, purple())
+        loop(wrist, 0.17, 0.075, band(), face_way)
+        # A mitten, and a thumb on the side of the head.
+        ball(hand + way * 0.07, (0.20, 0.225, 0.26), purple(), face_way)
+        inner = V((-side * 0.5, -0.35, 1.0))
+        inner = (inner - way * inner.dot(way)).normalized()
+        tube([hand + inner * 0.10 - way * 0.02, hand + inner * 0.24 + way * 0.08], 0.085, thumb())
 
     def leg(n, side):
-        hip = lean_turn @ V((side * 0.29, 0, 1.42))
+        hip = lean_turn @ V((side * 0.29, 0, 1.35))
         ankle = V(feet[n])
-        knee = elbow(hip, ankle, 0.66, (side * 0.15, -1, 0.1))
+        knee = elbow(hip, ankle, 0.60, (side * 0.15, -1, 0.1))
         tube(
             [hip, knee, ankle + (knee - ankle).normalized() * 0.16],
             lambda v: 0.285 - 0.03 * v,
             suit(),
             count=48,
         )
+        up = (knee - ankle).normalized()
+        loop(ankle + up * 0.13, 0.215, 0.085, band(), up.to_track_quat("Z", "Y").to_matrix().to_4x4())
         boot = built(shoe)
         aim, pitch = toes[n]
         move(boot, Matrix.Translation(ankle) @ Matrix.Rotation(d(aim), 4, "Z") @ Matrix.Rotation(d(pitch), 4, "X"))
@@ -513,8 +536,9 @@ def kid(
     return whole
 
 
-def star(yaw=0.0, tilt=8.0, nod=0.0, laugh=1.0, blink=0.0, at=(0, 0, 0), size=1.18, stretch=1.0):
-    """The star friend around `at`."""
+def star(yaw=0.0, tilt=8.0, nod=0.0, laugh=1.0, blink=0.0, at=(0, 0, 0), size=1.18, stretch=1.0, swirl=0.0, flap=0.0):
+    """The star friend around `at`. Its points can bend: `swirl` turns them (degrees), `flap` moves them
+    to the back."""
     d = math.radians
     skin = stardust()
     dark = flat("star-eye", (62, 34, 40))
@@ -540,6 +564,9 @@ def star(yaw=0.0, tilt=8.0, nod=0.0, laugh=1.0, blink=0.0, at=(0, 0, 0), size=1.
     whole = built(make, "star")
     for thing in whole:
         thing.color = STAR
+        for point in thing.data.vertices:
+            far = min((point.co.x**2 + point.co.z**2) / size**2, 1)
+            point.co = Matrix.Rotation(d(swirl) * far, 3, "Y") @ point.co + V((0, flap * far, 0))
     move(
         whole,
         Matrix.Translation(V(at))

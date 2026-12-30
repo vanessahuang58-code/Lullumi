@@ -30,14 +30,14 @@ export const times = {
   written: 6.1,
   kidReturns: 5.85,
   together: 6.55,
-  waves: 8.2,
-  end: 9.4,
+  waves: 9.25,
+  end: 10.5,
 };
 
 export const kidSize = { width: 245, height: 313 };
 export const starSize = 250;
-/** Of the picture with both, at the same scale as the kid's. */
-export const pairSize = { width: 435, height: 313 };
+/** Of the picture with both, at the same scale as the kid's, but with more room above. */
+export const pairSize = { width: 476, height: 340 };
 /** From the middle of the kid's picture down to the soles. */
 const soles = 116;
 
@@ -95,8 +95,6 @@ const last = landings.at(-1)!;
 const dot = { x: 1628, y: 140 };
 const reach = 174;
 
-/** How many times the two have twirled around each other: twice in the end. */
-const twirl = (t: number) => 2 * smooth(share(t, times.together + 0.1, times.waves));
 const drift = (t: number) => Math.sin((t - times.together) * 3) * 7;
 
 export function kid(t: number): Place {
@@ -136,7 +134,7 @@ export function kid(t: number): Place {
 
 /** Where the two are once they hold hands: around the point between them. */
 export function pair(t: number): Place {
-  return { x: dot.x + reach / 2, y: dot.y + 16 + (t > times.together ? drift(t) : 0) };
+  return { x: dot.x + reach / 2, y: dot.y + 2.5 + (t > times.together ? drift(t) : 0) };
 }
 
 /** The way the star zips in from below and around, up to where the "L" begins. */
@@ -258,7 +256,7 @@ export function kidMoment(t: number): number {
 
 /** Which moment of `pair-moves.webp` shows, once the two hold hands. */
 export function pairMoment(t: number): number {
-  if (t < times.waves) return moment(pairClips.twirl, twirl(t) % 1);
+  if (t < times.waves) return moment(pairClips.twirl, share(t, times.together, times.waves));
   if (t < times.waves + 0.1)
     return moment(pairClips.raise, share(t, times.waves, times.waves + 0.1));
   return moment(pairClips.wave, ((t - times.waves - 0.1) * 2.2) % 1);

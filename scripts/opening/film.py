@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from scipy.interpolate import PchipInterpolator
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "assets/brand/opening"
@@ -133,26 +134,78 @@ KID = {
 }
 
 
-def twirling(part):
-    """The two swing around each other, hand in hand, leaning out as they go."""
-    out = 0.5 - 0.5 * math.cos(part * math.tau)
-    free = (mix(1.36, 1.44, out), mix(-0.12, 0.0, out), mix(2.24, 2.62, out))
-    feet = ((mix(-0.37, -0.20, out), 0.02, 0.86 + 0.04 * out), (mix(0.37, 0.50, out), 0.02, 0.86 + 0.10 * out))
-    return part * 360, pose(hands=((-1.30, -0.16, 2.62), free), feet=feet, roll=-7 * out, tilt=-5 * out, face=1), 8 + 6 * out
+# How far the two have swung around each other, in degrees, at a time in seconds: a little back first,
+# then five times around, a bit too far, and back to where they stop.
+TWIRL = ((0, 0), (0.24, 22), (0.42, 0), (0.62, -120), (0.82, -330), (1.0, -540), (1.6, -1280), (1.8, -1510), (2.0, -1690), (2.2, -1800), (2.38, -1818), (2.55, -1796), (2.7, -1800))  # fmt: skip
+FULL = 1230  # Degrees a second at its fastest.
+
+
+def twirling(count):
+    """The two whirl around each other, hand in hand. Legs, arms, head and the star's points hang on
+    loose springs: they trail, fly out as the two speed up, and wobble when they stop. A moment is
+    several poses close together where it's fast, for the blur."""
+    turned = PchipInterpolator(*zip(*TWIRL))
+    end, step = TWIRL[-1][0], 1 / 480
+
+    def spring(pull, stiff, damp):
+        """Where something loose is over time, when `pull(t)` is where it's drawn to."""
+        at, speed, path = 0.0, 0.0, []
+        for n in range(round(end / step) + 1):
+            speed += (stiff * (pull(n * step) - at) - damp * speed) * step
+            at += speed * step
+            path.append(at)
+        return lambda t: path[min(round(t / step), len(path) - 1)]
+
+    fast = lambda t: float(turned(t, 1)) / FULL
+    out = spring(lambda t: abs(fast(t)), 130, 13)
+    legs = spring(lambda t: abs(fast(t)), 85, 8)
+    trail = spring(fast, 100, 10)
+    head = spring(fast, 60, 9)
+    air = spring(lambda t: max(0, abs(fast(t)) - 0.25) / 0.75, 160, 22)
+
+    def at(t):
+        o, g, b, h = out(t), legs(t), trail(t), head(t)
+        gone = min(1, t / 0.25) * min(1, (end - t) / 0.4)
+        kick = 7 * math.sin(t * 7.5) * gone
+        feet, toes = [], []
+        for side, wide in ((-1, 30), (1, 50)):
+            swing = math.radians(wide * g + side * kick)
+            back = -0.30 * b + side * 0.16 * math.sin(t * 7.5) * gone
+            long = 0.56 - 0.10 * abs(g)
+            feet.append((side * 0.33 + long * math.sin(swing), -0.02 + back, 1.42 - long * math.cos(swing)))
+            toes.append((side * 10 + 12 * g, 26 * g + side * kick))
+        kid = pose(
+            hands=((-1.30 - 0.05 * o, -0.16, 2.62 + 0.10 * o), (1.36 + 0.05 * g, -0.12 - 0.42 * b, 2.24 + 0.72 * g + 0.08 * math.sin(t * 6) * gone)),
+            feet=tuple(feet), toes=tuple(toes), yaw=-22 * abs(h), lean=6 * b, roll=-16 * o, look=-20 * abs(h), tilt=-7 * o + 6 * (h - b),
+            nod=-7 * o, lift=0.10 * o, squash=1 + 0.05 * o - 0.08 * max(0, b), face=1,
+        )  # fmt: skip
+        star = dict(tilt=8 + 14 * o + 5 * (h - b), yaw=16 * abs(h), swirl=16 * (g - o) - 16 * b, flap=0.42 * b, stretch=1 + 0.08 * o)
+        sway = 4 * math.sin(math.radians(float(turned(t)))) * min(1, abs(o))
+        return dict(turn=float(turned(t)), sway=sway, apart=0.20 * o, kid=kid, star=star, air=air(t))
+
+    moments = []
+    for n in range(count):
+        # The last moment is the first one of what follows.
+        t = n / count * end
+        poses = min(5, max(1, math.ceil(abs(fast(t)) * 5)))
+        moments.append([at(min(end, t + k / poses * 0.4 * end / count)) for k in range(poses)])
+    return moments
 
 
 def waving(part, raised=1.0):
     hand = between((1.36, -0.12, 2.24), (1.24 + 0.17 * wave(part), -0.24, 3.0 - 0.07 * abs(wave(part))), raised)
     kid = pose(hands=((-1.30, -0.16, 2.62), hand), tilt=(4 + 2.5 * wave(part)) * raised, roll=1.5 * wave(part) * raised, face=1)
-    return 0, kid, 8 + 3 * wave(part) * raised
+    return [dict(kid=kid, star=dict(tilt=8 + 3 * wave(part) * raised, swirl=5 * wave(part - 0.2) * raised))]
 
 
 PAIR = {
-    "twirl": spread(24, twirling, last=False),
+    "twirl": twirling(72),
     "raise": [waving(0, s) for s in (0.3, 0.75)],
     "wave": spread(10, waving, last=False),
 }
 SPIN = 24
+# The box around the two, in the units of figures.py. It stands on the ground.
+WIDE, HIGH = 7, 5
 
 
 # --- Rendering, in several Blenders at once ----------------------------------------------------
@@ -187,25 +240,30 @@ def render(folder, samples, worker, workers, only):
             figures.star(yaw=moment, size=STAR)
             figures.shoot(folder / f"{n}.png", middle=(0, 0), size=(3.67, 3.67), pixels=320)
         else:
-            turn, kid, tilt = moment
-            around = Matrix.Rotation(math.radians(turn), 4, "Z")
-
-            def star():
-                figures.move(figures.star(at=(-APART / 2, 0, 2.3 + ABOVE), tilt=tilt, size=STAR), around)
-
-            view = dict(middle=(0, 2.3), size=(6.4, 4.6), pixels=512)
-            star()
-            figures.shoot(folder / f"{n}-star.png", **view)
-            figures.move(figures.kid(at=(APART / 2, 0, 0), **kid), around)
-            figures.shoot(folder / f"{n}.png", **view)
-            figures.trace(folder / f"{n}-parts.png")
+            middle = Matrix.Translation((0, 0, 2.4))
+            for k, one in enumerate(moment):
+                figures.clear()
+                around = (
+                    middle
+                    @ Matrix.Rotation(math.radians(one.get("sway", 0)), 4, "Y")
+                    @ Matrix.Rotation(math.radians(one.get("turn", 0)), 4, "Z")
+                    @ middle.inverted()
+                )
+                half = (APART + one.get("apart", 0)) / 2
+                view = dict(middle=(0, HIGH / 2), size=(WIDE, HIGH), pixels=512)
+                figures.move(figures.star(at=(-half, 0, 2.3 + ABOVE), size=STAR, **one["star"]), around)
+                figures.shoot(folder / f"{n}.{k}-star.png", **view)
+                figures.move(figures.kid(at=(half, 0, 0), **one["kid"]), around)
+                figures.shoot(folder / f"{n}.{k}.png", **view)
+                figures.trace(folder / f"{n}.{k}-parts.png")
         print(n, flush=True)
 
 
 # --- The sheets --------------------------------------------------------------------------------
 
 
-INK, LINE = (84, 64, 148), 1.7
+# The line around the kid is a little stronger than the ones inside.
+INK, OUTER, INNER = (84, 64, 148), 1.9, 1.25
 
 
 def lit(picture, light, far, strength, tint):
@@ -229,11 +287,15 @@ def outlined(picture, parts):
     codes = np.where(codes[..., 3] > 128, codes[..., 0] * 65536 + codes[..., 1] * 256 + codes[..., 2], 0)
     kid = (codes > 0) & ~star
     codes = np.where(kid, codes, 0)
-    edge = np.zeros(codes.shape, bool)
-    edge[:, 1:] |= codes[:, 1:] != codes[:, :-1]
-    edge[1:] |= codes[1:] != codes[:-1]
     finer = codes.shape[1] / picture.width
-    line = np.clip(LINE * finer + 0.5 - ndimage.distance_transform_edt(~edge), 0, 1)
+
+    def around(areas, thick):
+        edge = np.zeros(areas.shape, bool)
+        edge[:, 1:] |= areas[:, 1:] != areas[:, :-1]
+        edge[1:] |= areas[1:] != areas[:-1]
+        return np.clip(thick * finer + 0.5 - ndimage.distance_transform_edt(~edge), 0, 1)
+
+    line = np.maximum(around(codes, INNER), around(kid, OUTER))
 
     def small(mask):
         return np.asarray(Image.fromarray((mask * 255).astype("uint8")).resize(picture.size, Image.BOX), float) / 255
@@ -247,27 +309,80 @@ def outlined(picture, parts):
     return lit(drawn, np.maximum(small(kid), line[..., 0]), 3.5, 0.9, (240, 236, 255))
 
 
-def drawing(folder, n, kind):
+def average(pictures):
+    """Several pictures as one: a blur, smeared sideways so the copies melt together."""
+    pixels = np.mean([np.asarray(p.convert("RGBa"), float) for p in pictures], axis=0)
+    pixels = ndimage.gaussian_filter1d(pixels, 0.62 * (len(pictures) - 1) + 1e-6, axis=1)
+    return Image.fromarray(pixels.round().astype("uint8"), "RGBa").convert("RGBA")
+
+
+# The streaks of air that whirl around the two: how far out, how high, where, how long (degrees), how thick.
+STREAKS = (
+    (3.22, 2.05, 0, 200, 0.075), (3.05, 2.32, 150, 170, 0.055), (3.30, 1.80, 235, 150, 0.045),
+    (2.80, 2.62, 60, 140, 0.040), (3.12, 1.50, 110, 120, 0.032), (2.60, 1.20, 300, 130, 0.036),
+    (2.92, 2.90, 260, 110, 0.026), (2.35, 0.92, 40, 120, 0.024),
+)  # fmt: skip
+
+
+def whirl(size, turn, air, front):
+    """The half of the air ring that's in front of the two, or behind them."""
+    finer = 2
+    wide, high = size[0] * finer, size[1] * finer
+    unit = wide / WIDE
+    paint_ = np.zeros((high, wide))
+    rows, columns = np.mgrid[0:high, 0:wide]
+    for reach, height, at, long, thick in STREAKS:
+        reach *= 0.80 + 0.20 * air
+        for part in np.linspace(0, 1, round(long * 1.6)):
+            a = math.radians(turn * 0.72 + at + part * long)  # The tail is behind: it turns to the left.
+            if (math.sin(a) < 0) != front:
+                continue
+            x, y = (reach * math.cos(a) + WIDE / 2) * unit, (HIGH - height - 0.27 * reach * math.sin(a)) * unit
+            r = 1.2 * thick * unit * (math.sin(math.pi * (1 - part) ** 1.6) ** 0.8 + 0.02) * (1.15 if front else 0.75)
+            box = np.s_[max(0, int(y - r - 2)) : int(y + r + 3), max(0, int(x - r - 2)) : int(x + r + 3)]
+            far = np.hypot(columns[box] - x, rows[box] - y)
+            paint_[box] = np.maximum(paint_[box], np.clip(r + 0.5 - far, 0, 1) * (0.95 - 0.55 * part))
+    paint_ = np.maximum(paint_, ndimage.gaussian_filter(paint_, 7) * 1.1) * min(1, air) * (0.9 if front else 0.6)
+    colors = np.dstack([np.full_like(paint_, 238), np.full_like(paint_, 236), np.full_like(paint_, 255), paint_.clip(0, 1) * 255])
+    return Image.fromarray(colors.astype("uint8")).resize(size, Image.BOX)
+
+
+def drawing(folder, n, kind, moment):
     """The finished picture `n`."""
-    picture = Image.open(folder / f"{n}.png").convert("RGBA")
     if kind == "star":
+        picture = Image.open(folder / f"{n}.png").convert("RGBA")
         return warm(picture, picture, 1.0)
-    picture = outlined(picture, Image.open(folder / f"{n}-parts.png"))
-    if kind == "pair":
-        picture = warm(picture, Image.open(folder / f"{n}-star.png").convert("RGBA"), 0.9)
-    return picture
+    if kind == "kid":
+        return outlined(Image.open(folder / f"{n}.png").convert("RGBA"), Image.open(folder / f"{n}-parts.png"))
+
+    def both(k):
+        picture = outlined(Image.open(folder / f"{n}.{k}.png").convert("RGBA"), Image.open(folder / f"{n}.{k}-parts.png"))
+        return warm(picture, Image.open(folder / f"{n}.{k}-star.png").convert("RGBA"), 0.85)
+
+    picture = average([both(k) for k in range(len(moment))])
+    air = moment[0].get("air", 0)
+    if air < 0.02:
+        return picture
+    turn = moment[0]["turn"]
+    whole = whirl(picture.size, turn, air, front=False)
+    whole.alpha_composite(picture)
+    whole.alpha_composite(whirl(picture.size, turn, air, front=True))
+    return whole
 
 
 def finish(folder):
     films = {"kid": [], "pair": [], "star": []}
-    for n, (kind, _) in enumerate(shots()):
-        films[kind].append(drawing(folder, n, kind))
+    for n, (kind, moment) in enumerate(shots()):
+        films[kind].append(drawing(folder, n, kind, moment))
     for kind, film in films.items():
         wide, high = film[0].size
         sheet = Image.new("RGBA", (COLUMNS * wide, math.ceil(len(film) / COLUMNS) * high))
         for n, picture in enumerate(film):
             sheet.paste(picture, (n % COLUMNS * wide, n // COLUMNS * high))
-        sheet.save(OUT / f"{kind}-moves.webp", quality=82, method=6)
+        if kind == "pair":
+            # Its blur takes a lot of room in every file but one with fewer steps from clear to solid.
+            sheet.putalpha(sheet.getchannel("A").point(lambda clear: min(255, round(clear / 4) * 4)))
+        sheet.save(OUT / f"{kind}-moves.webp", quality=62 if kind == "pair" else 82, method=6)
 
     def start(clips, name):
         names = list(clips)
@@ -304,7 +419,7 @@ if __name__ == "__main__":
         render(Path(sys.argv[2]), samples, int(sys.argv[3]), int(sys.argv[4]), only)
     else:
         with tempfile.TemporaryDirectory() as folder:
-            workers = max(1, (os.cpu_count() or 2) // 2)
+            workers = os.cpu_count() or 1
             command = [sys.executable, __file__, str(samples), folder]
             films = [subprocess.Popen([*command, str(n), str(workers)]) for n in range(workers)]
             if any([film.wait() for film in films]):
