@@ -154,6 +154,8 @@ export const modeColors = {
   moonGlow: 'rgba(236, 179, 125, 0.25)',
   /** The extra-warm night light: multiplying by this peach cuts blue to about half. */
   warmFilter: '#ffc78a',
+  /** Multiplies a page painted for the day down to a bedtime blue. */
+  nightVeil: '#7d7cb0',
 } as const;
 
 /**

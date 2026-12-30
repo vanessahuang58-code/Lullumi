@@ -66,6 +66,7 @@ import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
 import type { Book } from './books';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
+import { useWayBack } from './useWayBack';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { Question } from './Question';
@@ -208,6 +209,7 @@ function BookFlow({
   const { story } = book;
   const language = book.language ?? 'en';
   const copy = readerWords[language];
+  const wayBack = useWayBack(copy);
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
@@ -432,7 +434,7 @@ function BookFlow({
             <SparkButton soft onPress={() => setPlace({ at: 'cover' })}>
               {copy.readAgain}
             </SparkButton>
-            <SparkLink href="/library">{copy.shelf}</SparkLink>
+            <SparkLink href={wayBack.href}>{wayBack.button}</SparkLink>
           </Inline>
         }
       />
@@ -965,6 +967,7 @@ function Cover({
 }) {
   const { story } = book;
   const copy = readerWords[book.language ?? 'en'];
+  const wayBack = useWayBack(copy);
   const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
@@ -982,7 +985,7 @@ function Cover({
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back="/library" backLabel={copy.backToShelf} replace dim={night}>
+    <PageTitle back={wayBack.href} backLabel={wayBack.label} replace dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1191,6 +1194,7 @@ function Ending({
   readonly children?: ReactNode;
 }) {
   const copy = readerWords[book.language ?? 'en'];
+  const wayBack = useWayBack(copy);
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
@@ -1217,9 +1221,9 @@ function Ending({
               {copy.readAgain}
             </Button>
           ) : null}
-          <Link href="/library" replace asChild>
+          <Link href={wayBack.href} replace asChild>
             <Button tone="accent" size="lg">
-              {copy.shelf}
+              {wayBack.button}
             </Button>
           </Link>
         </Inline>

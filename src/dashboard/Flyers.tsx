@@ -9,7 +9,7 @@ import { getAvatarLook } from '@/avatar/look';
 import { Image } from '@/ui/Image';
 
 import { afloat } from './afloat';
-import type { Flight, Spot } from './orbit';
+import { alongside, type Flight, type Spot } from './orbit';
 
 /** The child in their space suit and their pup in flight, `size` being the child's length. */
 export function Flyers({ flight, size }: { readonly flight: Flight; readonly size: number }) {
@@ -55,14 +55,8 @@ export function Flyers({ flight, size }: { readonly flight: Flight; readonly siz
 }
 
 /** The curve their golden wake follows, ending at the child's feet. */
-export function wakeOf({ at, tilt, left }: Flight, size: number): readonly Spot[] {
-  const angle = (tilt * Math.PI) / 180;
-  const side = left ? -1 : 1;
-  // From the child's middle, turned and mirrored as they are.
-  const place = (x: number, y: number): Spot => ({
-    x: at.x + side * size * (x * Math.cos(angle) - y * Math.sin(angle)),
-    y: at.y + size * (x * Math.sin(angle) + y * Math.cos(angle)),
-  });
+export function wakeOf(flight: Flight, size: number): readonly Spot[] {
+  const place = (x: number, y: number) => alongside(flight, size, x, y);
   const [from, bend, to] = [place(-2.3, 0.75), place(-1.1, 0.95), place(-0.38, 0.4)];
   return Array.from({ length: 23 }, (_, i) => {
     const t = i / 22;

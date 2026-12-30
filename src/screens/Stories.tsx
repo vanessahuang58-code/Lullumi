@@ -76,7 +76,10 @@ function UpNext() {
   return (
     <View style={[pane, styles.pill, styles.upNext, wide && styles.wideUpNext]}>
       <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
-      <Link href={next ? { pathname: '/read', params: { book: next.story } } : '/library'} asChild>
+      <Link
+        href={next ? { pathname: '/read', params: { book: next.story, from: 'map' } } : '/library'}
+        asChild
+      >
         <Pressable accessibilityRole="link" style={styles.upNextWords}>
           <View style={styles.words}>
             <Text style={styles.small}>{line}</Text>

@@ -9,6 +9,7 @@ import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
 import { getAvatarLook } from '@/avatar/look';
 import { goalInfo, goalNow, goalTabs, nextGoal, type GoalNow } from '@/goals/goalInfo';
 import { checkGoals, getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
+import { NightVeil } from '@/modes/NightVeil';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { getPrizes, prizesLeft } from '@/prizes/prizes';
@@ -86,7 +87,13 @@ function GoalsPage() {
             </View>
             <LumiHello hello={tab.hello} line={tab.line} />
             {/* Bedtime stays calm: presents wait for the day. */}
-            {mode === 'night' ? null : (
+            {mode === 'night' ? (
+              prizes.waiting.length > 0 ? (
+                <Text style={[styles.card, styles.present, styles.name]}>
+                  🎁 Your present is waiting. You can open it in the morning!
+                </Text>
+              ) : null
+            ) : (
               <Suspense fallback={null}>
                 <Presents />
               </Suspense>
@@ -119,6 +126,7 @@ function GoalsPage() {
             </View>
           </View>
         </SkyPage>
+        <NightVeil />
       </View>
     </SilkProvider>
   );

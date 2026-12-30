@@ -1,6 +1,15 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { alongPath, flightTo, hand, layOut, mapSize, planetSizes, swirlSteps } from './orbit';
+import {
+  alongPath,
+  alongside,
+  flightTo,
+  hand,
+  layOut,
+  mapSize,
+  planetSizes,
+  swirlSteps,
+} from './orbit';
 
 describe('the story map', () => {
   it.each([1, 2, 16, 18, 19, mapSize])('joins just its planets when there are %i', (count) => {
@@ -43,6 +52,21 @@ describe('the story map', () => {
       const far = Math.hypot(goal.x - at.x, goal.y - at.y);
       expect(at.x + (left ? -1 : 1) * Math.cos(ahead) * far).toBeCloseTo(goal.x);
       expect(at.y + Math.sin(ahead) * far).toBeCloseTo(goal.y);
+    });
+  });
+
+  it('keeps the friend behind the child in sight on an iPhone', () => {
+    const [width, height, size] = [390, 380, 78];
+    const layout = layOut(width, height, 18);
+    layout.spots.forEach((_, next) => {
+      const sizes = planetSizes(
+        layout,
+        layout.spots.map((__, i) => (i < next ? 'read' : i === next ? 'next' : 'asleep')),
+      );
+      const flight = flightTo(layout, sizes, next, size, { width, height });
+      const tail = alongside(flight, size, -1.2, 0.2);
+      expect(tail.x).toBeGreaterThanOrEqual(0);
+      expect(tail.x).toBeLessThanOrEqual(width);
     });
   });
 });

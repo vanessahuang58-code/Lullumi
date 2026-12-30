@@ -15,6 +15,7 @@ import { answerAsked, lowerFirst } from './answerAsked';
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
   readonly backToShelf: string;
+  readonly backToMap: string;
   readonly coverOf: (title: string) => string;
   /** Stands in for the child's name in the blurb before it is typed. */
   readonly yourChild: string;
@@ -79,6 +80,7 @@ export interface ReaderWords {
 
 const en: ReaderWords = {
   backToShelf: 'Back to the shelf',
+  backToMap: 'Back to the map',
   coverOf: (title) => `Cover of ${title}`,
   yourChild: 'your child',
   whoIsTheHero: 'Who is the hero?',
@@ -140,6 +142,7 @@ const en: ReaderWords = {
 
 const es: ReaderWords = {
   backToShelf: 'Volver al librero',
+  backToMap: 'Volver al mapa',
   coverOf: (title) => `Portada de ${title}`,
   yourChild: 'tu peque',
   whoIsTheHero: '¿Quién es el héroe o la heroína?',
@@ -233,6 +236,7 @@ const es: ReaderWords = {
 
 const zh: ReaderWords = {
   backToShelf: '回到书架',
+  backToMap: '回到地图',
   coverOf: (title) => `《${title}》的封面`,
   yourChild: '你的孩子',
   whoIsTheHero: '谁是故事的主角？',

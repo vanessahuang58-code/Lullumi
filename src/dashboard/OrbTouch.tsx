@@ -194,7 +194,9 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
           </View>
           <Pressable
             accessibilityRole="link"
-            onPress={() => router.push({ pathname: '/read', params: { book: star.story } })}
+            onPress={() =>
+              router.push({ pathname: '/read', params: { book: star.story, from: 'map' } })
+            }
             style={styles.start}
           >
             <Text style={styles.startWords}>Start the story</Text>

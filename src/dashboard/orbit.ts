@@ -176,6 +176,30 @@ export const hand = { reach: 0.487, above: 5 };
 /** The steepest climb and dive the child can make, in degrees. */
 const steepest = { up: -36, down: 40 };
 
+/** The corners of the child and the friend flying behind them, from the child's middle and for the child's length. */
+const outline = [
+  [-1.2, -0.08],
+  [-1.2, 0.395],
+  [-0.48, 0.45],
+  [0.45, -0.35],
+  [0.45, 0.2],
+] as const;
+/** How far they sway about, in pixels. */
+const sway = 10;
+
+/** How many pixels the farthest of these is past either end of the map. */
+const farthestOut = (places: readonly number[], length: number) =>
+  Math.max(0, sway - Math.min(...places), Math.max(...places) + sway - length);
+
+/** A place beside the child, for the child's length from their middle, turned and mirrored as they are. */
+export function alongside({ at, tilt, left }: Flight, size: number, x: number, y: number): Spot {
+  const angle = (tilt * Math.PI) / 180;
+  return {
+    x: at.x + (left ? -1 : 1) * size * (x * Math.cos(angle) - y * Math.sin(angle)),
+    y: at.y + size * (x * Math.sin(angle) + y * Math.cos(angle)),
+  };
+}
+
 /** The clearest place for the child to be, with their hand just short of the next planet and pointing at it. */
 export function flightTo(
   layout: MapLayout,
@@ -185,8 +209,6 @@ export function flightTo(
   window: { readonly width: number; readonly height: number },
 ): Flight {
   const goal = layout.spots[next]!;
-  // The friend flies behind the child and needs room too.
-  const behind = (friend: boolean) => size * (friend ? 1 : 0.55);
   let best: Flight & { readonly cost: number } = { cost: Infinity, at: goal, tilt: 0, left: false };
   for (const left of [false, true])
     for (let tilt = steepest.up; tilt <= steepest.down; tilt += 4)
@@ -202,12 +224,19 @@ export function flightTo(
             i === next ? sum : sum + Math.max(0, sizes[i]! + size * 0.56 - apart(at, spot)),
           0,
         );
+        const edges = outline.map(([x, y]) => alongside({ at, tilt, left }, size, x, y));
         const outside =
-          Math.max(0, behind(!left) - at.x, at.x - window.width + behind(left)) +
-          Math.max(0, size * 0.4 - at.y, at.y - (window.height - size * 0.4));
+          farthestOut(
+            edges.map(({ x }) => x),
+            window.width,
+          ) +
+          farthestOut(
+            edges.map(({ y }) => y),
+            window.height,
+          );
         const cost =
           crowding * 3 +
-          outside * 6 +
+          outside * 12 +
           // The painting already climbs, so it looks most like flying unturned.
           Math.abs(tilt) * size * 0.004 +
           gap * size * 0.5 +
