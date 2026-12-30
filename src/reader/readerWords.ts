@@ -10,9 +10,12 @@ import {
   type WordStretch,
 } from '@/words/grades';
 
+import { answerAsked, lowerFirst } from './answerAsked';
+
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
   readonly backToShelf: string;
+  readonly backToMap: string;
   readonly coverOf: (title: string) => string;
   /** Stands in for the child's name in the blurb before it is typed. */
   readonly yourChild: string;
@@ -24,15 +27,17 @@ export interface ReaderWords {
   readonly stretches: Readonly<Record<WordStretch, string>>;
   readonly keepReading: string;
   readonly startOver: string;
+  /** The heart that keeps a book in the child's own library. */
+  readonly keepInMyLibrary: string;
   readonly openTheBook: string;
   readonly pageOf: (page: number, pages: number) => string;
   readonly backAPage: string;
   readonly closeTheBook: string;
   readonly nextPage: string;
+  /** By day, while the page rests a moment before the next one opens. */
+  readonly nextSoon: string;
   /** The next-page button while the narrator still reads. */
   readonly listenFirst: string;
-  /** The next-page button while the page waits for the child to read it. */
-  readonly readAloudFirst: string;
   readonly readThisPage: string;
   /** Says who the hero is and the grade the words fit, once both are set. */
   readonly starring: (name: string, grade: SchoolGrade) => string;
@@ -59,7 +64,8 @@ export interface ReaderWords {
   readonly forGrownUps: (lesson: string) => string;
   readonly readAgain: string;
   readonly shelf: string;
-  readonly readAloud: string;
+  /** Opens the book in learning mode, to read it out loud. */
+  readonly learnIt: string;
   readonly goalStar: string;
   /** For a star that comes in place of a present, once every present is won. */
   readonly bookStar: string;
@@ -72,15 +78,9 @@ export interface ReaderWords {
   readonly tuckedAway: string;
 }
 
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^[A-ZÁÉÍÓÚÑ](?=[a-záéíóúñ ])/, (first) => first.toLowerCase());
-
-/** An answer read as a question, unless it already ends in its own ! or ?. */
-const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
-
 const en: ReaderWords = {
   backToShelf: 'Back to the shelf',
+  backToMap: 'Back to the map',
   coverOf: (title) => `Cover of ${title}`,
   yourChild: 'your child',
   whoIsTheHero: 'Who is the hero?',
@@ -91,13 +91,14 @@ const en: ReaderWords = {
   stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
+  keepInMyLibrary: 'Keep it in My Library',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
   backAPage: 'Back a page',
   closeTheBook: 'Close the book',
   nextPage: 'Next page',
+  nextSoon: 'Next page, in a moment',
   listenFirst: 'Listen to this page: the next one opens after it',
-  readAloudFirst: 'Read this page aloud to open the next one',
   readThisPage: 'Read this page to me',
   starring: (name, grade) => {
     const label = schoolGradeLabels[grade];
@@ -108,7 +109,7 @@ const en: ReaderWords = {
   storySoFar: 'The story so far',
   readItToMe: 'Read it to me',
   stopReading: 'Stop reading',
-  answerAsked: (label, index) => asked(index === 0 ? label : `Or ${lowerFirst(label)}`),
+  answerAsked,
   journey: (name) => `What a journey, ${name}! Keep going, or save your place and say goodnight?`,
   keepGoing: '📖 Keep going',
   saveMyPlace: '🔖 Save my place',
@@ -124,7 +125,7 @@ const en: ReaderWords = {
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
-  readAloud: 'Read this page out loud',
+  learnIt: '🎤 Read it out loud',
   goalStar: '⭐ You reached a goal, so you won a star!',
   bookStar: '⭐ You have every present, so you won a star!',
   claw: {
@@ -141,6 +142,7 @@ const en: ReaderWords = {
 
 const es: ReaderWords = {
   backToShelf: 'Volver al librero',
+  backToMap: 'Volver al mapa',
   coverOf: (title) => `Portada de ${title}`,
   yourChild: 'tu peque',
   whoIsTheHero: '¿Quién es el héroe o la heroína?',
@@ -159,13 +161,14 @@ const es: ReaderWords = {
   stretches: { easier: '🐢 Más fácil', right: '⭐ Justo a su nivel', harder: '🚀 Más difícil' },
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
+  keepInMyLibrary: 'Guardar en mi biblioteca',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
   backAPage: 'Página anterior',
   closeTheBook: 'Cerrar el libro',
   nextPage: 'Página siguiente',
+  nextSoon: 'Página siguiente, en un momento',
   listenFirst: 'Escucha esta página: la siguiente se abre después',
-  readAloudFirst: 'Lee esta página en voz alta para abrir la siguiente',
   readThisPage: 'Léeme esta página',
   starring: (name, grade) =>
     `⭐ Protagonista: ${name} · ${es.grades[grade]}${/^\d/.test(grade) ? ' grado' : ''}`,
@@ -197,7 +200,7 @@ const es: ReaderWords = {
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
   shelf: '📚 Volver al librero',
-  readAloud: 'Leer esta página en voz alta',
+  learnIt: '🎤 Leerlo en voz alta',
   goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
   bookStar: '⭐ ¡Ya tienes todos los regalos, así que ganaste una estrella!',
   claw: {
@@ -233,6 +236,7 @@ const es: ReaderWords = {
 
 const zh: ReaderWords = {
   backToShelf: '回到书架',
+  backToMap: '回到地图',
   coverOf: (title) => `《${title}》的封面`,
   yourChild: '你的孩子',
   whoIsTheHero: '谁是故事的主角？',
@@ -251,13 +255,14 @@ const zh: ReaderWords = {
   stretches: { easier: '🐢 简单一点', right: '⭐ 刚刚好', harder: '🚀 难一点' },
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
+  keepInMyLibrary: '放进我的书架',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,
   backAPage: '上一页',
   closeTheBook: '合上书',
   nextPage: '下一页',
+  nextSoon: '下一页，马上就好',
   listenFirst: '先听完这一页，下一页就会打开',
-  readAloudFirst: '大声读完这一页，下一页就会打开',
   readThisPage: '给我读这一页',
   starring: (name, grade) => `⭐ 主角：${name} · ${zh.grades[grade]}`,
   change: '修改',
@@ -284,7 +289,7 @@ const zh: ReaderWords = {
   forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',
   shelf: '📚 回到书架',
-  readAloud: '大声读这一页',
+  learnIt: '🎤 大声读一读',
   goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
   bookStar: '⭐ 你已经有了所有的礼物，所以得到一颗星星！',
   claw: {

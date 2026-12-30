@@ -43,7 +43,7 @@ const step3: PageTexts = [
   '“No flowers for New Year,” sighs Selam, looking out at the gray garden.',
   'Then {name} notices something. Far away, the clouds have opened over the hill, and the hill is glowing yellow in the sun!',
   'They run up the hill. It’s covered in yellow daisies, wide open in the sunshine! They pick a big bunch.',
-  'On New Year morning, Selam and her friends sing the New Year song from door to door. “Melkam Addis Amet!” Happy New Year!',
+  'On New Year morning, Selam and her friends sing from door to door and call, “Melkam Addis Amet!” Happy New Year!',
   'Then the family shares a big feast of spongy injera bread with spicy stew.',
   'Lumi rolls in the daisies and comes out covered in yellow petals, like a little lion! Happy New Year, {name}!',
 ];

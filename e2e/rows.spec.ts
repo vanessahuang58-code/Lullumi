@@ -7,7 +7,7 @@ test('front page books stay in one row of whole books at every width', async ({ 
   test.skip(info.project.name !== 'tablet', 'sets its own window sizes');
   await page.goto('./');
   const bed = page.getByRole('radio', { name: /Time for bed/ });
-  // A tap before the pre-rendered page's scripts run does nothing.
+  // A tap on the prebuilt page is lost until its script runs, so tap until it takes.
   await expect(async () => {
     await bed.click();
     await expect(bed).toBeChecked({ timeout: 500 });

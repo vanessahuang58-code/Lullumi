@@ -11,6 +11,7 @@ import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
+import { withEmail } from '@/ui/withEmail';
 
 const titles: Readonly<Record<AccountMode, string>> = {
   signup: 'Create your grown-up account',
@@ -107,12 +108,22 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
         </>
       ) : null}
       <AccountForm mode={mode} next={next} onDone={leave} />
+      {mode === 'login' ? (
+        <Text role="bodySm" tone="secondary" style={styles.center}>
+          {withEmail(forgotPassword)}
+        </Text>
+      ) : null}
       <Inline gap="2" justify="center" align="center" wrap="wrap">
         <Text role="bodySm" tone="secondary">
           {mode === 'signup' ? 'Already have an account?' : 'New to Lullumi?'}
         </Text>
         <Link
-          href={{ pathname: other === 'signup' ? '/signup' : '/login', params: { next } }}
+          // A new family with nowhere to go back to gets the whole setup: their child, then a character.
+          href={
+            other === 'signup' && !params.next
+              ? '/welcome'
+              : { pathname: other === 'signup' ? '/signup' : '/login', params: { next } }
+          }
           replace
           asChild
         >
@@ -124,6 +135,15 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
     </Stack>
   );
 }
+
+/**
+ * What a parent who forgot their password can do until we can send reset
+ * emails: Google sign-in joins the same account, and otherwise we delete the
+ * account by hand so they can sign up again. It holds only their email and
+ * OK; their child's things stay on the device.
+ */
+export const forgotPassword =
+  'Forgot your password? If your email is a Google one, use “Continue with Google”. Or write to support@lullumi.app from that email and we’ll clear your account so you can sign up again. Your child’s stories stay on this device.';
 
 const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start' },

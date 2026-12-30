@@ -11,7 +11,7 @@ const step1: PageTexts = [
   'Hic! Poor Moon.',
   'Slow breaths together.',
   'In… out… no more hic!',
-  'La la la. A lullaby.',
+  'Soft and low. A lullaby.',
   'Yawn. Everyone sleeps.',
   'Goodnight, Captain Cozy.',
 ];
@@ -145,17 +145,17 @@ export default {
     },
     {
       afterPage: 10,
-      ask: 'How should {name} hum along with the Moon’s lullaby: a soft “la la la”, or a sleepy “mmm mmm”?',
+      ask: 'How should {name} join in with the Moon’s lullaby: sing along, or hum along?',
       options: [
         {
           icon: '🎶',
-          label: '“La la la”',
-          line: '{name} sings along very softly, “La la la, la la la.”',
+          label: 'Sing along',
+          line: '{name} sings along, very softly.',
         },
         {
           icon: '😌',
-          label: '“Mmm mmm”',
-          line: '{name} hums along very softly, “Mmm mmm, mmm mmm.”',
+          label: 'Hum along',
+          line: '{name} hums along, slow and sleepy.',
         },
       ],
     },

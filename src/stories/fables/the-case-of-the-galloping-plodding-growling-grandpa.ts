@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Case file. Detective {name}. The case: Grandpa Crumpacket next door.',
-  'Clue one: the doorbell rings. “WHO’S THAT?” he grumbles. Grrr!',
-  'Clue two: he turns round three times before he sits down.',
-  'Wrong guess: “Grandpa is secretly a dog!” No tail. Not a dog.',
-  'Clue three: an old photo. Young Grandpa, galloping over hedges!',
-  'Clue four: grown-up Grandpa, pulling a turnip cart. Plod, plod.',
-  '{name} asks, “Did you ever meet a horse, an ox and a dog?”',
-  'Long ago, in a big snow, three animals knocked. Grandpa let them in.',
-  'To say thank you, each one gave him a gift.',
-  'A gallop, a strong back and a dog’s big heart. Case closed!',
-  'Knock, knock! “WHO’S THAT?” A tiny puppy in the snow.',
-  'The puppy turns round three times. So does Grandpa. Goodnight, case!',
+  '{name} is a detective. Here’s the case: Grandpa Crumpacket lives next door. Why does he act so much like a dog?',
+  'Clue one! When the doorbell rings, he yells, “WHO’S THAT?” Grrr! It sounds like a dog. But he’s nice when he sees {name}.',
+  'Clue two! He turns around three times before he sits down. Dogs do that too!',
+  '“Grandpa is really a dog!” says {name}. But he has no tail. So he’s not a dog!',
+  'Clue three! Here’s an old photo. It’s Grandpa when he was young. He’s running fast, and he jumps like a horse!',
+  'Clue four! Here’s a photo of him when he was grown up. He’s pulling a heavy cart, like a big, strong ox.',
+  'A horse, an ox and a dog! “Did you ever meet them?” asks {name}. “How did you know?” asks Grandpa.',
+  '“Long ago, there was a big snow. A horse, an ox and a dog knocked on my door. I let them in, and I gave them food.”',
+  'They wanted to thank him. So the horse gave him his speed. The ox gave him his strength.',
+  'And the dog gave him his big heart. The grumbling came with it! So that’s why he acts like a dog. Case closed!',
+  'Knock, knock! “WHO’S THAT?” It’s a tiny puppy! It’s so cold out there. “Come in!” says Grandpa.',
+  'The puppy turns around three times, and lies down. So does Grandpa! He’s still so kind. Goodnight, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

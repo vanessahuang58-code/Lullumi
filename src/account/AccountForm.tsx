@@ -8,6 +8,7 @@ import appleLogo from '@/assets/account/apple-logo.svg';
 import googleG from '@/assets/account/google-g.svg';
 import { ParentOk } from '@/family/PromiseList';
 
+import { PasswordField } from './PasswordField';
 import {
   AccountProblem,
   appleReady,
@@ -21,6 +22,7 @@ import {
   somethingWentWrong,
   startGoogle,
 } from './session';
+import { useAccountSubmit } from './useAccountSubmit';
 
 export type AccountMode = 'signup' | 'login';
 
@@ -56,7 +58,6 @@ export function AccountForm({
   const [rememberMe, setRememberMe] = useState(remembersLogin);
   const [password, setPassword] = useState('');
   const [ticked, setTicked] = useState(false);
-  const running = useRef(false);
   // A parent who leaves while the form is still sending stays where they went.
   const mounted = useRef(true);
   useEffect(() => {
@@ -65,16 +66,17 @@ export function AccountForm({
       mounted.current = false;
     };
   }, []);
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState('');
+  const { send, busy: sending, problem, setProblem } = useAccountSubmit();
+  // The browser is on its way to Google, so everything stays busy until it leaves.
+  const [leaving, setLeaving] = useState(false);
+  const busy = sending || leaving;
   // Coming back from Google with the browser's Back button brings the page back
   // as it was when it left, with the buttons still busy.
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const restored = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
-      running.current = false;
-      setBusy(false);
+      setLeaving(false);
     };
     globalThis.addEventListener('pageshow', restored);
     return () => globalThis.removeEventListener('pageshow', restored);
@@ -95,16 +97,14 @@ export function AccountForm({
 
   const [googleProblem, setGoogleProblem] = useState('');
   async function google(company: SignInCompany) {
-    if (running.current) return;
+    if (busy) return;
     if (signingUp && !consented && !ticked) {
       setGoogleProblem(tickFirst);
       return;
     }
-    running.current = true;
-    setBusy(true);
+    setLeaving(true);
     setGoogleProblem('');
     try {
-      // The browser leaves for Google, so the button stays busy.
       await startGoogle({
         company,
         next,
@@ -113,8 +113,7 @@ export function AccountForm({
       });
     } catch (error) {
       setGoogleProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
-      running.current = false;
-      setBusy(false);
+      setLeaving(false);
     }
   }
   const parentOk =
@@ -129,16 +128,13 @@ export function AccountForm({
       />
     ) : null;
 
-  async function submit() {
-    if (running.current) return;
+  function submit() {
+    if (leaving) return;
     if (missing) {
       setProblem(missing);
       return;
     }
-    running.current = true;
-    setBusy(true);
-    setProblem('');
-    try {
+    void send(async () => {
       if (signingUp)
         await ctrl.fetch(signUp, {
           email,
@@ -149,12 +145,7 @@ export function AccountForm({
       else await ctrl.fetch(logIn, { email, password, rememberMe });
       if (rememberMe) void offerToSavePassword(email, password);
       if (mounted.current) onDone();
-    } catch (error) {
-      setProblem(error instanceof AccountProblem ? error.message : somethingWentWrong);
-    } finally {
-      running.current = false;
-      setBusy(false);
-    }
+    });
   }
 
   // It applies to Google and Apple too, so with them it sits above all the ways in.
@@ -247,28 +238,19 @@ export function AccountForm({
             nativeID="account-email-box"
           />
         </Stack>
-        <Stack gap="2">
-          <Text role="label" nativeID="account-password">
-            {signingUp ? `Make a password (${passwordMinLength} or more characters)` : 'Password'}
-          </Text>
-          <Input
-            size="lg"
-            value={password}
-            onChangeText={(text) => {
-              setPassword(text);
-              setProblem('');
-            }}
-            onSubmitEditing={submit}
-            placeholder="Password"
-            accessibilityLabelledBy="account-password"
-            secureTextEntry
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete={signingUp ? 'new-password' : 'current-password'}
-            textContentType={signingUp ? 'newPassword' : 'password'}
-            nativeID="account-password-box"
-          />
-        </Stack>
+        <PasswordField
+          isNew={signingUp}
+          id="account-password"
+          label={
+            signingUp ? `Make a password (${passwordMinLength} or more characters)` : 'Password'
+          }
+          value={password}
+          onChange={(text) => {
+            setPassword(text);
+            setProblem('');
+          }}
+          onSubmit={submit}
+        />
         {withCompany ? null : rememberBox}
         {withCompany ? null : parentOk}
         {problem ? (

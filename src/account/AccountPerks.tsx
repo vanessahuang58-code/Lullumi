@@ -6,7 +6,7 @@ import companion from '@/assets/account/companion.webp';
 import hairstyles from '@/assets/account/hairstyles.webp';
 import saved from '@/assets/account/saved.webp';
 import stories from '@/assets/brand/home/welcome/open-a-book.webp';
-import { usualPerDay } from '@/storyMaker/dailyLimit';
+import { storiesPerDay, welcomeDays } from '@/storyMaker/plan';
 
 /** The full character builder has more than this many for each child, girl or boy. */
 export const hairstylesWithAccount = 20;
@@ -30,7 +30,7 @@ const perks = [
   {
     picture: stories,
     title: 'More stories of your own',
-    text: `Turn new ideas into new stories, up to ${usualPerDay} a day.`,
+    text: `Turn new ideas into new stories: ${storiesPerDay.welcome} a day for your first ${welcomeDays} days, then ${storiesPerDay.free} a day.`,
   },
 ] as const;
 

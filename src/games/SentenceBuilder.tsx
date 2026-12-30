@@ -7,7 +7,8 @@ import { say } from '@/reading/speech';
 import type { Grade } from './content';
 import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
-import { sentenceRound, sentenceWords, shuffle } from './rounds';
+import { sentenceRound, sentenceWords } from './rounds';
+import { shuffle } from './shuffle';
 import { useRound } from './useRound';
 
 /** Sentence Builder: hear a sentence, then tap its word tiles in order. */

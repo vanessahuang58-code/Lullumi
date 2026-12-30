@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps Granny Peppercorn. Here are Clementina the horse and Hobnob the donkey.',
-  'Monday: Hobnob carries one sack of turnips. “One. No bother!”',
-  '“Clementina, could you carry one?” “Monday? I’m polishing my hooves.”',
-  'Tuesday: two things. Turnips and a giant pumpkin. Wobble!',
-  '“Could you carry one?” “Tuesday? My plaits are drying.”',
-  'Wednesday: three things. Turnips, pumpkin, and a crate of hens. Wobble, wobble!',
-  '“Could you carry one?” “Wednesday? I’m practising my prance.”',
-  'Thursday: four things. Now there is a tuba too! Wobble, wobble, wobble!',
-  '“Could you carry one?” “Thursday? My ribbons might crease.”',
-  'Friday: five things, plus a big clock. BONG! {name} says, “Please help!”',
-  'Saturday: six things, plus a tub of jam. FLUMP! Hobnob sits down.',
-  'So EVERYTHING goes on Clementina. Even sleepy Hobnob. “Oof!”',
-  '“If I helped a little on Monday, I would not carry it all today!”',
-  'Sunday: everyone rests. Next week, they will carry half each!',
+  '{name} helps Granny take things to the market. Granny has a horse and a donkey. The horse is Clementina. The donkey is Hobnob.',
+  'It’s Monday. Hobnob carries one bag of turnips on his back. “Just one bag! It’s easy,” he says.',
+  '“Clementina, can you carry something too?” asks Hobnob. “On Monday? I can’t. I have to make my feet shiny.”',
+  'It’s Tuesday. Now he has two things! There’s a bag of turnips, and a giant pumpkin too. Wobble!',
+  '“Can you carry something, Clementina?” “On Tuesday? I can’t. I just washed my hair.”',
+  'It’s Wednesday. Now he has three things! Turnips, a pumpkin and a box of hens. Wobble, wobble!',
+  '“Can you carry something?” “On Wednesday? I can’t. I have to dance.” She just looks at herself all day!',
+  'It’s Thursday. Now he has four things! There’s a tuba too. That’s a big, big horn. Wobble, wobble, wobble!',
+  '“Can you carry something?” “On Thursday? I can’t. It will mess up my bows!” Poor Hobnob is so tired.',
+  'It’s Friday. Now he has five things! There’s a big clock too. BONG! “Please help him, Clementina!” says {name}. “I can’t,” she says.',
+  'It’s Saturday. Now he has a bathtub of jam too! It’s too much. FLUMP! Hobnob sits down in the road, and he falls asleep.',
+  'So who will carry it all? Clementina will! Granny puts everything on her back. She even puts Hobnob on top! “Oof!”',
+  'It’s so heavy! And there’s jam on her nose. “I should have helped on Monday,” she says. “Then I wouldn’t have to carry it all!”',
+  'It’s Sunday. They all rest. {name} makes a plan. Next week, they’ll each carry half! “Half is easy,” says Clementina.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

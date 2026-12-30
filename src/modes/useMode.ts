@@ -6,25 +6,41 @@ import { useHydrated } from '@/ui/useHydrated';
 import { useWorldMood } from '@/ui/worldMood';
 
 import { getModeSettings, type ModeChoice, type ModeSettings } from './settings';
-import { timeOfDay, type TimeOfDay } from './time';
+import { timeOfDay, usualHours, type TimeOfDay } from './time';
 
 /**
  * Something read off the clock, read again every minute. It re-renders only
- * when what it reads changes, such as Auto turning to Night.
+ * when what it reads changes, such as Auto turning to Night. It is also read
+ * again at once when `by`, the settings it goes by, changes.
  */
-export function useClock<T extends string>(read: (now: Date) => T): T {
+export function useClock<T extends string>(read: (now: Date) => T, by = ''): T {
   const [value, setValue] = useState(() => read(new Date()));
   const reread = useEffectEvent(() => setValue(read(new Date())));
   useEffect(() => {
+    const now = setTimeout(reread, 0);
     const timer = setInterval(reread, 60_000);
-    return () => clearInterval(timer);
-  }, []);
+    return () => {
+      clearTimeout(now);
+      clearInterval(timer);
+    };
+  }, [by]);
   return value;
 }
 
-/** Day or Night for a grown-up's choice right now: Auto follows the clock. */
+/** The grown-up's settings, or nothing until they are read; the web's pre-rendered first paint has none. */
+function useSavedModes(): ModeSettings | undefined {
+  const args = useHydrated() ? ([] as const) : ([null] as const);
+  useFetch(getModeSettings, ...args);
+  return useCache(getModeSettings, ...args);
+}
+
+/** Day or Night for a grown-up's choice right now: Auto follows the clock and the family's hours. */
 export function useModeOf(): (choice: ModeChoice) => TimeOfDay {
-  const auto = useClock((now) => timeOfDay('auto', now));
+  const { nightFrom, dayFrom } = useSavedModes() ?? usualHours;
+  const auto = useClock(
+    (now) => timeOfDay('auto', now, { nightFrom, dayFrom }),
+    `${nightFrom} ${dayFrom}`,
+  );
   return (choice) => (choice === 'auto' ? auto : choice);
 }
 
@@ -53,10 +69,7 @@ export function useTimeOfDay(): {
   readonly mode: TimeOfDay;
   readonly settings: ModeSettings | undefined;
 } {
-  const hydrated = useHydrated();
-  const args = hydrated ? ([] as const) : ([null] as const);
-  useFetch(getModeSettings, ...args);
-  const settings = useCache(getModeSettings, ...args);
+  const settings = useSavedModes();
   const modeOf = useModeOf();
   const [mood] = useWorldMood();
   if (!settings) return { mode: 'day', settings };

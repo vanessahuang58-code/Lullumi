@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ludovica the kangaroo is the referee today. {name} holds the flag.',
-  'A wobbly sack race! Prickle, prickle! TWEET! Ludovica writes a note.',
-  '“My muffin is gone!” cries Fosdyke the rabbit. “Careless!” says Ludovica.',
-  'Fluffbun’s pies are fast. Mrs Truffleberry’s pies are slow. They argue!',
-  'Prickle, prickle! Two notes! Swish goes the big tail. A pie flies.',
-  'TWEET! Ludovica spins. Her tail knocks the lemonade over. SPLOSH!',
-  '“Who did that?” says Ludovica. Everyone looks at her.',
-  '{name} sees crumbs. “Ludovica, what is in your back basket?”',
-  'Ludovica spins to look. The basket spins too! Round and round!',
-  'Out come the muffin, the pie, the ball and the bunting!',
-  'Ludovica reads her notes. “Oh. They are all about me.”',
-  'TWEET! “Foul on me! Sorry, everyone!” The bakers bake together.',
-  'Now the tail has a bell. Jingle! Picnic time with {name}!',
+  'It’s play day on the moon. Ludovica the kangaroo makes sure that everyone follows the rules. {name} holds the flag.',
+  'She has a big basket on her back. A rabbit steps over the line. TWEET! She blows her whistle, and she writes it down.',
+  'She turns, and her big tail swings. It hits Fosdyke the rabbit’s muffin right into her basket! “My muffin is gone!” he says. “Be careful!” she says.',
+  'Fluffbun the dog makes fast pies. Mrs Truffleberry the pig makes slow pies. “I’m first!” “Yours aren’t cooked!”',
+  'TWEET! Ludovica writes that down too. Swish goes her tail! A pie flies into her basket. She doesn’t see it.',
+  'TWEET! She turns to point at someone. Her tail hits the lemonade table. SPLOSH! It all spills!',
+  '“Who did that?” she shouts. They all look at her. “Don’t look at me!” she says. “I do everything right!”',
+  '{name} sees some crumbs behind Ludovica. “What’s in the basket on your back?”',
+  'She turns around to look. But the basket is on her back, so it turns too! Around and around she goes!',
+  'Now the basket is off. Out come a muffin, a pie and a ball! “Oh no,” says Ludovica. “My tail did that!”',
+  'She reads her notes. “Not careful. Messy. Not looking.” Oh! “It’s all about me!” she says.',
+  'TWEET! She blows the whistle at herself. “I’m sorry, everyone!” Now the two bakers bake pies together.',
+  'Now her tail has a bell on it. Jingle! So she knows when it moves. They all have a picnic with {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -46,7 +46,7 @@ const step3: PageTexts = [
   '{name} spots crumbs and a string of bunting poking out behind. “Ludovica, what is in the basket on your back?”',
   'Ludovica spins round to look. But the basket spins round with her! Round and round and round she goes.',
   'Out tumble a muffin, a pie, a beach ball, the bunting and three lemonade cups. Ludovica’s ears go pink.',
-  'She reads her notes again. “Careless. Messy. Not looking.” Quietly, she sings, “Prickle, prickle, stop and see. The first bag to check is me.”',
+  'She reads her notes again. “Careless. Messy. Not looking.” Quietly, she says, “Prickle, prickle, stop and see. The first bag to check is me.”',
   'TWEET! “Foul on me!” Ludovica says sorry. Fluffbun and Mrs Truffleberry check their own pies, then bake together.',
   'Now Ludovica wears a bell on her tail, so she hears it swish. Jingle! The basket carries the picnic for {name} and everyone.',
 ];
@@ -54,7 +54,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'It is Bounce Day at Bilberry Crater on the moon. Ludovica Thumpwhistle the kangaroo is referee, with a stripy shirt and a silver whistle. {name} holds the flag.',
-  'In the sack race, Fosdyke the rabbit wobbles over the line. Ludovica’s whiskers prickle. She sings her little song: “Prickle, prickle, pick and peep, write it down and pouch it deep!” TWEET!',
+  'In the sack race, Fosdyke the rabbit wobbles over the line. Ludovica’s whiskers prickle. She says her little rhyme: “Prickle, prickle, pick and peep, write it down and pouch it deep!” TWEET!',
   'She tucks a note in her front pouch. Behind her, her big tail swishes, and Fosdyke’s muffin flies into the basket on her back. “My muffin’s gone!” “Careless,” sniffs Ludovica.',
   'In the bake tent, Fluffbun the dog and Mrs Truffleberry the pig are arguing. “My pies were ready first!” barks Fluffbun. “First, yes,” grunts Mrs Truffleberry, “but they’re raw in the middle!”',
   'Ludovica’s whiskers prickle twice. “Prickle, prickle, pick and peep!” She writes one note for each baker. Then she spins to leave, and swish! A pie lands in her basket.',
@@ -63,7 +63,7 @@ const step4: PageTexts = [
   'But {name} notices something. There are crumbs on the grass behind Ludovica, and a string of bunting poking out of the basket. “Ludovica, what’s in the basket on your back?”',
   '“My lost property basket? Nothing,” says Ludovica. She spins round to look. But the basket spins round with her! Round and round she goes, like a puppy chasing its tail.',
   'Out tumble a muffin, a pie, a beach ball, the bunting and three lemonade cups. Everyone gasps. Ludovica’s ears go pink. For once, she has nothing to write.',
-  'Ludovica reads her notes again: careless, messy, not looking. Her prickle turns quiet. She sings a new verse: “Prickle, prickle, stop and see. The first bag to check is me.”',
+  'Ludovica reads her notes again: careless, messy, not looking. Her prickle turns quiet. She says a new verse: “Prickle, prickle, stop and see. The first bag to check is me.”',
   'TWEET! “Foul on me!” says Ludovica, and says sorry to everyone. Fluffbun checks her own pies. Mrs Truffleberry checks hers. Then they bake together, one fast, one careful. Perfect pies!',
   'Now Ludovica wears a little bell on her tail, so she hears every swish. Jingle! The basket carries the picnic, and everyone shares it with {name} under the big blue Earth.',
 ];
@@ -71,7 +71,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'It is Bounce Day at Bilberry Crater on the moon. Ludovica Thumpwhistle the kangaroo is the referee, with a stripy shirt, a silver whistle and a serious face. {name} holds the flag.',
-  'In the sack race, Fosdyke the rabbit wobbles over the line. Ludovica’s whiskers prickle, as they always do at a mistake. She sings her little song: “Prickle, prickle, pick and peep, write it down and pouch it deep!” TWEET!',
+  'In the sack race, Fosdyke the rabbit wobbles over the line. Ludovica’s whiskers prickle, as they always do at a mistake. She says her little rhyme: “Prickle, prickle, pick and peep, write it down and pouch it deep!” TWEET!',
   'She tucks a note into her front pouch. Behind her, her enormous tail swishes, and Fosdyke’s carrot muffin flies straight into the basket on her back. “Where’s my muffin?” wails Fosdyke. “Careless,” sniffs Ludovica.',
   'In the bake tent, Fluffbun the speedy dog and Mrs Truffleberry the slow pig are arguing over the pies. “Mine were ready first!” barks Fluffbun. “First, yes,” grunts Mrs Truffleberry, “but they’re raw in the middle!”',
   'Ludovica’s whiskers prickle twice. “Prickle, prickle, pick and peep!” She writes a note for each baker. Then she spins to leave, and swish! A plum pie sails into her basket.',
@@ -80,7 +80,7 @@ const step5: PageTexts = [
   'But {name} notices something. There is a trail of crumbs on the grass behind Ludovica, and a string of bunting poking out of the basket. “Ludovica,” asks {name}, “what’s in the basket on your back?”',
   '“My lost property basket? Nothing,” says Ludovica. She spins round to look. But the basket spins round with her! Round and round she goes, like a puppy chasing its tail, until she flops down, dizzy.',
   'Out tumble a muffin, a plum pie, a beach ball, the bunting and three lemonade cups. Everyone gasps. Ludovica’s ears turn pink as radishes. For once, she has absolutely nothing to write.',
-  'Ludovica reads her notes again: careless, messy, not looking. Every note fits her too. Her prickle goes quiet. She sings a new verse: “Prickle, prickle, stop and see. The first bag to check is me.”',
+  'Ludovica reads her notes again: careless, messy, not looking. Every note fits her too. Her prickle goes quiet. She says a new verse: “Prickle, prickle, stop and see. The first bag to check is me.”',
   'TWEET! “Foul on me!” announces Ludovica, and she says sorry to everyone. Fluffbun checks her own pies. Mrs Truffleberry checks hers. Then they bake together, one fast and one careful, and the pies come out perfect.',
   'Now Ludovica wears a little bell on her tail, so she hears every swish. Jingle! The basket carries the picnic instead, and everyone shares it with {name}, under the big blue Earth.',
 ];
@@ -88,7 +88,7 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'It is Bounce Day at Bilberry Crater on the moon, and Ludovica Thumpwhistle the kangaroo is the referee. She has a stripy shirt, a silver whistle and the most serious face around. {name} holds the flag.',
-  'In the sack race, Fosdyke the rabbit wobbles over the line. Ludovica’s whiskers prickle, as they always do when somebody gets something wrong. So she sings her little song to herself: “Prickle, prickle, pick and peep, write it down and pouch it deep!” TWEET!',
+  'In the sack race, Fosdyke the rabbit wobbles over the line. Ludovica’s whiskers prickle, as they always do when somebody gets something wrong. So she says her little rhyme to herself: “Prickle, prickle, pick and peep, write it down and pouch it deep!” TWEET!',
   'She tucks a note into her front pouch. But behind her, her enormous tail swishes, and Fosdyke’s carrot muffin flies straight into the lost property basket on her back. “Where’s my muffin?” wails Fosdyke. “Careless,” sniffs Ludovica, without looking round.',
   'In the bake tent, Fluffbun the speedy dog and Mrs Truffleberry the slow, careful pig are arguing. “Mine were ready first!” barks Fluffbun. “First, yes,” grunts Mrs Truffleberry, “but yours are raw in the middle, and mine are still in the oven!”',
   'Ludovica’s whiskers prickle twice. “Prickle, prickle, pick and peep!” She writes one note for each baker and squashes them into her pouch, which is getting rather full. Then she spins to leave, and swish! A plum pie sails into her basket.',
@@ -97,7 +97,7 @@ const step6: PageTexts = [
   'But {name} notices something. There’s a trail of crumbs on the grass behind Ludovica, and a string of bunting poking out of the basket on her back. “Ludovica,” asks {name}, “what’s inside your lost property basket?”',
   '“Nothing at all, obviously,” says Ludovica. She spins round to look. But the basket spins round with her! Round and round she goes, like a puppy chasing its own tail, faster and faster, until she flops onto the grass, dizzy.',
   'Out tumble a muffin, a plum pie, a beach ball, the bunting and three lemonade cups. Everyone gasps. Ludovica’s ears turn as pink as radishes. For the first time all day, she has absolutely nothing to write down.',
-  'Ludovica unfolds her notes and reads them again: careless, messy, not looking. Every single one fits her too. Her prickle goes quiet and thoughtful. She sings a new verse: “Prickle, prickle, stop and see. The first bag to check is me.”',
+  'Ludovica unfolds her notes and reads them again: careless, messy, not looking. Every single one fits her too. Her prickle goes quiet and thoughtful. She says a new verse: “Prickle, prickle, stop and see. The first bag to check is me.”',
   'TWEET! “Foul on me!” announces Ludovica, and she says sorry to everyone, one by one. Fluffbun checks her own pies. Mrs Truffleberry checks hers. Then they bake together, one fast and one careful, and the pies come out perfectly golden.',
   'Now Ludovica wears a little bell on her tail, so she hears every swish. Jingle! The basket carries the picnic instead, and everyone shares it with {name}, under the big blue Earth. And the pouch? It holds sandwiches.',
 ];

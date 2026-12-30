@@ -26,10 +26,10 @@ async function leafBoxes(page: Page) {
       if (el.closest('[data-testid="sr-only"]')) continue;
       // A picture made of layered parts (a hero in a painting) is one picture: only its frame counts.
       if (el.parentElement?.closest('[role="img"]')) continue;
-      // See-through lights and vines over what's near them, and the day behind it, by design.
+      // See-through lights and vines over what's near them, the day behind it, and planets round a galaxy, by design.
       if (
         el.closest(
-          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"]',
+          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"], [data-testid="lumiverse"], [data-testid="sky-life"], [data-testid="goal-light"]',
         )
       )
         continue;
@@ -96,7 +96,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
-const accountOnly = ['avatar'];
+const accountOnly = ['avatar', 'dashboard', 'stories'];
 
 /** A login the account service accepts from storage without asking the network. */
 function madeUpLogin() {
@@ -104,8 +104,8 @@ function madeUpLogin() {
     id: 'layout-check',
     email: 'grown-up@example.com',
     aud: 'authenticated',
-    // Without the parent's OK these pages send them to finish signing up.
-    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z' },
+    // Without the grown-up's OK, every account page sends them to sign-up instead.
+    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z', consentVersion: promiseVersion },
   };
   return JSON.stringify({
     access_token: 'layout-check',
@@ -129,6 +129,7 @@ for (const path of pages) {
       ] as const);
     }
     await page.goto(`./${path}`);
+    if (needsLogin) await expect(page).toHaveURL(new RegExp(path.split('?')[0]!));
     await page.evaluate(() => document.fonts.ready);
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);

@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello, {name}. Come to the beach where the sand meets the sea.',
-  'Leander the lion wears four yellow boots. He hates wet paws. Squeak!',
-  'Wendolyn the dolphin hums lullabies, always one note wrong. Oops!',
-  'They meet in the foam and promise, “Whatever you need, I’ll come!”',
-  'One night, Thumbleby the bull stomps onto Leander’s moon hill.',
-  '“Wendolyn!” Leander squeaks. “You promised! Come up and help!”',
-  'Wendolyn wiggles up the sand. Flup! Dolphins can’t walk.',
-  '“Some friend!” Leander sulks. Wendolyn’s eyes go shiny.',
-  '{name} asks softly, “But what CAN Wendolyn do?”',
-  '“I can hum,” says Wendolyn. Hum-hmm… oops! Over the waves.',
-  'Thumbleby yawns. “At last! Those squeaky boots kept me awake!”',
-  'Leander kicks off his boots and steps into the wet. Splash!',
-  '“Sorry,” says Leander. “You are the very best dolphin.”',
-  'Now the lion and the bull share the hill under the moon.',
-  'Wendolyn hums, still one note wrong. Nobody minds a bit.',
-  'Goodnight, sea. Goodnight, friends. Goodnight, sleepy {name}.',
+  'Come with me, {name}! We’re going to the beach. The sand meets the sea here. A tall lighthouse blinks its light.',
+  'Leander the lion lives on the sand. He hates wet paws. So he wears four yellow boots. Squeak!',
+  'Wendolyn the dolphin lives in the sea. She hums songs for bedtime. She always gets one note wrong. Oops!',
+  'They’re best friends. “If you need help,” they tell each other, “I’ll come!”',
+  'One night, a bull comes. His name is Thumbleby. He stomps on the hill where Leander sleeps, and he won’t go.',
+  '“Wendolyn!” calls Leander. “You said you would come! Come up here and help me!”',
+  'She tries to get up on the sand. Flup! But dolphins can’t walk. She slides back into the sea.',
+  '“You’re not a good friend!” says Leander. Now Wendolyn is so sad. “I can’t walk,” she says.',
+  '{name} has a good question. “What CAN Wendolyn do?”',
+  '“I can hum,” she says. So she hums from the sea. Hum-hmm… oops! The bull can hear it on the hill.',
+  'The bull stops stomping. He yawns. “That’s nice! Those squeaky boots kept me awake. That’s why I was mad.”',
+  'Leander looks at his boots. Squeak. He takes them off, and he steps into the sea. Splash! His paws get wet!',
+  '“I’m sorry,” he tells her. “I wanted you to be a lion. But you’re a very good dolphin.”',
+  'The hill is big. So the lion and the bull both sleep on it, under the moon.',
+  'Wendolyn hums her song. She gets one note wrong. Nobody minds.',
+  'Friends help in the way that they can. Goodnight, Leander. Goodnight, Wendolyn. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

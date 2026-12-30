@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is a little blue music box. It has a gold key. When you turn the key, it plays a song.',
   '{name} turns the key. Click, click. Ting, ting. The box opens. Look! There’s a tiny door inside.',
-  '{name} goes in the tiny door. Now {name} is in a tiny, quiet room.',
+  'Now {name} is inside the music box, in a tiny, quiet room.',
   'There’s a dancer in the room. She turns slowly, round and round, to the music.',
   'There are three tiny lamps. There are soft curtains. They sway to the music too.',
   'There’s a little clock on the wall. Tick… … tock. It’s always a little bit late.',

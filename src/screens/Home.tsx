@@ -1,22 +1,21 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { useController, useSuspense } from '@data-client/react';
-import { Link } from 'expo-router';
-import { Suspense, useEffect } from 'react';
+import { useSuspense } from '@data-client/react';
+import { Link, Redirect } from 'expo-router';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { SignUpButton } from '@/account/SignUpButton';
+import { useKnownAccount } from '@/account/useSignedIn';
+import { dashboard } from '@/dashboard/places';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
-import { checkGoals } from '@/goals/goals';
-import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
-import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
-import { LibraryButton } from '@/ui/LibraryButton';
 import { BandPage } from '@/ui/Page';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
@@ -33,15 +32,17 @@ import { VibeTile } from './VibeTile';
 const shelfPeek = 12;
 
 /**
- * The front page, for a family's first visit and every one after: what Lullumi
- * is beside the picture show, a story to pick or make, then what a parent
- * wants to know.
+ * The front page, for people finding out about Lullumi: what it is beside the
+ * picture show, a story to pick or make, then what a parent wants to know. A
+ * family that is logged in goes to its dashboard instead.
  */
 export function Home() {
+  const account = useKnownAccount();
+  return account?.signedIn && account.consented ? <Redirect href={dashboard} /> : <FrontPage />;
+}
+
+function FrontPage() {
   const wide = useWide();
-  const ctrl = useController();
-  // Gives what the child's goals reached since the last look, so its present shows on this page.
-  useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
   return (
     <BandPage>
       <Band ground="sky" vines underBar>
@@ -61,7 +62,6 @@ export function Home() {
               <SparkLink soft href="/make">
                 ✨ Make my own story
               </SparkLink>
-              <LibraryButton soft />
             </Inline>
             <HomeCovers />
           </View>
@@ -74,7 +74,6 @@ export function Home() {
       <Band ground="violet">
         <View style={styles.stories}>
           <TimeOfDay />
-          <PrizeShelf />
           <HomeStarter />
         </View>
       </Band>
@@ -182,7 +181,7 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
             </Link>
           }
           books={stories
-            .filter((story) => story.mood === mood)
+            .filter((story) => moodsOf(story).includes(mood))
             .slice(0, shelfPeek)
             .map((story) => ({ story }))}
         />
@@ -192,7 +191,7 @@ function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
 }
 
 /**
- * The way into the grown-ups area. A quiet dot asks for a look when the story
+ * The way into the grown-ups' settings. A quiet dot asks for a look when the story
  * maker has left notes that need one; saved notes are only read once the page runs.
  */
 function GrownUpsLink() {
@@ -217,9 +216,9 @@ function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
         variant="ghost"
         tone="neutral"
         size="sm"
-        accessibilityLabel={alert ? 'For grown-ups: new notes to read' : undefined}
+        accessibilityLabel={alert ? 'Account settings: new notes to read' : undefined}
       >
-        {alert ? '🔒 For grown-ups ●' : '🔒 For grown-ups'}
+        {alert ? '⚙️ Account settings ●' : '⚙️ Account settings'}
       </Button>
     </Link>
   );
