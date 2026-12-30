@@ -4,7 +4,7 @@ import choiceNightTheStarsFellDown01 from '@/assets/choices/night-the-stars-fell
 import choiceNightTheStarsFellDown10 from '@/assets/choices/night-the-stars-fell-down/1-0.webp';
 import choiceNightTheStarsFellDown11 from '@/assets/choices/night-the-stars-fell-down/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceNightTheStarsFellDown00, choiceNightTheStarsFellDown01],
   [choiceNightTheStarsFellDown10, choiceNightTheStarsFellDown11],

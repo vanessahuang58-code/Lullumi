@@ -1,6 +1,7 @@
 import { Endpoint } from '@data-client/endpoint';
 
 import { paintedPages } from '@/reader/paintedPages';
+import { heldBack } from '@/stories/heldBack';
 import { library } from '@/stories/library';
 
 import { storiesWithWords } from './wordBank';
@@ -11,7 +12,9 @@ const booksToSearch = 24;
 /** Painted books with the child's saved words in them, those with the most first. */
 export const getStoriesWithWords = new Endpoint(
   async ({ words }: { words: string }) => {
-    const painted = library.filter(({ id }) => paintedPages.has(id)).slice(0, booksToSearch);
+    const painted = library
+      .filter(({ id }) => paintedPages.has(id) && !heldBack.has(id))
+      .slice(0, booksToSearch);
     const loaded = await Promise.allSettled(painted.map((entry) => entry.load()));
     // A book that couldn't download is left out: the page works without it.
     const stories = loaded.flatMap((book) =>

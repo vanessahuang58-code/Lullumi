@@ -6,8 +6,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { MyHero } from '@/avatar/MyHero';
-import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { getReaderSettings } from '@/reader/settings';
+import { crewPictures } from '@/crew/friends';
+import { getReaderSettings, nameSoundOf } from '@/reader/settings';
 import { shelfNames } from '@/stories/catalog';
 import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
@@ -18,7 +18,8 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
 
 /**
- * The library tour, after the child makes their character: Lumi by day or
+ * The library tour. Nothing leads here since the character builder opens the
+ * dashboard instead (Vanessa, 12-29). Lumi by day or
  * Luna at night shows the child, and the grown-up beside them, each part of
  * the library, then opens it.
  */
@@ -34,14 +35,15 @@ export function Tour() {
 }
 
 function Walk() {
-  const { name } = useSuspense(getReaderSettings);
+  const settings = useSuspense(getReaderSettings);
+  const { name } = settings;
   const router = useRouter();
   const [guide] = useState<Guide>(() => guideAt(new Date()));
   const [stepIndex, setStepIndex] = useState(0);
   const step = tourSteps[stepIndex]!;
   const last = stepIndex === tourSteps.length - 1;
   const night = guide === 'luna';
-  useStoryteller(night ? 'night' : 'day', name);
+  useStoryteller(night ? 'night' : 'day', name, nameSoundOf(settings));
   const open = () => router.replace('/library');
   const covers = coversFor(step);
   const line = guideLine(step, name, guide);
@@ -59,10 +61,10 @@ function Walk() {
         </Inline>
 
         <View style={[styles.scene, night && styles.night]}>
-          <PaintedFriend
-            pet={guides[guide].pet}
-            label={`${guides[guide].name}, your guide`}
-            size={150}
+          <Image
+            source={crewPictures[guide]}
+            accessibilityLabel={`${guides[guide]}, your guide`}
+            contentFit="contain"
             style={styles.guide}
           />
           <MyHero show="whole" size={190} />
@@ -136,7 +138,7 @@ const styles = StyleSheet.create({
     backgroundColor: storybook.tab,
   },
   night: { backgroundColor: storybook.sky },
-  guide: { flexShrink: 0 },
+  guide: { width: 150, height: 150, flexShrink: 0 },
   bubble: {
     flexBasis: 220,
     flexGrow: 1,

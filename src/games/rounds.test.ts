@@ -12,11 +12,11 @@ import {
   sayRound,
   sentenceRound,
   sentenceWords,
-  shuffle,
   soundChoices,
   soundRound,
   starsFor,
 } from './rounds';
+import { shuffle } from './shuffle';
 
 /** The same "random" numbers every run, so tests don't flicker. */
 function seeded(seed = 7) {
@@ -82,6 +82,14 @@ describe('rounds by grade', () => {
     for (const question of meaningRound(meaningWords[5], seeded())) {
       expect(question.choices).toContain(question.answer);
     }
+  });
+
+  it('borrows everyday meanings when few words are given', () => {
+    const round = meaningRound(['garden'], seeded());
+    expect(round).toHaveLength(1);
+    const words = round[0]!.choices.map((choice) => choice.word);
+    expect(new Set(words).size).toBe(words.length);
+    expect(words.length).toBeGreaterThan(2);
   });
 
   it('leaves words without a meaning out of Meaning Match', () => {

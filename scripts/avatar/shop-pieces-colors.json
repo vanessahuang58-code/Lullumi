@@ -1,0 +1,302 @@
+{
+  "beret": {
+    "lined": [0.05, 0.98],
+    "parts": ["all"],
+    "colors": {
+      "Pink": null,
+      "Red": ["#D8474A"],
+      "Blue": ["#6FA6EE"],
+      "Black": ["#3A3644"],
+      "Cream": ["#F3E3C3"]
+    }
+  },
+  "tileBeret": {
+    "lined": [0.05, 0.98],
+    "tiles": "beret",
+    "colors": {
+      "Pink": ["#F29DB6", "#FFF3E2"],
+      "Blue": ["#7FB0EE", "#FFF3E2"],
+      "Black": ["#3F3A4C", "#FFF3E2"],
+      "Purple": ["#AE92E8", "#FFF3E2"]
+    }
+  },
+  "pilot": {
+    "with": ["pilotBehind"],
+    "parts": ["r"],
+    "colors": { "Brown": null, "Navy": ["#3A4A8C"], "Red": ["#B8433F"], "Pink": ["#EE9CBC"] }
+  },
+  "frog": {
+    "with": ["frogBehind"],
+    "parts": [[300, 30]],
+    "colors": { "Green": ["#7CC46A"], "Pink": null, "Blue": ["#6FB4EE"], "Purple": ["#A98AE8"] }
+  },
+  "cat": {
+    "lined": [0.075, 0.89],
+    "parts": [[180, 250]],
+    "colors": {
+      "Gray": null,
+      "Black": ["#3A3644"],
+      "Orange": ["#EE9A4A"],
+      "White": ["#F4EFE8"],
+      "Pink": ["#F4A3C0"]
+    }
+  },
+  "party": {
+    "parts": [[300, 20]],
+    "inkOnly": true,
+    "colors": {
+      "Pink": null,
+      "Blue": ["#5B9BEA"],
+      "Purple": ["#9B78E0"],
+      "Gold": ["#F2B93B"],
+      "Rainbow": ["rainbow"]
+    }
+  },
+  "hotdog": {
+    "lined": [0.165, 0.985],
+    "parts": [[330, 20]],
+    "inkOnly": true,
+    "area": [
+      [0.1, 0.62],
+      [0.55, 0.52],
+      [0.86, 0.38],
+      [1, 0.6],
+      [1, 1],
+      [0.1, 1]
+    ],
+    "colors": { "Red": null, "Blue": ["#4F86E0"], "Green": ["#4FA866"], "Purple": ["#8A62D6"] }
+  },
+  "cheese": {
+    "lined": [0.05, 0.98],
+    "parts": ["all"],
+    "colors": { "Yellow": null, "Orange": ["#F0923A"], "Pink": ["#F6A9C4"], "Blue": ["#9CC4F0"] }
+  },
+  "pizza": {
+    "lined": [0.13, 0.945],
+    "parts": [[27, 60]],
+    "inkOnly": true,
+    "area": [
+      [0.418, 0.147],
+      [0.52, 0.134],
+      [0.58, 0.162],
+      [0.62, 0.212],
+      [0.7, 0.237],
+      [0.76, 0.268],
+      [0.785, 0.349],
+      [0.85, 0.405],
+      [0.76, 0.436],
+      [0.745, 0.548],
+      [0.715, 0.567],
+      [0.685, 0.535],
+      [0.66, 0.473],
+      [0.6, 0.486],
+      [0.53, 0.492],
+      [0.48, 0.523],
+      [0.44, 0.567],
+      [0.39, 0.573],
+      [0.368, 0.61],
+      [0.362, 0.741],
+      [0.33, 0.762],
+      [0.3, 0.735],
+      [0.295, 0.648],
+      [0.265, 0.629],
+      [0.205, 0.679],
+      [0.15, 0.747],
+      [0.1, 0.76],
+      [0.085, 0.809],
+      [0.088, 0.884],
+      [0.05, 0.934],
+      [0.01, 0.903],
+      [0, 0.722],
+      [0.1, 0.486],
+      [0.28, 0.249]
+    ],
+    "colors": { "Cheesy": null, "Pesto": ["#A6C95C"], "Candy": ["#F5A3C7"], "Galaxy": ["galaxy"] }
+  },
+  "donut": {
+    "parts": [[300, 368]],
+    "inkOnly": true,
+    "colors": {
+      "Pink": null,
+      "Chocolate": ["#7A4A32"],
+      "Blueberry": ["#8BA6F0"],
+      "Mint": ["#8FD8B8"],
+      "Galaxy": ["galaxy"]
+    }
+  },
+  "strawberry": {
+    "lined": [0.05, 0.98],
+    "parts": [[330, 18]],
+    "inkOnly": true,
+    "colors": { "Red": null, "Pink": ["#F59DC4"], "Golden": ["#F2B93B"], "Blue": ["#6FA6EE"] }
+  },
+  "taco": {
+    "lined": [0.14, 0.98],
+    "parts": [[6, 58]],
+    "inkOnly": true,
+    "area": [
+      [0.1, 0.55],
+      [0.3, 0.24],
+      [0.6, 0.1],
+      [0.85, 0.2],
+      [1, 0.4],
+      [1, 1],
+      [0.1, 1],
+      [0.16, 0.7]
+    ],
+    "colors": { "Golden": null, "Blue": ["#7F90DE"], "Pink": ["#F2A0B8"], "Green": ["#9CCB74"] }
+  },
+  "fries": {
+    "lined": [0.13, 0.98],
+    "parts": [[330, 22]],
+    "inkOnly": true,
+    "colors": { "Red": null, "Blue": ["#4F86E0"], "Pink": ["#F088B4"], "Purple": ["#8A62D6"] }
+  },
+  "cupcake": {
+    "lined": [0.1, 0.985],
+    "parts": [
+      [320, 14],
+      [180, 225]
+    ],
+    "inkOnly": true,
+    "colors": {
+      "Strawberry": null,
+      "Chocolate": ["#84523A", "#F2C24E"],
+      "Vanilla": ["#FAE8BE", "#F088A8"],
+      "Mint": ["#9BDCC0", "#A98AE8"]
+    }
+  },
+  "stripeHat": {
+    "lined": [0.05, 0.98],
+    "parts": [[212, 340]],
+    "colors": { "Purple": null, "Red": ["#A8344A"], "Green": ["#2F7A54"], "Pink": ["#D8709E"] }
+  },
+  "present": {
+    "lined": [0.13, 0.99],
+    "parts": [
+      [335, 20],
+      [90, 170]
+    ],
+    "inkOnly": true,
+    "colors": {
+      "Red": null,
+      "Blue": ["#5B9BEA", "#F6D266"],
+      "Pink": ["#F59DC4", "#A98AE8"],
+      "Purple": ["#8A62D6", "#F59DC4"],
+      "Gold": ["#F2B93B", "#D8474A"]
+    }
+  },
+  "jester": {
+    "lined": [0.185, 0.845],
+    "parts": [
+      [245, 310],
+      [180, 245]
+    ],
+    "inkOnly": true,
+    "colors": {
+      "Purple": null,
+      "Red": ["#D8474A", "#3F3A4C"],
+      "Pink": ["#F088B4", "#8FD8D0"],
+      "Green": ["#4C9A5C", "#A5D86A"]
+    }
+  },
+  "reindeer": {
+    "parts": ["all"],
+    "colors": { "Brown": null, "Snowy": ["#DDE6F2"], "Pink": ["#EFA0BE"], "Midnight": ["#5A5AA8"] }
+  },
+  "heartSprings": {
+    "frames": ["heartBand", "heartSpringL", "heartSpringR"],
+    "parts": [[300, 30]],
+    "inkOnly": true,
+    "colors": {
+      "Red": ["#E0384E"],
+      "Pink": ["#F78FBB"],
+      "Purple": ["#A07BE8"],
+      "Blue": ["#67A9F0"]
+    }
+  },
+  "cloverSprings": {
+    "frames": ["cloverBand", "cloverSpringL", "cloverSpringR"],
+    "parts": [
+      [60, 160],
+      [300, 30]
+    ],
+    "inkOnly": true,
+    "colors": {
+      "Green": ["#5DB04A", "#4C9A5C"],
+      "Gold": ["#F2B93B", "#E0A02E"],
+      "Pink": ["#F78FBB", "#EE7FA9"]
+    }
+  },
+  "princessHat": {
+    "lined": [0.21, 0.985],
+    "parts": ["r", "g"],
+    "inkOnly": true,
+    "colors": {
+      "Pink": null,
+      "Lavender": ["#B49AEE", "#F7B5D0"],
+      "Blue": ["#8FBDF2", "#F6DC96"],
+      "Mint": ["#93D9BE", "#F7B5D0"]
+    }
+  },
+  "cloverHat": {
+    "lined": [0.05, 0.98],
+    "parts": [[4, 66]],
+    "inkOnly": true,
+    "except": [
+      [0.16, 0.603],
+      [0.23, 0.55],
+      [0.32, 0.495],
+      [0.48, 0.42],
+      [0.482, 0.375],
+      [0.5, 0.356],
+      [0.645, 0.339],
+      [0.66, 0.365],
+      [0.752, 0.366],
+      [0.784, 0.442],
+      [0.684, 0.494],
+      [0.525, 0.549],
+      [0.39, 0.581],
+      [0.27, 0.613],
+      [0.164, 0.657]
+    ],
+    "colors": { "Green": ["#3F9A58"], "Gold": null, "White": ["#F4EFE2"], "Pink": ["#F29DB6"] }
+  },
+  "dotBow": {
+    "parts": [[320, 25]],
+    "inkOnly": true,
+    "colors": {
+      "Pink": null,
+      "Red": ["#D8474A"],
+      "Blue": ["#6FA6EE"],
+      "Purple": ["#A98AE8"],
+      "Mint": ["#7FCFAE"],
+      "Black": ["#3F3A4C"]
+    }
+  },
+  "bigButterfly": {
+    "parts": ["r", "g"],
+    "inkOnly": true,
+    "colors": {
+      "Blue": null,
+      "Pink": ["#F9B4D6", "#C65A9E"],
+      "Golden": ["#FAD46B", "#D9772F"],
+      "Green": ["#A5E3AE", "#2F8F7A"]
+    }
+  },
+  "flutters": {
+    "parts": ["all"],
+    "colors": { "Pink": null, "Blue": ["#7FB5F2"], "Yellow": ["#F8D052"], "Purple": ["#B095EC"] }
+  },
+  "rose": {
+    "parts": [[320, 25]],
+    "inkOnly": true,
+    "colors": {
+      "Pink": null,
+      "Red": ["#CC3344"],
+      "White": ["#F8F0E8"],
+      "Yellow": ["#F8D052"],
+      "Blue": ["#86A5F0"]
+    }
+  }
+}

@@ -1,13 +1,17 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { markNight } from '@/modes/nightAtOnce';
 import { cursorCss } from '@/theme/cursor';
+import { holdCss, hoverGlowCss } from '@/theme/hoverGlow';
 import { webTheme } from '@/theme/web';
+import { pickFirstNightFriend } from '@/ui/NightFriend';
 
 const base = process.env.EXPO_BASE_URL ?? '';
 
 const faces = [
   ['"Macondo Swash Caps"', 400, 'MacondoSwashCaps_400Regular'],
+  ['Fondamento', 400, 'Fondamento_400Regular'],
   ['Nunito', 400, 'Nunito_400Regular'],
   ['Nunito', 500, 'Nunito_500Medium'],
   ['Nunito', 600, 'Nunito_600SemiBold'],
@@ -52,8 +56,11 @@ export default function Root({ children }: PropsWithChildren) {
         />
         <ScrollViewStyleReset />
         <style
-          dangerouslySetInnerHTML={{ __html: webTheme.css + fontCss + pageCss + cursorCss(base) }}
+          dangerouslySetInnerHTML={{
+            __html: webTheme.css + fontCss + pageCss + cursorCss(base) + hoverGlowCss + holdCss,
+          }}
         />
+        <script dangerouslySetInnerHTML={{ __html: `${markNight};${pickFirstNightFriend}` }} />
         {headNodes}
       </head>
       <body {...bodyAttributes}>

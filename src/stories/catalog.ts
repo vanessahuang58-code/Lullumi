@@ -2,6 +2,8 @@ import { drawnCover, type Picture } from '@/reader/books';
 import { paintedPages } from '@/reader/paintedPages';
 import { starringPages } from '@/reader/starring';
 
+import { onBothShelves } from './bothShelves';
+import { heldBack } from './heldBack';
 import { library } from './library';
 import { withName } from './starter/reading';
 import { genres, type Genre } from './starter/types';
@@ -62,11 +64,12 @@ export const allStories: readonly Story[] = [
 });
 
 /**
- * The stories families can find: on the shelves, in suggestions, and counted. The
+ * The stories families can find: on the shelves, in suggestions, and counted. Books
+ * held back until a picture is corrected (src/stories/heldBack.ts) wait. The
  * family's own stories are on their own row (src/stories/MadeShelf.tsx).
  */
 export const stories: readonly Story[] = onlyIllustratedBooks
-  ? allStories.filter(isIllustrated)
+  ? allStories.filter((story) => isIllustrated(story) && !heldBack.has(story.id))
   : allStories;
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
@@ -115,6 +118,11 @@ export const moodList = Object.keys(moods) as readonly Mood[];
 
 export function isMood(value: unknown): value is Mood {
   return typeof value === 'string' && Object.hasOwn(moods, value);
+}
+
+/** Every kind a story is offered as; some books are for the day and for bedtime. */
+export function moodsOf(story: Pick<Story, 'id' | 'mood'>): readonly Mood[] {
+  return onBothShelves.has(story.id) ? moodList : [story.mood];
 }
 
 /** The mood's icon and name, as shown on tags and filters. */

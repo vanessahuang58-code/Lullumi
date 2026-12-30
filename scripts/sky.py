@@ -6,6 +6,10 @@ assets/brand/sky/, the same mist and stars in three sets of colors:
   day.webp, day-tall.webp   with the castles and beanstalk that cloud-kingdom.mjs draws;
                             the tall one is for phones
   day-soft.webp             the day, smaller and a bit blurry, for behind words
+  night-mist.webp           the galaxy without its stars, for the World page, where these
+                            turn round on top of it (src/ui/Galaxy.tsx):
+  swirl.webp                two arms of light winding out of the middle
+  stars-near.webp, stars-far.webp   the stars, in two sheets that glow by turns
 src/ui/Sky.tsx fades from one to the next. Everything is soft light with no drawn lines,
 so the pictures on top stand out. Never edit these by hand.
 """
@@ -102,15 +106,12 @@ def save(name, image):
     image.save(SKY / f"{name}.webp", quality=80, method=6)
 
 
-save(
-    "night",
-    paint(
-        [(0, "#090b30"), (0.45, "#14154a"), (1, "#2a2068")],
-        [(blue, "#1f4aa8", 0.5), (violet, "#6a4fd0", 0.75), (rose, "#b867cf", 0.55), (heart, "#f0b6e4", 0.5), (mist, "#8a6fdc", 0.6)],
-        stars="#fff4da",
-        shine=1,
-    ),
+galaxy = (
+    [(0, "#090b30"), (0.45, "#14154a"), (1, "#2a2068")],
+    [(blue, "#1f4aa8", 0.5), (violet, "#6a4fd0", 0.75), (rose, "#b867cf", 0.55), (heart, "#f0b6e4", 0.5), (mist, "#8a6fdc", 0.6)],
 )
+save("night", paint(*galaxy, stars="#fff4da", shine=1))
+save("night-mist", paint(*galaxy, stars="#fff4da", shine=0).resize((1600, 900), Image.LANCZOS))
 save(
     "sunrise",
     paint(
@@ -136,3 +137,37 @@ with tempfile.TemporaryDirectory() as folder:
         save(name, whole)
         if name == "day":
             save("day-soft", whole.filter(ImageFilter.GaussianBlur(5)).resize((960, 540), Image.LANCZOS))
+
+
+# The sheets that turn: squares that fade out before their edges, so no corner ever shows.
+def sheet(name, picture, cover, size):
+    layers = np.dstack([picture, cover])
+    image = Image.fromarray((np.clip(layers, 0, 1) * 255).astype("uint8"))
+    save(name, image.resize((size, size), Image.LANCZOS))
+
+
+square = np.s_[:, (WIDTH - HEIGHT) // 2 : (WIDTH + HEIGHT) // 2]
+right, low = across[square] - WIDTH / HEIGHT / 2, down[square] - 0.5
+out = np.hypot(right, low) * 2
+inside = 1 - smooth(out, 0.72, 1.0)
+haze = swirl(cloudiness(0.35, 2.7), 0.25)[square]
+# Each arm winds round as it goes out, and the haze frays it.
+turn = np.arctan2(low, right) - 3.4 * np.log(out + 0.12) + 1.6 * (haze - 0.5)
+arm = (0.5 + 0.5 * np.cos(2 * turn)) ** 2.6
+light = arm * (0.35 + 0.65 * haze) * inside * (0.45 + 0.55 * np.exp(-((out / 0.55) ** 2)))
+light += 0.35 * np.exp(-((out / 0.2) ** 2))
+tint = smooth(haze + 0.25 * (1 - out), 0.25, 1.0)[..., None]
+sheet("swirl", color("#7d63ea") * (1 - tint) + color("#eea6e6") * tint, 1.1 * light, 900)
+
+for name, count, largest in (("stars-far", 420, 1.0), ("stars-near", 130, 2.4)):
+    dots, halo = np.zeros((HEIGHT, HEIGHT)), np.zeros((HEIGHT, WIDTH))
+    for _ in range(count):
+        x, y = random.integers(8, HEIGHT - 8, 2)
+        bright = random.random() ** 2.5
+        box = np.s_[y - 6 : y + 7, x - 6 : x + 7]
+        away = np.hypot(across[box] - across[y, x], down[box] - down[y, x]) * HEIGHT
+        spot = np.clip(0.9 + largest * bright + 0.7 - away, 0, 1) * (0.5 + 0.5 * random.random())
+        dots[box] = np.maximum(dots[box], spot)
+        halo[y, x] = bright * (largest > 2)
+    shine = dots + 0.5 * np.clip(soften(halo, 9)[:, :HEIGHT] * 420, 0, 1)
+    sheet(name, np.broadcast_to(color("#fff4da"), (HEIGHT, HEIGHT, 3)), np.clip(shine, 0, 1) * inside, HEIGHT)

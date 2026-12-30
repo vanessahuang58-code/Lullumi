@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { CompanionsBox } from '@/crew/CompanionsBox';
 import { FriendArt, HaloMat } from '@/crew/FriendArt';
 import {
   crewPlaces,
@@ -50,6 +51,8 @@ export function Crew() {
             <SoundToggle />
           </Inline>
         </Glass>
+
+        <CompanionsBox />
 
         <View style={styles.poster}>
           <GlowHeading level="1" size="xl" style={[styles.light, styles.center]}>
@@ -230,10 +233,12 @@ function FriendPages() {
         style={styles.grid}
         onLayout={(e) => setWide(e.nativeEvent.layout.width)}
         onTouchStart={(e) => {
-          touchX.current = e.nativeEvent.pageX;
+          touchX.current = e.nativeEvent.changedTouches[0]?.pageX;
         }}
         onTouchEnd={(e) => {
-          const dx = e.nativeEvent.pageX - (touchX.current ?? e.nativeEvent.pageX);
+          // On the web only the touches carry a place, not the event itself.
+          const x = e.nativeEvent.changedTouches[0]?.pageX ?? 0;
+          const dx = x - (touchX.current ?? x);
           if (Math.abs(dx) > 40) turnTo(page + (dx < 0 ? 1 : -1));
         }}
       >

@@ -56,7 +56,7 @@ export const dayOpenings: readonly Toned[] = [
   {
     line: line(
       'Something was going to happen!',
-      '{buddy} sniffed the air and wiggled. “I can feel it, {name},” {buddy} whispered. “Something big is going to happen today.” They were {place}, and {weather}',
+      '{buddy} sniffed the air and wiggled. “I can feel it, {name},” {buddy} whispered. “Something big is going to happen today.” They were {place}. {weather}',
     ),
     tones: ['exciting', 'curious'],
   },

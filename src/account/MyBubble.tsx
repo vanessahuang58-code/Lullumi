@@ -4,6 +4,7 @@ import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { MyHero } from '@/avatar/MyHero';
+import { dashboard } from '@/dashboard/places';
 import { getReaderSettings } from '@/reader/settings';
 import { brand, playful } from '@/theme/palette';
 import { fluid } from '@/ui/wide';
@@ -13,7 +14,8 @@ import type { Account } from './session';
 const faceSize = 50;
 
 /**
- * Who is here: the child's own face and first name, which open their character.
+ * Who is here: the child's own face and first name, which open their dashboard
+ * (Vanessa, 12-30); touching the child there opens the character builder.
  * Until setup has a name, it is the grown-up's email up to the @; until there
  * is a character, the name's first letter.
  */
@@ -21,10 +23,10 @@ export function MyBubble({ account }: { readonly account: Account }) {
   const settings = useSuspense(getReaderSettings);
   const name = settings.name.split(/\s/)[0] || account.email.split('@')[0]!;
   return (
-    <Link href="/avatar" asChild>
+    <Link href={dashboard} asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={`${name}, my character`}
+        accessibilityLabel={`${name}, my dashboard`}
         style={styles.bubble}
       >
         <MyHero show="face" size={faceSize} otherwise={<Letter of={name} />} />

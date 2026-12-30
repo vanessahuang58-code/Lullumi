@@ -32,6 +32,7 @@ async function renderBar() {
   await act(async () => {});
 }
 
+const meter = '0 of 10 stickers until your next star. Open my stickers';
 const links = () =>
   screen.getAllByRole('link').map((link) => link.getAttribute('aria-label') ?? link.textContent);
 
@@ -47,23 +48,23 @@ describe('TopBar', () => {
     expect(screen.getByRole('switch', { name: 'Music' })).toBeTruthy();
   });
 
-  it('shows a family with an account its settings and its child’s first name', async () => {
+  it('shows a family with an account its sticker meter, settings and child’s first name', async () => {
     mockSession = { user: parent };
     save('reader-settings', { name: 'Mia Rose' });
     await renderBar();
-    expect(links()).toEqual(['Settings', 'Mia, my character']);
+    expect(links()).toEqual([meter, 'Settings', 'Mia, my dashboard']);
     expect(screen.queryByText(/@|example/)).toBeNull();
   });
 
   it('shows the email up to the @ until there is a name', async () => {
     mockSession = { user: parent };
     await renderBar();
-    expect(links()).toEqual(['Settings', 'sam.lee, my character']);
+    expect(links()).toEqual([meter, 'Settings', 'sam.lee, my dashboard']);
   });
 
   it('asks a parent who came through Google without an OK to finish signing up', async () => {
     mockSession = { user: { email: parent.email } };
     await renderBar();
-    expect(links()).toEqual(['Settings', 'Finish signing up']);
+    expect(links()).toEqual([meter, 'Settings', 'Finish signing up']);
   });
 });

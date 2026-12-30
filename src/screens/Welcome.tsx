@@ -34,6 +34,8 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { getModeSettings } from '@/modes/settings';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -100,6 +102,7 @@ function Setup() {
   const reader = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
+    nameSound: reader.nameSound,
     grade: reader.grade,
     words: reader.words,
   });
@@ -110,6 +113,8 @@ function Setup() {
       ctrl.fetch(saveFamilyProfile, family),
       ctrl.fetch(saveReaderSettings, { ...child, name }),
     ]);
+    // Night starts by the child's age until the grown-up picks an hour.
+    await ctrl.fetch(getModeSettings);
     setStep('handover');
   });
 
@@ -175,7 +180,7 @@ function Setup() {
             canMakeCharacter={canMakeCharacter}
             onGo={() =>
               canMakeCharacter
-                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                ? router.replace('/avatar')
                 : router.replace(startWithoutAccount as never)
             }
           />
@@ -447,6 +452,12 @@ function AboutChild({
           autoComplete="off"
           maxLength={nameMaxLength}
         />
+        <NameSoundBox
+          name={child.name}
+          value={child.nameSound}
+          onChange={(nameSound) => onChild({ ...child, nameSound })}
+          grownUpHere
+        />
       </Stack>
       <Stack gap="2">
         <Tooltip.Root>
@@ -455,7 +466,8 @@ function AboutChild({
           </Tooltip.Trigger>
           <Tooltip.Content>
             <Text role="bodySm">
-              Just the month and year, so stories fit their age. We never ask for the day.
+              Just the month and year, so stories and bedtime fit their age. We never ask for the
+              day.
             </Text>
           </Tooltip.Content>
         </Tooltip.Root>

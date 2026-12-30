@@ -10,7 +10,13 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Play } from './Play';
 
-jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => {}),
+  getAvailableVoicesAsync: jest.fn(async () => [
+    { identifier: 'here', name: 'Here', language: 'en-US', localService: true },
+  ]),
+}));
 jest.mock('expo-audio', () => ({
   createAudioPlayer: () => ({ play: jest.fn(), seekTo: jest.fn(async () => {}) }),
 }));

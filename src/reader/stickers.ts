@@ -63,6 +63,11 @@ import wornButterfly from '@/assets/starring/stickers/worn-butterfly.webp';
 import wornCap from '@/assets/starring/stickers/worn-cap.webp';
 import wornCrown from '@/assets/starring/stickers/worn-crown.webp';
 import wornFox from '@/assets/starring/stickers/worn-fox.webp';
+import wornGemBlue from '@/assets/starring/stickers/worn-gem-earrings-blue.webp';
+import wornGemGreen from '@/assets/starring/stickers/worn-gem-earrings-green.webp';
+import wornGemPink from '@/assets/starring/stickers/worn-gem-earrings-pink.webp';
+import wornGemPurple from '@/assets/starring/stickers/worn-gem-earrings-purple.webp';
+import wornGemYellow from '@/assets/starring/stickers/worn-gem-earrings-yellow.webp';
 import wornGlasses from '@/assets/starring/stickers/worn-glasses.webp';
 import wornHeadChain from '@/assets/starring/stickers/worn-head-chain.webp';
 import wornHeadScarf from '@/assets/starring/stickers/worn-head-scarf.webp';
@@ -86,8 +91,20 @@ import wornTopHat from '@/assets/starring/stickers/worn-top-hat.webp';
 import wornUnicorn from '@/assets/starring/stickers/worn-unicorn.webp';
 import wornVelvet from '@/assets/starring/stickers/worn-velvet.webp';
 import wornWreath from '@/assets/starring/stickers/worn-wreath.webp';
+import bonnetEmeraldGreen from '@/assets/starring/shop-worn/bonnet-emerald-green.webp';
+import bonnetMoonAndStars from '@/assets/starring/shop-worn/bonnet-moon-and-stars.webp';
+import bonnetRosePink from '@/assets/starring/shop-worn/bonnet-rose-pink.webp';
+import bonnetRoyalPurple from '@/assets/starring/shop-worn/bonnet-royal-purple.webp';
+import bonnetRubyRed from '@/assets/starring/shop-worn/bonnet-ruby-red.webp';
+import duragEmeraldGreen from '@/assets/starring/shop-worn/durag-emerald-green.webp';
+import duragMoonAndStars from '@/assets/starring/shop-worn/durag-moon-and-stars.webp';
+import duragNightBlack from '@/assets/starring/shop-worn/durag-night-black.webp';
+import duragRoyalBlue from '@/assets/starring/shop-worn/durag-royal-blue.webp';
+import duragRubyRed from '@/assets/starring/shop-worn/durag-ruby-red.webp';
 import type { LookValues } from '@/avatar/look';
-import { accessories, kidLayers, type AccessoryName } from '@/avatar/options';
+import { accessories, kidLayers } from '@/avatar/options';
+
+import { shopStickers } from './shopStickers';
 
 /** Hairstyles in the sticker style, by the builder's names; a bald head has none. */
 const hair: Readonly<Record<string, number | null>> = {
@@ -163,8 +180,8 @@ const underHat: Readonly<Record<string, number>> = {
   'Curly mohawk': hairBuzz,
 };
 
-/** Things worn on the head, face and ears. The story's pajamas and busy hands leave out the rest. */
-const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
+/** Things worn on the head, face and ears. A prize shows as the free one it recolours. The story's pajamas and busy hands leave out the rest. */
+const worn: Readonly<Record<string, number | undefined>> = {
   'Star cap': wornCap,
   'Star beanie': wornBeanie,
   'Head scarf': wornHeadScarf,
@@ -184,6 +201,7 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Straw hat': wornStraw,
   'Sun hat': wornSun,
   'Midnight hat': wornMidnight,
+  'Wizard hat': wornMidnight,
   'Black beanie': wornBlackBeanie,
   'Dinosaur hat': wornDino,
   'Backwards cap': wornBackCap,
@@ -210,18 +228,37 @@ const worn: Partial<Readonly<Record<AccessoryName, number>>> = {
   'Wrap sunglasses': wornWrapShades,
   'Star earrings': wornStarEarrings,
   'Hoop earrings': wornHoops,
+  'Blue gem earrings': wornGemBlue,
+  'Green gem earrings': wornGemGreen,
+  'Pink gem earrings': wornGemPink,
+  'Purple gem earrings': wornGemPurple,
+  'Yellow gem earrings': wornGemYellow,
   'Stud earring': wornStud,
+  'Royal purple satin bonnet': bonnetRoyalPurple,
+  'Rose pink satin bonnet': bonnetRosePink,
+  'Emerald green satin bonnet': bonnetEmeraldGreen,
+  'Ruby red satin bonnet': bonnetRubyRed,
+  'Moon and stars satin bonnet': bonnetMoonAndStars,
+  'Royal blue satin durag': duragRoyalBlue,
+  'Night black satin durag': duragNightBlack,
+  'Emerald green satin durag': duragEmeraldGreen,
+  'Ruby red satin durag': duragRubyRed,
+  'Moon and stars satin durag': duragMoonAndStars,
 };
 
 /** The saved character's hair and worn things, as sticker drawings. */
 export function stickerParts(look: LookValues) {
   const on = look.accessories.flatMap((index) => accessories[index] ?? []);
   const style = kidLayers[look.kid].hair[look.hairStyle]!;
-  const hat = on.some((a) => 'hat' in a);
+  const hat = on.some((a) => a.hat);
   const drawn = (ears: boolean) =>
-    on.flatMap((a) => ((a.place === 'ears') === ears ? (worn[a.name] ?? []) : []));
+    on.flatMap((a) =>
+      (a.place === 'ears') === ears ? (shopStickers[a.frame] ?? worn[a.of ?? a.name] ?? []) : [],
+    );
   return {
-    hair: (hat ? underHat[style] : undefined) ?? hair[style] ?? null,
+    hair: on.some((a) => a.allHair)
+      ? null
+      : ((hat ? underHat[style] : undefined) ?? hair[style] ?? null),
     /** Under the hair at the sides of the face. */
     ears: drawn(true),
     /** Over the hair. */

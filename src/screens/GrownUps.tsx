@@ -10,14 +10,20 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Link, Stack as Screen } from 'expo-router';
+import { Link, Stack as Screen, type Href } from 'expo-router';
 import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { ChangePassword } from '@/account/ChangePassword';
+import { isTrying } from '@/account/accounts';
+import { PromiseUpdate } from '@/account/PromiseUpdate';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
+import { daysVisited, getVisits } from '@/account/visits';
+import { useToday } from '@/family/days';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   clearSafetyNotes,
   getSafetyLog,
@@ -29,6 +35,9 @@ import {
   type SafetyPlace,
 } from '@/safety/safetyNotes';
 import { GrownUpQuestion } from '@/family/GrownUpQuestion';
+import { sourcesOf } from '@/facts/sourcesOf';
+import { BookLookSettings } from '@/reader/BookLookSettings';
+import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -36,7 +45,11 @@ import {
   type ChildSettings,
 } from '@/reader/settings';
 import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
-import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
+import { getTopics } from '@/storyMaker/endpoints';
+import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
+import { planInWords, storyPlan } from '@/storyMaker/plan';
+import { mostExtra, starsToLight, withExtra } from '@/storyMaker/stars';
+import { starsOn } from '@/storyMaker/starsOn';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -47,37 +60,41 @@ import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { Waiting } from '@/ui/Waiting';
 import { schoolGradeLabels, schoolGrades, wordStretches, wordStretchLabels } from '@/words/grades';
 
-const opening = 'Opening the grown-ups area…';
+const opening = 'Opening the settings…';
 /** How long the second tap that clears the notes may wait. */
 const confirmMs = 4000;
 
 /**
- * The grown-ups area: the parent's account, the child's name, grade and
- * character, the books' language, Day and Night, how many new stories a day, and
- * safety notes from the story maker, behind a quick question a young child can't
- * answer.
+ * Settings, for grown-ups: the parent's account, the child's name, grade and
+ * character, how books look, reading help, the books' language, Day and Night,
+ * how many new stories a day, safety notes from the story maker, and where true facts come from,
+ * behind a quick question a young child can't answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   return (
     <SkyPage>
-      <Screen.Screen options={{ title: 'For grown-ups' }} />
+      <Screen.Screen options={{ title: 'Settings' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle replace>🔒 For grown-ups</PageTitle>
+          <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
           {/* The question is random, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />
           ) : open ? (
             <Suspense fallback={<Waiting text={opening} />}>
               <Stack gap="6">
+                <PromiseUpdate />
                 <YourAccount />
                 <YourChild />
+                <BookLooks />
+                <ReadingHelp />
                 <BookLanguage />
                 <DayAndNight />
                 <StoriesPerDay />
                 <SafetyNotes />
+                <FactSources />
               </Stack>
             </Suspense>
           ) : (
@@ -110,7 +127,7 @@ function SignedIn({ account }: { readonly account: Account }) {
   const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
     await ctrl.fetch(logOut);
   });
-  const [askingToDelete, setAskingToDelete] = useState(false);
+  const [doing, setDoing] = useState<'delete' | 'password'>();
   const [remove, removing, removeFailed] = useSubmit(async () => {
     await ctrl.fetch(deleteAccount);
   });
@@ -134,7 +151,7 @@ function SignedIn({ account }: { readonly account: Account }) {
           </Link>
         </Inline>
       )}
-      {askingToDelete ? (
+      {doing === 'delete' ? (
         <Stack gap="2">
           <Text role="body">
             Delete your account for good? Your email and your OK go away and can’t be brought back.
@@ -146,7 +163,7 @@ function SignedIn({ account }: { readonly account: Account }) {
               tone="neutral"
               size="sm"
               disabled={busy}
-              onPress={() => setAskingToDelete(false)}
+              onPress={() => setDoing(undefined)}
             >
               Keep my account
             </Button>
@@ -155,14 +172,27 @@ function SignedIn({ account }: { readonly account: Account }) {
             </Button>
           </Inline>
         </Stack>
+      ) : doing === 'password' ? (
+        <ChangePassword onClose={() => setDoing(undefined)} />
       ) : (
-        <Inline>
+        <Inline gap="3" wrap="wrap">
+          {account.hasPassword ? (
+            <Button
+              variant="soft"
+              tone="neutral"
+              size="sm"
+              disabled={busy}
+              onPress={() => setDoing('password')}
+            >
+              Change my password
+            </Button>
+          ) : null}
           <Button
             variant="ghost"
             tone="neutral"
             size="sm"
             disabled={busy}
-            onPress={() => setAskingToDelete(true)}
+            onPress={() => setDoing('delete')}
           >
             Delete my account
           </Button>
@@ -203,11 +233,16 @@ function YourChild() {
   const saved = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: saved.name,
+    nameSound: saved.nameSound,
     grade: saved.grade,
     words: saved.words,
   });
   const name = child.name.trim();
-  const changed = name !== saved.name || child.grade !== saved.grade || child.words !== saved.words;
+  const changed =
+    name !== saved.name ||
+    child.nameSound !== saved.nameSound ||
+    child.grade !== saved.grade ||
+    child.words !== saved.words;
   const [saveChild, saving, failed] = useSubmit(async () => {
     await ctrl.fetch(saveReaderSettings, { ...child, name });
   });
@@ -240,6 +275,12 @@ function YourChild() {
         accessibilityLabelledBy="child-name"
         autoComplete="off"
         maxLength={nameMaxLength}
+      />
+      <NameSoundBox
+        name={child.name}
+        value={child.nameSound}
+        onChange={(nameSound) => setChild({ ...child, nameSound })}
+        grownUpHere
       />
       <Choices
         label="School grade"
@@ -277,6 +318,29 @@ function YourChild() {
   );
 }
 
+function BookLooks() {
+  const ctrl = useController();
+  const settings = useSuspense(getReaderSettings);
+  return (
+    <BookLookSettings
+      settings={settings}
+      onChange={(bookLook) => void ctrl.fetch(saveReaderSettings, { bookLook })}
+    />
+  );
+}
+
+/** The same choices a book's cover asks for until they settle. Each saves as it is picked. */
+function ReadingHelp() {
+  const ctrl = useController();
+  const settings = useSuspense(getReaderSettings);
+  return (
+    <ReadingHelpSettings
+      settings={settings}
+      onChange={(changes) => void ctrl.fetch(saveReaderSettings, changes)}
+    />
+  );
+}
+
 function DayAndNight() {
   return (
     <Stack gap="3">
@@ -288,12 +352,18 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay =
-  'How many new stories your child can make each day. Reading them again is always unlimited.';
+const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited.${starsOn ? ` Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.` : ''}`;
 
 function StoriesPerDay() {
   const ctrl = useController();
   const limit = useSuspense(getDailyLimit);
+  const on = useToday();
+  const account = useSuspense(getAccount);
+  const plan = storyPlan(account, on);
+  const days = daysVisited(useSuspense(getVisits), on);
+  const mostToday = withExtra(plan.most, days);
+  const highestPick = plan.most + mostExtra;
+  const trying = isTrying(account.signedIn);
   return (
     <Stack gap="3">
       <Tooltip.Root>
@@ -304,28 +374,38 @@ function StoriesPerDay() {
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
       </Tooltip.Root>
-      <Inline
-        gap="2"
-        wrap="wrap"
-        accessibilityRole="radiogroup"
-        accessibilityLabel="New stories each day"
-      >
-        {dailyLimits.map((perDay) => {
-          const selected = perDay === limit.perDay;
-          return (
-            <Button
-              key={perDay ?? 'none'}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
-            >
-              {perDay ?? 'No limit'}
-            </Button>
-          );
-        })}
-      </Inline>
+      <Text role="body">
+        {trying ? 'The first story is free. A free account makes more.' : planInWords(plan)}
+      </Text>
+      {trying ? null : (
+        <>
+          <Text role="body" testID="made-today">
+            Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
+          </Text>
+          {starsOn ? (
+            <Text role="body" testID="days-visited">
+              Days with Lullumi: {days}
+            </Text>
+          ) : null}
+          {/* With one a day there is nothing lower to pick. */}
+          {highestPick > 1 ? (
+            <Choices
+              label={starsOn ? 'At most in one day, with the extra story' : 'At most in one day'}
+              options={Array.from({ length: highestPick }, (_, i) => ({
+                value: `${i + 1}`,
+                text: `${i + 1}`,
+              }))}
+              value={`${perDayWithin(limit, highestPick)}`}
+              // The highest is no pick, so it follows the plan when that changes.
+              onChange={(picked) =>
+                void ctrl.fetch(setPerDay, {
+                  perDay: Number(picked) === highestPick ? null : Number(picked),
+                })
+              }
+            />
+          ) : null}
+        </>
+      )}
     </Stack>
   );
 }
@@ -364,6 +444,66 @@ function BookLanguage() {
           );
         })}
       </Inline>
+    </Stack>
+  );
+}
+
+const aboutFacts =
+  'We read every fact in a true book on one of these pages before it went into Lullumi, and wrote it in our own words. The app looks nothing up online, and nothing your child types leaves this device.';
+
+/** Where the true books' facts come from, folded shut because the list is long. */
+function FactSources() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Stack gap="3">
+      <Tooltip.Root>
+        <Tooltip.Trigger accessibilityHint={aboutFacts} style={styles.trigger}>
+          <Heading level="2" size="md">
+            🔎 Where true facts come from ⓘ
+          </Heading>
+        </Tooltip.Trigger>
+        <Tooltip.Content>{aboutFacts}</Tooltip.Content>
+      </Tooltip.Root>
+      <Inline>
+        <Button
+          variant="soft"
+          tone="neutral"
+          onPress={() => setOpen(!open)}
+          {...a11yState({ expanded: open })}
+        >
+          {open ? 'Hide the sources' : 'Show the sources'}
+        </Button>
+      </Inline>
+      {open ? (
+        <Suspense fallback={<Waiting text="Finding the sources…" />}>
+          <SourceList />
+        </Suspense>
+      ) : null}
+    </Stack>
+  );
+}
+
+/** The pages behind the true books' facts, by topic. */
+function SourceList() {
+  const topics = useSuspense(getTopics);
+  return (
+    <Stack gap="3">
+      {topics.map((topic) => (
+        <Stack key={topic.id} gap="1">
+          <Text role="label">
+            {topic.icon} {topic.name}
+          </Text>
+          <Inline gap="3" wrap="wrap">
+            {sourcesOf(topic).map((source) => (
+              <Link key={source.url} href={source.url as Href} target="_blank">
+                <Text role="bodySm" style={styles.source}>
+                  {source.label}
+                </Text>
+              </Link>
+            ))}
+          </Inline>
+        </Stack>
+      ))}
     </Stack>
   );
 }
@@ -486,4 +626,5 @@ function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: 
 const styles = StyleSheet.create({
   email: { flexShrink: 1, minWidth: 0 },
   trigger: { alignSelf: 'flex-start' },
+  source: { textDecorationLine: 'underline' },
 });

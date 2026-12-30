@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { addedStyles } from './styles-added.mjs';
+import { addedStyles, laterStyles } from './styles-added.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = join(here, '../../data/art-styles');
@@ -21,7 +21,7 @@ const slim = {
   weights: run.weights,
   bestOnly: run.best_only,
   shelfNames: run.shelf_names,
-  portfolioCount: styles.length - addedStyles.length,
+  portfolioCount: styles.length - addedStyles.length - Object.keys(laterStyles).length,
   styles: styles.map((s) => ({
     id: s.id,
     n: s.number,

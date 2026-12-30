@@ -1,9 +1,10 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
+import { glowHere } from '@/ui/glowMarks';
 import { Image } from '@/ui/Image';
 import { Link, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { moodLabel, type Story } from './catalog';
+import { moodLabel, moodsOf, type Story } from './catalog';
 import { LockedCover } from './LockedCover';
 import { spookyBooks } from './spooky';
 
@@ -19,7 +20,7 @@ export function StoryCard({
 }: {
   readonly story: Story;
   readonly href?: Href;
-  /** For a wide book: bigger words, and the whole title however long. */
+  /** For a wide book: bigger words. */
   readonly big?: boolean;
 }) {
   const spooky = spookyBooks.has(story.id);
@@ -27,7 +28,7 @@ export function StoryCard({
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
-          <View>
+          <View {...glowHere}>
             <Image
               source={story.cover}
               style={styles.cover}
@@ -35,7 +36,7 @@ export function StoryCard({
             />
             {spooky ? <LockedCover story={story} /> : null}
           </View>
-          <Text role="label" numberOfLines={big ? undefined : 2} style={big && styles.bigTitle}>
+          <Text role="label" style={big && styles.bigTitle}>
             {story.title}
           </Text>
           {story.blurb ? (
@@ -50,13 +51,16 @@ export function StoryCard({
             align={big ? 'center' : 'start'}
             style={!big && styles.stacked}
           >
-            <Badge
-              tone={story.mood === 'bedtime' ? 'accent' : 'neutral'}
-              variant="soft"
-              size={big ? 'md' : 'sm'}
-            >
-              {moodLabel(story.mood)}
-            </Badge>
+            {moodsOf(story).map((kind) => (
+              <Badge
+                key={kind}
+                tone={kind === 'bedtime' ? 'accent' : 'neutral'}
+                variant="soft"
+                size={big ? 'md' : 'sm'}
+              >
+                {moodLabel(kind)}
+              </Badge>
+            ))}
             {spooky ? (
               <Badge tone="accent" variant="soft" size={big ? 'md' : 'sm'}>
                 👻 Spooky
