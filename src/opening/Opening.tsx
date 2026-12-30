@@ -42,14 +42,15 @@ import { kidSize, landings, pairSize, starSize, times, word } from './story';
 import { playedToday, rememberPlayed } from './today';
 import { pieces } from './writing';
 
-/** The longest the opening waits for its pictures before it starts anyway, in milliseconds. */
+/** The longest the opening waits for its pictures, in milliseconds. Without them all it doesn't
+    play that time, since someone would be missing from it. */
 const patience = 4000;
 
 type Phase = 'waiting' | 'playing' | 'leaving' | 'gone';
 
 /** How long each phase lasts at most, in milliseconds, and what follows it. */
 const after: Record<Exclude<Phase, 'gone'>, readonly [ms: number, next: Phase]> = {
-  waiting: [patience, 'playing'],
+  waiting: [patience, 'leaving'],
   playing: [times.end * 1000, 'leaving'],
   leaving: [fadeOut, 'gone'],
 };
@@ -265,7 +266,6 @@ function Picture({
       style={StyleSheet.absoluteFill}
       contentFit={contentFit}
       onLoad={onLoad}
-      onError={onLoad}
     />
   );
 }

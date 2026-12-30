@@ -21,14 +21,24 @@ describe('Opening', () => {
     jest.useRealTimers();
   });
 
-  it('plays and then makes way, even when its pictures never arrive', async () => {
-    render(<Opening />);
-    await wait(4000);
+  it('plays once its pictures are in, and then makes way', async () => {
+    const { container } = render(<Opening />);
+    container.querySelectorAll('img').forEach((picture) => fireEvent.load(picture));
     await wait(9500);
     expect(screen.queryByTestId('opening')).not.toBeNull();
     await wait(1000);
     await wait(500);
     expect(screen.queryByTestId('opening')).toBeNull();
+  });
+
+  it('makes way when its pictures take too long, and plays the next time', async () => {
+    const { unmount } = render(<Opening />);
+    await wait(4000);
+    await wait(500);
+    expect(screen.queryByTestId('opening')).toBeNull();
+    unmount();
+    render(<Opening />);
+    expect(screen.queryByTestId('opening')).not.toBeNull();
   });
 
   it('ends at a tap', async () => {

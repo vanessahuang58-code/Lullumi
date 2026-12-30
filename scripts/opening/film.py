@@ -388,7 +388,7 @@ def finish(folder):
         for n, picture in enumerate(film):
             sheet.paste(picture, (n % COLUMNS * wide, n // COLUMNS * high))
         if kind == "pair":
-            # Its blur takes a lot of room in every file but one with fewer steps from clear to solid.
+            # Fewer steps from clear to solid: its soft blur makes the file much bigger otherwise.
             sheet.putalpha(sheet.getchannel("A").point(lambda clear: min(255, round(clear / 4) * 4)))
         sheet.save(OUT / f"{kind}-moves.webp", quality=62 if kind == "pair" else 82, method=6)
 

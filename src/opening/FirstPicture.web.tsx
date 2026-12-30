@@ -16,7 +16,6 @@ export function FirstPicture({ source, fit = 'fill', onLoad }: FirstPictureProps
       fetchPriority="high"
       decoding="sync"
       onLoad={onLoad}
-      onError={onLoad}
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: fit }}
     />
   );
