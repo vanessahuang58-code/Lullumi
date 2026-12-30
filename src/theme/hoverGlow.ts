@@ -14,7 +14,10 @@ const pointed =
   `${clickable}:not(:disabled,[aria-disabled=true],[data-own-glow] *)` +
   `:hover:not(:has(${clickable}:hover))`;
 
-/** An unseen button laid over a painting, such as the hair of the child being dressed up. */
+/**
+ * An unseen button laid over a painting, such as the hair of the child being dressed up. It is lit
+ * in a ring: light over the middle would change the colors the child is picking.
+ */
 const unseen = `${pointed}:is(button,[role=button]):empty`;
 
 /** A box with only words in it: it may have no edge or color of its own for the light to follow. */
@@ -27,7 +30,7 @@ const light = ({ near, far }: { readonly near: string; readonly far: string }) =
 const colors = (root: string, tones: (typeof pointedGlow)[keyof typeof pointedGlow]) =>
   `${root}${pointed}:not(:has([data-glow-here]))${light(tones)}` +
   `${root}${pointed} [data-glow-here]${light(tones)}` +
-  `${root}${unseen}{background-image:radial-gradient(closest-side,${tones.wash},transparent);}` +
+  `${root}${unseen}{filter:none;background-image:radial-gradient(closest-side,transparent 50%,${tones.wash} 80%,transparent);}` +
   `${root}${plainBox}{background-color:${tones.wash};box-shadow:inset 0 0 0 1.5px ${tones.near};}`;
 
 /**

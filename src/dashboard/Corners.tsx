@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Pressable, Text } from '@reactive/silk-native';
+import { Pressable, Text, SilkProvider } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -9,6 +9,7 @@ import { getModeSettings, saveModeSettings } from '@/modes/settings';
 import type { TimeOfDay } from '@/modes/time';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { brand, playful } from '@/theme/palette';
+import { themes } from '@/theme/themes';
 import { SettingSwitch } from '@/ui/InfoTip';
 import { Livens } from '@/ui/Livens';
 import { usePointed } from '@/ui/usePointed';
@@ -56,18 +57,21 @@ export function QuickSettings({ time }: { readonly time: TimeOfDay }) {
   return (
     <View>
       {open && (
-        <View style={[pane, styles.panel]}>
-          <SettingSwitch
-            label="🎵 Music"
-            checked={music}
-            onChange={(on) => void ctrl.fetch(saveModeSettings, { music: on })}
-          />
-          <SettingSwitch
-            label="🔔 Sounds"
-            checked={!soundsOff}
-            onChange={(on) => setSoundsOff(!on)}
-          />
-        </View>
+        // The panel is dark by day too, so its words are always the night's light ones.
+        <SilkProvider theme={themes.dark}>
+          <View style={[pane, styles.panel]}>
+            <SettingSwitch
+              label="🎵 Music"
+              checked={music}
+              onChange={(on) => void ctrl.fetch(saveModeSettings, { music: on })}
+            />
+            <SettingSwitch
+              label="🔔 Sounds"
+              checked={!soundsOff}
+              onChange={(on) => setSoundsOff(!on)}
+            />
+          </View>
+        </SilkProvider>
       )}
       {pointed && !open && (
         <View pointerEvents="none" style={styles.says}>
