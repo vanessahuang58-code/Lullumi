@@ -40,8 +40,6 @@ const colors = (root: string, tones: (typeof pointedGlow)[keyof typeof pointedGl
  * dimmer and amber, and nothing grows then; `data-night` comes from `ThemeRoot`.
  */
 export const hoverGlowCss =
-  // Holding a finger on what lights itself up brings no menu, selected words or dragged picture.
-  `[data-own-glow],[data-own-glow] *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}` +
   `@media (hover:hover){` +
   `${clickable},[data-glow-here]{transition:filter .25s ease-out,scale .25s ease-out;}` +
   `${pointed}:not(input,textarea,select){scale:1.02;}` +
@@ -54,3 +52,6 @@ export const hoverGlowCss =
   `:root[data-night] ${pointed}{scale:none;}` +
   `}` +
   `@media (prefers-reduced-motion:reduce){${pointed}{scale:none!important;}}`;
+
+/** Holding a finger on what lights itself up brings no menu, selected words or dragged picture. */
+export const holdCss = `[data-own-glow],[data-own-glow] *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}`;
