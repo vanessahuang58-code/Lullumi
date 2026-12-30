@@ -30,16 +30,16 @@ export const times = {
   written: 6.1,
   kidReturns: 5.85,
   together: 6.55,
-  waves: 9.25,
-  end: 10.5,
+  waves: 8.75,
+  end: 10,
 };
 
-export const kidSize = { width: 245, height: 313 };
+export const kidSize = { width: 186, height: 238 };
 export const starSize = 250;
-/** Of the picture with both, at the same scale as the kid's, but with more room above. */
-export const pairSize = { width: 476, height: 340 };
+/** Of the picture with both, at the same scale. */
+export const pairSize = { width: 442, height: 313 };
 /** From the middle of the kid's picture down to the soles. */
-const soles = 116;
+const soles = 88;
 
 /** The tops of the cloud letters, where feet land, and how long the hop to each one takes. */
 const steps = [
@@ -91,9 +91,11 @@ const springy = (part: number, most = 0.1) => {
 };
 
 const last = landings.at(-1)!;
-/** The dot of the "i", and where the kid stands beside it, hand in hand. */
+/** The dot of the "i". From there, hand in hand, to the middle of the kid and of the pair's picture,
+    as film.py holds them. */
 const dot = { x: 1628, y: 140 };
-const reach = 174;
+const toKid = { x: 153, y: 11 };
+const toPair = { x: 87, y: 16 };
 
 const drift = (t: number) => Math.sin((t - times.together) * 3) * 7;
 
@@ -121,20 +123,21 @@ export function kid(t: number): Place {
     return { x: last.x + gone * 40, y: last.y - soles, sky: -1.2 * gone ** 1.7, tall: 1.06 };
   }
   if (t < times.together) {
-    const here = 1 - (1 - share(t, times.kidReturns, times.together)) ** 3;
+    // Still quick when their hands meet, so the spin takes it on.
+    const here = 1 - (1 - share(t, times.kidReturns, times.together)) ** 1.7;
     return {
-      x: between(1500, dot.x + reach, here),
-      y: dot.y + 16,
+      x: between(1500, dot.x + toKid.x, here),
+      y: dot.y + toKid.y,
       sky: 1.1 * (1 - here),
       turn: between(16, 0, here),
     };
   }
-  return { x: dot.x + reach, y: dot.y + 16 };
+  return { x: dot.x + toKid.x, y: dot.y + toKid.y };
 }
 
 /** Where the two are once they hold hands: around the point between them. */
 export function pair(t: number): Place {
-  return { x: dot.x + reach / 2, y: dot.y + 2.5 + (t > times.together ? drift(t) : 0) };
+  return { x: dot.x + toPair.x, y: dot.y + toPair.y + (t > times.together ? drift(t) : 0) };
 }
 
 /** The way the star zips in from below and around, up to where the "L" begins. */
@@ -177,7 +180,7 @@ export function star(t: number): Place {
     const ahead = share(t, times.run - 0.1, times.run + 0.2);
     // At first it hangs in the air beside the kid, just out of reach.
     return {
-      x: between(560, x + 40, ahead),
+      x: between(515, x + 40, ahead),
       y: between(70, y - 82, ahead),
       turn: ahead * Math.sin((t - times.run) * 7) * 12,
     };

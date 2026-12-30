@@ -22,8 +22,9 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "assets/brand/opening"
 COLUMNS = 6
 STAR = 1.25
-# The star's middle above the kid's, as in story.ts, and how far apart the two are.
-ABOVE, APART = 0.24, 2.56
+# The kid is this much smaller than in figures.py. Hand in hand, the star's point and the kid's hand
+# are in the middle, and the star's own middle is this high.
+SMALL, STAR_HIGH = 0.76, 2.54
 
 mix = lambda a, b, s: a + (b - a) * s
 ease = lambda s: s * s * (3 - 2 * s)
@@ -114,8 +115,8 @@ def launching(part):
 
 
 def arriving(part):
-    """Turns on around to face us, and takes the star's hand."""
-    return blend(FLYING, {**TOGETHER, "yaw": 360}, ease(part))
+    """Turns to face us, the way the two are about to spin, and takes the star's hand without slowing down."""
+    return blend(FLYING, TOGETHER, part**1.3)
 
 
 def spread(count, clip, last=True):
@@ -134,9 +135,9 @@ KID = {
 }
 
 
-# How far the two have swung around each other, in degrees, at a time in seconds: a little back first,
-# then five times around, a bit too far, and back to where they stop.
-TWIRL = ((0, 0), (0.24, 22), (0.42, 0), (0.62, -120), (0.82, -330), (1.0, -540), (1.6, -1280), (1.8, -1510), (2.0, -1690), (2.2, -1800), (2.38, -1818), (2.55, -1796), (2.7, -1800))  # fmt: skip
+# How far the two have swung around each other, in degrees, at a time in seconds: off at
+# once, five times around, a bit too far, and back to where they stop.
+TWIRL = ((0, 0), (0.1, -60), (0.25, -210), (0.45, -450), (1.1, -1250), (1.3, -1490), (1.5, -1680), (1.7, -1796), (1.88, -1818), (2.05, -1796), (2.2, -1800))  # fmt: skip
 FULL = 1230  # Degrees a second at its fastest.
 
 
@@ -165,7 +166,7 @@ def twirling(count):
 
     def at(t):
         o, g, b, h = out(t), legs(t), trail(t), head(t)
-        gone = min(1, t / 0.25) * min(1, (end - t) / 0.4)
+        gone = min(1, t / 0.15) * min(1, (end - t) / 0.4)
         kick = 7 * math.sin(t * 7.5) * gone
         feet, toes = [], []
         for side, wide in ((-1, 30), (1, 50)):
@@ -199,13 +200,13 @@ def waving(part, raised=1.0):
 
 
 PAIR = {
-    "twirl": twirling(72),
+    "twirl": twirling(60),
     "raise": [waving(0, s) for s in (0.3, 0.75)],
     "wave": spread(10, waving, last=False),
 }
 SPIN = 24
 # The box around the two, in the units of figures.py. It stands on the ground.
-WIDE, HIGH = 7, 5
+WIDE, HIGH = 6.5, 4.6
 
 
 # --- Rendering, in several Blenders at once ----------------------------------------------------
@@ -227,11 +228,12 @@ def render(folder, samples, worker, workers, only):
     import figures
     from mathutils import Matrix  # Blender brings it, so it comes after.
 
-    figures.studio(samples)
+    scene = figures.studio(samples)
     for n, (kind, moment) in enumerate(shots()):
         if n % workers != worker or (only and n not in only):
             continue
         figures.clear()
+        scene.cycles.samples = samples
         if kind == "kid":
             figures.kid(**moment)
             figures.shoot(folder / f"{n}.png", pixels=320)
@@ -240,6 +242,8 @@ def render(folder, samples, worker, workers, only):
             figures.star(yaw=moment, size=STAR)
             figures.shoot(folder / f"{n}.png", middle=(0, 0), size=(3.67, 3.67), pixels=320)
         else:
+            # The poses of a blur are laid over each other, so each needs less care.
+            scene.cycles.samples = max(8, samples // len(moment))
             middle = Matrix.Translation((0, 0, 2.4))
             for k, one in enumerate(moment):
                 figures.clear()
@@ -249,11 +253,12 @@ def render(folder, samples, worker, workers, only):
                     @ Matrix.Rotation(math.radians(one.get("turn", 0)), 4, "Z")
                     @ middle.inverted()
                 )
-                half = (APART + one.get("apart", 0)) / 2
+                out = one.get("apart", 0) / 2
                 view = dict(middle=(0, HIGH / 2), size=(WIDE, HIGH), pixels=512)
-                figures.move(figures.star(at=(-half, 0, 2.3 + ABOVE), size=STAR, **one["star"]), around)
+                figures.move(figures.star(at=(-1.28 - out, 0, STAR_HIGH), size=STAR, **one["star"]), around)
                 figures.shoot(folder / f"{n}.{k}-star.png", **view)
-                figures.move(figures.kid(at=(half, 0, 0), **one["kid"]), around)
+                held = Matrix.Translation((-0.02 + 1.30 * SMALL + out, 0, 2.62 * (1 - SMALL))) @ Matrix.Scale(SMALL, 4)
+                figures.move(figures.kid(**one["kid"]), around @ held)
                 figures.shoot(folder / f"{n}.{k}.png", **view)
                 figures.trace(folder / f"{n}.{k}-parts.png")
         print(n, flush=True)
@@ -263,7 +268,7 @@ def render(folder, samples, worker, workers, only):
 
 
 # The line around the kid is a little stronger than the ones inside.
-INK, OUTER, INNER = (84, 64, 148), 1.9, 1.25
+INK, OUTER, INNER = (84, 64, 148), 2.1, 1.4
 
 
 def lit(picture, light, far, strength, tint):
@@ -280,7 +285,7 @@ def warm(picture, star, scale):
     return lit(picture, np.asarray(star, float)[..., 3] / 255, 20 * scale, 1.45, (255, 158, 48))
 
 
-def outlined(picture, parts):
+def outlined(picture, parts, thin=1.0):
     """Inks a line wherever two parts of the kid meet, and around the kid, with a thin pale glow."""
     codes = np.asarray(parts.convert("RGBA"), int)
     star = (codes[..., :3] > 250).all(axis=-1) & (codes[..., 3] > 128)
@@ -295,7 +300,7 @@ def outlined(picture, parts):
         edge[1:] |= areas[1:] != areas[:-1]
         return np.clip(thick * finer + 0.5 - ndimage.distance_transform_edt(~edge), 0, 1)
 
-    line = np.maximum(around(codes, INNER), around(kid, OUTER))
+    line = np.maximum(around(codes, INNER * thin), around(kid, OUTER * thin))
 
     def small(mask):
         return np.asarray(Image.fromarray((mask * 255).astype("uint8")).resize(picture.size, Image.BOX), float) / 255
@@ -332,7 +337,7 @@ def whirl(size, turn, air, front):
     paint_ = np.zeros((high, wide))
     rows, columns = np.mgrid[0:high, 0:wide]
     for reach, height, at, long, thick in STREAKS:
-        reach *= 0.80 + 0.20 * air
+        reach *= 0.76 + 0.17 * air
         for part in np.linspace(0, 1, round(long * 1.6)):
             a = math.radians(turn * 0.72 + at + part * long)  # The tail is behind: it turns to the left.
             if (math.sin(a) < 0) != front:
@@ -356,7 +361,7 @@ def drawing(folder, n, kind, moment):
         return outlined(Image.open(folder / f"{n}.png").convert("RGBA"), Image.open(folder / f"{n}-parts.png"))
 
     def both(k):
-        picture = outlined(Image.open(folder / f"{n}.{k}.png").convert("RGBA"), Image.open(folder / f"{n}.{k}-parts.png"))
+        picture = outlined(Image.open(folder / f"{n}.{k}.png").convert("RGBA"), Image.open(folder / f"{n}.{k}-parts.png"), 0.66)
         return warm(picture, Image.open(folder / f"{n}.{k}-star.png").convert("RGBA"), 0.85)
 
     picture = average([both(k) for k in range(len(moment))])

@@ -15,7 +15,7 @@ export const kidClips = {
 } as const;
 
 /** The same for the kid and the star together, in pair-moves.webp. */
-export const pairClips = { twirl: [0, 72], raise: [72, 2], wave: [74, 10] } as const;
+export const pairClips = { twirl: [0, 60], raise: [60, 2], wave: [62, 10] } as const;
 
 /** How many moments star-moves.webp has of the star turning around once. */
 export const starTurns = 24;

@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stage: { width: '98%', maxWidth: 1240, aspectRatio: word.width / word.height },
+  stage: { width: '98%', maxWidth: 620, aspectRatio: word.width / word.height },
   asking: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   bank: { position: 'absolute', left: 0, right: 0, bottom: -10, height: '30%' },
   hidden: { opacity: 0, width: '100%', height: '100%' },
