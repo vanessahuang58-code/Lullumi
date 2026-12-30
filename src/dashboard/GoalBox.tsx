@@ -11,6 +11,7 @@ import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
 import { getGoals, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
 import { brand, playful, reward } from '@/theme/palette';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { Image } from '@/ui/Image';
 import { Livens } from '@/ui/Livens';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
@@ -106,7 +107,13 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
           <SparkButton soft onPress={() => setAll(true)}>
             All my goals
           </SparkButton>
-          <Button tone="accent" variant="solid" size="lg" onPress={onClose}>
+          <Button
+            tone="accent"
+            variant="solid"
+            size="lg"
+            style={buttonGlow.bright}
+            onPress={onClose}
+          >
             Back to my planet
           </Button>
         </View>

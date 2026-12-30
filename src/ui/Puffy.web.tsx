@@ -112,7 +112,9 @@ function* wordsIn(box: HTMLElement) {
       const range = document.createRange();
       range.setStart(node, index);
       range.setEnd(node, index + text.length);
-      yield { text, style, rect: range.getBoundingClientRect() };
+      // Safari starts a word after a line break with an empty box on the line before, so the last box counts.
+      const rect = [...range.getClientRects()].at(-1);
+      if (rect) yield { text, style, rect };
     }
   }
 }
