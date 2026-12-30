@@ -514,6 +514,7 @@ export const accessories = [
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
   { name: 'Blue scarf', place: 'neck', sheet: 'worn', frame: 'scarfBlue', under: true },
+  { name: 'Tie-dye scarf', place: 'neck', sheet: 'worn', frame: 'scarfTieDye', under: true },
   {
     name: 'Lavender scarf',
     place: 'neck',
@@ -527,6 +528,13 @@ export const accessories = [
     sheet: 'piece',
     frame: 'knitPink',
     back: 'knitPinkBehind',
+  },
+  {
+    name: 'Galaxy scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitGalaxy',
+    back: 'knitGalaxyBehind',
   },
   { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag', low: true },
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse', low: true },
