@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import {
@@ -210,11 +210,14 @@ export type Parts = 'all' | 'head' | 'clothes';
 export function Hero({
   look,
   still,
+  sways = true,
   parts = 'all',
   pose,
 }: {
   readonly look: LookValues;
   readonly still: boolean;
+  /** False when what is around it sways already. */
+  readonly sways?: boolean;
   readonly parts?: Parts;
   readonly pose?: PoseName;
 }) {
@@ -251,18 +254,7 @@ export function Hero({
 
   return (
     <View style={{ width: w, height: h }}>
-      <Animated.View
-        style={[
-          { position: 'absolute', left: 0, top: 0, width: w, height: h },
-          { transformOrigin: '50% 100%' },
-          !still && {
-            animationName: idle,
-            animationDuration: '4.8s',
-            animationIterationCount: 'infinite',
-            animationTimingFunction: 'ease-in-out',
-          },
-        ]}
-      >
+      <Sway still={still || !sways}>
         <OnHead by={up} pose={posed}>
           {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
@@ -348,8 +340,34 @@ export function Hero({
         {thing && !raised ? (
           <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
         ) : null}
-      </Animated.View>
+      </Sway>
     </View>
+  );
+}
+
+/** Sways the kid gently from the feet, unless `still`. */
+export function Sway({
+  still,
+  children,
+}: {
+  readonly still: boolean;
+  readonly children: ReactNode;
+}) {
+  return (
+    <Animated.View
+      style={[
+        StyleSheet.absoluteFill,
+        { transformOrigin: '50% 100%' },
+        !still && {
+          animationName: idle,
+          animationDuration: '4.8s',
+          animationIterationCount: 'infinite',
+          animationTimingFunction: 'ease-in-out',
+        },
+      ]}
+    >
+      {children}
+    </Animated.View>
   );
 }
 

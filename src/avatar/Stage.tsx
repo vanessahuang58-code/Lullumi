@@ -8,7 +8,6 @@ import { glow, pedestal, pedestalPlace } from './art';
 import { camera, partsInRoom, standing, type Focus, type KidPart } from './camera';
 import { Companion, type Trick } from './Companion';
 import { Frame, frameFor } from './Frame';
-import { Hero } from './Hero';
 import type { LookValues } from './look';
 import type { PoseName } from './poses';
 import {
@@ -22,6 +21,7 @@ import {
 } from './options';
 import { pieceFor } from './pieces';
 import { Sparkles } from './Sparkles';
+import { WholeHero } from './WholeHero';
 import { Zoom } from './zoom';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
@@ -275,7 +275,7 @@ export function Stage({
                     style={[{ transformOrigin: '50% 100%' }, cheering && !still && rejoicing]}
                   >
                     <Zoom value={view.scale * place.scale}>
-                      <Hero look={look} still={still} pose={pose} />
+                      <WholeHero look={look} still={still} {...(pose && { pose })} />
                     </Zoom>
                   </Animated.View>
                 </Animated.View>
