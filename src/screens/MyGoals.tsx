@@ -84,8 +84,8 @@ function GoalsPage() {
               <StarJar />
             </View>
             <LumiHello hello={tab.hello} line={tab.line} />
-            {/* Bedtime stays calm: presents wait for the day. */}
-            {mode === 'night' ? (
+            {/* Bedtime stays calm: presents wait for the day, all but the very first. */}
+            {mode === 'night' && prizes.won.length > 0 ? (
               prizes.waiting.length > 0 ? (
                 <Text style={[goalPaper, styles.present, styles.waits]}>
                   🎁 Your present is waiting. You can open it in the morning!
