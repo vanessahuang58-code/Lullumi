@@ -343,12 +343,12 @@ def on_face(at):
     def put(x, z, more=0.0):
         return at(x, z) + V((0, -more, 0))
 
-    def fill(edge, material):
+    def fill(edge, material, more=0.004):
         heart = (sum(x for x, _ in edge) / len(edge), sum(z for _, z in edge) / len(edge))
         count, rings = len(edge), 8
-        points = [put(*heart, 0.004)]
+        points = [put(*heart, more)]
         for k in range(1, rings + 1):
-            points += [put(heart[0] + (x - heart[0]) * k / rings, heart[1] + (z - heart[1]) * k / rings, 0.004) for x, z in edge]
+            points += [put(heart[0] + (x - heart[0]) * k / rings, heart[1] + (z - heart[1]) * k / rings, more) for x, z in edge]
         faces = [(0, 1 + i, 1 + (i + 1) % count) for i in range(count)]
         faces += [
             (1 + (k - 1) * count + i, 1 + k * count + i, 1 + k * count + (i + 1) % count, 1 + (k - 1) * count + (i + 1) % count)
@@ -358,7 +358,7 @@ def on_face(at):
         mesh(points, faces, material)
 
     def draw(line, width, material):
-        tube([put(x, z, 0.004) for x, z in line], width, material, count=max(24, len(line) * 2), flat=0.8)
+        tube([put(x, z, 0.004) for x, z in line], width, material, count=max(24, len(line) * 2), flat=0.3)
 
     return put, fill, draw
 
@@ -554,9 +554,9 @@ def star(yaw=0.0, tilt=8.0, nod=0.0, laugh=1.0, blink=0.0, at=(0, 0, 0), size=1.
             if blink > 0.5:
                 draw(arch(side * 0.25, 0.05, 0.10, 0.08), 0.026, dark)
             else:
-                ball(put(side * 0.25, 0.08, -0.02), (0.095, 0.07, 0.135), dark)
-                ball(put(side * 0.25 - 0.03, 0.13, 0.11), 0.03, white)
-            ball(put(side * 0.44, -0.12, -0.03), (0.11, 0.05, 0.07), rosy)
+                fill(oval(side * 0.25, 0.08, 0.095, 0.135), dark)
+                fill(oval(side * 0.25 - 0.03, 0.13, 0.03, 0.03), white, 0.012)
+            fill(oval(side * 0.44, -0.12, 0.11, 0.07), rosy)
         lips = grin(0.13, 0.05 + 0.11 * laugh, -0.07)
         fill(lips, red)
         draw(lips + lips[:2], 0.017, dark)

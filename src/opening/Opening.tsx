@@ -34,6 +34,7 @@ import {
   percent,
   pieceAt,
   starMoves,
+  unseen,
   type movesOf,
 } from './moves';
 import { kidSize, landings, pairSize, starSize, times, word } from './story';
@@ -223,7 +224,7 @@ function Scene({
       </Animated.View>
       {later && (
         <Animated.View
-          style={[StyleSheet.absoluteFill, !going && styles.hidden, when(moves.handInHand)]}
+          style={[StyleSheet.absoluteFill, !going && styles.barely, when(moves.handInHand)]}
         >
           <Actor moves={pairMoves} going={going} size={[pairSize.width, pairSize.height]}>
             <Film film={films.pair} source={pairFilm} going={going} onLoad={onLoad} />
@@ -282,7 +283,7 @@ function Figure({
   );
 }
 
-/** Plays a sheet of moments, one after the other. It loads out of sight before the start. */
+/** Plays a sheet of moments, one after the other. It loads and is unpacked before the start. */
 function Film({
   film: { rows, start, plays },
   source,
@@ -296,9 +297,9 @@ function Film({
 }) {
   const size = { width: percent(columns), height: percent(rows) };
   return (
-    <View style={[StyleSheet.absoluteFill, styles.window, !going && styles.hidden]}>
+    <View style={[StyleSheet.absoluteFill, styles.window, !going && styles.barely]}>
       <Animated.View style={[size, start, going && plays]}>
-        <Picture source={source} onLoad={onLoad} />
+        <FirstPicture source={source} onLoad={onLoad} />
       </Animated.View>
     </View>
   );
@@ -396,6 +397,8 @@ const styles = StyleSheet.create({
   asking: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   bank: { position: 'absolute', left: 0, right: 0, bottom: -10, height: '30%' },
   hidden: { opacity: 0, width: '100%', height: '100%' },
+  // Too faint to see, yet painted, so a browser has the picture ready.
+  barely: { opacity: unseen },
   window: { overflow: 'hidden' },
   trail: { position: 'absolute', left: '15%', width: '70%', top: '62%', height: '260%' },
   skip: {

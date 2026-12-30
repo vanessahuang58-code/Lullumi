@@ -21,6 +21,8 @@ export default function RootLayout() {
     <DataProvider>
       <GestureHandlerRootView style={styles.root}>
         <ModeRoot>
+          {/* It lies over everything, and comes first so a slow page can't show before it. */}
+          <Opening />
           <TabTitle />
           <CountVisits />
           <Sky />
@@ -28,7 +30,6 @@ export default function RootLayout() {
             {/* A slide would show both see-through screens side by side. */}
             <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
           </ThemeProvider>
-          <Opening />
           <ClickStars />
         </ModeRoot>
       </GestureHandlerRootView>

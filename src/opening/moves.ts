@@ -41,9 +41,12 @@ function throughout(look: (t: number) => Look, aSecond = 30) {
   } as const;
 }
 
+/** Too faint to see. A browser skips the painting, and the unpacking, of what isn't there at all. */
+export const unseen = 0.004;
+
 /** Shows at once, or not at all, as `shows` says. */
-function onlyWhile(shows: (t: number) => boolean) {
-  return throughout((t) => ({ opacity: shows(t) ? 1 : 0 }), 60);
+function onlyWhile(shows: (t: number) => boolean, otherwise = 0) {
+  return throughout((t) => ({ opacity: shows(t) ? 1 : otherwise }), 60);
 }
 
 export function movesOf(who: (t: number) => Place) {
@@ -162,7 +165,7 @@ export const moves = {
     times.waves,
   ),
   alone: onlyWhile((t) => t < times.together),
-  handInHand: onlyWhile((t) => t >= times.together),
+  handInHand: onlyWhile((t) => t >= times.together, unseen),
   tail: throughout((t) => ({
     opacity: t > times.starReturns && t < times.written + 0.25 ? 0.9 : 0,
   })),

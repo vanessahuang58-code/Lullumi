@@ -58,8 +58,9 @@ def running(phase):
     for n, side in enumerate((-1, 1)):
         a = (phase + n / 2) * math.tau
         ahead, up = math.cos(a), max(0, -math.sin(a))
-        feet.append((side * 0.33, -0.52 * ahead - 0.05, 0.90 + 0.36 * up + 0.10 * max(0, -ahead)))
-        toes.append((0, 18 * ahead - 30 * up - 24 * max(0, -ahead)))
+        feet.append((side * 0.33, -0.52 * ahead - 0.05, 0.90 + 0.30 * up + 0.24 * max(0, -ahead)))
+        # The toes point down as a foot pushes off behind, and come up again for the landing.
+        toes.append((0, -6 * max(0, ahead) + 40 * max(0, -ahead) + 22 * up))
         # Each arm swings with the other side's leg.
         hands.append((side * 0.92, 0.62 * ahead - 0.18, 2.02 + 0.30 * abs(ahead) + 0.12 * max(0, -ahead)))
     return pose(
@@ -188,7 +189,7 @@ def twirling(count):
     for n in range(count):
         # The last moment is the first one of what follows.
         t = n / count * end
-        poses = min(5, max(1, math.ceil(abs(fast(t)) * 5)))
+        poses = min(9, max(1, math.ceil(abs(fast(t)) * 9)))
         moments.append([at(min(end, t + k / poses * 0.4 * end / count)) for k in range(poses)])
     return moments
 
@@ -291,6 +292,8 @@ def outlined(picture, parts, thin=1.0):
     star = (codes[..., :3] > 250).all(axis=-1) & (codes[..., 3] > 128)
     codes = np.where(codes[..., 3] > 128, codes[..., 0] * 65536 + codes[..., 1] * 256 + codes[..., 2], 0)
     kid = (codes > 0) & ~star
+    if star.any():  # No ink on a sliver of the kid that peeps out from behind the star.
+        kid &= ndimage.binary_opening(kid, iterations=5)
     codes = np.where(kid, codes, 0)
     finer = codes.shape[1] / picture.width
 
@@ -317,7 +320,7 @@ def outlined(picture, parts, thin=1.0):
 def average(pictures):
     """Several pictures as one: a blur, smeared sideways so the copies melt together."""
     pixels = np.mean([np.asarray(p.convert("RGBa"), float) for p in pictures], axis=0)
-    pixels = ndimage.gaussian_filter1d(pixels, 0.62 * (len(pictures) - 1) + 1e-6, axis=1)
+    pixels = ndimage.gaussian_filter1d(pixels, 0.31 * (len(pictures) - 1) + 1e-6, axis=1)
     return Image.fromarray(pixels.round().astype("uint8"), "RGBa").convert("RGBA")
 
 
@@ -338,7 +341,7 @@ def whirl(size, turn, air, front):
     rows, columns = np.mgrid[0:high, 0:wide]
     for reach, height, at, long, thick in STREAKS:
         reach *= 0.76 + 0.17 * air
-        for part in np.linspace(0, 1, round(long * 1.6)):
+        for part in np.linspace(0, 1, round(long * 5)):
             a = math.radians(turn * 0.72 + at + part * long)  # The tail is behind: it turns to the left.
             if (math.sin(a) < 0) != front:
                 continue
