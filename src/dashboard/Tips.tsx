@@ -56,9 +56,10 @@ export function Tips({
           pointerEvents="none"
           style={[
             styles.light,
-            // Its shadow is what dims the rest: as wide as the screen is long, to reach every corner.
+            // Its shadow is what dims the rest. Its corners are round, so it takes more than the
+            // longer side to reach the far corner of the screen.
             {
-              boxShadow: `${glow}, 0 0 0 ${Math.max(screen.width, screen.height)}px ${reward.tipDim}`,
+              boxShadow: `${glow}, 0 0 0 ${screen.width + screen.height}px ${reward.tipDim}`,
             },
             { left: box.x, top: box.y, width: box.width, height: box.height },
             { borderRadius: Math.min(box.width, box.height) * 0.42 },

@@ -66,7 +66,7 @@ export function layTip(box: Box, screen: { readonly width: number; readonly heig
   const width = Math.min(320, screen.width - 32);
   // Leaning towards the middle of the screen, so the arrow bends on its way there.
   const wanted = middle + (screen.width / 2 - middle) * 0.5 - width / 2;
-  // The arrow starts 40 to the side of `middle`: at least 32 in from their left, and 60 from
+  // The arrow's tail is 40 to the side of `middle`: at least 32 in from their left, and 60 from
   // their right, where the close button is.
   const near = Math.min(Math.max(wanted, middle + 20 - width), middle + 8);
   const left = Math.min(Math.max(near, 16), screen.width - 16 - width);

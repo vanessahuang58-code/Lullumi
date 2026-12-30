@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { storageKey } from '../src/storage/key';
 import { supabaseUrl } from '../src/account/config';
 import { accountsReady } from '../src/account/session';
+import { tipsSeen } from '../src/dashboard/tipsSeen';
 import { promiseVersion } from '../src/family/promise';
 
 import { pages } from './pages';
@@ -96,7 +97,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** The dashboard's first-visit tips count as seen, so what they cover is checked. */
-const tipsKey = storageKey('dashboardTipsSeen');
+const tipsKey = storageKey(tipsSeen);
 
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
 const accountOnly = ['avatar', 'dashboard', 'stories'];
