@@ -77,6 +77,12 @@ test('by night a book opens from the calm spinner, without the game', async ({ p
   });
   await page.goto('./read?book=night-bakery', { waitUntil: 'commit' });
   await expect(page.getByTestId('waiting')).toBeVisible();
+  // Dark already, on a device with the light look.
+  await expect(page.locator('html')).toHaveClass(/opened-at-night/);
+  const [red] = await page
+    .getByTestId('waiting')
+    .evaluate((waiting) => getComputedStyle(waiting).backgroundColor.match(/\d+/g)!.map(Number));
+  expect(red).toBeLessThan(60);
   // Past the moment the game would come in by day.
   await page.waitForTimeout(2500);
   await expect(page.getByText('Catch all the stars!')).toBeHidden();
