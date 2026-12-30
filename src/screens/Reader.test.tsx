@@ -684,8 +684,8 @@ describe('Reader', () => {
     // The book counts as tonight's story, and the lights can come back on.
     fireEvent.click(screen.getByRole('button', { name: /Lights on/ }));
     expect(await screen.findByText('Goodnight, Arya.')).toBeTruthy();
-    // Nothing opens at bedtime: what was won waits for the day.
-    expect(screen.getByText(/in the morning/)).toBeTruthy();
+    // Only a prize opens at bedtime, as soon as it is won. Stickers wait for the day.
+    expect(await screen.findByText('Pick a box!')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /sticker page/ })).toBeNull();
   });
 
