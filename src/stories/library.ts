@@ -2196,6 +2196,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/twelve-princesses-and-the-thirteenth-swan'),
   },
   {
+    id: 'beauty-the-beast-and-the-borrowed-stars',
+    title: 'Beauty, the Beast and the Borrowed Stars',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every night, one more star is missing from the sky. Beauty and {name} follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
+    pages: 26,
+    load: () => import('./starter/beauty-the-beast-and-the-borrowed-stars'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

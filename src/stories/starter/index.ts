@@ -17,6 +17,7 @@ import beanInTheKingsCake from './bean-in-the-kings-cake';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import beautyAndTheMoonBeast from './beauty-and-the-moon-beast';
+import beautyTheBeastAndTheBorrowedStars from './beauty-the-beast-and-the-borrowed-stars';
 import bestByFriday from './best-by-friday';
 import bestFriendWhoMovedToTheMoon from './best-friend-who-moved-to-the-moon';
 import bigRobotRace from './big-robot-race';
@@ -773,6 +774,7 @@ export const starterStories: readonly StarterStory[] = [
   girlWhoCameInWithTheTide,
   tinSoldierAndThePaperDancer,
   twelvePrincessesAndTheThirteenthSwan,
+  beautyTheBeastAndTheBorrowedStars,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,
