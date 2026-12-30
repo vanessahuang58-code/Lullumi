@@ -90,7 +90,6 @@ function Sections() {
           Parent controls
         </Text>
         <Text style={styles.lead}>Everything is already set for {child}.</Text>
-        <PromiseUpdate />
         <View style={wide ? styles.doors : styles.stacked}>
           {sections.map((each) => (
             <Pressable
@@ -107,6 +106,7 @@ function Sections() {
             </Pressable>
           ))}
         </View>
+        <PromiseUpdate />
       </View>
     );
   }
