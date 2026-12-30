@@ -64,7 +64,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, alignSelf: 'stretch' },
   friend: { width: 88, height: 104 },
   picture: { width: '100%', height: '100%' },
-  words: { flex: 1, flexShrink: 1, gap: 2 },
+  // Room for whole words, or the button goes under them, on the smallest phones.
+  words: { flexGrow: 1, flexShrink: 1, flexBasis: 130, gap: 2 },
   bubble: {
     flex: 1,
     flexShrink: 1,
@@ -75,6 +76,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginBottom: 18,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 12,
     boxShadow: '0 0 10px 1px rgba(255, 255, 255, 0.5)',
