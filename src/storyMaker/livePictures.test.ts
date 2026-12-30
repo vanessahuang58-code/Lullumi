@@ -71,6 +71,13 @@ it('says who "the friends" are, counting only the ones met so far', () => {
   expect(paint('{name} slept.', pages)).toBe(`The child slept. ${theChild}`);
 });
 
+it('never sends a name the family typed, even one of our mascots’', () => {
+  const friends = [{ name: 'Luna', kind: 'wolf', look: 'a wolf' }];
+  expect(
+    sceneForPainter('Everyone waved.', { ...painting, friends }, ['{name} met a wolf named Luna.']),
+  ).toBe(`Everyone waved. ${theChild} With the child is the wolf.`);
+});
+
 it('keeps a long page short enough for the painter, with the looks whole', () => {
   const scene = sceneForPainter('{name} jumped over the big moon. '.repeat(40).trim(), painting);
   expect(scene.length).toBeLessThanOrEqual(700);
