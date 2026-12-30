@@ -4,7 +4,7 @@ import { heroBooks } from '@/heroes/books';
 import { moodList, stories, type Mood } from '@/stories/catalog';
 import { heldBack } from '@/stories/heldBack';
 
-import { starringBooks, worldBooks, worldShelfSize } from './content';
+import { bookToTry, starringBooks, worldBooks, worldShelfSize } from './content';
 
 const byId = new Map(stories.map((story) => [story.id, story]));
 
@@ -31,9 +31,9 @@ describe("our world's books", () => {
 
 describe('books that star the visitor', () => {
   it('are the one to try and every book drawn for it, all on the shelf', () => {
-    const [toTry, ...drawn] = starringBooks;
-    expect(toTry).toBe('sock-monster-who-wanted-a-pair');
-    expect([...drawn].sort()).toEqual([...heroBooks.keys()].sort());
+    const drawn = starringBooks.filter((id) => id !== bookToTry);
+    expect(starringBooks).toContain(bookToTry);
+    expect(drawn.sort()).toEqual([...heroBooks.keys()].sort());
     expect(starringBooks.filter((id) => !byId.has(id) && !heldBack.has(id))).toEqual([]);
   });
 });

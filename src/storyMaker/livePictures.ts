@@ -69,6 +69,12 @@ function sentencesWithin(text: string, room: number): string {
   return text.slice(0, ends.filter((end) => end <= room).at(-1) ?? room);
 }
 
+/** Words for the whole group, which don't tell the painter who is in it. */
+const wholeGroup = /\b(?:the friends|the others|everyone|(?:they|them) all|all of them)\b/i;
+
+const mentions = (text: string, name: string) =>
+  (text.match(capitalised) as readonly string[] | null)?.includes(name) ?? false;
+
 /** What the painter needs to know about a story to paint any page of it. */
 export interface Painting {
   /** Who plays the child: see `paintedChild`. */
@@ -81,9 +87,15 @@ export interface Painting {
 /**
  * A page's scene for the painter, who sees one page at a time: it says how the story's child and
  * friends look, the same way on every page. No name goes along: the child is "the child", a friend
- * is what they are ("the bear"), and any other name the family typed is "their friend".
+ * is what they are ("the bear"), and any other name the family typed is "their friend". A page
+ * that says "the friends" or "everyone" also says who else that is: the ones met on the pages
+ * `before` it.
  */
-export function sceneForPainter(scene: string, { child, friends, names }: Painting): string {
+export function sceneForPainter(
+  scene: string,
+  { child, friends, names }: Painting,
+  before: readonly string[] = [],
+): string {
   const roles = new Map([
     ...[...names].map((name) => [name, 'their friend'] as const),
     ...friends.map(({ name, kind }) => [name.toLowerCase(), `the ${kind}`] as const),
@@ -98,14 +110,31 @@ export function sceneForPainter(scene: string, { child, friends, names }: Painti
       const role = roles.get(word.toLowerCase());
       return role ? said(role, at, text) : word;
     });
+  // A friend the family called Luna is that friend, not our Luna.
+  const mascots = Object.entries(mascotLooks).filter(
+    ([mascot]) => !roles.has(mascot.toLowerCase()),
+  );
+  const met = before.join(' ');
+  const unnamed = (name: string) => mentions(met, name) && !mentions(scene, name);
+  const group = wholeGroup.test(scene)
+    ? [
+        ...friends.filter(({ name }) => unnamed(name)).map(({ kind }) => `the ${kind}`),
+        ...mascots.map(([mascot]) => mascot).filter(unnamed),
+      ]
+    : [];
+  const company = group.length
+    ? [`With the child ${group.length > 1 ? 'are' : 'is'} ${group.join(' and ')}.`]
+    : [];
+  const shown = [named, ...company].join(' ');
   const looks = [
     `The only child in the picture is ${child}.`,
+    ...company,
     // "The dragon is a blue dragon", on every page; "The snail is a snail" says nothing.
     ...friends
-      .filter(({ kind, look }) => named.includes(kind) && look !== withArticle(kind))
+      .filter(({ kind, look }) => shown.includes(kind) && look !== withArticle(kind))
       .map(({ kind, look }) => `The ${kind} is ${look}.`),
-    ...Object.entries(mascotLooks)
-      .filter(([mascot]) => new RegExp(`\\b${mascot}\\b`).test(named))
+    ...mascots
+      .filter(([mascot]) => mentions(shown, mascot))
       .map(([mascot, look]) => `${mascot} is ${look}.`),
   ].join(' ');
   return `${sentencesWithin(named, longestScene - looks.length - 1)} ${looks}`;
@@ -160,18 +189,21 @@ function styleOf({ story, pictureStyle }: Pick<MadeStory, 'story' | 'pictureStyl
 
 /**
  * The child on every page of a story: the family's own character, for a family that agrees to
- * that, or one we made up. Once a page is painted it stays that child, whatever changes later.
+ * that, or one we made up. Once a page is painted it stays that child, whatever changes later,
+ * unless the family took back its OK.
  */
 export async function starOf(
   { id, story }: Pick<MadeStory, 'id' | 'story'>,
   look: AvatarLook,
 ): Promise<string> {
+  const madeUp = paintedChild({ id, mood: story.mood });
+  const agrees = (await familyOk()) === 'today';
+  if (!agrees) return madeUp;
   const before = loadSaved<string>(starName(id));
   if (typeof before === 'string') return before;
   // A book painted before we kept the child's description shows a made-up one.
   const begun = loadSaved(picturesName(id)) !== undefined;
-  const own = !begun && look.made && (await familyOk()) === 'today';
-  return paintedChild({ id, mood: story.mood }, own ? look : undefined);
+  return !begun && look.made ? paintedChild({ id, mood: story.mood }, look) : madeUp;
 }
 
 /**
@@ -214,7 +246,11 @@ export function useLivePictures(
       };
       for (let page = 0; page < pages && !stopped; page++) {
         if (found[page]) continue;
-        const scene = sceneForPainter(made.story.scenes[page]!, painting);
+        const scene = sceneForPainter(
+          made.story.scenes[page]!,
+          painting,
+          made.story.scenes.slice(0, page),
+        );
         const answer = await paintPage(address, scene, styleOf(made));
         if (stopped) return;
         if ('url' in answer) {

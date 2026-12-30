@@ -624,14 +624,6 @@ const freeAccessories = [
   { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
-  { name: 'Blue scarf', place: 'neck', sheet: 'worn', frame: 'scarfBlue', under: true },
-  {
-    name: 'Lavender scarf',
-    place: 'neck',
-    sheet: 'piece',
-    frame: 'knitScarf',
-    back: 'knitScarfBehind',
-  },
   {
     name: 'Pink knit scarf',
     place: 'neck',
@@ -855,15 +847,15 @@ export const petEyeColors: readonly Named[] = [
  * wears one painted outfit at a time, kept in `petHead`.
  */
 export const petOutfits: Readonly<Partial<Record<CutPet, readonly string[]>>> = {
-  lumi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
-  luna: ['Cozy beanie', 'Moon cape', 'Flower crown'],
-  lulu: ['Cozy beanie', 'Flower crown', 'Acorn explorer'],
-  dream: ['Cozy beanie', 'Little princess', 'Flower crown'],
-  nova: ['Cozy beanie', 'Little wizard', 'Flower crown'],
-  barnaby: ['Sleepy nightcap', 'Little king', 'Flower crown'],
-  cheddar: ['Cozy beanie', 'Little king', 'Flower crown'],
-  mochi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
-  bramble: ['Cozy beanie', 'Little crown', 'Flower crown'],
+  lumi: ['Cozy beanie', 'Little wizard', 'Flower crown', 'Space explorer'],
+  luna: ['Cozy beanie', 'Moon cape', 'Flower crown', 'Space explorer'],
+  lulu: ['Cozy beanie', 'Flower crown', 'Acorn explorer', 'Space explorer'],
+  dream: ['Cozy beanie', 'Little princess', 'Flower crown', 'Space explorer'],
+  nova: ['Cozy beanie', 'Little wizard', 'Flower crown', 'Space explorer'],
+  barnaby: ['Sleepy nightcap', 'Little king', 'Flower crown', 'Space explorer'],
+  cheddar: ['Cozy beanie', 'Little king', 'Flower crown', 'Space explorer'],
+  mochi: ['Cozy beanie', 'Little wizard', 'Flower crown', 'Space explorer'],
+  bramble: ['Cozy beanie', 'Little crown', 'Flower crown', 'Space explorer'],
 };
 
 /** The painted friend a companion is, if any. */

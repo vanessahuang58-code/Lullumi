@@ -152,7 +152,8 @@
       "Golden ball gown": [84, 106, 244, 396],
       "Starry ball gown": [78, 106, 258, 406],
       "Ocean gown": [56, 106, 272, 400],
-      "Moon hero": [68, 158, 254, 404]
+      "Moon hero": [68, 158, 254, 404],
+      "Space hoodie": [92, 112, 208, 250]
     },
     "boy": {
       "Zip hoodie": [-16, 164, 302, 286],
@@ -179,7 +180,8 @@
       "Orange tracksuit": [-14, 178, 320, 482],
       "Basketball set": [-16, 164, 330, 322],
       "Star hero": [-14, 174, 362, 548],
-      "Wizard student": [-14, 214, 362, 508]
+      "Wizard student": [-14, 214, 362, 508],
+      "Space hoodie": [-16, 164, 302, 286]
     }
   }
 }

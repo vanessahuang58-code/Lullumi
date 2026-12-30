@@ -70,6 +70,7 @@ import { Zoom } from '@/avatar/zoom';
 import tada from '@/assets/sounds/tada.mp3';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
+import { dashboard } from '@/dashboard/places';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
 import { useTimeOfDay } from '@/modes/useMode';
 import { ownAccessories, ownHairColors, ownOutfits, ownShoes } from '@/prizes/prizes';
@@ -158,16 +159,7 @@ function Avatar() {
     void ctrl.fetch(saveAvatarLook, lookOf(picked));
   };
   if (!kid) {
-    return (
-      <>
-        {canClose ? (
-          <View style={styles.whoClose}>
-            <CloseButton />
-          </View>
-        ) : null}
-        <GirlOrBoy lookOf={lookOf} onPick={pick} />
-      </>
-    );
+    return <GirlOrBoy lookOf={lookOf} onPick={pick} canClose={canClose} />;
   }
   return (
     <Builder
@@ -186,8 +178,10 @@ function Avatar() {
 function GirlOrBoy({
   lookOf,
   onPick,
+  canClose,
 }: {
   readonly lookOf: (kid: Kid) => LookValues;
+  readonly canClose: boolean;
   readonly onPick: (kid: Kid) => void;
 }) {
   const { width, height } = useWindowDimensions();
@@ -238,7 +232,7 @@ function GirlOrBoy({
           );
         })}
       </View>
-      <MusicCorner />
+      <MusicCorner>{canClose ? <CloseButton /> : null}</MusicCorner>
     </ScrollView>
   );
 }
@@ -256,8 +250,7 @@ function Builder({
 }) {
   const ctrl = useController();
   const router = useRouter();
-  const asked = useLocalSearchParams<{ first?: string; tada?: string }>();
-  const first = asked.first === '1';
+  const asked = useLocalSearchParams<{ tada?: string; friend?: string }>();
   /** The finished character is taking a bow. */
   const done = asked.tada === '1';
   const music = useTimeOfDay().settings?.music ?? true;
@@ -267,7 +260,7 @@ function Builder({
   const [cheer, setCheer] = useState<Cheer>();
   /** The last pick couldn't be saved. */
   const [unsaved, setUnsaved] = useState(false);
-  const [page, setPage] = useState<PageNumber>(0);
+  const [page, setPage] = useState<PageNumber>(asked.friend === '1' ? lastPage : 0);
   const [tab, setTab] = useState<KidTab>('Hair');
   /** A height is picked with a close-up tab open, but shows on the whole kid. */
   const [whole, setWhole] = useState(false);
@@ -314,7 +307,18 @@ function Builder({
   });
 
   const onFriend = page === lastPage;
-  const shortTitle = width < (canClose ? 420 : 360);
+  const shortTitle = width < (canClose ? 470 : 420);
+  // The X takes the title's room on a small phone.
+  const tightTitle = canClose && width < (onFriend ? 420 : 390);
+  const title = onFriend
+    ? tightTitle
+      ? 'Friend'
+      : 'Your Companion'
+    : tightTitle
+      ? 'Avatar'
+      : shortTitle
+        ? 'Your Avatar'
+        : 'Create Your Avatar';
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const top = () => scroller.current?.scrollTo({ y: 0, animated: false });
   const openTab = (next: KidTab) => {
@@ -356,8 +360,12 @@ function Builder({
         <View style={styles.back} />
       </RoundButton>
       <View style={styles.titles}>
-        <Text role="heading" style={styles.title} numberOfLines={1}>
-          {onFriend ? 'Your Companion' : shortTitle ? 'Your Avatar' : 'Create Your Avatar'}
+        <Text
+          role="heading"
+          style={[styles.title, tightTitle && styles.tightTitle]}
+          numberOfLines={1}
+        >
+          {title}
         </Text>
         <View
           style={styles.steps}
@@ -366,7 +374,10 @@ function Builder({
           accessibilityLabel={`Page ${page + 1} of ${lastPage + 1}`}
         >
           {Array.from({ length: lastPage + 1 }, (_, i) => (
-            <View key={i} style={[styles.step, i <= page && styles.stepOn]} />
+            <View
+              key={i}
+              style={[styles.step, tightTitle && styles.tightStep, i <= page && styles.stepOn]}
+            />
           ))}
         </View>
       </View>
@@ -477,8 +488,8 @@ function Builder({
         next={
           <MainButton
             label="Let’s Go!"
-            // On the first visit, the library tour comes next.
-            onPress={() => router.replace(first ? '/tour' : '/')}
+            // Straight to their own planet, to stand on it (Vanessa, 12-29).
+            onPress={() => router.replace(dashboard)}
           />
         }
       />
@@ -1090,7 +1101,7 @@ function CloseButton({ look }: { readonly look?: LookValues }) {
   const [close, closing, failed] = useSubmit(async () => {
     if (look) await ctrl.fetch(saveAvatarLook, look);
     if (router.canGoBack()) router.back();
-    else router.replace('/');
+    else router.replace(dashboard);
   });
   return (
     <View>
@@ -1164,8 +1175,10 @@ const styles = StyleSheet.create({
   },
   titles: { alignItems: 'center', gap: 4, flexShrink: 1 },
   title: { color: storybook.onGlass, fontSize: 21, lineHeight: 26, textAlign: 'center' },
+  tightTitle: { fontSize: 18 },
   steps: { flexDirection: 'row', gap: 6 },
   step: { width: 22, height: 4, borderRadius: 2, backgroundColor: storybook.glassEdge },
+  tightStep: { width: 14 },
   stepOn: { backgroundColor: storybook.gold },
   tools: { flexDirection: 'row', gap: 6 },
   tool: { color: storybook.onGlass, fontSize: 20, lineHeight: 26 },
@@ -1208,7 +1221,6 @@ const styles = StyleSheet.create({
     color: storybook.onGlass,
     backgroundColor: storybook.sky,
   },
-  whoClose: { position: 'absolute', top: 6, right: 12, zIndex: 1 },
   stage: { alignItems: 'center' },
   beside: { flex: 1, flexDirection: 'row', gap: 16, paddingHorizontal: 16 },
   glass: {

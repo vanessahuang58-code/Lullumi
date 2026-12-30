@@ -118,7 +118,12 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
           {mode === 'signup' ? 'Already have an account?' : 'New to Lullumi?'}
         </Text>
         <Link
-          href={{ pathname: other === 'signup' ? '/signup' : '/login', params: { next } }}
+          // A new family with nowhere to go back to gets the whole setup: their child, then a character.
+          href={
+            other === 'signup' && !params.next
+              ? '/welcome'
+              : { pathname: other === 'signup' ? '/signup' : '/login', params: { next } }
+          }
           replace
           asChild
         >

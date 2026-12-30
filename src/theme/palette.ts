@@ -50,6 +50,9 @@ export const brand = {
   dayVeil: 'rgba(251, 248, 255, 0.62)',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The dashboard's panes of dark glass, and the dark that lets its galaxy shine. */
+  nightGlass: 'linear-gradient(180deg, rgba(58, 44, 130, 0.92), rgba(30, 22, 84, 0.94))',
+  goldEdge: 'rgba(255, 214, 140, 0.75)',
   /** The music button's dark glass. */
   noteGlass: 'rgba(52, 42, 116, 0.86)',
   /** Behind the row that stays at the top of a page. */
@@ -151,6 +154,8 @@ export const modeColors = {
   moonGlow: 'rgba(236, 179, 125, 0.25)',
   /** The extra-warm night light: multiplying by this peach cuts blue to about half. */
   warmFilter: '#ffc78a',
+  /** Multiplies a page painted for the day down to a bedtime blue. */
+  nightVeil: '#7d7cb0',
 } as const;
 
 /**
@@ -201,6 +206,16 @@ export const storybook = {
 export const icyLine = {
   borderColor: 'rgba(170, 190, 255, 0.85)',
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+} as const;
+
+/** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
+export const pointedGlow = {
+  day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },
+  night: {
+    near: 'rgba(246, 209, 157, 0.6)',
+    far: 'rgba(236, 179, 125, 0.4)',
+    wash: 'rgba(246, 209, 157, 0.1)',
+  },
 } as const;
 
 /** Body text: Nunito, rounded and easy for early readers. */

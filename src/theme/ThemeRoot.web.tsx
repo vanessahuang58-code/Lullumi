@@ -18,11 +18,14 @@ export function ThemeRoot({
 }) {
   // The page behind the app (seen past short screens and when a phone
   // overscrolls) follows the device's look, so Night paints it too.
+  // `data-night` dims the glow round what the mouse is on (`hoverGlow.ts`).
   useEffect(() => {
     if (!night) return;
     document.body.style.backgroundColor = schemeSurfaces.dark.surface;
+    document.documentElement.dataset.night = '';
     return () => {
       document.body.style.backgroundColor = '';
+      delete document.documentElement.dataset.night;
     };
   }, [night]);
   return <SilkProvider theme={night ? themes.dark : webTheme.theme}>{children}</SilkProvider>;

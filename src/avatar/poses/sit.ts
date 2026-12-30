@@ -187,6 +187,14 @@ import girlShoesSpaceBootsPattern from '@/assets/avatar/poses/sit/girl/shoes-spa
 import girlFace from '@/assets/avatar/poses/sit/girl/face.webp';
 import girlSparks from '@/assets/avatar/poses/sit/girl/sparks.webp';
 import girlLegs from '@/assets/avatar/poses/sit/girl/legs.webp';
+import girlTopSpaceHoodie from '@/assets/avatar/poses/sit/girl/top-space-hoodie.webp';
+import girlBottomSpaceCargoPants from '@/assets/avatar/poses/sit/girl/bottom-space-cargo-pants.webp';
+import girlBottomSpaceCargoPantsPattern from '@/assets/avatar/poses/sit/girl/bottom-space-cargo-pants-pattern.webp';
+import girlShoesGoldStarSneakers from '@/assets/avatar/poses/sit/girl/shoes-gold-star-sneakers.webp';
+import girlShoesGoldStarSneakersPattern from '@/assets/avatar/poses/sit/girl/shoes-gold-star-sneakers-pattern.webp';
+import girlArmSpaceHoodie from '@/assets/avatar/poses/sit/girl/arm-space-hoodie.webp';
+import girlBelowSpaceHoodie from '@/assets/avatar/poses/sit/girl/below-space-hoodie.webp';
+import girlUnderSpaceCargoPants from '@/assets/avatar/poses/sit/girl/under-space-cargo-pants.webp';
 import boyTopZipHoodie from '@/assets/avatar/poses/sit/boy/top-zip-hoodie.webp';
 import boyTopZipHoodiePattern from '@/assets/avatar/poses/sit/boy/top-zip-hoodie-pattern.webp';
 import boyBelowZipHoodie from '@/assets/avatar/poses/sit/boy/below-zip-hoodie.webp';
@@ -387,6 +395,14 @@ import boyShoesRainBootsPattern from '@/assets/avatar/poses/sit/boy/shoes-rain-b
 import boyFace from '@/assets/avatar/poses/sit/boy/face.webp';
 import boySparks from '@/assets/avatar/poses/sit/boy/sparks.webp';
 import boyLegs from '@/assets/avatar/poses/sit/boy/legs.webp';
+import boyTopSpaceHoodie from '@/assets/avatar/poses/sit/boy/top-space-hoodie.webp';
+import boyBottomSpaceCargoPants from '@/assets/avatar/poses/sit/boy/bottom-space-cargo-pants.webp';
+import boyBottomSpaceCargoPantsPattern from '@/assets/avatar/poses/sit/boy/bottom-space-cargo-pants-pattern.webp';
+import boyShoesGoldStarSneakers from '@/assets/avatar/poses/sit/boy/shoes-gold-star-sneakers.webp';
+import boyShoesGoldStarSneakersPattern from '@/assets/avatar/poses/sit/boy/shoes-gold-star-sneakers-pattern.webp';
+import boyArmSpaceHoodie from '@/assets/avatar/poses/sit/boy/arm-space-hoodie.webp';
+import boyBelowSpaceHoodie from '@/assets/avatar/poses/sit/boy/below-space-hoodie.webp';
+import boyUnderSpaceCargoPants from '@/assets/avatar/poses/sit/boy/under-space-cargo-pants.webp';
 
 import type { PoseSheets } from '../poses';
 
@@ -421,6 +437,7 @@ export const sheets: PoseSheets = {
       { sheet: girlTopStarryBallGown, pattern: girlTopStarryBallGownPattern },
       { sheet: girlTopOceanGown, pattern: girlTopOceanGownPattern },
       { sheet: girlTopMoonHero, pattern: girlTopMoonHeroPattern },
+      { sheet: girlTopSpaceHoodie },
     ],
     arms: [
       { sheet: girlArmStarBlouse, pattern: girlArmStarBlousePattern },
@@ -448,6 +465,7 @@ export const sheets: PoseSheets = {
       { sheet: girlArmStarryBallGown, pattern: girlArmStarryBallGownPattern },
       { sheet: girlArmOceanGown, pattern: girlArmOceanGownPattern },
       { sheet: girlArmMoonHero, pattern: girlArmMoonHeroPattern },
+      { sheet: girlArmSpaceHoodie },
     ],
     topUnders: [
       { sheet: girlBelowStarBlouse },
@@ -475,6 +493,7 @@ export const sheets: PoseSheets = {
       undefined,
       undefined,
       undefined,
+      { sheet: girlBelowSpaceHoodie },
     ],
     bottomUnders: [
       { sheet: girlUnderWideJeans },
@@ -494,6 +513,7 @@ export const sheets: PoseSheets = {
       { sheet: girlUnderLongOveralls },
       { sheet: girlUnderKaratePants },
       { sheet: girlUnderPirateSkirt },
+      { sheet: girlUnderSpaceCargoPants },
     ],
     bottoms: [
       { sheet: girlBottomWideJeans, pattern: girlBottomWideJeansPattern },
@@ -513,6 +533,7 @@ export const sheets: PoseSheets = {
       { sheet: girlBottomLongOveralls, pattern: girlBottomLongOverallsPattern },
       { sheet: girlBottomKaratePants, pattern: girlBottomKaratePantsPattern },
       { sheet: girlBottomPirateSkirt, pattern: girlBottomPirateSkirtPattern },
+      { sheet: girlBottomSpaceCargoPants, pattern: girlBottomSpaceCargoPantsPattern },
     ],
     shoes: [
       { sheet: girlShoesStarSneakers, pattern: girlShoesStarSneakersPattern },
@@ -524,6 +545,7 @@ export const sheets: PoseSheets = {
       { sheet: girlShoesFluffyBoots, pattern: girlShoesFluffyBootsPattern },
       { sheet: girlShoesRainBoots, pattern: girlShoesRainBootsPattern },
       { sheet: girlShoesSpaceBoots, pattern: girlShoesSpaceBootsPattern },
+      { sheet: girlShoesGoldStarSneakers, pattern: girlShoesGoldStarSneakersPattern },
     ],
   },
   boy: {
@@ -556,6 +578,7 @@ export const sheets: PoseSheets = {
       { sheet: boyTopBasketballSet, pattern: boyTopBasketballSetPattern },
       { sheet: boyTopStarHero, pattern: boyTopStarHeroPattern },
       { sheet: boyTopWizardStudent, pattern: boyTopWizardStudentPattern },
+      { sheet: boyTopSpaceHoodie },
     ],
     arms: [
       { sheet: boyArmZipHoodie, pattern: boyArmZipHoodiePattern },
@@ -583,6 +606,7 @@ export const sheets: PoseSheets = {
       { sheet: boyArmBasketballSet, pattern: boyArmBasketballSetPattern },
       { sheet: boyArmStarHero, pattern: boyArmStarHeroPattern },
       { sheet: boyArmWizardStudent, pattern: boyArmWizardStudentPattern },
+      { sheet: boyArmSpaceHoodie },
     ],
     topUnders: [
       { sheet: boyBelowZipHoodie },
@@ -610,6 +634,7 @@ export const sheets: PoseSheets = {
       { sheet: boyBelowBasketballSet },
       undefined,
       undefined,
+      { sheet: boyBelowSpaceHoodie },
     ],
     bottomUnders: [
       { sheet: boyUnderSlacks },
@@ -631,6 +656,7 @@ export const sheets: PoseSheets = {
       { sheet: boyUnderKaratePants },
       { sheet: boyUnderPiratePants },
       { sheet: boyUnderBasketballShorts },
+      { sheet: boyUnderSpaceCargoPants },
     ],
     bottoms: [
       { sheet: boyBottomSlacks, pattern: boyBottomSlacksPattern },
@@ -652,6 +678,7 @@ export const sheets: PoseSheets = {
       { sheet: boyBottomKaratePants, pattern: boyBottomKaratePantsPattern },
       { sheet: boyBottomPiratePants, pattern: boyBottomPiratePantsPattern },
       { sheet: boyBottomBasketballShorts, pattern: boyBottomBasketballShortsPattern },
+      { sheet: boyBottomSpaceCargoPants, pattern: boyBottomSpaceCargoPantsPattern },
     ],
     shoes: [
       { sheet: boyShoesWhiteSneakers, pattern: boyShoesWhiteSneakersPattern },
@@ -663,6 +690,7 @@ export const sheets: PoseSheets = {
       { sheet: boyShoesAdventureBoots, pattern: boyShoesAdventureBootsPattern },
       { sheet: boyShoesChunkySneakers, pattern: boyShoesChunkySneakersPattern },
       { sheet: boyShoesRainBoots, pattern: boyShoesRainBootsPattern },
+      { sheet: boyShoesGoldStarSneakers, pattern: boyShoesGoldStarSneakersPattern },
     ],
   },
 };
