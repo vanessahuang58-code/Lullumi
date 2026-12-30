@@ -36,6 +36,7 @@ import {
 } from '@/family/profile';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -508,6 +509,7 @@ function AboutChild({
           />
         </Stack>
       ) : null}
+      <PrivacyLink />
       <Inline justify="end">
         <Button tone="accent" size="lg" disabled={!ready} onPress={onNext}>
           Next

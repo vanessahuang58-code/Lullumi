@@ -33,8 +33,8 @@ export function GoalCard({
     <View style={[goalPaper, styles.goal, on && styles.goalOn, done && styles.goalDone]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${title}. ${win}. ${at} of ${of} done`}
-        {...a11yState({ selected: on, disabled: done })}
+        accessibilityLabel={`${title}. ${win}. ${at} of ${of} done${on ? '. Your goal now' : ''}`}
+        {...a11yState({ disabled: done })}
         disabled={done}
         onPress={() => onPick(goal)}
         style={styles.pick}
