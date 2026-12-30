@@ -105,9 +105,9 @@ function LearnCard() {
             radius="lg"
             style={StyleSheet.flatten([styles.machine, styles.learn])}
           >
-            <Inline gap="4" align="center" wrap="nowrap">
+            <Inline gap="4" align="center" wrap="wrap">
               <Image source={foxCover} contentFit="cover" alt="" style={styles.cover} />
-              <Stack gap="1" style={styles.shrink}>
+              <Stack gap="1" style={styles.about}>
                 <Heading level="2" size="sm" style={styles.title}>
                   📖 Learn with a book
                 </Heading>
@@ -133,7 +133,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
       // A link passes its style on to the card, and links take only one style object.
       style={StyleSheet.flatten([styles.machine, !canPlay && styles.off])}
     >
-      <Inline gap="4" align="center" wrap="nowrap">
+      <Inline gap="4" align="center" wrap="wrap">
         <Image
           source={game.host.picture}
           contentFit="contain"
@@ -142,7 +142,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           // Only the picture fades on a game this device can't play, so the words stay easy to read.
           style={[styles.host, !canPlay && styles.faded]}
         />
-        <Stack gap="1" style={styles.shrink}>
+        <Stack gap="1" style={styles.about}>
           <Heading level="2" size="sm" style={styles.title}>
             {game.title}
           </Heading>
@@ -199,7 +199,8 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 }
 
 const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
+  // Room for whole words, or they go under the picture, on the smallest phones.
+  about: { flexGrow: 1, flexShrink: 1, flexBasis: 72 },
   grow: { flex: 1, flexShrink: 1 },
   off: { borderStyle: 'dashed' },
   faded: { opacity: 0.45 },

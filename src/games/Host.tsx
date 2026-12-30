@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   friend: { width: 88, height: 104 },
   picture: { width: '100%', height: '100%' },
   // Room for whole words, or the button goes under them, on the smallest phones.
-  words: { flexGrow: 1, flexShrink: 1, flexBasis: 130, gap: 2 },
+  words: { flexGrow: 1, flexShrink: 1, flexBasis: 64, gap: 2 },
   bubble: {
     flex: 1,
     flexShrink: 1,

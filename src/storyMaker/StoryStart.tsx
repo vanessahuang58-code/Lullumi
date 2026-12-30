@@ -444,6 +444,7 @@ export function LengthPicker({
                 radius="lg"
                 style={[
                   styles.length,
+                  b === 'medium' && styles.longName,
                   byDay && styles.mist,
                   selected && styles.selected,
                   byDay && selected && styles.pickedByDay,
@@ -610,8 +611,10 @@ const styles = StyleSheet.create({
   smallKind: { flexGrow: 1, flexShrink: 1, flexBasis: '40%' },
   kindRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   kindColumn: { alignItems: 'center', gap: 10 },
-  lengths: { flexDirection: 'row', gap: 12 },
+  lengths: { flexDirection: 'row', gap: 8 },
   length: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minHeight: 44 },
+  // Its name fits whole on the smallest phones.
+  longName: { minWidth: 72 },
   centered: { textAlign: 'center' },
   selected: { borderWidth: 2, borderColor: brand.violet },
   mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },

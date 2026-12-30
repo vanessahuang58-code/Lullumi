@@ -30,7 +30,7 @@ export function Present({ scene }: { readonly scene: Scene }) {
           <Button
             tone="accent"
             variant="solid"
-            style={buttonGlow.bright}
+            style={[buttonGlow.bright, styles.back]}
             onPress={() => setOpen(false)}
           >
             Back to my planet
@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: 'rgba(20, 12, 70, 0.55)',
   },
+  back: { alignSelf: 'center' },
   card: { gap: 14, alignItems: 'center', maxWidth: 520 },
 });
 
