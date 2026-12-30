@@ -104,6 +104,6 @@ test('by night a book opens from a friend who changes each time, without the gam
 
   await page.reload({ waitUntil: 'commit' });
   await seesFriend('Luna', /nobody gets left behind/);
-  // The page still waits for the book's words.
-  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await expect(page.getByRole('button', { name: /Open the book/ })).toBeVisible();
+  await expect(page.locator('.star-tap')).toHaveCount(0);
 });
