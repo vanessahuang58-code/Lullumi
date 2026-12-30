@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native';
 
 import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
+import { getAvatarLook } from '@/avatar/look';
 import { HeroCast } from '@/heroes/HeroCast';
 import { HeroMaker } from '@/heroes/HeroMaker';
 import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';

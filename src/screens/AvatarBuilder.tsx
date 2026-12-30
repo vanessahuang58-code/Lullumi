@@ -10,7 +10,8 @@ import type { Focus, KidPart } from '@/avatar/camera';
 import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { Choices } from '@/avatar/Choices';
 import { Halo } from '@/avatar/Halo';
-import { Hero, KidWindow } from '@/avatar/Hero';
+import { KidWindow } from '@/avatar/Hero';
+import { WholeHero } from '@/avatar/WholeHero';
 import {
   bareLegged,
   friendOf,
@@ -228,7 +229,7 @@ function GirlOrBoy({
                   <Halo kid={kid} scale={scale} />
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
                     <Zoom value={scale}>
-                      <Hero look={lookOf(kid)} still />
+                      <WholeHero look={lookOf(kid)} still />
                     </Zoom>
                   </View>
                 </View>
