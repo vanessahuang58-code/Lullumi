@@ -2,29 +2,40 @@ import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { Suspense } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
 import { Notice } from '@/ui/Notice';
+import { StarTap } from '@/ui/StarTap';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
-
-const opening = 'Opening the book…';
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
-  if (!hydrated) return <Waiting text={opening} />;
+  if (!hydrated) return <OpeningBook />;
   if (typeof params.book !== 'string') return <NoBook />;
   return (
     <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
-      <Suspense fallback={<Waiting text={opening} />}>
+      <Suspense fallback={<OpeningBook />}>
         <OpenBook id={params.book} />
       </Suspense>
     </ErrorBoundary>
+  );
+}
+
+/** On slow internet this can take a while, so on the web a game lies over the spinner. */
+function OpeningBook() {
+  const text = 'Opening the book…';
+  return (
+    <View style={styles.opening}>
+      <Waiting text={text} />
+      <StarTap text={text} />
+    </View>
   );
 }
 
@@ -90,3 +101,7 @@ function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
     </Link>
   );
 }
+
+const styles = StyleSheet.create({
+  opening: { flex: 1 },
+});
