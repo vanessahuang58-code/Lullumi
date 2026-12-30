@@ -110,7 +110,10 @@ export function sceneForPainter(
       const role = roles.get(word.toLowerCase());
       return role ? said(role, at, text) : word;
     });
-  const mascots = Object.entries(mascotLooks);
+  // A friend the family called Luna is that friend, not our Luna.
+  const mascots = Object.entries(mascotLooks).filter(
+    ([mascot]) => !roles.has(mascot.toLowerCase()),
+  );
   const met = before.join(' ');
   const unnamed = (name: string) => mentions(met, name) && !mentions(scene, name);
   const group = wholeGroup.test(scene)
