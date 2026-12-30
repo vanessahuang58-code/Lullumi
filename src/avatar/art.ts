@@ -250,8 +250,8 @@ export const fitted = wornJson as unknown as Readonly<Record<'worn' | 'smiles', 
 export const headFit: Readonly<
   Record<Kid, { readonly scale: number; readonly up: number; readonly neckUp: number }>
 > = {
-  girl: { scale: 1, up: 0, neckUp: 0 },
-  boy: { scale: 1.1, up: 0.05, neckUp: 0.17 },
+  girl: { scale: 1, up: -0.05, neckUp: 0 },
+  boy: { scale: 1.1, up: 0, neckUp: 0.17 },
 };
 /** A painted companion: its body and its nodding head, drawn the same size. */
 export interface PaintedPet {

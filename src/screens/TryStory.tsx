@@ -1,4 +1,4 @@
-import { useCache, useFetch } from '@data-client/react';
+import { useCache, useController, useFetch } from '@data-client/react';
 import {
   Checkbox,
   Heading,
@@ -19,7 +19,7 @@ import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
 import moreHair from '@/assets/account/hairstyles.webp';
 import { TwoSides } from '@/heroes/TwoSides';
-import { getReaderSettings } from '@/reader/settings';
+import { getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import { storyPages, storyVersion } from '@/stories/starter/reading';
@@ -53,9 +53,10 @@ const askAfterMs = 1500;
 
 /**
  * A whole book to try with no account: pick a simple hero, read, and only then
- * hear what an account adds. Nothing here is saved.
+ * hear what an account adds. Only the child's name is saved, for every other book.
  */
 export function TryStory() {
+  const ctrl = useController();
   const signedIn = useSignedIn();
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
   const trying = isTrying(signedIn ?? true);
@@ -93,7 +94,11 @@ export function TryStory() {
               hero={hero}
               onChange={setChanges}
               onSeeMore={signedIn ? undefined : seeMore}
-              onOpen={() => setPlace(0)}
+              onOpen={(name) => {
+                // Every other book says this name too, so nobody types it twice.
+                if (name) void ctrl.fetch(saveReaderSettings, { name });
+                setPlace(0);
+              }}
             />
           ) : place === 'end' ? (
             <TheEnd hero={hero}>
@@ -145,7 +150,8 @@ function Maker({
   readonly onChange: (hero: TryHero) => void;
   /** Shows what an account adds; left out for a family that has one. */
   readonly onSeeMore?: () => void;
-  readonly onOpen: () => void;
+  /** With the name, checked for blocked words; empty when none was typed. */
+  readonly onOpen: (name: string) => void;
 }) {
   const kindWords = useKindWords({
     text: hero.name,
@@ -241,13 +247,14 @@ function Maker({
 
         <SparkButton
           onPress={() => {
-            if (!kindWords.finish().worried) onOpen();
+            const { worried, text } = kindWords.finish();
+            if (!worried) onOpen(text.trim());
           }}
         >
           Open my book
         </SparkButton>
         <Text role="bodySm" tone="secondary">
-          This quick version isn’t saved. The name and look disappear when you leave.
+          We keep the name on this device for your other books. The look disappears when you leave.
         </Text>
       </TwoSides>
     </>

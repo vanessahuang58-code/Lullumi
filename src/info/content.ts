@@ -143,23 +143,26 @@ export const world = {
   },
 } as const;
 
+/** The book with its own page to make the hero on, `/try`. */
+export const bookToTry = 'sock-monster-who-wanted-a-pair';
+
 /**
  * Books whose pictures show the hero a visitor makes, in the front page's order.
- * The first has its own page to make the hero on. It and the next four show before
- * the arrow is tapped, so each has a different child, with their own face and hair.
+ * The first five show before the arrow is tapped, so each has a different child,
+ * with their own face and hair.
  */
 export const starringBooks: readonly string[] = [
-  'sock-monster-who-wanted-a-pair',
-  'journey-of-a-raindrop',
+  'mermaid-who-lost-her-voice',
+  'hush-goes-the-wheat',
   'day-the-colors-got-mixed-up',
   'butterflys-big-change',
   'bubblegum-bubble-ride',
+  bookToTry,
+  'journey-of-a-raindrop',
   'great-galaxy-bubble',
-  'great-jelly-wobble',
   'moonmoths-lost-lullaby',
-  'mermaid-who-lost-her-voice',
-  'hush-goes-the-wheat',
   'collected-clouds',
+  'great-jelly-wobble',
   'captain-whiskers',
   'hero-school-test-day',
   'haunted-house-pumpkin-street',
