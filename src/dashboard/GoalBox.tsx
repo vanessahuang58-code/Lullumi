@@ -1,5 +1,5 @@
 import { useSuspense } from '@data-client/react';
-import { Button, Pressable, Text, useReducedMotion } from '@reactive/silk-native';
+import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -10,8 +10,7 @@ import { GoalCard } from '@/goals/GoalCard';
 import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
 import { getGoals, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
-import { brand, playful, reward } from '@/theme/palette';
-import { buttonGlow } from '@/ui/buttonGlow';
+import { brand, playful, quill, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { Livens } from '@/ui/Livens';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
@@ -94,25 +93,27 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
         </Text>
         {next && go && (
           <>
-            <GoalCard now={next} on onPick={() => router.push(go)} />
+            <Animated.View style={!still && motion.jiggling}>
+              <Animated.View
+                pointerEvents="none"
+                style={[styles.shine, !still && motion.shining]}
+              />
+              <GoalCard family={quill} now={next} on onPick={() => router.push(go)} />
+            </Animated.View>
             <View style={styles.row}>
-              <SparkLink href={go}>{goalInfo[next.goal].go}</SparkLink>
+              <SparkLink family={quill} href={go}>
+                {goalInfo[next.goal].go}
+              </SparkLink>
             </View>
           </>
         )}
         <View style={styles.row}>
-          <SparkButton soft onPress={() => setAll(true)}>
+          <SparkButton family={quill} gold onPress={() => setAll(true)}>
             All my goals
           </SparkButton>
-          <Button
-            tone="accent"
-            variant="solid"
-            size="lg"
-            style={buttonGlow.bright}
-            onPress={onClose}
-          >
+          <SparkButton family={quill} inked onPress={onClose}>
             Back to my planet
-          </Button>
+          </SparkButton>
         </View>
       </Animated.View>
     </View>
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 2,
     borderColor: '#fff3cf',
-    backgroundImage: 'linear-gradient(180deg, #ffe9a6, #ffc23d 60%, #ffab3d)',
+    backgroundImage: reward.gold,
     boxShadow: `0 0 18px 5px ${reward.wonGlow}`,
   },
   snug: { gap: 2, paddingHorizontal: 7 },
@@ -162,15 +163,28 @@ const styles = StyleSheet.create({
   },
   burst: { position: 'absolute', width: 900, height: 900 },
   card: { gap: 16, width: '100%', maxWidth: 460 },
+  // Brighter than the card's own light, so the goal is what a child looks at (Vanessa, 12-29).
+  shine: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: 26,
+    opacity: 0.7,
+    boxShadow: '0 0 20px 7px #fff3c4, 0 0 64px 22px rgba(255, 205, 96, 0.8)',
+  },
   heading: {
-    fontFamily: playful,
-    fontSize: 34,
-    lineHeight: 44,
+    fontFamily: quill,
+    fontSize: 42,
+    lineHeight: 52,
     fontWeight: 700,
     textAlign: 'center',
     color: brand.moonlight,
   },
-  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 14,
+  },
 });
 
 const tilt = (deg: number, scale = 1) => ({
@@ -218,6 +232,29 @@ const motion = css.create({
     }),
     animationDuration: '0.8s',
     animationTimingFunction: 'ease-out',
+  },
+  // Once, as the box lands.
+  jiggling: {
+    animationName: css.keyframes({
+      '0%': tilt(0),
+      '18%': tilt(-2.2, 1.03),
+      '36%': tilt(2.2, 1.045),
+      '54%': tilt(-1.6, 1.035),
+      '72%': tilt(1, 1.02),
+      '100%': tilt(0),
+    }),
+    animationDuration: '0.8s',
+    animationDelay: '0.45s',
+  },
+  shining: {
+    animationName: css.keyframes({
+      '0%': { opacity: 0 },
+      '45%': { opacity: 1 },
+      '100%': { opacity: 0.7 },
+    }),
+    animationDuration: '1.3s',
+    animationDelay: '0.3s',
+    animationFillMode: 'backwards',
   },
   popping: {
     animationName: css.keyframes({
