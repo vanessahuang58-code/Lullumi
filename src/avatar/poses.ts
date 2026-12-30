@@ -5,8 +5,6 @@ import bookLayers from './poses/book-layers.json';
 import { sheets as book } from './poses/book';
 import fistLayers from './poses/fist-layers.json';
 import { sheets as fist } from './poses/fist';
-import sitLayers from './poses/sit-layers.json';
-import { sheets as sit } from './poses/sit';
 import winkLayers from './poses/wink-layers.json';
 import { sheets as wink } from './poses/wink';
 
@@ -81,11 +79,10 @@ interface PoseLayers {
   readonly shoes: readonly { readonly name: string; readonly box: Box }[];
 }
 
-const sheets = { fist, wink, sit, book } as const;
+const sheets = { fist, wink, book } as const;
 const layers = {
   fist: fistLayers,
   wink: winkLayers,
-  sit: sitLayers,
   book: bookLayers,
 } as unknown as Readonly<Record<PoseName, Readonly<Record<Kid, PoseLayers>>>>;
 
@@ -102,7 +99,7 @@ export const poseArt = (pose: PoseName, kid: Kid) => ({
   /** The fist goes up beside the face, not in front of it. */
   cheekOverArm: pose === 'fist',
   /** The raised arm is where the far lock would hang over the clothes, so it goes behind them. */
-  farBehind: pose === 'fist' || pose === 'sit',
+  farBehind: pose === 'fist',
   sheets: sheets[pose][kid],
   layers: layers[pose][kid],
 });
