@@ -47,7 +47,8 @@ export const questions = [
   },
   {
     question: 'Where is our information kept?',
-    answer: 'Names, settings and the stories you make stay on your own device.',
+    answer:
+      'Names, settings and the stories you make stay on your own device. To paint pictures for a story you make, we send our picture maker short descriptions, never your child’s name.',
   },
 ] as const;
 
@@ -142,62 +143,78 @@ export const world = {
   },
 } as const;
 
+/** The book with its own page to make the hero on, `/try`. */
+export const bookToTry = 'sock-monster-who-wanted-a-pair';
+
 /**
  * Books whose pictures show the hero a visitor makes, in the front page's order.
- * The first has its own page to make the hero on. The boldest looks come next, each unlike
- * the one before it.
+ * The first five show before the arrow is tapped, so each has a different child,
+ * with their own face and hair.
  */
 export const starringBooks: readonly string[] = [
-  'sock-monster-who-wanted-a-pair',
-  'hush-goes-the-wheat',
   'mermaid-who-lost-her-voice',
+  'hush-goes-the-wheat',
+  'day-the-colors-got-mixed-up',
+  'butterflys-big-change',
+  'bubblegum-bubble-ride',
+  bookToTry,
+  'journey-of-a-raindrop',
+  'great-galaxy-bubble',
+  'moonmoths-lost-lullaby',
+  'collected-clouds',
+  'great-jelly-wobble',
+  'captain-whiskers',
+  'hero-school-test-day',
+  'haunted-house-pumpkin-street',
   'easter-egg-mystery',
   'why-do-we-sleep',
   'robot-who-couldnt-follow-instructions',
-  'great-jelly-wobble',
-  'haunted-house-pumpkin-street',
-  'moonmoths-lost-lullaby',
-  'captain-whiskers',
-  'great-galaxy-bubble',
-  'dinosaur-who-ate-the-homework',
-  'collected-clouds',
-  'forest-that-forgot-to-glow',
-  'bubblegum-bubble-ride',
   'dragon-who-only-blew-bubbles',
-  'hero-school-test-day',
-  'butterflys-big-change',
-  'day-the-colors-got-mixed-up',
-  'journey-of-a-raindrop',
+  'dinosaur-who-ate-the-homework',
+  'forest-that-forgot-to-glow',
 ];
 
-/** Each half of our world's shelf, in order: painted books that look different from their neighbors. */
+/** The most books on each half of our world's shelf. */
+export const worldShelfSize = 12;
+
+/**
+ * Each half of our world's shelf, in order: painted books, short ones among long
+ * ones, that look different from their neighbors. The shelf shows the first
+ * `worldShelfSize` that families can find now, so the last few fill in for a book held back.
+ */
 export const worldBooks: Readonly<Record<Mood, readonly string[]>> = {
   bedtime: [
     'forest-that-forgot-to-glow',
+    'beauty-and-the-moon-beast',
     'night-the-stars-fell-down',
-    'moon-who-lost-her-slippers',
-    'cloud-that-followed-lumi',
-    'mermaid-who-lost-her-voice',
-    'ten-moons-sleeping',
-    'rapunzel-and-the-comet-tower',
     'hazel-hears-a-tiny-something',
-    'moon-garden-tea-party',
-    'does-a-penguin-wear-pajamas',
-    'somebody-took-the-moons-spoon',
-    'slowest-boat-in-the-world',
+    'mermaid-who-lost-her-voice',
+    'rapunzel-and-the-comet-tower',
+    'moon-who-lost-her-slippers',
+    'tiny-planet-couldnt-sleep',
+    'ten-moons-sleeping',
+    'star-queen-and-the-frozen-garden',
+    'cloud-that-followed-lumi',
+    'dream-boat-on-the-milky-way',
+    'mermaid-sleepover',
+    'whale-with-the-hiccups',
+    'mother-holle-and-the-snow-quilts',
   ],
   daytime: [
     'haunted-house-pumpkin-street',
-    'dinosaur-who-ate-the-homework',
-    'collected-clouds',
     'secret-tunnel-under-the-garden',
-    'jack-and-the-starstalk',
+    'dinosaur-who-ate-the-homework',
     'rocket-that-forgot-how-to-land',
-    'kite-that-pulled-us-across-the-sea',
-    'quiet-fox-knows-where-the-acorn-is',
+    'collected-clouds',
+    'jack-and-the-starstalk',
     'who-else-fits-in-the-teacup-boat',
-    'hats-on-a-hippo',
     'camel-and-the-moving-oasis',
+    'quiet-fox-knows-where-the-acorn-is',
+    'kite-that-pulled-us-across-the-sea',
+    'great-galaxy-bubble',
     'secret-garden-kingdom',
+    'puddle-kid-wont-copy',
+    'treehouse-that-visited-the-dinosaurs',
+    'royal-tea-party-and-the-dragon',
   ],
 };

@@ -9,6 +9,9 @@ import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
 // So these don't change when the real plans' numbers do.
 let mockMost = 1000;
 jest.mock('@/storyMaker/plan', () => ({
@@ -32,6 +35,7 @@ function madeWith(title: string, n: number): MadeStory {
     story: { title } as MadeStory['story'],
     kind: 'silly',
     heard: [],
+    friends: [],
     entry: { keys: [`key-${n}`], combo: `combo-${n}` },
     place: 'forest',
   };

@@ -30,6 +30,7 @@ for (const folder of [
   'starter/friends',
   'starter/how-the-world-works',
   'starter/true-stories',
+  'starter/lumiverse',
   'fables',
 ]) {
   for (const file of readdirSync(join(stories, folder))) {

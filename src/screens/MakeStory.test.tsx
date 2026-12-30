@@ -13,6 +13,9 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
 
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
 // So these don't change when the real plans' numbers do.
 let mockPlan: { most: number; welcomeThrough?: string } = { most: 3 };
 jest.mock('@/storyMaker/plan', () => ({
@@ -23,7 +26,11 @@ jest.mock('@/storyMaker/plan', () => ({
 const mockPush = jest.fn();
 let mockParams: { type?: string } = {};
 
-jest.mock('@/reading/speech', () => ({ say: () => {}, hush: () => {} }));
+jest.mock('@/reading/speech', () => ({
+  say: () => {},
+  hush: () => {},
+  hasDeviceVoice: async () => false,
+}));
 
 let mockMightHear = true;
 let mockHearing: Hearing = 'ready';
@@ -196,6 +203,7 @@ describe('MakeStory daily limit', () => {
       story: { title: 'The kite' } as MadeStory['story'],
       kind: 'silly',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'kite' },
     });
     await renderForm();
@@ -457,6 +465,7 @@ describe('MakeStory look picker', () => {
       story: { title: 'The owl' } as MadeStory['story'],
       kind: 'bedtime',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'owl' },
     });
     const box = await renderForm();
@@ -504,6 +513,7 @@ describe('MakeStory look picker', () => {
       story: { title: 'One last snack', mood: 'bedtime' } as MadeStory['story'],
       kind: 'bedtime',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'snack' },
     });
     const box = await renderForm();
@@ -613,9 +623,10 @@ describe('MakeStory story starters', () => {
   it('makes the book as long as picked, and keeps the pick', async () => {
     await renderForm();
     const length = (name: RegExp) => screen.getByRole('radio', { name });
-    expect(length(/Medium, 10 pages/).getAttribute('aria-checked')).toBe('true');
-    fireEvent.click(length(/Long, 16 pages/));
-    await waitFor(() => expect(length(/Long, 16 pages/).getAttribute('aria-checked')).toBe('true'));
+    expect(length(/Short, 8 to 10 pages/).getAttribute('aria-checked')).toBe('true');
+    const long = length(/Long, 14 to 18 pages/);
+    fireEvent.click(long);
+    await waitFor(() => expect(long.getAttribute('aria-checked')).toBe('true'));
     expect(loadSaved('reader-settings')).toMatchObject({ bookLength: 'long' });
     forget('reader-settings');
   });
@@ -626,6 +637,7 @@ describe('MakeStory story starters', () => {
       story: { title: 'Pip Goes to Work' } as MadeStory['story'],
       kind: 'teamwork',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'pip' },
     });
     try {

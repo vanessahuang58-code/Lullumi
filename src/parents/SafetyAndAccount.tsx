@@ -12,7 +12,8 @@ import { useToday } from '@/family/days';
 import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
 import { getTopics } from '@/storyMaker/endpoints';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
-import { starsToLight, withExtra } from '@/storyMaker/stars';
+import { mostExtra, starsToLight, withExtra } from '@/storyMaker/stars';
+import { starsOn } from '@/storyMaker/starsOn';
 import { Waiting } from '@/ui/Waiting';
 
 import { Count, Group, OpenRow, Row } from './controls';
@@ -50,7 +51,7 @@ function NewStories() {
   const plan = storyPlan(account, on);
   const days = daysVisited(useSuspense(getVisits), on);
   const mostToday = withExtra(plan.most, days);
-  const highestPick = plan.most + 1;
+  const highestPick = plan.most + mostExtra;
   if (isTrying(account.signedIn))
     return (
       <Group title="New stories">
@@ -63,21 +64,28 @@ function NewStories() {
         label={planInWords(plan)}
         help={`Made today: ${madeOn(limit, on)} of ${perDayWithin(limit, mostToday)}. Reading them again is always free.`}
       />
-      <Row
-        label="Most in one day"
-        help={`Every ${starsToLight} days with Lullumi bring 1 extra story. Days so far: ${days}.`}
-      >
-        <Count
+      {/* With one a day there is nothing lower to pick. */}
+      {highestPick > 1 ? (
+        <Row
           label="Most in one day"
-          value={perDayWithin(limit, highestPick)}
-          min={1}
-          max={highestPick}
-          // The highest is no pick, so it follows the plan when that changes.
-          onChange={(picked) =>
-            void ctrl.fetch(setPerDay, { perDay: picked === highestPick ? null : picked })
+          help={
+            starsOn
+              ? `Every ${starsToLight} days with Lullumi bring 1 extra story. Days so far: ${days}.`
+              : undefined
           }
-        />
-      </Row>
+        >
+          <Count
+            label="Most in one day"
+            value={perDayWithin(limit, highestPick)}
+            min={1}
+            max={highestPick}
+            // The highest is no pick, so it follows the plan when that changes.
+            onChange={(picked) =>
+              void ctrl.fetch(setPerDay, { perDay: picked === highestPick ? null : picked })
+            }
+          />
+        </Row>
+      ) : null}
     </Group>
   );
 }

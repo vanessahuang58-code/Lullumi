@@ -3,12 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { dayOf } from '@/family/days';
+import { promiseVersion } from '@/family/promise';
 import { forget, loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
 
 jest.mock('@/facts/load');
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
 // A family in its first days, or after them.
 let mockPlan: { most: number; welcomeThrough?: string };
 jest.mock('@/storyMaker/plan', () => ({
@@ -172,6 +176,19 @@ describe('GrownUps', () => {
       expect(await screen.findByText('Needs 2 or more books each night.')).toBeTruthy();
       expect(loadSaved('mode-settings')).toMatchObject({ storiesPerNight: 1 });
     });
+  });
+
+  it('asks a grown-up who agreed to an older promise again, and keeps the new OK', async () => {
+    save('family', { consentedAt: '2026-12-27T10:00:00Z', consentVersion: '2026-12-27b' });
+    renderPage();
+    await screen.findByText('Grown-ups only: what is 12 × 3?');
+    answer('36');
+    expect(await screen.findByText('Our promise changed')).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(screen.getByRole('button', { name: 'I agree' }));
+    await waitFor(() => expect(screen.queryByText('Our promise changed')).toBeNull());
+    expect(loadSaved<{ consentVersion: string }>('family')?.consentVersion).toBe(promiseVersion);
+    forget('family');
   });
 
   it('lets a grown-up pick fewer new stories a day, or all the plan makes', async () => {

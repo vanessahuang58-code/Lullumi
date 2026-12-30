@@ -46,7 +46,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Luna is the smallest pup in her wolf family, way up in the Howling Peaks. The gold star on her head shines bright. But her howl is very, very small.',
+  'Luna is the smallest pup in her wolf family, way up in the Howling Peaks. But her howl is very, very small.',
   'Her big brothers can howl: “OWOOOO!” Luna’s howl comes out as a squeak: “Owip!” She practices on everything: the moon, the kettle, and one very confused goat.',
   '{name} is camping at the bottom of the mountain and hears a tiny “Owip!” behind a rock. Out pops a fluffy gray pup. “I’m practicing,” says Luna.',
   'Today the whole pack is climbing the mountain to see the first snow. Luna trots along at the back with {name}, practicing. “Owip!” “Meh,” says the goat.',
@@ -66,7 +66,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Luna is the very smallest pup in her wolf family, way up in the Howling Peaks. The gold star on her head shines as bright as a lantern. But her howl is very, very small.',
+  'Luna is the very smallest pup in her wolf family, way up in the Howling Peaks. But her howl is very, very small.',
   'Her big brothers can howl like the wind itself: “OWOOOO!” But when Luna howls, it comes out as a squeak: “Owip!” So she practices on everything: the moon, the kettle, and one very confused mountain goat.',
   '{name} is camping at the bottom of the mountain and hears a tiny “Owip!” coming from behind a rock. Out pops a fluffy gray pup with snow on her nose. “I’m practicing,” says Luna, very seriously.',
   'Today the whole pack is climbing the mountain to see the first snow of winter. Luna trots along at the very back with {name}, practicing all the way. “Owip!” “Meh,” says the goat.',
@@ -86,7 +86,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Luna is the very smallest pup in her wolf family, way up in the Howling Peaks, small enough to sleep in a boot. The gold star on her head shines as bright as a lantern. But her howl is very, very small.',
+  'Luna is the very smallest pup in her wolf family, way up in the Howling Peaks, small enough to sleep in a boot. But her howl is very, very small.',
   'Her big brothers can howl like the wind itself: “OWOOOO!” But when Luna howls, it comes out as a squeak: “Owip!” So she practices on everything she can find: the moon, the kettle, the echo, and one very confused mountain goat.',
   '{name} is camping at the bottom of the mountain and hears a tiny “Owip!” coming from behind a big rock. Out pops a fluffy gray pup with snow on her nose. “I’m practicing,” says Luna, very seriously. “Don’t laugh.”',
   'Today the whole pack is climbing the mountain to see the first snow of winter. Luna trots along at the very back with {name}, practicing all the way up the path. “Owip!” “Meh,” says the goat, who has followed them.',
@@ -106,7 +106,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
-  'Luna is the very smallest pup in her wolf family, way up in the Howling Peaks, small enough to sleep in a boot and fluffy enough to be mistaken for a mitten. The gold star on her head shines as bright as a lantern. But her howl is very, very small.',
+  'Luna is the very smallest pup in her wolf family, way up in the Howling Peaks, small enough to sleep in a boot and fluffy enough to be mistaken for a mitten. But her howl is very, very small.',
   'Her big brothers can howl like the wind itself: “OWOOOO!” But when Luna howls, it comes out as a squeak: “Owip!” So she practices on everything she can find: the moon, the kettle, her own echo, and one very confused mountain goat, who does not enjoy it.',
   '{name} is camping at the bottom of the mountain and hears a tiny “Owip!” coming from behind a big gray rock. Out pops a fluffy gray pup with snow on her nose and a very determined face. “I’m practicing,” says Luna, very seriously. “Please don’t laugh.”',
   'Today the whole pack is climbing the mountain to see the first snow of winter. Luna trots along at the very back with {name}, practicing all the way up the winding path. “Owip!” “Meh,” says the goat, who has followed them for reasons of his own.',

@@ -3,8 +3,8 @@ import type { StoryKind } from './types';
 
 /**
  * A small adventure on the way, over two pages: something they meet, and how
- * it turns out. A long book has three, so it tells more instead of saying the
- * same things slower. Each reads well in the middle of any plot, and most are
+ * it turns out. Longer books have more of them, so they tell more instead of
+ * saying the same things slower. Each reads well in the middle of any plot, and most are
  * about something in the cast, so what the family added gets its own moment.
  */
 export interface Scene {

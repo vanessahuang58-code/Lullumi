@@ -10,6 +10,7 @@ import make from '@/assets/dashboard/galaxies/make.webp';
 import night from '@/assets/dashboard/galaxies/night.webp';
 import moonIcon from '@/assets/dashboard/moon-night.svg';
 import shieldIcon from '@/assets/dashboard/shield-night.svg';
+import { PromiseUpdate } from '@/account/PromiseUpdate';
 import { getModeSettings } from '@/modes/settings';
 import { bookLookOf, getReaderSettings } from '@/reader/settings';
 import { getSafetyLog } from '@/safety/safetyNotes';
@@ -89,6 +90,7 @@ function Sections() {
           Parent controls
         </Text>
         <Text style={styles.lead}>Everything is already set for {child}.</Text>
+        <PromiseUpdate />
         <View style={wide ? styles.doors : styles.stacked}>
           {sections.map((each) => (
             <Pressable

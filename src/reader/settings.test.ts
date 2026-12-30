@@ -2,7 +2,14 @@ import { describe, expect, it } from '@jest/globals';
 
 import { loadSaved, save } from '@/storage/device';
 
-import { Bookmark, bookLookOf, nameSoundOf, ReaderSettings, saveReaderSettings } from './settings';
+import {
+  Bookmark,
+  bookLengthOf,
+  bookLookOf,
+  nameSoundOf,
+  ReaderSettings,
+  saveReaderSettings,
+} from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -156,5 +163,13 @@ describe('pageWait', () => {
     expect(new ReaderSettings().pageWait).toBe(true);
     expect(ReaderSettings.process({ pageWait: false }).pageWait).toBe(false);
     expect(ReaderSettings.process({ pageWait: 'no' as never })).not.toHaveProperty('pageWait');
+  });
+});
+
+describe('bookLengthOf', () => {
+  it('is short for the youngest until the family picks', () => {
+    expect(bookLengthOf({ bookLength: null, grade: 'K' })).toBe('short');
+    expect(bookLengthOf({ bookLength: null, grade: '1' })).toBe('medium');
+    expect(bookLengthOf({ bookLength: 'long', grade: 'pre' })).toBe('long');
   });
 });

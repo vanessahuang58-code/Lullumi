@@ -68,6 +68,7 @@ describe('who is signed in', () => {
       email: 'parent@example.com',
       consented: false,
       hasPassword: true,
+      consentVersion: '',
       createdAt: '2027-01-05T09:00:00Z',
     });
   });
@@ -88,6 +89,7 @@ describe('signUp', () => {
       email: 'parent@example.com',
       consented: false,
       hasPassword: true,
+      consentVersion: '',
       createdAt: '2027-01-05T09:00:00Z',
     });
     expect(mockAuth.signUp).toHaveBeenCalledWith({

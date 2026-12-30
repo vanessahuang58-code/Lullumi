@@ -24,8 +24,8 @@ jest.mock('expo-speech', () => ({
   isSpeakingAsync: jest.fn(async () => false),
   // A device with Spanish for Mexico but none for the US, like many iPhones.
   getAvailableVoicesAsync: jest.fn(async () => [
-    { identifier: 'en-voice', language: 'en-US' },
-    { identifier: 'mx-voice', language: 'es-MX' },
+    { identifier: 'en-voice', name: 'Voice', language: 'en-US', localService: true },
+    { identifier: 'mx-voice', name: 'Voice', language: 'es-MX', localService: true },
   ]),
 }));
 

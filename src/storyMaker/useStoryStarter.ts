@@ -6,7 +6,7 @@ import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
-import { getReaderSettings, saveReaderSettings } from '@/reader/settings';
+import { bookLengthOf, getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
 
@@ -14,7 +14,7 @@ import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLim
 import { makeStory, makeTrueBook, type TrueBookInput } from './endpoints';
 import { planInWords, storyPlan } from './plan';
 import { newSpark, moreSparks, type Spark } from './sparks';
-import { extraStories, starsInWords, withExtra } from './stars';
+import { extraStories, mostExtra, starsInWords, withExtra } from './stars';
 import type { BookLength, StoryKind } from './types';
 import { useSpokenIdea } from './useSpokenIdea';
 
@@ -96,7 +96,7 @@ export function useStoryStarter() {
         ...(from && { spark: from }),
         ...(pictureStyle !== undefined && { pictureStyle }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
-        length: settings.bookLength,
+        length: bookLengthOf(settings),
         // Words the child is reading now: the parent's easier or harder setting counts.
         grade: stretchedGrade(settings.grade, settings.words),
       });
@@ -118,10 +118,10 @@ export function useStoryStarter() {
   }
 
   const left = storiesLeft(limit, { on, most });
-  // Not when a grown-up's pick leaves no room for the extra story, or once it is made.
+  // Not while stars are off, when a grown-up's pick leaves no room for the extra story, or once it is made.
   const showStars =
     !trying &&
-    perDayWithin(limit, plan.most + 1) > plan.most &&
+    perDayWithin(limit, plan.most + mostExtra) > plan.most &&
     !(extraStories(days) && left === 0);
 
   let stop: StoryStop | undefined;
@@ -138,7 +138,7 @@ export function useStoryStarter() {
     tuckedAway: kindWords.tuckedAway,
     kind,
     pickKind: setKind,
-    length: settings.bookLength,
+    length: bookLengthOf(settings),
     /** Kept for the next books too. */
     pickLength: (bookLength: BookLength) => void ctrl.fetch(saveReaderSettings, { bookLength }),
     /** The little idea the family is building on, if they asked for one. */

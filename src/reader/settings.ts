@@ -36,6 +36,16 @@ export function bookLookOf({
   return bookLook ?? (schoolGrades.indexOf(grade) >= openFrom ? 'open' : 'picture');
 }
 
+/** How long a made book is: what the family picked, or short for the youngest until they do. */
+export function bookLengthOf({
+  bookLength,
+  grade,
+}: Pick<ReaderSettings, 'bookLength' | 'grade'>): BookLength {
+  return bookLength ?? (schoolGrades.indexOf(grade) >= mediumFrom ? 'medium' : 'short');
+}
+
+const mediumFrom = schoolGrades.indexOf('1');
+
 /** Books open to two pages from 3rd grade on. */
 const openFrom = schoolGrades.indexOf('3');
 
@@ -94,8 +104,8 @@ export class ReaderSettings extends Entity {
   readonly echoWait: EchoWait = 'normal';
   /** Whether the child was told how repeating goes, which happens once. */
   readonly echoExplained: boolean = false;
-  /** How long the books this family makes are. */
-  readonly bookLength: BookLength = 'medium';
+  /** How long the books this family makes are, once they pick; until then it goes by the grade. */
+  readonly bookLength: BookLength | null = null;
 
   static override key = 'ReaderSettings';
 

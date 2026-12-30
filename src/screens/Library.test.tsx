@@ -1,8 +1,8 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
-import { shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
+import { moodsOf, shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -53,7 +53,7 @@ describe('Library', () => {
   });
 
   it.each([
-    ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
+    ['moon-who-lost-her-slippers', 'Lullumi Favorites'],
     ['secret-tunnel-under-the-garden', 'Big Adventures'],
   ])('puts %s on the %s row', (id, shelf) => {
     renderLibrary();
@@ -78,11 +78,21 @@ describe('Library', () => {
 
   it('shows only bedtime stories when asked', () => {
     renderLibrary('bedtime');
-    const bedtime = stories.filter((s) => s.mood === 'bedtime');
+    const bedtime = stories.filter((s) => moodsOf(s).includes('bedtime'));
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(bedtime.length);
     expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
       'true',
     );
+  });
+
+  it('offers a book for both times under Daytime and under Bedtime', () => {
+    const title = 'The Earth Day Garden';
+    for (const mood of ['daytime', 'bedtime']) {
+      renderLibrary(mood);
+      const link = screen.getByLabelText(`Open ${title}`);
+      expect(link.getAttribute('href')).toBe('/read?book=earth-day-garden');
+      cleanup();
+    }
   });
 
   it.each(['spooky', 'toString', '__proto__'])(
