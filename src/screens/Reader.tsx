@@ -4,6 +4,7 @@ import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useTimeOfDay } from '@/modes/useMode';
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
@@ -28,13 +29,15 @@ export function Reader() {
   );
 }
 
-/** On slow internet this can take a while, so on the web a game lies over the spinner. */
+/** On slow internet this can take a while, so on the web a game lies over the spinner,
+    or by night a calm sky. */
 function OpeningBook() {
   const text = 'Opening the book…';
+  const { mode, settings } = useTimeOfDay();
   return (
     <View style={styles.opening}>
       <Waiting text={text} />
-      <StarTap text={text} />
+      <StarTap text={text} night={settings && mode === 'night'} />
     </View>
   );
 }

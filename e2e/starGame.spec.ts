@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-test('a child can play the star game while a book is still on its way', async ({ page }, info) => {
+test('by day a child can play the star game while a book is still on its way', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'phone', 'the same on every screen');
+  await page.addInitScript(() =>
+    localStorage.setItem('lullumi:mode-settings', JSON.stringify({ choice: 'day' })),
+  );
   // On slow internet most of the wait is for the app's scripts, so the game can't need them.
   let arrive = () => {};
   const arrived = new Promise<void>((resolve) => (arrive = resolve));
@@ -57,4 +62,42 @@ test('a child can play the star game while a book is still on its way', async ({
   arrive();
   await expect(page.getByRole('button', { name: /Open the book/ })).toBeVisible();
   await expect(page.locator('.star-tap')).toHaveCount(0);
+});
+
+test('by night a book opens from a friend who changes each time, without the game', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'the same on every screen');
+  await page.addInitScript(() =>
+    localStorage.setItem('lullumi:mode-settings', JSON.stringify({ choice: 'night' })),
+  );
+  let arrive = () => {};
+  const arrived = new Promise<void>((resolve) => (arrive = resolve));
+  // The book's own words come even later, once the app itself runs.
+  await page.route('**/*.js', async (route) => {
+    await arrived;
+    if (route.request().url().includes('/night-bakery')) await page.waitForTimeout(3000);
+    await route.continue();
+  });
+  await page.goto('./read?book=night-bakery', { waitUntil: 'commit' });
+  const seesFriend = async (name: string, line: RegExp) => {
+    await page.waitForTimeout(2500);
+    const card = page.locator('.night-friend-card').filter({ visible: true });
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText(name);
+    await expect(card).toContainText(line);
+    const picture = page.locator('.night-friend-card img:last-child').filter({ visible: true });
+    expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.getByText('Catch all the stars!')).toBeHidden();
+    await expect(page.getByRole('checkbox')).toHaveCount(0);
+  };
+  await seesFriend('Lumi', /His tail glows/);
+  arrive();
+  await expect(page.locator('.star-tap-night')).toHaveCount(1);
+  await seesFriend('Lumi', /His tail glows/);
+
+  await page.reload({ waitUntil: 'commit' });
+  await seesFriend('Luna', /nobody gets left behind/);
+  // The page still waits for the book's words.
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });

@@ -1,5 +1,5 @@
 import { Asset } from 'expo-asset';
-import { useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import leaping from '@/assets/brand/star-game/leaping.webp';
 import night from '@/assets/brand/star-game/night.webp';
@@ -7,9 +7,12 @@ import puff from '@/assets/brand/star-game/puff.webp';
 import spark from '@/assets/brand/star-game/spark.webp';
 import star from '@/assets/brand/star-game/star.webp';
 import striding from '@/assets/brand/star-game/striding.webp';
+import { openedAtNight } from '@/modes/nightAtOnce';
 import { brand, sans } from '@/theme/palette';
 
+import { NightFriend, nightFriendCss, pickNightFriend } from './NightFriend';
 import type { StarTapProps } from './StarTap';
+import { useHydrated } from './useHydrated';
 
 /** The clouds a star hides behind: the middle, in percent of the sky, and how far into a round's
     `peek` it comes out. */
@@ -57,14 +60,22 @@ const cheer = 1.6;
  * there from the start, out of sight until the round before is won.
  *
  * It fills the waiting place, after half a second. At first there is only the kid in the night sky,
- * so a book that opens quickly gets a picture, not a game that flashes by.
+ * so a book that opens quickly gets a picture, not a game that flashes by. Night mode is for winding
+ * down, so there a friend sits on a cloud instead.
  */
-export function StarTap({ text }: StarTapProps) {
+export function StarTap({ text, night: isNight }: StarTapProps) {
+  const time = isNight === undefined ? '' : isNight ? ' star-tap-night' : ' star-tap-day';
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <form className="star-tap" autoComplete="off" ref={usePlayOn()}>
+      <form className={`star-tap${time}`} autoComplete="off" ref={usePlayOn()}>
         <Art source={night} className="star-tap-sky" />
+        <NightFriend
+          text={text}
+          sky={<Art source={night} className="star-tap-sky" />}
+          cloud={<Art source={puff} />}
+          art={(source) => <Art source={source} late />}
+        />
         {/* The counts start here: they can't come in from the form, which keeps its own sizes. */}
         <span className="star-tap-kid">
           {rounds.map((_, n) => (
@@ -147,6 +158,8 @@ let leaving: { readonly moves: readonly CSSNumberish[][]; readonly caught: boole
  * on where the old one was, so a child who is playing notices nothing.
  */
 function usePlayOn() {
+  // The page's own wait has its friend already.
+  const [isAnother] = useState(useHydrated());
   const ref = useRef<HTMLFormElement>(null);
   useLayoutEffect(() => {
     const form = ref.current!;
@@ -160,7 +173,7 @@ function usePlayOn() {
       pieces.forEach((piece, p) =>
         movesOf(piece).forEach((move, m) => (move.currentTime = moves[p]?.[m] ?? 0)),
       );
-    }
+    } else if (isAnother) pickNightFriend();
     return () => {
       leaving = {
         moves: pieces.map((piece) => movesOf(piece).map((move) => move.currentTime ?? 0)),
@@ -169,7 +182,7 @@ function usePlayOn() {
       // The next game comes in the same step, or not at all.
       queueMicrotask(() => (leaving = undefined));
     };
-  }, []);
+  }, [isAnother]);
   return ref;
 }
 
@@ -198,13 +211,23 @@ function Star({
  * A picture that doesn't wait for the app's scripts. Otherwise Safari asks for it only after them,
  * and shows nothing move until then. All of the game's together are about 85 KB.
  */
-function Art({ source, className }: { readonly source: number; readonly className?: string }) {
+function Art({
+  source,
+  className,
+  late,
+}: {
+  readonly source: number;
+  readonly className?: string;
+  /** Fetched only once it shows. */
+  readonly late?: boolean;
+}) {
   return (
     <img
       src={Asset.fromModule(source).uri}
       alt=""
       draggable={false}
       fetchPriority="high"
+      loading={late ? 'lazy' : undefined}
       className={className}
     />
   );
@@ -234,6 +257,9 @@ const perRound = rounds
 .star-tap-count.star-tap-${n}::after{content:counter(caught-${n}) " / ${clouds.length + zooming}"}`;
   })
   .join('');
+
+/** By night; before the app knows, the page's own mark says so. */
+const atNight = `:is(.star-tap-night,.${openedAtNight} .star-tap:not(.star-tap-day))`;
 
 const css = `
 .star-tap{position:absolute;inset:0;overflow:hidden;container-type:size;background:${brand.night};color:${brand.moonlight};font-family:${sans};text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;animation:star-tap-in .4s .5s both}
@@ -275,7 +301,9 @@ const css = `
 .star-tap-words .star-tap-turn:not(.star-tap-count){animation:star-tap-won .6s ease-out}
 .star-tap-won{animation:star-tap-won .6s ease-out}
 .star-tap .star-tap-again{position:absolute;left:0;right:0;margin:auto;width:fit-content;top:36%;min-height:56px;padding:0 32px;border:0;border-radius:28px;background:${brand.moonlight};color:${brand.night};font:700 22px ${sans};cursor:inherit}${perRound}
-@supports not selector(:has(*)){.star-tap-turn:not(.star-tap-0),.star-tap-peek:not(.star-tap-0),.star-tap-zoom:not(.star-tap-0),.star-tap .star-tap-won{display:none}}
+${atNight}>:not(.night-friend){display:none!important}
+.star-tap:not(${atNight})>.night-friend{display:none}
+${nightFriendCss}@supports not selector(:has(*)){.star-tap-turn:not(.star-tap-0),.star-tap-peek:not(.star-tap-0),.star-tap-zoom:not(.star-tap-0),.star-tap .star-tap-won{display:none}}
 @keyframes star-tap-in{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 @keyframes star-tap-float{from{transform:translateY(-4%) rotate(-5deg)}to{transform:translateY(4%) rotate(6deg)}}
 @keyframes star-tap-peek{0%,30%,100%{transform:scale(.8)}42%,82%{transform:translateY(-68%) rotate(-8deg)}62%{transform:translateY(-74%) rotate(8deg)}}
