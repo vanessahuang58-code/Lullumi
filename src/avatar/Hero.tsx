@@ -103,6 +103,8 @@ const blinking = {
   transformOrigin: '50% 86%',
   animationDuration: '7.4s',
   animationDelay: '1.2s',
+  // Without it the closed lashes lie on the open eyes until the first blink's delay is over.
+  animationFillMode: 'backwards',
   animationIterationCount: 'infinite',
   animationTimingFunction: 'ease-in-out',
 } as const;
@@ -450,11 +452,12 @@ function Eyes({ look, still }: { readonly look: LookValues; readonly still: bool
     </>
   );
   if (still) return eyes(box);
-  return lids.map(([x, y, width, height]) => {
+  return lids.map(([x, y, width, height], side) => {
     const at: Face['box'] = [-x, -y, box[2], box[3]];
     return (
       <View
-        key={x}
+        // The same two eyes for every face, so a new shape doesn't start the blink over.
+        key={side}
         pointerEvents="none"
         style={{
           position: 'absolute',
