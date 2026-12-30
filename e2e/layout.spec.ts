@@ -130,11 +130,12 @@ async function logIn(page: Page) {
   ] as const);
 }
 
-/** What each of the dashboard's tips is about, in order. */
+/** What each of the dashboard's tips is about, in order; `undefined` points at nothing. */
 const tipTargets = [
   'Dress up my character',
   'My Library',
   'Make a Story',
+  undefined,
   'Lumiverse Stories',
   'Games & Learning',
   'Star Shop',
@@ -151,15 +152,21 @@ test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
   for (const name of tipTargets) {
     const [box, light] = [page.getByTestId('tip-words'), page.getByTestId('tip-light')];
     // Once the words have popped up and the light has moved there.
-    for (const moving of [box, light])
+    for (const moving of name ? [box, light] : [box])
       await moving.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const words = (await box.boundingBox())!;
-    const lit = (await light.boundingBox())!;
     expect(words.x).toBeGreaterThanOrEqual(0);
     expect(words.y).toBeGreaterThanOrEqual(0);
     expect(words.x + words.width).toBeLessThanOrEqual(width);
     expect(words.y + words.height).toBeLessThanOrEqual(height);
+    // A tap on a corner of the screen is enough: anywhere shows the next.
+    const next = () => page.mouse.click(5, height / 2);
+    if (!name) {
+      await next();
+      continue;
+    }
     // The light is on the thing itself.
+    const lit = (await light.boundingBox())!;
     const about = page.getByRole(name instanceof RegExp ? 'button' : 'link', { name });
     const thing = (await about.boundingBox())!;
     const [x, y] = [thing.x + thing.width / 2, thing.y + thing.height / 2];
@@ -167,8 +174,7 @@ test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
     expect(y > lit.y && y < lit.y + lit.height, `${name} is lit`).toBe(true);
     // They never cover what they are about.
     expect(words.y >= lit.y + lit.height || words.y + words.height <= lit.y).toBe(true);
-    // A tap on a corner of the screen is enough: anywhere shows the next.
-    await page.mouse.click(5, height / 2);
+    await next();
   }
   await expect(shown).toBeHidden();
 });

@@ -4,6 +4,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import arrowPicture from '@/assets/dashboard/tip-arrow.svg';
+import { crewPictures, findFriend, mainIds } from '@/crew/friends';
 import type { TimeOfDay } from '@/modes/time';
 import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
@@ -12,7 +13,16 @@ import { ReadToMe } from '@/ui/ReadToMe';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
-import { arrow, boxIn, isMeasured, layTip, tips, type Box, type MeasuredTarget } from './tipList';
+import {
+  arrow,
+  boxIn,
+  companionRoles,
+  isMeasured,
+  layTip,
+  tips,
+  type Box,
+  type MeasuredTarget,
+} from './tipList';
 
 /**
  * A first visit's tour of the dashboard: everything goes dim but one thing, and
@@ -44,12 +54,14 @@ export function Tips({
     );
   }, [measured, at, screen.width, screen.height]);
   const seen = found?.of === at ? found.box : undefined;
-  const box = isMeasured(at) ? seen : boxIn(scene, at, time);
+  const meeting = at === 'companions';
+  const box = isMeasured(at) ? seen : meeting ? undefined : boxIn(scene, at, time);
   const last = index === tips.length - 1;
   const next = () => (last ? onDone() : setIndex(index + 1));
   const lay = box && layTip(box, screen);
   return (
     <View style={styles.over} accessibilityViewIsModal testID="tips">
+      {meeting && <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />}
       {box && (
         <Animated.View
           testID="tip-light"
@@ -77,33 +89,40 @@ export function Tips({
         />
       </View>
       {lay && (
-        <>
-          <Animated.View
-            key={`arrow ${at}`}
-            pointerEvents="none"
-            style={[styles.arrow, lay.arrow, !still && motion.nudging]}
-          >
-            <Image
-              source={arrowPicture}
-              accessible={false}
-              style={[
-                StyleSheet.absoluteFill,
-                { transform: [{ scaleX: lay.fromRight ? 1 : -1 }, { scaleY: lay.above ? 1 : -1 }] },
-              ]}
-            />
-          </Animated.View>
+        <Animated.View
+          key={`arrow ${at}`}
+          pointerEvents="none"
+          style={[styles.arrow, lay.arrow, !still && motion.nudging]}
+        >
+          <Image
+            source={arrowPicture}
+            accessible={false}
+            style={[
+              StyleSheet.absoluteFill,
+              { transform: [{ scaleX: lay.fromRight ? 1 : -1 }, { scaleY: lay.above ? 1 : -1 }] },
+            ]}
+          />
+        </Animated.View>
+      )}
+      {(lay || meeting) && (
+        <View style={styles.middle} pointerEvents="box-none">
           <Animated.View
             key={`words ${at}`}
             testID="tip-words"
             pointerEvents="box-none"
-            style={[styles.words, lay.words, !still && motion.popping]}
+            style={[
+              styles.words,
+              lay ? [styles.placed, lay.words] : { width: Math.min(340, screen.width - 32) },
+              !still && motion.popping,
+            ]}
           >
             <View style={styles.row} pointerEvents="box-none">
-              <ReadToMe size="small" text={say} />
+              <ReadToMe size="small" text={meeting ? `${say} ${introductions}` : say} />
               <View pointerEvents="none" style={styles.fill} accessibilityLiveRegion="polite">
                 <Text style={styles.say}>{say}</Text>
               </View>
             </View>
+            {meeting && <Companions />}
             <View style={styles.row} pointerEvents="none">
               <View style={styles.dots}>
                 {tips.map((tip, i) => (
@@ -123,8 +142,35 @@ export function Tips({
               </Pressable>
             )}
           </Animated.View>
-        </>
+        </View>
       )}
+    </View>
+  );
+}
+
+const companions = mainIds.map((id) => ({
+  id,
+  name: findFriend(id)!.name,
+  role: companionRoles[id],
+}));
+const introductions = companions.map(({ name, role }) => `${name}. ${role}.`).join(' ');
+
+/** The four main friends, two by two, each with a name and what they're like. */
+function Companions() {
+  return (
+    <View style={styles.companions} pointerEvents="none">
+      {companions.map(({ id, name, role }) => (
+        <View key={id} style={styles.companion}>
+          <Image
+            source={crewPictures[id]}
+            accessible={false}
+            contentFit="contain"
+            style={styles.portrait}
+          />
+          <Text style={styles.name}>{name}</Text>
+          <Text style={styles.hint}>{role}</Text>
+        </View>
+      ))}
     </View>
   );
 }
@@ -138,8 +184,11 @@ const styles = StyleSheet.create({
   over: { ...StyleSheet.absoluteFill, zIndex: 2, overflow: 'hidden' },
   light: { position: 'absolute' },
   arrow: { position: 'absolute', width: arrow.width, height: arrow.height },
+  dim: { backgroundColor: reward.tipDim },
+  /** Words that point at nothing stand in the middle of this. */
+  middle: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  placed: { position: 'absolute' },
   words: {
-    position: 'absolute',
     gap: 12,
     padding: 16,
     borderRadius: 26,
@@ -151,6 +200,10 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   fill: { flex: 1, paddingRight: 14 },
   say: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 600 },
+  companions: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
+  companion: { width: '50%', alignItems: 'center' },
+  portrait: { width: 112, height: 112 },
+  name: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 700 },
   dots: { flex: 1, flexDirection: 'row', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: reward.track },
   lit: { backgroundColor: reward.star },

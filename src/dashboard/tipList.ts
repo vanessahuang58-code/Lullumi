@@ -1,3 +1,4 @@
+import type { mainIds } from '@/crew/friends';
 import type { TimeOfDay } from '@/modes/time';
 
 import type { Scene } from './arch';
@@ -13,8 +14,11 @@ export interface Box {
 
 type PlaceName = keyof typeof openPlaces;
 
-/** What a tip points at: a floating place, or something in the middle or along the bottom. */
-export type TipTarget = PlaceName | 'hero' | MeasuredTarget;
+/**
+ * What a tip is about: a floating place, or something in the middle or along the bottom. The
+ * companions aren't on the dashboard, so their tip shows them itself, in the middle.
+ */
+export type TipTarget = PlaceName | 'hero' | 'companions' | MeasuredTarget;
 /** What stands where the page puts it, so it is measured there. */
 export type MeasuredTarget = 'goals' | 'parents';
 export const isMeasured = (at: TipTarget): at is MeasuredTarget =>
@@ -30,12 +34,21 @@ export const tips: readonly Tip[] = [
   { at: 'hero', say: 'This is you! Tap yourself or your pet to dress up.' },
   { at: 'library', say: 'All your books live here.' },
   { at: 'make', say: 'Make up your very own story here.' },
-  { at: 'lumiverse', say: 'Fly from planet to planet. Each one is a story!' },
+  { at: 'companions', say: 'Meet your companions! They go on adventures with you.' },
+  { at: 'lumiverse', say: 'Each planet is a companion story. Start with Lumi’s!' },
   { at: 'games', say: 'Play games and learn new words.' },
   { at: 'shop', say: 'Reading wins stars. Spend them here!' },
   { at: 'goals', say: 'Not sure what to do next? Tap here!' },
   { at: 'parents', say: 'Grown-ups, set bedtime and more here.' },
 ];
+
+/** What each main friend is to the others, in a few words (from the crew's own page). */
+export const companionRoles: Readonly<Record<(typeof mainIds)[number], string>> = {
+  lumi: 'The explorer',
+  luna: 'The night guide',
+  dream: 'The party maker',
+  nova: 'The cool cat',
+};
 
 const placeNames = Object.keys(openPlaces) as PlaceName[];
 
