@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { ownGlow } from './glowMarks';
 import { usePointed } from './usePointed';
 
 /**
@@ -28,6 +29,7 @@ export function Livens({
   const { pointed, pointing } = usePointed();
   return (
     <Animated.View
+      {...ownGlow}
       {...pointing}
       style={[style, motion.growing, pointed && !still && { transform: [{ scale: grow }] }]}
     >

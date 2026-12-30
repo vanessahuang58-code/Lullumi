@@ -1,7 +1,8 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
+import { glowHere } from '@/ui/glowMarks';
 import { Image } from '@/ui/Image';
 import { Link, type Href } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { moodLabel, moodsOf, type Story } from './catalog';
 
@@ -24,11 +25,13 @@ export function StoryCard({
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
-          <Image
-            source={story.cover}
-            style={styles.cover}
-            accessibilityLabel={`Cover of ${story.title}`}
-          />
+          <View {...glowHere}>
+            <Image
+              source={story.cover}
+              style={styles.cover}
+              accessibilityLabel={`Cover of ${story.title}`}
+            />
+          </View>
           <Text role="label" style={big && styles.bigTitle}>
             {story.title}
           </Text>
