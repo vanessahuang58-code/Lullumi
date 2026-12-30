@@ -9,6 +9,7 @@ import { StarIcon } from '@/ui/StarIcon';
 
 import { goalInfo, type GoalNow } from './goalInfo';
 import type { GoalId } from './goals';
+import { goalSound, goalWords } from './goalVoice';
 
 /** A goal with its friend: what it asks, what it gives and how far along the child is. */
 export function GoalCard({
@@ -24,7 +25,7 @@ export function GoalCard({
   readonly family?: string;
 }) {
   const { goal, title, at, of, done, gives } = now;
-  const { friend, how } = goalInfo[goal];
+  const { friend } = goalInfo[goal];
   const win = done
     ? gives === 'star'
       ? 'You won a star!'
@@ -77,7 +78,8 @@ export function GoalCard({
       <View>
         <ReadToMe
           size="small"
-          text={`${title}. ${done ? 'You did it!' : `${how} ${win}.`}`}
+          text={goalWords(now)}
+          sound={goalSound(now)}
           label={`Read this goal out loud: ${title}`}
         />
       </View>

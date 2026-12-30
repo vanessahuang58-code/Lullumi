@@ -2,6 +2,7 @@ import { DataProvider } from '@data-client/react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
+import { setSoundsOff } from '@/crew/sounds';
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
 import { forget, save } from '@/storage/device';
@@ -21,6 +22,18 @@ jest.mock('@supabase/supabase-js', () => ({
 }));
 
 const mockPush = jest.fn();
+/** Stands in for the voice: what it says, and how it stops. */
+const mockSay = jest.fn();
+const mockHush = jest.fn();
+jest.mock('@/reading/speech', () => ({
+  ...jest.requireActual<object>('@/reading/speech'),
+  say: (words: string) => {
+    mockSay(words);
+    return mockHush;
+  },
+  hush: () => mockHush(),
+}));
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
@@ -112,6 +125,35 @@ describe('Dashboard', () => {
     expect(mockPush).toHaveBeenLastCalledWith('/library');
     fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
     expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+  });
+
+  it("reads the scroll's top goal out loud, and any other from its button", async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    mockSay.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
+    expect(mockSay.mock.calls).toEqual([
+      ['Make your character. Pick your hair, your clothes and your friend. Win a present.'],
+    ]);
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Read this goal out loud: Finish your first book' }),
+    );
+    expect(mockSay).toHaveBeenLastCalledWith(expect.stringMatching(/^Finish your first book\. /));
+    mockHush.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
+    expect(mockHush).toHaveBeenCalled();
+  });
+
+  it('leaves the reading to the buttons when sounds are off', async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    act(() => setSoundsOff(true));
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    mockSay.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
+    expect(mockSay).not.toHaveBeenCalled();
+    act(() => setSoundsOff(false));
   });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {
