@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { CountVisits } from '@/account/CountVisits';
 import { ModeRoot } from '@/modes/ModeRoot';
 import { ClickStars } from '@/ui/ClickStars';
+import { HoldOpens } from '@/ui/HoldOpens';
 import { Sky } from '@/ui/Sky';
 import { TabTitle } from '@/ui/TabTitle';
 
@@ -28,6 +29,7 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
           </ThemeProvider>
           <ClickStars />
+          <HoldOpens />
         </ModeRoot>
       </GestureHandlerRootView>
     </DataProvider>
