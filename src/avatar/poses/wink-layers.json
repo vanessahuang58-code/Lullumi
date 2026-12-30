@@ -1,10 +1,6 @@
 {
   "girl": {
-    "head": {
-      "at": [206, 198.5],
-      "by": [-14.0, 4.4],
-      "tilt": -4
-    },
+    "head": { "at": [206, 198.5], "by": [-14.0, 4.4], "tilt": -4 },
     "neck": [-23, 1],
     "closed": [1],
     "laughs": false,
@@ -139,127 +135,39 @@
       }
     ],
     "bottoms": [
-      {
-        "name": "Wide jeans",
-        "box": [152.0, 276.0, 198.0, 224.0]
-      },
-      {
-        "name": "Joggers",
-        "box": [152.0, 276.0, 186.0, 218.0],
-        "tucks": true
-      },
-      {
-        "name": "Cuffed jeans",
-        "box": [154.0, 276.0, 192.0, 224.0]
-      },
-      {
-        "name": "Cargo pants",
-        "box": [154.0, 276.0, 182.0, 220.0],
-        "tucks": true
-      },
-      {
-        "name": "Leggings",
-        "box": [156.0, 276.0, 178.0, 216.0],
-        "tucks": true
-      },
-      {
-        "name": "Skinny jeans",
-        "box": [154.0, 276.0, 182.0, 218.0],
-        "tucks": true
-      },
-      {
-        "name": "Ruffle skirt",
-        "box": [126.0, 276.0, 210.0, 170.0]
-      },
-      {
-        "name": "Twirl skirt",
-        "box": [122.0, 276.0, 214.0, 164.0]
-      },
-      {
-        "name": "Button skirt",
-        "box": [138.0, 276.0, 186.0, 164.0]
-      },
-      {
-        "name": "Pleated skirt",
-        "box": [128.0, 276.0, 208.0, 172.0]
-      },
-      {
-        "name": "Pom-pom skirt",
-        "box": [114.0, 276.0, 232.0, 174.0]
-      },
-      {
-        "name": "Corduroy pants",
-        "box": [154.0, 276.0, 192.0, 226.0]
-      },
-      {
-        "name": "Shorts",
-        "box": [150.0, 302.0, 156.0, 114.0]
-      },
-      {
-        "name": "Short overalls",
-        "box": [142.0, 190.0, 158.0, 216.0]
-      },
-      {
-        "name": "Long overalls",
-        "box": [142.0, 190.0, 204.0, 312.0]
-      },
-      {
-        "name": "Karate pants",
-        "box": [152.0, 330.0, 190.0, 158.0]
-      },
-      {
-        "name": "Pirate skirt",
-        "box": [120.0, 290.0, 224.0, 164.0]
-      }
+      { "name": "Wide jeans", "box": [152.0, 276.0, 198.0, 224.0] },
+      { "name": "Joggers", "box": [152.0, 276.0, 186.0, 218.0], "tucks": true },
+      { "name": "Cuffed jeans", "box": [154.0, 276.0, 192.0, 224.0] },
+      { "name": "Cargo pants", "box": [154.0, 276.0, 182.0, 220.0], "tucks": true },
+      { "name": "Leggings", "box": [156.0, 276.0, 178.0, 216.0], "tucks": true },
+      { "name": "Skinny jeans", "box": [154.0, 276.0, 182.0, 218.0], "tucks": true },
+      { "name": "Ruffle skirt", "box": [126.0, 276.0, 210.0, 170.0] },
+      { "name": "Twirl skirt", "box": [122.0, 276.0, 214.0, 164.0] },
+      { "name": "Button skirt", "box": [138.0, 276.0, 186.0, 164.0] },
+      { "name": "Pleated skirt", "box": [128.0, 276.0, 208.0, 172.0] },
+      { "name": "Pom-pom skirt", "box": [114.0, 276.0, 232.0, 174.0] },
+      { "name": "Corduroy pants", "box": [154.0, 276.0, 192.0, 226.0] },
+      { "name": "Shorts", "box": [150.0, 276.0, 156.0, 140.0] },
+      { "name": "Short overalls", "box": [142.0, 190.0, 158.0, 216.0] },
+      { "name": "Long overalls", "box": [142.0, 190.0, 204.0, 312.0] },
+      { "name": "Karate pants", "box": [152.0, 330.0, 190.0, 158.0] },
+      { "name": "Pirate skirt", "box": [120.0, 290.0, 224.0, 164.0] }
     ],
     "shoes": [
-      {
-        "name": "Star sneakers",
-        "box": [162.0, 390.0, 240.0, 168.0]
-      },
-      {
-        "name": "Slip-ons",
-        "box": [164.0, 420.0, 240.0, 136.0]
-      },
-      {
-        "name": "Canvas sneakers",
-        "box": [162.0, 412.0, 240.0, 144.0]
-      },
-      {
-        "name": "Lace-up boots",
-        "box": [164.0, 400.0, 238.0, 158.0]
-      },
-      {
-        "name": "Chunky sneakers",
-        "box": [162.0, 396.0, 242.0, 162.0]
-      },
-      {
-        "name": "Bow flats",
-        "box": [166.0, 400.0, 234.0, 156.0]
-      },
-      {
-        "name": "Fluffy boots",
-        "box": [160.0, 412.0, 242.0, 144.0]
-      },
-      {
-        "name": "Rain boots",
-        "box": [164.0, 398.0, 236.0, 158.0]
-      },
-      {
-        "name": "Space boots",
-        "box": [160.0, 406.0, 240.0, 152.0]
-      }
+      { "name": "Star sneakers", "box": [162.0, 390.0, 240.0, 168.0] },
+      { "name": "Slip-ons", "box": [164.0, 420.0, 240.0, 136.0] },
+      { "name": "Canvas sneakers", "box": [162.0, 412.0, 240.0, 144.0] },
+      { "name": "Lace-up boots", "box": [164.0, 400.0, 238.0, 158.0] },
+      { "name": "Chunky sneakers", "box": [162.0, 396.0, 242.0, 162.0] },
+      { "name": "Bow flats", "box": [166.0, 400.0, 234.0, 156.0] },
+      { "name": "Fluffy boots", "box": [160.0, 412.0, 242.0, 144.0] },
+      { "name": "Rain boots", "box": [164.0, 398.0, 236.0, 158.0] },
+      { "name": "Space boots", "box": [160.0, 406.0, 240.0, 152.0] }
     ],
-    "hairTo": {
-      "Messy top bun": 200
-    }
+    "hairTo": { "Messy top bun": 200 }
   },
   "boy": {
-    "head": {
-      "at": [180, 256.5],
-      "by": [-1.0, 46.3],
-      "tilt": -7
-    },
+    "head": { "at": [180, 256.5], "by": [-1.0, 46.3], "tilt": -7 },
     "neck": [1, 33],
     "closed": [1],
     "laughs": false,
@@ -394,125 +302,40 @@
       }
     ],
     "bottoms": [
-      {
-        "name": "Slacks",
-        "box": [146.0, 306.0, 220.0, 352.0]
-      },
-      {
-        "name": "Cargo pants",
-        "box": [144.0, 306.0, 222.0, 346.0]
-      },
-      {
-        "name": "Pleated pants",
-        "box": [142.0, 306.0, 224.0, 348.0]
-      },
-      {
-        "name": "Chinos",
-        "box": [146.0, 306.0, 216.0, 348.0]
-      },
-      {
-        "name": "Suit pants",
-        "box": [144.0, 306.0, 218.0, 348.0]
-      },
-      {
-        "name": "Cuffed jeans",
-        "box": [144.0, 306.0, 222.0, 350.0]
-      },
-      {
-        "name": "Straight jeans",
-        "box": [146.0, 418.0, 222.0, 244.0]
-      },
-      {
-        "name": "Pleated shorts",
-        "box": [144.0, 306.0, 190.0, 280.0]
-      },
-      {
-        "name": "Linen pants",
-        "box": [144.0, 306.0, 218.0, 342.0]
-      },
-      {
-        "name": "Checked trousers",
-        "box": [144.0, 306.0, 220.0, 348.0],
-        "tucks": true
-      },
-      {
-        "name": "Joggers",
-        "box": [146.0, 306.0, 214.0, 348.0],
-        "tucks": true
-      },
-      {
-        "name": "Shorts",
-        "box": [144.0, 306.0, 190.0, 282.0]
-      },
-      {
-        "name": "Sport shorts",
-        "box": [142.0, 306.0, 184.0, 264.0]
-      },
-      {
-        "name": "Striped joggers",
-        "box": [146.0, 306.0, 214.0, 348.0],
-        "tucks": true
-      },
-      {
-        "name": "Long shorts",
-        "box": [144.0, 306.0, 200.0, 304.0]
-      },
-      {
-        "name": "Rolled chinos",
-        "box": [144.0, 418.0, 220.0, 232.0]
-      },
+      { "name": "Slacks", "box": [146.0, 306.0, 220.0, 352.0] },
+      { "name": "Cargo pants", "box": [144.0, 306.0, 222.0, 346.0] },
+      { "name": "Pleated pants", "box": [142.0, 306.0, 224.0, 348.0] },
+      { "name": "Chinos", "box": [146.0, 306.0, 216.0, 348.0] },
+      { "name": "Suit pants", "box": [144.0, 306.0, 218.0, 348.0] },
+      { "name": "Cuffed jeans", "box": [144.0, 306.0, 222.0, 350.0] },
+      { "name": "Straight jeans", "box": [146.0, 394.0, 222.0, 268.0] },
+      { "name": "Pleated shorts", "box": [144.0, 306.0, 190.0, 280.0] },
+      { "name": "Linen pants", "box": [144.0, 306.0, 218.0, 342.0] },
+      { "name": "Checked trousers", "box": [144.0, 306.0, 220.0, 348.0], "tucks": true },
+      { "name": "Joggers", "box": [146.0, 306.0, 214.0, 348.0], "tucks": true },
+      { "name": "Shorts", "box": [144.0, 306.0, 190.0, 282.0] },
+      { "name": "Sport shorts", "box": [142.0, 306.0, 184.0, 264.0] },
+      { "name": "Striped joggers", "box": [146.0, 306.0, 214.0, 348.0], "tucks": true },
+      { "name": "Long shorts", "box": [144.0, 306.0, 200.0, 304.0] },
+      { "name": "Rolled chinos", "box": [144.0, 418.0, 220.0, 232.0] },
       {
         "name": "Karate pants",
         "box": [142.0, 458.0, 220.0, 182.0],
         "under": [146.0, 472.0, 234.0, 194.0]
       },
-      {
-        "name": "Pirate pants",
-        "box": [142.0, 426.0, 216.0, 214.0],
-        "tucks": true
-      },
-      {
-        "name": "Basketball shorts",
-        "box": [140.0, 438.0, 194.0, 144.0]
-      }
+      { "name": "Pirate pants", "box": [142.0, 426.0, 216.0, 214.0], "tucks": true },
+      { "name": "Basketball shorts", "box": [140.0, 438.0, 194.0, 144.0] }
     ],
     "shoes": [
-      {
-        "name": "White sneakers",
-        "box": [152.0, 512.0, 282.0, 210.0]
-      },
-      {
-        "name": "Slip-ons",
-        "box": [152.0, 568.0, 282.0, 152.0]
-      },
-      {
-        "name": "Canvas sneakers",
-        "box": [152.0, 560.0, 282.0, 160.0]
-      },
-      {
-        "name": "High-tops",
-        "box": [154.0, 510.0, 280.0, 208.0]
-      },
-      {
-        "name": "Running shoes",
-        "box": [154.0, 510.0, 278.0, 210.0]
-      },
-      {
-        "name": "Loafers",
-        "box": [156.0, 554.0, 278.0, 168.0]
-      },
-      {
-        "name": "Adventure boots",
-        "box": [154.0, 540.0, 280.0, 182.0]
-      },
-      {
-        "name": "Chunky sneakers",
-        "box": [152.0, 512.0, 284.0, 210.0]
-      },
-      {
-        "name": "Rain boots",
-        "box": [152.0, 542.0, 282.0, 178.0]
-      }
+      { "name": "White sneakers", "box": [152.0, 512.0, 282.0, 210.0] },
+      { "name": "Slip-ons", "box": [152.0, 568.0, 282.0, 152.0] },
+      { "name": "Canvas sneakers", "box": [152.0, 560.0, 282.0, 160.0] },
+      { "name": "High-tops", "box": [154.0, 510.0, 280.0, 208.0] },
+      { "name": "Running shoes", "box": [154.0, 510.0, 278.0, 210.0] },
+      { "name": "Loafers", "box": [156.0, 554.0, 278.0, 168.0] },
+      { "name": "Adventure boots", "box": [154.0, 540.0, 280.0, 182.0] },
+      { "name": "Chunky sneakers", "box": [152.0, 512.0, 284.0, 210.0] },
+      { "name": "Rain boots", "box": [152.0, 542.0, 282.0, 178.0] }
     ]
   }
 }

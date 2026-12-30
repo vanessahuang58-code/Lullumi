@@ -93,8 +93,8 @@ export const poseNames = Object.keys(sheets) as readonly PoseName[];
 
 /** How much higher the head sits for each face, so every chin meets the pose's neck. */
 const headUp: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
-  girl: { Slim: 14, Angular: 7, 'Round cheeks': 10 },
-  boy: { Slim: 18, Angular: 13, 'Round cheeks': 15 },
+  girl: { Slim: 14, 'Round cheeks': 10 },
+  boy: { Round: -6, Slim: 18, 'Round cheeks': 15 },
 };
 
 export const poseArt = (pose: PoseName, kid: Kid) => ({
