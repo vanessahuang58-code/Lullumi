@@ -63,12 +63,15 @@ function Machines() {
         <Text role="headingSm" accessibilityLabel={`${arcade.stars} stars`}>
           {`⭐ ${arcade.stars}`}
         </Text>
-        <Choices
-          label="Grade"
-          options={grades.map((grade) => ({ value: String(grade), text: gradeLabel(grade) }))}
-          value={String(arcade.grade)}
-          onChange={(value) => pickGrade(Number(value) as Grade)}
-        />
+        {/* On the smallest phones the last grade goes under the others. */}
+        <View style={styles.grades}>
+          <Choices
+            label="Grade"
+            options={grades.map((grade) => ({ value: String(grade), text: gradeLabel(grade) }))}
+            value={String(arcade.grade)}
+            onChange={(value) => pickGrade(Number(value) as Grade)}
+          />
+        </View>
       </Inline>
       <Stack gap="3">
         <Livens round={999} style={styles.words}>
@@ -199,6 +202,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 }
 
 const styles = StyleSheet.create({
+  grades: { flexShrink: 1 },
   // Room for whole words, or they go under the picture, on the smallest phones.
   about: { flexGrow: 1, flexShrink: 1, flexBasis: 72 },
   grow: { flex: 1, flexShrink: 1 },
