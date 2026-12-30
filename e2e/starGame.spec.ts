@@ -86,8 +86,9 @@ test('by night a book opens from a friend who changes each time, without the gam
     await expect(card).toHaveCount(1);
     await expect(card).toContainText(name);
     await expect(card).toContainText(line);
-    const picture = page.locator('.night-friend-card img:last-child').filter({ visible: true });
+    const picture = page.locator('.night-friend-card .night-friend-self').filter({ visible: true });
     expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(picture).toHaveCSS('opacity', '1');
     await expect(page.getByText('Catch all the stars!')).toBeHidden();
     await expect(page.getByRole('checkbox')).toHaveCount(0);
   };
@@ -102,7 +103,16 @@ test('by night a book opens from a friend who changes each time, without the gam
   await expect(page.locator('.star-tap-night')).toHaveCount(1);
   await seesFriend('Lumi', /His tail glows/);
 
+  // A friend whose picture is still coming in isn't drawn yet, so never by half.
+  let showLuna = () => {};
+  const lunaCame = new Promise<void>((resolve) => (showLuna = resolve));
+  await page.route('**/luna*.webp', async (route) => {
+    await lunaCame;
+    await route.continue();
+  });
   await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('.night-friend-1 .night-friend-self')).toHaveCSS('opacity', '0');
+  showLuna();
   await seesFriend('Luna', /nobody gets left behind/);
   await expect(page.getByRole('button', { name: /Open the book/ })).toBeVisible();
   await expect(page.locator('.star-tap')).toHaveCount(0);

@@ -74,7 +74,7 @@ export function StarTap({ text, night: isNight }: StarTapProps) {
           text={text}
           sky={<Art source={night} className="star-tap-sky" />}
           cloud={<Art source={puff} />}
-          art={(source) => <Art source={source} late />}
+          art={(source, className) => <Art source={source} className={className} late />}
         />
         {/* The counts start here: they can't come in from the form, which keeps its own sizes. */}
         <span className="star-tap-kid">

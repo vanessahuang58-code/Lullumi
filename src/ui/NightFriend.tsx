@@ -53,7 +53,7 @@ const cards = [0, 1].flatMap((n) =>
 
 /**
  * Picks the friend the next night wait shows, so each one shows somebody else. It also runs as a
- * script of its own in the page (`pickFirstNightFriend`), so it can't use anything from around it.
+ * script of its own in the page (`startNightFriends`), so it can't use anything from around it.
  */
 function pick(key: string, count: number) {
   let n = 0;
@@ -70,8 +70,30 @@ const key = storageKey('night-friend');
 
 export const pickNightFriend = () => pick(key, cards.length);
 
-/** For a page that opens on a book, before anything shows. */
-export const pickFirstNightFriend = `if(location.pathname.endsWith('/read'))(${pick})(${JSON.stringify(key)},${cards.length})`;
+/**
+ * Notes on the page which pictures have come in whole, so none shows half drawn on slow internet.
+ * The page keeps the note, not the picture, so the app's own copy of a friend shows at once. It
+ * runs in the page like `pick`, before the app does.
+ */
+function noteWholePictures() {
+  const whole = document.documentElement.dataset;
+  document.addEventListener(
+    'load',
+    (event) => {
+      const picture = event.target as Element;
+      const card = picture.closest('.night-friend-card');
+      if (!card) return;
+      const name =
+        picture.className === 'night-friend-self' ? card.className.split('-').pop() : 'cloud';
+      const noted = whole.wholePictures || '';
+      if (!noted.includes(` ${name}`)) whole.wholePictures = `${noted} ${name}`;
+    },
+    true,
+  );
+}
+
+/** For every page, before anything shows; one that opens on a book also needs its first friend. */
+export const startNightFriends = `(${noteWholePictures})();if(location.pathname.endsWith('/read'))(${pick})(${JSON.stringify(key)},${cards.length})`;
 
 /** A friend on a cloud, under a sky of their own, who they are, and a bar that fills: what Night mode shows in a wait. */
 export function NightFriend({
@@ -83,7 +105,7 @@ export function NightFriend({
   readonly text: string;
   readonly sky: ReactNode;
   readonly cloud: ReactNode;
-  readonly art: (source: number) => ReactNode;
+  readonly art: (source: number, className: string) => ReactNode;
 }) {
   return (
     <div className="night-friend">
@@ -98,7 +120,7 @@ export function NightFriend({
             {cloud}
             {cloud}
             {cloud}
-            {art(picture)}
+            {art(picture, 'night-friend-self')}
           </div>
           <b>{name}</b>
           <strong>{title}</strong>
@@ -116,6 +138,16 @@ export function NightFriend({
     </div>
   );
 }
+
+const notWholeYet = friends
+  .map(({ name }) => name.toLowerCase())
+  .map(
+    (name) => `html:not([data-whole-pictures~="${name}"]) .night-friend-${name} .night-friend-self`,
+  )
+  .concat(
+    'html:not([data-whole-pictures~="cloud"]) .night-friend-picture img:not(.night-friend-self)',
+  )
+  .join();
 
 const which = cards
   .map((_, n) => `[data-night-friend="${n}"] .night-friend-${n}`)
@@ -143,6 +175,8 @@ export const nightFriendCss = `
 .night-friend-picture img:nth-child(2){left:50%;bottom:-13%}
 .night-friend-picture img:nth-child(3){left:14%;width:72%;bottom:-21%}
 .night-friend-picture img:last-child{position:relative;left:0;bottom:4%;width:84%;filter:brightness(.94);animation:night-friend-breathe 5s ease-in-out infinite alternate;transform-origin:50% 100%}
+.night-friend-picture img{transition:opacity .4s}
+:is(${notWholeYet}){opacity:0}
 .night-friend-card b{font-size:46px;line-height:1.15}
 .night-friend-card strong{font-size:21px;font-weight:700;opacity:.92}
 .night-friend-card p{margin:12px 0 0;min-height:3.1em;font-size:20px;line-height:1.5;text-wrap:balance}
