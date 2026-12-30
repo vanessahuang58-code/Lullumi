@@ -52,14 +52,14 @@ describe('TopBar', () => {
     mockSession = { user: parent };
     save('reader-settings', { name: 'Mia Rose' });
     await renderBar();
-    expect(links()).toEqual([meter, 'Settings', 'Mia, my character']);
+    expect(links()).toEqual([meter, 'Settings', 'Mia, my dashboard']);
     expect(screen.queryByText(/@|example/)).toBeNull();
   });
 
   it('shows the email up to the @ until there is a name', async () => {
     mockSession = { user: parent };
     await renderBar();
-    expect(links()).toEqual([meter, 'Settings', 'sam.lee, my character']);
+    expect(links()).toEqual([meter, 'Settings', 'sam.lee, my dashboard']);
   });
 
   it('asks a parent who came through Google without an OK to finish signing up', async () => {

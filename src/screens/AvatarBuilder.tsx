@@ -70,6 +70,7 @@ import { Zoom } from '@/avatar/zoom';
 import tada from '@/assets/sounds/tada.mp3';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
+import { dashboard } from '@/dashboard/places';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
 import { useTimeOfDay } from '@/modes/useMode';
 import { ownAccessories, ownHairColors, ownOutfits, ownShoes } from '@/prizes/prizes';
@@ -249,8 +250,7 @@ function Builder({
 }) {
   const ctrl = useController();
   const router = useRouter();
-  const asked = useLocalSearchParams<{ first?: string; tada?: string }>();
-  const first = asked.first === '1';
+  const asked = useLocalSearchParams<{ tada?: string; friend?: string }>();
   /** The finished character is taking a bow. */
   const done = asked.tada === '1';
   const music = useTimeOfDay().settings?.music ?? true;
@@ -260,7 +260,7 @@ function Builder({
   const [cheer, setCheer] = useState<Cheer>();
   /** The last pick couldn't be saved. */
   const [unsaved, setUnsaved] = useState(false);
-  const [page, setPage] = useState<PageNumber>(0);
+  const [page, setPage] = useState<PageNumber>(asked.friend === '1' ? lastPage : 0);
   const [tab, setTab] = useState<KidTab>('Hair');
   /** A height is picked with a close-up tab open, but shows on the whole kid. */
   const [whole, setWhole] = useState(false);
@@ -488,8 +488,8 @@ function Builder({
         next={
           <MainButton
             label="Let’s Go!"
-            // On the first visit, the library tour comes next.
-            onPress={() => router.replace(first ? '/tour' : '/')}
+            // Straight to their own planet, to stand on it (Vanessa, 12-29).
+            onPress={() => router.replace(dashboard)}
           />
         }
       />
@@ -1017,7 +1017,7 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
       </View>
     );
   return (
-    <View>
+    <View style={styles.friendCard}>
       <View style={styles.tabs} accessibilityRole="tablist">
         {friendTabs.map(([name, icon]) => (
           <Tab key={name} label={name} on={tab === name} onPress={() => setTab(name)}>
@@ -1101,7 +1101,7 @@ function CloseButton({ look }: { readonly look?: LookValues }) {
   const [close, closing, failed] = useSubmit(async () => {
     if (look) await ctrl.fetch(saveAvatarLook, look);
     if (router.canGoBack()) router.back();
-    else router.replace('/');
+    else router.replace(dashboard);
   });
   return (
     <View>
@@ -1302,6 +1302,8 @@ const styles = StyleSheet.create({
   savedNote: { color: storybook.onGlassQuiet, textAlign: 'center' },
   failedOnSky: { color: storybook.buttonText, textAlign: 'center' },
   friendPanel: { width: '100%', maxWidth: 560, alignItems: 'center', gap: 16 },
+  // Never wider than a small phone, whatever the tabs' words ask for.
+  friendCard: { maxWidth: '100%' },
   tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 10, marginBottom: -4 },
   tab: {
     flex: 1,

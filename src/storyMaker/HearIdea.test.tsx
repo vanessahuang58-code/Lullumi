@@ -28,7 +28,7 @@ async function renderButton(idea: string, localService = true) {
     </ThemeRoot>,
   );
   await act(async () => {});
-  return screen.getByRole<HTMLButtonElement>('button', { name: /^🔊 Read my idea to me/ });
+  return screen.getByRole<HTMLButtonElement>('button', { name: 'Read my idea to me' });
 }
 
 describe('HearIdea', () => {

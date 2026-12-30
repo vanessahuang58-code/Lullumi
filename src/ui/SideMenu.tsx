@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View, type PointerEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { useSignedIn } from '@/account/useSignedIn';
+import { dashboard } from '@/dashboard/places';
 import { infoPages } from '@/info/pages';
 import { brand } from '@/theme/palette';
 
@@ -25,6 +27,10 @@ const isMouse = (event: PointerEvent) => event.nativeEvent.pointerType === 'mous
 export function SideMenu() {
   const [open, setOpen] = useState(false);
   const here = usePathname();
+  const signedIn = useSignedIn();
+  const pages = signedIn
+    ? [{ href: dashboard, icon: '🪐', title: 'My dashboard' } as const, ...infoPages]
+    : infoPages;
   const { durationMs, easing } = useMotion('smooth');
   const close = () => setOpen(false);
 
@@ -100,7 +106,7 @@ export function SideMenu() {
                   ✕
                 </Button>
               </View>
-              {infoPages.map(({ href, icon, title }) => (
+              {pages.map(({ href, icon, title }) => (
                 <MenuLine
                   key={href}
                   href={href}
@@ -127,7 +133,7 @@ function MenuLine({
   onPress,
   children,
 }: {
-  readonly href: (typeof infoPages)[number]['href'];
+  readonly href: (typeof infoPages)[number]['href'] | typeof dashboard;
   readonly here: boolean;
   /** Whether keyboards can get to it. */
   readonly reachable: boolean;

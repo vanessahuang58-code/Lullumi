@@ -11,7 +11,7 @@ import { ModeSettingsPanel } from './ModeSettingsPanel';
 import { useMoodUntilTheClockTurns, useTimeOfDay } from './useMode';
 
 beforeEach(() => {
-  jest.useFakeTimers({ now: new Date(2026, 0, 5, 18, 58) });
+  jest.useFakeTimers({ now: new Date(2026, 0, 5, 17, 58) });
   save('mode-settings', { choice: 'auto' });
 });
 afterEach(() => {
@@ -53,7 +53,7 @@ it('turns the app for this visit, until the clock turns', async () => {
   fireEvent.click(screen.getByTestId('adventure'));
   expect(now()).toBe('day');
 
-  // 7 pm: Auto turns to Night, whatever was tapped before.
+  // 6 pm: Auto turns to Night, whatever was tapped before.
   await minutes(3);
   expect(now()).toBe('night');
   fireEvent.click(screen.getByTestId('adventure'));

@@ -6,9 +6,10 @@ import { StyleSheet, View } from 'react-native';
 import { storybook } from '@/theme/palette';
 
 import { glow, kidSize } from './art';
-import { Hero, KidWindow } from './Hero';
+import { KidWindow } from './Hero';
 import { getAvatarLook, type AvatarLook } from './look';
 import type { Kid } from './options';
+import { WholeHero } from './WholeHero';
 import { Zoom } from './zoom';
 
 /** The part of each kid a portrait shows: the face with its hair, as [x, y, width]. */
@@ -87,7 +88,7 @@ function Standing({ look, size }: { readonly look: AvatarLook; readonly size: nu
         }}
       >
         <Zoom value={scale}>
-          <Hero look={look} still />
+          <WholeHero look={look} still />
         </Zoom>
       </View>
     </View>

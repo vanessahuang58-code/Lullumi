@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import {
@@ -109,6 +109,8 @@ const blinking = {
   transformOrigin: '50% 86%',
   animationDuration: '7.4s',
   animationDelay: '1.2s',
+  // Without it the closed lashes lie on the open eyes until the first blink's delay is over.
+  animationFillMode: 'backwards',
   animationIterationCount: 'infinite',
   animationTimingFunction: 'ease-in-out',
 } as const;
@@ -205,10 +207,13 @@ export type Parts = 'all' | 'head' | 'clothes';
 export function Hero({
   look,
   still,
+  sways = true,
   parts = 'all',
 }: {
   readonly look: LookValues;
   readonly still: boolean;
+  /** False when what is around it sways already. */
+  readonly sways?: boolean;
   readonly parts?: Parts;
 }) {
   const kid = look.kid;
@@ -236,18 +241,7 @@ export function Hero({
 
   return (
     <View style={{ width: w, height: h }}>
-      <Animated.View
-        style={[
-          { position: 'absolute', left: 0, top: 0, width: w, height: h },
-          { transformOrigin: '50% 100%' },
-          !still && {
-            animationName: idle,
-            animationDuration: '4.8s',
-            animationIterationCount: 'infinite',
-            animationTimingFunction: 'ease-in-out',
-          },
-        ]}
-      >
+      <Sway still={still || !sways}>
         <Raised by={face.up}>
           {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
@@ -316,8 +310,34 @@ export function Hero({
         {thing && !raised ? (
           <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
         ) : null}
-      </Animated.View>
+      </Sway>
     </View>
+  );
+}
+
+/** Sways the kid gently from the feet, unless `still`. */
+export function Sway({
+  still,
+  children,
+}: {
+  readonly still: boolean;
+  readonly children: ReactNode;
+}) {
+  return (
+    <Animated.View
+      style={[
+        StyleSheet.absoluteFill,
+        { transformOrigin: '50% 100%' },
+        !still && {
+          animationName: idle,
+          animationDuration: '4.8s',
+          animationIterationCount: 'infinite',
+          animationTimingFunction: 'ease-in-out',
+        },
+      ]}
+    >
+      {children}
+    </Animated.View>
   );
 }
 
@@ -500,11 +520,12 @@ function Eyes({ look, still }: { readonly look: LookValues; readonly still: bool
     </>
   );
   if (still) return eyes(box);
-  return lids.map(([x, y, width, height]) => {
+  return lids.map(([x, y, width, height], side) => {
     const at: Face['box'] = [-x, -y, box[2], box[3]];
     return (
       <View
-        key={x}
+        // The same two eyes for every face, so a new shape doesn't start the blink over.
+        key={side}
         pointerEvents="none"
         style={{
           position: 'absolute',

@@ -7,8 +7,13 @@ const wideFrom = 1200;
 
 /** Whether there's room beside or below for extras. False until the page runs: the pre-rendered page can't know. */
 export function useWide() {
+  return useWiderThan(wideFrom);
+}
+
+/** The same for another width than a laptop's. */
+export function useWiderThan(least: number) {
   const { width } = useWindowDimensions();
-  return useHydrated() && width >= wideFrom;
+  return useHydrated() && width >= least;
 }
 
 /**

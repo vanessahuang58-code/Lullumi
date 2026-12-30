@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 // jest.mock calls below run first, so this module sees an open account service.
+import { saveConsent } from '@/family/profile';
+import { promiseVersion } from '@/family/promise';
 import { save } from '@/storage/device';
 
+import { familyOk } from './promiseOk';
 import {
   AccountProblem,
   changePassword,
@@ -188,9 +191,22 @@ describe('deleteAccount', () => {
   it('deletes the account, then forgets the login here', async () => {
     mockRpc.mockResolvedValue({ error: null });
     mockAuth.signOut.mockResolvedValue({ error: null });
-    await expect(deleteAccount()).resolves.toMatchObject({ signedIn: false });
+    await expect(deleteAccount()).resolves.toMatchObject({ account: { signedIn: false } });
     expect(mockRpc).toHaveBeenCalledWith('delete_my_account');
     expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('takes back the OK this device kept too, even when the sign-out fails', async () => {
+    const agreed = { consentedAt: '2026-12-29T12:00:00.000Z', consentVersion: promiseVersion };
+    mockAuth.getSession.mockResolvedValue({ data: { session: null } });
+    for (const signOutError of [null, { message: 'Network error' }]) {
+      await saveConsent(agreed);
+      await expect(familyOk()).resolves.toBe('today');
+      mockRpc.mockResolvedValue({ error: null });
+      mockAuth.signOut.mockResolvedValue({ error: signOutError });
+      await deleteAccount();
+      await expect(familyOk()).resolves.toBe('none');
+    }
   });
 
   it('keeps the login when the account could not be deleted', async () => {
