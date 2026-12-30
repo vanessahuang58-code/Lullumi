@@ -260,6 +260,14 @@
           "y": 324,
           "slope": 25
         }
+      },
+      {
+        "name": "Space hoodie",
+        "color": "#33405F",
+        "bottom": "Space cargo pants",
+        "shoes": "Gold star sneakers",
+        "own": true,
+        "box": [116.0, 160.0, 184.0, 208.0]
       }
     ],
     "face": [144.0, 70.0, 148.0, 116.0],
@@ -340,6 +348,11 @@
         "color": "#9FA6C9",
         "boots": true,
         "box": [124.0, 444.0, 202.0, 124.0]
+      },
+      {
+        "name": "Gold star sneakers",
+        "color": "#F6F2EA",
+        "box": [128.0, 444.0, 196.0, 120.0]
       }
     ],
     "legs": [148.0, 338.0, 118.0, 118.0],
@@ -494,6 +507,11 @@
         "bare": true,
         "set": true,
         "box": [142.0, 250.0, 138.0, 164.0]
+      },
+      {
+        "name": "Space cargo pants",
+        "color": "#33405F",
+        "box": [134.0, 258.0, 146.0, 244.0]
       }
     ],
     "grip": [128, 336]
@@ -723,6 +741,14 @@
         "shod": true,
         "from": "shop",
         "box": [32.0, 218.0, 316.0, 504.0]
+      },
+      {
+        "name": "Space hoodie",
+        "color": "#33405F",
+        "bottom": "Space cargo pants",
+        "shoes": "Gold star sneakers",
+        "own": true,
+        "box": [68.0, 216.0, 218.0, 248.0]
       }
     ],
     "face": [111.0, 128.0, 156.0, 114.0],
@@ -800,6 +826,11 @@
         "color": "#E3B33C",
         "boots": true,
         "box": [72.0, 566.0, 280.0, 158.0]
+      },
+      {
+        "name": "Gold star sneakers",
+        "color": "#F6F2EA",
+        "box": [68.0, 576.0, 286.0, 150.0]
       }
     ],
     "legs": [100.0, 484.0, 174.0, 106.0],
@@ -959,6 +990,11 @@
         "bare": true,
         "set": true,
         "box": [94.0, 364.0, 184.0, 188.0]
+      },
+      {
+        "name": "Space cargo pants",
+        "color": "#33405F",
+        "box": [82.0, 344.0, 214.0, 314.0]
       }
     ],
     "grip": [72, 457]

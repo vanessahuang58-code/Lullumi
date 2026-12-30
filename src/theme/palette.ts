@@ -180,7 +180,7 @@ export const storybook = {
   /** The pager's small parchment buttons. */
   tab: '#F3E3C6',
   tabEdge: '#B89A6A',
-  /** The gold frame's line where the vines thin out, and its light. */
+  /** The gold frame's line where its corners fade out, and its light. */
   frameLine: 'rgba(255, 222, 150, 0.4)',
   frameGlow: 'rgba(255, 205, 120, 0.22)',
   /** The builder's panels: night glass over the galaxy, with gold for what is picked. */
