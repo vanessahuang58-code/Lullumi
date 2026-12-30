@@ -1,3 +1,4 @@
+import { HeartButton } from '@/stories/HeartButton';
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link, useIsFocused } from 'expo-router';
@@ -38,6 +39,7 @@ import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
+import { markStoryRead } from '@/crew/storyGalaxy';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord, tokens } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
@@ -105,7 +107,7 @@ export function BookReader({ book }: { readonly book: Book }) {
   const { mode } = useTimeOfDay();
   const [night] = useState(mode === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
-  const [limited] = useState(() => timeOfDay(modes.choice, new Date()) === 'night');
+  const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
   const [look, setLook] = useState<HeroLookValues>(kept);
@@ -211,7 +213,7 @@ function BookFlow({
   const bank = useSuspense(getWordBank);
   const savedWords = new Set(bank.words.map((saved) => saved.word));
   const bookmark = useSuspense(getBookmark, { book: story.id });
-  const nightKey = useClock(nightOf);
+  const nightKey = useClock((now) => nightOf(now, modes.dayFrom), `${modes.dayFrom}`);
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);
@@ -321,6 +323,8 @@ function BookFlow({
     setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
+    // A companion story lights its star in the story galaxy on the companions page.
+    void ctrl.fetch(markStoryRead, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
   }
 
@@ -1002,6 +1006,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
     </Inline>
   );
   const reading = (

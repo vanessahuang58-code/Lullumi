@@ -26,10 +26,10 @@ async function leafBoxes(page: Page) {
       if (el.closest('[data-testid="sr-only"]')) continue;
       // A picture made of layered parts (a hero in a painting) is one picture: only its frame counts.
       if (el.parentElement?.closest('[role="img"]')) continue;
-      // See-through lights and vines over what's near them, and the day behind it, by design.
+      // See-through lights and vines over what's near them, the day behind it, and planets round a galaxy, by design.
       if (
         el.closest(
-          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"]',
+          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"], [data-testid="lumiverse"], [data-testid="sky-life"]',
         )
       )
         continue;
@@ -96,7 +96,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
-const accountOnly = ['avatar'];
+const accountOnly = ['avatar', 'dashboard', 'stories'];
 
 /** A login the account service accepts from storage without asking the network. */
 function madeUpLogin() {

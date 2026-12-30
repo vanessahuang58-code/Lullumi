@@ -26,6 +26,8 @@ export interface ReaderWords {
   readonly stretches: Readonly<Record<WordStretch, string>>;
   readonly keepReading: string;
   readonly startOver: string;
+  /** The heart that keeps a book in the child's own library. */
+  readonly keepInMyLibrary: string;
   readonly openTheBook: string;
   readonly pageOf: (page: number, pages: number) => string;
   readonly backAPage: string;
@@ -87,6 +89,7 @@ const en: ReaderWords = {
   stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
+  keepInMyLibrary: 'Keep it in My Library',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
   backAPage: 'Back a page',
@@ -155,6 +158,7 @@ const es: ReaderWords = {
   stretches: { easier: '🐢 Más fácil', right: '⭐ Justo a su nivel', harder: '🚀 Más difícil' },
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
+  keepInMyLibrary: 'Guardar en mi biblioteca',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
   backAPage: 'Página anterior',
@@ -247,6 +251,7 @@ const zh: ReaderWords = {
   stretches: { easier: '🐢 简单一点', right: '⭐ 刚刚好', harder: '🚀 难一点' },
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
+  keepInMyLibrary: '放进我的书架',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,
   backAPage: '上一页',

@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { CompanionsBox } from '@/crew/CompanionsBox';
 import { FriendArt, HaloMat } from '@/crew/FriendArt';
 import {
   crewPlaces,
@@ -50,6 +51,8 @@ export function Crew() {
             <SoundToggle />
           </Inline>
         </Glass>
+
+        <CompanionsBox />
 
         <View style={styles.poster}>
           <GlowHeading level="1" size="xl" style={[styles.light, styles.center]}>
