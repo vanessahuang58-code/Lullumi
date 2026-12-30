@@ -16,6 +16,8 @@ import { Livens } from '@/ui/Livens';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 
 import { afloat } from './afloat';
+import { useEscape } from '@/ui/useEscape';
+
 import { GoalScroll } from './GoalScroll';
 
 /** The goal the child is going for; none once they reached them all. */
@@ -79,6 +81,7 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const next = useMyGoal();
   const go = next && (goalInfo[next.goal].href as Href);
   const [all, setAll] = useState(false);
+  useEscape(onClose);
   if (all) return <GoalScroll next={next?.goal} onClose={onClose} />;
   return (
     <View style={styles.over} accessibilityViewIsModal>
