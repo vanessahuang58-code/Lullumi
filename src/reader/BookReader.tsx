@@ -1009,7 +1009,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
-      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} night={night} />
     </Inline>
   );
   const reading = (

@@ -208,6 +208,22 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
+/** The gold light round the heart of a book the child loves; `night` is dimmer, for bedtime. */
+export const heartGlow = {
+  day: {
+    edge: '#f6b94a',
+    face: '#fff3cf',
+    near: 'rgba(246, 185, 74, 0.75)',
+    far: 'rgba(255, 205, 110, 0.5)',
+  },
+  night: {
+    edge: 'rgba(236, 179, 125, 0.55)',
+    face: 'rgba(236, 179, 125, 0.16)',
+    near: 'rgba(236, 179, 125, 0.4)',
+    far: 'rgba(236, 179, 125, 0.18)',
+  },
+};
+
 /** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
 export const pointedGlow = {
   day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },
