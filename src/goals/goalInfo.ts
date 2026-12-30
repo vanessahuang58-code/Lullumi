@@ -6,7 +6,7 @@ import {
   smallGoals,
   type BigGoal,
   type GoalId,
-  type GoalNews,
+  type GoalReached,
   type GoalValues,
   type SmallGoal,
 } from './goals';
@@ -155,13 +155,19 @@ export function nextGoal(
   return open.find(({ goal }) => goal === picked) ?? open[0];
 }
 
-/** A big goal's step just finished, not the next one it is already on. */
-function goalWon(now: GoalValues, { goal, gave }: GoalNews & { readonly goal: GoalId }): GoalNow {
-  const of = isSmall(goal)
-    ? smallGoals[goal]
-    : bigGoals[goal][Math.max(0, (now.given[goal] ?? 1) - 1)]!;
-  return { goal, title: goalInfo[goal].title(of), at: of, of, done: true, gives: gave };
-}
+/** Every goal as it stands, in the order they come. */
+export const goalsNow = (now: GoalValues, week: string): readonly GoalNow[] =>
+  goalTabs.flatMap((tab) => tab.goals.map((goal) => goalNow(now, goal, week)));
+
+/** A goal just reached, at that step: a big goal may be on its next one already. */
+const goalWon = ({ goal, gave, of }: GoalReached): GoalNow => ({
+  goal,
+  title: goalInfo[goal].title(of),
+  at: of,
+  of,
+  done: true,
+  gives: gave,
+});
 
 /** How many goals a child sees at once. */
 const shown = 3;
@@ -175,12 +181,15 @@ export function goalRows(
   now: GoalValues,
   week: string,
 ): { readonly won: GoalNow | undefined; readonly rows: readonly GoalNow[] } {
-  const all = goalTabs.flatMap((tab) => tab.goals.map((goal) => goalNow(now, goal, week)));
+  const all = goalsNow(now, week);
   const open = all.filter(({ done }) => !done);
   const next = nextGoal(open, now.picked);
-  const [news] = now.toCheer;
-  const won =
-    news && news.goal !== 'books' ? goalWon(now, { ...news, goal: news.goal }) : undefined;
-  const rows = next ? [next, ...open.filter((goal) => goal !== next)] : all.slice(-shown);
-  return { won, rows: rows.slice(0, won ? shown - 1 : shown) };
+  const [reached] = now.toCheer;
+  const rows = next
+    ? [next, ...open.filter(({ goal }) => goal !== next.goal)]
+    : all.filter(({ goal }) => goal !== reached?.goal).slice(-shown);
+  return {
+    won: reached && goalWon(reached),
+    rows: rows.slice(0, reached ? shown - 1 : shown),
+  };
 }

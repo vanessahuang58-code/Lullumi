@@ -7,7 +7,7 @@ import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import rays from '@/assets/dashboard/rays.webp';
 import { GoalCard } from '@/goals/GoalCard';
-import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
+import { goalInfo, goalsNow, nextGoal } from '@/goals/goalInfo';
 import { getGoals, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
 import { brand, playful, reward } from '@/theme/palette';
@@ -23,10 +23,7 @@ import { GoalScroll } from './GoalScroll';
 function useMyGoal() {
   const goals = useSuspense(getGoals);
   const week = useClock(weekOf);
-  return nextGoal(
-    goalTabs.flatMap((tab) => tab.goals.map((goal) => goalNow(goals, goal, week))),
-    goals.picked,
-  );
+  return nextGoal(goalsNow(goals, week), goals.picked);
 }
 
 /**

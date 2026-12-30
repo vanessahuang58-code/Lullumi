@@ -12,8 +12,8 @@ import { Twinkle } from '@/ui/Twinkle';
 const beats = { check: 1500, crumble: 3100, close: 4500, gone: 5200 } as const;
 
 /** How many pieces a goal crumbles into. */
-const across = 16;
-const down = 5;
+const across = 14;
+const down = 4;
 
 /** A number from 0 to 1 that is always the same for a piece, so pieces scatter unevenly. */
 const uneven = (n: number) => {
@@ -36,13 +36,25 @@ export function GoalDone({
   const [size, setSize] = useState<{ readonly width: number; readonly height: number }>();
   const [beat, setBeat] = useState<'wait' | 'check' | 'crumble' | 'close'>('wait');
   useEffect(() => {
+    // Once the check mark shows, the child has seen it: closing early doesn't bring it back.
+    let seen = false;
+    const gone = () => {
+      seen = false;
+      onGone();
+    };
     const timers = [
-      setTimeout(() => setBeat('check'), beats.check),
+      setTimeout(() => {
+        seen = true;
+        setBeat('check');
+      }, beats.check),
       setTimeout(() => setBeat('crumble'), beats.crumble),
       setTimeout(() => setBeat('close'), beats.close),
-      setTimeout(onGone, beats.gone),
+      setTimeout(gone, beats.gone),
     ];
-    return () => timers.forEach(clearTimeout);
+    return () => {
+      timers.forEach(clearTimeout);
+      if (seen) gone();
+    };
     // Once for each goal, whatever the parent passes later.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -60,7 +72,10 @@ export function GoalDone({
   );
   return (
     <Animated.View
-      style={[motion.closing, crumbling && size && { height: beat === 'close' ? 0 : size.height }]}
+      style={[
+        !still && motion.closing,
+        crumbling && size && { height: beat === 'close' ? 0 : size.height },
+      ]}
     >
       <View
         onLayout={({ nativeEvent: { layout } }) => {

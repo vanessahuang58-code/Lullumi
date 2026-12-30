@@ -119,7 +119,7 @@ describe('Dashboard', () => {
     save('goals', {
       big: { character: 1 },
       given: { character: 1 },
-      toCheer: [{ goal: 'character', gave: 'present' }],
+      toCheer: [{ goal: 'character', gave: 'present', of: 1 }],
     });
     mockSession = { user: parent };
     await open('dashboard');

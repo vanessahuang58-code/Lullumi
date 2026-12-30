@@ -104,13 +104,21 @@ describe('goalRows', () => {
     expect(goalRows({ ...goals, toCheer }, 'w1').won!.title).toBe('Read your first book out loud');
     expect(goalNow(goals, 'aloudBooks', 'w1').of).toBe(5);
   });
+
+  it('shows a reached goal once when every goal is done', () => {
+    const given = { character: 1, firstBook: 1, story: 1, aloudBooks: 6, animals: 2 };
+    const week = { at: 0, doneIn: 'w1' };
+    const toCheer = [{ goal: 'animals', gave: 'present', of: 40 }] as const;
+    const all = { ...none, given, small: { words: week, kind: week, aloud: week }, toCheer };
+    expect(names(all)).toEqual(['aloud', 'story']);
+  });
 });
 
 describe('cheerNext', () => {
   it('checks off one goal at a time, for good', async () => {
     const toCheer = [
-      { goal: 'character', gave: 'present' },
-      { goal: 'firstBook', gave: 'present' },
+      { goal: 'character', gave: 'present', of: 1 },
+      { goal: 'firstBook', gave: 'present', of: 1 },
     ] as const;
     save('goals', { toCheer });
     await cheerNext();
