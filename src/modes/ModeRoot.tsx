@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { modeColors } from '@/theme/palette';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -17,9 +17,6 @@ export function ModeRoot({ children }: { readonly children: ReactNode }) {
   const { mode, settings } = useTimeOfDay();
   const night = mode === 'night';
   const warm = night && settings?.warmLight === true;
-  useEffect(() => {
-    if (Platform.OS === 'web') document.documentElement.toggleAttribute('data-night', night);
-  }, [night]);
   return (
     <ThemeRoot night={night}>
       <View style={styles.fill}>

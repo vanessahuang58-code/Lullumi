@@ -34,7 +34,7 @@ const colors = (root: string, tones: (typeof pointedGlow)[keyof typeof pointedGl
  * On the web, whatever can be clicked glows softly and grows a tiny bit while
  * the mouse is on it (Vanessa, 12-29: "in the whole app"), so no screen has to
  * ask for it. The light follows the shape, cut-out pictures too. Bedtime's is
- * dimmer and amber, and nothing grows then; `data-night` comes from `ModeRoot`.
+ * dimmer and amber, and nothing grows then; `data-night` comes from `ThemeRoot`.
  */
 export const hoverGlowCss =
   `@media (hover:hover){` +
