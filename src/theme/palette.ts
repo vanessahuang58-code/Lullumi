@@ -120,6 +120,8 @@ export const reward = {
   meterTrack: 'rgba(255, 255, 255, 0.28)',
   star: '#ffc23d',
   wonPaper: '#fff3cf',
+  /** A button to press first. */
+  gold: 'linear-gradient(180deg, #ffe9a6, #ffc23d 60%, #ffab3d)',
   wonGlow: 'rgba(255, 224, 143, 0.8)',
   picked: '#574bb8',
   /** An empty place, waiting for a sticker or a step. */
