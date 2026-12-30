@@ -161,7 +161,7 @@ export const nightFriendCss = `
 .night-friend-place{position:absolute;inset:0}
 .night-friend-lumi .night-friend-place{background:radial-gradient(90% 16% at 20% 13%,#5fe0b066,transparent),radial-gradient(80% 13% at 75% 21%,#ff9a5a55,transparent),radial-gradient(120% 45% at 50% 105%,#c9622f77,transparent)}
 .night-friend-luna .night-friend-place{background:radial-gradient(circle at 16% 12%,#fff 0 3px,transparent 4px),radial-gradient(circle at 34% 7%,#fff 0 3px,transparent 4px),radial-gradient(circle at 52% 13%,#fff 0 4px,transparent 5px),radial-gradient(circle at 70% 8%,#fff 0 3px,transparent 4px),radial-gradient(circle at 86% 15%,#fff 0 3px,transparent 4px),linear-gradient(#17357dbb,#2b62a855)}
-.night-friend-dream .night-friend-place{background:radial-gradient(circle at 86% 11%,#fff3d6 0 34px,#fff3d655 36px,transparent 130px),linear-gradient(#5a2a7a55,#c25a9a77)}
+.night-friend-dream .night-friend-place{background:radial-gradient(circle at var(--moon,86% 11%),#fff3d6 0 34px,#fff3d655 36px,transparent 130px),linear-gradient(#5a2a7a55,#c25a9a77)}
 .night-friend-nova .night-friend-place{background:radial-gradient(ellipse 16px 20px at 14% 13%,#ffd27a 0 70%,transparent),radial-gradient(ellipse 12px 15px at 33% 7%,#ff9d5c 0 70%,transparent),radial-gradient(ellipse 14px 18px at 68% 9%,#ffc46b 0 70%,transparent),radial-gradient(ellipse 18px 22px at 88% 16%,#ff9d5c 0 70%,transparent),radial-gradient(100% 22% at 50% 10%,#ffb45a33,transparent),linear-gradient(#0d2b4faa,#14606877)}
 .night-friend-picture,.night-friend b,.night-friend strong,.night-friend p,.night-friend>span{position:relative}
 .night-friend-picture{width:min(300px,68vw,36vh);aspect-ratio:1;margin-bottom:26px;display:flex;align-items:flex-end;justify-content:center}
@@ -179,12 +179,23 @@ export const nightFriendCss = `
 :is(${notWholeYet}){opacity:0}
 .night-friend-card b{font-size:46px;line-height:1.15}
 .night-friend-card strong{font-size:21px;font-weight:700;opacity:.92}
-.night-friend-card p{margin:12px 0 0;min-height:3.1em;font-size:20px;line-height:1.5;text-wrap:balance}
+.night-friend-card p{margin:12px 0 0;min-height:3.1em;font-size:20px;line-height:1.5;text-wrap:balance;text-shadow:0 0 6px ${brand.night},0 0 12px ${brand.night}}
 .night-friend-bar{position:relative;width:min(300px,76vw);height:20px;margin:18px 0 12px}
 .night-friend-bar>div{position:absolute;inset:0;overflow:hidden;border-radius:10px;background:${brand.night};border:2px solid ${brand.moonlight}88}
 .night-friend-bar i{position:absolute;inset:0;font-style:normal;transform:translateX(-50%);animation:night-friend-fill 30s cubic-bezier(.08,.6,.3,1) .5s both}
 .night-friend-bar div i{background:linear-gradient(90deg,#f0a94a,#ffe09a)}
 .night-friend-bar>i::after{content:"★";position:absolute;right:-17px;top:-8px;font:700 34px/34px ${sans};color:#ffe9a8;text-shadow:0 0 10px #ffc95c}
+@media (orientation:landscape) and (min-width:480px){
+.night-friend{display:grid;grid-template:1fr repeat(5,auto) 1fr/auto min(520px,42vw);justify-content:center;column-gap:clamp(48px,8vw,120px)}
+:is(${which}){display:contents}
+.night-friend-dream{--moon:93% 16%}
+.night-friend-picture{grid-area:1/1/-1;align-self:center;width:min(600px,38vw,58vh);margin:0}
+.night-friend-card b{grid-area:2/2;font-size:clamp(44px,11vh,96px)}
+.night-friend-card strong{grid-area:3/2;font-size:clamp(21px,4.4vh,32px)}
+.night-friend-card p{grid-area:4/2;font-size:clamp(19px,3.6vh,27px)}
+.night-friend-bar{grid-area:5/2;justify-self:center;width:min(400px,100%)}
+.night-friend>span{grid-area:6/2;justify-self:center;font-size:clamp(17px,2.6vh,20px)}
+}
 @keyframes night-friend-fill{from{transform:translateX(-94%)}to{transform:translateX(-8%)}}
 @keyframes night-friend-breathe{from{transform:none}to{transform:scale(1.015,1.03)}}
 `;
