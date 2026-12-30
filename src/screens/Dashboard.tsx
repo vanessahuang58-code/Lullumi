@@ -36,7 +36,7 @@ export function Dashboard() {
   // The clock and the grown-up decide, never a kind of story picked for this visit.
   const time = useModeOf()(settings?.choice ?? 'auto');
   return (
-    <FamilyPage title="My Lullumi" path={dashboard} sky={time}>
+    <FamilyPage title="My Lullumi" path={dashboard} sky={settings && time}>
       {(account) => <MyPlanet account={account} time={time} />}
     </FamilyPage>
   );

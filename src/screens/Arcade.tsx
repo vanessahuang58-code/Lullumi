@@ -204,7 +204,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 const styles = StyleSheet.create({
   grades: { flexShrink: 1 },
   // Room for whole words, or they go under the picture, on the smallest phones.
-  about: { flexGrow: 1, flexShrink: 1, flexBasis: 72 },
+  about: { flexGrow: 1, flexShrink: 1, flexBasis: 100 },
   grow: { flex: 1, flexShrink: 1 },
   off: { borderStyle: 'dashed' },
   faded: { opacity: 0.45 },
