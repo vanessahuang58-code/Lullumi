@@ -37,7 +37,6 @@ const cheers = {
 /** Cheers that move out of the way of a pose on a narrow screen. */
 const madeRoom: Partial<Record<PoseName, Readonly<Record<string, { x: number; y: number }>>>> = {
   fist: { 'Wow!': { x: 0.13, y: 0.44 }, 'You\ndid it!': { x: 0.13, y: 0.22 } },
-  sit: { 'You\ndid it!': { x: 0.86, y: 0.21 } },
   book: { 'You\ndid it!': { x: 0.86, y: 0.21 } },
 };
 
