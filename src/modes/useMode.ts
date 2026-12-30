@@ -10,15 +10,17 @@ import { timeOfDay, usualHours, type TimeOfDay } from './time';
 
 /**
  * Something read off the clock, read again every minute. It re-renders only
- * when what it reads changes, such as Auto turning to Night. New settings to
- * read it by count in the same render; `by` names them, so the time is read
- * again then too.
+ * when what it reads changes, such as Auto turning to Night. It is also read
+ * again at once when `by`, the settings it goes by, changes.
  */
 export function useClock<T extends string>(read: (now: Date) => T, by = ''): T {
-  const [now, setNow] = useState(() => new Date());
+  const readNow = () => ({ by, value: read(new Date()) });
+  const [last, setLast] = useState(readNow);
+  // Before anything shows, so nothing is read by the old settings.
+  if (last.by !== by) setLast(readNow);
   const reread = useEffectEvent(() => {
-    const later = new Date();
-    if (read(later) !== read(now)) setNow(later);
+    const next = readNow();
+    if (next.value !== last.value) setLast(next);
   });
   useEffect(() => {
     const soon = setTimeout(reread, 0);
@@ -28,7 +30,7 @@ export function useClock<T extends string>(read: (now: Date) => T, by = ''): T {
       clearInterval(timer);
     };
   }, [by]);
-  return read(now);
+  return last.value;
 }
 
 /** The grown-up's settings, or nothing until they are read; the web's pre-rendered first paint has none. */
