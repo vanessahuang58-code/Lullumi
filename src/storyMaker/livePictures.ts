@@ -160,18 +160,21 @@ function styleOf({ story, pictureStyle }: Pick<MadeStory, 'story' | 'pictureStyl
 
 /**
  * The child on every page of a story: the family's own character, for a family that agrees to
- * that, or one we made up. Once a page is painted it stays that child, whatever changes later.
+ * that, or one we made up. Once a page is painted it stays that child, whatever changes later,
+ * unless the family took back its OK.
  */
 export async function starOf(
   { id, story }: Pick<MadeStory, 'id' | 'story'>,
   look: AvatarLook,
 ): Promise<string> {
+  const madeUp = paintedChild({ id, mood: story.mood });
+  const agrees = (await familyOk()) === 'today';
+  if (!agrees) return madeUp;
   const before = loadSaved<string>(starName(id));
   if (typeof before === 'string') return before;
   // A book painted before we kept the child's description shows a made-up one.
   const begun = loadSaved(picturesName(id)) !== undefined;
-  const own = !begun && look.made && (await familyOk()) === 'today';
-  return paintedChild({ id, mood: story.mood }, own ? look : undefined);
+  return !begun && look.made ? paintedChild({ id, mood: story.mood }, look) : madeUp;
 }
 
 /**
