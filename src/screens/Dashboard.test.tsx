@@ -91,6 +91,29 @@ describe('Dashboard', () => {
     forget('stickers');
   });
 
+  it("opens up with the child's next goal, and closes again", async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    expect(screen.queryByRole('heading', { name: 'My goal' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    expect(screen.getByRole('heading', { name: 'My goal' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to my planet' }));
+    expect(screen.queryByRole('heading', { name: 'My goal' })).toBeNull();
+  });
+
+  it('unrolls the goals of now, each leading to where it is done', async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
+    expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /of \d+ done$/ })).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: /^Finish your first book/ }));
+    expect(mockPush).toHaveBeenLastCalledWith('/library');
+    fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
+    expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+  });
+
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {
     await noteSafety({ kind: 'worry', place: 'idea', said: 'I am scared', words: ['scared'] });
     mockSession = { user: parent };

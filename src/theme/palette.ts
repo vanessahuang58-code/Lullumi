@@ -229,6 +229,9 @@ export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sa
 /** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
 export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
 
+/** An old scribe's pen, for writing on a scroll. */
+export const quill = 'Fondamento, "Macondo Swash Caps", ui-rounded, system-ui, serif';
+
 /** A word or letter a child is learning to read: plain shapes, never the display font's flourishes. */
 export const wordToRead = { fontFamily: sans, fontWeight: 700 } as const;
 
