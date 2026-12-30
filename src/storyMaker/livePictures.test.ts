@@ -49,6 +49,28 @@ it('says how the child, the friends and the mascots look on every page they are 
   expect(paint('Zoe flew.')).toContain('The dragon is a blue dragon.');
 });
 
+it('says who "the friends" are, counting only the ones met so far', () => {
+  const friends = [
+    { name: 'Pip', kind: 'penguin', look: 'a tiny penguin' },
+    { name: 'Mo', kind: 'snail', look: 'a snail' },
+  ];
+  const paint = (scene: string, before: string[]) =>
+    sceneForPainter(scene, { ...painting, friends }, before);
+  const pages = ['{name} met a tiny penguin named Pip.', 'Lumi waved.'];
+  const looks = 'The penguin is a tiny penguin. Lumi is a little orange fox with a white tail tip.';
+  expect(paint('Then the friends sat in a row.', pages)).toBe(
+    `Then the friends sat in a row. ${theChild} With the child are the penguin and Lumi. ${looks}`,
+  );
+  expect(paint('Everyone slept.', pages.slice(0, 1))).toBe(
+    `Everyone slept. ${theChild} With the child is the penguin. The penguin is a tiny penguin.`,
+  );
+  expect(paint('Pip watched everyone else play.', pages)).toContain(
+    'With the child is Lumi. The penguin is a tiny penguin.',
+  );
+  // A page without the whole group shows only who it names.
+  expect(paint('{name} slept.', pages)).toBe(`The child slept. ${theChild}`);
+});
+
 it('keeps a long page short enough for the painter, with the looks whole', () => {
   const scene = sceneForPainter('{name} jumped over the big moon. '.repeat(40).trim(), painting);
   expect(scene.length).toBeLessThanOrEqual(700);
