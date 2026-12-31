@@ -16,7 +16,7 @@ import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
 import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
-import { ReadToMe } from '@/ui/ReadToMe';
+import { asSentence, ReadToMe } from '@/ui/ReadToMe';
 import { Glass } from '@/ui/Glass';
 import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';
@@ -165,12 +165,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
     </Card>
   );
   // The speaker sits beside the card, since a tap on the card opens the game.
-  const hear = (
-    <ReadToMe
-      size="small"
-      text={`${game.title}${/[.!?]$/.test(game.title) ? '' : '.'} ${game.blurb}`}
-    />
-  );
+  const hear = <ReadToMe size="small" text={`${asSentence(game.title)} ${game.blurb}`} />;
   if (!canPlay) {
     return (
       <Inline gap="3" align="center" wrap="nowrap">
