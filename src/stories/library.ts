@@ -3961,7 +3961,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'adventure',
     blurb:
-      'Commander {name} has landed on Mars, which is usually the back garden. {name} blinks a flashlight into the dark, twice, just to be polite. And somebody flashes back. Dad swears on his beard that it isn’t him. So who is it? And why do they always wait for ten seconds?',
+      'Commander {name} has landed on Mars, which is usually the backyard. {name} blinks a flashlight into the dark, twice, just to be polite. And somebody flashes back. Dad swears on his beard that it isn’t him. So who is it? And why do they always wait for ten seconds?',
     pages: 28,
     load: () => import('./starter/backyard-camping-on-mars'),
   },
