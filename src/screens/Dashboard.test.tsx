@@ -1,10 +1,11 @@
-import { DataProvider } from '@data-client/react';
+import { DataProvider, useController } from '@data-client/react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { setSoundsOff } from '@/crew/sounds';
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
+import { checkGoals } from '@/goals/goals';
 import { forget, save } from '@/storage/device';
 import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -39,9 +40,12 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useRouter: () => ({ push: mockPush }),
   useFocusEffect: () => {},
-  useIsFocused: () => true,
+  useIsFocused: () => mockFront,
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
 }));
+
+/** Whether the page is in front, not behind another. */
+let mockFront = true;
 
 /** A parent who signed up and gave their OK to the privacy promise. */
 const parent: User = {
@@ -72,6 +76,7 @@ const sentTo = () => {
 describe('Dashboard', () => {
   afterEach(() => {
     mockSession = null;
+    mockFront = true;
     act(() => setSoundsOff(false));
   });
 
@@ -148,6 +153,44 @@ describe('Dashboard', () => {
     expect(screen.queryByRole('button', { name: /^Make your character/ })).toBeNull();
     expect(mockSay.mock.calls).toEqual([[expect.stringMatching(/^Finish your first book\. /)]]);
     jest.useRealTimers();
+    forget('goals');
+  });
+
+  it('checks off a goal reached on another page once the child is back', async () => {
+    let check = async () => {};
+    function Check() {
+      const ctrl = useController();
+      check = async () => void (await ctrl.fetch(checkGoals));
+      return null;
+    }
+    const page = () => (
+      <DataProvider>
+        <ThemeRoot>
+          <Dashboard />
+          <Check />
+        </ThemeRoot>
+      </DataProvider>
+    );
+    mockSession = { user: parent };
+    const { rerender } = render(page());
+    await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    expect(screen.getByRole('heading', { name: 'My goal' })).toBeTruthy();
+
+    mockFront = false;
+    rerender(page());
+    save('goals', {
+      big: { firstBook: 1 },
+      given: { firstBook: 1 },
+      toCheer: [{ goal: 'firstBook', gave: 'present', of: 1 }],
+    });
+    await act(() => check());
+    expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+
+    mockFront = true;
+    rerender(page());
+    expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Finish your first book\. You won a present!/ }));
     forget('goals');
   });
 

@@ -60,6 +60,8 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
     setCheered(cheers);
     if (cheers) setGoalOpen(true);
   }
+  // Behind another page nothing stays open, or a goal could be checked off unseen.
+  if (!front && goalOpen) setGoalOpen(false);
   const goalBox = <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />;
   const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
   return (

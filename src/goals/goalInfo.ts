@@ -185,11 +185,9 @@ export function goalRows(
   const open = all.filter(({ done }) => !done);
   const next = nextGoal(open, now.picked);
   const [reached] = now.toCheer;
+  const room = reached ? shown - 1 : shown;
   const rows = next
-    ? [next, ...open.filter(({ goal }) => goal !== next.goal)]
-    : all.filter(({ goal }) => goal !== reached?.goal).slice(-shown);
-  return {
-    won: reached && goalWon(reached),
-    rows: rows.slice(0, reached ? shown - 1 : shown),
-  };
+    ? [next, ...open.filter(({ goal }) => goal !== next.goal)].slice(0, room)
+    : all.filter(({ goal }) => goal !== reached?.goal).slice(-room);
+  return { won: reached && goalWon(reached), rows };
 }

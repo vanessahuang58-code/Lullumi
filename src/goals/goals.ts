@@ -106,7 +106,12 @@ export class Goals extends Entity {
       animalBooks: names(input.animalBooks),
       picked: known.includes(input.picked!) ? input.picked : undefined,
       toCheer: Array.isArray(input.toCheer)
-        ? input.toCheer.filter((won) => known.includes(won?.goal) && count(won.of) > 0)
+        ? input.toCheer.filter(
+            (won) =>
+              known.includes(won?.goal) &&
+              count(won.of) > 0 &&
+              (won.gave === 'star' || won.gave === 'present'),
+          )
         : [],
       news: Array.isArray(input.news) ? input.news : [],
     };

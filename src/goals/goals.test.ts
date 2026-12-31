@@ -110,7 +110,7 @@ describe('goalRows', () => {
     const week = { at: 0, doneIn: 'w1' };
     const toCheer = [{ goal: 'animals', gave: 'present', of: 40 }] as const;
     const all = { ...none, given, small: { words: week, kind: week, aloud: week }, toCheer };
-    expect(names(all)).toEqual(['aloud', 'story']);
+    expect(names(all)).toEqual(['story', 'aloudBooks']);
   });
 });
 

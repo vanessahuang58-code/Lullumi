@@ -79,7 +79,8 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const go = next && (goalInfo[next.goal].href as Href);
   const { toCheer } = useSuspense(getGoals);
   // A goal just reached is checked off on the scroll, before anything else.
-  const [all, setAll] = useState(toCheer.length > 0);
+  const [all, setAll] = useState(false);
+  if (!all && toCheer.length > 0) setAll(true);
   useEscape(onClose);
   if (all) return <GoalScroll onClose={onClose} />;
   return (
