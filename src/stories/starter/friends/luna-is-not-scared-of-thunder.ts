@@ -1,12 +1,12 @@
 import type { PageTexts, StarterStory } from '../types';
 
-// Told by Storm herself, who insists she is not scared at all, while the
+// Told by Luna herself, who insists she is not scared at all, while the
 // pictures quietly show the truth (her tail tucked, her ears flat, her under
 // the bed). The joke is in the gap between the words and the pictures.
 
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
-  'I am Storm. I am brave!',
+  'I am Luna. I am brave!',
   'Sleepover! One, two, three, four.',
   'Rumble. I am NOT scared.',
   'Flash! I am just checking.',
@@ -21,12 +21,12 @@ const step1: PageTexts = [
   'Howl! Owoooo!',
   'Family howls back.',
   'Stars!',
-  'Brave Storm. Goodnight, {name}.',
+  'Brave Luna. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'My name is Storm. I am a wolf. I am NOT scared of thunder.',
+  'My name is Luna. I am a wolf. I am NOT scared of thunder.',
   'It is a sleepover in my den. I count everyone: one, two, three, four.',
   'Rumble, rumble. I am not scared. My tail is just cold.',
   'Flash! I am not hiding. I am checking the blankets.',
@@ -46,7 +46,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'My name is Storm. I am a wolf from the Howling Peaks. I am big and strong and brave. And I am NOT scared of thunder.',
+  'My name is Luna. I am a wolf pup from the Howling Peaks. I am small but strong and brave. And I am NOT scared of thunder.',
   'Tonight is a sleepover in my den. I count everyone, because I always count everyone: Lumi, one. Bramble, two. {name}, three. Me, four. Good.',
   'Rumble, rumble, goes the sky. I am not scared. My tail is tucked between my legs because it is cold. That is all.',
   'Flash! I am not hiding behind the curtain. I am checking that the curtain is a good curtain. It is.',
@@ -66,7 +66,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'My name is Storm. I am a gray wolf from the Howling Peaks. I am big and strong and very brave. I keep my friends safe. And I am NOT scared of thunder. Not even a tiny bit.',
+  'My name is Luna. I am a grey wolf pup from the Howling Peaks. I am small but strong and very brave. I keep my friends safe. And I am NOT scared of thunder. Not even a tiny bit.',
   'Tonight is a sleepover in my cozy den. I count everyone, because I always count everyone, to make sure nobody is lost: Lumi, one. Bramble, two. {name}, three. Me, four. Good.',
   'Rumble, rumble, grumble, goes the sky. I am not scared. My tail is tucked between my legs because it is a bit chilly. That is all. Nothing to see here.',
   'Flash! I am not hiding behind the curtain. I am checking that the curtain is a good, strong curtain. It is. I will keep checking it, just to be sure.',
@@ -86,7 +86,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'My name is Storm. I am a gray wolf from the Howling Peaks, where the snow is deep and the wind is wild. I am big and strong and very brave. I keep my friends safe. And I am NOT scared of thunder. Not even a tiny bit.',
+  'My name is Luna. I am a grey wolf pup from the Howling Peaks, where the snow is deep and the wind is wild. I am small but strong and very brave. I keep my friends safe. And I am NOT scared of thunder. Not even a tiny bit.',
   'Tonight is a sleepover in my cozy den. I count everyone, because I always count everyone, to make sure that nobody is lost or left behind: Lumi, one. Bramble, two. {name}, three. Me, four. Good. Everyone is here.',
   'Rumble, rumble, grumble, goes the sky outside. I am not scared. My tail is tucked between my legs because it is a bit chilly tonight. That is all. Nothing to see here.',
   'Flash! I am not hiding behind the curtain. I am checking that the curtain is a good, strong curtain. It is. I will keep checking it for a while, just to be completely sure.',
@@ -106,7 +106,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
-  'My name is Storm. I am a gray wolf from the Howling Peaks, where the snow is deep, the wind is wild, and the wolves are famous for being fearless. I am big and strong and very brave. I keep my friends safe. And I am NOT scared of thunder. Not even a tiny, tiny bit.',
+  'My name is Luna. I am a grey wolf pup from the Howling Peaks, where the snow is deep, the wind is wild, and the wolves are famous for being fearless. I am small but strong and very brave. I keep my friends safe. And I am NOT scared of thunder. Not even a tiny, tiny bit.',
   'Tonight is a sleepover in my cozy den. I count everyone, because I always count everyone, to make sure that nobody is lost or left behind. It is my job. Lumi, one. Bramble, two. {name}, three. Me, four. Good. Everyone is here.',
   'Rumble, rumble, grumble, goes the sky outside. I am not scared. My tail is tucked between my legs because it is a bit chilly tonight, and tails get cold. That is all. Nothing to see here. Please turn the page.',
   'Flash! I am not hiding behind the curtain. I am checking that the curtain is a good, strong curtain, the kind that keeps out lightning. It is. I will keep checking it for a while, just to be completely sure.',
@@ -125,33 +125,33 @@ const step6: PageTexts = [
 ];
 
 export default {
-  id: 'storm-is-not-scared-of-thunder',
-  title: 'Storm Is NOT Scared of Thunder',
+  id: 'luna-is-not-scared-of-thunder',
+  title: 'Luna Is NOT Scared of Thunder',
   mood: 'bedtime',
   genre: 'friends',
   blurb:
-    'Storm the wolf is big and brave and NOT scared of thunder. She is just checking under the bed. For dust. During the thunderstorm. A sleepover story about a scared kind of brave.',
+    'Luna the wolf pup is brave, very brave, and NOT scared of thunder. She is just checking under the bed. For dust. During the thunderstorm. A sleepover story about a scared kind of brave.',
   lesson:
     'Being brave doesn’t mean never being scared. Brave is being scared and holding a friend’s paw anyway.',
   artStyle:
-    'Cozy storm-night art in watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode), with gentle humor: the words are Storm’s brave claims, and the pictures quietly show the truth (tail tucked, ears flat, peeking out from under the bed, hugging a sock). A snug wolf den in the Howling Peaks with a round window, curtains, a shelf of cups, blankets and pillows; soft lightning glows through the window (never harsh or scary). Storm is a big gray wolf with a pale chest and kind eyes; Bramble is a small brown hedgehog who curls into a ball; Lumi is a small orange fox with a white-tipped tail. The storm clears to a starry sky at the end.',
+    'Cozy storm-night art in watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode), with gentle humor: the words are Luna’s brave claims, and the pictures quietly show the truth (tail tucked, ears flat, peeking out from under the bed, hugging a sock). A snug wolf den in the Howling Peaks with a round window, curtains, a shelf of cups, blankets and pillows; soft lightning glows through the window (never harsh or scary). Luna is a small grey wolf pup with a glowing gold star on her head and kind eyes; Bramble is a small brown hedgehog who curls into a ball; Lumi is a small orange fox with a white-tipped tail. The storm clears to a starry sky at the end.',
   scenes: [
-    'Storm standing proudly, chest out, in front of the window.',
-    'Storm counting her friends with a paw; the child, Lumi and Bramble in sleeping bags.',
-    'A rumble outside; Storm’s tail tucked tightly between her legs.',
-    'Storm wrapped up in the curtain, only her nose showing.',
-    'Storm under the bed, only her eyes and a sock visible.',
-    'Bramble curled into a prickly ball; Storm “reassuring” her from under the bed.',
-    'BOOM: Storm leaping out and landing on top of Lumi.',
-    'Everyone looking at Storm; Storm with flat ears, admitting it.',
-    'The child holding Storm’s paw.',
-    'The child explaining the counting trick; Storm sitting up proudly.',
-    'Lightning flashes far off through the window; Storm counting on her claws.',
+    'Luna standing proudly, chest out, in front of the window.',
+    'Luna counting her friends with a paw; the child, Lumi and Bramble in sleeping bags.',
+    'A rumble outside; Luna’s tail tucked tightly between her legs.',
+    'Luna wrapped up in the curtain, only her nose showing.',
+    'Luna under the bed, only her eyes and a sock visible.',
+    'Bramble curled into a prickly ball; Luna “reassuring” her from under the bed.',
+    'BOOM: Luna leaping out and landing on top of Lumi.',
+    'Everyone looking at Luna; Luna with flat ears, admitting it.',
+    'The child holding Luna’s paw.',
+    'The child explaining the counting trick; Luna sitting up proudly.',
+    'Lightning flashes far off through the window; Luna counting on her claws.',
     'Bramble peeking out of her ball; the storm smaller outside.',
-    'Storm howling at the window.',
+    'Luna howling at the window.',
     'Far mountains with tiny wolf shapes howling back.',
     'The rain stopping; stars coming out over the peaks.',
-    'Everyone asleep in a cozy pile; Storm counting one last time, smiling.',
+    'Everyone asleep in a cozy pile; Luna counting one last time, smiling.',
   ],
   text: {
     '2-3': { simple: step1, harder: step2, challenging: step3 },
@@ -162,28 +162,28 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: 'Storm says she isn’t scared. What should {name} do: pass her a blanket, or turn on a night-light?',
+      ask: 'Luna says she isn’t scared. What should {name} do: pass her a blanket, or turn on a night-light?',
       options: [
         {
           icon: '🛏️',
           label: 'Pass a blanket',
-          line: '{name} passes Storm a blanket. “Thanks. For my cold tail,” says Storm.',
+          line: '{name} passes Luna a blanket. “Thanks. For my cold tail,” says Luna.',
         },
         {
           icon: '💡',
           label: 'A night-light',
-          line: '{name} switches on a night-light. “Good. For reading,” says Storm.',
+          line: '{name} switches on a night-light. “Good. For reading,” says Luna.',
         },
       ],
     },
     {
       afterPage: 9,
-      ask: 'Who should count first when the lightning flashes, {name}: Storm, or everyone together?',
+      ask: 'Who should count first when the lightning flashes, {name}: Luna, or everyone together?',
       options: [
         {
           icon: '🐺',
-          label: 'Storm first',
-          line: '“I’ll count,” says Storm, sitting up tall. {name} counts along in a whisper.',
+          label: 'Luna first',
+          line: '“I’ll count,” says Luna, sitting up tall. {name} counts along in a whisper.',
         },
         {
           icon: '👐',

@@ -133,7 +133,7 @@ export default {
   lesson:
     'Friends can be very different and still share the same light, and goodbye can mean see you tomorrow.',
   artStyle:
-    'A split-world picture book in watercolour and ink, in the Lullumi Storybook Galaxy look: one hill, two sides. Sunny pages are warm and bright (green grass, bees, yellow sun, short shadows) for Lumi; starry pages are cool and calm (silver-blue grass, crickets, moon, long shadows) for Luna. Pages alternate between the two looks, and the sunset pages blend both: an orange-pink-purple sky with the low sun on one side and the first star on the other. Lumi is a small orange fox with a white-tipped tail glowing warm gold; Luna is a soft lavender star pup with a silver star-shaped patch that twinkles. The child lives in a small house right on top of the hill.',
+    'A split-world picture book in watercolour and ink, in the Lullumi Storybook Galaxy look: one hill, two sides. Sunny pages are warm and bright (green grass, bees, yellow sun, short shadows) for Lumi; starry pages are cool and calm (silver-blue grass, crickets, moon, long shadows) for Luna. Pages alternate between the two looks, and the sunset pages blend both: an orange-pink-purple sky with the low sun on one side and the first star on the other. Lumi is a small orange fox with a white-tipped tail glowing warm gold; Luna is a small grey wolf pup with a glowing gold star on her head, a star that twinkles. The child lives in a small house right on top of the hill.',
   scenes: [
     'The sunny side: Lumi stretching awake in the morning sun.',
     'The starry side: Luna stretching awake under the moon.',

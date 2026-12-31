@@ -69,7 +69,6 @@ const mascotKinds: Readonly<Record<Companion, string>> = {
   Luna: 'star pup',
   Dream: 'bunny',
   Nova: 'cat',
-  Storm: 'wolf',
 };
 
 /** How the art of a mixed story is described, for a future painter. */

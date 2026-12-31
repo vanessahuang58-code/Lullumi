@@ -106,7 +106,7 @@ export default {
   lesson:
     'No two snowflakes are the same, and the thing that makes you different can be your strength.',
   artStyle:
-    'Dreamy, sparkly picture-book art in glowing watercolor with a soft galaxy shimmer: a frost palace in the winter clouds under a starry indigo sky, tiny snowflake fairies with icy wings and frost-white hair, a frosty workshop for carving six-armed snowflakes, a ballroom of shining ice with chandeliers of icicles, lacy snowflakes on a silver tray, a kind Snow Queen, a sneezing North Wind with puffed cheeks and a red nose, a sleeping snowy town below, calm and magical, silvers, pale blues and lilacs. Luna is a small star pup with a softly glowing tail.',
+    'Dreamy, sparkly picture-book art in glowing watercolor with a soft galaxy shimmer: a frost palace in the winter clouds under a starry indigo sky, tiny snowflake fairies with icy wings and frost-white hair, a frosty workshop for carving six-armed snowflakes, a ballroom of shining ice with chandeliers of icicles, lacy snowflakes on a silver tray, a kind Snow Queen, a sneezing North Wind with puffed cheeks and a red nose, a sleeping snowy town below, calm and magical, silvers, pale blues and lilacs. Luna is a small grey wolf pup with a glowing gold star on her head and a softly glowing tail.',
   scenes: [
     'The child and Luna climbing a moonbeam to Wisp the snowflake fairy in the clouds.',
     'The Snow Queen announcing the Snowflake Ball.',
