@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 
 import { topicIn } from '@/facts/topicIn';
 import type { Topic } from '@/facts/types';
-import { ReadToMe } from '@/ui/ReadToMe';
+import { asSentence, ReadToMe } from '@/ui/ReadToMe';
 
 import { getTopics } from './endpoints';
 import { MakeRow } from './StoryStart';
@@ -79,9 +79,6 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
     </Stack>
   );
 }
-
-/** "Bees." for "Bees", so the voice pauses after each answer. */
-const asSentence = (words: string) => (/[.!?]$/.test(words) ? words : `${words}.`);
 
 /** A question, with a speaker that reads it and its answers for children who can't. */
 function SpokenLabel({
