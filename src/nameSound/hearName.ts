@@ -1,9 +1,9 @@
 import { Endpoint } from '@data-client/endpoint';
 import Constants from 'expo-constants';
 
-import { closestNames } from './alike';
 import { soundsNow } from '@/ui/ownSound';
 
+import { closestNames } from './alike';
 import { listenerRate } from './features';
 import { soundsIn, type ListenerModel, type Runtime, type Session } from './listener';
 
