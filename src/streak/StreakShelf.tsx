@@ -14,7 +14,7 @@ import { getStickers, nextFriend, winSticker } from '@/stickers/stickers';
 import { getDailyLimit } from '@/storyMaker/dailyLimit';
 import { storybook } from '@/theme/palette';
 import { Image } from '@/ui/Image';
-import { ReadToMe } from '@/ui/ReadToMe';
+import { asSentence, ReadToMe } from '@/ui/ReadToMe';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 
 import { StarSky } from './StarSky';
@@ -122,12 +122,7 @@ function ReadingStars({
           <Heading level="2" size="md" style={[styles.words, styles.shrink]}>
             {title}
           </Heading>
-          <ReadToMe
-            size="small"
-            // A pause between the two, also after a title with no mark of its own.
-            text={`${/[.!?]$/.test(title) ? title : `${title}.`} ${line}`}
-            label="Read this out loud"
-          />
+          <ReadToMe size="small" text={`${asSentence(title)} ${line}`} label="Read this out loud" />
         </Inline>
         <Text role="body" style={styles.words}>
           {line}
