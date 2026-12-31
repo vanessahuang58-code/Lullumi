@@ -138,7 +138,7 @@ describe('Library', () => {
       // One whose book is gone is left out.
       save('made-stories', [...ids, 'gone']);
       await openLibrary();
-      const row = screen.getByLabelText('✨ Stories You Made, 2 stories');
+      const row = screen.getByLabelText('✨ Stories I Made, 2 stories');
       const links = within(row).getAllByRole('link');
       expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
         'Open The Moon Pancake',
@@ -147,11 +147,20 @@ describe('Library', () => {
       expect(links[0]!.getAttribute('href')).toBe('/make?story=b');
     });
 
-    it('shows only those of the chosen kind', async () => {
+    it('keeps them all there, whatever kind is chosen', async () => {
       save('made-stories', [made('a', 'The Sock Parade', 'daytime'), made('b', 'Moon', 'bedtime')]);
       await openLibrary('bedtime');
-      expect(screen.getByLabelText('✨ Stories You Made, 1 story')).toBeTruthy();
-      expect(screen.queryByText('The Sock Parade')).toBeNull();
+      const row = screen.getByLabelText('✨ Stories I Made, 2 stories');
+      expect(within(row).getAllByRole('link')).toHaveLength(2);
+    });
+
+    it('lets those of the other time of day sleep, for a signed-in family', async () => {
+      save('made-stories', [made('a', 'The Sock Parade', 'daytime'), made('b', 'Moon', 'bedtime')]);
+      mockSignedIn = true;
+      await openLibrary();
+      const row = screen.getByLabelText('✨ Stories I Made, 2 stories');
+      expect(within(row).getAllByRole('link')).toHaveLength(1);
+      expect(within(row).getByText('💤 Wakes at 6 pm')).toBeTruthy();
     });
   });
 
@@ -174,22 +183,29 @@ describe('Library', () => {
     },
   );
 
-  it('says what will come first while there is nothing of their own', async () => {
-    mockSignedIn = true;
+  it('shows both of their own shelves before there is anything on them', async () => {
     await openLibrary();
-    expect(screen.getByText(/^Books you give a heart/)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: '❤️ Books I Love' })).toBeTruthy();
+    expect(screen.getByText('Tap the heart on a book to keep it here.')).toBeTruthy();
+    const make = screen.getByRole('link', { name: 'Make your first story!' });
+    expect(make.getAttribute('href')).toBe('/make');
   });
 
-  it('puts books given a heart first, for their own time of day', async () => {
-    const [day, night] = (['daytime', 'bedtime'] as const).map((mood) =>
-      stories.find((s) => s.mood === mood)!,
-    );
-    save('favorites', { books: [day!.id, night!.id] });
+  it('keeps every book given a heart, asleep until its own time of day', async () => {
+    const only = (mood: string) => stories.find((s) => moodsOf(s).length === 1 && s.mood === mood)!;
+    const [day, night] = [only('daytime'), only('bedtime')];
+    const both = stories.find((s) => moodsOf(s).length === 2)!;
+    save('favorites', { books: [day.id, night.id, both.id] });
     mockSignedIn = true;
     await openLibrary();
-    const row = screen.getByLabelText('💜 My Favorites, 1 story');
-    expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
-    expect(screen.queryByText(/^Books you give a heart/)).toBeNull();
+    const row = screen.getByLabelText('❤️ Books I Love, 3 stories');
+    const links = within(row).getAllByRole('link');
+    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
+      `Open ${day.title}`,
+      `Open ${both.title}`,
+    ]);
+    expect(within(row).getByText('💤 Wakes at 6 pm')).toBeTruthy();
+    expect(within(row).getByText(night.title)).toBeTruthy();
     forget('favorites');
   });
 

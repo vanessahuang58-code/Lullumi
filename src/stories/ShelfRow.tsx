@@ -20,6 +20,8 @@ import { StoryCard } from './StoryCard';
 export interface ShelfBook {
   readonly story: Story;
   readonly href?: Href;
+  /** For a book that sleeps now: when it wakes up, such as "6 am". */
+  readonly wakesAt?: string;
 }
 
 /**
@@ -51,6 +53,7 @@ export function ShelfRow({
   title,
   beside,
   books,
+  empty,
   coversOnly = false,
 }: {
   readonly name: string;
@@ -59,6 +62,8 @@ export function ShelfRow({
   /** A control to go with the arrows. */
   readonly beside?: ReactNode;
   readonly books: readonly ShelfBook[];
+  /** Shown while the row has no books. */
+  readonly empty?: ReactNode;
   /** Just the pictures, five in view, where the row is a glimpse and not the page's main thing. */
   readonly coversOnly?: boolean;
 }) {
@@ -109,30 +114,34 @@ export function ShelfRow({
           ) : null}
         </Inline>
       </Inline>
-      <ScrollView
-        ref={scroller}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        // For the phone apps; the browser has `snap`.
-        snapToInterval={bookWidth + gap}
-        decelerationRate="fast"
-        style={snap.row}
-        contentContainerStyle={[styles.row, { gap }]}
-        accessibilityLabel={`${name}, ${storyCount(books.length)}`}
-        onLayout={(event) => setRoom(event.nativeEvent.layout.width - 2 * glowRoom)}
-        onScroll={(event) => setOffset(event.nativeEvent.contentOffset.x)}
-        scrollEventThrottle={100}
-      >
-        {books.map(({ story, href }) => (
-          <View key={story.id} style={[snap.book, { width: bookWidth }]}>
-            {coversOnly ? (
-              <Cover story={story} href={href} />
-            ) : (
-              <StoryCard story={story} href={href} big={bookWidth >= bigFrom} />
-            )}
-          </View>
-        ))}
-      </ScrollView>
+      {books.length === 0 ? (
+        empty
+      ) : (
+        <ScrollView
+          ref={scroller}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          // For the phone apps; the browser has `snap`.
+          snapToInterval={bookWidth + gap}
+          decelerationRate="fast"
+          style={snap.row}
+          contentContainerStyle={[styles.row, { gap }]}
+          accessibilityLabel={`${name}, ${storyCount(books.length)}`}
+          onLayout={(event) => setRoom(event.nativeEvent.layout.width - 2 * glowRoom)}
+          onScroll={(event) => setOffset(event.nativeEvent.contentOffset.x)}
+          scrollEventThrottle={100}
+        >
+          {books.map(({ story, href, wakesAt }) => (
+            <View key={story.id} style={[snap.book, { width: bookWidth }]}>
+              {coversOnly ? (
+                <Cover story={story} href={href} />
+              ) : (
+                <StoryCard story={story} href={href} wakesAt={wakesAt} big={bookWidth >= bigFrom} />
+              )}
+            </View>
+          ))}
+        </ScrollView>
+      )}
     </Stack>
   );
 }

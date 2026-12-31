@@ -15,6 +15,7 @@ import {
   shelfOf,
   stories,
   type Mood,
+  type Story,
 } from '@/stories/catalog';
 import { OwnShelves } from '@/stories/OwnShelves';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
@@ -59,6 +60,11 @@ export function Library() {
   // A family's own hours decide (Vanessa, 12-28: "strictly"); a visitor may look at everything.
   const shelf: Shelf = signedIn ? moodAt[now] : hydrated && asked ? asked : fallback;
   const mood = shelf === 'all' ? undefined : shelf;
+  // At the other time of day a family's own books stay on their shelf, asleep.
+  const wakesAt = (story: Pick<Story, 'id' | 'mood'>) =>
+    signedIn && !moodsOf(story).includes(moodAt[now])
+      ? clockHour(now === 'night' ? dayFrom : nightFrom)
+      : undefined;
   const shown = mood ? stories.filter((s) => moodsOf(s).includes(mood)) : stories;
 
   return (
@@ -110,7 +116,7 @@ export function Library() {
           {/* Saved stories are only known once the page is running. */}
           {hydrated ? (
             <Suspense fallback={null}>
-              <OwnShelves mood={mood} />
+              <OwnShelves wakesAt={wakesAt} />
             </Suspense>
           ) : null}
 
