@@ -80,6 +80,9 @@ export function TrueBookPicker({ starter }: { readonly starter: StoryStarter }) 
   );
 }
 
+/** "Bees." for "Bees", so the voice pauses after each answer. */
+const asSentence = (words: string) => (/[.!?]$/.test(words) ? words : `${words}.`);
+
 /** A question, with a speaker that reads it and its answers for children who can't. */
 function SpokenLabel({
   text,
@@ -92,7 +95,7 @@ function SpokenLabel({
     <Inline gap="3" align="center" wrap="nowrap">
       <ReadToMe
         size="small"
-        text={`${text} ${options.join('. ')}`}
+        text={[text, ...options.map(asSentence)].join(' ')}
         label={`Read it to me: ${text}`}
       />
       <Text role="label" style={styles.shrink}>
