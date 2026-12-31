@@ -30,16 +30,22 @@ import { longestSaid } from '@/safety/safetyNotes';
 import { tellAGrownUp, TuckedAway } from '@/safety/KindNotes';
 import { brand, lavender, schemeSurfaces } from '@/theme/palette';
 import { themes } from '@/theme/themes';
+import { ClearableBox, clearRoom } from '@/ui/ClearableBox';
 import { InfoTip } from '@/ui/InfoTip';
 import { LibraryButton } from '@/ui/LibraryButton';
 import { NoticeCard } from '@/ui/Notice';
 import { SparkButton } from '@/ui/SparkLink';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { SmallPrint } from '@/ui/SmallPrint';
+import { fluid, useWiderThan } from '@/ui/wide';
 
 import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
 import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds, type BookLength } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
+
+/** From here a kind's card has room for its picture beside its words. */
+const tablet = 700;
 
 const ideaQuestion = 'What should the story be about?';
 const addQuestion = 'What would you add?';
@@ -57,39 +63,29 @@ export function IdeaBox({
   ask = ideaQuestion,
   example = 'A dragon named Sparkle who loves pancakes…',
   spoken = false,
-  sparks = true,
+  tabbed = false,
 }: {
   readonly starter?: StoryStarter;
   readonly ask?: string;
   readonly example?: string;
   /** Has speakers that read the question and the child's idea, for children who can't. */
   readonly spoken?: boolean;
-  /** Offers story starters, which a true book has none of. */
-  readonly sparks?: boolean;
+  /** Whether the page has its own tab for story starters, so the box offers none. */
+  readonly tabbed?: boolean;
 }) {
   // Its own on each screen: the home page stays behind the story maker's.
   const label = useId();
   const byDay = useByDay();
   const box = useRef<ComponentRef<typeof TextInput>>(null);
   const talk = starter?.spoken;
+  // What the X just emptied, for a child who tapped it by accident.
+  const [cleared, setCleared] = useState('');
   const listening = talk?.mic === 'listening';
-  const spark = sparks ? starter?.spark : undefined;
+  const spark = starter?.spark;
   const question = spark ? addQuestion : ask;
   return (
-    <Stack gap="2">
-      {starter && spark ? (
-        <SparkCard starter={starter} picked={spark} />
-      ) : sparks ? (
-        <Button
-          variant="soft"
-          tone="accent"
-          size="md"
-          disabled={!starter}
-          onPress={starter?.openSpark}
-        >
-          💡 Need an idea? Get a story starter
-        </Button>
-      ) : null}
+    <Stack gap="4">
+      {starter && spark ? <SparkCard starter={starter} picked={spark} tabbed={tabbed} /> : null}
       <Inline gap="3" align="center" wrap="nowrap">
         {spoken ? (
           <ReadToMe
@@ -102,38 +98,77 @@ export function IdeaBox({
           {question}
         </Text>
       </Inline>
-      {spark ? (
+      {/* Where there is a speaker, it says the hint. */}
+      {spark && !spoken ? (
         <Text role="bodySm" tone="secondary">
           {addHint}
         </Text>
       ) : null}
       <ByDay>
-        <Input
-          ref={box}
-          size="lg"
-          value={talk?.shown ?? ''}
-          onChangeText={starter?.changeIdea}
-          // Reaching for the box to type means the child is done talking.
-          onFocus={listening ? talk.stop : undefined}
-          readOnly={listening}
-          disabled={!starter}
-          placeholder={
-            !spark
-              ? example
-              : spark.friend
-                ? `The ${spark.friend.kind} is blue and has a red hat…`
-                : 'It’s a fuzzy raccoon with big feet…'
-          }
-          accessibilityLabelledBy={label}
-          autoComplete="off"
-          maxLength={longestSaid}
-          multiline
-          style={byDay && styles.mist}
-        />
+        <ClearableBox
+          label="Clear my idea"
+          filled={!!talk?.shown && !listening}
+          onClear={() => {
+            setCleared(talk?.shown ?? '');
+            starter?.changeIdea('');
+            box.current?.focus();
+          }}
+        >
+          <Input
+            ref={box}
+            size="lg"
+            value={talk?.shown ?? ''}
+            onChangeText={(text) => {
+              setCleared('');
+              starter?.changeIdea(text);
+            }}
+            // Reaching for the box to type means the child is done talking.
+            onFocus={listening ? talk.stop : undefined}
+            readOnly={listening}
+            disabled={!starter}
+            placeholder={
+              !spark
+                ? example
+                : spark.friend
+                  ? `The ${spark.friend.kind} is blue and has a red hat…`
+                  : 'It’s a fuzzy raccoon with big feet…'
+            }
+            accessibilityLabelledBy={label}
+            autoComplete="off"
+            maxLength={longestSaid}
+            multiline
+            style={[styles.idea, byDay && styles.mist]}
+          />
+        </ClearableBox>
       </ByDay>
-      <SayIdea spoken={talk} onKeyboard={() => box.current?.focus()} />
-      {spoken ? <HearIdea idea={talk?.shown ?? ''} disabled={listening} /> : null}
+      {cleared && !talk?.shown ? (
+        <Button
+          variant="soft"
+          tone="accent"
+          size="md"
+          onPress={() => {
+            starter?.changeIdea(cleared);
+            setCleared('');
+          }}
+        >
+          ↩️ Bring it back
+        </Button>
+      ) : null}
+      <SayIdea spoken={talk} onKeyboard={() => box.current?.focus()}>
+        {spoken ? <HearIdea idea={talk?.shown ?? ''} disabled={listening} /> : null}
+      </SayIdea>
       {starter?.tuckedAway ? <TuckedAway /> : null}
+      {!tabbed && !spark ? (
+        <Button
+          variant="soft"
+          tone="accent"
+          size="md"
+          disabled={!starter}
+          onPress={starter?.openSpark}
+        >
+          💡 Need an idea?
+        </Button>
+      ) : null}
     </Stack>
   );
 }
@@ -142,9 +177,12 @@ export function IdeaBox({
 function SparkCard({
   starter: { sparks, pickSpark, sparksLeft, anotherSpark, closeSpark },
   picked,
+  tabbed,
 }: {
   readonly starter: StoryStarter;
   readonly picked: Spark;
+  /** Whether another tab closes it. */
+  readonly tabbed: boolean;
 }) {
   const byDay = useByDay();
   return (
@@ -199,9 +237,11 @@ function SparkCard({
               own idea.
             </InfoTip>
           ) : null}
-          <Button variant="ghost" tone="accent" size="sm" onPress={closeSpark}>
-            ✏️ Use my own idea
-          </Button>
+          {tabbed ? null : (
+            <Button variant="ghost" tone="accent" size="sm" onPress={closeSpark}>
+              ✏️ Use my own idea
+            </Button>
+          )}
         </Inline>
       </Stack>
     </ByDay>
@@ -217,10 +257,13 @@ function useByDay(): boolean {
 function SayIdea({
   spoken,
   onKeyboard,
+  children,
 }: {
   readonly spoken: StoryStarter['spoken'] | undefined;
   /** Opens the keyboard, for a device that can only listen through it. */
   readonly onKeyboard: () => void;
+  /** Another button for the same row. */
+  readonly children?: ReactNode;
 }) {
   const [asked, setAsked] = useState(false);
   const mic = spoken?.mic ?? 'off';
@@ -230,18 +273,7 @@ function SayIdea({
   useEffect(() => {
     if (byKeyboard) openKeyboard();
   }, [byKeyboard]);
-  if (mic === 'listening') {
-    return (
-      <Stack gap="2">
-        <Inline gap="3" align="center" wrap="wrap">
-          <Button tone="accent" size="lg" onPress={spoken?.stop}>
-            👂 Listening… tap when done
-          </Button>
-        </Inline>
-        <VoicePromise mic={mic} />
-      </Stack>
-    );
-  }
+  const listening = mic === 'listening';
   return (
     <Stack gap="2">
       {/* Right under the box, where the open keyboard doesn't cover it. */}
@@ -253,31 +285,33 @@ function SayIdea({
       <Inline gap="3" align="center" wrap="wrap">
         <Button
           tone="accent"
-          variant="outline"
+          variant={listening ? 'solid' : 'outline'}
           size="lg"
           disabled={!spoken || mic === 'readying'}
           onPress={() => {
+            if (listening) return spoken?.stop();
             setAsked(true);
             // Straight from the tap, or an iPhone won't open its keyboard.
             if (mic === 'keyboard') onKeyboard();
             else spoken?.start();
           }}
         >
-          🎤 Say it out loud
+          {listening ? '👂 Listening… tap when done' : '🎤 Say it out loud'}
         </Button>
         {mic === 'readying' ? <Spinner size="sm" /> : null}
+        {spoken ? <VoicePromise mic={mic} /> : null}
+        {children}
       </Inline>
-      {spoken ? <VoicePromise mic={mic} /> : null}
     </Stack>
   );
 }
 
-/** What happens to the child's voice, for a grown-up reading along. */
+/** What happens to the child's voice, behind the star beside the button. */
 function VoicePromise({ mic }: { readonly mic: StoryStarter['spoken']['mic'] }) {
   return (
-    <Text role="bodySm" tone="secondary" testID="voice-promise">
+    <SmallPrint label="About: your voice">
       {mic === 'keyboard' ? voicePromise.keyboard : voicePromise.beside}
-    </Text>
+    </SmallPrint>
   );
 }
 
@@ -297,8 +331,10 @@ export function KindPicker({
   readonly starter: Pick<StoryStarter, 'kind' | 'pickKind'>;
 }) {
   const byDay = useByDay();
+  // A phone shows two in a row, with fewer words; the speaker still reads them all.
+  const roomy = useWiderThan(tablet);
   return (
-    <Stack gap="2">
+    <Stack gap="4">
       <Inline gap="3" align="center" wrap="nowrap">
         {spoken ? (
           <ReadToMe size="small" text={kindsAloud} label={`Read it to me: ${kindQuestion}`} />
@@ -322,28 +358,31 @@ export function KindPicker({
                 padding="3"
                 radius="lg"
                 style={[
-                  styles.kind,
+                  roomy ? styles.kind : styles.smallKind,
                   byDay && styles.mist,
                   selected && styles.selected,
                   byDay && selected && styles.pickedByDay,
                 ]}
                 accessibilityRole="radio"
+                accessibilityLabel={`${storyKindInfo[k].label}. ${storyKindInfo[k].feel}`}
                 {...a11yState({ checked: selected })}
                 onPress={() => pickKind(selected ? undefined : k)}
               >
-                <Inline gap="3" align="center" wrap="nowrap">
+                <View style={roomy ? styles.kindRow : styles.kindColumn}>
                   <Text role="body" style={styles.icon}>
                     {storyKindInfo[k].icon}
                   </Text>
                   <Stack gap="1" style={styles.shrink}>
-                    <Heading level="2" size="sm">
+                    <Heading level="2" size="sm" style={!roomy && styles.centered}>
                       {storyKindInfo[k].label}
                     </Heading>
-                    <Text role="bodySm" tone="secondary">
-                      {storyKindInfo[k].feel}
-                    </Text>
+                    {roomy ? (
+                      <Text role="bodySm" tone="secondary">
+                        {storyKindInfo[k].feel}
+                      </Text>
+                    ) : null}
                   </Stack>
-                </Inline>
+                </View>
               </Card>
             );
           })}
@@ -376,7 +415,7 @@ export function LengthPicker({
 }) {
   const byDay = useByDay();
   return (
-    <Stack gap="2">
+    <Stack gap="4">
       <Inline gap="3" align="center" wrap="nowrap">
         {spoken ? (
           <ReadToMe size="small" text={lengthsAloud} label={`Read it to me: ${lengthQuestion}`} />
@@ -405,6 +444,7 @@ export function LengthPicker({
                 radius="lg"
                 style={[
                   styles.length,
+                  b === 'medium' && styles.longName,
                   byDay && styles.mist,
                   selected && styles.selected,
                   byDay && selected && styles.pickedByDay,
@@ -447,6 +487,9 @@ export function MakeRow({
   const byDay = useByDay();
   const talking = starter?.spoken.mic === 'listening';
   const words = making ? '🪄 Mixing…' : `🪄 ${label}`;
+  const smallPrint = [starter?.welcome, starter?.paints ? paintingPromise.beside : undefined]
+    .filter(Boolean)
+    .join(' ');
   const press = { disabled: !starter || making || talking || !ready, onPress: () => make?.() };
   return (
     <>
@@ -459,16 +502,9 @@ export function MakeRow({
           <SparkButton {...press}>{words}</SparkButton>
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
+        {smallPrint ? <SmallPrint label="About: your stories">{smallPrint}</SmallPrint> : null}
       </Inline>
-      {starter?.welcome ? (
-        <Text role="bodySm" tone="secondary" testID="welcome">
-          🎁 {starter.welcome}
-        </Text>
-      ) : null}
       {starter ? <Stars starter={starter} /> : null}
-      <Text role="bodySm" tone="secondary" testID="painting-promise">
-        {paintingPromise.beside}
-      </Text>
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap {label} to try again.
@@ -553,12 +589,25 @@ export function StoryStopCard({
 }
 
 const styles = StyleSheet.create({
-  sparks: { gap: 10 },
+  // Room for a whole idea, without crowding the words.
+  idea: {
+    minHeight: fluid(148, 13, 200),
+    padding: 22,
+    paddingRight: clearRoom,
+    fontSize: 20,
+    lineHeight: 30,
+  },
+  sparks: { gap: 16 },
   spark: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
-  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  kind: { flexGrow: 1, flexShrink: 1, flexBasis: 260 },
+  kinds: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+  kind: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
+  smallKind: { flexGrow: 1, flexShrink: 1, flexBasis: '40%' },
+  kindRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  kindColumn: { alignItems: 'center', gap: 10 },
   lengths: { flexDirection: 'row', gap: 8 },
   length: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minHeight: 44 },
+  // Its name fits whole on the smallest phones.
+  longName: { minWidth: 72 },
   centered: { textAlign: 'center' },
   selected: { borderWidth: 2, borderColor: brand.violet },
   mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },

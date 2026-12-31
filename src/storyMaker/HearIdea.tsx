@@ -1,5 +1,6 @@
 import { Button, Inline } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { hasDeviceVoice, say } from '@/reading/speech';
 import { removeBlocked } from '@/safety/blockedWords';
@@ -48,13 +49,15 @@ export function HearIdea({
       <Button
         variant="soft"
         tone="accent"
-        size="md"
+        size="lg"
+        style={styles.round}
+        accessibilityLabel="Read my idea to me"
         disabled={disabled || !words || !hasVoice}
         onPress={() => {
           stop.current = say(words, { deviceOnly: true });
         }}
       >
-        🔊 Read my idea to me
+        🔊
       </Button>
       {hasVoice === false ? (
         <InfoTip label="About: Read my idea to me">
@@ -65,3 +68,13 @@ export function HearIdea({
     </Inline>
   );
 }
+
+const styles = StyleSheet.create({
+  round: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    justifyContent: 'center',
+    paddingHorizontal: 0,
+  },
+});

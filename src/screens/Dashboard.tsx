@@ -2,7 +2,7 @@ import { useController, useSuspense } from '@data-client/react';
 import { Text, useReducedMotion } from '@reactive/silk-native';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
 import { meterOverCorners, sceneFor } from '@/dashboard/arch';
@@ -37,7 +37,7 @@ export function Dashboard() {
   // The clock and the grown-up decide, never a kind of story picked for this visit.
   const time = useModeOf()(settings?.choice ?? 'auto');
   return (
-    <FamilyPage title="My Lullumi" path={dashboard} sky={time}>
+    <FamilyPage title="My Lullumi" path={dashboard} sky={settings && time}>
       {(account) => <MyPlanet account={account} time={time} />}
     </FamilyPage>
   );
@@ -63,43 +63,46 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   const goalBox = <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />;
   const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
   return (
-    <View style={styles.scene}>
-      <View testID="lumiverse" style={StyleSheet.absoluteFill}>
-        {time === 'day' && <Rainbow arch={scene.arch} />}
-        <OnMyPlanet scene={scene} time={time} />
-        {floating.map((place, i) => (
-          <FloatingPlace
-            key={place.title}
-            place={place}
-            time={time}
-            index={i}
-            at={scene.spots[i]!}
-            width={scene.place * (place.href === library ? 1.12 : 1)}
-          />
-        ))}
-      </View>
-      <Present scene={scene} />
-      <View style={styles.top} pointerEvents="box-none">
-        <Name account={account} time={time} />
-        <StarCount />
-      </View>
-      <View style={[styles.foot, under && styles.overCorners]} pointerEvents="box-none">
-        <Livens round={27} style={styles.row}>
-          <StickerRow />
-        </Livens>
-        {!under && goalBox}
-      </View>
-      {under && (
-        <View style={styles.goals} pointerEvents="box-none">
-          {goalBox}
+    <View style={styles.page}>
+      {/* It only scrolls where the planet doesn't fit, such as on a phone held sideways. */}
+      <ScrollView contentContainerStyle={styles.scene} overScrollMode="never">
+        <View testID="lumiverse" style={StyleSheet.absoluteFill}>
+          {time === 'day' && <Rainbow arch={scene.arch} />}
+          <OnMyPlanet scene={scene} time={time} />
+          {floating.map((place, i) => (
+            <FloatingPlace
+              key={place.title}
+              place={place}
+              time={time}
+              index={i}
+              at={scene.spots[i]!}
+              width={scene.place * (place.href === library ? 1.12 : 1)}
+            />
+          ))}
         </View>
-      )}
-      <View style={styles.leftCorner}>
-        <ParentControls />
-      </View>
-      <View style={[styles.rightCorner, under && styles.closer]}>
-        <QuickSettings time={time} />
-      </View>
+        <Present scene={scene} />
+        <View style={styles.top} pointerEvents="box-none">
+          <Name account={account} time={time} />
+          <StarCount />
+        </View>
+        <View style={[styles.foot, under && styles.overCorners]} pointerEvents="box-none">
+          <Livens round={27} style={styles.row}>
+            <StickerRow />
+          </Livens>
+          {!under && goalBox}
+        </View>
+        {under && (
+          <View style={styles.goals} pointerEvents="box-none">
+            {goalBox}
+          </View>
+        )}
+        <View style={styles.leftCorner}>
+          <ParentControls />
+        </View>
+        <View style={[styles.rightCorner, under && styles.closer]}>
+          <QuickSettings time={time} />
+        </View>
+      </ScrollView>
       {goalOpen && <OpenGoal onClose={() => setGoalOpen(false)} />}
     </View>
   );
@@ -162,7 +165,8 @@ function Rainbow({ arch }: { readonly arch: ReturnType<typeof sceneFor>['arch'] 
 }
 
 const styles = StyleSheet.create({
-  scene: { flex: 1, minHeight: 560, overflow: 'hidden' },
+  page: { flex: 1 },
+  scene: { flexGrow: 1, minHeight: 560, overflow: 'hidden' },
   top: {
     position: 'absolute',
     top: 0,

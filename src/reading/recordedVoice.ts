@@ -43,7 +43,7 @@ export function narrateAs(next = plain): void {
 }
 
 /** Only the website serves the recordings; the iPhone app and the export use the device's voice. */
-const hasRecordings = Platform.OS === 'web' && typeof document !== 'undefined';
+export const hasRecordings = Platform.OS === 'web' && typeof document !== 'undefined';
 
 const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
 

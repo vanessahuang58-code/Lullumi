@@ -52,3 +52,6 @@ export const hoverGlowCss =
   `:root[data-night] ${pointed}{scale:none;}` +
   `}` +
   `@media (prefers-reduced-motion:reduce){${pointed}{scale:none!important;}}`;
+
+/** Holding a finger on what lights itself up brings no menu, selected words or dragged picture. */
+export const holdCss = `[data-own-glow],[data-own-glow] *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}`;

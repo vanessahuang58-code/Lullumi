@@ -26,9 +26,12 @@ const uneven = (n: number) => {
  * dust from left to right, and what is under it moves up (Vanessa, 12-29).
  */
 export function GoalDone({
+  ready,
   onGone,
   children,
 }: {
+  /** Whether the child can see it yet; it waits until then. */
+  readonly ready: boolean;
   readonly onGone: () => void;
   readonly children: ReactNode;
 }) {
@@ -36,6 +39,7 @@ export function GoalDone({
   const [size, setSize] = useState<{ readonly width: number; readonly height: number }>();
   const [beat, setBeat] = useState<'wait' | 'check' | 'crumble' | 'close'>('wait');
   useEffect(() => {
+    if (!ready) return;
     // Once the check mark shows, the child has seen it: closing early doesn't bring it back.
     let seen = false;
     const gone = () => {
@@ -57,7 +61,7 @@ export function GoalDone({
     };
     // Once for each goal, whatever the parent passes later.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ready]);
   const checked = beat !== 'wait';
   const crumbling = beat === 'crumble' || beat === 'close';
   const whole = (

@@ -80,7 +80,10 @@ export const promises = [
     title: 'A real ending',
     text: 'Every story finishes, so it is easy to say goodnight.',
   },
-  { title: 'Kept at home', text: 'Names and made stories stay on your own device.' },
+  {
+    title: 'Kept at home',
+    text: 'Names and made stories stay on your own device. Only short picture descriptions are sent, without your child’s name.',
+  },
   {
     title: 'You hold the key',
     text: 'You choose how many new stories they can make each day.',

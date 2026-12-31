@@ -7,9 +7,11 @@ import { StyleSheet } from 'react-native';
 
 import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
+import { getAvatarLook } from '@/avatar/look';
 import { HeroCast } from '@/heroes/HeroCast';
 import { HeroMaker } from '@/heroes/HeroMaker';
 import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
+import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
 import type { Language } from '@/language/language';
@@ -109,7 +111,10 @@ export function BookReader({ book }: { readonly book: Book }) {
   const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
-  const [look, setLook] = useState<HeroLookValues>(kept);
+  const character = useSuspense(getAvatarLook);
+  const [look, setLook] = useState<HeroLookValues>(
+    character.made && !kept.picked ? lookOfCharacter(character) : kept,
+  );
   const { name } = useSuspense(getReaderSettings);
   return (
     <HeroCast book={book} look={look}>
@@ -120,8 +125,8 @@ export function BookReader({ book }: { readonly book: Book }) {
         modes={modes}
         look={look}
         onLook={setLook}
-        // A family that keeps its hero, name and all, goes straight to the cover.
-        startAt={book.cast && !(kept.kept && name !== '') ? 'hero' : 'cover'}
+        // A child whose name and look are saved, as a hero or a character, goes straight to the cover.
+        startAt={book.cast && !((kept.kept || character.made) && name !== '') ? 'hero' : 'cover'}
       />
     </HeroCast>
   );
