@@ -11,7 +11,7 @@ const step1: PageTexts = [
   '“What do YOU do?” asks {name}.',
   '“We have no job,” say the Fries.',
   'Lots of seats! And one SOMETIMES seat!',
-  'Ready, set, GO! Chug, chug!',
+  'Hi, Rosa! Ready, set, GO!',
   'Up, up! Bump! Beans fix it!',
   'Look! Rosa stopped. Poor Rosa!',
   'So heavy! So tired! Then… a SONG!',
