@@ -3221,7 +3221,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'funny',
     blurb:
-      'A race car that runs on food! {name} builds one, and every food wants a seat. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
+      'A race car that runs on food! When {name} builds one, every food wants a seat. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
     pages: 16,
     load: () => import('./starter/race-that-ran-on-lunch'),
   },
