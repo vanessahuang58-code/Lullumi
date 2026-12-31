@@ -5,7 +5,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { setSoundsOff } from '@/crew/sounds';
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
-import { forget, save } from '@/storage/device';
+import { forget, loadSaved, save } from '@/storage/device';
 import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -86,6 +86,20 @@ describe('Dashboard', () => {
     expect(screen.getByRole('link', { name: 'Parent controls' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Settings' })).toBeTruthy();
     expect(screen.getByRole('link', { name: '0 stars. See my goals to win more' })).toBeTruthy();
+  });
+
+  it('turns the name another color at each tap, and remembers it', async () => {
+    save('reader-settings', { name: 'Maya Lee' });
+    mockSession = { user: parent };
+    await open('dashboard');
+    const name = screen.getByRole('button', { name: 'Maya' });
+    const color = () => loadSaved<{ nameColor?: string }>('reader-settings')?.nameColor;
+    for (const next of ['pink', 'gold', 'mint', 'sky', 'lilac', 'peach', 'pink']) {
+      fireEvent.click(name);
+      await act(async () => {});
+      expect(color()).toBe(next);
+    }
+    forget('reader-settings');
   });
 
   it('shows the stickers won, and leads to the sticker page', async () => {

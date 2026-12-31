@@ -1,5 +1,6 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
+import { isNameColor, type NameColor } from '@/dashboard/nameColors';
 import type { Feel } from '@/reading/vocab';
 import { echoWaits, type EchoWait } from '@/reading/echo';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
@@ -86,6 +87,8 @@ export class ReaderSettings extends Entity {
   readonly name: string = '';
   /** The recorded name that sounds like the child's, where a grown-up picked how to say it. */
   readonly nameSound: NameSound | null = null;
+  /** The color of the name on the dashboard, which the child changes with a tap. */
+  readonly nameColor: NameColor = 'peach';
   /** The child's school grade, which picks how hard a book's words are. */
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
@@ -131,6 +134,7 @@ export class ReaderSettings extends Entity {
       name:
         typeof input.name === 'string' ? removeBlocked(input.name, { name: true }).text.trim() : '',
       ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
+      ...(isNameColor(input.nameColor) && { nameColor: input.nameColor }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
       ...(schoolGrades.includes(input.wordLevel!) && { wordLevel: input.wordLevel }),
@@ -165,6 +169,7 @@ export type ReaderSettingsValues = Pick<
   ReaderSettings,
   | 'name'
   | 'nameSound'
+  | 'nameColor'
   | 'grade'
   | 'words'
   | 'wordLevel'
