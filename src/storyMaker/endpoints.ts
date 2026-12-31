@@ -66,11 +66,6 @@ export class MadeStory extends Entity {
   readonly pictureStyle?: number;
   /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
   readonly friends: readonly StoryFriend[] = [];
-  /**
-   * Made beside the note that an AI service paints it (`paintingPromise.beside`).
-   * Stories made before that note existed have none.
-   */
-  readonly toldOfPainting: boolean = false;
   /** The time of day it was made in, which it always opens in; none for stories made before this was kept. */
   readonly time?: TimeOfDay;
 
@@ -93,7 +88,7 @@ function savedIds(): readonly string[] {
 }
 
 type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'> &
-  Partial<Pick<MadeStory, 'friends' | 'toldOfPainting' | 'time'>>;
+  Partial<Pick<MadeStory, 'friends' | 'time'>>;
 
 /** Where the device keeps a story's painted pages, and how their child was described. */
 export const picturesName = (id: string) => `made-pictures:${id}`;
@@ -182,7 +177,6 @@ async function makeAndKeep(
     place: made.place,
     pictureStyle: made.pictureStyle,
     friends: made.friends ?? [],
-    toldOfPainting: true,
     time,
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));

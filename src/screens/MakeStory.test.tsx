@@ -834,15 +834,15 @@ describe('MakeStory with nothing typed', () => {
   });
 });
 
-it('shows the painting note in full until a grown-up agreed to it, then behind a star', async () => {
+it('tells about painting only where stories are painted: once a grown-up agreed', async () => {
   save('story-limit', { perDay: null, day: '', made: 0 });
   forget('family');
   await renderForm();
-  expect(screen.getByTestId('painting-promise').textContent).toBe(paintingPromise.beside);
+  expect(document.body.textContent).not.toContain(paintingPromise.beside);
+  expect(screen.queryByRole('button', { name: 'About: your stories' })).toBeNull();
   cleanup();
   save('family', { consentedAt: '2026-12-29T10:00:00Z', consentVersion: promiseVersion });
   await renderForm();
-  expect(screen.queryByTestId('painting-promise')).toBeNull();
   expect(await smallPrint('About: your stories')).toBe(paintingPromise.beside);
   forget('family');
 });

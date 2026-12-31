@@ -459,9 +459,7 @@ export function MakeRow({
   const byDay = useByDay();
   const talking = starter?.spoken.mic === 'listening';
   const words = making ? '🪄 Mixing…' : `🪄 ${label}`;
-  // A family that never agreed to our promise must see this before a story is painted (`mayPaint`).
-  const tellFirst = !starter?.asked;
-  const smallPrint = [starter?.welcome, tellFirst ? undefined : paintingPromise.beside]
+  const smallPrint = [starter?.welcome, starter?.paints ? paintingPromise.beside : undefined]
     .filter(Boolean)
     .join(' ');
   const press = { disabled: !starter || making || talking || !ready, onPress: () => make?.() };
@@ -479,11 +477,6 @@ export function MakeRow({
         {smallPrint ? <SmallPrint label="About: your stories">{smallPrint}</SmallPrint> : null}
       </Inline>
       {starter ? <ExtraStory starter={starter} /> : null}
-      {tellFirst ? (
-        <Text role="bodySm" tone="secondary" testID="painting-promise">
-          {paintingPromise.beside}
-        </Text>
-      ) : null}
       {starter ? <SurpriseOffer starter={starter} /> : null}
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">

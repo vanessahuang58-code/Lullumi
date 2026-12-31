@@ -28,8 +28,6 @@ import { useWide } from '@/ui/wide';
 
 type Shelf = Mood | 'all';
 
-/** The books that are awake at each time of day. */
-
 const timesOfDay = ['day', 'night'] as const;
 const names: Readonly<Record<TimeOfDay, string>> = { day: '☀️ Daytime', night: '🌙 Nighttime' };
 

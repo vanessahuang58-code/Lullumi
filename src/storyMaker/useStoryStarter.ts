@@ -3,7 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 
 import { isTrying } from '@/account/accounts';
-import { agreedToOlderPromise, agreedToToday } from '@/account/promiseOk';
+import { agreedToToday } from '@/account/promiseOk';
 import { getAccount } from '@/account/session';
 import { useToday } from '@/family/days';
 import { getFamilyProfile } from '@/family/profile';
@@ -181,11 +181,8 @@ export function useStoryStarter() {
     extra: extra && !trying && perDayWithin(limit, most) > plan.most && left > 0,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
-    /**
-     * Whether a grown-up has agreed to a privacy promise. After an earlier one, nothing is painted
-     * until they read and agree to today's.
-     */
-    asked: agreedToToday(family, account) || agreedToOlderPromise(family, account),
+    /** Whether made stories get painted: a grown-up agreed to today's promise (`mayPaint`). */
+    paints: agreedToToday(family, account),
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi; asks first when there is none. */

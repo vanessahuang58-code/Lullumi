@@ -10,13 +10,13 @@ import { AskDialog } from './AskDialog';
 const visitsAsked = 2;
 /** How long a child does nothing before the question. */
 export const quietMs = 30_000;
-/** How long on the page without an idea is too long, however busy the child is with the rest... */
+/** After this long on the page without an idea, a short pause is enough, however busy they were. */
 export const longMs = 60_000;
-/** ...once they pause for a moment. */
+/** How short that pause is. */
 export const pauseMs = 4_000;
 
 const visitsName = 'story-maker-visits';
-/** Anything a child does in the browser that shows they are busy. */
+/** Anything a child does in the browser that shows they are busy; the iPhone app doesn't tell yet. */
 const busy = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
 
 /**

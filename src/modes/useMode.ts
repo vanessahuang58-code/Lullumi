@@ -57,7 +57,7 @@ export const timeForMood: Readonly<Record<Mood, TimeOfDay>> = {
   daytime: 'day',
 };
 
-/** The vibe of the books for each time of day. */
+/** The books that are awake at each time of day. */
 export const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
 
 /** Lets go of the vibe picked this visit when evening or morning comes, so Auto still turns. */
@@ -71,9 +71,9 @@ export function useMoodUntilTheClockTurns() {
 
 /**
  * Day or Night right now, without waiting: the time a showing book keeps
- * (`useKeepTime`), or else the vibe picked on the home page this visit, or else the grown-up's choice. Day until the saved settings are
- * read. The web's pre-rendered first paint is always Day, so the first client
- * render matches it.
+ * (`useKeepTime`), or else the vibe picked on the home page this visit, or
+ * else the grown-up's choice. Day until the saved settings are read. The web's
+ * pre-rendered first paint is always Day, so the first client render matches it.
  */
 export function useTimeOfDay(): {
   readonly mode: TimeOfDay;

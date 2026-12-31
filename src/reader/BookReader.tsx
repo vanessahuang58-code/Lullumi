@@ -106,7 +106,8 @@ import { WordCard } from './WordHelp';
  */
 export function BookReader({ book }: { readonly book: Book }) {
   const modes = useSuspense(getModeSettings);
-  // A made story keeps the time it was made in; any other the time of day it opened in, even if Auto turns to Night halfway.
+  // A made story opens in the time of day it was made in. Any other book keeps the
+  // one it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
   const [night] = useState((book.time ?? mode) === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
