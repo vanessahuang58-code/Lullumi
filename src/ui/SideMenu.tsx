@@ -1,7 +1,7 @@
 import { a11yState, Button, Pressable, Stack, Surface, useMotion } from '@reactive/silk-native';
 import { Link, usePathname } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, View, type PointerEvent } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View, type PointerEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useSignedIn } from '@/account/useSignedIn';
@@ -12,6 +12,7 @@ import { brand } from '@/theme/palette';
 import { buttonGlow } from './buttonGlow';
 import { LightsUp } from './LightsUp';
 import { tapSize } from './tapSize';
+import { useEscape } from './useEscape';
 import { fluid } from './wide';
 
 const panelWidth = 264;
@@ -34,15 +35,7 @@ export function SideMenu() {
   const { durationMs, easing } = useMotion('smooth');
   const close = () => setOpen(false);
 
-  // Escape closes it for keyboards; only the web has a document to listen on.
-  useEffect(() => {
-    if (!open || Platform.OS !== 'web') return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  useEscape(close, open);
 
   return (
     <View style={[StyleSheet.absoluteFill, styles.layer]} pointerEvents="box-none">

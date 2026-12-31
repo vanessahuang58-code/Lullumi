@@ -1,9 +1,9 @@
 import { use, useEffect, useRef } from 'react';
 import { PixelRatio } from 'react-native';
 
+import { Drawing } from '@/ui/drawing';
 import { loadImage } from '@/ui/loadImage';
 
-import { Drawing } from './drawing';
 import type { SheetPartProps } from './SheetPart';
 import { Zoom } from './zoom';
 

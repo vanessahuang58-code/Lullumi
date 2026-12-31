@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ComponentRef, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { loadImage } from './loadImage';
@@ -7,6 +7,9 @@ import type { PuffLook } from './puffLook';
 
 /** Keeps the drawing sharp when what it is on grows, without more pixels than a phone can shade quickly. */
 const sharpness = () => Math.min(3, Math.max(2, window.devicePixelRatio));
+
+/** How long the plain words stay unseen while the drawing gets ready, in ms. */
+const patience = 1000;
 
 /**
  * Draws the words in `children`, and the picture above them, as soft clay
@@ -22,9 +25,16 @@ export function Puffy({
 }) {
   const box = useRef<ComponentRef<typeof View>>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
+  // Before the first look at the words, so they don't show plain and then jump to clay.
+  useLayoutEffect(() => {
     const words = box.current as unknown as HTMLElement;
     let stale = false;
+    const plain = () => {
+      if (!canvas.current?.width) words.style.opacity = '';
+    };
+    if (!canvas.current?.width) words.style.opacity = '0';
+    // On slow internet the names come first and the clay later.
+    const late = setTimeout(plain, patience);
     const draw = async () => {
       await document.fonts.ready;
       const symbol = icon === undefined ? undefined : await loadImage(icon);
@@ -73,14 +83,14 @@ export function Puffy({
       pen.putImageData(sheetPixels, 0, 0);
       from.style.opacity = '0';
     };
-    const redraw = () => void draw().catch(() => undefined);
+    const redraw = () => void draw().catch(plain);
     redraw();
     const watch = new ResizeObserver(redraw);
     watch.observe(words);
     return () => {
       stale = true;
+      clearTimeout(late);
       watch.disconnect();
-      words.style.opacity = '';
     };
   }, [children, color, edge, glow, size, icon]);
   return (
@@ -102,7 +112,9 @@ function* wordsIn(box: HTMLElement) {
       const range = document.createRange();
       range.setStart(node, index);
       range.setEnd(node, index + text.length);
-      yield { text, style, rect: range.getBoundingClientRect() };
+      // Safari starts a word after a line break with an empty box on the line before, so the last box counts.
+      const rect = [...range.getClientRects()].at(-1);
+      if (rect) yield { text, style, rect };
     }
   }
 }

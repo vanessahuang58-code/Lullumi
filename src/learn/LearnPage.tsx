@@ -12,7 +12,7 @@ import { bitsToSay, echoBits, type EchoBit, type EchoWait } from '@/reading/echo
 import { meanings } from '@/reading/meanings';
 import { useRecorded, useRecordings } from '@/reading/useStoryteller';
 import { soundParts, tokens } from '@/reading/words';
-import { wordToRead } from '@/theme/palette';
+import { useWordToRead } from '@/ui/useWordToRead';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { PageTitle } from '@/ui/PageTitle';
 import { useWide } from '@/ui/wide';
@@ -194,9 +194,10 @@ function Repeat({
 /** A word, big enough to read together, and the parts it is sounded out in. */
 function BigWord({ word }: { readonly word: string }) {
   const parts = soundParts(word.toLowerCase());
+  const wordStyle = useWordToRead(word);
   return (
     <Stack gap="2" align="center">
-      <Text role="headingXl" style={wordToRead}>
+      <Text role="headingXl" style={wordStyle}>
         {word}
       </Text>
       {parts.length > 1 ? (
