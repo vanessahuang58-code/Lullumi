@@ -32,8 +32,8 @@ export function TapSound() {
 
   useEffect(() => {
     if (!on) return;
-    // Fetched ahead, so the first tap doesn't wait for it.
-    void file(sound).catch(() => undefined);
+    // Loaded ahead, so the first tap doesn't wait for it.
+    void load(sound).catch(() => undefined);
     const tapped = ({ target }: MouseEvent) => {
       const thing = target instanceof Element ? target.closest(clickable) : null;
       if (!thing || thing.matches(':disabled,[aria-disabled=true],[data-quiet-taps] *')) return;
@@ -53,19 +53,6 @@ export function TapSound() {
 
 /** One for the whole visit, so a tap that opens another page still sounds. Made in the first tap. */
 let context: AudioContext | undefined;
-const recordings = new Map<number, Promise<AudioBuffer>>();
-const files = new Map<number, Promise<ArrayBuffer>>();
-
-/** A sound's file, fetched once. */
-function file(sound: number): Promise<ArrayBuffer> {
-  let bytes = files.get(sound);
-  if (!bytes) {
-    bytes = fetch(Asset.fromModule(sound).uri).then((response) => response.arrayBuffer());
-    files.set(sound, bytes);
-  }
-  return bytes;
-}
-
 /**
  * Call during a tap: browsers only let sound start from one, and iPhones pause
  * it now and then. Web Audio starts at once and, unlike an audio element,
@@ -78,22 +65,34 @@ function wake(): AudioContext | undefined {
   return context;
 }
 
+const recordings = new Map<number, Promise<AudioBuffer>>();
+
+/** A sound ready to play, loaded once. One that can't be loaded is tried again the next time. */
+function load(sound: number): Promise<AudioBuffer> {
+  let recording = recordings.get(sound);
+  if (!recording) {
+    recording = decode(Asset.fromModule(sound).uri);
+    recordings.set(sound, recording);
+    recording.catch(() => recordings.delete(sound));
+  }
+  return recording;
+}
+
+/** An offline context may decode before any tap, unlike the one that plays. */
+async function decode(uri: string): Promise<AudioBuffer> {
+  const file = await fetch(uri);
+  return new OfflineAudioContext(1, 1, 44_100).decodeAudioData(await file.arrayBuffer());
+}
+
 async function play(player: AudioContext, sound: number, volume: number): Promise<void> {
   try {
-    let recording = recordings.get(sound);
-    if (!recording) {
-      recording = file(sound).then((bytes) => player.decodeAudioData(bytes));
-      recordings.set(sound, recording);
-    }
-    const buffer = await recording;
+    const buffer = await load(sound);
     // Asked last: a voice may have started while the sound loaded.
     if (await isSpeaking()) return;
     const source = new AudioBufferSourceNode(player, { buffer });
     source.connect(new GainNode(player, { gain: volume })).connect(player.destination);
     source.start();
   } catch {
-    // A sound that can't be loaded never stops the tap; the next one tries again.
-    files.delete(sound);
-    recordings.delete(sound);
+    // A tap does its work with or without its sound.
   }
 }

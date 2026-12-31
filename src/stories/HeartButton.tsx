@@ -79,6 +79,8 @@ export function HeartButton({
 
 /** How wide the round button is. */
 const size = 52;
+/** How wide the red heart's picture is. */
+const heartSize = 38;
 
 const popping = css.keyframes({
   '0%': { transform: [{ scale: 0.6 }] },
@@ -113,10 +115,10 @@ const styles = css.create({
     justifyContent: 'center',
     paddingHorizontal: 0,
   },
-  hearts: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
+  hearts: { width: heartSize, height: heartSize, alignItems: 'center', justifyContent: 'center' },
   white: { fontSize: 26, lineHeight: 32 },
-  red: { position: 'absolute', left: 0, top: 0, width: 38, height: 38 },
-  picture: { width: 38, height: 38 },
+  red: { position: 'absolute', left: 0, top: 0, width: heartSize, height: heartSize },
+  picture: { width: heartSize, height: heartSize },
   hidden: { opacity: 0 },
   pop: { animationName: popping, animationDuration: '0.5s', animationTimingFunction: 'ease-out' },
   light: {

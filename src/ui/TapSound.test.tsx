@@ -26,6 +26,8 @@ jest.mock('expo-asset', () => ({ Asset: { fromModule: (uri: string) => ({ uri })
 class FakeContext {
   state = 'running';
   destination = {};
+}
+class FakeDecoder {
   decodeAudioData = async (file: string) => file;
 }
 class FakeSource {
@@ -75,6 +77,7 @@ describe('TapSound', () => {
     jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 1_000);
     Object.assign(globalThis, {
       AudioContext: FakeContext,
+      OfflineAudioContext: FakeDecoder,
       AudioBufferSourceNode: FakeSource,
       GainNode: FakeGain,
       fetch: async (uri: string) => ({ arrayBuffer: async () => uri }),
@@ -119,6 +122,14 @@ describe('TapSound', () => {
     mockSpeaking = true;
     show();
     await tap('Go');
+    expect(played).toEqual([]);
+  });
+
+  it('stays quiet when a voice starts right after the tap', async () => {
+    show();
+    const tapped = tap('Go');
+    mockSpeaking = true;
+    await tapped;
     expect(played).toEqual([]);
   });
 
