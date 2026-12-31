@@ -62,7 +62,7 @@ NEVER_DONE = {
 
 
 def lines():
-    """File name: all of a goal in one take, so it is one kid from start to end."""
+    """Each file's name and words: all of a goal in one, so it is one kid from start to end."""
     for name, (how, title) in TITLES.items():
         yield f'{name}-star', f'{title} {HOW[how]} Win a star!'
         if name not in WEEKLY:
@@ -143,7 +143,8 @@ def main(model_folder, whisper_folder, *names):
                 if right:
                     break
             else:
-                print(f'{name}: NOT RIGHT, listen to it')
+                print(f'{name}: NOT RIGHT, the old recording stays')
+                continue
             soundfile.write(wav, sound, RATE)
             subprocess.run(
                 ['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', 'loudnorm=I=-18:TP=-2',

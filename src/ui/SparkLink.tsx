@@ -100,9 +100,9 @@ const styles = StyleSheet.create({
   goldWords: { fontSize: fluid(23, 1.6, 29), color: reward.titleEdge },
   inked: {
     backgroundImage: 'none',
-    backgroundColor: '#e4dffb',
+    backgroundColor: reward.wayBack,
     borderWidth: 2.5,
-    borderColor: '#000000',
+    borderColor: reward.wayBackEdge,
     boxShadow: 'none',
   },
   inkedWords: { fontSize: fluid(17, 1.2, 22), color: brand.night },

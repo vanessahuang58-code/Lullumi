@@ -7,6 +7,7 @@ import type { Language } from '@/language/language';
 import type { Part } from './recorded';
 import {
   clipsPlaying,
+  hasRecordings,
   loadMs,
   partsOf,
   playClips,
@@ -43,15 +44,16 @@ export function say(
   const stop = () => {
     if (turn === sayings) hush();
   };
-  const pending = deviceOnly || sound !== undefined ? undefined : prepareNarration(recorded);
+  const ownSound = hasRecordings ? sound : undefined;
+  const pending = deviceOnly || ownSound !== undefined ? undefined : prepareNarration(recorded);
   const ends = onDone && endOnce(onDone, sayingMs(text, slow, language));
   if (pending) ends?.wait(loadMs);
   const speak = () => {
     // Without a recording, the device says the words, not the name they are recorded under.
     const parts: readonly Part[] = deviceOnly
       ? [{ words: text }]
-      : sound !== undefined
-        ? [{ words: text, clips: [{ file: Asset.fromModule(sound).uri, pause: 0 }] }]
+      : ownSound !== undefined
+        ? [{ words: text, clips: [{ file: Asset.fromModule(ownSound).uri, pause: 0 }] }]
         : partsOf(recorded).map((part) => (recorded === text ? part : { ...part, words: text }));
     const sayFrom = (at: number) => {
       // Other words, or a hush, came while the recordings loaded or the last part was said.
@@ -252,7 +254,7 @@ export interface SayOptions {
   readonly language?: Language;
   /** What the words are recorded under, if not the words themselves: see `partInWord`. */
   readonly recorded?: string;
-  /** An mp3 of the app's that says the words, where they have a voice of their own. */
+  /** An mp3 of the app's that says the words in a voice of their own, instead of the storyteller's. Website only. */
   readonly sound?: number;
   /** Only the device's own voice says them, never the recordings, as for words a family wrote. */
   readonly deviceOnly?: boolean;

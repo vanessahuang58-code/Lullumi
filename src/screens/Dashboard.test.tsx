@@ -71,6 +71,7 @@ const sentTo = () => {
 describe('Dashboard', () => {
   afterEach(() => {
     mockSession = null;
+    act(() => setSoundsOff(false));
   });
 
   it('leads a signed-in family to everything', async () => {
@@ -153,7 +154,6 @@ describe('Dashboard', () => {
     mockSay.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
     expect(mockSay).not.toHaveBeenCalled();
-    act(() => setSoundsOff(false));
   });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {

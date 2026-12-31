@@ -135,7 +135,7 @@ describe('hasDeviceVoice', () => {
 describe('the voice of say', () => {
   const playClips = jest.fn();
   /** A fresh copy of say(), in a browser that lists these voices. */
-  const sayWith = (voices: () => Promise<object[]>) => {
+  const sayWith = (voices: () => Promise<object[]>, hasRecordings = true) => {
     getAvailableVoicesAsync.mockImplementation(voices);
     let fresh!: typeof import('./speech');
     jest.isolateModules(() => {
@@ -146,6 +146,7 @@ describe('the voice of say', () => {
         isSpeakingAsync: async () => false,
       }));
       jest.doMock('./recordedVoice', () => ({
+        hasRecordings,
         prepareNarration: () => undefined,
         partsOf: (words: string) =>
           words === 'Recorded.' ? [{ words, clips: ['clip'] }] : [{ words }],
@@ -163,6 +164,7 @@ describe('the voice of say', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     speak.mockClear();
+    playClips.mockClear();
   });
   afterEach(() => {
     jest.useRealTimers();
@@ -175,6 +177,16 @@ describe('the voice of say', () => {
     expect(speak.mock.lastCall).toMatchObject(['Mia waved.', { voice: 'calm' }]);
     freshSay('Goodnight.');
     expect(speak.mock.lastCall).toMatchObject(['Goodnight.', { voice: 'calm' }]);
+  });
+
+  it('plays the words’ own sound on the website, and says them in the iPhone app', async () => {
+    sayWith(async () => [calm])('Win a star.', { sound: 7 });
+    expect(playClips.mock.lastCall?.[0]).toEqual([{ file: expect.any(String), pause: 0 }]);
+    playClips.mockClear();
+    sayWith(async () => [calm], false)('Win a star.', { sound: 7 });
+    await jest.advanceTimersByTimeAsync(0);
+    expect(playClips).not.toHaveBeenCalled();
+    expect(speak.mock.lastCall?.[0]).toBe('Win a star.');
   });
 
   it.each([
