@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
   say: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 600 },
   companions: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
   companion: { width: '50%', alignItems: 'center' },
-  portrait: { width: 112, height: 112 },
+  portrait: { width: 100, height: 100 },
   name: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 700 },
   role: { textAlign: 'center' },
   dots: { flex: 1, flexDirection: 'row', gap: 6 },
