@@ -5,11 +5,13 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { companionRibbon, glow, kidSize, paper, petTabSheet, sky } from '@/avatar/art';
+import { companionRibbon, glow, kidSize, paper, petTabSheet, sky, standsRight } from '@/avatar/art';
 import type { Focus, KidPart } from '@/avatar/camera';
 import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { Choices } from '@/avatar/Choices';
-import { Hero, KidWindow } from '@/avatar/Hero';
+import { Halo } from '@/avatar/Halo';
+import { KidWindow } from '@/avatar/Hero';
+import { WholeHero } from '@/avatar/WholeHero';
 import {
   bareLegged,
   friendOf,
@@ -217,10 +219,17 @@ function GirlOrBoy({
                 accessibilityLabel={`A ${kidNames[kid].toLowerCase()} to make your own`}
                 style={{ height: kidHeight, justifyContent: 'flex-end' }}
               >
-                <View style={{ width: size.w * scale, height: size.h * scale }}>
+                <View
+                  style={{
+                    left: -standsRight[kid] * scale,
+                    width: size.w * scale,
+                    height: size.h * scale,
+                  }}
+                >
+                  <Halo kid={kid} scale={scale} />
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
                     <Zoom value={scale}>
-                      <Hero look={lookOf(kid)} still />
+                      <WholeHero look={lookOf(kid)} still />
                     </Zoom>
                   </View>
                 </View>
@@ -1163,7 +1172,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     boxShadow: `0 0 22px ${storybook.frameGlow}`,
   },
-  whoGlow: { position: 'absolute', inset: 0 },
+  // Rounded itself: an iPhone lets its corners past the card's.
+  whoGlow: { position: 'absolute', inset: 0, borderRadius: 28 },
   whoName: { color: storybook.onGlass, fontSize: 28, lineHeight: 36 },
   bar: {
     zIndex: 1,

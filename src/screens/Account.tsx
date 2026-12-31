@@ -102,11 +102,6 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
             line for more.
           </Text>
           <PromiseList />
-          <Link href="/privacy" asChild>
-            <Button variant="ghost" tone="accent" size="sm">
-              Read our full privacy policy
-            </Button>
-          </Link>
         </>
       ) : null}
       <AccountForm mode={mode} next={next} onDone={leave} />

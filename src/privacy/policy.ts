@@ -1,5 +1,5 @@
 /** The date shown on the privacy page. Change it whenever the policy's words change. */
-export const policyUpdated = 'December 29, 2026';
+export const policyUpdated = 'December 30, 2026';
 
 /** Where parents send privacy questions and requests. */
 export const privacyEmail = 'privacy@lullumi.app';
@@ -50,7 +50,7 @@ export const policy: readonly PolicySection[] = [
   {
     title: 'Voices and the microphone',
     text: [
-      'The microphone is off unless someone turns it on, for reading aloud, the say-it games or speaking a story idea. While it is on, your device turns what it hears into words or sounds right there, and the sound is thrown away. We never record, keep or send anyone’s voice.',
+      'The microphone is off unless someone turns it on, for reading aloud, the say-it games or speaking a story idea. While it is on, your device turns what it hears into words or sounds right there, and the sound is thrown away. We never keep or send anyone’s voice.',
       'Some devices, often iPhones and iPads, use their keyboard’s microphone instead. That microphone belongs to the device’s maker, such as Apple or Google, which may receive the sound under its own privacy rules.',
     ],
   },
@@ -95,7 +95,7 @@ export const policy: readonly PolicySection[] = [
   {
     title: 'Children’s privacy',
     text: [
-      'Lullumi is made for children ages 2 to 8 and is set up by their grown-ups. We built it with the US Children’s Online Privacy Protection Act (COPPA) in mind: a grown-up reads what we keep and ticks to confirm they are the child’s parent or guardian and agree. With email sign-up this happens before the account is made; with Google, right after the first sign-in. A parent can take back that OK at any time by deleting the account.',
+      'Lullumi is made for children ages 3 to 8 and is set up by their grown-ups. We built it with the US Children’s Online Privacy Protection Act (COPPA) in mind: a grown-up reads what we keep and ticks to confirm they are the child’s parent or guardian and agree. With email sign-up this happens before the account is made; with Google, right after the first sign-in. A parent can take back that OK at any time by deleting the account.',
     ],
   },
   {

@@ -14,17 +14,23 @@ import { timeOfDay, usualHours, type TimeOfDay } from './time';
  * again at once when `by`, the settings it goes by, changes.
  */
 export function useClock<T extends string>(read: (now: Date) => T, by = ''): T {
-  const [value, setValue] = useState(() => read(new Date()));
-  const reread = useEffectEvent(() => setValue(read(new Date())));
+  const readNow = () => ({ by, value: read(new Date()) });
+  const [last, setLast] = useState(readNow);
+  // Before anything shows, so nothing is read by the old settings.
+  if (last.by !== by) setLast(readNow);
+  const reread = useEffectEvent(() => {
+    const next = readNow();
+    if (next.value !== last.value) setLast(next);
+  });
   useEffect(() => {
-    const now = setTimeout(reread, 0);
+    const soon = setTimeout(reread, 0);
     const timer = setInterval(reread, 60_000);
     return () => {
-      clearTimeout(now);
+      clearTimeout(soon);
       clearInterval(timer);
     };
   }, [by]);
-  return value;
+  return last.value;
 }
 
 /** The grown-up's settings, or nothing until they are read; the web's pre-rendered first paint has none. */

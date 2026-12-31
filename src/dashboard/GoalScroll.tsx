@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter, type Href } from 'expo-router';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
@@ -32,6 +32,14 @@ export function GoalScroll({
 }) {
   const still = useReducedMotion();
   const window = useWindowDimensions();
+  /** How many of the scroll's three pictures are here; its words wait for them. */
+  const [here, setHere] = useState(0);
+  const arrive = () => setHere((n) => n + 1);
+  const ready = here >= 3;
+  useEffect(() => {
+    const late = setTimeout(() => setHere(3), 3000);
+    return () => clearTimeout(late);
+  }, []);
   const goals = useSuspense(getGoals);
   const week = useClock(weekOf);
   const tab = goalTabs.find(({ goals: ids }) => next && ids.includes(next)) ?? goalTabs.at(-1)!;
@@ -52,17 +60,18 @@ export function GoalScroll({
         contentContainerStyle={styles.middle}
         pointerEvents="box-none"
       >
-        <Animated.View style={[{ width }, !still && motion.dropping]}>
-          <Rod width={width} />
+        <Animated.View style={[{ width }, ready ? !still && motion.dropping : styles.waiting]}>
+          <Rod width={width} onHere={arrive} />
           <Animated.View
             style={[
               styles.sheet,
               { width: width * 0.784, marginVertical: rod * -0.42 },
-              !still && motion.unrolling,
+              ready && !still && motion.unrolling,
             ]}
           >
             <Image
               source={paper}
+              onLoad={arrive}
               accessible={false}
               contentFit="fill"
               style={StyleSheet.absoluteFill}
@@ -83,7 +92,7 @@ export function GoalScroll({
               ))}
             </View>
           </Animated.View>
-          <Rod width={width} />
+          <Rod width={width} onHere={arrive} />
           <View style={[styles.close, { top: rod * 0.86, right: width * 0.075 }]}>
             <Livens round={24}>
               <Pressable
@@ -154,10 +163,11 @@ function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }
 }
 
 /** One of the scroll's two rods, with golden ends of stars and moons. */
-function Rod({ width }: { readonly width: number }) {
+function Rod({ width, onHere }: { readonly width: number; readonly onHere: () => void }) {
   return (
     <Image
       source={roller}
+      onLoad={onHere}
       accessible={false}
       style={[styles.rod, { width, height: width * rodShape }]}
     />
@@ -187,6 +197,7 @@ const ink = '#5a2d16';
 
 const styles = StyleSheet.create({
   over: { ...StyleSheet.absoluteFill, zIndex: 2, backgroundColor: 'rgba(20, 12, 70, 0.6)' },
+  waiting: { opacity: 0 },
   scroller: { flex: 1 },
   middle: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 },
   rod: { zIndex: 1 },
