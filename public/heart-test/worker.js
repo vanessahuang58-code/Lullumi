@@ -1,4 +1,5 @@
 // Test only: Heart (Kokoro 82M, Apache 2.0) saying any words on this device.
+// eslint-disable-next-line import/no-unresolved
 import * as ort from 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs';
 
 ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
