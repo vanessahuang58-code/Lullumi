@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from '@jest/globals';
 
 import {
+  hintWithWord,
   lineFile,
   listedAs,
   nightStep,
@@ -72,6 +73,25 @@ describe('a word said on its own', () => {
     const none: Recorded = { ...recorded, lines: linesOf({ '': [] }) };
     expect(partsFor(none, 'Jars break.', '')).toEqual([{ words: 'Jars break.' }]);
     expect(partsFor(none, 'Constructor', '')).toEqual([{ words: 'Constructor' }]);
+  });
+
+  it('ends a word game’s hint with the recording of the word', () => {
+    const hints: Recorded = {
+      ...recorded,
+      lines: linesOf({ 'That one says:': ['h1'], jars: ['j1'], 'Listen again!': ['l1'] }),
+    };
+    const [part, ...more] = partsFor(hints, 'That one says “jars”. Listen again!', '');
+    expect(more).toEqual([]);
+    expect(part?.clips?.map(({ file, pause }) => [file, pause])).toEqual([
+      ['h1.mp3', 0],
+      ['j1.mp3', 0.2],
+      ['l1.mp3', 0.55],
+    ]);
+    expect(hintWithWord('That one says “jars”.')).toEqual(['That one says:', 'jars']);
+    expect(hintWithWord('Luna whispers “jars”.')).toBeUndefined();
+    expect(partsFor(hints, 'That one says “moon”.', '')).toEqual([
+      { words: 'That one says “moon”.' },
+    ]);
   });
 
   it('looks in the files that hold it', () => {

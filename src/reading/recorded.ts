@@ -132,6 +132,19 @@ export function listedAs(sentence: string): readonly string[] {
   return word === undefined || word === sentence ? [sentence] : [sentence, word];
 }
 
+/**
+ * The word games' hints that end on any word of the child's books: what they and the word
+ * were recorded under, to say one after the other. Undefined for other sentences.
+ */
+export function hintWithWord(sentence: string): readonly [string, string] | undefined {
+  const [, hint, word] = /^(That one says|Hmm, that one means) “([^“”]+)”\.$/.exec(sentence) ?? [];
+  const alone = word === undefined ? undefined : loneWord(word);
+  return alone === undefined ? undefined : [`${hint}:`, alone];
+}
+
+/** Seconds of silence between such a hint and its word. */
+const wordPause = 0.2;
+
 /** The slots that say the name, the most common first. */
 export const nameSlots = Object.keys(slotKeys);
 
@@ -144,6 +157,12 @@ export function nameFile(
   const slug = nameSlug(name);
   const at = names.findIndex((known) => nameSlug(known) === slug);
   return at === -1 ? undefined : `names/${Math.floor(at / namesPerFile)}${slotKeys[slot]}.json`;
+}
+
+/** A word game's hint put together with its word, if both were recorded. */
+function hintPieces(lines: Recorded['lines'], sentence: string): Pieces | undefined {
+  const [hint, word] = hintWithWord(sentence)?.map((said) => lines.get(said)) ?? [];
+  return hint && word && [...hint, wordPause, ...word];
 }
 
 /** Words to say without a change of voice. */
@@ -171,13 +190,14 @@ export function partsFor(
     const printed = sentence.replaceAll(nameSlot, () => name);
     // The words as printed come first: a name can also be a word or friend in the story.
     // A name alone is said as at a sentence's end, never as inside one.
-    const pieces = [printed, ...listedAs(sentence)]
-      .map(
-        (listed) =>
-          recorded.lines.get(listed) ??
-          (listed !== nameSlot && nameSlots.includes(listed) ? [listed] : undefined),
-      )
-      .find((found) => found !== undefined);
+    const pieces =
+      [printed, ...listedAs(sentence)]
+        .map(
+          (listed) =>
+            recorded.lines.get(listed) ??
+            (listed !== nameSlot && nameSlots.includes(listed) ? [listed] : undefined),
+        )
+        .find((found) => found !== undefined) ?? hintPieces(recorded.lines, printed);
     if (pieces === undefined) return [{ words: text }];
     const unknownName = !nameKnown && pieces.some((piece) => slotKeys[piece] !== undefined);
     let part = parts.at(-1);
