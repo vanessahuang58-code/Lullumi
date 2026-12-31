@@ -1,8 +1,8 @@
 import { DataProvider } from '@data-client/react';
-import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
-import { moodsOf, shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
+import { moodsOf, shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -11,6 +11,12 @@ import { Library } from './Library';
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
+
+let mockSignedIn = false;
+jest.mock('@/account/useSignedIn', () => ({
+  ...jest.requireActual<object>('@/account/useSignedIn'),
+  useSignedIn: () => mockSignedIn,
+}));
 
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -31,7 +37,23 @@ function renderLibrary(mood?: string) {
   );
 }
 
+/**
+ * Opens it with the family's own rows already read. Waiting for a row to appear
+ * instead runs out of time on a slow computer, as every book is drawn first.
+ */
+async function openLibrary(mood?: string) {
+  renderLibrary(mood);
+  await act(async () => {});
+}
+
 describe('Library', () => {
+  // Auto would follow the clock, and at night the shelf opens on bedtime stories.
+  beforeEach(() => {
+    save('mode-settings', { choice: 'day' });
+    mockSignedIn = false;
+    mockSetParams.mockClear();
+  });
+
   it('shows every story on the shelf', () => {
     renderLibrary();
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(stories.length);
@@ -42,7 +64,6 @@ describe('Library', () => {
     renderLibrary();
     const shown = shelfList.filter((name) => stories.some((story) => shelfOf(story) === name));
     expect(shown).toContain('favorites');
-    expect(shown).toContain('cultures');
     for (const name of shown) {
       const row = stories.filter((story) => shelfOf(story) === name);
       expect(screen.getByRole('heading', { level: 2, name: shelfNames[name] })).toBeTruthy();
@@ -51,9 +72,8 @@ describe('Library', () => {
   });
 
   it.each([
-    ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
-    ['week-of-a-hundred-pancakes', 'Celebrations Around the World'],
-    ['cheddars-grand-plan-to-eat-the-moon', 'Meet the Lullumi Friends'],
+    ['moon-who-lost-her-slippers', 'Lullumi Favorites'],
+    ['secret-tunnel-under-the-garden', 'Big Adventures'],
   ])('puts %s on the %s row', (id, shelf) => {
     renderLibrary();
     const story = stories.find((s) => s.id === id);
@@ -68,7 +88,7 @@ describe('Library', () => {
     expect(storyCount(12)).toBe('12 stories');
   });
 
-  it.each(stories.map((story) => [story.id, story.blurb] as const))(
+  it.each(allStories.map((story) => [story.id, story.blurb] as const))(
     'starts the shelf blurb of %s with a capital letter',
     (_id, blurb) => {
       expect(blurb).toMatch(/^\P{Ll}/u);
@@ -89,7 +109,7 @@ describe('Library', () => {
     for (const mood of ['daytime', 'bedtime']) {
       renderLibrary(mood);
       const link = screen.getByLabelText(`Open ${title}`);
-      expect(link.getAttribute('href')).toBe(`/read?book=earth-day-garden&mood=${mood}`);
+      expect(link.getAttribute('href')).toBe('/read?book=earth-day-garden');
       cleanup();
     }
   });
@@ -117,8 +137,8 @@ describe('Library', () => {
       ];
       // One whose book is gone is left out.
       save('made-stories', [...ids, 'gone']);
-      renderLibrary();
-      const row = await screen.findByLabelText('✨ Stories You Made, 2 stories');
+      await openLibrary();
+      const row = screen.getByLabelText('✨ Stories You Made, 2 stories');
       const links = within(row).getAllByRole('link');
       expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
         'Open The Moon Pancake',
@@ -129,10 +149,48 @@ describe('Library', () => {
 
     it('shows only those of the chosen kind', async () => {
       save('made-stories', [made('a', 'The Sock Parade', 'daytime'), made('b', 'Moon', 'bedtime')]);
-      renderLibrary('bedtime');
-      expect(await screen.findByLabelText('✨ Stories You Made, 1 story')).toBeTruthy();
+      await openLibrary('bedtime');
+      expect(screen.getByLabelText('✨ Stories You Made, 1 story')).toBeTruthy();
       expect(screen.queryByText('The Sock Parade')).toBeNull();
     });
+  });
+
+  it.each([
+    ['night', 'bedtime', 'daytime', /Nighttime/, /Daytime · Zzz… until 6 am/],
+    ['day', 'daytime', 'bedtime', /Daytime/, /Nighttime · Zzz… until 6 pm/],
+  ] as const)(
+    'gives a signed-in family only the books of the %s',
+    async (choice, mood, asked, awakeTab, asleepTab) => {
+      save('mode-settings', { choice });
+      mockSignedIn = true;
+      await openLibrary(asked);
+      const awake = stories.filter((s) => moodsOf(s).includes(mood));
+      expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(awake.length);
+      expect(screen.getByRole('radio', { name: awakeTab }).getAttribute('aria-checked')).toBe(
+        'true',
+      );
+      fireEvent.click(screen.getByRole('radio', { name: asleepTab }));
+      expect(mockSetParams).not.toHaveBeenCalled();
+    },
+  );
+
+  it('says what will come first while there is nothing of their own', async () => {
+    mockSignedIn = true;
+    await openLibrary();
+    expect(screen.getByText(/^Books you give a heart/)).toBeTruthy();
+  });
+
+  it('puts books given a heart first, for their own time of day', async () => {
+    const [day, night] = (['daytime', 'bedtime'] as const).map((mood) =>
+      stories.find((s) => s.mood === mood)!,
+    );
+    save('favorites', { books: [day!.id, night!.id] });
+    mockSignedIn = true;
+    await openLibrary();
+    const row = screen.getByLabelText('💜 My Favorites, 1 story');
+    expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
+    expect(screen.queryByText(/^Books you give a heart/)).toBeNull();
+    forget('favorites');
   });
 
   it('puts the chosen kind in the address', () => {
@@ -141,5 +199,22 @@ describe('Library', () => {
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: 'daytime' });
     fireEvent.click(screen.getByRole('radio', { name: /All/ }));
     expect(mockSetParams).toHaveBeenLastCalledWith({ mood: undefined });
+  });
+
+  it('opens on the bedtime shelf in Night mode', async () => {
+    save('mode-settings', { choice: 'night' });
+    mockParams.mood = undefined;
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <Library />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
+        'true',
+      ),
+    );
   });
 });
