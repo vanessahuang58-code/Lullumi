@@ -139,7 +139,8 @@ export function ShelfRow({
 
 function Cover({ story, href }: ShelfBook) {
   return (
-    <Link href={href ?? { pathname: '/read', params: { book: story.id } }} asChild>
+    // Pushed, as on `StoryCard`.
+    <Link href={href ?? { pathname: '/read', params: { book: story.id } }} push asChild>
       <Pressable
         style={styles.cover}
         accessibilityRole="link"

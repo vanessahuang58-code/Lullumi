@@ -1,26 +1,26 @@
-import { Button, Inline } from '@reactive/silk-native';
-import { Link, type Href } from 'expo-router';
+import { Inline } from '@reactive/silk-native';
+import type { Href } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import { playful } from '@/theme/palette';
 
+import { BackButton } from './BackButton';
 import { buttonGlow } from './buttonGlow';
 import { GlowHeading } from './GlowHeading';
 
-/** A page's title, with the way back beside it: home, unless `back` says otherwise. */
+/** A page's title, with the arrow back to the last page beside it. */
 export function PageTitle({
   children,
-  back = '/',
-  backLabel = 'Back home',
-  replace,
+  back,
+  backLabel,
   dim = false,
   cute = false,
 }: {
   readonly children: string;
-  readonly back?: Href;
-  readonly backLabel?: string;
-  /** Leaves this page out of the browser's history. */
-  readonly replace?: boolean;
+  /** Where the arrow goes when this page was opened directly: home, unless given. */
+  readonly back?: Href | undefined;
+  /** What screen readers say for the arrow. */
+  readonly backLabel?: string | undefined;
   /** For bedtime books, where nothing glows brightly. */
   readonly dim?: boolean;
   /** In the round, playful letters of the pages for children. */
@@ -28,17 +28,11 @@ export function PageTitle({
 }) {
   return (
     <Inline gap="2" align="center" wrap="nowrap">
-      <Link href={back} replace={replace} asChild>
-        <Button
-          variant="ghost"
-          tone="neutral"
-          size="lg"
-          accessibilityLabel={backLabel}
-          style={dim ? buttonGlow.dim : buttonGlow.bright}
-        >
-          ←
-        </Button>
-      </Link>
+      <BackButton
+        fallback={back}
+        label={backLabel}
+        style={dim ? buttonGlow.dim : buttonGlow.bright}
+      />
       <GlowHeading level="1" size="lg" style={[styles.shrink, cute && styles.cute]}>
         {children}
       </GlowHeading>

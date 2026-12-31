@@ -22,7 +22,8 @@ export function StoryCard({
   readonly big?: boolean;
 }) {
   return (
-    <Link href={href} asChild>
+    // Pushed, so back leads to this shelf even when the book opens at the same path (/learn).
+    <Link href={href} push asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
           <View {...glowHere}>
