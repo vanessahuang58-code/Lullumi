@@ -122,7 +122,12 @@ function ReadingStars({
           <Heading level="2" size="md" style={[styles.words, styles.shrink]}>
             {title}
           </Heading>
-          <ReadToMe size="small" text={`${title} ${line}`} label="Read this out loud" />
+          <ReadToMe
+            size="small"
+            // A pause between the two, also after a title with no mark of its own.
+            text={`${/[.!?]$/.test(title) ? title : `${title}.`} ${line}`}
+            label="Read this out loud"
+          />
         </Inline>
         <Text role="body" style={styles.words}>
           {line}
