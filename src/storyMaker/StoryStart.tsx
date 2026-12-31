@@ -39,6 +39,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { SmallPrint } from '@/ui/SmallPrint';
 import { fluid, useWiderThan } from '@/ui/wide';
 
+import { AskDialog } from './AskDialog';
 import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
 import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds, type BookLength } from './types';
@@ -512,12 +513,31 @@ export function MakeRow({
         </Text>
       ) : null}
       {starter ? <Stars starter={starter} /> : null}
+      {starter ? <SurpriseOffer starter={starter} /> : null}
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap {label} to try again.
         </Text>
       ) : null}
     </>
+  );
+}
+
+/** Nothing is typed: a surprise story, or back to the box. It counts like any other story. */
+function SurpriseOffer({ starter }: { readonly starter: StoryStarter }) {
+  const { surprise } = starter;
+  return (
+    <AskDialog
+      testID="surprise-offer"
+      open={surprise !== undefined}
+      question="You didn’t type anything. Want a surprise story?"
+      yes="✨ Yes, surprise me!"
+      no="↩️ Go back"
+      onYes={() => surprise?.yes()}
+      onNo={() => surprise?.no()}
+    >
+      <StoriesLeft starter={starter} />
+    </AskDialog>
   );
 }
 

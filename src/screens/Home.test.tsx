@@ -172,6 +172,8 @@ describe('Home story starter', () => {
       await renderHome();
       expect(screen.getByTestId('stories-left').textContent).toBe('Your first story is free');
       makeIt();
+      // Nothing is typed, so it asks first.
+      fireEvent.click(screen.getByRole('button', { name: /surprise me/ }));
       await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
     });
 
