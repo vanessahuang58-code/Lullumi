@@ -9,12 +9,13 @@ import { getAccount, type Account } from './session';
 type DeviceOk = Pick<FamilyProfile, 'consentVersion'>;
 type AccountOk = Pick<Account, 'consented' | 'consentVersion'>;
 
-const isCurrent = (family: DeviceOk, account: AccountOk) =>
+/** Whether a grown-up agreed to today's promise. */
+export const agreedToToday = (family: DeviceOk, account: AccountOk) =>
   agreedToPromise(family) || agreedToPromise(account);
 
 /** Whether a grown-up agreed to an earlier promise and hasn't seen today's yet. */
 export function agreedToOlderPromise(family: DeviceOk, account: AccountOk): boolean {
-  return (family.consentVersion !== '' || account.consented) && !isCurrent(family, account);
+  return (family.consentVersion !== '' || account.consented) && !agreedToToday(family, account);
 }
 
 /** Which privacy promise a grown-up last agreed to: today's, an earlier one, or none yet. */

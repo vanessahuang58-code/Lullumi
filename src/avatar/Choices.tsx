@@ -1,5 +1,5 @@
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
-import { useRef, type ComponentRef } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { storybook } from '@/theme/palette';
@@ -7,6 +7,8 @@ import { storybook } from '@/theme/palette';
 import type { Option } from './OptionRow';
 
 const gap = 9;
+const gridGap = gap + 1;
+const side = 16;
 
 /**
  * One set of choices: its title, the picked one's name between two arrows that
@@ -38,7 +40,10 @@ export function Choices({
   const n = options.length;
   // Two rows of choices show at once on a phone; a big screen has room for larger ones.
   const zoom = options[0]?.round ? 1 : strip ? 0.88 : 1.16;
-  const size = { w: Math.round(drawn.w * zoom), h: Math.round(drawn.h * zoom) };
+  const least = { w: Math.round(drawn.w * zoom), h: Math.round(drawn.h * zoom) };
+  const [gridWidth, setGridWidth] = useState(0);
+  const size =
+    strip || options[0]?.round || !gridWidth ? least : filling(least, gridWidth - side * 2);
   const steps = says === undefined;
   const row = useRef<ComponentRef<typeof ScrollView>>(null);
   const rowWidth = useRef(0);
@@ -81,7 +86,7 @@ export function Choices({
             <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => step(1)} />
           </View>
         ) : (
-          <Text role="caption" style={[styles.says, styles.worn]} numberOfLines={2}>
+          <Text role="caption" style={[styles.says, styles.worn]} numberOfLines={3}>
             {says}
           </Text>
         )}
@@ -102,12 +107,24 @@ export function Choices({
           {choices}
         </ScrollView>
       ) : (
-        <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel={title}>
+        <View
+          style={styles.grid}
+          accessibilityRole="radiogroup"
+          accessibilityLabel={title}
+          onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}
+        >
           {choices}
         </View>
       )}
     </View>
   );
+}
+
+/** The size at which a row of choices reaches from side to side, never under `least`. */
+function filling(least: { readonly w: number; readonly h: number }, room: number) {
+  const columns = Math.max(1, Math.floor((room + gridGap) / (least.w + gridGap)));
+  const w = Math.max(least.w, Math.floor((room + gridGap) / columns) - gridGap);
+  return { w, h: Math.round((least.h * w) / least.w) };
 }
 
 /** One choice to tap: its picture on glass, with a gold edge once picked. */
@@ -190,13 +207,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     minWidth: 104,
   },
-  worn: { flexShrink: 1, textAlign: 'right' },
+  worn: { flexShrink: 1, minWidth: 0, textAlign: 'right' },
   strip: { gap, paddingHorizontal: 16, paddingVertical: 6 },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: gap + 1,
-    paddingHorizontal: 16,
+    gap: gridGap,
+    paddingHorizontal: side,
     paddingVertical: 6,
   },
   pressed: { transform: [{ scale: 0.93 }] },

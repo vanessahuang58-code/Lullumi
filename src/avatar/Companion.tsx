@@ -1,4 +1,4 @@
-import { Image } from '@/ui/Image';
+import { WaitedImage } from '@/ui/WaitedImage';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -193,10 +193,10 @@ export function Companion({
                 on && { animationDelay: i === 0 ? '0s' : '0.05s' },
               ]}
             >
-              <Image source={wing} style={{ width: w, height: h }} accessible={false} />
+              <WaitedImage source={wing} style={{ width: w, height: h }} accessible={false} />
             </Animated.View>
           ))}
-          <Image
+          <WaitedImage
             source={moth.body}
             style={{ position: 'absolute', width: w, height: h }}
             accessible={false}
@@ -209,7 +209,7 @@ export function Companion({
                 { animationDelay: `${delay}s` },
               ]}
             >
-              <Image source={moth.lids} style={{ width: w, height: h }} accessible={false} />
+              <WaitedImage source={moth.lids} style={{ width: w, height: h }} accessible={false} />
             </Animated.View>
           ) : null}
         </Animated.View>
@@ -242,7 +242,11 @@ export function Companion({
           on && { animationDelay: `${-0.7 * index}s` },
         ]}
       >
-        <Image source={painted.body} style={[size, { position: 'absolute' }]} accessible={false} />
+        <WaitedImage
+          source={painted.body}
+          style={[size, { position: 'absolute' }]}
+          accessible={false}
+        />
         <Animated.View
           style={[
             size,
@@ -254,7 +258,7 @@ export function Companion({
             },
           ]}
         >
-          <Image source={painted.head} style={size} accessible={false} />
+          <WaitedImage source={painted.head} style={size} accessible={false} />
         </Animated.View>
       </Animated.View>
     );

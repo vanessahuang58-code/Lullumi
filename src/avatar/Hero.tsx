@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { Whole } from '@/ui/Whole';
+
 import {
   type Face,
   faces,
@@ -1045,12 +1047,14 @@ export function KidWindow({
           position: 'absolute',
           left: -x * scale,
           top: -y * scale,
+          width: kidSize[look.kid].w,
+          height: kidSize[look.kid].h,
           transformOrigin: 'top left',
           transform: [{ scale }],
         }}
       >
         <Zoom value={scale}>
-          <Hero look={look} parts={parts} still={still} />
+          <Whole look={{ look, parts }}>{(shown) => <Hero {...shown} still={still} />}</Whole>
         </Zoom>
       </View>
     </View>
