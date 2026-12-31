@@ -33,7 +33,14 @@ import {
   saveReaderSettings,
   type ReaderSettingsValues,
 } from './settings';
-import { bookSteps, pickedLine, reachableSteps, type Progress, type Step } from './steps';
+import {
+  bookSteps,
+  pickedLine,
+  reachableSteps,
+  resumeStep,
+  type Progress,
+  type Step,
+} from './steps';
 
 /**
  * A book from cover to ending. Bedtime books read in Night mode: always the
@@ -66,9 +73,8 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
 
   const steps = bookSteps(story);
-  // A place saved before the book changed shape may no longer exist: start over then.
-  const resumeAt = bookmark.step < steps.length - 1 ? bookmark.step : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
+  const resumeAt = resumeStep(steps, bookmark.step);
 
   /** Opens the book as `heroName`, the name box's text with any blocked words out. */
   function open(heroName: string, from: number, picks: readonly number[]) {
@@ -79,8 +85,9 @@ function BookFlow({ book, night }: { readonly book: Book; readonly night: boolea
 
   function goTo(step: number) {
     setPlace({ at: 'step', step });
-    // Reaching the end finishes the book, so it opens from the cover next time.
-    if (steps[step]?.kind === 'end' && bookmark.step !== 0) {
+    // Reaching the end finishes the book, so it opens from the cover next time. Read by day, it
+    // leaves the place saved at bedtime alone.
+    if (steps[step]?.kind === 'end' && resumeAt > 0) {
       void ctrl.fetch(saveBookmark, { id: story.id, step: 0, picks: [] });
     }
   }

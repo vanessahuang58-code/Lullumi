@@ -9,7 +9,7 @@ import hero from '@/assets/brand/home/hero.webp';
 import { accountsReady, getAccount } from '@/account/session';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { Bookshelf } from '@/stories/Bookshelf';
-import { moodList, moods, stories, type Mood } from '@/stories/catalog';
+import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
@@ -110,7 +110,10 @@ export function Home() {
                 </Button>
               </Link>
             </Inline>
-            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
+            <Bookshelf
+              stories={stories.filter((s) => moodsOf(s).includes(mood)).slice(0, shelfPeek)}
+              mood={mood}
+            />
           </Stack>
         )}
 
