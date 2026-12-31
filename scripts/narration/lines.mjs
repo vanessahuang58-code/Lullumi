@@ -1,6 +1,6 @@
 // Writes every sentence the recorded storyteller must be able to say, split the way the app
 // splits them, as a JSON list for record.py:
-//   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
+//   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game,speaker}-lines.json
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
