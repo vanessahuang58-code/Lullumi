@@ -2,7 +2,7 @@ import { cutPets, outfitArt, petLayerSheets } from './art';
 import { Crop } from './Crop';
 import type { LookValues } from './look';
 import { cutOf, markingsFor, petEyeColors } from './options';
-import { Image } from '@/ui/Image';
+import { WaitedImage } from '@/ui/WaitedImage';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -11,6 +11,17 @@ export type PetLook = Pick<
   LookValues,
   'companion' | 'petSex' | 'petFur' | 'petMarkings' | 'petEye' | 'petHead' | 'petBody'
 >;
+
+/** Just the friend's own picks of a look, so changing the kid leaves the friend be. */
+export const petOf = (look: PetLook): PetLook => ({
+  companion: look.companion,
+  petSex: look.petSex,
+  petFur: look.petFur,
+  petMarkings: look.petMarkings,
+  petEye: look.petEye,
+  petHead: look.petHead,
+  petBody: look.petBody,
+});
 
 /** Eyes stay open for a few seconds, then shut for a moment, sometimes twice. */
 const blinkFrom = (open: number, shut: number) =>
@@ -79,7 +90,7 @@ export function PaintedFriend({
   ];
   return (
     <View pointerEvents="none" style={{ width: size, height: size }}>
-      <Image
+      <WaitedImage
         source={outfit ?? cutPets[cut]}
         style={{ width: size, height: size }}
         accessible={false}

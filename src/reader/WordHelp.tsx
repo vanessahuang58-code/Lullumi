@@ -3,7 +3,7 @@ import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
 import { isNewWord, noteFor, partInWord, soundParts, tokens } from '@/reading/words';
-import { wordToRead } from '@/theme/palette';
+import { useWordToRead } from '@/ui/useWordToRead';
 import { cssSize } from '@/ui/wide';
 
 /** On the web only; the iPhone app's pages don't follow the words yet. */
@@ -114,12 +114,13 @@ export function WordCard({
 }) {
   const parts = soundParts(word);
   const note = noteFor(word);
+  const wordStyle = useWordToRead(spoken);
   return (
     <Dialog.Root open={word !== ''} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Content placement="bottom">
         <Stack gap="4">
           <Inline justify="between" align="center" wrap="nowrap">
-            <Dialog.Title size="xl" style={wordToRead}>
+            <Dialog.Title size="xl" style={wordStyle}>
               {spoken}
             </Dialog.Title>
             <Button

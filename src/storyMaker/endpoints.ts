@@ -6,6 +6,7 @@ import { styleForStory } from '@/artStyles/forStory';
 import { looksSeen, noteLooks } from '@/artStyles/looksSeen';
 import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
+import type { TimeOfDay } from '@/modes/time';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
 import { loadTopics, loadTrueBookWriter } from '@/facts/load';
@@ -70,6 +71,8 @@ export class MadeStory extends Entity {
    * Stories made before that note existed have none.
    */
   readonly toldOfPainting: boolean = false;
+  /** The time of day it was made in, which it always opens in; none for stories made before this was kept. */
+  readonly time?: TimeOfDay;
 
   static override key = 'MadeStory';
 }
@@ -90,7 +93,7 @@ function savedIds(): readonly string[] {
 }
 
 type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'> &
-  Partial<Pick<MadeStory, 'friends' | 'toldOfPainting'>>;
+  Partial<Pick<MadeStory, 'friends' | 'toldOfPainting' | 'time'>>;
 
 /** Where the device keeps a story's painted pages, and how their child was described. */
 export const picturesName = (id: string) => `made-pictures:${id}`;
@@ -136,6 +139,8 @@ function savedNotebook(): Notebook {
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
   /** The art style the family picked; the story's best fit is saved when it doesn't suit it. */
   readonly pictureStyle?: number;
+  /** The time of day the app is in. */
+  readonly time: TimeOfDay;
 };
 
 class NoStoryLeftError extends Error {
@@ -147,6 +152,7 @@ class NoStoryLeftError extends Error {
  * the shelf. Rejects once the day's new stories, or a trying family's free one, are made.
  */
 async function makeAndKeep(
+  time: TimeOfDay,
   make: () => Promise<
     Pick<SavedStory, 'kind' | 'heard' | 'place'> &
       Partial<Pick<SavedStory, 'pictureStyle' | 'friends'>> &
@@ -177,6 +183,7 @@ async function makeAndKeep(
     pictureStyle: made.pictureStyle,
     friends: made.friends ?? [],
     toldOfPainting: true,
+    time,
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));
   save(storyName(values.id), values);
@@ -196,9 +203,10 @@ const madeSchema = {
 
 /** Makes a new story from the family's idea, and writes what it used in the child's notebook. */
 export const makeStory = new Endpoint(
-  ({ pictureStyle, ...input }: MakeStoryInput) => {
+  ({ pictureStyle, time, ...input }: MakeStoryInput) => {
     let entry: NotebookEntry;
     return makeAndKeep(
+      time,
       async () => {
         const made = await makeSafely(input);
         entry = made.entry;
@@ -235,12 +243,14 @@ export interface TrueBookInput {
   readonly topic: string;
   /** The ids of what the child wonders about most, which come first. */
   readonly wonders: readonly string[];
+  /** The time of day the app is in. */
+  readonly time: TimeOfDay;
 }
 
 /** Makes a true book from the fact library. */
 export const makeTrueBook = new Endpoint(
-  ({ topic: id, wonders }: TrueBookInput) =>
-    makeAndKeep(async () => {
+  ({ topic: id, wonders, time }: TrueBookInput) =>
+    makeAndKeep(time, async () => {
       const [topics, writeTrueBook] = await Promise.all([loadTopics(), loadTrueBookWriter()]);
       const topic = topics.find((one) => one.id === id);
       if (!topic) throw new Error(`No facts about ${id}`);
@@ -259,7 +269,7 @@ function newStoryId(): string {
  * blocked-words list, whoever wrote it. A live AI writer can slip; the mixer
  * should never, so a miss here is a bug in its parts.
  */
-async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
+async function makeSafely(input: Omit<StoryRequest, 'notebook'>): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
   // The screen answers a worrying idea with a kind note and the grown-ups' note; should one
   // still get here, no story tells it.

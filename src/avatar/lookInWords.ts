@@ -161,18 +161,22 @@ const colorWords: readonly (readonly [word: string, hex: string])[] = [
 
 const channels = (hex: string) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
 
+/** How different two colors look, weighed the way eyes see it (the "redmean" distance). */
+export function colorDistance(one: string, other: string): number {
+  const [r = 0, g = 0, b = 0] = channels(one);
+  const [r2 = 0, g2 = 0, b2 = 0] = channels(other);
+  const red = (r + r2) / 2;
+  return (
+    (2 + red / 256) * (r - r2) ** 2 + 4 * (g - g2) ** 2 + (2 + (255 - red) / 256) * (b - b2) ** 2
+  );
+}
+
 /** The plain word for the nearest color. */
 export function colorWord(hex: string): string {
-  const [r = 0, g = 0, b = 0] = channels(hex);
-  // Weighed the way eyes see it (the "redmean" distance), so a dark blue isn't nearest to black.
-  const far = (other: string) => {
-    const [r2 = 0, g2 = 0, b2 = 0] = channels(other);
-    const red = (r + r2) / 2;
-    return (
-      (2 + red / 256) * (r - r2) ** 2 + 4 * (g - g2) ** 2 + (2 + (255 - red) / 256) * (b - b2) ** 2
-    );
-  };
-  return colorWords.reduce((best, next) => (far(next[1]) < far(best[1]) ? next : best))[0];
+  // By eye, so a dark blue isn't nearest to black.
+  return colorWords.reduce((best, next) =>
+    colorDistance(hex, next[1]) < colorDistance(hex, best[1]) ? next : best,
+  )[0];
 }
 
 const saysColor =

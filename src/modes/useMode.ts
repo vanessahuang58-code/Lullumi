@@ -5,6 +5,7 @@ import type { Mood } from '@/stories/catalog';
 import { useHydrated } from '@/ui/useHydrated';
 import { useWorldMood } from '@/ui/worldMood';
 
+import { useBookTime } from './bookTime';
 import { getModeSettings, type ModeChoice, type ModeSettings } from './settings';
 import { timeOfDay, usualHours, type TimeOfDay } from './time';
 
@@ -14,17 +15,23 @@ import { timeOfDay, usualHours, type TimeOfDay } from './time';
  * again at once when `by`, the settings it goes by, changes.
  */
 export function useClock<T extends string>(read: (now: Date) => T, by = ''): T {
-  const [value, setValue] = useState(() => read(new Date()));
-  const reread = useEffectEvent(() => setValue(read(new Date())));
+  const readNow = () => ({ by, value: read(new Date()) });
+  const [last, setLast] = useState(readNow);
+  // Before anything shows, so nothing is read by the old settings.
+  if (last.by !== by) setLast(readNow);
+  const reread = useEffectEvent(() => {
+    const next = readNow();
+    if (next.value !== last.value) setLast(next);
+  });
   useEffect(() => {
-    const now = setTimeout(reread, 0);
+    const soon = setTimeout(reread, 0);
     const timer = setInterval(reread, 60_000);
     return () => {
-      clearTimeout(now);
+      clearTimeout(soon);
       clearInterval(timer);
     };
   }, [by]);
-  return value;
+  return last.value;
 }
 
 /** The grown-up's settings, or nothing until they are read; the web's pre-rendered first paint has none. */
@@ -50,6 +57,9 @@ export const timeForMood: Readonly<Record<Mood, TimeOfDay>> = {
   daytime: 'day',
 };
 
+/** The vibe of the books for each time of day. */
+export const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
+
 /** Lets go of the vibe picked this visit when evening or morning comes, so Auto still turns. */
 export function useMoodUntilTheClockTurns() {
   const [, pick] = useWorldMood();
@@ -60,8 +70,8 @@ export function useMoodUntilTheClockTurns() {
 }
 
 /**
- * Day or Night right now, without waiting: the vibe picked on the home page
- * this visit, or else the grown-up's choice. Day until the saved settings are
+ * Day or Night right now, without waiting: the time a showing book keeps
+ * (`useKeepTime`), or else the vibe picked on the home page this visit, or else the grown-up's choice. Day until the saved settings are
  * read. The web's pre-rendered first paint is always Day, so the first client
  * render matches it.
  */
@@ -72,6 +82,7 @@ export function useTimeOfDay(): {
   const settings = useSavedModes();
   const modeOf = useModeOf();
   const [mood] = useWorldMood();
+  const bookTime = useBookTime();
   if (!settings) return { mode: 'day', settings };
-  return { mode: mood ? timeForMood[mood] : modeOf(settings.choice), settings };
+  return { mode: bookTime ?? (mood ? timeForMood[mood] : modeOf(settings.choice)), settings };
 }

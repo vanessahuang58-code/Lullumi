@@ -108,6 +108,11 @@ async function smallPrint(label: string) {
 const expectVoiceNote = async (words: string) =>
   expect(await smallPrint('About: your voice')).toBe(words);
 
+/** Ends an answered pop-up's fade, which no animation does by itself here. */
+function fadeOut(popUp: HTMLElement) {
+  for (let at: HTMLElement | null = popUp; at; at = at.parentElement) fireEvent.animationEnd(at);
+}
+
 describe('MakeStory safety', () => {
   beforeEach(() => {
     forget('safety-notes');
@@ -218,6 +223,7 @@ describe('MakeStory daily limit', () => {
     await renderForm();
     expect(screen.getByTestId('stories-left').textContent).toBe('1 new story left today');
     fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    fireEvent.click(screen.getByRole('button', { name: /surprise me/ }));
     await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
     make.mockRestore();
     expect(loadSaved('story-limit')).toMatchObject({ made: 3 });
@@ -228,6 +234,7 @@ describe('MakeStory daily limit', () => {
     await renderForm();
     made(3);
     fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    fireEvent.click(screen.getByRole('button', { name: /surprise me/ }));
     expect(await screen.findByTestId('all-made')).toBeTruthy();
   });
 
@@ -762,8 +769,11 @@ describe('MakeStory on the first visits', () => {
     await visit();
     await wait(quietMs);
     fireEvent.click(within(offer()!).getByRole('button', { name: /No, thanks/ }));
+    fadeOut(offer()!);
+    expect(offer()).toBeNull();
+    await wait(quietMs * 3);
+    expect(offer()).toBeNull();
     jest.useRealTimers();
-    await waitFor(() => expect(offer()).toBeNull());
     cleanup();
     forget('story-maker-visits');
 
@@ -779,6 +789,48 @@ describe('MakeStory on the first visits', () => {
     await visit();
     await wait(quietMs * 2);
     expect(offer()).toBeNull();
+  });
+});
+
+describe('MakeStory with nothing typed', () => {
+  let make: jest.SpiedFunction<typeof storyMaker.make>;
+  beforeEach(() => {
+    mockPush.mockClear();
+    make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'The Kite' } as MadeStory['story'],
+      kind: 'silly',
+      heard: [],
+      friends: [],
+      entry: { keys: [], combo: 'kite' },
+    });
+    save('story-limit', { perDay: null, day: '', made: 0 });
+  });
+  afterEach(() => make.mockRestore());
+  const offer = () => screen.queryByTestId('surprise-offer');
+  const answer = (name: RegExp) => fireEvent.click(within(offer()!).getByRole('button', { name }));
+  const makeIt = () => fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+
+  it('asks before making a surprise story, and goes back without one', async () => {
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: '   ' } });
+    makeIt();
+    expect(offer()?.textContent).toMatch(/You didn’t type anything/);
+    answer(/Go back/);
+    fadeOut(offer()!);
+    expect(offer()).toBeNull();
+    expect(make).not.toHaveBeenCalled();
+
+    makeIt();
+    answer(/surprise me/);
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+  });
+
+  it('asks nothing once there is an idea', async () => {
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: 'a sleepy bear' } });
+    makeIt();
+    expect(offer()).toBeNull();
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
   });
 });
 

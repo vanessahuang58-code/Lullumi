@@ -7,9 +7,11 @@ import { StyleSheet } from 'react-native';
 
 import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
+import { getAvatarLook } from '@/avatar/look';
 import { HeroCast } from '@/heroes/HeroCast';
 import { HeroMaker } from '@/heroes/HeroMaker';
 import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
+import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
 import type { Language } from '@/language/language';
@@ -27,12 +29,10 @@ import { useClock, useTimeOfDay } from '@/modes/useMode';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
-import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
 import { StarLit } from '@/streak/StarLit';
 import { useLightStar } from '@/streak/useLightStar';
-import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
 import { chooseFriend, earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -106,14 +106,17 @@ import { WordCard } from './WordHelp';
  */
 export function BookReader({ book }: { readonly book: Book }) {
   const modes = useSuspense(getModeSettings);
-  // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
+  // A made story keeps the time it was made in; any other the time of day it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
-  const [night] = useState(mode === 'night');
+  const [night] = useState((book.time ?? mode) === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
   const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
-  const [look, setLook] = useState<HeroLookValues>(kept);
+  const character = useSuspense(getAvatarLook);
+  const [look, setLook] = useState<HeroLookValues>(
+    character.made && !kept.picked ? lookOfCharacter(character) : kept,
+  );
   const { name } = useSuspense(getReaderSettings);
   return (
     <HeroCast book={book} look={look}>
@@ -124,8 +127,8 @@ export function BookReader({ book }: { readonly book: Book }) {
         modes={modes}
         look={look}
         onLook={setLook}
-        // A family that keeps its hero, name and all, goes straight to the cover.
-        startAt={book.cast && !(kept.kept && name !== '') ? 'hero' : 'cover'}
+        // A child whose name and look are saved, as a hero or a character, goes straight to the cover.
+        startAt={book.cast && !((kept.kept || character.made) && name !== '') ? 'hero' : 'cover'}
       />
     </HeroCast>
   );
@@ -221,9 +224,6 @@ function BookFlow({
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);
-  const prizes = useSuspense(getPrizes);
-  const avatar = useSuspense(getAvatarLook);
-  const prizeWaits = nextToOpen(prizes, avatar) !== undefined;
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.
@@ -511,9 +511,8 @@ function BookFlow({
   }
 
   // What bedtime saves for the day, in one calm line.
-  const inTheMorning = prizeWaits
-    ? copy.prizeInTheMorning
-    : earned === 'tryAloud'
+  const inTheMorning =
+    earned === 'tryAloud'
       ? stickerWords[language].earned.tryAloud
       : stickerWords[language].inTheMorning;
 
@@ -614,18 +613,26 @@ function BookFlow({
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
             <StarLit stars={star.lit} language={language} />
             {night ? (
-              // Bedtime ends calmly: the boxes wait on the home page for the day.
-              <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                <Text role="body" style={[styles.center, styles.shrink]}>
-                  {inTheMorning}
-                </Text>
-                <ReadToMe
-                  size="small"
+              // Bedtime ends calmly: only a prize just won opens now, and stickers wait for the day.
+              <Suspense fallback={null}>
+                <MysteryPrize
+                  words={copy.prize}
                   language={language}
-                  text={inTheMorning}
-                  label={copy.readItToMe}
+                  otherwise={
+                    <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                      <Text role="body" style={[styles.center, styles.shrink]}>
+                        {inTheMorning}
+                      </Text>
+                      <ReadToMe
+                        size="small"
+                        language={language}
+                        text={inTheMorning}
+                        label={copy.readItToMe}
+                      />
+                    </Inline>
+                  }
                 />
-              </Inline>
+              </Suspense>
             ) : (
               <>
                 {earned ? (

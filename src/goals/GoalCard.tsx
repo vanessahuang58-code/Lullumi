@@ -33,8 +33,8 @@ export function GoalCard({
     <View style={[goalPaper, styles.goal, on && styles.goalOn, done && styles.goalDone]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${title}. ${win}. ${at} of ${of} done`}
-        {...a11yState({ selected: on, disabled: done })}
+        accessibilityLabel={`${title}. ${win}. ${at} of ${of} done${on ? '. Your goal now' : ''}`}
+        {...a11yState({ disabled: done })}
         disabled={done}
         onPress={() => onPick(goal)}
         style={styles.pick}
@@ -93,7 +93,8 @@ const styles = StyleSheet.create({
     color: schemeSurfaces.light.textPrimary,
   },
   small: { fontSize: 15, lineHeight: 20, color: schemeSurfaces.light.textPrimary, flexShrink: 1 },
-  goal: { flexDirection: 'row', alignItems: 'center', paddingRight: 12 },
+  // Clipped, or an iPhone shows square corners behind the round ones.
+  goal: { flexDirection: 'row', alignItems: 'center', paddingRight: 12, overflow: 'hidden' },
   goalOn: {
     borderColor: reward.picked,
     boxShadow: reward.pickedGlow,
@@ -103,7 +104,14 @@ const styles = StyleSheet.create({
     borderColor: reward.star,
     boxShadow: `0 0 12px 3px ${reward.wonGlow}, 0 0 32px 8px ${brand.starGlow}`,
   },
-  pick: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 4, paddingRight: 8 },
+  pick: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingRight: 8,
+    borderRadius: 22,
+  },
   friend: { width: 104, height: 104 },
   win: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 3 },

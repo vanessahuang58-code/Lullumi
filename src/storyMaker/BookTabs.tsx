@@ -41,7 +41,10 @@ export function BookTabs({
             <Text role="heading" accessible={false}>
               {tab.icon}
             </Text>
-            <Text role="label" style={[styles.words, { color: selected ? color.words : textPrimary }]}>
+            <Text
+              role="label"
+              style={[styles.words, { color: selected ? color.words : textPrimary }]}
+            >
               {tab.text}
             </Text>
           </Pressable>

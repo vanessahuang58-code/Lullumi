@@ -18,7 +18,21 @@ async function leafBoxes(page: Page) {
       w: number;
       h: number;
       clipped: boolean;
+      /** The first word that breaks onto a second line in the middle, if any. */
+      broken?: string;
     }[] = [];
+    const brokenWord = (el: Element) => {
+      for (const node of Array.from(el.childNodes)) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        for (const word of node.textContent!.matchAll(/[\p{L}\p{N}'’]+/gu)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const [first, ...rest] = Array.from(range.getClientRects());
+          if (first && rest.some((line) => line.top > first.top + 4)) return word[0];
+        }
+      }
+    };
     for (const el of Array.from(document.body.querySelectorAll<HTMLElement>('*'))) {
       const style = getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
@@ -65,6 +79,7 @@ async function leafBoxes(page: Page) {
         y: top + window.scrollY,
         w: right - left,
         h: bottom - top,
+        broken: brokenWord(el),
         // Text overflowing a box that hides its overflow is cut off.
         clipped:
           isText &&
@@ -149,6 +164,7 @@ for (const path of pages) {
       expect(b.x, `"${b.text || b.tag}" starts off screen`).toBeGreaterThanOrEqual(0);
       expect(b.x + b.w, `"${b.text || b.tag}" ends off screen`).toBeLessThanOrEqual(width + 0.5);
       expect(b.clipped, `"${b.text || b.tag}" is clipped`).toBe(false);
+      expect.soft(b.broken, `"${b.text}" breaks a word`).toBeUndefined();
     }
     // No two leaves overlap, unless one contains the other (nested text).
     for (const [i, a] of boxes.entries()) {

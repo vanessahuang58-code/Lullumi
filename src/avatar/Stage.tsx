@@ -1,5 +1,6 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
+import { Whole } from '@/ui/Whole';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
@@ -18,6 +19,7 @@ import {
   kidNames,
   type Accessory,
 } from './options';
+import { petOf } from './PetLayers';
 import { pieceFor } from './pieces';
 import { Sparkles } from './Sparkles';
 import { WholeHero } from './WholeHero';
@@ -215,7 +217,9 @@ export function Stage({
       ]}
     >
       <Zoom value={view.scale * (friendOnly ? friendZoom : 1)}>
-        <Companion look={look} still={still} trick={trick} />
+        <Whole look={petOf(look)}>
+          {(shown) => <Companion look={shown} still={still} trick={trick} />}
+        </Whole>
       </Zoom>
     </View>
   );

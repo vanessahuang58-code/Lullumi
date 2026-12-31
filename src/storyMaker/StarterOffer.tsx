@@ -1,10 +1,10 @@
-import { Button, Dialog, Inline, Stack } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { loadSaved, save } from '@/storage/device';
-import { ReadToMe } from '@/ui/ReadToMe';
 import { useInFront } from '@/ui/useInFront';
+
+import { AskDialog } from './AskDialog';
 
 /** Only a new family is asked: on this many first visits. */
 const visitsAsked = 2;
@@ -16,7 +16,6 @@ export const longMs = 60_000;
 export const pauseMs = 4_000;
 
 const visitsName = 'story-maker-visits';
-const question = 'Need a story starter?';
 /** Anything a child does in the browser that shows they are busy. */
 const busy = ['pointerdown', 'keydown', 'wheel', 'touchmove'] as const;
 
@@ -62,30 +61,17 @@ export function StarterOffer({
   }, [mayAsk, inFront]);
   const close = () => setState('answered');
   return (
-    <Dialog.Root open={state === 'open'} onOpenChange={(open) => !open && close()}>
-      <Dialog.Content testID="starter-offer">
-        <Stack gap="5">
-          <Inline gap="3" align="center" wrap="nowrap">
-            <ReadToMe size="small" text={question} />
-            <Dialog.Title size="md">{question}</Dialog.Title>
-          </Inline>
-          <Inline gap="3" justify="center" wrap="wrap">
-            <Button
-              tone="accent"
-              size="lg"
-              onPress={() => {
-                close();
-                onYes();
-              }}
-            >
-              💡 Yes, please!
-            </Button>
-            <Button tone="neutral" variant="ghost" size="lg" onPress={close}>
-              No, thanks
-            </Button>
-          </Inline>
-        </Stack>
-      </Dialog.Content>
-    </Dialog.Root>
+    <AskDialog
+      testID="starter-offer"
+      open={state === 'open'}
+      question="Need a story starter?"
+      yes="💡 Yes, please!"
+      no="No, thanks"
+      onYes={() => {
+        close();
+        onYes();
+      }}
+      onNo={close}
+    />
   );
 }

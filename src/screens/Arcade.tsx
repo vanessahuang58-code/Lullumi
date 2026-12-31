@@ -63,12 +63,15 @@ function Machines() {
         <Text role="headingSm" accessibilityLabel={`${arcade.stars} stars`}>
           {`⭐ ${arcade.stars}`}
         </Text>
-        <Choices
-          label="Grade"
-          options={grades.map((grade) => ({ value: String(grade), text: gradeLabel(grade) }))}
-          value={String(arcade.grade)}
-          onChange={(value) => pickGrade(Number(value) as Grade)}
-        />
+        {/* On the smallest phones the last grade goes under the others. */}
+        <View style={styles.grades}>
+          <Choices
+            label="Grade"
+            options={grades.map((grade) => ({ value: String(grade), text: gradeLabel(grade) }))}
+            value={String(arcade.grade)}
+            onChange={(value) => pickGrade(Number(value) as Grade)}
+          />
+        </View>
       </Inline>
       <Stack gap="3">
         <Livens round={999} style={styles.words}>
@@ -105,9 +108,9 @@ function LearnCard() {
             radius="lg"
             style={StyleSheet.flatten([styles.machine, styles.learn])}
           >
-            <Inline gap="4" align="center" wrap="nowrap">
+            <Inline gap="4" align="center" wrap="wrap">
               <Image source={foxCover} contentFit="cover" alt="" style={styles.cover} />
-              <Stack gap="1" style={styles.shrink}>
+              <Stack gap="1" style={styles.about}>
                 <Heading level="2" size="sm" style={styles.title}>
                   📖 Learn with a book
                 </Heading>
@@ -133,7 +136,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
       // A link passes its style on to the card, and links take only one style object.
       style={StyleSheet.flatten([styles.machine, !canPlay && styles.off])}
     >
-      <Inline gap="4" align="center" wrap="nowrap">
+      <Inline gap="4" align="center" wrap="wrap">
         <Image
           source={game.host.picture}
           contentFit="contain"
@@ -142,7 +145,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
           // Only the picture fades on a game this device can't play, so the words stay easy to read.
           style={[styles.host, !canPlay && styles.faded]}
         />
-        <Stack gap="1" style={styles.shrink}>
+        <Stack gap="1" style={styles.about}>
           <Heading level="2" size="sm" style={styles.title}>
             {game.title}
           </Heading>
@@ -199,7 +202,9 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
 }
 
 const styles = StyleSheet.create({
-  shrink: { flexShrink: 1 },
+  grades: { flexShrink: 1 },
+  // Room for whole words, or they go under the picture, on the smallest phones.
+  about: { flexGrow: 1, flexShrink: 1, flexBasis: 100 },
   grow: { flex: 1, flexShrink: 1 },
   off: { borderStyle: 'dashed' },
   faded: { opacity: 0.45 },

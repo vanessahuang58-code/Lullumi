@@ -38,6 +38,7 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { SmallPrint } from '@/ui/SmallPrint';
 import { fluid, useWiderThan } from '@/ui/wide';
 
+import { AskDialog } from './AskDialog';
 import { ChoiceCard } from './ChoiceCard';
 import { HearIdea } from './HearIdea';
 import type { Spark } from './sparks';
@@ -419,9 +420,9 @@ export function LengthPicker({
             return (
               <ChoiceCard
                 key={b}
-                padding="3"
+                padding="2"
                 picked={selected}
-                style={styles.length}
+                style={[styles.length, b === 'medium' && styles.longName]}
                 accessibilityLabel={`${label}, ${pagesInWords(b)}`}
                 disabled={!starter}
                 onPress={() => starter?.pickLength(b)}
@@ -483,12 +484,31 @@ export function MakeRow({
           {paintingPromise.beside}
         </Text>
       ) : null}
+      {starter ? <SurpriseOffer starter={starter} /> : null}
       {starter?.failed ? (
         <Text role="body" tone="secondary" testID="make-failed">
           🦊 Lumi dropped the story pages. Tap {label} to try again.
         </Text>
       ) : null}
     </>
+  );
+}
+
+/** Nothing is typed: a surprise story, or back to the box. It counts like any other story. */
+function SurpriseOffer({ starter }: { readonly starter: StoryStarter }) {
+  const { surprise } = starter;
+  return (
+    <AskDialog
+      testID="surprise-offer"
+      open={surprise !== undefined}
+      question="You didn’t type anything. Want a surprise story?"
+      yes="✨ Yes, surprise me!"
+      no="↩️ Go back"
+      onYes={() => surprise?.yes()}
+      onNo={() => surprise?.no()}
+    >
+      <StoriesLeft starter={starter} />
+    </AskDialog>
   );
 }
 
@@ -581,8 +601,10 @@ const styles = StyleSheet.create({
   smallKind: { flexGrow: 1, flexShrink: 1, flexBasis: '40%' },
   kindRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   kindColumn: { alignItems: 'center', gap: 10 },
-  lengths: { flexDirection: 'row', gap: 12 },
+  lengths: { flexDirection: 'row', gap: 8 },
   length: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minHeight: 44 },
+  // Its name fits whole on the smallest phones.
+  longName: { minWidth: 72 },
   centered: { textAlign: 'center' },
   mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
   make: { backgroundColor: lavender.mist, borderWidth: 1.5, borderColor: brand.violet },

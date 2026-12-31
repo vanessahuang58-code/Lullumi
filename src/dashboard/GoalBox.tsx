@@ -11,11 +11,14 @@ import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
 import { getGoals, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
 import { brand, playful, reward } from '@/theme/palette';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { Image } from '@/ui/Image';
 import { Livens } from '@/ui/Livens';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
 
 import { afloat } from './afloat';
+import { useEscape } from '@/ui/useEscape';
+
 import { GoalScroll } from './GoalScroll';
 
 /** The goal the child is going for; none once they reached them all. */
@@ -79,6 +82,7 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const next = useMyGoal();
   const go = next && (goalInfo[next.goal].href as Href);
   const [all, setAll] = useState(false);
+  useEscape(onClose);
   if (all) return <GoalScroll next={next?.goal} onClose={onClose} />;
   return (
     <View style={styles.over} accessibilityViewIsModal>
@@ -103,7 +107,13 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
           <SparkButton soft onPress={() => setAll(true)}>
             All my goals
           </SparkButton>
-          <Button tone="accent" variant="solid" size="lg" onPress={onClose}>
+          <Button
+            tone="accent"
+            variant="solid"
+            size="lg"
+            style={buttonGlow.bright}
+            onPress={onClose}
+          >
             Back to my planet
           </Button>
         </View>
