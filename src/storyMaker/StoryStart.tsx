@@ -41,6 +41,7 @@ import { fluid, useWiderThan } from '@/ui/wide';
 
 import { AskDialog } from './AskDialog';
 import { HearIdea } from './HearIdea';
+import { PresentNote } from './PresentNote';
 import type { Spark } from './sparks';
 import { bookLengthInfo, bookLengths, storyKindInfo, storyKinds, type BookLength } from './types';
 import type { StoryStarter, StoryStop } from './useStoryStarter';
@@ -503,7 +504,7 @@ export function MakeRow({
           <SparkButton {...press}>{words}</SparkButton>
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
-        {smallPrint ? <SmallPrint label="About: your stories">{smallPrint}</SmallPrint> : null}
+        {smallPrint ? <PresentNote label="About: your stories">{smallPrint}</PresentNote> : null}
       </Inline>
       {starter ? <Stars starter={starter} /> : null}
       {starter ? <SurpriseOffer starter={starter} /> : null}

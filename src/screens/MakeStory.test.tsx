@@ -108,6 +108,21 @@ async function smallPrint(label: string) {
   act(() => star.blur());
   return words;
 }
+/** What the present by the button says, opened with a tap and closed with one elsewhere. */
+async function presentNote() {
+  const present = screen.getByRole('button', { name: 'About: your stories' });
+  fireEvent.mouseEnter(present);
+  fireEvent.focus(present);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  fireEvent.click(present);
+  const words = (await screen.findByRole('dialog', { name: 'About: your stories' })).textContent;
+  expect(present.getAttribute('aria-expanded')).toBe('true');
+  // It starts listening for taps elsewhere a moment after it opens.
+  await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+  fireEvent.pointerDown(document.body);
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  return words;
+}
 const expectVoiceNote = async (words: string) =>
   expect(await smallPrint('About: your voice')).toBe(words);
 
@@ -174,7 +189,7 @@ describe('MakeStory daily limit', () => {
     try {
       save('story-limit', { perDay: null, day: '', made: 0 });
       await renderForm();
-      expect(await smallPrint('About: your stories')).toContain('through March 4, then');
+      expect(await presentNote()).toContain('through March 4, then');
       cleanup();
       save('story-limit', { perDay: 1, day: '', made: 0 });
       await renderForm();
@@ -810,6 +825,6 @@ it('tells about painting only where stories are painted: once a grown-up agreed'
   cleanup();
   save('family', { consentedAt: '2026-12-29T10:00:00Z', consentVersion: promiseVersion });
   await renderForm();
-  expect(await smallPrint('About: your stories')).toBe(paintingPromise.beside);
+  expect(await presentNote()).toBe(paintingPromise.beside);
   forget('family');
 });
