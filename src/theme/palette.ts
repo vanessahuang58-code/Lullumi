@@ -140,7 +140,7 @@ export const reward = {
 export const finder = {
   bubble: '#fffaf0',
   shade: 'linear-gradient(transparent, rgba(28, 16, 84, 0.82) 60%)',
-  lengths: 'linear-gradient(180deg, #5b48c9, #33248f)',
+  card: 'linear-gradient(180deg, #5b48c9, #33248f)',
   short: '#ff9d5c',
   long: '#46c7b8',
   pages: '#fff6df',

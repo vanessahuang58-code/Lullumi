@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     borderColor: reward.light,
     overflow: 'hidden',
     justifyContent: 'flex-end',
-    backgroundImage: finder.lengths,
+    backgroundImage: finder.card,
     boxShadow: `0 6px 18px ${brand.nightShadow}`,
   },
   picked: { borderColor: reward.star, boxShadow: finder.pickedGlow },

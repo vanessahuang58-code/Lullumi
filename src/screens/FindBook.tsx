@@ -52,7 +52,7 @@ function Finder() {
   const { reads } = useSuspense(getStickers);
   const mood = useBooksAwake();
   // At bedtime every book is a cozy one, so there's nothing to ask about its feeling.
-  const asked = mood === 'bedtime' ? questions.slice(1) : questions;
+  const asked = mood === 'bedtime' ? questions.filter(({ asks }) => asks !== 'feel') : questions;
 
   const [step, setStep] = useState(0);
   const [wish, setWish] = useState<Wish>({});
@@ -72,6 +72,11 @@ function Finder() {
     setWish(wanted);
     goTo(step + 1, wanted);
   });
+  /** Goes by the answers before this question; ones the child went back past no longer count. */
+  const surprise = () => {
+    const before = asked.slice(0, step).map(({ asks }) => [asks, wish[asks]]);
+    goTo(asked.length, Object.fromEntries(before));
+  };
   useEffect(() => {
     if (picked === undefined) return;
     const timer = setTimeout(goOn, showPicked);
@@ -98,7 +103,7 @@ function Finder() {
                   onPick={setPicked}
                 />
                 <View style={styles.foot}>
-                  <SparkButton onPress={() => goTo(asked.length, wish)}>🎲 Surprise me</SparkButton>
+                  <SparkButton onPress={surprise}>🎲 Surprise me</SparkButton>
                 </View>
               </>
             ) : (
@@ -242,7 +247,7 @@ function Found({ books }: { readonly books: readonly Story[] }) {
       />
       <View style={[styles.found, across && styles.foundAcross]}>
         {shown.map((story) => (
-          <FoundBook key={story.id} story={story} upright={across} />
+          <FoundBook key={story.id} story={story} stacked={across} />
         ))}
       </View>
       <View style={styles.foot}>

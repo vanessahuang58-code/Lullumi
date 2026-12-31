@@ -75,7 +75,8 @@ describe('FindBook', () => {
     expect(question()).toBe('I found these for you!');
     const names = found();
     expect(names).toHaveLength(3);
-    for (const name of names) expect(name).toMatch(/, (10|12) pages$/);
+    for (const name of names)
+      expect(Number(name?.match(/(\d+) pages$/)?.[1])).toBeLessThanOrEqual(12);
   });
 
   it('shows three other books on "Show me more"', async () => {

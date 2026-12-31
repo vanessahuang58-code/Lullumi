@@ -1,4 +1,5 @@
 import { isAnimalBook } from '@/goals/goals';
+import type { Random } from '@/games/shuffle';
 import { moodsOf, type Mood, type ShelfName, shelfOf, type Story } from '@/stories/catalog';
 
 export type Feel = 'silly' | 'cozy' | 'exciting';
@@ -56,8 +57,8 @@ function about(story: Story, who: Who): 0 | 1 | 2 {
 }
 
 /**
- * How well a book fits. Who is in it counts most, so a child who asked for robots
- * gets robots; then how it feels, then how long it is. A wish no book fills whole
+ * How well a book fits. A title that names who is in it counts most, so a child who
+ * asked for robots gets robots; then how it feels, then how long it is. A wish no book fills whole
  * still finds its closest ones.
  */
 function fit(story: Story, { feel, who, length }: Wish): number {
@@ -88,7 +89,7 @@ export function findBooks(
     /** Times each book was finished, by story id. */
     readonly reads?: Readonly<Record<string, number>>;
     readonly mood?: Mood;
-    readonly random?: () => number;
+    readonly random?: Random;
   } = {},
 ): readonly Story[] {
   return books

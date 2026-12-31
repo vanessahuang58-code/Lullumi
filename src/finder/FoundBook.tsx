@@ -13,26 +13,26 @@ const round = 26;
 /** A book the finder picked: a tap opens it. */
 export function FoundBook({
   story: { id, title, cover, pages },
-  upright,
+  stacked,
 }: {
   readonly story: Story;
   /** Its words go under the cover, for books side by side. */
-  readonly upright: boolean;
+  readonly stacked: boolean;
 }) {
   return (
-    <Livens round={round} grow={1.02} style={upright && styles.third}>
+    <Livens round={round} grow={1.02} style={stacked && styles.third}>
       <Link href={{ pathname: '/read', params: { book: id } }} asChild>
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={`Open ${title}, ${pages} pages`}
-          style={upright ? styles.upright : styles.row}
+          style={stacked ? styles.stacked : styles.row}
         >
           <Image
             source={cover}
-            style={upright ? styles.bigCover : styles.cover}
+            style={stacked ? styles.bigCover : styles.cover}
             accessible={false}
           />
-          <View style={!upright && styles.words}>
+          <View style={!stacked && styles.words}>
             <Text style={styles.title}>{title}</Text>
             <Text style={styles.pages}>{pages} pages</Text>
           </View>
@@ -55,7 +55,7 @@ const card = {
 const styles = StyleSheet.create({
   row: { ...card, flexDirection: 'row', alignItems: 'center' },
   third: { flex: 1 },
-  upright: { ...card, flex: 1 },
+  stacked: { ...card, flex: 1 },
   cover: { width: 96, height: 128, borderRadius: 18 },
   // Short enough that the words under it stay on the screen.
   bigCover: { width: '100%', height: cssSize('48vh', 260), borderRadius: 18 },
