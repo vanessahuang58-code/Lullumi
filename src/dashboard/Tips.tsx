@@ -5,6 +5,7 @@ import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import arrowPicture from '@/assets/dashboard/tip-arrow.svg';
 import { crewPictures, findFriend, mainIds } from '@/crew/friends';
+import { mainRoles } from '@/crew/roles';
 import type { TimeOfDay } from '@/modes/time';
 import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
@@ -16,9 +17,9 @@ import type { Scene } from './arch';
 import {
   arrow,
   boxIn,
-  companionRoles,
   isMeasured,
   layTip,
+  onScreen,
   tips,
   type Box,
   type MeasuredTarget,
@@ -55,7 +56,11 @@ export function Tips({
   }, [measured, at, screen.width, screen.height]);
   const seen = found?.of === at ? found.box : undefined;
   const meeting = at === 'companions';
-  const box = isMeasured(at) ? seen : meeting ? undefined : boxIn(scene, at, time);
+  const box = isMeasured(at)
+    ? seen
+    : meeting
+      ? undefined
+      : onScreen(boxIn(scene, at, time), screen);
   const last = index === tips.length - 1;
   const next = () => (last ? onDone() : setIndex(index + 1));
   const lay = box && layTip(box, screen);
@@ -151,7 +156,7 @@ export function Tips({
 const companions = mainIds.map((id) => ({
   id,
   name: findFriend(id)!.name,
-  role: companionRoles[id],
+  role: mainRoles[id],
 }));
 const introductions = companions.map(({ name, role }) => `${name}. ${role}.`).join(' ');
 
@@ -168,7 +173,7 @@ function Companions() {
             style={styles.portrait}
           />
           <Text style={styles.name}>{name}</Text>
-          <Text style={styles.hint}>{role}</Text>
+          <Text style={[styles.hint, styles.role]}>{role}</Text>
         </View>
       ))}
     </View>
@@ -204,6 +209,7 @@ const styles = StyleSheet.create({
   companion: { width: '50%', alignItems: 'center' },
   portrait: { width: 112, height: 112 },
   name: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 700 },
+  role: { textAlign: 'center' },
   dots: { flex: 1, flexDirection: 'row', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: reward.track },
   lit: { backgroundColor: reward.star },

@@ -1,4 +1,3 @@
-import type { mainIds } from '@/crew/friends';
 import type { TimeOfDay } from '@/modes/time';
 
 import type { Scene } from './arch';
@@ -42,14 +41,6 @@ export const tips: readonly Tip[] = [
   { at: 'parents', say: 'Grown-ups, set bedtime and more here.' },
 ];
 
-/** What each main friend is to the others, in a few words (from the crew's own page). */
-export const companionRoles: Readonly<Record<(typeof mainIds)[number], string>> = {
-  lumi: 'The explorer',
-  luna: 'The night guide',
-  dream: 'The party maker',
-  nova: 'The cool cat',
-};
-
 const placeNames = Object.keys(openPlaces) as PlaceName[];
 
 /** Where the child with their pet, or a floating place, stands. The rest is measured on the page. */
@@ -64,6 +55,14 @@ export function boxIn(scene: Scene, at: PlaceName | 'hero', time: TimeOfDay): Bo
   const top = width * (time === 'night' ? 0.33 : 0.41);
   return { x: spot.x - width / 2, y: spot.y - top, width, height: width * 0.83 };
 }
+
+/** A box without what reaches past the sides of the screen, so the whole ring round it shows. */
+export function onScreen({ x, width, ...rest }: Box, screen: { readonly width: number }): Box {
+  const left = Math.max(x, edge);
+  return { ...rest, x: left, width: Math.min(x + width, screen.width - edge) - left };
+}
+/** The ring is 3 wide, with a little space outside it. */
+const edge = 6;
 
 /** The arrow's picture, and where in it the point is. */
 export const arrow = { width: 64, height: 66, point: { x: 14, y: 58 } } as const;

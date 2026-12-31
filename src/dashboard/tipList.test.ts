@@ -1,7 +1,16 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { meterOverCorners, sceneFor } from './arch';
-import { arrow, boxIn, isMeasured, layTip, tips, type Box, type MeasuredTarget } from './tipList';
+import {
+  arrow,
+  boxIn,
+  isMeasured,
+  layTip,
+  onScreen,
+  tips,
+  type Box,
+  type MeasuredTarget,
+} from './tipList';
 
 const screens = [
   { width: 320, height: 568 },
@@ -30,7 +39,9 @@ describe('layTip', () => {
     for (const { at } of tips) {
       // Stands in the middle; the layout check sees that it fits.
       if (at === 'companions') continue;
-      const box = isMeasured(at) ? corner(at, screen) : boxIn(scene, at, time);
+      const box = isMeasured(at) ? corner(at, screen) : onScreen(boxIn(scene, at, time), screen);
+      expect(box.x).toBeGreaterThanOrEqual(3);
+      expect(box.x + box.width).toBeLessThanOrEqual(screen.width - 3);
       const { words, arrow: drawn } = layTip(box, screen);
       expect(words.left).toBeGreaterThanOrEqual(16);
       expect(words.left + words.width).toBeLessThanOrEqual(screen.width - 16);
