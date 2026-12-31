@@ -102,7 +102,8 @@ const blinking = {
   // Where the lashes of a closed eye lie.
   transformOrigin: '50% 86%',
   animationDuration: '7.4s',
-  animationDelay: '1.2s',
+  // Each newly picked look starts this over, so a blink never comes while it changes.
+  animationDelay: '4s',
   // Without it the closed lashes lie on the open eyes until the first blink's delay is over.
   animationFillMode: 'backwards',
   animationIterationCount: 'infinite',
