@@ -27,7 +27,7 @@ jest.mock('@supabase/supabase-js', () => ({
   }),
 }));
 
-const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
+const input = { idea: '', mood: 'daytime', grade: 'K', time: 'day' } as const;
 
 /** A tiny made story, with `title` as its only text. */
 function madeWith(title: string, n: number): MadeStory {
@@ -54,6 +54,7 @@ describe('makeStory', () => {
     await expect(getMadeStory({ id: kept.id })).resolves.toMatchObject({
       story: kept.story,
       place: 'forest',
+      time: 'day',
     });
     expect(loadSaved<Notebook>('story-notebook')?.combos).toEqual(['combo-2']);
 

@@ -8,6 +8,7 @@ import type { Hearing, ListenHandlers } from '@/reading/listen';
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/family/days';
 import { storyMaker } from '@/storyMaker/endpoints';
+import { longMs, pauseMs, quietMs } from '@/storyMaker/StarterOffer';
 import type { MadeStory } from '@/storyMaker/types';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -109,6 +110,11 @@ async function smallPrint(label: string) {
 }
 const expectVoiceNote = async (words: string) =>
   expect(await smallPrint('About: your voice')).toBe(words);
+
+/** Ends an answered pop-up's fade, which no animation does by itself here. */
+function fadeOut(popUp: HTMLElement) {
+  for (let at: HTMLElement | null = popUp; at; at = at.parentElement) fireEvent.animationEnd(at);
+}
 
 describe('MakeStory safety', () => {
   beforeEach(() => {
@@ -220,6 +226,7 @@ describe('MakeStory daily limit', () => {
     await renderForm();
     expect(screen.getByTestId('stories-left').textContent).toBe('1 new story left today');
     fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    fireEvent.click(screen.getByRole('button', { name: /surprise me/ }));
     await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
     make.mockRestore();
     expect(loadSaved('story-limit')).toMatchObject({ made: 3 });
@@ -230,6 +237,7 @@ describe('MakeStory daily limit', () => {
     await renderForm();
     made(3);
     fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+    fireEvent.click(screen.getByRole('button', { name: /surprise me/ }));
     expect(await screen.findByTestId('all-made')).toBeTruthy();
   });
 
@@ -678,6 +686,119 @@ it('empties the idea box in one tap, and brings the idea back after a slip', asy
   expect(box.value).toBe('');
   fireEvent.click(screen.getByRole('button', { name: /Bring it back/ }));
   expect(box.value).toBe('a sleepy bear');
+});
+
+describe('MakeStory on the first visits', () => {
+  beforeEach(() => {
+    forget('story-maker-visits');
+    save('story-limit', { perDay: null, day: '', made: 0 });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+  const offer = () => screen.queryByTestId('starter-offer');
+  const wait = (ms: number) =>
+    act(async () => {
+      jest.advanceTimersByTime(ms);
+    });
+
+  /** The form, quiet from now on. */
+  async function visit() {
+    await renderForm();
+    jest.useFakeTimers();
+    // Starts the clock again, on the test's time.
+    fireEvent.pointerDown(document.body);
+  }
+
+  it('offers a story starter after 30 quiet seconds, and opens its tab', async () => {
+    await visit();
+    await wait(29_000);
+    fireEvent.pointerDown(document.body);
+    await wait(29_000);
+    expect(offer()).toBeNull();
+    await wait(1_000);
+    fireEvent.click(within(offer()!).getByRole('button', { name: /Yes, please/ }));
+    expect(screen.getByTestId('spark')).toBeTruthy();
+  });
+
+  it('asks a child who taps around for a minute, once they pause', async () => {
+    await visit();
+    for (let t = 0; t < longMs + 10_000; t += 2_000) {
+      await wait(2_000);
+      expect(offer()).toBeNull();
+      fireEvent.pointerDown(document.body);
+    }
+    await wait(pauseMs);
+    expect(offer()).toBeTruthy();
+  });
+
+  it('stays away after a no, and once an idea is begun', async () => {
+    await visit();
+    await wait(quietMs);
+    fireEvent.click(within(offer()!).getByRole('button', { name: /No, thanks/ }));
+    fadeOut(offer()!);
+    expect(offer()).toBeNull();
+    await wait(quietMs * 3);
+    expect(offer()).toBeNull();
+    jest.useRealTimers();
+    cleanup();
+    forget('story-maker-visits');
+
+    const box = await renderForm();
+    jest.useFakeTimers();
+    fireEvent.change(box, { target: { value: 'a dragon' } });
+    await wait(quietMs * 3);
+    expect(offer()).toBeNull();
+  });
+
+  it('asks only on the first two visits', async () => {
+    save('story-maker-visits', 2);
+    await visit();
+    await wait(quietMs * 2);
+    expect(offer()).toBeNull();
+  });
+});
+
+describe('MakeStory with nothing typed', () => {
+  let make: jest.SpiedFunction<typeof storyMaker.make>;
+  beforeEach(() => {
+    mockPush.mockClear();
+    make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'The Kite' } as MadeStory['story'],
+      kind: 'silly',
+      heard: [],
+      friends: [],
+      entry: { keys: [], combo: 'kite' },
+    });
+    save('story-limit', { perDay: null, day: '', made: 0 });
+  });
+  afterEach(() => make.mockRestore());
+  const offer = () => screen.queryByTestId('surprise-offer');
+  const answer = (name: RegExp) => fireEvent.click(within(offer()!).getByRole('button', { name }));
+  const makeIt = () => fireEvent.click(screen.getByRole('button', { name: /Make my story/ }));
+
+  it('asks before making a surprise story, and goes back without one', async () => {
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: '   ' } });
+    makeIt();
+    expect(offer()?.textContent).toMatch(/You didn’t type anything/);
+    answer(/Go back/);
+    fadeOut(offer()!);
+    expect(offer()).toBeNull();
+    expect(make).not.toHaveBeenCalled();
+
+    makeIt();
+    answer(/surprise me/);
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+  });
+
+  it('asks nothing once there is an idea', async () => {
+    const box = await renderForm();
+    fireEvent.change(box, { target: { value: 'a sleepy bear' } });
+    makeIt();
+    expect(offer()).toBeNull();
+    await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
+  });
 });
 
 it('tells about painting only where stories are painted: once a grown-up agreed', async () => {

@@ -124,8 +124,8 @@ describe('Library', () => {
 
   describe('with stories this family made', () => {
     const shared = { blurb: '{name} finds a friend.', scenes: ['one', 'two'] };
-    const made = (id: string, title: string, mood: string) => {
-      save(`made-story:${id}`, { id, kind: 'silly', story: { ...shared, id, title, mood } });
+    const made = (id: string, title: string, mood: string, time?: string) => {
+      save(`made-story:${id}`, { id, kind: 'silly', time, story: { ...shared, id, title, mood } });
       return id;
     };
     afterEach(() => forget('made-stories'));
@@ -145,6 +145,16 @@ describe('Library', () => {
         'Open The Sock Parade',
       ]);
       expect(links[0]!.getAttribute('href')).toBe('/make?story=b');
+    });
+
+    it('keeps a story with the books of the time it was made in', async () => {
+      save('made-stories', [
+        made('a', 'Made at Noon', 'bedtime', 'day'),
+        made('b', 'Made at Eight', 'daytime', 'night'),
+      ]);
+      await openLibrary('bedtime');
+      expect(screen.getByLabelText('Open Made at Eight')).toBeTruthy();
+      expect(screen.queryByLabelText('Open Made at Noon')).toBeNull();
     });
 
     it('shows only those of the chosen kind', async () => {

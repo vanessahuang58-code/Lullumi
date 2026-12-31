@@ -1,6 +1,7 @@
 import { Endpoint } from '@data-client/endpoint';
 
 import type { Language } from '@/language/language';
+import type { TimeOfDay } from '@/modes/time';
 import { heroBooks } from '@/heroes/books';
 import { HeroArt } from '@/heroes/heroArt';
 import { choiceArt } from '@/stories/choiceArt';
@@ -32,6 +33,8 @@ export interface Book {
    * the character out.
    */
   readonly hero?: 'painted' | 'cast' | StarringViews | undefined;
+  /** The time of day it always opens in; the app's own when left out. */
+  readonly time?: TimeOfDay | undefined;
   /** Draws a visitor's own child into every page, in the books that star them. */
   readonly cast?: HeroArt | undefined;
   /** A picture of each answer at its choice moments, one list per moment; none for a made story. */

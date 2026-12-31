@@ -8,6 +8,7 @@ import { getAccount } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
 import { getFamilyProfile } from '@/family/profile';
+import { useTimeOfDay } from '@/modes/useMode';
 import { bookLengthOf, getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
@@ -50,6 +51,9 @@ export function useStoryStarter() {
   const spark = sparkOpen ? pickedSpark : undefined;
   const sparksLeft = moreSparks - Math.max(0, sparks.length - 1);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
+  const { mode: time } = useTimeOfDay();
+  // Set while the family is asked whether an empty box should bring a surprise story.
+  const [surprise, setSurprise] = useState<{ readonly pictureStyle?: number } | undefined>();
   const spoken = useSpokenIdea({ idea, onSaid: kindWords.said });
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
@@ -98,6 +102,7 @@ export function useStoryStarter() {
         ...(storyKind && { kind: storyKind }),
         ...(from && { spark: from }),
         ...(pictureStyle !== undefined && { pictureStyle }),
+        time,
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         length: bookLengthOf(settings),
         // Words the child is reading now: the parent's easier or harder setting counts.
@@ -179,15 +184,24 @@ export function useStoryStarter() {
     paints: agreedToToday(family, account),
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
-    /** Checks the idea and makes a story from it, unless it worried Lumi. */
+    /** Checks the idea and makes a story from it, unless it worried Lumi; asks first when there is none. */
     make: (pictureStyle?: number) => {
       const checked = kindWords.finish();
-      if (!checked.worried)
-        void makeFrom(checked.text, spark?.kind ?? kind, { pictureStyle, from: spark });
+      if (checked.worried) return;
+      if (!spark && checked.text.trim() === '') setSurprise({ pictureStyle });
+      else void makeFrom(checked.text, spark?.kind ?? kind, { pictureStyle, from: spark });
+    },
+    /** Set while asking whether a story from no idea is fine. */
+    surprise: surprise && {
+      yes: () => {
+        setSurprise(undefined);
+        void makeFrom('', kind, surprise);
+      },
+      no: () => setSurprise(undefined),
     },
     /** Checks what the child typed and makes a true book, unless it worried Lumi. */
-    makeTrue: (book: TrueBookInput) => {
-      if (!kindWords.finish().worried) void open(() => ctrl.fetch(makeTrueBook, book));
+    makeTrue: (book: Omit<TrueBookInput, 'time'>) => {
+      if (!kindWords.finish().worried) void open(() => ctrl.fetch(makeTrueBook, { ...book, time }));
     },
     /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
     makeCozy: () => {

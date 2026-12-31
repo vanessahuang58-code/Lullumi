@@ -8,6 +8,7 @@ import { PromiseUpdateLink } from '@/account/PromiseUpdate';
 import { artStyles } from '@/artStyles/catalog';
 import { recommend } from '@/artStyles/recommend';
 import { StylePicker } from '@/artStyles/StylePicker';
+import { useKeepTime } from '@/modes/bookTime';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
 import { BookTabs, type BookTab } from '@/storyMaker/BookTabs';
@@ -16,6 +17,7 @@ import { kindHint } from '@/storyMaker/kindHints';
 import { useLivePictures } from '@/storyMaker/livePictures';
 import { pictureOf } from '@/storyMaker/pictures';
 import { toldIdea } from '@/storyMaker/sparks';
+import { StarterOffer } from '@/storyMaker/StarterOffer';
 import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
@@ -57,11 +59,12 @@ export function MakeStory() {
 
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
+  useKeepTime(made.time);
   // Each page shows the child and Lumi in the story's kind of place, which
   // drifts and twinkles like the shelf's unpainted books, until the picture
   // maker has painted it.
   const pictures = useLivePictures(made, pictureOf(made));
-  const book: Book = { story: made.story, pictures, hero: 'painted' };
+  const book: Book = { story: made.story, pictures, hero: 'painted', time: made.time };
   return (
     <>
       <Screen.Screen options={{ title: made.story.title }} />
@@ -151,6 +154,17 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
           )}
         </Stack>
       </Glass>
+      <StarterOffer
+        waiting={
+          !isTrue &&
+          !starter.spark &&
+          !starter.making &&
+          !starter.surprise &&
+          starter.spoken.shown === '' &&
+          starter.spoken.mic !== 'listening'
+        }
+        onYes={starter.openSpark}
+      />
     </SkyPage>
   );
 }
