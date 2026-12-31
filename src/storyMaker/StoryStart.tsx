@@ -460,9 +460,9 @@ export function MakeRow({
   const byDay = useByDay();
   const talking = starter?.spoken.mic === 'listening';
   const words = making ? '🪄 Mixing…' : `🪄 ${label}`;
-  const smallPrint = [starter?.welcome, starter?.paints ? paintingPromise.beside : undefined]
-    .filter(Boolean)
-    .join(' ');
+  const notes = [starter?.welcome, starter?.paints ? paintingPromise.beside : undefined].filter(
+    (note) => note !== undefined,
+  );
   const press = { disabled: !starter || making || talking || !ready, onPress: () => make?.() };
   return (
     <>
@@ -475,7 +475,7 @@ export function MakeRow({
           <SparkButton {...press}>{words}</SparkButton>
         )}
         {making ? <Spinner size="sm" /> : starter ? <StoriesLeft starter={starter} /> : null}
-        {smallPrint ? <PresentNote label="About: your stories">{smallPrint}</PresentNote> : null}
+        {notes.length > 0 ? <PresentNote label="About: your stories" notes={notes} /> : null}
       </Inline>
       {starter ? <ExtraStory starter={starter} /> : null}
       {starter ? <SurpriseOffer starter={starter} /> : null}

@@ -1,4 +1,4 @@
-import { a11yState, Popover, Text } from '@reactive/silk-native';
+import { a11yState, Popover, Stack, Text } from '@reactive/silk-native';
 import { useRef, useState, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, type View } from 'react-native';
 
@@ -11,11 +11,12 @@ import { reward } from '@/theme/palette';
  */
 export function PresentNote({
   label,
-  children,
+  notes,
 }: {
   /** What it is about, for screen readers: "About: your stories". */
   readonly label: string;
-  readonly children: string;
+  /** Each on a line of its own. */
+  readonly notes: readonly string[];
 }) {
   const present = useRef<ComponentRef<typeof View>>(null);
   const [open, setOpen] = useState(false);
@@ -40,7 +41,13 @@ export function PresentNote({
           sideOffset={10}
           style={styles.message}
         >
-          <Text role="body">{children}</Text>
+          <Stack gap="3" style={styles.words}>
+            {notes.map((note) => (
+              <Text key={note} role="body">
+                {note}
+              </Text>
+            ))}
+          </Stack>
         </Popover.Content>
       </Popover.Root>
     </>
@@ -57,10 +64,9 @@ const styles = StyleSheet.create({
   },
   message: {
     maxWidth: 300,
-    paddingVertical: 14,
-    paddingHorizontal: 18,
     borderRadius: 22,
     borderWidth: 1.5,
     borderColor: reward.star,
   },
+  words: { paddingVertical: 6, paddingHorizontal: 8 },
 });
