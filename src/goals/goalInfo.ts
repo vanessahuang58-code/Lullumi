@@ -28,7 +28,7 @@ const readOutLoud = {
   go: '🎤 Learn with a book',
   href: '/learn',
 } as const;
-const findABook = { go: '📖 Find a book', href: '/library' } as const;
+const findABook = { go: '📖 Help me find a book', href: '/find' } as const;
 
 export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
   character: {
@@ -54,7 +54,9 @@ export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
     friend: 'mochi',
     title: () => 'Try a new kind of book',
     how: 'Pick a book from a shelf you have not read yet.',
-    ...findABook,
+    // The shelves themselves: the finder doesn't say which one a book is from.
+    go: '📖 Find a book',
+    href: '/library',
   },
   aloud: {
     friend: 'rory',

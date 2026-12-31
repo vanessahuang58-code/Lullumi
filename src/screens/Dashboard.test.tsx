@@ -109,7 +109,7 @@ describe('Dashboard', () => {
     expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /of \d+ done$/ })).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: /^Finish your first book/ }));
-    expect(mockPush).toHaveBeenLastCalledWith('/library');
+    expect(mockPush).toHaveBeenLastCalledWith('/find');
     fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
     expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
   });

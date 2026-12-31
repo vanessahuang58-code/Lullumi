@@ -11,6 +11,7 @@ export const pages = [
   'avatar?kid=boy&tada=1',
   'tour',
   'library',
+  'find',
   'crew',
   'friend?id=lumi',
   'friend?id=stretch',
