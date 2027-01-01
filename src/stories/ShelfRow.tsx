@@ -1,5 +1,5 @@
 import { Heading, Inline, Pressable, Stack, useReducedMotion } from '@reactive/silk-native';
-import { Link, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ScrollView,
@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { BookLink } from './BookLink';
 import { brand } from '@/theme/palette';
 import { ArrowButton } from '@/ui/ArrowButton';
 import { Image } from '@/ui/Image';
@@ -139,7 +140,7 @@ export function ShelfRow({
 
 function Cover({ story, href }: ShelfBook) {
   return (
-    <Link href={href ?? { pathname: '/read', params: { book: story.id } }} asChild>
+    <BookLink story={story} href={href}>
       <Pressable
         style={styles.cover}
         accessibilityRole="link"
@@ -147,7 +148,7 @@ function Cover({ story, href }: ShelfBook) {
       >
         <Image source={story.cover} style={styles.picture} accessible={false} alt="" />
       </Pressable>
-    </Link>
+    </BookLink>
   );
 }
 

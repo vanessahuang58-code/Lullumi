@@ -127,6 +127,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
           book={story.id}
           words={fresh.map(({ base }) => base!)}
           onDone={() => finish(place.level)}
+          onLevels={showLevels}
         />
       );
     case 'done':
@@ -144,9 +145,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
     case 'levels':
       return (
         <Stack gap="5">
-          <PageTitle back="/learn" backLabel="Pick another book">
-            {story.title}
-          </PageTitle>
+          <PageTitle back="/learn">{story.title}</PageTitle>
           <Inline gap="3" align="center" wrap="nowrap">
             <Heading level="2" size="md" style={{ flexShrink: 1 }}>
               {ask}
