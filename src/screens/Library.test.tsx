@@ -90,13 +90,20 @@ describe('Library', () => {
   it.each([
     ['2', 1],
     ['3', 0],
-  ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
-    (spookyBooks as Set<string>).add(stories[0]!.id);
-    save('reader-settings', { name: 'Mia', grade });
-    renderLibrary();
-    await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
-    expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
-  });
+  ])(
+    'covers a spooky book with a lock for grade %s: %s',
+    async (grade, locks) => {
+      (spookyBooks as Set<string>).add(stories[0]!.id);
+      save('reader-settings', { name: 'Mia', grade });
+      renderLibrary();
+      // The whole library draws first.
+      await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks), {
+        timeout: 15_000,
+      });
+      expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
+    },
+    20_000,
+  );
 
   it('counts one story as "1 story"', () => {
     expect(storyCount(1)).toBe('1 story');

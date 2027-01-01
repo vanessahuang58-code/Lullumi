@@ -1,7 +1,8 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import type { ListenHandlers } from '@/reading/listenTypes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Play } from './Play';
@@ -26,16 +27,22 @@ jest.mock('@/reading/speech', () => ({
 }));
 
 let mockDownloaded: (ready: boolean) => void;
+let mockSupport = 'needs-download';
 const mockCancel = jest.fn();
-const mockListen = jest.fn(() => ({ stop: () => {}, cancel: mockCancel }));
+const mockListen = jest.fn((_handlers: ListenHandlers) => ({ stop: () => {}, cancel: mockCancel }));
 jest.mock('@/reading/listen', () => ({
   mightHear: () => true,
-  hearingSupport: async () => 'needs-download',
+  hearingSupport: async () => mockSupport,
   prepareHearing: () => new Promise((resolve) => (mockDownloaded = resolve)),
-  listen: () => mockListen(),
+  listen: (handlers: ListenHandlers) => mockListen(handlers),
 }));
 
 async function sayIt() {
+  open();
+  fireEvent.click(await screen.findByRole('button', { name: /^Say / }));
+}
+
+function open() {
   render(
     <DataProvider>
       <ThemeRoot>
@@ -43,12 +50,12 @@ async function sayIt() {
       </ThemeRoot>
     </DataProvider>,
   );
-  fireEvent.click(await screen.findByRole('button', { name: /^Say / }));
 }
 
 describe('Say It!', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockSupport = 'needs-download';
   });
 
   it('never starts listening when the child left while the listener was downloading', async () => {
@@ -65,5 +72,26 @@ describe('Say It!', () => {
     expect(mockCancel).not.toHaveBeenCalled();
     act(() => mockCover());
     expect(mockCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('says the microphone is off and keeps the button off until trying again', async () => {
+    await sayIt();
+    await act(async () => mockDownloaded(true));
+    act(() => mockListen.mock.calls[0]![0].onEnd('blocked'));
+    expect(screen.getByText(/The microphone is off/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Say / })).toHaveProperty('disabled', true);
+    fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /^Say / })).toHaveProperty('disabled', false),
+    );
+    expect(screen.queryByText(/The microphone is off/)).toBeNull();
+  });
+
+  it('says so where the browser can never listen', async () => {
+    mockSupport = 'unavailable';
+    open();
+    expect(await screen.findByText(/can’t hear you in this browser/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Say / })).toHaveProperty('disabled', true);
+    expect(screen.queryByRole('button', { name: /Try again/ })).toBeNull();
   });
 });

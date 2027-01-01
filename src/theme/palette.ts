@@ -215,6 +215,9 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
+/** The same line, resting: for a card that lights up only when it is pointed at. */
+export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
+
 /**
  * A loved book's heart button: a `face` the red heart stands out from, and gold
  * light round it. `night` is dimmer, for bedtime.

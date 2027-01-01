@@ -6,7 +6,6 @@ import { GlowFrame } from '@/games/GlowFrame';
 import { Host } from '@/games/Host';
 import type { Earned } from '@/stickers/stickers';
 import { stickerWords } from '@/stickers/words';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { PageTitle } from '@/ui/PageTitle';
 import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -56,12 +55,7 @@ export function LearnDone({
           )}
           <Inline gap="3" justify="center" wrap="wrap">
             {next ? (
-              <Button
-                tone="accent"
-                size="lg"
-                style={buttonGlow.bright}
-                onPress={() => onLevel(next.id)}
-              >
+              <Button tone="accent" size="lg" onPress={() => onLevel(next.id)}>
                 {`${next.icon} Try ${next.title}`}
               </Button>
             ) : null}

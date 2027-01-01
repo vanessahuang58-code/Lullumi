@@ -1,15 +1,16 @@
-import { Button, Heading, Inline, Spinner, Stack, Text, Tooltip } from '@reactive/silk-native';
+import { Button, Heading, Inline, Spinner, Stack } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { voicePromise } from '@/family/promise';
+import { EarsNote } from '@/reading/EarsNote';
 import {
   hearingSupport,
   listen,
   prepareHearing,
+  type Deafness,
   type Hearing,
   type Listener,
 } from '@/reading/listen';
+import { canHear } from '@/reading/listenTypes';
 import { hush, say } from '@/reading/speech';
 import { useWordToRead } from '@/ui/useWordToRead';
 import { useInFront } from '@/ui/useInFront';
@@ -34,7 +35,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
   const round = useRound(() => sayRound(practice()), { missesBeforeSkip: 3, words: true });
   const word = round.question;
   const wordStyle = useWordToRead(word ?? '');
-  const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
+  const [hearing, setHearing] = useState<Hearing | Deafness | undefined>(undefined);
   const [mic, setMic] = useState<Mic>('off');
   const listener = useRef<Listener | undefined>(undefined);
 
@@ -77,7 +78,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
     setMic('readying');
     if (hearing === 'needs-download') {
       const ready = await prepareHearing();
-      setHearing(ready ? 'ready' : 'unavailable');
+      setHearing(ready ? 'ready' : 'broken');
       // The child left during the download: don't start listening.
       if (!ready || !inFront.current) {
         setMic('off');
@@ -100,7 +101,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
       onEnd: (failed) => {
         listener.current = undefined;
         setMic('off');
-        if (failed) setHearing('unavailable');
+        if (failed) setHearing(failed);
         // Silence isn't a miss: the child just hasn't read yet.
         else if (!heardIt && saidSomething) {
           round.miss('So close! Tap the speaker to hear it, then try again.');
@@ -140,8 +141,6 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
           </Button>
           {hearing === undefined || mic === 'readying' ? (
             <Spinner size="lg" />
-          ) : hearing === 'unavailable' ? (
-            <CantListen />
           ) : mic === 'listening' ? (
             <Button tone="accent" size="lg" onPress={() => listener.current?.stop()}>
               👂 Listening…
@@ -151,18 +150,18 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
               tone="accent"
               size="lg"
               accessibilityLabel={`Say ${word}`}
-              disabled={round.cheering}
+              disabled={round.cheering || !canHear(hearing)}
               onPress={() => void start(word)}
             >
               🎤 Say it!
             </Button>
           )}
         </Inline>
-        {hearing === 'ready' || hearing === 'needs-download' ? (
-          <Text role="caption" tone="secondary" style={styles.center}>
-            {voicePromise.beside}
-          </Text>
-        ) : null}
+        <EarsNote
+          without="play another game"
+          hearing={hearing}
+          onRetry={() => void hearingSupport().then(setHearing)}
+        />
         {round.canSkip && mic === 'off' ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             Next one →
@@ -172,28 +171,3 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
     </GameShell>
   );
 }
-
-/** The mic, shown off, where this device can't listen privately; a tap says why. */
-function CantListen() {
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger>
-        <Button tone="accent" size="lg" disabled accessibilityLabel="Say it, needs listening">
-          🎤 Say it!
-        </Button>
-        {/* A disabled button can swallow the tap, so a clear cover passes it to the tooltip. */}
-        <View style={StyleSheet.absoluteFill} />
-      </Tooltip.Trigger>
-      <Tooltip.Content>
-        <Text role="bodySm">
-          Listening works in Chrome on a computer, where it stays on the device. The iPhone app gets
-          it soon.
-        </Text>
-      </Tooltip.Content>
-    </Tooltip.Root>
-  );
-}
-
-const styles = StyleSheet.create({
-  center: { textAlign: 'center' },
-});

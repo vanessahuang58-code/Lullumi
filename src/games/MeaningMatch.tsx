@@ -5,7 +5,6 @@ import { say } from '@/reading/speech';
 import { isPracticeWord } from '@/reading/vocab';
 
 import type { Grade } from './content';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useWordToRead } from '@/ui/useWordToRead';
 import { GameShell, RoundDone } from './GameShell';
@@ -62,9 +61,9 @@ export function PickMeaning({
           <Inline key={choice.word} gap="3" align="center" wrap="nowrap">
             <Button
               tone="accent"
-              variant="soft"
               size="lg"
-              style={[styles.choice, buttonGlow.bright]}
+              variant="soft"
+              style={styles.choice}
               disabled={round.cheering}
               onPress={() => {
                 if (choice === answer) round.correct();

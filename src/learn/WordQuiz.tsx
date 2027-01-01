@@ -12,7 +12,6 @@ import { ClawMachine } from '@/modes/ClawMachine';
 import { readerWords } from '@/reader/readerWords';
 import { wonRound } from '@/reading/vocab';
 import { winSticker } from '@/stickers/stickers';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { getLearning, winPrize } from './progress';
@@ -82,11 +81,11 @@ export function WordQuiz({
         ) : null}
         <Inline gap="3" justify="center" wrap="wrap">
           {won ? null : (
-            <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={round.again}>
+            <Button tone="accent" size="lg" onPress={round.again}>
               ↺ Play again
             </Button>
           )}
-          <Button tone="accent" variant={won ? 'solid' : 'soft'} size="lg" onPress={onDone}>
+          <Button tone="accent" size="lg" variant={won ? 'solid' : 'soft'} onPress={onDone}>
             All done →
           </Button>
         </Inline>
