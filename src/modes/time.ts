@@ -6,6 +6,8 @@ export type TimeOfDay = 'day' | 'night';
 export interface DayHours {
   readonly nightFrom: number;
   readonly dayFrom: number;
+  /** When Night starts on Fridays and Saturdays, for a family that wants it different. */
+  readonly weekendNightFrom?: number | null;
 }
 
 /** What a family starts with, until a grown-up picks their own. */
@@ -30,13 +32,18 @@ export function clockHour(time: number): string {
   return `${twelve}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''} ${hour < 12 ? 'am' : 'pm'}`;
 }
 
+const friday = 5;
+const saturday = 6;
+
 /** Day or Night right now: what the grown-up picked, or by the clock for Auto. */
 export function timeOfDay(
   choice: ModeChoice,
   now: Date,
-  { nightFrom, dayFrom }: DayHours = usualHours,
+  { nightFrom, dayFrom, weekendNightFrom }: DayHours = usualHours,
 ): TimeOfDay {
   if (choice !== 'auto') return choice;
   const time = now.getHours() + now.getMinutes() / 60;
-  return time >= nightFrom || time < dayFrom ? 'night' : 'day';
+  const weekend = now.getDay() === friday || now.getDay() === saturday;
+  const evening = weekend ? (weekendNightFrom ?? nightFrom) : nightFrom;
+  return time >= evening || time < dayFrom ? 'night' : 'day';
 }

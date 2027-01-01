@@ -7,7 +7,7 @@ import { useWorldMood } from '@/ui/worldMood';
 
 import { useBookTime } from './bookTime';
 import { getModeSettings, type ModeChoice, type ModeSettings } from './settings';
-import { timeOfDay, usualHours, type TimeOfDay } from './time';
+import { timeOfDay, usualHours, type DayHours, type TimeOfDay } from './time';
 
 /**
  * Something read off the clock, read again every minute. It re-renders only
@@ -43,10 +43,10 @@ function useSavedModes(): ModeSettings | undefined {
 
 /** Day or Night for a grown-up's choice right now: Auto follows the clock and the family's hours. */
 export function useModeOf(): (choice: ModeChoice) => TimeOfDay {
-  const { nightFrom, dayFrom } = useSavedModes() ?? usualHours;
+  const { nightFrom, dayFrom, weekendNightFrom }: DayHours = useSavedModes() ?? usualHours;
   const auto = useClock(
-    (now) => timeOfDay('auto', now, { nightFrom, dayFrom }),
-    `${nightFrom} ${dayFrom}`,
+    (now) => timeOfDay('auto', now, { nightFrom, dayFrom, weekendNightFrom }),
+    `${nightFrom} ${dayFrom} ${weekendNightFrom}`,
   );
   return (choice) => (choice === 'auto' ? auto : choice);
 }

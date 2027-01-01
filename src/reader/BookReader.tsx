@@ -18,15 +18,20 @@ import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
+import { useCalmMusic } from '@/modes/music';
+import { BedtimeDim } from '@/modes/BedtimeDim';
 import {
   finishNightStory,
   getModeSettings,
   getTonight,
   nightOf,
+  sleepTonight,
   type ModeSettings,
 } from '@/modes/settings';
+import { SleepyAsk } from '@/modes/SleepyAsk';
 import { timeOfDay } from '@/modes/time';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { asksIfSleepy, nightDepth, voiceAt } from '@/modes/windDown';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
@@ -44,7 +49,7 @@ import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { markStoryRead } from '@/crew/storyGalaxy';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
-import { spokenWord, tokens } from '@/reading/words';
+import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
@@ -69,6 +74,7 @@ import { schoolGrades, wordStretches, type SchoolGrade } from '@/words/grades';
 import { BookHero } from './BookHero';
 import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
 import type { Book } from './books';
+import { wordGradeOf } from './autopilot';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
 import { useWayBack } from './useWayBack';
@@ -79,7 +85,7 @@ import {
   bookLookOf,
   getBookmark,
   getReaderSettings,
-  pageRestMs,
+  pageWaitMs,
   saveBookmark,
   saveReaderSettings,
   type ReaderSettingsValues,
@@ -180,6 +186,9 @@ function RestMoon({ ms, onDone }: { readonly ms: number; readonly onDone?: () =>
 const quietCheckMs = 1000;
 const quietChecks = 30;
 
+/** The quiet after the narrator's last word, even when the page has waited long enough. */
+const breathMs = 1000;
+
 /** How long the ending stands on its own before the grown-up is asked anything. */
 const inviteAfterMs = 2500;
 
@@ -242,6 +251,8 @@ function BookFlow({
   const [lightsOn, setLightsOn] = useState(false);
   /** What this reading earned, once it reached the end and was counted. */
   const [earned, setEarned] = useState<Earned>();
+  /** The word level this reading ended in, kept so Autopilot moves the next book and not this one. */
+  const [endedIn, setEndedIn] = useState<SchoolGrade>();
   /** Whether the grown-up sees what a free account adds, a moment after a book that stars their child. */
   const [invited, setInvited] = useState(false);
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
@@ -270,10 +281,10 @@ function BookFlow({
   const [readingAlong, setReadingAlong] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
-  const version = storyVersion(hero.grade, hero.words);
+  const version = storyVersion(endedIn ?? wordGradeOf(hero), 'right');
   const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
   const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
-  const asleep = limited && tonight.finished >= modes.storiesPerNight;
+  const asleep = limited && (tonight.finished >= modes.storiesPerNight || tonight.sleepy);
   // A bookmark is only ever saved at the rest moment, and Day and Night lay a
   // book out in different steps, so it reopens on the first page after the rest
   // (the saved step only says that there is a bookmark).
@@ -298,6 +309,7 @@ function BookFlow({
     });
     setLightsOn(false);
     setEarned(undefined);
+    setEndedIn(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
     setReadingAlong(false);
@@ -330,6 +342,7 @@ function BookFlow({
       canHear: language === 'en',
     };
     setEarned(earnedBy(reading, reads));
+    setEndedIn(wordGradeOf(hero));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
     void star.light();
@@ -358,6 +371,23 @@ function BookFlow({
   const name = hero.name.trim();
   const nameSound = nameSoundOf(hero);
   useStoryteller(night ? 'night' : 'day', name, nameSound);
+
+  // How far into tonight's stories the child is: the pages dim, the music
+  // calms and the storyteller grows quieter as it goes.
+  const pageCount = steps.filter((step) => step.kind === 'page').length;
+  const pagesRead =
+    place.at === 'step'
+      ? steps.slice(0, place.step).filter((step) => step.kind === 'page').length
+      : 0;
+  const depth = night
+    ? nightDepth({
+        before: Math.max(0, tonight.finished - (earned && limited ? 1 : 0)),
+        perNight: modes.storiesPerNight,
+        page: pagesRead,
+        pages: pageCount,
+      })
+    : 0;
+  useCalmMusic(depth);
 
   if ((place.at === 'cover' || place.at === 'hero') && asleep) {
     return <StoriesAsleep name={name} count={tonight.finished} />;
@@ -537,10 +567,10 @@ function BookFlow({
   // At night the next page waits until it has.
   const hearing =
     night && narration !== undefined && next !== undefined && !heardSteps.has(current);
-  const restMs = pageRestMs(hero.pageRest, tokens(currentText ?? '').length);
-  // By day a page rests a moment from when it shows, once each reading; at night, after the narrator.
+  // A page waits from when it shows, once each reading; at night the narrator has to finish too.
+  const waitMs = pageWaitMs(hero.pageWait);
   const dayResting =
-    !night && currentText !== undefined && next !== undefined && restMs > 0 && !rested.has(current);
+    !night && currentText !== undefined && next !== undefined && waitMs > 0 && !rested.has(current);
   const restingHere = hearing && resting?.at === current;
 
   // What is showing and what comes after it, with `{name}` still in place.
@@ -568,8 +598,8 @@ function BookFlow({
             }))}
             look={bookLook}
             night={night}
-            onWord={hero.wordHelp ? openWord : undefined}
-            markNewWords={hero.markNewWords && english}
+            onWord={openWord}
+            markNewWords={english}
             saved={savedWords}
           />
         );
@@ -616,8 +646,30 @@ function BookFlow({
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
-            <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
             <StarLit stars={star.lit} language={language} />
+            <Suspense fallback={null}>
+              {english ? (
+                <HowItFelt
+                  bookText={steps
+                    .flatMap((each) => (each.kind === 'page' ? [pageWords(each.pages)] : []))
+                    .join(' ')}
+                  name={name}
+                />
+              ) : null}
+            </Suspense>
+            {night && limited && earned ? (
+              tonight.finished >= modes.storiesPerNight ? (
+                <Text role="body" style={styles.center}>
+                  {`${copy.lastStory} ${copy.storiesTomorrow}`}
+                </Text>
+              ) : modes.sleepyNudges && asksIfSleepy(tonight.finished, modes.storiesPerNight) ? (
+                <SleepyAsk
+                  name={name}
+                  language={language}
+                  onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
+                />
+              ) : null
+            ) : null}
             {night ? (
               // Bedtime ends calmly: only a prize just won opens now, and stickers wait for the day.
               <Suspense fallback={null}>
@@ -780,7 +832,7 @@ function BookFlow({
           {dayResting ? (
             <RestMoon
               key={current}
-              ms={restMs}
+              ms={waitMs}
               onDone={() => setRested((done) => new Set(done).add(current))}
             />
           ) : restingHere ? (
@@ -800,19 +852,21 @@ function BookFlow({
         onToggleSave={() => void ctrl.fetch(toggleSavedWord, help.word)}
         onClose={() => setHelp({ word: '', spoken: '' })}
       />
+      {lightsOffHere && !inTheDark ? <BedtimeDim depth={depth} /> : null}
       <Narrator
         time={night ? 'night' : 'day'}
         name={name}
         nameSound={nameSound}
         page={pagesBefore(steps, current)}
         pages={pages.length}
+        loudness={night ? voiceAt(depth) : 1}
         text={showing ? narration : undefined}
         soon={showing && english ? soon : ''}
         language={language}
         at={current}
         replay={replay}
         resumes={night}
-        rest={restMs}
+        wait={waitMs}
         onResting={(ms) => setResting({ at: current, ms })}
         onRead={() => heard(current)}
       />
@@ -843,13 +897,14 @@ function Narrator({
   nameSound,
   page,
   pages,
+  loudness,
   text,
   soon,
   language,
   at,
   replay,
   resumes,
-  rest,
+  wait,
   onResting,
   onRead,
 }: Narration & {
@@ -864,25 +919,28 @@ function Narrator({
   readonly replay: number;
   /** Whether a page that a tapped word cut off is read again, or left there. */
   readonly resumes: boolean;
-  /** How long the page rests after it is read, before `onRead`. */
-  readonly rest: number;
+  /** How long the page stays from when it shows, before `onRead`; a long page is read past it. */
+  readonly wait: number;
   /** The reading finished and the rest began; it lasts this long. */
   readonly onResting: (ms: number) => void;
   readonly onRead: () => void;
 }) {
   const read = useEffectEvent(onRead);
-  const startRest = useEffectEvent(() => {
-    if (rest > 0) onResting(rest);
+  const startRest = useEffectEvent((shownAt: number) => {
+    if (wait === 0) return 0;
+    const rest = Math.max(breathMs, shownAt + wait - Date.now());
+    onResting(rest);
     return rest;
   });
   // Before the reading below, so its words come as they should at this time of day.
   useEffect(
-    () => narrateAs({ time, name, nameSound, page, pages }),
-    [time, name, nameSound, page, pages],
+    () => narrateAs({ time, name, nameSound, page, pages, loudness }),
+    [time, name, nameSound, page, pages, loudness],
   );
   useRecordings(soon, true);
   useEffect(() => {
     if (text === undefined) return;
+    const shownAt = Date.now();
     let live = true;
     let pause: ReturnType<typeof setTimeout> | undefined;
     const narrate = () =>
@@ -891,7 +949,7 @@ function Narrator({
         onDone: (how) => {
           if (!live) return;
           if (how === 'cut' && resumes) resumeWhenQuiet(1);
-          else if (how === 'said') pause = setTimeout(() => live && read(), startRest());
+          else if (how === 'said') pause = setTimeout(() => live && read(), startRest(shownAt));
         },
       });
     // A tapped word cut in: read the page again once the voice is quiet, or
