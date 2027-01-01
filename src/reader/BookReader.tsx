@@ -31,6 +31,8 @@ import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
+import { StarLit } from '@/streak/StarLit';
+import { useLightStar } from '@/streak/useLightStar';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
 import { chooseFriend, earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -104,9 +106,10 @@ import { WordCard } from './WordHelp';
  */
 export function BookReader({ book }: { readonly book: Book }) {
   const modes = useSuspense(getModeSettings);
-  // A book keeps the time of day it opened in, even if Auto turns to Night halfway.
+  // A made story opens in the time of day it was made in. Any other book keeps the
+  // one it opened in, even if Auto turns to Night halfway.
   const { mode } = useTimeOfDay();
-  const [night] = useState(mode === 'night');
+  const [night] = useState((book.time ?? mode) === 'night');
   // The nightly limit goes by the grown-up's choice alone: no tap on the home page lifts it.
   const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
@@ -246,6 +249,7 @@ function BookFlow({
     const timer = setTimeout(() => setInvited(true), inviteAfterMs);
     return () => clearTimeout(timer);
   }, [invite]);
+  const star = useLightStar();
   /** Steps whose page already counted toward the child's word stars this reading. */
   const [metSteps, setMetSteps] = useState<ReadonlySet<number>>(() => new Set());
   /** Night: steps whose page the narrator has finished reading, pause included. */
@@ -325,6 +329,7 @@ function BookFlow({
     setEarned(earnedBy(reading, reads));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
+    void star.light();
     // A companion story lights its star in the story galaxy on the companions page.
     void ctrl.fetch(markStoryRead, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
@@ -607,6 +612,7 @@ function BookFlow({
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <Suspense fallback={null}>{english ? <HowItFelt /> : null}</Suspense>
+            <StarLit stars={star.lit} language={language} />
             {night ? (
               // Bedtime ends calmly: only a prize just won opens now, and stickers wait for the day.
               <Suspense fallback={null}>

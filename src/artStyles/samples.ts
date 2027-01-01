@@ -2,6 +2,7 @@ import type { ImageSourcePropType } from 'react-native';
 
 import { paintedPages } from '@/reader/paintedPages';
 
+import { artStyles } from './catalog';
 import { sampleImages } from './sampleImages';
 
 /**
@@ -30,3 +31,6 @@ export function stylePicture(number: number): ImageSourcePropType | undefined {
   const uri = story && page ? paintedPages.get(story)?.[page - 1] : undefined;
   return uri ? { uri } : undefined;
 }
+
+/** The styles to pick from: a family picks by the picture, so a style without one waits for its own. */
+export const picturedStyles = artStyles.filter((s) => stylePicture(s.number) !== undefined);

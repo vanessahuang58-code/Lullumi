@@ -39,6 +39,7 @@ import sample036 from '@/assets/style-samples/036.webp';
 import sample037 from '@/assets/style-samples/037.webp';
 import sample038 from '@/assets/style-samples/038.webp';
 import sample039 from '@/assets/style-samples/039.webp';
+import sample040 from '@/assets/style-samples/040.webp';
 import sample041 from '@/assets/style-samples/041.webp';
 import sample042 from '@/assets/style-samples/042.webp';
 import sample043 from '@/assets/style-samples/043.webp';
@@ -180,6 +181,7 @@ import sample182 from '@/assets/style-samples/182.webp';
 import sample183 from '@/assets/style-samples/183.webp';
 import sample185 from '@/assets/style-samples/185.webp';
 import sample186 from '@/assets/style-samples/186.webp';
+import sample187 from '@/assets/style-samples/187.webp';
 import sample188 from '@/assets/style-samples/188.webp';
 import sample189 from '@/assets/style-samples/189.webp';
 import sample191 from '@/assets/style-samples/191.webp';
@@ -251,6 +253,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   37: sample037,
   38: sample038,
   39: sample039,
+  40: sample040,
   41: sample041,
   42: sample042,
   43: sample043,
@@ -392,6 +395,7 @@ export const sampleImages: Readonly<Record<number, ImageSourcePropType>> = {
   183: sample183,
   185: sample185,
   186: sample186,
+  187: sample187,
   188: sample188,
   189: sample189,
   191: sample191,

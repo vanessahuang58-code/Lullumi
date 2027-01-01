@@ -18,7 +18,6 @@ import { ChangePassword } from '@/account/ChangePassword';
 import { isTrying } from '@/account/accounts';
 import { PromiseUpdate } from '@/account/PromiseUpdate';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
-import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
@@ -49,8 +48,8 @@ import { stretchAvailable, stretchFor } from '@/stories/starter/reading';
 import { getTopics } from '@/storyMaker/endpoints';
 import { getDailyLimit, madeOn, perDayWithin, setPerDay } from '@/storyMaker/dailyLimit';
 import { planInWords, storyPlan } from '@/storyMaker/plan';
-import { mostExtra, starsToLight, withExtra } from '@/storyMaker/stars';
-import { starsOn } from '@/storyMaker/starsOn';
+import { getStreak, starsInSky } from '@/streak/streak';
+import { streakOn } from '@/streak/streakOn';
 import { Choices } from '@/ui/Choices';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -386,7 +385,7 @@ function DayAndNight() {
   );
 }
 
-const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited.${starsOn ? ` Every ${starsToLight} days you open Lullumi bring 1 extra story that day. Missed days take nothing away.` : ''}`;
+const aboutPerDay = `How many new stories your child can make each day. Reading them again is always unlimited.${streakOn ? ` Finishing a book ${starsInSky} days in a row brings 1 extra story. After a missed day, the count goes on from your child’s last gift.` : ''}`;
 
 function StoriesPerDay() {
   const ctrl = useController();
@@ -394,9 +393,11 @@ function StoriesPerDay() {
   const on = useToday();
   const account = useSuspense(getAccount);
   const plan = storyPlan(account, on);
-  const days = daysVisited(useSuspense(getVisits), on);
-  const mostToday = withExtra(plan.most, days);
-  const highestPick = plan.most + mostExtra;
+  const { extra } = useSuspense(getStreak);
+  const highestPick = plan.most + (streakOn ? 1 : 0);
+  const made = madeOn(limit, on);
+  // Once the extra story is made, today still counts it.
+  const mostToday = Math.max(made, perDayWithin(limit, plan.most + (extra ? 1 : 0)));
   const trying = isTrying(account.signedIn);
   return (
     <Stack gap="3">
@@ -414,17 +415,12 @@ function StoriesPerDay() {
       {trying ? null : (
         <>
           <Text role="body" testID="made-today">
-            Made today: {madeOn(limit, on)} of {perDayWithin(limit, mostToday)}
+            Made today: {made} of {mostToday}
           </Text>
-          {starsOn ? (
-            <Text role="body" testID="days-visited">
-              Days with Lullumi: {days}
-            </Text>
-          ) : null}
           {/* With one a day there is nothing lower to pick. */}
           {highestPick > 1 ? (
             <Choices
-              label={starsOn ? 'At most in one day, with the extra story' : 'At most in one day'}
+              label={streakOn ? 'At most in one day, with the extra story' : 'At most in one day'}
               options={Array.from({ length: highestPick }, (_, i) => ({
                 value: `${i + 1}`,
                 text: `${i + 1}`,

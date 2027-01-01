@@ -207,6 +207,7 @@ const es: ReaderWords = {
   prize: {
     youGotOne: '¡Ganaste un premio sorpresa para tu avatar!',
     goal: '¡Cumpliste una meta!',
+    streak: '¡Encendiste las 5 estrellas!',
     themes: {
       halloween: 'Leíste un cuento de sustos, así que este premio es de Halloween.',
       sea: 'Leíste un cuento del mar, así que este premio es del océano.',
@@ -294,6 +295,7 @@ const zh: ReaderWords = {
   prize: {
     youGotOne: '你的小人得到了一份神秘奖品！',
     goal: '你完成了一个目标！',
+    streak: '你点亮了全部5颗星星！',
     themes: {
       halloween: '你读了一本万圣节风格的书，所以这是一份万圣节奖品。',
       sea: '你读了一个大海的故事，所以这是一份海洋奖品。',

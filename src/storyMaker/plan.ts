@@ -17,11 +17,11 @@ export const welcomeDays = 5;
  * Launch day: accounts made before it start those days then. Opening sooner is
  * fine: they make the welcome number from the first day, through the same last one.
  */
-const welcomeBegins = '2026-12-30';
+const welcomeBegins = '2026-12-31';
 
 /** What a family's plan makes on one day. */
 export interface StoryPlan {
-  /** New stories, before an extra one that visits bring. */
+  /** New stories, before the extra one a full sky of reading stars brings. */
   readonly most: number;
   /** The last day a new account makes more, such as "January 3", while that lasts. */
   readonly welcomeThrough?: string;

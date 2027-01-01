@@ -3,6 +3,7 @@ import { Heading, Inline, Stack } from '@reactive/silk-native';
 import { useRef, useState } from 'react';
 
 import { finishReading } from '@/goals/goals';
+import { useLightStar } from '@/streak/useLightStar';
 import type { Book } from '@/reader/books';
 import { getReaderSettings, nameSoundOf, saveReaderSettings } from '@/reader/settings';
 import { pickedLine, withStoryPicks } from '@/reader/steps';
@@ -46,6 +47,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
   /** Pages the child said out loud since the level opened. */
   const aloudPages = useRef(0);
   const ears = useEars();
+  const star = useLightStar();
   useStoryteller('day', name, nameSoundOf(settings));
 
   // Nobody stops for the story's questions here: it goes on with its own answers.
@@ -86,6 +88,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
     // Reading out loud always earns, as it does with a book read again.
     const counts = isNew || earned === 'aloud';
     if (counts) void ctrl.fetch(finishReading, reading);
+    void star.light();
     setPlace({ at: 'done', level, earned: counts ? earned : undefined });
   }
   /** The page is done, and whether the child said all of it out loud. */
@@ -133,6 +136,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
       return (
         <LearnDone
           earned={place.earned}
+          stars={star.lit}
           name={name}
           next={learnLevels
             .slice(learnLevels.findIndex(({ id }) => id === place.level) + 1)
