@@ -151,6 +151,7 @@
 "The facts come from the American Museum of Natural History, the Natural History Museum and the Smithsonian; the links are in For grown-ups.": ["53cf68a7e1769fc6d88ccaf7bb5dffb2"],
 "The little dinosaur sniffs them and lets out a sad little squeak.": ["7a756bf22464"],
 "The moon can’t sleep because her slippers fell to Earth.": ["f751a2f7deab33e5a3e7c34d0920ae84"],
+"The next Saturday, there’s a string.": ["2b2868f6bc9d196f38f1a511c68f19da"],
 "The next day, Zoomer practices so he won’t forget again.": ["b7140ba109539427e8a529f566b1fc07"],
 "The rocking chair rocks right over backwards.": ["be26b4baeadb5cbeb466d4e11671329c"],
 "The sleepy owl blinked at the stars.": ["1581b53ac9ec"],
@@ -276,6 +277,7 @@
 "“Hmm,” said Tansy, narrowing her eyes.": ["cdac21240ac4f98865960fb1b3fd10dd"],
 "“I can’t hide or swim or hop.": ["8ad42c1492a793e61150e312544f46cb"],
 "“I didn’t know that it liked being flat,” he says.": ["11518527d6306c06f49f9506fcad5bc0"],
+"“I just taste like a party.”": ["096a1e11c741d32b5e5a65d88177a3bd"],
 "“Is it… a SURPRISE?”": ["a7c765db78f03364e4a5e7ea6097db79"],
 "“It swallows sounds!”": ["9e1cc5fd86bcb695e28c278559260630"],
 "“I’ll shoo them away!”": ["388106ab73b7ac570bfc27b31e1d8d08"],
@@ -290,6 +292,7 @@
 "“Why is your garden empty?”": ["3229b884e35392046cdcfb8ccd0227e9"],
 "“You always say that.”": ["64a2418b9e539b940b4618fdcb490934"],
 "“You can do it, Twyla,” whispers {name}.": ["ad2eabe609ea83877efc194366765d79", 0.02, "{name}."],
+"“You do,” says the King.": ["d177d57d1ce30e0590388415da3d8f54"],
 "“You never could.”": ["4fc41f1446375e42dae315305d215dda"],
 "": []
 }

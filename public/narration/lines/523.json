@@ -58,6 +58,7 @@
 "It flies right off the page!": ["725da56f52de827096b5578a4f9777d5"],
 "It has claws and a curly tail.": ["d7b6d8e3c470a4f6b180b5ee36f670d3"],
 "It means the year will be full of good things.": ["ae6f834ce90c7a869ddc0d57822e66d2"],
+"It’s a good idea.": ["9b982d943e3e6970242e05424f200ba0"],
 "It’s hard for bats to jump up into the air like birds do.": ["71321ae5906592a4182925e025de4592"],
 "It’s too steep, then too slow, then too bouncy, until one lucky oops gives them the best idea of all.": ["d922927ed517542b3054bbc78f53d97b"],
 "It’s years since anybody has asked him for anything.": ["68cf149555ce017dcbbd16744cfd65a4"],
@@ -136,6 +137,7 @@
 "Then let’s play shepherds.": ["796547613cb0a73000c71c01c9431d25"],
 "Then {name} notices something up in the dark.": ["b8d45331a5a44deac7d778b3547e2b2a", 0.02, "{name}", 0.02, "24f810103a39420e4ec5c8ff12cbea04"],
 "Then {name} spots Willa up on the hill.": ["3e02a288bab66ada6c9a9677b107be94", 0.02, "{name}", 0.02, "822da29050e4b6dd5df8797f50c6e5ed"],
+"There stands a tall lady in a pink dress.": ["47a7b95c9e0a45cbf097e4a9274dc8c4"],
 "There were mice, and lamps of acorn, in a ring, and in a spin: “Kororin, sutton-ton!": ["9e5e862792da6f935e222ef46a180ca8"],
 "They kneel down, and take a big breath.": ["bbd3131463eeee0f1b021615d4e75936"],
 "They look in her garden.": ["1b9dd25e7f897d3d8696807914059d3d"],
@@ -164,6 +166,7 @@
 "Whenever somebody pushes Lin, she gets a surprise, she jumps, and her flaps pop open.": ["08927c34e00044263c26c8bb7453fc97"],
 "Where should {name} hide for the stake-out: behind the bus stop sign, or inside an empty parcel box?": ["c79ea40be38b43696c86c8f04b2f1aea", 0.02, "{name}", 0.02, "bc3349b85228b3e89ed5ea963538126b"],
 "You draw them pulling the moon up together, {name}.": ["0e6f8a2a591d77e6b85f75f5733fb146", 0.15, "{name}."],
+"You know, don’t you?": ["b7fd6693392b130d1b65f04ea7d5d4f3"],
 "Your legs are long enough to wade right out there.": ["44aa83e463bb2ab4e693aea6134dd5fa"],
 "[a]rabia": ["60b7d5261e6c526cb1723d647d997b3c"],
 "[as]trids": ["87dbc5d41be511f5fe95affbb8875246"],
@@ -264,5 +267,6 @@
 "“Welcome to the Moon Garden Tea Party,” she whispers.": ["cf9d09c9514dfefc48f64f29254558ce"],
 "“Wow!” says {name}, clapping.": ["0b5a923abeffffb74309612920e0103f", 0.02, "{name}", 0.15, "fa83ff54a8ff6eef012bb588ea26108f"],
 "“You were in it.": ["e646c73d7232f367ea37d6775284502b"],
+"“You’ve got two legs!”": ["c628623a1a4243846c3e9c360c09e4ae"],
 "": []
 }

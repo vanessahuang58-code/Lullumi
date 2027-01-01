@@ -1,5 +1,6 @@
 {
 "152 stars to go.": ["c6e9073c03ccb13466fef59a64e6b3b7"],
+"60 stars to go.": ["a1d4a7ff48f905fdc4f6deb8a8438150"],
 "A case!": ["c7dd4f343ff90653a09baae9b79709fa"],
 "A hundred!": ["0139d5137e584649fa1bd63bc51d4e35"],
 "A letter arrives for {name}, who runs the Feather Lost-and-Found from a shoebox by the oak: “I am grey.": ["b23d9e8c9e4c9a007a34a25f96a33d27", 0.02, "{name}", 0.15, "678f632e85d96a549d2ecf071681cdcf"],
@@ -286,6 +287,7 @@
 "“Well,” says the bear.": ["dd3199d69139ed03b02aecaa07d89a9d"],
 "“While it sleeps, it grows.”": ["5f01f78427bfbd4e0b62441e08cd1b8a"],
 "“Why is this night different from all other nights?” she asks, and everyone smiles.": ["d06e2cb86d30ea35e4a50eb667a968a4"],
+"“You may stay,” growls the Beast.": ["e569b28b8b4961e3e790b6a09e11e445"],
 "“Yum,” says {name} kindly.": ["00af190386e08a5f1c7fa05b28278fd1", 0.02, "{name}", 0.02, "1140249b2c30f826f61b76b73b5e3f04"],
 "": []
 }

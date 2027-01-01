@@ -42,6 +42,7 @@
 "Flop, unflop, flop!": ["8621a4cb34791d46ec5b5aebd582d37e"],
 "Four things she misses, five, six…": ["a328a15d717928c3f426e06e8fbf6d22"],
 "From our picnic.”": ["797e437476da1ebdbdf15db1c828030e"],
+"Gary is as light as a feather.": ["5e8c79f44ce8ad1671ecb03dc0a2b712"],
 "Goodnight, Gorsewick.": ["f37633888a6233f2c48b58cb59c80bb1"],
 "Goodnight, drums and balloons, quiet as falling snow.": ["86bf82c0def708fd067b4d524f98d5f6"],
 "Grandpa gives {name} a big hug.": ["df7aa95a1b35711564743fa16464efd8", 0.02, "{name}", 0.05, "205b0fadef58d1edbb7eb1d7bdc91013"],
@@ -253,6 +254,7 @@
 "{name} puts something long and strong over a stone, like a seesaw.": ["{name}", 0.04, "b7ac801e3fb60876484212f1849b24ea"],
 "{name} says, “Roar for Dream!”": ["{name}", 0.02, "fcf5599b1ed39183c720979daef20df9"],
 "{name} spots two useful things.": ["{name}", 0.02, "854348b8d81027adee0a77f7b0e17a39"],
+"{name} throws one small snowball.": ["{name}", 0.05, "f86e61c8fe569b4be29f162b7a521383"],
 "{name} tucks a blanket of seaweed around him.": ["{name}", 0.09, "ca28f794e51d43d9654db9881d4f63d7"],
 "{name} waits patiently, the way you wait for a snail to cross a path.": ["{name}", 0.02, "a5ae2ed672ef1de91832c93f131a9853"],
 "{name}, Lumi and Dream tiptoe downstairs.": ["{name}", 0.15, "d26b836da6bf85112253c1ca7152bb96"],
@@ -277,6 +279,7 @@
 "“It’s a wig!”": ["7762a664502a0d71b83a9230f1ede9c0"],
 "“It’s me,” Quillby mumbles.": ["78513e57f2cadb489c8cda4469b52077"],
 "“I’m not sure—” says Ripple, but Pebble is already piling on sand.": ["a0e21e649456ca1423cb5e6dd3195d42"],
+"“I’ve never had one.”": ["1122b41a608680a086204e7761be061a"],
 "“Just pop your head through this lovely… decoration.”": ["64f64b3cfa85fd7fe1849003e5e60b16"],
 "“Leave this to us!” they say.": ["9f4caa3c51b7d6535f25ea33cb37da40"],
 "“Let’s make a memory box,” Dream suggests.": ["d7d1f20cd6be731e0baf9c3abe0c54dd"],
@@ -288,6 +291,7 @@
 "“The Terrible Prickle Disaster!”": ["fda342160398fa7d28af7f88a62567bc"],
 "“This one does.": ["028682317ae0accb4e4ea05902978db4"],
 "“Well,” Walter whispers, “I certainly didn’t see you coming.”": ["d7b639edbe14c90248c45eb8ee001a14"],
+"“We’re having a USEFUL time,” says Broccoli.": ["0507c55a51196bc9f40282c85b0ad6c9"],
 "“You’re so big.": ["7a401a7276632d3e498e81ffae94c0b5"],
 "": []
 }

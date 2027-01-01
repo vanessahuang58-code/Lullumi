@@ -1,4 +1,5 @@
 {
+"1440s": ["34e72730d6ce949d9222a30e34a51ac5"],
 "A baby penguin is lost!": ["d0b20b75c3f2b59f4b165330214abaaf"],
 "A button pops, a balloon string slips, and SPLASH!": ["374b4032e1456fe4c0bbb1676cbfac61"],
 "A frog in a tiny striped waistcoat sits on the edge, swinging his legs.": ["0942c742c435970ac73de8551dfee153"],
@@ -162,6 +163,7 @@
 "Up the mountain!": ["6458c6e07a75e00e143ecc4d3f8e785d"],
 "Want the story?”": ["91787ebe5024cf263ed20935cc710c96"],
 "Water underground gets so hot it bursts up and out.": ["61cb4d3eb8072245f45eb4de4ddb7450"],
+"We’re late, but we’re back!”": ["a6f0023c044d420620b845c2935b1255"],
 "What should {name} shout with the cart: “HEAVE!” or “You can do it!”?": ["0517ee781cf8a248654554a3622f3ade", 0.02, "{name}", 0.02, "6581403db97a5e4ac74586d24d3de881"],
 "What should {name} whisper up to Hannibal: “Stay put!” or “Look at that sack!”?": ["20ba7d7680e2fe30aa646f165d95a96b", 0.02, "{name}", 0.02, "7599b70b0fc88a74a7010b5ecbf22242"],
 "What’s over THERE?”": ["4f72bc4dc82d493fba08917f558cb9c0"],

@@ -34,6 +34,7 @@
 "Granny Hobnail says it helps her find me in the dark.": ["50594104bee884f78e31bab469982735"],
 "He feels around for another white bird with a long neck.": ["4d85a6f1db1d460ddeaea6d78269af0b"],
 "He is terrified of mice!": ["56e9cb9ad0c3fdb392a19a86b9d17825"],
+"He sits very, very still, just like an egg.": ["5df07b86ca2a59cd112fa3fe72617645"],
 "He wears it all day.": ["da7c556d82d804afc28f088656342f7a"],
 "Here come two big monster trucks!": ["8026cef402d9d177b2199b90a10197f3"],
 "His sunglasses fall in too!": ["aac3f4a5fb2dfc9800f80e90f598075e"],
@@ -47,6 +48,7 @@
 "It gets heavy.": ["728b105f51cf74c76394892c93a293d5"],
 "It gets lighter.": ["1a92bb1b96618a90df8387340f8e3f4a"],
 "It is Agathe Bossington and her marching goat band, and they want Nibbleknoll Hill all for themselves!": ["50bce84db3751c5609dc5c50eb3ba698"],
+"It is wet, too.": ["94e3bbd2d7ef100d478d77bbea80113b"],
 "It’s Beijing.": ["cdcba70e6ebe41e5d52aa8cd5feb4d84"],
 "It’s got PEOPLE in it.”": ["9e0e580889b9c0a3c28d1e0f13f43626"],
 "It’s still yummy.”": ["1b306b0c5b7319c7bace9c12299a1db9"],
@@ -259,6 +261,8 @@
 "“What a calm sea!”": ["cd41f571f9f3acebcba2f984bdb757f3"],
 "“Why only after rain?” asks {name}.": ["cf3dfaccae17f5a5cae5e10f9efcbd0d", 0.02, "{name}."],
 "“You make things black.": ["b67c27e02f711bbe5f2b27484b368685"],
+"“You’re not the witch!” says the girl at the window.": ["2a0400383ee6390e351c919e096dceb6"],
+"“You’ve got a lot of space on there,” says {name}.": ["6a6bcafeaf9da2c04e9f7e6ba8e8d8a4", 0.02, "{name}."],
 "“…hic.”": ["4941717d0ca882b8fb549c2a29cedab7"],
 "": []
 }

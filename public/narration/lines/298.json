@@ -31,6 +31,7 @@
 "Ethiopia has its very own calendar, with twelve months of thirty days and one tiny thirteenth month of just five or six days, so even the year number is different from other places!": ["234a08d5aabedfff423c7f2b229319e9"],
 "Even a lion can learn to ask first and roar later, or not at all!": ["b89e8baa92ef33cbae69c20b461a4f8a"],
 "Every song begins soft as a whisper… and ends in an enormous HOOOWL!": ["1c33eb6e26de1e192281a71f6285818f"],
+"Everybody clapped for a long time.": ["8d10e62e03c39e76aa7f95690189e1b1"],
 "Everybody join in!": ["62d1da45ef9f5983136f3c1ce88f671a"],
 "Everyone asks for seconds.": ["7959f92eeff8e197e0f792e930463175"],
 "Everyone freezes.": ["9271bc89c32764c9a03d7c71993e9ed0"],
@@ -139,6 +140,7 @@
 "The dancer steps back in the box.": ["27bb3e53b24535373ec4779c68ca8234"],
 "The drainpipe has a king.": ["0e6f5a8f45d168ce33df34e77a50734a"],
 "The front door creaks open, and in walks {name}, trick-or-treating with a bulging candy bag and dripping rain boots, looking for somewhere dry.": ["eacfa111b576", 0.02, "{name}", 0.3, "07eb693cd6da"],
+"The girl laughs.": ["b4cbaacb2b27747e648aa053931a8bd2"],
 "The gong is so loud that the teacups shake.": ["14bdd22d1691cd0d507eb3b4c539b703"],
 "The milk goes all over the ground.": ["1397553410480a0616274cd7d8febd9a"],
 "The moon can’t go down, so it’s bright all night.": ["14969e4b43e1eb484f907e71bb70be8d"],
@@ -209,6 +211,7 @@
 "funci": ["dc99e17fcfa7d2be81ce81a11378d0b3"],
 "glow[moss]": ["89061abff8f800acd9895ab22534a002"],
 "ha[li]but": ["adb18ec0787682ddfffff036e9f10e2c"],
+"hadrosaurus": ["3caf6fc35aeb02ad6e021efdc3e06c7b"],
 "hap[pier]": ["d121d72679bd0f2536253eaae6ec7c48"],
 "help[ful]ly": ["de283ecae1a627589a6095edd1b0ea80"],
 "hush[moor]": ["b2f1ff641aff0d5974013efaa06b6a4a"],
@@ -293,6 +296,7 @@
 "“We want to touch it!”": ["032b7185d9a453cf3b8a6bac5b3152e1"],
 "“Why did they pick ME?” sniffs Dingleby.": ["c874a3342b05514e445037cc1a47299d"],
 "“You just need a bit longer,” says Grandpa Lou, and he tips the three of us back into the pan.": ["d22c16198fd42c197c214e74da3d58ac"],
+"“You’re a very good hat,” he said.": ["c6217a071a4456f629b5c9d8a4ae3210"],
 "“…Yes,” says Rasmus.": ["2cf92e4aa8eb05ac851b9d8ef30df7c5"],
 "": []
 }

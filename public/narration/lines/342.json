@@ -1,4 +1,5 @@
 {
+"180 stars to go.": ["21607d34f4566a58d4dbbdd30b9d2c7d"],
 "A bat yawns, “Should have tested the mud!”": ["7b46a90d109712255c49269193e862d0"],
 "A bendy straw hangs round his neck, for listening to tummies.": ["720027c3040a5868d95f5bea1ed575a8"],
 "A big brown middle!": ["6bd5c29878b86947483559e9c5e2693c"],
@@ -40,6 +41,7 @@
 "Dear Yutu, I miss you.": ["57efce02806b7b6b242aa48b355f6c82"],
 "Dear {name}: PARP!!!": ["b414e620de359cc9e0fce46c6e2f7eaa", 0.02, "{name}", 0.02, "6cb5f632a35e62a650653fbdae87c146"],
 "Dot, dot!": ["fefe8d087371589f0d31e7ae633838c3"],
+"Down fall the lemons!": ["e961ea4276e0d86d3b782b87a430937a"],
 "Down on the sandy beach, {name} and the bots wait for evening.": ["8f8414c65a98bd704a0458711f24fe05", 0.15, "{name}", 0.02, "0619d43f0bb7c2a24a37c781c8666acf"],
 "Dream pats Rumble’s back, the way you would for a baby.": ["688810fc7aa6df24b60254c2c05143f5"],
 "Ducks waddle.": ["f4e9393fd9eae4082b3dc5cba1d774f2"],
@@ -96,11 +98,13 @@
 "Now Gannet Rock has one big team, and Pipistrella has one badge, shaped exactly like a bat, which is exactly what she is.": ["04b1cb1a2bdff548acb0ff2d7a6d73ca"],
 "Now Twinkle does one kind thing every single morning, first thing, before breakfast, and she sparkles all day long.": ["fede56d333c54ab69826befb68ecb1ff"],
 "Oasis stops!": ["5ecafaab9c84f3f6533d93e1219ff588"],
+"Olga keeps her coat shut until you say you’re ready.": ["1b3c2b23bf5ad3fcda144fbf02f887d6"],
 "On Saturday, they help her bake.": ["465ddcb704cf7a3c8192abc94582de15"],
 "On Tuesday, there’s more dust.": ["a4e698112ec8e3170a7006f9a86dae4f"],
 "On Wednesday evening, Bosco sits and waits.": ["9be7e8c5d8ced05418cd99edb2d467f3"],
 "On a breezy morning, {name}, Lumi and Dream fly a kite on top of the hill.": ["5a2d941990b020768b9c3393e0d3caa4", 0.15, "{name}", 0.24, "2c35079c54f89e8722b970aea9d54303"],
 "On the roof of the ice cream van is a giant plastic cone, the shop’s sign.": ["b544c6c1625638aa1d90fd6a8f8c7731"],
+"One evening, {name} comes to visit, and they all set out to pick moonberries, which only shine after dark.": ["64d15642c52b3085b7a36bae337bdd36", 0.15, "{name}", 0.02, "cf423d5696b2754e4f6d65c727d74ead"],
 "One thousand!": ["62f5ff33420e517f5032f87b40754f23"],
 "Or a tiny whistle?": ["1f59f34e62d114d0f4802f88ed1bcde6"],
 "Or who are you?": ["9982047309d231a80c8d71a3e51ee065"],
@@ -255,6 +259,7 @@
 "“I looked twice!” says Noor.": ["30b8d1f55da5958ba8c171b0656bbdf3"],
 "“If you ASK,” he says.": ["f99a24186a7bd9dc0d80970ea87674d1"],
 "“Is that a cracker?”": ["ddab4569bbdc5b59b5905ea4a7d16c46"],
+"“It isn’t slow,” says {name}.": ["8f9938c88a371fdd74243c1a43edf349", 0.02, "{name}."],
 "“It’s just like you!”": ["00715e4908c208a9c9cefe97d5bb52d3"],
 "“I’m a tiny beetle,” says Vashti.": ["e53b125101e679ef1beeb7d63ecd17e8"],
 "“Join the Pillow Patrol!” says Bunsby.": ["491331847fa23fc33519acb2f983f39f"],
@@ -272,6 +277,7 @@
 "“Too small,” they say.": ["40c35af551ca8a899a7733bade1a7338"],
 "“We did three houses.”": ["a743fc81794179168c5f91c5d2452bbf"],
 "“What helps you fall asleep?” asks {name}.": ["106ad1df4f41744be1d54d88d1114b7f", 0.02, "{name}."],
+"“Yes,” say the Peppers, who are standing in the bank.": ["676c75d75123b4b65473cfd511097c99"],
 "“Yes,” say the trees.": ["c791e869b345519a2b3b487ffbe46cf6"],
 "": []
 }

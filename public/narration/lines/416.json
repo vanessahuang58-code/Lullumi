@@ -82,6 +82,7 @@
 "Mimi is old.": ["e25600072fdef7ba8c7f3ed9c29d8248"],
 "Mirabel Shellsby is a small, patient tortoise who untangles everybody’s knots at Pebblepond.": ["18e5b0e578195fcb6ef7039ef046e11c"],
 "Moon silver bow and arrows is in your closet now, where you make your character.": ["7c551405bb2a092c3e085cfa18414a98"],
+"Mr. Tomato comes every Thursday.": ["3544ec0f35708fe1d9aa2715faac0ab9"],
 "Mungo always sneezes when he’s nervous, and he is VERY nervous.": ["5a68dc788a99531664f73dc1cdff9d5d"],
 "Nana brings out hot cocoa for all, with marshmallows.": ["809dc61c9a13f6baac41eb4b0de3aef4"],
 "No flea.": ["a68667ef231d1d662ea6dc4c874cc461"],
@@ -122,6 +123,7 @@
 "Sitting in the chilly brook, {name} solves the last clue.": ["c69e09e2ed43091512c3226e1703a33e", 0.15, "{name}", 0.02, "afc6e1845b2ded408ecdb1be9930fb27"],
 "Small and pointy can be brave, {name}.": ["2e9508ebbb040bf4e8f2bc46732cacfc", 0.15, "{name}."],
 "So Ravelston and {name} tap their toes and say it together.": ["95a7849bea4f69c303ee17989e716aab", 0.02, "{name}", 0.23, "058bb56e97f5727a46d78d498f69efd0"],
+"So there’s one night left for the swans.": ["950af87576c12e176e0662042145e702"],
 "So we made a new plan.": ["0582ddba20a07d0dc256e0998424a6cb"],
 "So {name} puts a leaf over the sparkly comb and hums the softest, slowest song.": ["9d6c5850905c890a5413a24ff4b4ddb7", 0.02, "{name}", 0.03, "a1d9bb1a0198517732ccaa366a002baa"],
 "Stool, flask, calendar!": ["fb7249aee617ca2aa2c81cb0c550174c"],
@@ -180,6 +182,7 @@
 "[slip]py": ["5af3b62b73ba86e0f280209c4298f72c"],
 "[three]moon": ["f748c7191a4e7711d76a670820d58ec3"],
 "abuelita": ["af6eb3cb2118b5527af7f529c87dcdf5"],
+"airlock": ["2a01ca49ce23ce39f6bb359ee609a930"],
 "aurelia": ["8caee6767699636129a4a4f398572c93"],
 "beeswax": ["ab2cf9e5bc2f21b71590eb30ca79ce93"],
 "bon[gle]": ["b5767acb9ee8663cad430c7c9b5de919"],
@@ -289,5 +292,6 @@
 "“When somebody wants the honest one out of the way, look at what they’re up to.”": ["3630eec412352002a2b63e9ea261518f"],
 "“Whenever you big ones stampede past, we little ones get squashed flat as pancakes.": ["152ce1201b5386379ad859744792eceb"],
 "“Who’s hungry?” says Hedda, loud as she likes.": ["345e3896cb85fa383d7db155de614206"],
+"“You were not happy to see me?”": ["226f6d8b714f26ea9518d1dc03a40ad8"],
 "": []
 }

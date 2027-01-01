@@ -1,5 +1,6 @@
 {
 "A fox strolls up.": ["217c27130859140288e12e081a8301fd"],
+"A hedgehog named Biscuit has to push the lantern up a very tall hill by tonight.": ["d34d95ddb9caef8d24352f17f544d2de"],
 "A ladder?": ["1a3ef0873a09293ef20b8eff7c9c16c6"],
 "A little trail of them, starting at the lunchbox shelf, hopping along the windowsill and stopping right at the open window, as if the crumbs jumped out.": ["e19d93523648d71d9427dcab5bcbcaa6"],
 "A mustache!": ["0051503e91a508163ea4f65a26ca1e33"],
@@ -7,6 +8,7 @@
 "Actually, let me just tell you myself.": ["2631843f0be4934a844ead0fc172730a"],
 "All around the edge, there are big silver buttons.": ["0e517e37668e4269c806b987ceaf0e7e"],
 "And every morning, Dream’s ears still float up, just a little.": ["6ce8c5922bfc8037fac584206117c34d"],
+"And if WE’RE Mars…”": ["36c379589fcbbf8c37e43f7a6faa8937"],
 "And the very last road, the best road, leads to a window with the light on, and a door that opens before you even knock, and someone saying, “There you are.”": ["c75abe914401c53136b971165316ecb1"],
 "Apricotta Dabbleford the duck waddles over fast.": ["bd9b32686c244073a8ef1f44ed9a8677"],
 "At the end, BONK!": ["2b13b629b871c722ae1783b9e6113e4a"],
@@ -128,6 +130,7 @@
 "So everyone floats on their backs in the warm, rainy sea.": ["929b342a460ea6e19e11ff3a189ffcd2"],
 "So off they go along the winding path into the Starwood, where the trees glow soft and blue even in the daytime.": ["4c77c58bd3263e982eaf6be3ec4fc8e2"],
 "So they all tiptoe to Turnip Hill to peek over the garden wall.": ["4d7ddef34db7b59844416df52ad197d3"],
+"So {name} folds one out of newspaper, sharp at both ends, and sets it down in the stream.": ["98e3d7d2184bd13dcb5d6aeb847147fe", 0.02, "{name}", 0.02, "82070fa196633b171c9b63689db88496"],
 "Some sheep live here, and they are made of cloud!": ["456c653c44f0a1a1c1b6879d29217653"],
 "Soon there is no clover left at all.": ["a637e5f62ee313364da5859773064a7c"],
 "Stomp for Bonnie!": ["787f403571995e4f2e0fa2bbce59ab1c"],
@@ -152,6 +155,7 @@
 "The world turns upside down!": ["4cbaabf0fb0b37cb53580b0934a03af4"],
 "Then Goat says one word.": ["765c5cbcc07d1a79d7d7fbfc937dc71c"],
 "Then the uncle across the street gives Lumi another necklace and a bowl of yummy food.": ["7cbf406c956df5c6ba50ff6d07731bdd"],
+"Then they find him an eggcup and put it right next to Gary.": ["7d9374df47ab59c483e2a3a6b351674d"],
 "Then they won their freedom, and everyone ate it together.": ["753335c08110e07d0ac0ceb0d7ac230d"],
 "Then {name} sees it!": ["596c43ae03eee273ead56d137ffa570f", 0.02, "{name}", 0.02, "2755405d052a5d3e97ce32be1b4aa719"],
 "They all sit down close together in the Star Meadow and look up at the sky.": ["e24b527213a421fd6b761bd7f8e567cf"],
@@ -284,6 +288,7 @@
 "“Twenty-three!”": ["939af6821fac755d43af3ae577ee32dd"],
 "“Untie the knot,” whispers Pobble.": ["f26d98915a66524e92416b8a932e707b"],
 "“What’s wrong, little leaf?” asks {name}, looking up.": ["4a11a01b1ca2306867d1f4da763014e9", 0.02, "{name}", 0.15, "2c76e3d99f5039f7361427ccafb68f3c"],
+"“Yes, please,” said Gordon, because it would be rude to say no.": ["e3e4eda4bd431978e9a231a234ba4f38"],
 "“Yes,” they all say.": ["059019b1d7152a4b72c1d38c402240c6"],
 "“…Still pressing.”": ["695b7e61beef73df7be1438c2ffdcaae"],
 "": []

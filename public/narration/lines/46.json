@@ -121,6 +121,7 @@
 "Pondly thinks for a long, long time, and then smiles the widest frog smile there ever was.": ["95c1800387c0ff5faba6543d9bc32c7e"],
 "Pretty sky.": ["b07237a29c2d37cf5d4071d45ec94974"],
 "Prickly briars grow all around the castle for a hundred years.": ["5e630bab23cbae638106b2a43097754d"],
+"Private Spoon’s tin heart goes tink, tink, tink.": ["f49190dfef632b3b08b8dccad6221c88"],
 "Quick!”": ["b885b2d778458fb95e8075948f1ff0e2"],
 "Round and round goes Grandma.": ["ed3372dae8773afd992102f495953406"],
 "Saffi’s huge ears swivel.": ["1c4afe6b9ca746f61b6f4b0a5d6ee86a"],
@@ -165,6 +166,7 @@
 "Then two grey possums creep out of the hedge, noses twitching.": ["4cdc4ab78f05e1da560a66a02186f18d"],
 "Then {name} sees Rumble’s red cheeks.": ["694cc09de5e4d57520c476f019f47667", 0.02, "{name}", 0.02, "7ecc2ec035cf6ffa4c623a9e72f88da2"],
 "There is a long, slow, tortoise-y pause.": ["7c7511f8bc12e8052bc84e8f5dcf32a1"],
+"There’s nobody here at all.": ["0eb6b5a3546f18575d739282011e69a9"],
 "There’s some water, but the goat can’t reach it.": ["786a7f18b19316b0589ef44deb16ef01"],
 "They fly all the way to the peak of the tallest, snowiest mountain.": ["98b1b7d86497"],
 "They help each other, like good neighbors!”": ["1d1b03c90504759037e7b75198d0daee"],
@@ -291,6 +293,7 @@
 "“We.”": ["ce9b420f0a9a015856b92b0876c7682d"],
 "“We’re staying up until midnight,” says {name}, “to see the New Year arrive!”": ["6b07f7287459bb64048919503d121a8e", 0.02, "{name}", 0.33, "267fd46b1de4c1df83c7a995a52d0d6d"],
 "“What’s wrong?” she asks.": ["ab1255cdbb1156fea813fd0982c81e13"],
+"“Why?” whispers the King.": ["fbd7822c15d3829582245f24a0ac6524"],
 "“Yes, PLEASE.": ["260808efd49611562d3a0b9e39b2137d"],
 "": []
 }

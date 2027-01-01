@@ -83,6 +83,7 @@
 "I think I might be a little bit stuck.”": ["9d4d58f31fa1bbaea333a621ddf325f2"],
 "In her whole life, nobody has ever asked her to sing.": ["4989fb07859e0829940912c6c6dad9ee"],
 "In summer, she can lay about two thousand eggs a day!": ["a4c3ce11a92b1a93e28d088481d4f6b3"],
+"In the next one, there is a tiny papa, singing.": ["c915a70cec7951d35fede2edc43220a0"],
 "It bounces down the street like a huge balloon, waving its tiny arms.": ["66279ebdc9a2cc2de238a83a343b9e51"],
 "It bounces straight into the bakery.": ["f503992ea5e7b4bc49d2c6d3edd2a46b"],
 "It grew all week, and now it’s as big as a cart!": ["fc17acb7dc9907facda705ff0796da41"],
@@ -119,6 +120,7 @@
 "One man just stands in his doorway, halfway, so as to be ready for anything.": ["868154ba457586d3dc781cdf80eac2ed"],
 "Or a jelly doughnut?": ["43918b321a18e00b11eba9269d165d6b"],
 "Out climbs Grandma Carrot, long and knobbly, with a big bun of green hair.": ["b98409e06d59469b5250d0ed36c6c4c2"],
+"Out of Linnea’s left shoe slides a long white feather.": ["7f859a581aab1bc82aac5779c118d4a0"],
 "Pell didn’t hurry them.": ["d436d191fefb41e25a899f9041293e08"],
 "Pour, swirl, flip!": ["a9b3758cbe13aa30bf77d5012577bb49"],
 "Quick as a wink, she hid her little pages.": ["436f9fc86e016472c6ed0d42aff1d0ac"],
@@ -258,6 +260,7 @@
 "{name} looks at the presents.": ["{name}", 0.02, "42b1258369a5e47c3f0a4ae4583cae26"],
 "{name} makes a fort with sheets and pillows.": ["{name}", 0.02, "ae396364d6fcb0a9b0bfcab5570bb261"],
 "{name} sits on a hill by two trees.": ["{name}", 0.02, "b1aa690601a04b62d778cd7b319ec314"],
+"{name} tries it with one toe.": ["{name}", 0.02, "8857160f1fcb1edbbe2e890ea72587b8"],
 "{name}, Lumi and Dream sit with her.": ["{name}", 0.15, "c1b7ddc96c54afb6bf1b6c5dd84f43ae"],
 "{name}, Lumi the fox and Dream the bunny hang up paper lanterns, the band tunes up its trumpets and the cake has eighty candles on it, which is an awful lot of candles to blow out.": ["{name}", 0.2, "3fe6f44e63b97faef12390f8268d2c1a"],
 "“A goat did it!” the Inspector hoots.": ["ba719dbd1965ea7b439d5d483c09f408"],
@@ -289,5 +292,6 @@
 "“The gold must be hidden inside her nest, like a little gold mine!”": ["40be9e3121298227bf0ab8b8e2208cac"],
 "“What did you make?” asks Doreen.": ["39c1e0be72195333dc425bd299469aa4"],
 "“What was the sink humming?” asks {name}.": ["e242559ba152bdbfe3885131d1e2d767", 0.02, "{name}."],
+"“You are not an egg.”": ["a8d4c4a324823cdab10bef48ace44740"],
 "": []
 }

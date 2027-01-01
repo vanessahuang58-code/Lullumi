@@ -19,6 +19,7 @@
 "And this warm, flat rock is MINE.": ["d66bda2c3a25b2258597170b8827d835"],
 "And tiny Trix sneezes too.": ["14fdbe444c4b62818ab0a8f213e607fa"],
 "And up go the naps, huge, and soft, and glowing.": ["85b4183997ead4658859220bcdf92df0"],
+"And {name} remembers what the old woman said, about how dark it is when nobody’s glad to see you.": ["e6fb8ea76b02b2551498694999196ecd", 0.02, "{name}", 0.02, "ace5ffd7ac7033dc5b53d509a2841dc7"],
 "And, plop!": ["d7d08670797b318d60f5b73c75a4083b"],
 "Bang, bang!": ["cc71cf0286cbfe910e8c5f180e2b6128"],
 "Behind Tito come {name}, Lumi and Doña Chela.": ["827b23623f521e5dccbb067aa38cc83f", 0.02, "{name}", 0.26, "c42569703a394d93a19a99c9c1957566"],

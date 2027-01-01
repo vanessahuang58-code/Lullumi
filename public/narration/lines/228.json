@@ -6,6 +6,7 @@
 "A princess at the very top.": ["002f8fdd80f350a97e5056584cfd122e"],
 "A real emergency!": ["446362c44022224b94ae8fe5dfc25688"],
 "A tiny pancake climbs up.": ["2fed97960ae33a6ad71a61f0ae3e1479"],
+"And Beauty throws her arms around him.": ["4a9ee1ed4d8c85914f89e3a3ce968516"],
 "And I am NOT sleepy.": ["3758e29b7151ba17b72c954d5930d6d1"],
 "And I am the first one asleep.": ["f717a2ed16dac1d40a47864afcfbcb9b"],
 "And gulp.": ["e9f79c5b3e977bc506d1b74ca17798a1"],
@@ -18,6 +19,7 @@
 "At my bumpy, lumpy chin.": ["084336435febccb7954836c09a97c044"],
 "Aurelio thinks very, very hard.": ["83f6cf4b98374e318c3c1884fb7643c2"],
 "Bellows the North Wind keeps score of everything, so he bets the sleepy Sun he can blow the cloak off a little mole.": ["bef9f9d0468ac70640fc66029ecee0d0"],
+"Benny has a good, strong push.": ["27f7569ce09d6489186b583b004c6bd8"],
 "Bounder: twelve bounces.": ["4fafd8094bf4da9d3cdf89277420733d"],
 "But I have fluffed my top so tall that it’s very heavy.": ["1b1313efaecafe7776629347a5c7726a"],
 "But Sir Algernon can’t remember how.": ["1798baa5ea7143692888d6319686781a"],
@@ -61,6 +63,7 @@
 "Inside is a puppy, Ruffles, hugging the purr.": ["ed8aa4264a8b64dd49a90c754cb9c58d"],
 "It fits perfectly.": ["18e72852d93c4eed24859eb04432ca77"],
 "It is covered in round holes.": ["9e81cda620107b562c47fb4803178a0e"],
+"It is so sticky!": ["b5976e7f95c487c5aa89a398be4620f8"],
 "It makes the sky small and round, and a bit easier to search.": ["25d97c8eb8642cf7dcf80c1e27d584ee"],
 "It took three days.": ["8a53fd2f89854557785218eb7d13d904"],
 "It was the moon, come to say goodnight.": ["6531ae821008d6bba44e3784ff4ae0fc"],
@@ -257,7 +260,9 @@
 "“What rosy cheeks you have!”": ["c44b2db319177659fa6d3707909a2424"],
 "“What’s it for?” asks {name}.": ["00ee4ed60d93f9f4ff10b4e16220374c", 0.02, "{name}."],
 "“When a chick’s ready, the egg gets thin and it cracks.": ["c527093fc0af91aabe7ab4c6e48bf3f7"],
+"“You were glad to see me even like that.”": ["b3f99fabab74b8f39f33026967cd049c"],
 "“You win,” whispers Mum, and smiles, and gently strokes {name}’s hair off that warm forehead.": ["97906b9a1b4200daf114b540f831bca7", 0.02, "{name}’s", 0.02, "6d4fb0cd66de4bca87cf47d1a10290bd"],
 "“Your feet are just cold, and no socks in the whole world are big enough for you!”": ["93dc37774594daf40ce4ea8f92a45c35"],
+"“Your turn next,” says the candy lady, and she holds out two more cloths.": ["076d188d7f87b8180ae3c2f6bc3b9509"],
 "": []
 }

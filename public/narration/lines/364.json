@@ -17,6 +17,7 @@
 "At the Hum-Along Hall, everyone sings: “Pick a berry, pop a berry, one, two, THREE!": ["cb1842af1967dcf9aa94e06f8e80ef96"],
 "Aurelia and Nettie are a team now.": ["60d5287426b1b442c8166aa6018759c5"],
 "BZZZZZZZZ!": ["5512a0a2f0ac9d3bf634805939cc06c0"],
+"Beauty’s father is right at the edge of the cliff.": ["a51296899ba840c1c8aa2c22f365c6fd"],
 "Best sledding hill in the world!”": ["53bfde30d567b48b69248fac23097bbf"],
 "Bristle is very, very excited about balloons, so her quills keep puffing, and the balloons keep popping.": ["95e5f1e01171fbb3515d8761cd543973"],
 "But Ploy’s little boat keeps turning around and floating back to shore.": ["21af215ddce177e61d2a8e7b588cd881"],
@@ -179,6 +180,7 @@
 "They go clunk.": ["0e91ed3f6885374e8e7cc1d487c35887"],
 "They swim outside.": ["22fd2092a79369065db4206c99d6432d"],
 "They’re scared!": ["57351e93ce6c5c64167aa4920f5bbfba"],
+"Tok, tok, TOK!": ["e0d3357cf9679c7e772bec1a70b338d6"],
 "Tomo is still a little bit shy, and that’s perfectly okay.": ["0d01bc99fa24dddc6fddc3365b50bc9c"],
 "Tuft looks very pleased.": ["69db8e7921d324f7b39f9b4709443d08"],
 "Two dogs keep them safe, and they bark at it all.": ["0d9f8f999fc610643df2f622098b42d0"],
@@ -277,6 +279,7 @@
 "“Mortlock, that means you!”": ["576dc43713560f73275b8718d67cafd8"],
 "“Nelly!” says Grisby, flinging out his paws.": ["05b345e28f62707519a0c6f88f34461a"],
 "“Not always,” says Oxbert.": ["a4a924ac5afd36a9efdfb36ab10092b5"],
+"“Now then,” says Egg One briskly.": ["4fccf0d727faf76a4558b8153b018e7e"],
 "“Number 9, to Shellbury.": ["197ed4dbc890f4d45a43288b8ec1ca07"],
 "“Oh, Kitto.”": ["ee5d94736fec7931bd636a6c7ba94483"],
 "“Rarr!”": ["fce344d0c6252fcf1daf9826491af339"],
@@ -292,6 +295,7 @@
 "“What could happen?”": ["41cd22d3153c21f376bdbbaf3969de83"],
 "“What’s wrong, Prickles?” asks {name}.": ["97fda25006b28855156d2f662b60b950", 0.02, "{name}."],
 "“Where is your luggage?” asked {name}.": ["c996fcf1a5ca197fdaf4ab6e169bcfec", 0.02, "{name}."],
+"“You can’t do much with one.”": ["99ce702022f839c74a77bf4405d1e41e"],
 "“You do it,” says {name}.": ["a0bedc62281afb36568fbad25f5e3106", 0.02, "{name}."],
 "": []
 }

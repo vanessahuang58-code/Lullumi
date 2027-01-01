@@ -11,6 +11,7 @@
 "And then neither of them can say anything.": ["0d26e514e5a7a7905441bb35bac8ffc4"],
 "And there was a spoon.”": ["8bbf562e627245a5f0e2cd121179c396"],
 "And there, on top of the strawberry cake, between two candles, sits Pomelo the chameleon, as pink as the frosting and twice as happy, with one eye on everybody.": ["085c43a9c4ec9f9f47caba3fa05d35fb"],
+"And up on the shelves, the jars begin to rattle.": ["999a33cc468003b057dbc5f089b36f54"],
 "And you also promised a whole cart of turnips.”": ["c5eb7cd01658d1029135ec742f79b111"],
 "Aristotle sorted hundreds of animals.": ["6c8f70e2d0b6ebe55427f41c1e025eed"],
 "At a table made from a wide toadstool sits Mrs. Prickles the hedgehog, wearing a lacy shawl over her spines.": ["51419da430d1ef91a484c8752ac99e2b"],
@@ -63,6 +64,7 @@
 "It is a very, very long way for a frog.": ["3eb90abeec9b6d2d2dc669c9446ee6b6"],
 "It lands in a field at the farm with a big, squishy THWUMP.": ["182686a046a175a449c0b7869ecf77f4"],
 "It looks very lonely back there.": ["ecc019ddc72cb3f63b3040bc823df53f"],
+"It shows them the way.": ["9d1d0a207f649669508a0296bbc8573b"],
 "It wiggles gently on its plate, shiny and perfect, and all the guests say, “Ooooh!”": ["166bac56d3636c8a9cb94b97edbfa8c6"],
 "It’s a big, lumpy Mess Monster made of toys and socks, with two odd buttons for eyes.": ["3508427c0128013f47db203f2ffe4390"],
 "It’s a long story, and there’s a dog in it.": ["948869beeccf2014cc45e1aab0cbee36"],
@@ -209,6 +211,7 @@
 "{name} makes her a cup of hot tea with honey.": ["{name}", 0.02, "e7bfe3e63e40d67b13caa949263c8988"],
 "{name} peeks behind the Bopple’s box.": ["{name}", 0.05, "d4dddd2d068e2708e4ab991c87af2df4"],
 "{name} plants it in a blue pot.": ["{name}", 0.04, "72edc802daf56f2735b3af2c01ac193d"],
+"{name} rubs her icy hands.": ["{name}", 0.02, "72b89bc0cdd0a64e6d0b23e50c72a0d7"],
 "{name} says it along with them, and so does the hen in the ribbon: “Easy, breezy, no big deal!”": ["{name}", 0.02, "374559960202d82b2f4b4723a997eafd"],
 "{name} says, “If you two keep fighting about who goes first, they will drink it all.": ["{name}", 0.02, "8ff8e7af887badc4b5d46fdbd635a80f"],
 "{name} says, “Stack!”": ["{name}", 0.02, "86712229631190ffb990d0c69698847a"],
@@ -252,5 +255,6 @@
 "“You helped me, {name}, so I helped you.”": ["f4784d3cf35d16831769fb6f22953c33", 0.15, "{name}", 0.15, "1ea547af48258b06551629c709be701f"],
 "“You helped them fall asleep!” says {name}.": ["cc03a79bdf37042fd3e71733dee1f862", 0.02, "{name}."],
 "“You just said nice things to trick me!": ["e10a711e876a3a557e142d9d354f18de"],
+"“You’re not the witch!” says Rapunzel.": ["688807f0943854a10c20029f64276048"],
 "": []
 }

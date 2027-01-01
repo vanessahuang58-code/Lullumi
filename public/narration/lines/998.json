@@ -54,6 +54,7 @@
 "Flit opens one eye and mumbles, “Five more minutes.": ["ca5dda47989afe4b41a2eb3fbd37f713"],
 "Folk tuck their socks deep into their boots.": ["2579d89e7171f593aa2bdc876fd94d65"],
 "For the first time all day, nobody gives any advice.": ["335873c13f1ff3c37e2ce2a0c468e53d"],
+"Gary has words on him.": ["23b313fe75d5e08995b3e9a6be3389f7"],
 "Gawkley shouts down at Ponsonby, the biggest dog in Crumbleton.": ["d9cea778a672b73aa55bd2696912076c"],
 "Grandma Rose gets her glasses, which she’d been looking for all over the house for days.": ["2dedee796cf064045df80b1a8429eb03"],
 "Grandma has sent {name} a present.": ["d3c83b3e2c90d2ac40d12efb8a6440d3", 0.02, "{name}", 0.05, "71fb7b72e73a93210edec4b926d3c35e"],
@@ -311,6 +312,7 @@
 "“Well, MY dancing is the best,” says Auntie Efua.": ["610a2f2e0d1547d7e77078fcc01f7c6b"],
 "“Wobbly layer!": ["50ba38ba8ab66df8138ae55a5e6640f4"],
 "“You keep us all safe.”": ["d2189ce0665aeb6f255e41741ba2f631"],
+"“You never hurt your foot.": ["4e25f5717e16b5abea3448d20904843a"],
 "“…a team!” says Dusk.": ["8204ffe388a3c13a5b0d5cd9345dc9ad"],
 "“…we stop, we think, and we ask a friend who is good at diving.”": ["6a3c6018479252b6713d3a64edc0b7ca"],
 "": []

@@ -67,6 +67,7 @@
 "He tips right over into a snowbank, with his little feet sticking up in the air.": ["0faa0570853b"],
 "Hennabel sings by herself: “I count my stripes, one, two, three…”": ["ad44f5b5716dfac7bb2a4fb35504aa42"],
 "Here come the sheep.": ["032e8c46af8627b9f7bcd95c5baedc59"],
+"Here is a box of twelve eggs.": ["f172d93ad4fefb83abbf060efe349661"],
 "He’s facing the wrong way.": ["de1256e5abd49398b1e0cfda68d8d843"],
 "He’s so happy that he turns pink under his fur.": ["c1aff7e987ba8826226834e7b06eff61"],
 "High on Frostpeak, under three tiny moons, lives Winslow Wintergreen, the calmest mouse around.": ["41081e84558b5515eb3ee32df9504f2c"],
@@ -187,6 +188,7 @@
 "When they turn to look, she squeaks and hides.": ["5e6bc3b635e220d6284e3d1ef50d6a09"],
 "Why is that crab waving his claws?": ["71922fc22c44e9ba8d324466c0920164"],
 "You can sail the sky.": ["9e8616ea85c04c6c08b1ae8e7fbfdf41"],
+"You will have 12 stars left.": ["fe9dc1b3dfdc3a264acb0d1bd71603bd"],
 "Yours grumpily, Digbert Mudgely, Mole, Puddlecombe Lane.": ["ccc7d0fdf7c27af2a112a2fc9caefba8"],
 "[ball]room": ["f081acd2209404fd4e82009b8cee5226"],
 "[bo]werbird": ["ec503e7f6f837585d827665ce709cb0c"],
@@ -247,6 +249,7 @@
 "slows": ["56fc949127fa53fa6c3235ad4094f2fa"],
 "sodas": ["84a3fd2b97526ddefe1a900ef331b114"],
 "starber[ry]": ["c85b60b21518f11e898e4352e8da56dd"],
+"starling": ["2c35478a9699f072c9908c84f6512bac"],
 "tana[ger]": ["e9907d0d1ad3aa01b852eb4ff50e4f6e"],
 "tumb[ling]": ["71be626fc6d726e0536197588e974837"],
 "u[su]al": ["f81b300ffca6ed8e53fc02c51afc961a"],
@@ -301,5 +304,6 @@
 "“The wheels just need something to grip!”": ["1ea1564bfacb2c89e2579cc6fae8b863"],
 "“We can share our picnic!” says {name}.": ["8a23643023e6ee9045cfdb264c157783", 0.02, "{name}."],
 "“Who wants silly old grapes?": ["082930d97c3e69f470ba446ef81684ae"],
+"“You are our Gary!”": ["2ad2ac2d866021580b4d94362379515f"],
 "": []
 }

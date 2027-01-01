@@ -69,7 +69,9 @@
 "It is a very good joke.": ["b77ef36682ea8a8a3e5fc51ac2e99319"],
 "Its light makes the whole forest glow.”": ["281586bc9d0ef0d41b273fe5871b1ce2"],
 "It’s not Mabbott!": ["23ce102b4fd8a6e8fd009a7bae275710"],
+"It’s thunder!": ["7747d6fd25dbd58f2701bc0e9046c137"],
 "I’m sure you did.": ["1cc0c31b115d4fb4cc5d86437e25a476"],
+"Just not yet.”": ["d9f20c72bb75532f20dfb6cd6e0db497"],
 "Kiko slides all the way down the hall!": ["1836ec884f1c2a930d7bb5028e5428e7"],
 "Look, I’m a rug now!": ["7e8eb74338811c8524b3bf2ca5f95192"],
 "Lumi wraps a warm, glowing tail around his shoulders like a scarf.": ["d729b9f3e976fbe9cec7ad633b3427b3"],
@@ -153,6 +155,7 @@
 "Ting, ting, ting, goes the tune, small and clear.": ["6051afb7e7dcc87094ec51620b510cdf"],
 "Today there’s a big picnic.": ["3ea034cc4b5bfc3ce8eb5eaed75c02d6"],
 "Two cold neighbours sit on two sides of a fence, and shiver.": ["25f42bad27e1404785a7a6baee78e485"],
+"Two pink flowers open.": ["5878ac2b2391eb4ba7ecb876ab18aeda"],
 "Under.": ["0fc2920e6b10"],
 "Up curls the question mark.": ["ab2917b0e7b5729378c8d5608465bb8b"],
 "Up in a bubble!": ["4de6940c2c0d9ff1fc02ef382cb62061"],
@@ -268,7 +271,9 @@
 "“That’s that, then.”": ["b4ed1a7303a8330b6e7ca614aacb3533"],
 "“The star didn't want them to have a dark Christmas,” whispers Jingle.": ["71837efb4a5d4470aeaf3709228bec59"],
 "“Those aren’t ours.”": ["7996baef4912542399b3ece97ac49a6a"],
+"“What if we planted them?” asks {name}.": ["e2e36e3316ef6ae2e6da5808103b604a", 0.02, "{name}."],
 "“Why does it feel so nice here?” asks {name}.": ["ede653c2e885174cfb94b6b768936ff6", 0.02, "{name}."],
 "“With cake and games and party hats and singing.”": ["e5a5843c08e6673538184f085a962ffd"],
+"“You promised me a wish.": ["7da722e248fd66d8a36bb5ca6ebf22b7"],
 "": []
 }

@@ -2,6 +2,7 @@
 "(Jingle-jingle!": ["27fea8adcaeabf36f1e7b9d152e59091"],
 "A big, sad, floppy flop, with one leg in the air.": ["92627533b419ce737ff9e4bd551d63e1"],
 "A daisy?": ["cb9e42c3024314bab688968b2d1076dc"],
+"A hedgehog named Biscuit has to push the umbrella up a very tall hill by tonight.": ["0120a159bfecf31f4c8cee50f169c938"],
 "A perfect bunny!” says Pippin.": ["59aa10051cbce2b8997c0252f5e43a8f"],
 "A ribbon for the goat.": ["4b52fb5522d42b88dd3f8bcc6fa1b2a0"],
 "All five cars cross the finish line together.": ["b072baca64af7634e2072ed5acdf6165"],
@@ -10,6 +11,7 @@
 "And from the little nest on top, a baby bird hatches, looks around and peeps, “Good morning!”": ["65e349c2c616126f8cc46bef3c01b4af"],
 "And if something ever tickles you, don’t shriek or roll about or call a yak.": ["0e95b48909b990c1bf49fc8ed6d69927"],
 "And then there’s me.": ["c1d2bd72d6497fd77c9fafb55cc9acdb"],
+"And there is the Beast!": ["08bcf8f081989b1e4280ccdb7bde8f54"],
 "At the festival, everyone says thank you for all the food that grew this year.": ["d4b8479435305e4d2ff10f44b707bafc"],
 "Augie says hello in his great big voice, and the windows rattle.": ["8bf19bc9eb7e6444a373b0510cc3f220"],
 "Bao looks at them and goes back in.": ["08b19d8a92ccaabd1f31d04fe8a2b6eb"],
@@ -124,6 +126,7 @@
 "Super Nova the cat has a super brain full of clever ideas and clicky gadgets.": ["61a65ed1747210683bcc3b7409b045fe"],
 "Sweet sap drips from the maple trees into buckets.": ["dc3ed84759aff08c6682b2e47880df70"],
 "That can stop hiccups.": ["d54e21b757121403baf20ff3f9e1bdcf"],
+"That’s why we cry.”": ["ee921326f87d92345c62b3885957edac"],
 "The carrots are white, which upsets Dream.": ["7d8c3d3d2c5e5ce32f81c1b7c27b16b0"],
 "The fish turns around to Marta.": ["bdf55bd4333fe860461eeb4cf1df47ba"],
 "The ground shakes a little.": ["2a5286210946f3111bf2e6b3c2e92fbc"],
@@ -256,5 +259,6 @@
 "“The suns are in my eyes.”": ["6b35a889ed9ed22d68361c51a061b653"],
 "“Then let’s play a quiet game,” whispers {name}.": ["d9e314172fd1844b7e3dd758b14d9b42", 0.02, "{name}."],
 "“What do we do now?”": ["23389a70e278b092d8cb815b755bcaa1"],
+"“You took the stars!” shouts Beauty.": ["ea9da4c7a97e7a0de847bd004a2f02f1"],
 "": []
 }

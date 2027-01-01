@@ -278,6 +278,7 @@
 "“Take this magic mirror, so you can look at the castle.": ["c9030e01bd3f9d3e231edcdc90a8028b"],
 "“Take this magic mirror.": ["4e15b14013d12caf53b653ce33561ce6"],
 "“The Moon changes every single night,” you say.": ["110747dbb77becb2e7b5b529ab96ed02"],
+"“There’s soup!”": ["e84ccada0d71f030253bd481d5fcb2a0"],
 "“Tie it up!” says {name}.": ["539eab00578a2c84d77d63e020692a27", 0.02, "{name}."],
 "“We know!” says Scrounge.": ["4c3377d6d99f61171ab2a2a863213eb6"],
 "“What if I get stuck halfway?": ["9bc2d2c92c6ba1df470ae0c082804042"],

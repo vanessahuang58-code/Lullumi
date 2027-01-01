@@ -133,6 +133,7 @@
 "Sit!": ["04f09e7778a7f0c224706a907e5ff517"],
 "Sniff!": ["5b4318f4270413c9fbe7e946aacb2f0b"],
 "So {name} hums some more and makes a funny face.": ["35ee6db283764f17c399daa67ef5b0b5", 0.02, "{name}", 0.02, "1672957759e34f3cf2e77d7272ef18dc"],
+"So {name} lies back and counts the stars, and they’re all there, every one.": ["d9ecc21aafb8fb69295130b0dc746d98", 0.02, "{name}", 0.02, "ec19214bdaf0b5d266efef37ae9c71f3"],
 "Some big waterfalls are famous for them.": ["326c06b031922fafee0598a33f6d2b7a"],
 "Squishy!": ["2a5b51212ef1fc0c54d41845a130c787"],
 "Teapot now.": ["290829f4527e10943f273c7ebb172b26"],

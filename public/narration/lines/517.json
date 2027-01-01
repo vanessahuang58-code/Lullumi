@@ -279,6 +279,7 @@
 "“Yesterday I was grumpy, and I didn’t share.”": ["8755b4582b94dcd2fc279a7ed5358d38"],
 "“You are small, but so strong!”": ["660d4ad079816b805bb4000f9a55b99d"],
 "“You could have ASKED!”": ["17844b44d3483195a3a6239c9d5f0b71"],
+"“You’ll take turns in it,” says {name}, “and the rest can cheer.": ["9596e29b14f5358f84ce27d206ab005b", 0.02, "{name}", 0.15, "982906afdf722e68a3da8848701a11af"],
 "“…Sorry.”": ["7b0f60e11d76d8e89b13b36425a670e8"],
 "“…twenty-one, twenty-two, twenty-three?”": ["5d95d0d3f4c25668862bd66b9c1ead06"],
 "…You’re following me.": ["d2d68f7b5ab0b7f463f5fe5f2558a31b"],

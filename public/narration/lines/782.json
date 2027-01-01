@@ -85,6 +85,7 @@
 "Mama landed, a moonbeam glowing in a jar.": ["f91594e1b06683000c1686561c818d70"],
 "Merlin opens the Big Book of Plans.": ["a4f221ddcab101c88701c089c251c27f"],
 "Mr. Snap is lying on his tummy, kicking his feet.": ["59296e3ad756b85979c376f55a9edaad"],
+"Mr. Tomato starts to cry.": ["d3c5f29a3b8f2235239340426ace262b"],
 "My best step!": ["02c8b2ea37aa31d76b0d993fb4b76597"],
 "Next morning, there’s a brand-new song.": ["6c7f33f5b9aa0fc93d8c4c0d76342bee"],
 "Nova’s tail must have bumped it.": ["46024cc19e0f96ac762f9370e45ee5d2"],
@@ -234,6 +235,7 @@
 "{name} hugs Sprocket.": ["{name}", 0.02, "87f2c66d72716273c1fbe5a684a4f653"],
 "{name} looks under the couch with a flashlight.": ["{name}", 0.02, "ce6dda15933bc17d8db55929661637a0"],
 "{name} picks up a fluffy seagull feather.": ["{name}", 0.03, "685c404299eaf8e5fc286e9339b6c6b7"],
+"{name} puts on the brakes.": ["{name}", 0.02, "6b3fbce6e11edc715be55768fe21d17b"],
 "{name} reaches for the wobbly cake.": ["{name}", 0.02, "f258689edce626a56e283a889404b795"],
 "{name} spreads the pennies flat.": ["{name}", 0.02, "71e19a2a0fc7198ffb45d61d652a240d"],
 "{name} writes a tag that says “Hello, Fudgekin.”": ["{name}", 0.02, "1517ffc7fd9bc9889697678ca4f3ebbd"],
@@ -268,6 +270,7 @@
 "“Now we’re even!” calls Pimbly, waving her soggy cornflake like a victory flag.": ["194a3ad908385c8a4e582403f1c3c159"],
 "“Oh, the agony!": ["c2d3c8699bafda98cbc62abbf297dd4b"],
 "“Ooh!” says Homer.": ["b9296348faf7059e06b671121387bda9"],
+"“Perfect,” says Egg One.": ["2f9c4b04c08e4f69cc6caeb65dbaf7f8"],
 "“Pink!": ["6011d58a94e71a3ada086bd8b4c53f4b"],
 "“That’s nice.”": ["19841c795b29e1a21fe51a40b1fe0397"],
 "“Then I get to find out!” says {name}.": ["c1fd3c60e797d4be91c94d471e3d434d", 0.02, "{name}."],
@@ -285,5 +288,6 @@
 "“What if everyone laughs?": ["dd26c6c3c3c45378f4d6ac3e731e153d"],
 "“You did,” says Queenie.": ["9e9e3b06fbad4206b41ecf7e6c26bb92"],
 "“You do have legs.": ["6186067133f77f3c3fe3332f64175fa8"],
+"“‘Mars is so far away that a radio call can’t get to Earth right away.": ["debfa7405c2a8aaae93885e024349d2b"],
 "": []
 }

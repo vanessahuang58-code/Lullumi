@@ -148,6 +148,7 @@
 "So they chase after the wind, holding on to the kite string, down the hill, over the stream, along the lane and right through the middle of the busy village.": ["ca247280d80f957a0ac09390d5fb69d5"],
 "So they choose three: calm Winslow, twitchy Major Jitterella with her nine maps, and Brigadier Pomeroy, who hums his own trumpet tune.": ["2957b2ba207754cc0a6d4550c8b44eee"],
 "So up they fly together, holding hands, into the big, dark sky.": ["7628f6828a868431255ebb046a562778"],
+"So {name} counts the stars, and they’re all there.": ["b12a82d03ab67ae4371da5edaf1dfbd1", 0.02, "{name}", 0.02, "24c1a7bbed88c1062c2f99fef3e09e4c"],
 "Some things are stuck to it.": ["2e0e13686209d4b112cd03bb309e9ea6"],
 "Something down there must be hot.": ["c67b37f690f430cb39a38f4c2365e840"],
 "Step 4 involves a squeaky trolley, Step 7 ends in a puddle, and only {name} notices the clock, the lumpy parcel and what Whizzleby is really running for.": ["0807e79a7dd5f3db497a43eb02bfe6f5", 0.02, "{name}", 0.02, "0c4bb02c76474e0e377d4fd12f29b6dd"],
@@ -180,6 +181,7 @@
 "Then a garden gnome, and the mayor’s hat!": ["cdcb5b0e3a8179fe20db7aaf0aac13d8"],
 "Then everyone bumps noses.": ["b00ad83fdbdec17366c2ba597195d330"],
 "Then he follows Pokeley, flower to flower, hour by hour.": ["1955f7b799f6496931d748df46dbc786"],
+"Then the two lines start yelling at each other.": ["f372dd5830e68044ef597734db6f71bd"],
 "They all sing the song together, and Bellamy’s nose slowly fades back to plain lion colour.": ["7923e83529efb0ace3698ca94278e50f"],
 "They lie down in the hay with {name}.": ["75deb3cd370a5cb8c3e3597fc63b854f", 0.02, "{name}."],
 "They open the door.": ["09bd8b4655d37cd5d0cd4cf77792e675"],
@@ -300,8 +302,9 @@
 "“Six whole days.”": ["ad46c38a4f994c1ff823b0c980fbc4fb"],
 "“Swappity-swoo!” cries Doodle.": ["4b9f9173b4240ca4c70be3b4b521f0c6"],
 "“That’s your own sound,” says Ondine.": ["8b3f39e4dc7b17b9745463379e08e4c7"],
-"“The biggest, sharpest sting in the whole meadow, so anyone who touches my honey goes OW!”": ["d9cab375de1e1ec8e94e33b1aca21633"],
+"“The biggest, sharpest sting in the whole meadow, so anyone who touches my honey goes OW!”": ["2c30d8bfbc341b03bc8c967b9044ed07"],
 "“Was I scary?” asks Hortensio.": ["660df64681a017fd1c60f099080f85ef"],
+"“What’s my name?”": ["a68c7c5187542f59dc3d9bcaa61fbb3f"],
 "“You’re my best friend, Teo,” says {name}.": ["780971e0c1ab18ce16c8d65a900dd393", 0.02, "{name}."],
 "": []
 }

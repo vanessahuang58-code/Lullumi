@@ -245,6 +245,7 @@
 "“Hold on to my feet,” says {name}.": ["9169ff68ae9231aa08646fecef1757d5", 0.02, "{name}."],
 "“If the wind won’t come to the carp,” says {name}, “we can take the carp to the wind!”": ["c0bbf64b66bffad6c13d305791127452", 0.02, "{name}", 0.39, "031e0896a3e02b2c2b1a120ea5bfae79"],
 "“If we keep squabbling, the gulls get our bed, and we both get nothing.”": ["bdc8e3c38dbf17ade0c7c82564d528c4"],
+"“It’s just one of those days.”": ["8eb81270fe933c2ee6dd94cdddeebc34"],
 "“It’s okay to burp,” says {name}, and does a tiny burp.": ["103c460009c550c516fc35070f8a2ec2", 0.02, "{name}", 0.15, "cba017b33f810ee221ceacb4b32b170b"],
 "“I’m Wobble,” the dinosaur explains.": ["9039529f371b0548d2f308aa4deda9bc"],
 "“I’m being a bird.”": ["d24de08d29a96cff2f26b0248a70c372"],
