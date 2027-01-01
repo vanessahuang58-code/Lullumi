@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} has a little night-light. It looks like a lighthouse. Tonight it writes a letter to the Moon. Luna the star pup takes it up to the sky.',
+  '{name} has a little night-light. It looks like a lighthouse. Tonight it writes a letter to the Moon. Luna the star pup will take it up to the sky.',
   'The letter says, “Dear Moon, I’m a very small light. Am I doing a good job? Love, Night-Light.”',
   'The Moon writes a letter back. “Dear Night-Light, I can help you. First, be soft. Don’t be too bright.”',
   'So the night-light makes its light soft and warm. {name} starts to feel sleepy. Yawn!',

@@ -28,7 +28,7 @@ const step2: PageTexts = [
   '“We are Dot…” “…and Dash…” “…and Dusk!” “We are three moths. People say we are all the same. But we’re not!”',
   'The three moths look just like each other. So nobody knows who is who. “Hello, Dash!” says Lumi the fox. “I’m Dot,” says Dot.',
   'When one moth starts to say something, another moth ends it. “We love…” “…the moon!” “…and pancakes!”',
-  'Luna the wolf pup asks them to tell Barnaby the bear something. “The moonflowers will open at midnight. Bring honey for the party!”',
+  'Luna the wolf pup asks them to tell Barnaby the bear something. “The white moonflowers will open at midnight, at twelve o’clock. Bring honey for the party!”',
   'Off they fly to find Barnaby. But it’s a lot to remember! Each moth only remembers a little bit, and they get it all mixed up.',
   '“The moon will fall down!” they tell Barnaby. “At midnight! Bring a bunny in a pot!” That’s not what Luna said!',
   'But Barnaby doesn’t know that. So he puts Dream the bunny in his honey pot and takes her with him. “Um, why am I in here?” asks Dream.',

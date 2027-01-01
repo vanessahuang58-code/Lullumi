@@ -26,7 +26,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'My name is Luna. I’m a wolf pup. I’m small, but I’m very brave. And I am NOT scared of thunder!',
+  'My name is Luna. I’m a wolf pup. I’m very brave. And I am NOT scared of thunder!',
   'My friends are sleeping over at my den tonight. I count them. Lumi is one. Bramble is two. {name} is three. And I’m four!',
   'Rumble, rumble! That’s thunder. I’m not scared. I put my tail between my legs because it’s cold. That’s all!',
   'Flash! That’s lightning. I go behind the curtain. I’m not hiding! I just want to look at the curtain.',
@@ -34,7 +34,7 @@ const step2: PageTexts = [
   'Bramble the hedgehog is scared, so she rolls up in a ball. “Don’t be scared,” I say from under the bed. “I’m very brave!”',
   'BOOM! That was so loud! I jump up as high as I can, and I land on top of Lumi. “Oof!” says Lumi.',
   'Everyone looks at me. I take a big breath. “Okay,” I say. “Maybe I am a little bit scared of thunder.”',
-  '{name} holds my paw. “That’s okay,” says {name}. “You can be scared and brave at the same time. We’ll be brave together.”',
+  '{name} holds my paw. “That’s okay,” says {name}. “You can be scared and brave at the same time. We’ll be brave together. Counting helps!”',
   '“When you see the flash, start to count,” says {name}. “Stop when you hear the boom.” I can do that! I’m great at counting!',
   'Flash! One, two, three… BOOM! Then it comes again. Flash! One, two, three, four, five, six… boom.',
   '“I counted more this time!” I say. “That means the storm is going away,” says {name}. “The more you count, the farther away it is!”',

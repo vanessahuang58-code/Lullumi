@@ -178,17 +178,17 @@ export default {
     },
     {
       afterPage: 12,
-      ask: 'Grandpa is free! What should {name} give him: a warm hug, or a scarf for his frosty ears?',
+      ask: 'Grandpa is cold and tired! What should {name} get ready for him: a warm hug, or a scarf for his frosty ears?',
       options: [
         {
           icon: '🤗',
           label: 'A warm hug',
-          line: '{name} gives Grandpa a big warm hug.',
+          line: '{name} gets a big warm hug ready for Grandpa.',
         },
         {
           icon: '🧣',
           label: 'A scarf',
-          line: '{name} wraps a scarf around Grandpa’s frosty ears.',
+          line: '{name} gets a soft scarf ready for Grandpa’s frosty ears.',
         },
       ],
     },
