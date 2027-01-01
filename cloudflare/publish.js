@@ -86,6 +86,7 @@ const types = {
   json: 'application/json',
   m4a: 'audio/mp4',
   mp3: 'audio/mpeg',
+  mp4: 'video/mp4',
   ogg: 'audio/ogg',
   png: 'image/png',
   svg: 'image/svg+xml',

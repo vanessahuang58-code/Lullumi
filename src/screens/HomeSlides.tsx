@@ -1,14 +1,19 @@
-import { Button, Pager, useReducedMotion, useTheme } from '@reactive/silk-native';
+import type { Theme } from '@reactive/silk-core';
+import { Button, Pager, SilkProvider, useReducedMotion, useTheme } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import balloonCandy from '@/assets/brand/home/slides/balloon-candy.webp';
 import bigFeelings from '@/assets/brand/home/slides/big-feelings.webp';
+import builderFilm from '@/assets/brand/home/slides/build-your-hero.mp4';
+import builderOpening from '@/assets/brand/home/slides/build-your-hero.webp';
 import flyingBook from '@/assets/brand/home/slides/flying-book.webp';
 import foodWorld from '@/assets/brand/home/slides/food-world.webp';
 import foxAndGlowingBook from '@/assets/brand/home/slides/fox-and-glowing-book.webp';
 import glassWhale from '@/assets/brand/home/slides/glass-whale.webp';
+import wandFilm from '@/assets/brand/home/slides/magic-wand.mp4';
+import wandOpening from '@/assets/brand/home/slides/magic-wand.webp';
 import popUpAdventure from '@/assets/brand/home/slides/pop-up-adventure.webp';
 import stardustSlide from '@/assets/brand/home/slides/stardust-slide.webp';
 import superheroFriends from '@/assets/brand/home/slides/superhero-friends.webp';
@@ -19,118 +24,170 @@ import { ArrowButton } from '@/ui/ArrowButton';
 import { useHydrated } from '@/ui/useHydrated';
 import { fluid } from '@/ui/wide';
 
+import { SlideFilm } from './SlideFilm';
+
 /** How long each picture stays before the next slides in. */
-const slideMs = 5000;
+const slideMs = 8000;
+
+/** How long a film may take to start or stall before the next slide comes anyway. */
+const stallMs = 5000;
+
+/** How slowly the next slide glides in by itself: the slowest a theme's spring may be. */
+const glideMs = 2000;
 
 /** The height of the dots and arrows under the picture, with the space above them. */
 export const underPicture = 56;
 
+interface Slide {
+  readonly source: number;
+  readonly label: string;
+  /** Plays in place of the picture, from the same frame as `opening`, for `ms`. */
+  readonly film?: { readonly source: number; readonly opening: number; readonly ms: number };
+}
+
 /**
- * Each picture shows the friends in a different art style, and similar scenes
- * are kept apart. To swap one, put the new picture in assets/brand/home/slides/
- * and change its label here.
+ * The show tells one story: a child's hero is made in the character builder, a
+ * wand tries looks on him until one stays, and then he leads the friends through
+ * books in different art styles. To swap a picture, put the new one in
+ * assets/brand/home/slides/ and change its label here.
  */
-export const slides = [
+export const slides: readonly Slide[] = [
   {
-    source: childIsTheHero,
+    source: builderOpening,
+    film: { source: builderFilm, opening: builderOpening, ms: 4800 },
     label:
-      'Luna reaches for a glowing storybook in the night sky: personalized, read-along stories with choices that build reading skills.',
+      'Making your own hero in the character builder: a boy gets spiky hair, then a jacket and a star sweatshirt.',
+  },
+  {
+    source: superheroFriends,
+    film: { source: wandFilm, opening: wandOpening, ms: 18400 },
+    label:
+      'A magic wand changes the hero until he is just right: a boy in a red cape who flies over a city with his friends. Explore, imagine, read and grow.',
   },
   {
     source: flyingBook,
     label:
-      'The friends, made of felt, fly over a village on a giant book: fun challenges, creative play and memories where your child is the hero.',
-  },
-  {
-    source: stardustSlide,
-    label:
-      'The friends, made of glowing glass, ride a slide of starlight out of a giant storybook: make your own story, choose what happens, hear it read aloud, print it as a book.',
+      'The boy, made of felt, leads the friends over a village on a giant book: fun challenges, creative play and memories where your child is the hero.',
   },
   {
     source: popUpAdventure,
     label:
-      'The friends, made of paper, hike out of a pop-up book past a castle and a dragon: explore, imagine, read and grow.',
+      'The boy, made of paper, leads the friends out of a pop-up book past a castle and a dragon: explore, imagine, read and grow.',
   },
   {
     source: glassWhale,
     label:
-      'The friends ride a stained-glass whale through the clouds: magical stories, brave choices, read-along and sweet dreams.',
-  },
-  {
-    source: bigFeelings,
-    label: 'The bunny and the fox watch glowing lanterns: a safe space for every big feeling.',
+      'The boy rides a stained-glass whale through the clouds with the friends: magical stories, brave choices, read-along and sweet dreams.',
   },
   {
     source: underseaBook,
     label:
-      'The friends, drawn in crayon, explore the sea in a submarine made from a book: explore, imagine, read and grow.',
-  },
-  {
-    source: foodWorld,
-    label:
-      'The friends, as frosted cookies, sail a taco boat through a land of giant food: explore, imagine, read and grow.',
-  },
-  {
-    source: foxAndGlowingBook,
-    label:
-      'Lumi the fox reads a glowing storybook on the clouds under the moon: personalized, read-along stories that build reading skills.',
-  },
-  {
-    source: superheroFriends,
-    label: 'The friends fly over a city in superhero capes: explore, imagine, read and grow.',
+      'The boy, drawn in crayon, steers a submarine made from a book through the sea: explore, imagine, read and grow.',
   },
   {
     source: balloonCandy,
     label:
-      'The friends, as shiny balloons, play in a land of candy: explore, imagine, read and grow.',
+      'The boy and the friends, as shiny balloons, play in a land of candy: explore, imagine, read and grow.',
   },
-] as const;
+  {
+    source: foodWorld,
+    label:
+      'The boy and the friends, as frosted cookies, sail a taco boat through a land of giant food: explore, imagine, read and grow.',
+  },
+  {
+    source: stardustSlide,
+    label:
+      'The boy, made of glowing glass, rides a slide of starlight out of a giant storybook: make your own story, choose what happens, hear it read aloud, print it as a book.',
+  },
+  {
+    source: childIsTheHero,
+    label:
+      'The boy reaches for a glowing storybook in the night sky: personalized, read-along stories with choices that build reading skills.',
+  },
+  {
+    source: foxAndGlowingBook,
+    label:
+      'The boy reads a glowing storybook on the clouds under the moon: personalized, read-along stories that build reading skills.',
+  },
+  {
+    source: bigFeelings,
+    label: 'The boy and the fox watch glowing lanterns: a safe space for every big feeling.',
+  },
+];
 
 /**
- * The home page's picture show: one picture at a time, the next one every few
- * seconds or by an arrow or a swipe. It holds still when motion is reduced or the
- * pause button is pressed.
+ * The home page's picture show: one slide at a time, the next one by itself, by
+ * an arrow or by a swipe. It holds still when motion is reduced or the pause
+ * button is pressed.
  */
 export function HomeSlides() {
-  const [shown, setShown] = useState(0);
-  // Each picture loads one turn early, so the page doesn't start by loading all of them.
+  // `gliding` slides come by themselves, slowly; an arrow or a swipe brings one at once.
+  const [{ shown, gliding }, setTurn] = useState({ shown: 0, gliding: true });
+  // Each slide loads one turn early, so the page doesn't start by loading all of them.
   const [reached, setReached] = useState(0);
   if (shown > reached) setReached(shown);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
-  // The pre-rendered page can't know the motion setting, so the pause button waits.
+  // The pre-rendered page can't know the motion setting, so the films and the pause button wait.
   const hydrated = useHydrated();
   const { theme } = useTheme();
   const playing = !paused && !reduced;
 
-  const turn = (by: 1 | -1) => setShown((at) => (at + by + slides.length) % slides.length);
+  const turn = (by: 1 | -1) =>
+    setTurn(({ shown: at }) => ({
+      shown: (at + by + slides.length) % slides.length,
+      gliding: false,
+    }));
+  const glideFrom = (from: number) =>
+    setTurn((now) =>
+      now.shown === from ? { shown: (from + 1) % slides.length, gliding: true } : now,
+    );
 
-  // Keyed on `shown`, so an arrow or a swipe restarts the count for the new picture.
+  // Keyed on `shown`, so an arrow or a swipe restarts the count for the new slide.
+  // A film moves on at its own end, so its count only matters if it can't play.
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => setShown((at) => (at + 1) % slides.length), slideMs);
+    const { film } = slides[shown];
+    const timer = setTimeout(() => glideFrom(shown), film ? film.ms + stallMs : slideMs);
     return () => clearTimeout(timer);
   }, [playing, shown]);
 
   return (
     <View style={styles.frame}>
-      <Pager.Root value={String(shown)} onValueChange={(value) => setShown(Number(value))}>
-        {slides.map((slide, at) => (
-          <Pager.Page key={at} value={String(at)}>
-            {at <= reached + 1 ? (
-              <Image
-                source={slide.source}
-                style={styles.art}
-                contentFit="cover"
-                accessibilityLabel={slide.label}
-              />
-            ) : (
-              <View style={styles.art} />
-            )}
-          </Pager.Page>
-        ))}
-        <Pager.Indicator style={[styles.dots, { backgroundColor: theme.semantic.color.surface }]} />
-      </Pager.Root>
+      <SilkProvider theme={gliding ? slowed(theme) : theme}>
+        <Pager.Root
+          value={String(shown)}
+          onValueChange={(value) => setTurn({ shown: Number(value), gliding: false })}
+        >
+          {slides.map(({ source, label, film }, at) => (
+            <Pager.Page key={at} value={String(at)}>
+              {at > reached + 1 ? (
+                <View style={styles.art} />
+              ) : film && hydrated && !reduced ? (
+                <SlideFilm
+                  source={film.source}
+                  opening={film.opening}
+                  label={label}
+                  shown={at === shown}
+                  playing={playing}
+                  onEnd={() => glideFrom(at)}
+                  style={styles.art}
+                />
+              ) : (
+                <Image
+                  source={film && !reduced ? film.opening : source}
+                  style={styles.art}
+                  contentFit="cover"
+                  accessibilityLabel={label}
+                />
+              )}
+            </Pager.Page>
+          ))}
+          <Pager.Indicator
+            style={[styles.dots, { backgroundColor: theme.semantic.color.surface }]}
+          />
+        </Pager.Root>
+      </SilkProvider>
       <View style={styles.border} pointerEvents="none">
         <StarFrame still={reduced || paused} />
       </View>
@@ -152,6 +209,13 @@ export function HomeSlides() {
       )}
     </View>
   );
+}
+
+/** `theme` with the pager's spring slowed to a glide. */
+function slowed(theme: Theme): Theme {
+  const { semantic } = theme;
+  const brisk = { durationMs: glideMs, bounce: 0 };
+  return { ...theme, semantic: { ...semantic, motion: { ...semantic.motion, brisk } } };
 }
 
 const styles = StyleSheet.create({

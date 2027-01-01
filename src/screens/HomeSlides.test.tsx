@@ -26,13 +26,23 @@ describe('HomeSlides', () => {
     jest.useFakeTimers();
     renderSlides();
     expect(loaded()).toBe(2);
-    wait(6000);
+    // The opening film can't play here, so the next slide comes once it has had its time.
+    wait(12_000);
     expect(loaded()).toBe(3);
     fireEvent.click(screen.getByRole('button', { name: 'Pause the pictures' }));
     wait(30_000);
     expect(loaded()).toBe(3);
     fireEvent.click(screen.getByRole('button', { name: 'Next picture' }));
     expect(loaded()).toBe(4);
+  });
+
+  it('moves on when its film ends, and only for the film that shows', () => {
+    renderSlides();
+    const [builder, wand] = document.querySelectorAll('video');
+    fireEvent.ended(wand);
+    expect(loaded()).toBe(2);
+    fireEvent.ended(builder);
+    expect(loaded()).toBe(3);
   });
 
   it('describes every picture differently and opens on the first', () => {
