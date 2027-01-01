@@ -13,7 +13,8 @@ import { Astronaut, astronautHand } from '@/avatar/Astronaut';
 import { getAvatarLook } from '@/avatar/look';
 import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
-import { getReaderSettings } from '@/reader/settings';
+import { getReaderSettings, nameSoundOf } from '@/reader/settings';
+import { useStoryteller } from '@/reading/useStoryteller';
 import { library } from '@/stories/library';
 import { blurbFor } from '@/stories/starter/reading';
 import { brand, playful, reward } from '@/theme/palette';
@@ -168,9 +169,13 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
   const still = useReducedMotion();
   const router = useRouter();
   const { width, height } = useWindowDimensions();
-  const { name } = useSuspense(getReaderSettings);
+  const settings = useSuspense(getReaderSettings);
+  const first = settings.name.trim().split(/\s/)[0]!;
+  // How a grown-up picked the whole name to sound says nothing of its first part.
+  const nameSound = first === settings.name.trim() ? nameSoundOf(settings) : undefined;
+  useStoryteller('day', first, nameSound);
   const about = library.find((entry) => entry.id === star.story)?.blurb ?? '';
-  const intro = blurbFor(about, name.split(/\s/)[0]!, 'your child');
+  const intro = blurbFor(about, first, 'your child');
   const tall = height > width;
   const page = tall
     ? { width: Math.min(width - 48, 420), height: Math.min(height * 0.66, 560) }
