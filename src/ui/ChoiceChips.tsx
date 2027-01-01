@@ -20,7 +20,8 @@ export function ChoiceChips<V extends string | number>({
     readonly text: string;
     readonly disabled?: boolean;
   }[];
-  readonly value: V;
+  /** The one picked; undefined when none of them fits. */
+  readonly value: V | undefined;
   readonly size?: 'sm' | 'lg';
   readonly onChange: (value: V) => void;
 }) {

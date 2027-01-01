@@ -1,5 +1,4 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import lumi from '@/assets/games/hosts/lumi.webp';
@@ -11,6 +10,7 @@ import { pickLight } from '@/theme/palette';
 import { PickButton } from '@/ui/PickButton';
 import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
+import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { StarLit } from '@/streak/StarLit';
 import { SparkLink } from '@/ui/SparkLink';
@@ -39,7 +39,7 @@ export function LearnDone({
   const words = stickerWords.en;
   return (
     <Stack gap="4">
-      <PageTitle back="/learn">You did it!</PageTitle>
+      <PageTitle onBack={onLevels}>You did it!</PageTitle>
       <Host
         host={{ name: 'Lumi', picture: lumi, ask: '' }}
         says={`Hooray, ${name}! You finished the whole book!`}
@@ -70,13 +70,12 @@ export function LearnDone({
             <PickButton variant="soft" onPress={onLevels}>
               All levels
             </PickButton>
-            {/* Pushed, so back leads here even though the books are at the same path. */}
             <Livens light={pickLight} round={999}>
-              <Link href="/learn" push asChild>
+              <PushLink href="/learn">
                 <Button tone="accent" variant="soft" size="lg">
                   📚 Another book
                 </Button>
-              </Link>
+              </PushLink>
             </Livens>
           </Inline>
         </Stack>

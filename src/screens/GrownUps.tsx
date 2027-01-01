@@ -1,6 +1,6 @@
 import { Stack } from '@reactive/silk-native';
-import { Stack as Screen } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { Stack as Screen, useFocusEffect } from 'expo-router';
+import { Suspense, useCallback, useState } from 'react';
 
 import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { ParentControls } from '@/parents/ParentControls';
@@ -19,6 +19,8 @@ const opening = 'Opening the settings…';
 export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
+  // Another page leaves this one waiting underneath, and a child's back arrow leads here again.
+  useFocusEffect(useCallback(() => () => setOpen(false), []));
   return (
     <SkyPage wide>
       <Screen.Screen options={{ title: 'Parent controls' }} />

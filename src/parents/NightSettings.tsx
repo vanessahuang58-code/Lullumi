@@ -126,6 +126,7 @@ export function NightSettings() {
         />
         <SwitchRow
           label="Pages get dimmer at the end"
+          help={`${settings.sleepyNudges && storiesPerNight > 1 ? 'The night’s last book ends' : 'Each book ends'} in the dark.`}
           checked={settings.lightsOff}
           onChange={(lightsOff) => update({ lightsOff })}
         />

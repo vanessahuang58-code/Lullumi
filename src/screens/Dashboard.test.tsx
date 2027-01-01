@@ -40,7 +40,7 @@ jest.mock('@/reading/speech', () => ({
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
-  useRouter: () => ({ push: mockPush }),
+  useRouter: () => ({ navigate: mockPush }),
   useFocusEffect: () => {},
   useIsFocused: () => mockFront,
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,

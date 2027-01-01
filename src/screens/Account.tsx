@@ -53,8 +53,9 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  // Signed in: on to `next`, by way of the child's details and the grown-up PIN when this device has none.
-  const leave = () => router.replace(afterSignIn(next) as never);
+  // Signed in: on to `next`, by way of the child's details and the grown-up PIN when this device
+  // has none. Back to the page that sent the parent here, if it is still behind this one.
+  const leave = () => router.dismissTo(afterSignIn(next) as never);
 
   if (!accountsReady)
     return (

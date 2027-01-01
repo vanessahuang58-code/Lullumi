@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { asksIfSleepy, dimAt, nightDepth, voiceAt } from './windDown';
+import { asksIfSleepy, dimAt, endsInTheDark, nightDepth, voiceAt } from './windDown';
 
 describe('the gentle goodnight', () => {
   it('asks twice, after the two stories before the last, and never after the last', () => {
@@ -12,6 +12,12 @@ describe('the gentle goodnight', () => {
     expect(asks(2)).toEqual([1]);
     expect(asks(3)).toEqual([1, 2]);
     expect(asks(6)).toEqual([4, 5]);
+  });
+
+  it('goes dark only in the night’s last story, or in each when it never asks', () => {
+    expect([0, 1, 2].map((before) => endsInTheDark(before, 3, true))).toEqual([false, false, true]);
+    expect([0, 1, 2].map((before) => endsInTheDark(before, 3, false))).toEqual([true, true, true]);
+    expect(endsInTheDark(0, 1, true)).toBe(true);
   });
 
   it('goes from the first page of the first story to the last page of the last', () => {

@@ -53,10 +53,10 @@ const openFrom = schoolGrades.indexOf('3');
  * How long every page stays before the next one can open, by day and at bedtime,
  * so a child can't flip through a book.
  */
-const pageWait = 5000;
+const pageWaitLength = 5000;
 
 /** How long a page waits, in milliseconds, with the wait on or off. */
-export const pageWaitMs = (on: boolean): number => (on ? pageWait : 0);
+export const pageWaitMs = (on: boolean): number => (on ? pageWaitLength : 0);
 
 /** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
 export interface NameSound {
@@ -108,6 +108,11 @@ export class ReaderSettings extends Entity {
   readonly bookLength: BookLength | null = null;
 
   static override key = 'ReaderSettings';
+
+  /** Every save holds all the settings, so one a grown-up cleared goes away instead of coming back. */
+  static override merge(_before: unknown, now: unknown) {
+    return now;
+  }
 
   /**
    * Drops saved values this version of the app doesn't know, and an easier or

@@ -18,6 +18,15 @@ export function asksIfSleepy(finished: number, perNight: number): boolean {
 }
 
 /**
+ * Whether a story's last page may go dark when `before` stories were finished
+ * tonight. With the gentle goodnight only the night's final story does: after
+ * the ones before it the child is still awake, and may be asked if they're tired.
+ */
+export function endsInTheDark(before: number, perNight: number, gentle: boolean): boolean {
+  return !gentle || before + 1 >= perNight;
+}
+
+/**
  * How far into tonight's stories the child is, from 0 at the first page of the
  * first story to 1 at the last page of the last: `before` stories were finished
  * before this one, which shows page `page` (from 0) of `pages`.

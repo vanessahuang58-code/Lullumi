@@ -31,7 +31,7 @@ import {
 import { SleepyAsk } from '@/modes/SleepyAsk';
 import { timeOfDay } from '@/modes/time';
 import { useClock, useTimeOfDay } from '@/modes/useMode';
-import { asksIfSleepy, nightDepth, voiceAt } from '@/modes/windDown';
+import { asksIfSleepy, endsInTheDark, nightDepth, voiceAt } from '@/modes/windDown';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
@@ -69,7 +69,7 @@ import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
-import { schoolGrades, wordStretches, type SchoolGrade } from '@/words/grades';
+import { schoolGrades, stretchedGrade, wordStretches, type SchoolGrade } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
@@ -192,13 +192,26 @@ const breathMs = 1000;
 /** How long the ending stands on its own before the grown-up is asked anything. */
 const inviteAfterMs = 2500;
 
+/** A grade or words picked on a book's cover take the place of the level Autopilot moved to. */
+const levelStartsOver = { wordLevel: null, feltInARow: 0 } as const;
+
+/** What was true as a reading reached its end, kept while the ending shows. */
+interface Ended {
+  readonly earned: Earned;
+  /** The word level it was read in, so Autopilot moves the next book and not this one. */
+  readonly wordLevel: SchoolGrade;
+  /** Stories finished tonight before this one. */
+  readonly storiesBefore: number;
+}
+
 /**
  * Which screen shows: making the hero (in a book that stars the child), the
  * cover, a step of the book, goodnight after a bookmark, the sticker page, or
  * getting the book ready to print.
  */
 type Place =
-  | { readonly at: 'hero' }
+  /** `fromCover` when it is being changed, so back leads to the cover. */
+  | { readonly at: 'hero'; readonly fromCover?: boolean }
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
   | { readonly at: 'saved' }
@@ -244,15 +257,16 @@ function BookFlow({
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
   const [place, setPlace] = useState<Place>({ at: startAt });
+  // Saving the hero turns `startAt` to the cover while the book is open.
+  const [heroFirst] = useState(startAt === 'hero');
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
   const [lightsOn, setLightsOn] = useState(false);
-  /** What this reading earned, once it reached the end and was counted. */
-  const [earned, setEarned] = useState<Earned>();
-  /** The word level this reading ended in, kept so Autopilot moves the next book and not this one. */
-  const [endedIn, setEndedIn] = useState<SchoolGrade>();
+  /** How this reading ended, once it reached the end and was counted. */
+  const [ended, setEnded] = useState<Ended>();
+  const earned = ended?.earned;
   /** Whether the grown-up sees what a free account adds, a moment after a book that stars their child. */
   const [invited, setInvited] = useState(false);
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
@@ -281,7 +295,7 @@ function BookFlow({
   const [readingAlong, setReadingAlong] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
-  const version = storyVersion(endedIn ?? wordGradeOf(hero), 'right');
+  const version = storyVersion(ended?.wordLevel ?? wordGradeOf(hero), 'right');
   const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
   const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
   const asleep = limited && (tonight.finished >= modes.storiesPerNight || tonight.sleepy);
@@ -308,8 +322,7 @@ function BookFlow({
       keptGoing: restAt >= 0 && from > restAt,
     });
     setLightsOn(false);
-    setEarned(undefined);
-    setEndedIn(undefined);
+    setEnded(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
     setReadingAlong(false);
@@ -341,8 +354,11 @@ function BookFlow({
       aloudPages: 0,
       canHear: language === 'en',
     };
-    setEarned(earnedBy(reading, reads));
-    setEndedIn(wordGradeOf(hero));
+    setEnded({
+      earned: earnedBy(reading, reads),
+      wordLevel: wordGradeOf(hero),
+      storiesBefore: tonight.finished,
+    });
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
     void star.light();
@@ -379,9 +395,11 @@ function BookFlow({
     place.at === 'step'
       ? steps.slice(0, place.step).filter((step) => step.kind === 'page').length
       : 0;
+  /** Stories finished tonight before this one. */
+  const storiesBefore = ended?.storiesBefore ?? tonight.finished;
   const depth = night
     ? nightDepth({
-        before: Math.max(0, tonight.finished - (earned && limited ? 1 : 0)),
+        before: storiesBefore,
         perNight: modes.storiesPerNight,
         page: pagesRead,
         pages: pageCount,
@@ -407,6 +425,7 @@ function BookFlow({
           void ctrl.fetch(saveHeroLook, look);
           setPlace({ at: 'cover' });
         }}
+        changing={place.fromCover === true}
       />
     );
   }
@@ -425,8 +444,8 @@ function BookFlow({
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
-        afterHero={startAt === 'hero'}
-        onChangeHero={book.cast && (() => setPlace({ at: 'hero' }))}
+        onBack={heroFirst ? () => setPlace({ at: 'hero' }) : undefined}
+        onChangeHero={book.cast && (() => setPlace({ at: 'hero', fromCover: true }))}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
         onPrint={(heroName) => {
@@ -559,7 +578,10 @@ function BookFlow({
   const lastPageAt = steps.findLastIndex((step) => step.kind === 'page');
   const lastPage = steps[lastPageAt];
   const lightsOffHere = night && modes.lightsOff && !lightsOn;
-  const inTheDark = lightsOffHere && (current === lastPageAt || (current > lastPageAt && !!earned));
+  const inTheDark =
+    lightsOffHere &&
+    (!limited || endsInTheDark(storiesBefore, modes.storiesPerNight, modes.sleepyNudges)) &&
+    (current === lastPageAt || (current > lastPageAt && !!earned));
   // At night the narrator reads every page aloud, except the one heard in the dark. By day it
   // starts with 🔊.
   const along = readingAlong && !night;
@@ -644,6 +666,21 @@ function BookFlow({
             note={copy.forGrownUps(story.lesson)}
             // Bedtime ends with goodnight, not another story.
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
+            first={
+              night && limited && ended ? (
+                storiesBefore + 1 >= modes.storiesPerNight ? (
+                  <Text role="body" style={styles.center}>
+                    {`${copy.lastStory} ${copy.storiesTomorrow}`}
+                  </Text>
+                ) : modes.sleepyNudges && asksIfSleepy(storiesBefore + 1, modes.storiesPerNight) ? (
+                  <SleepyAsk
+                    name={name}
+                    language={language}
+                    onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
+                  />
+                ) : null
+              ) : null
+            }
           >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <StarLit stars={star.lit} language={language} />
@@ -657,19 +694,6 @@ function BookFlow({
                 />
               ) : null}
             </Suspense>
-            {night && limited && earned ? (
-              tonight.finished >= modes.storiesPerNight ? (
-                <Text role="body" style={styles.center}>
-                  {`${copy.lastStory} ${copy.storiesTomorrow}`}
-                </Text>
-              ) : modes.sleepyNudges && asksIfSleepy(tonight.finished, modes.storiesPerNight) ? (
-                <SleepyAsk
-                  name={name}
-                  language={language}
-                  onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
-                />
-              ) : null
-            ) : null}
             {night ? (
               // Bedtime ends calmly: only a prize just won opens now, and stickers wait for the day.
               <Suspense fallback={null}>
@@ -987,7 +1011,7 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
           <Inline gap="3" wrap="wrap" justify="center">
             <Link href="/grown-ups" asChild>
               <Button tone="neutral" variant="ghost" size="md">
-                ⚙️ Settings
+                ⚙️ Parent controls
               </Button>
             </Link>
             <Link href="/" asChild>
@@ -1011,7 +1035,7 @@ function Cover({
   known,
   resumeAt,
   night,
-  afterHero,
+  onBack,
   onChangeHero,
   onOpen,
   onResume,
@@ -1026,9 +1050,9 @@ function Cover({
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
-  /** Whether making the hero came first, as step 1 of 2. */
-  readonly afterHero: boolean;
-  /** Goes back to making the hero, the step before this one in a book that stars the child. */
+  /** Goes back to making the hero, when that came first, as step 1 of 2. */
+  readonly onBack: (() => void) | undefined;
+  /** Changes the hero, in a book that stars the child. */
   readonly onChangeHero?: (() => void) | undefined;
   /** With the hero's name, checked for blocked words. */
   readonly onOpen: (heroName: string) => void;
@@ -1050,11 +1074,18 @@ function Cover({
     listen: true,
   });
 
+  // Autopilot or a grown-up may have moved the words past easier and harder: then none is picked.
+  const wordsNow = wordStretches.find(
+    (words) =>
+      stretchAvailable(hero.grade, words) &&
+      stretchedGrade(hero.grade, words) === wordGradeOf(hero),
+  );
+
   const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
 
   function setGrade(grade: SchoolGrade) {
     setAsked(undefined);
-    onHeroChange({ grade, words: stretchFor(grade, hero.words) });
+    onHeroChange({ grade, words: stretchFor(grade, hero.words), ...levelStartsOver });
   }
 
   /** A child can't move up to the spooky books alone. */
@@ -1069,7 +1100,7 @@ function Cover({
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back={wayBack.href} backLabel={copy.back} dim={night}>
+    <PageTitle back={wayBack.href} onBack={onBack} backLabel={copy.back} dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1118,8 +1149,8 @@ function Cover({
           text: copy.stretches[words],
           disabled: !stretchAvailable(hero.grade, words),
         }))}
-        value={hero.words}
-        onChange={(words) => onHeroChange({ words })}
+        value={wordsNow}
+        onChange={(words) => onHeroChange({ words, ...levelStartsOver })}
       />
     </>
   );
@@ -1156,7 +1187,7 @@ function Cover({
     return (
       <Page wide>
         <Stack gap="5">
-          {afterHero ? (
+          {onBack ? (
             <Text role="label" tone="secondary">
               Step 2 of 2
             </Text>
@@ -1273,6 +1304,7 @@ function Ending({
   title,
   note,
   onAgain,
+  first,
   children,
 }: {
   readonly book: Book;
@@ -1281,6 +1313,8 @@ function Ending({
   readonly note: string;
   /** Read the book again from its cover; leave out where that makes no sense. */
   readonly onAgain: (() => void) | undefined;
+  /** What a tired child should see without scrolling, right under the title. */
+  readonly first?: ReactNode;
   /** What the ending gives or asks, such as Day mode's sticker, above the buttons. */
   readonly children?: ReactNode;
 }) {
@@ -1296,6 +1330,7 @@ function Ending({
         <GlowHeading level="2" size="lg" style={styles.center}>
           {title}
         </GlowHeading>
+        {first}
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>

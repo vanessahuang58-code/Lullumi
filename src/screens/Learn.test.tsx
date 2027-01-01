@@ -88,6 +88,21 @@ describe('Learn', () => {
     }
   });
 
+  it('reads in the words Autopilot moved the child to', async () => {
+    const firstPage = async (settings: object) => {
+      cleanup();
+      localStorage.clear();
+      save('reader-settings', { name: 'Mia', grade: '5', ...settings });
+      await open('forest-that-forgot-to-glow');
+      await press(/^Level 4/);
+      return document.body.textContent;
+    };
+    const usual = await firstPage({});
+    const eased = await firstPage({ wordLevel: 'pre' });
+    expect(eased).not.toBe(usual);
+    expect(eased).toBe(await firstPage({ grade: 'pre' }));
+  });
+
   it('keeps the place in a level for another day', async () => {
     save('reader-settings', { name: 'Mia' });
     await open('forest-that-forgot-to-glow');

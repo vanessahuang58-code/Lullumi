@@ -72,7 +72,7 @@ export function LearnPage({
     <Stack gap="4">
       {/* On a phone the page itself needs the room, so the buttons stay in view. */}
       {wide ? (
-        <PageTitle back="/learn">{title}</PageTitle>
+        <PageTitle onBack={onStop}>{title}</PageTitle>
       ) : (
         <Heading level="1" size="sm">
           {title}

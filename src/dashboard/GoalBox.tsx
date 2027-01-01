@@ -101,7 +101,7 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
                 pointerEvents="none"
                 style={[styles.shine, !still && motion.shining]}
               />
-              <GoalCard family={quill} now={next} on onPick={() => router.push(go)} />
+              <GoalCard family={quill} now={next} on onPick={() => router.navigate(go)} />
             </Animated.View>
             <View style={styles.row}>
               <SparkLink family={quill} href={go}>

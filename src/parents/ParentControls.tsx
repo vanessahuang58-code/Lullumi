@@ -17,10 +17,12 @@ import { getSafetyLog } from '@/safety/safetyNotes';
 import { brand, playful } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { Image } from '@/ui/Image';
+import { BackButton } from '@/ui/BackButton';
 import { Waiting } from '@/ui/Waiting';
 import { useWide } from '@/ui/wide';
 
 import { ChildPreferences } from './ChildPreferences';
+import { titleInset } from './controls';
 import { LookPreview } from './LookPreview';
 import { NightSettings } from './NightSettings';
 import { SafetyAndAccount } from './SafetyAndAccount';
@@ -86,6 +88,9 @@ function Sections() {
   if (!section) {
     return (
       <View style={styles.home}>
+        <View style={styles.leave}>
+          <BackButton />
+        </View>
         <Text accessibilityRole="header" style={[styles.title, !wide && styles.titleSmall]}>
           Parent controls
         </Text>
@@ -145,7 +150,10 @@ function Sections() {
           ) : null}
         </View>
         <View style={[styles.sheet, wide && styles.words]}>
-          <Text accessibilityRole="header" style={[styles.title, !wide && styles.titleSmall]}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.title, !wide && styles.titleSmall, styles.sheetTitle]}
+          >
             {section.title}
           </Text>
           <Suspense fallback={<Waiting text="Opening…" />}>
@@ -165,6 +173,7 @@ function Sections() {
 
 const styles = StyleSheet.create({
   home: { alignItems: 'center', paddingTop: 24, gap: 10 },
+  leave: { position: 'absolute', top: 24, left: 0 },
   title: {
     fontFamily: playful,
     fontSize: 44,
@@ -264,6 +273,7 @@ const styles = StyleSheet.create({
     boxShadow: '0 0 28px rgba(120, 108, 240, 0.35)',
   },
   sheet: { gap: 22 },
+  sheetTitle: { marginLeft: titleInset },
   words: { flex: 1 },
   help: { fontSize: 16, lineHeight: 23, color: sky.quiet },
 });

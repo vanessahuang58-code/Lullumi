@@ -2,13 +2,14 @@ import { useController, useSuspense } from '@data-client/react';
 import { Button, Inline, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { ChangePassword } from '@/account/ChangePassword';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
 import { PrivacyLink } from '@/privacy/PrivacyLink';
 import { useSubmit } from '@/ui/useSubmit';
 
-import { Group, OpenRow, Row } from './controls';
+import { Group, OpenRow, Row, titleInset } from './controls';
 
 /** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
 export function YourAccount() {
@@ -19,7 +20,9 @@ export function YourAccount() {
       <Group title="Account">
         {account.signedIn ? <SignedIn account={account} /> : <WaysIn />}
       </Group>
-      <PrivacyLink />
+      <View style={styles.link}>
+        <PrivacyLink />
+      </View>
     </>
   );
 }
@@ -89,3 +92,5 @@ function WaysIn() {
     </Row>
   );
 }
+
+const styles = StyleSheet.create({ link: { marginLeft: titleInset } });

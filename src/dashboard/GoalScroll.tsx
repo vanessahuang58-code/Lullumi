@@ -161,7 +161,7 @@ function GoalRow({
   const go = () => {
     hush();
     void ctrl.fetch(pickGoal, goal);
-    router.push(goalInfo[goal].href as Href);
+    router.navigate(goalInfo[goal].href as Href);
   };
   return (
     <View style={styles.goal}>

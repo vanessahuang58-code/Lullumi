@@ -30,7 +30,7 @@ export function PageWords({
   big = false,
 }: {
   readonly text: string;
-  /** Opens a word's card; leave out when word help is off. */
+  /** Opens a word's card; leave out where words can't be tapped. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   /** The child's word stars, shown with a little star so they stand out. */
