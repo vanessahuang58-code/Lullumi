@@ -3146,6 +3146,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/brave-little-pea'),
   },
   {
+    id: 'perfectly-normal-egg',
+    title: 'Gary Is a Perfectly Normal Egg',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Twelve eggs live in a blue box, and one of them is very round, very light and goes boing. Gary says he is a perfectly normal egg. The day he admits he isn’t is the day he saves everybody.',
+    pages: 16,
+    load: () => import('./starter/perfectly-normal-egg'),
+  },
+  {
     id: 'i-am-about-to-pop',
     title: 'I Am About to Pop!',
     mood: 'daytime',
@@ -3186,6 +3196,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/great-toastini'),
   },
   {
+    id: 'everyone-cries-when-olga-walks-in',
+    title: 'Everyone Cries When Olga Walks In',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Olga the onion loves hugs, but every time she opens her coat, the whole town bursts into tears. She thinks they’re happy tears. Then Big Potato comes to her door, because he can’t cry at all.',
+    pages: 16,
+    load: () => import('./starter/everyone-cries-when-olga-walks-in'),
+  },
+  {
     id: 'more-cake-please-love-your-tooth',
     title: 'More Cake, Please! Love, Your Tooth',
     mood: 'daytime',
@@ -3194,6 +3214,16 @@ export const library: readonly LibraryEntry[] = [
       'Harriet the hippo gets a letter from her own tooth, and all he wants is cake, toffee and candy. Then Monty gets a little hole, and nine hundred Sugar Bugs move in.',
     pages: 16,
     load: () => import('./starter/more-cake-please-love-your-tooth'),
+  },
+  {
+    id: 'race-that-ran-on-lunch',
+    title: 'The Race That Ran on Lunch',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'A race car that runs on food! When {name} builds one, every food wants a seat. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
+    pages: 16,
+    load: () => import('./starter/race-that-ran-on-lunch'),
   },
   {
     id: 'i-dont-like-kids',
