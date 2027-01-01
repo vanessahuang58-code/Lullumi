@@ -24,7 +24,6 @@ const types = {
   '.ttf': 'font/ttf',
   '.json': 'application/json',
   '.mp3': 'audio/mpeg',
-  '.wasm': 'application/wasm',
 };
 
 createServer((req, res) => {
