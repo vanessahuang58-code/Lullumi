@@ -26,5 +26,9 @@ describe('afterSignIn', () => {
 
   it('leaves setup to ask for itself', () => {
     expect(afterSignIn('/welcome?from=account')).toBe('/welcome?from=account');
+    // Forgot on the Change PIN page: back to that page, not round it again.
+    save('reader-settings', { name: 'Mia' });
+    startPinReset();
+    expect(afterSignIn('/grown-up-pin?next=/grown-ups')).toBe('/grown-up-pin?next=/grown-ups');
   });
 });

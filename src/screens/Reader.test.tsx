@@ -317,7 +317,7 @@ describe('Reader', () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('radio', { name: '3rd' }));
     expect(screen.getByRole('radio', { name: '3rd' }).getAttribute('aria-checked')).toBe('false');
-    expect(screen.getByText('Pick your grown-up PIN')).toBeTruthy();
+    expect(await screen.findByText('Make your grown-up PIN')).toBeTruthy();
   });
 
   it('opens straight away as the saved hero', async () => {

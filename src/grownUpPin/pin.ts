@@ -24,6 +24,8 @@ interface SavedPin {
   readonly wrong: number;
   /** When typing may start again (ms since 1970); 0 for now. */
   readonly waitUntil: number;
+  /** The grown-up account's email it was made with: only that login can replace it. */
+  readonly owner?: string;
 }
 
 const pinName = 'grown-up-pin';
@@ -51,6 +53,7 @@ function savedPin(): SavedPin | undefined {
   return {
     salt: saved.salt,
     hash: saved.hash,
+    ...(typeof saved.owner === 'string' ? { owner: saved.owner } : {}),
     wrong: Number.isInteger(saved.wrong) && saved.wrong! > 0 ? saved.wrong! : 0,
     waitUntil: typeof saved.waitUntil === 'number' ? saved.waitUntil : 0,
   };
@@ -62,12 +65,36 @@ export const hasPin = () => savedPin() !== undefined;
 /** True for exactly four digits. */
 export const isPin = (pin: string) => new RegExp(`^[0-9]{${pinLength}}$`).test(pin);
 
-/** Saves a new PIN in place of any old one, and ends any forgotten-PIN trip. */
-export function setPin(pin: string): void {
+/**
+ * Saves a new PIN in place of any old one, and ends any forgotten-PIN trip.
+ * `owner` is the email of the grown-up account signed in, if any.
+ */
+export function setPin(pin: string, owner?: string): void {
   if (!isPin(pin)) throw new Error('A PIN is four digits.');
   const salt = newSalt();
-  save(pinName, { salt, hash: scramble(pin, salt), wrong: 0, waitUntil: 0 } satisfies SavedPin);
+  save(pinName, {
+    salt,
+    hash: scramble(pin, salt),
+    wrong: 0,
+    waitUntil: 0,
+    ...(owner ? { owner: owner.toLowerCase() } : {}),
+  } satisfies SavedPin);
   forget(resetName);
+}
+
+/** The email of the grown-up account the PIN was made with, if any. */
+export const pinOwner = () => savedPin()?.owner;
+
+/**
+ * Whether whoever is here may pick a new PIN without typing the old one: with
+ * accounts open (`accounts`), only a signed-in grown-up (`email`), and, when the
+ * device has a PIN, only after "Forgot" and with the account that made it.
+ */
+export function mayPickPin(accounts: boolean, email: string | undefined): boolean {
+  if (!hasPin()) return !accounts || email !== undefined;
+  if (!resettingPin() || (accounts && email === undefined)) return false;
+  const owner = pinOwner();
+  return owner === undefined || owner === email?.toLowerCase();
 }
 
 /** How long, in ms, before another try is allowed; 0 when typing is open. */
@@ -90,6 +117,8 @@ export function checkPin(pin: string, now = Date.now()): PinCheck {
   if (waitMs > 0) return { ok: false, triesLeft: 0, waitMs };
   if (scramble(pin, saved.salt) === saved.hash) {
     if (saved.wrong > 0 || saved.waitUntil > 0) save(pinName, { ...saved, wrong: 0, waitUntil: 0 });
+    // Remembered after all: no new PIN is waiting.
+    forget(resetName);
     return { ok: true };
   }
   const wrong = saved.wrong + 1;
@@ -109,12 +138,4 @@ export const resettingPin = () => loadSaved<boolean>(resetName) === true;
 export function forgetPin(): void {
   forget(pinName);
   forget(resetName);
-}
-
-/** A wait in words, such as "30 seconds" or "2 minutes". */
-export function waitInWords(ms: number): string {
-  const seconds = Math.ceil(ms / 1000);
-  if (seconds < 60) return `${seconds} second${seconds === 1 ? '' : 's'}`;
-  const minutes = Math.ceil(seconds / 60);
-  return `${minutes} minute${minutes === 1 ? '' : 's'}`;
 }

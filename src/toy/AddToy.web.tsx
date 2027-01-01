@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { a11yState, Input, Pressable, Text } from '@reactive/silk-native';
+import { a11yState, Input, Pressable, SilkProvider, Text } from '@reactive/silk-native';
 import { useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -8,6 +8,7 @@ import { choosePhoto, takePhoto } from '@/photo/photo';
 import { withTitle } from '@/reading/withTitle';
 import { removeBlocked } from '@/safety/blockedWords';
 import { storybook } from '@/theme/palette';
+import { themes } from '@/theme/themes';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { AddToyProps } from './AddToy';
@@ -332,7 +333,10 @@ function CameraOk({ onOk }: { readonly onOk: () => void }) {
         keep it, and we throw the photo away. The toy’s name stays on this device. Please keep
         people out of the picture.
       </Text>
-      <GrownUpGate title="To say yes, type your grown-up PIN" onPass={onOk} />
+      {/* The card is always cream, so the PIN pad is drawn for a light page. */}
+      <SilkProvider theme={themes.light}>
+        <GrownUpGate title="To say yes, type your grown-up PIN" onPass={onOk} />
+      </SilkProvider>
     </View>
   );
 }

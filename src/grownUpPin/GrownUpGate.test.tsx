@@ -4,14 +4,16 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
-import { GrownUpGate } from './GrownUpGate';
-import { forgetPin, resettingPin, setPin } from './pin';
+import { GrownUpGate, MakePin, withQuery } from './GrownUpGate';
+import { forgetPin, pinOwner, resettingPin, setPin } from './pin';
 
 const mockReplace = jest.fn();
+const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
-  useRouter: () => ({ replace: mockReplace }),
+  useRouter: () => ({ replace: mockReplace, push: mockPush }),
   usePathname: () => '/grown-ups',
+  useGlobalSearchParams: () => ({}),
 }));
 
 function renderGate(onPass = jest.fn()) {
@@ -73,10 +75,48 @@ describe('GrownUpGate', () => {
 
   it('starts again when the second PIN doesn’t match', () => {
     forgetPin();
-    renderGate();
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <MakePin onDone={jest.fn()} />
+        </ThemeRoot>
+      </DataProvider>,
+    );
     typePin('1357');
     typePin('1358');
     expect(screen.getByText('Those didn’t match. Let’s start again.')).toBeTruthy();
     expect(screen.getByText('Pick your grown-up PIN')).toBeTruthy();
+  });
+
+  it('speaks the book’s language', () => {
+    render(
+      <DataProvider>
+        <ThemeRoot>
+          <GrownUpGate onPass={jest.fn()} language="es" />
+        </ThemeRoot>
+      </DataProvider>,
+    );
+    expect(screen.getByText('Escribe tu PIN de adulto')).toBeTruthy();
+    typePin('0000');
+    expect(screen.getByText(/^No es ese\. Quedan 4 intentos/)).toBeTruthy();
+  });
+
+  it('has a device with no PIN sign in first, so a child can’t pick one', async () => {
+    forgetPin();
+    renderGate();
+    fireEvent.click(await screen.findByRole('button', { name: 'Log in or sign up' }));
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/signup', params: { next: '/grown-ups' } });
+    expect(screen.queryByText('Pick your grown-up PIN')).toBeNull();
+    expect(pinOwner()).toBeUndefined();
+  });
+});
+
+describe('withQuery', () => {
+  it('keeps the book a forgotten PIN was typed over', () => {
+    expect(withQuery('/read', { book: 'night-bakery' })).toBe('/read?book=night-bakery');
+    expect(withQuery('/learn', { book: 'a b', tag: ['x', 'y'], none: undefined })).toBe(
+      '/learn?book=a+b&tag=x&tag=y',
+    );
+    expect(withQuery('/grown-ups', {})).toBe('/grown-ups');
   });
 });

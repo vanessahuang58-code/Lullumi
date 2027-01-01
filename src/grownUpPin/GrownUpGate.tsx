@@ -1,26 +1,31 @@
 import { useController } from '@data-client/react';
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { usePathname, useRouter } from 'expo-router';
+import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { accountsReady, logOut } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
+import type { Language } from '@/language/language';
 
-import { checkPin, hasPin, setPin, startPinReset, waitInWords, waitLeft } from './pin';
+import { checkPin, hasPin, pinOwner, setPin, startPinReset, waitLeft } from './pin';
 import { PinNote, PinPad } from './PinPad';
+import { PinLanguage, usePinWords, waitWords } from './pinWords';
 
 /**
  * What stands before settings and anything else little hands shouldn't
  * change: the grown-up PIN. A device with none yet (its family came before
- * PINs) has the grown-up pick one here.
+ * PINs) has the grown-up sign in first, then pick one here.
  */
 export function GrownUpGate({
   onPass,
   title,
   about,
+  language = 'en',
 }: {
   readonly onPass: () => void;
+  /** The language the pad speaks, for a book in another one. */
+  readonly language?: Language;
   /** A heading over the pad, where the page has none that says it. */
   readonly title?: string;
   /** Why a grown-up is needed here, in a line over the pad. */
@@ -28,14 +33,16 @@ export function GrownUpGate({
 }) {
   const [hasOne] = useState(hasPin);
   return (
-    <Stack gap="3">
-      {about ? (
-        <Text role="bodySm" tone="secondary" style={styles.center}>
-          {about}
-        </Text>
-      ) : null}
-      {hasOne ? <EnterPin title={title} onPass={onPass} /> : <MakePin onDone={onPass} />}
-    </Stack>
+    <PinLanguage value={language}>
+      <Stack gap="3">
+        {about ? (
+          <Text role="bodySm" tone="secondary" style={styles.center}>
+            {about}
+          </Text>
+        ) : null}
+        {hasOne ? <EnterPin title={title} onPass={onPass} /> : <NoPinYet onDone={onPass} />}
+      </Stack>
+    </PinLanguage>
   );
 }
 
@@ -47,6 +54,7 @@ export function EnterPin({
   readonly title?: string;
   readonly onPass: () => void;
 }) {
+  const w = usePinWords();
   const [note, setNote] = useState('');
   const [waitMs, setWaitMs] = useState(() => waitLeft());
   const [forgot, setForgot] = useState(false);
@@ -68,21 +76,17 @@ export function EnterPin({
         </Heading>
       ) : null}
       <PinPad
-        label="Type your grown-up PIN"
+        label={w.type}
         disabled={waitMs > 0}
         onComplete={(pin) => {
           const check = checkPin(pin);
           if (check.ok) return onPass();
           setWaitMs(check.waitMs);
-          setNote(
-            check.waitMs > 0
-              ? ''
-              : `Not quite. ${check.triesLeft} more ${check.triesLeft === 1 ? 'try' : 'tries'} before a short wait.`,
-          );
+          setNote(check.waitMs > 0 ? '' : w.notQuite(check.triesLeft));
         }}
       />
       {waitMs > 0 ? (
-        <PinNote>{`Too many tries. Try again in ${waitInWords(waitMs)}.`}</PinNote>
+        <PinNote>{w.tooMany(waitWords(w, waitMs))}</PinNote>
       ) : note ? (
         <PinNote>{note}</PinNote>
       ) : null}
@@ -93,7 +97,43 @@ export function EnterPin({
         onPress={() => setForgot(true)}
         style={styles.middle}
       >
-        Forgot your PIN?
+        {w.forgot}
+      </Button>
+    </Stack>
+  );
+}
+
+/** `here` as an address to come back to, with its book (?book=) and the like. */
+function useHere(): string {
+  return withQuery(usePathname(), useGlobalSearchParams());
+}
+
+/** A device with no PIN yet: a signed-in grown-up picks one; anyone else signs in first. */
+function NoPinYet({ onDone }: { readonly onDone: () => void }) {
+  const account = useKnownAccount();
+  if (account === undefined) return null;
+  return accountsReady && !account.signedIn ? <SignInFirst /> : <MakePin onDone={onDone} />;
+}
+
+/** A device with no PIN yet: the grown-up signs in, then picks one, so a child can't. */
+function SignInFirst() {
+  const w = usePinWords();
+  const router = useRouter();
+  const here = useHere();
+  return (
+    <Stack gap="4" align="center">
+      <Heading level="2" size="md" style={styles.center}>
+        {w.makeTitle}
+      </Heading>
+      <Text role="body" tone="secondary" style={styles.center}>
+        {w.signInFirst}
+      </Text>
+      <Button
+        tone="accent"
+        size="lg"
+        onPress={() => router.push({ pathname: '/signup', params: { next: here } })}
+      >
+        {w.logInOrSignUp}
       </Button>
     </Stack>
   );
@@ -107,7 +147,9 @@ function ForgotPin({ onBack }: { readonly onBack: () => void }) {
   const account = useKnownAccount();
   const ctrl = useController();
   const router = useRouter();
-  const here = usePathname();
+  const w = usePinWords();
+  const here = useHere();
+  const owner = pinOwner();
   const [leaving, setLeaving] = useState(false);
 
   if (account === undefined) return null;
@@ -115,18 +157,20 @@ function ForgotPin({ onBack }: { readonly onBack: () => void }) {
   return (
     <Stack gap="4" align="center">
       <Heading level="2" size="md" style={styles.center}>
-        Forgot your PIN?
+        {w.forgot}
       </Heading>
       <Text role="body" tone="secondary" style={styles.center}>
         {!accountsReady
-          ? 'Write to support@lullumi.app and we’ll help you pick a new one.'
-          : signedIn
-            ? `Log in again to your grown-up account (${account.email}), then pick a new PIN. Your child’s stories stay on this device.`
-            : 'Log in to your free grown-up account, or make one, then pick a new PIN. Your child’s stories stay on this device.'}
+          ? w.forgotNoAccounts
+          : owner
+            ? w.forgotOwner
+            : signedIn
+              ? w.forgotSignedIn(account.email)
+              : w.forgotSignedOut}
       </Text>
       <Inline gap="3" justify="center" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
-          Back
+          {w.back}
         </Button>
         {accountsReady ? (
           <Button
@@ -144,7 +188,7 @@ function ForgotPin({ onBack }: { readonly onBack: () => void }) {
               }
             }}
           >
-            {signedIn ? 'Log in again' : 'Log in or sign up'}
+            {signedIn ? w.logInAgain : w.logInOrSignUp}
           </Button>
         ) : null}
       </Inline>
@@ -160,21 +204,21 @@ export function MakePin({
   readonly onDone: () => void;
   readonly onBack?: () => void;
 }) {
+  const w = usePinWords();
+  const account = useKnownAccount();
   const [first, setFirst] = useState<string>();
   const [note, setNote] = useState('');
   return (
     <Stack gap="4" align="center">
       <Heading level="2" size="md" style={styles.center}>
-        {first === undefined ? 'Pick your grown-up PIN' : 'Type it once more'}
+        {first === undefined ? w.pick : w.again}
       </Heading>
       <Text role="body" tone="secondary" style={styles.center}>
-        {first === undefined
-          ? 'Four numbers only you know. You’ll type them to open settings, so little hands can’t change them.'
-          : 'Just to be sure you remember it.'}
+        {first === undefined ? w.pickAbout : w.againAbout}
       </Text>
       <PinPad
         key={first === undefined ? 'first' : 'again'}
-        label={first === undefined ? 'New PIN' : 'New PIN again'}
+        label={first === undefined ? w.newPin : w.newPinAgain}
         onComplete={(pin) => {
           if (first === undefined) {
             setFirst(pin);
@@ -183,21 +227,34 @@ export function MakePin({
           }
           if (pin !== first) {
             setFirst(undefined);
-            setNote('Those didn’t match. Let’s start again.');
+            setNote(w.mismatch);
             return;
           }
-          setPin(pin);
+          setPin(pin, account?.signedIn ? account.email : undefined);
           onDone();
         }}
       />
       {note ? <PinNote>{note}</PinNote> : null}
       {onBack ? (
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
-          Back
+          {w.back}
         </Button>
       ) : null}
     </Stack>
   );
+}
+
+/** `path` with its search params, as an address to come back to. */
+export function withQuery(
+  path: string,
+  params: Readonly<Record<string, string | string[] | undefined>>,
+): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params))
+    for (const one of Array.isArray(value) ? value : value === undefined ? [] : [value])
+      query.append(key, one);
+  const text = query.toString();
+  return text ? `${path}?${text}` : path;
 }
 
 const styles = StyleSheet.create({

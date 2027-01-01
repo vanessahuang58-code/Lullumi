@@ -34,7 +34,7 @@ import {
   type Goal,
 } from '@/family/profile';
 import { EnterPin, MakePin } from '@/grownUpPin/GrownUpGate';
-import { hasPin, resettingPin } from '@/grownUpPin/pin';
+import { hasPin, mayPickPin } from '@/grownUpPin/pin';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { PrivacyLink } from '@/privacy/PrivacyLink';
@@ -85,16 +85,20 @@ function Setup() {
   const { from } = useLocalSearchParams<{ from?: string }>();
   const backFromSignIn = from === 'account' && account.signedIn;
   // A PIN to pick: none on this device yet, or a signed-in parent who forgot theirs.
-  const [pickPin] = useState(() => !hasPin() || (resettingPin() && account.signedIn));
-  const [step, setStep] = useState<Step>(
+  const pickPin = mayPickPin(accountsReady, account.signedIn ? account.email : undefined);
+  // A PIN needs a signed-in grown-up: one who skipped signing in picks it later.
+  const pinStep = pickPin || hasPin();
+  const [asked, setStep] = useState<Step>(
     !backFromSignIn ? 'who' : !agreedToPromise(saved) ? 'promise' : pickPin ? 'pin' : 'child',
   );
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
+  // Skipping sign-in skips the PIN too: it is picked later, once signed in.
+  const step = asked === 'pin' && !pinStep ? 'child' : asked;
   const [needsAccount] = useState(accountsReady && !account.signedIn);
-  const grownUpSteps = needsAccount
-    ? allGrownUpSteps
-    : allGrownUpSteps.filter((s) => s !== 'account');
+  const grownUpSteps = allGrownUpSteps.filter(
+    (s) => (s !== 'account' || needsAccount) && (s !== 'pin' || pinStep),
+  );
   const [family, setFamily] = useState<FamilyValues>({
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,

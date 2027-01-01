@@ -1,13 +1,15 @@
-import { Stack } from '@reactive/silk-native';
+import { Stack, Text } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { nextPage } from '@/account/nextPage';
+import { accountsReady } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { EnterPin, MakePin } from '@/grownUpPin/GrownUpGate';
-import { hasPin, resettingPin } from '@/grownUpPin/pin';
+import { EnterPin, GrownUpGate, MakePin } from '@/grownUpPin/GrownUpGate';
+import { hasPin, mayPickPin, resettingPin } from '@/grownUpPin/pin';
+import { BackButton } from '@/ui/BackButton';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
@@ -28,22 +30,41 @@ export function GrownUpPinPage() {
   const done = () => router.replace(next as never);
   // Saved PINs and logins are read once the page runs.
   const known = hydrated && account !== undefined;
-  const pickNew = known && (!hasPin() || (resettingPin() && account.signedIn) || oldTyped);
+  const email = known && account.signedIn ? account.email : undefined;
+  const pickNew = known && (mayPickPin(accountsReady, email) || oldTyped);
+  // Signed in with some other account than the one that made the PIN.
+  const otherAccount = known && !pickNew && hasPin() && resettingPin() && email !== undefined;
   return (
     <Page>
       <Screen.Screen options={{ title: 'Your grown-up PIN' }} />
       <Stack gap="5">
+        <BackButton fallback={next as never} style={styles.back} />
         <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         {!known ? (
           <Waiting text="One moment…" />
         ) : pickNew ? (
           <MakePin onDone={done} />
+        ) : !hasPin() ? (
+          // No PIN and nobody signed in: they sign in first.
+          <GrownUpGate onPass={done} />
         ) : (
-          <EnterPin title="Change your grown-up PIN" onPass={() => setOldTyped(true)} />
+          <>
+            {otherAccount ? (
+              <Text role="body" tone="secondary" style={styles.center}>
+                This PIN was made with a different grown-up account. To pick a new one, log in with
+                that account.
+              </Text>
+            ) : null}
+            <EnterPin title="Change your grown-up PIN" onPass={() => setOldTyped(true)} />
+          </>
         )}
       </Stack>
     </Page>
   );
 }
 
-const styles = StyleSheet.create({ middle: { alignSelf: 'center' } });
+const styles = StyleSheet.create({
+  middle: { alignSelf: 'center' },
+  back: { alignSelf: 'flex-start' },
+  center: { textAlign: 'center' },
+});

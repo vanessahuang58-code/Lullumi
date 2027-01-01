@@ -1142,7 +1142,13 @@ function Cover({
         value={hero.grade}
         onChange={pickGrade}
       />
-      {asked ? <GrownUpGate onPass={() => setGrade(asked)} about={copy.spookyGrade} /> : null}
+      {asked ? (
+        <GrownUpGate
+          onPass={() => setGrade(asked)}
+          about={copy.spookyGrade}
+          language={book.language ?? 'en'}
+        />
+      ) : null}
       <Choices
         label={copy.words}
         options={wordStretches.map((words) => ({

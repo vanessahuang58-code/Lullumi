@@ -95,15 +95,13 @@ describe('GrownUps', () => {
     expect(screen.getByText('All quiet')).toBeTruthy();
   });
 
-  it('has a family from before PINs pick one, with no maths question', async () => {
+  it('has a family from before PINs sign in before picking one, with no maths question', async () => {
     forgetPin();
     renderPage();
-    expect(await screen.findByText('Pick your grown-up PIN')).toBeTruthy();
+    expect(await screen.findByText('Make your grown-up PIN')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Log in or sign up' })).toBeTruthy();
     expect(screen.queryByRole('textbox')).toBeNull();
-    typePin('1357');
-    expect(await screen.findByText('Type it once more')).toBeTruthy();
-    typePin('1357');
-    expect(await screen.findByText('Child preferences')).toBeTruthy();
+    expect(screen.queryByText('Child preferences')).toBeNull();
   });
 
   it('goes from one section to another and back to all three', async () => {
