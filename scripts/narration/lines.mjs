@@ -1,6 +1,6 @@
 // Writes every sentence the recorded storyteller must be able to say, split the way the app
 // splits them, as a JSON list for record.py:
-//   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game}-lines.json
+//   node scripts/narration/lines.mjs <out.json> scripts/narration/{app,game,speaker}-lines.json
 // The lists after the first hold what the app's other speakers say, as `say` gets it.
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -8,13 +8,16 @@ import { registerHooks } from 'node:module';
 import { answerAsked } from '../../src/reader/answerAsked.ts';
 import { sentences } from '../../src/reading/recorded.ts';
 
-// The app's files import each other without `.ts`.
+// The app's files import each other without `.ts`, and from `@/` for `src/`.
+const src = new URL('../../src/', import.meta.url).href;
 registerHooks({
   resolve(name, context, next) {
-    return next(/^\.{1,2}\/[^.]+$/.test(name) ? `${name}.ts` : name, context);
+    const path = name.replace(/^@\//, src);
+    return next(path !== name || /^\.{1,2}\/[^.]+$/.test(name) ? `${path}.ts` : name, context);
   },
 });
 const { echoBits } = await import('../../src/reading/echo.ts');
+const { blurbFor } = await import('../../src/stories/starter/reading.ts');
 
 const root = `${import.meta.dirname}/../..`;
 
@@ -45,8 +48,12 @@ const lines = [];
 for (const id of books) {
   const [file] = globSync(`src/stories/{starter,starter/*,fables}/${id}.ts`, { cwd: root });
   const { default: story } = await import(`${root}/${file}`);
-  // The cover's speaker, and the ending's.
-  lines.push(`${story.title}. ${story.blurb}`, `For grown-ups: ${story.lesson}`);
+  // The cover's speaker, also before the app knows a name, and the ending's.
+  lines.push(
+    `${story.title}. ${story.blurb}`,
+    `${story.title}. ${blurbFor(story.blurb, '', 'your child')}`,
+    `For grown-ups: ${story.lesson}`,
+  );
   for (const levels of Object.values(story.text))
     for (const pages of Object.values(levels)) lines.push(...pages);
   for (const { ask, options } of story.choices ?? [])

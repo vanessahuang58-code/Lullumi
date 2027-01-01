@@ -73,7 +73,7 @@ export function FloatingPlace({
           <Pressable
             accessibilityRole="link"
             accessibilityLabel={place.title}
-            onPress={() => router.push(place.href)}
+            onPress={() => router.navigate(place.href)}
             style={styles.button}
           >
             {night ? (

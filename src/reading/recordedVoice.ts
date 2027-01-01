@@ -5,6 +5,7 @@ import type { TimeOfDay } from '@/modes/time';
 
 import { fetchOnce } from './fetchOnce';
 import {
+  hintWithWord,
   lineFile,
   listedAs,
   nameFile,
@@ -30,6 +31,8 @@ export interface Narration {
   /** The page showing and how many there are, so night's voice settles as the book goes on. */
   readonly page: number;
   readonly pages: number;
+  /** How loud the night has settled to, from 1; left out, 1. Only the loudness changes. */
+  readonly loudness?: number;
 }
 
 /** By day, with no name. */
@@ -98,7 +101,11 @@ export function prepareNarration(text: string, asWritten = false): Promise<void>
 
   const needed = slottedSentences(text, narration.name);
   if (asWritten) needed.push(...slottedSentences(text, ''));
-  const waiting = [...new Set(needed.flatMap(listedAs).map(lineFile))]
+  const listed = needed.flatMap((sentence) => [
+    ...listedAs(sentence),
+    ...(hintWithWord(sentence) ?? []),
+  ]);
+  const waiting = [...new Set(listed.map(lineFile))]
     .filter((file) => !fetched.has(file))
     .map((file) => fetchList(file, keepLines));
   if (!fetched.has(namesFile) && needed.some((sentence) => sentence.includes(nameSlot))) {
@@ -179,8 +186,10 @@ export function playClips(
   },
 ): void {
   stopClips();
-  const { time, page, pages } = narration;
-  const { rate, volume } = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
+  const { time, page, pages, loudness = 1 } = narration;
+  const step = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
+  const { rate } = step;
+  const volume = step.volume * loudness;
   const player = audio();
   const loading = new AbortController();
   const slow = setTimeout(() => finish(onError), loadMs);

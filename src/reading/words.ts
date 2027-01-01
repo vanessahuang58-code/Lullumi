@@ -156,6 +156,8 @@ const endPairs = new Set(['ck', 'ng']);
 export function soundParts(word: string): readonly string[] {
   const letters = word.replace(/[^\p{L}]/gu, '');
   if (letters.length <= 3) return [word];
+  // A stretched noise, as in "Baaaa!", has no parts to sound out.
+  if (/(\p{L})\1\1/u.test(word)) return [word];
 
   // The "e" of "some" stays silent in "some-one" and "some-thing".
   if (/^some(?!r)\p{L}{2}/u.test(letters)) return ['some', ...soundParts(letters.slice(4))];
@@ -204,7 +206,7 @@ export function soundParts(word: string): readonly string[] {
     if (joins) last[1] = at + 1;
     else groups.push([at, at + 1]);
   }
-  if (groups.length < 2) return [letters];
+  if (groups.length < 2) return [word];
 
   const cuts: number[] = [];
   for (let g = 1; g < groups.length; g++) {
@@ -233,8 +235,9 @@ export function soundParts(word: string): readonly string[] {
 
 /**
  * What a part of a word is recorded under, as "win[dow]": the same letters can
- * sound different in another word, as in "dow-ny".
+ * sound different in another word, as in "dow-ny". A word of one part is its own recording.
  */
 export function partInWord(parts: readonly string[], at: number): string {
+  if (parts.length === 1) return parts[0]!;
   return parts.map((part, i) => (i === at ? `[${part}]` : part)).join('');
 }

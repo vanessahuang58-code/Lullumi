@@ -20,7 +20,7 @@ const titles: Readonly<Record<string, string>> = {
   '/shop': 'Lumi shop',
   '/make': 'Make a story',
   '/try': 'Try your own story',
-  '/grown-ups': 'Settings',
+  '/grown-ups': 'Parent controls',
   '/world': 'Step into our world',
   '/contact': 'Contact',
   '/our-story': 'Our story',

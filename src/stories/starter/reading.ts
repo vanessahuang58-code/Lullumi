@@ -74,6 +74,16 @@ export function withName(text: string, childName: string): string {
   return text.replaceAll('{name}', () => childName);
 }
 
+/**
+ * What a book is about. While `childName` is empty, `yourChild` takes its place,
+ * with a capital where it opens a sentence.
+ */
+export function blurbFor(blurb: string, childName: string, yourChild: string): string {
+  if (childName) return withName(blurb, childName);
+  const started = yourChild.charAt(0).toUpperCase() + yourChild.slice(1);
+  return withName(blurb.replace(/(^|[.!?]”? )\{name\}/g, `$1${started}`), yourChild);
+}
+
 /** The story's pages in one version, with the child's name in place. */
 export function storyPages(
   story: StarterStory,
