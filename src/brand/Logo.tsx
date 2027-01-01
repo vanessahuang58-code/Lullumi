@@ -2,7 +2,7 @@ import { Image } from '@/ui/Image';
 
 import logo from '@/assets/brand/logo.png';
 
-/** Lullumi's logo: the purple star pup reading on the moon, on a rounded tile. */
+/** Lullumi's logo: one face over a book, half sunny fox and half moonlit wolf, on a rounded tile. */
 export function Logo({ size }: { readonly size: number }) {
   return (
     <Image
