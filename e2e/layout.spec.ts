@@ -154,15 +154,17 @@ for (const path of pages) {
     // which crashed "Try your own story". `SheetPart` tints on a canvas instead.
     await expect(page.locator('[style*="expo-image-tint"]')).toHaveCount(0);
 
-    // Friends hop in when a page opens; measure once everyone has landed.
-    await page.evaluate(() =>
-      Promise.allSettled(
-        document
-          .getAnimations()
-          .filter(({ effect }) => Number(effect?.getComputedTiming().endTime) < 5000)
-          .map(({ finished }) => finished),
-      ),
-    );
+    // The friends hop in over their captions; measure once everyone has landed.
+    if (path === 'crew') {
+      await page.evaluate(() =>
+        Promise.allSettled(
+          document
+            .getAnimations()
+            .filter(({ effect }) => Number(effect?.getComputedTiming().endTime) < 5000)
+            .map(({ finished }) => finished),
+        ),
+      );
+    }
 
     const width = page.viewportSize()!.width;
     const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
