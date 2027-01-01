@@ -19,6 +19,10 @@
 // A merge doesn't deploy this file. Deploy it with Cloudflare's API as a module Worker with
 // the bindings AI (Workers AI) and PICTURES (R2 bucket lullumi-pictures), on the routes
 // <host>/api/paint* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+//
+// Set up in Cloudflare beside it: a lifecycle rule on lullumi-pictures deletes what is under
+// painter/visitors/ after 2 days. The privacy policy (src/privacy/policy.ts) promises that, so
+// change the two together.
 
 export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
