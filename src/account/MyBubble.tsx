@@ -57,7 +57,8 @@ const styles = StyleSheet.create({
     height: 58,
     maxWidth: fluid(170, 20, 260),
     paddingLeft: 3,
-    paddingRight: 16,
+    // A small phone keeps the room for a short name.
+    paddingRight: fluid(10, 3.4, 16),
     borderRadius: 29,
     borderWidth: 1.5,
     borderColor: brand.silverEdge,

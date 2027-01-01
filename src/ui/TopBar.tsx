@@ -45,8 +45,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    gap: fluid(8, 1.1, 16),
-    paddingHorizontal: fluid(12, 2.4, 36),
+    gap: fluid(4, 2, 16),
+    paddingHorizontal: fluid(8, 2.4, 36),
   },
   strip: {
     ...StyleSheet.absoluteFill,
