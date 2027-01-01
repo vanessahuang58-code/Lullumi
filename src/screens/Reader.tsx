@@ -107,7 +107,7 @@ function NoBook() {
 
 function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
   return (
-    <Link href="/library" asChild>
+    <Link href="/library" dismissTo asChild>
       <Button tone="accent" variant={variant} size="lg">
         Go to the shelf
       </Button>

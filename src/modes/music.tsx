@@ -208,15 +208,18 @@ function canMix(): boolean {
   return typeof window !== 'undefined' && typeof window.AudioContext === 'function';
 }
 
+/** Tells an iPhone what the page's sound is for. In silent mode it mutes mixed sound unless it is playback. */
+function callPage(type: 'auto' | 'playback') {
+  const session = (navigator as { audioSession?: { type: string } }).audioSession;
+  if (session) session.type = type;
+}
+
 /**
  * The page's sound mixer, made the first time a night story plays. iPhone
  * browsers ignore a volume set on a song, but follow this mixer's.
  */
 function pageMixer(): AudioContext {
   if (context) return context;
-  // An iPhone in silent mode mutes mixed sound unless it is called playback.
-  const session = (navigator as { audioSession?: { type: string } }).audioSession;
-  if (session) session.type = 'playback';
   context = new window.AudioContext();
   return context;
 }
@@ -261,6 +264,7 @@ function NightStoryTune({
 
   useEffect(() => {
     if (!active) return;
+    callPage('playback');
     const mixer = pageMixer();
     const whole = mixer.createGain();
     const lullaby = mixer.createGain();
@@ -333,6 +337,8 @@ function NightStoryTune({
       setTimeout(() => {
         playing.forEach((voice) => voice.stop());
         whole.disconnect();
+        // While the page is called playback, an iPhone may refuse the microphone.
+        if (!knobs.current) callPage('auto');
       }, 1500);
     };
   }, [active]);

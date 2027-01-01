@@ -840,7 +840,7 @@ describe('Reader', () => {
 
   it('turns the lights off for the last page at night, then says goodnight', async () => {
     jest.useFakeTimers();
-    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true, storiesPerNight: 1 });
     renderReader('collected-clouds');
     await openAs('Arya');
     for (let i = 0; i < 7; i++) hearPage();
@@ -859,7 +859,7 @@ describe('Reader', () => {
 
   it('ends the book in the dark if the voice is cut off there', async () => {
     jest.useFakeTimers();
-    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true });
+    setMode({ choice: 'night', nightInteraction: 'listen', lightsOff: true, storiesPerNight: 1 });
     renderReader('collected-clouds');
     await openAs('Arya');
     for (let i = 0; i < 7; i++) hearPage();
@@ -868,9 +868,25 @@ describe('Reader', () => {
     act(() => (speak.mock.lastCall?.[1] as { onStopped: () => void }).onStopped());
     expect(await screen.findByText('Sweet dreams.')).toBeTruthy();
     expect(lastSaid()).toBe(page);
-    // It asks if the child is tired only once the lights are back on.
-    fireEvent.click(screen.getByRole('button', { name: /Lights on/ }));
-    expect(lastSaid()).toBe('Are you tired yet, Arya? Let’s continue tomorrow.');
+  });
+
+  it('asks if the child is tired, and goes dark only in the night’s last story, as a family starts', async () => {
+    jest.useFakeTimers();
+    setMode({ choice: 'night', nightInteraction: 'listen' });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 8; i++) hearPage();
+    expect(
+      await screen.findByText('Are you tired yet, Arya? Let’s continue tomorrow.'),
+    ).toBeTruthy();
+    expect(screen.queryByText('Lights off. Just listen.')).toBeNull();
+    cleanup();
+
+    save('tonight', { night: nightOf(new Date()), finished: 2 });
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    for (let i = 0; i < 7; i++) hearPage();
+    expect(await screen.findByText('Lights off. Just listen.')).toBeTruthy();
   });
 
   /** Reads the short book through by day. */
@@ -947,6 +963,8 @@ describe('Reader', () => {
       await makeHero();
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
       await waitFor(() => expect(loadSaved('hero-look')).toMatchObject({ hair: 'braids' }));
+      // Until the book is opened again, back still leads to the hero they just made.
+      expect(screen.getByText('Step 2 of 2')).toBeTruthy();
       cleanup();
       renderReader('dinosaur-who-ate-the-homework');
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();

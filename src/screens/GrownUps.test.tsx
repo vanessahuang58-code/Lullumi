@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { dayOf } from '@/family/days';
 import { promiseVersion } from '@/family/promise';
@@ -26,8 +26,13 @@ jest.mock('@/account/accounts', () => ({
   isTrying: () => mockTrying,
 }));
 
+let mockLeave: () => void;
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
+  useFocusEffect: (effect: () => () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(() => {
+      mockLeave = effect();
+    }, [effect]),
   Stack: { Screen: () => null },
 }));
 
@@ -196,6 +201,13 @@ describe('GrownUps', () => {
       expect(await screen.findByText('Needs 2 or more books each night.')).toBeTruthy();
       expect(loadSaved('mode-settings')).toMatchObject({ storiesPerNight: 1 });
     });
+  });
+
+  it('asks again after another page was opened over it', async () => {
+    await openSection('Night settings');
+    act(() => mockLeave());
+    expect(screen.getByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
+    expect(screen.queryByText('Falling asleep')).toBeNull();
   });
 
   it('asks a grown-up who agreed to an older promise again, and keeps the new OK', async () => {

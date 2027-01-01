@@ -31,7 +31,7 @@ jest.mock('@supabase/supabase-js', () => ({
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => ({}),
-  useRouter: () => ({ push: () => {} }),
+  useRouter: () => ({ navigate: () => {} }),
   useFocusEffect: () => {},
   Stack: { Screen: () => null },
 }));
