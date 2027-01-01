@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter, type Href } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
@@ -10,6 +10,7 @@ import { GoalCard } from '@/goals/GoalCard';
 import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
 import { getGoals, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
+import { hush } from '@/reading/speech';
 import { brand, playful, quill, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { Livens } from '@/ui/Livens';
@@ -82,6 +83,8 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const go = next && (goalInfo[next.goal].href as Href);
   const [all, setAll] = useState(false);
   useEscape(onClose);
+  // A goal still being read stops with the box.
+  useEffect(() => hush, []);
   if (all) return <GoalScroll next={next?.goal} onClose={onClose} />;
   return (
     <View style={styles.over} accessibilityViewIsModal>
