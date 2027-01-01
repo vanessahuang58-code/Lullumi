@@ -166,6 +166,12 @@ export class Tonight extends Entity {
 
 type TonightValues = Pick<Tonight, 'night' | 'finished' | 'sleepy'>;
 
+/** Whether tonight's stories are over, by the grown-up's number or the child's own yes. */
+export const storiesAsleep = (
+  { finished, sleepy }: Pick<Tonight, 'finished' | 'sleepy'>,
+  { storiesPerNight }: Pick<ModeSettings, 'storiesPerNight'>,
+): boolean => sleepy || finished >= storiesPerNight;
+
 const tonightKey = 'tonight';
 
 /**

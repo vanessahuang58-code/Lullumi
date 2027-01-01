@@ -3,6 +3,7 @@ import { Link } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import type { Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Image } from '@/ui/Image';
@@ -14,19 +15,22 @@ import { readerWords } from './readerWords';
 // The home page and library are in English, like the titles on them.
 const copy = readerWords.en;
 
-/** The book the child read last and hasn't finished, a tap away from its page; nothing when there is none. */
-export function KeepReading() {
+/**
+ * The book the child read last and hasn't finished, of any mood or one, a tap away from its page;
+ * nothing when there is none.
+ */
+export function KeepReading({ mood }: { readonly mood?: Mood }) {
   // What is saved is only known once the page is running.
   if (!useHydrated()) return null;
   return (
     <Suspense fallback={null}>
-      <LeftOff />
+      <LeftOff mood={mood} />
     </Suspense>
   );
 }
 
-function LeftOff() {
-  const [book] = useOpenBooks();
+function LeftOff({ mood }: { readonly mood: Mood | undefined }) {
+  const [book] = useOpenBooks(mood);
   if (!book) return null;
   return (
     <Link href={book.href} asChild>

@@ -230,6 +230,17 @@ describe('Library', () => {
     forget('favorites');
   });
 
+  it('goes on with a book for this time of day only', async () => {
+    save('open-books', [
+      { book: 'dinosaur-who-ate-the-homework', page: 4, optional: false },
+      { book: 'night-bakery', page: 3, optional: false },
+    ]);
+    await openLibrary('bedtime');
+    const link = screen.getByRole('link', { name: /^Keep reading/ });
+    expect(link.getAttribute('href')).toBe('/read?book=night-bakery&resume=1');
+    forget('open-books');
+  });
+
   it('puts the chosen kind in the address', () => {
     renderLibrary();
     fireEvent.click(screen.getByRole('radio', { name: /Daytime/ }));

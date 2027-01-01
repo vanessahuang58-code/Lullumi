@@ -6,10 +6,9 @@ import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { Sky } from '@/dashboard/Sky';
-import { getModeSettings, getTonight, nightOf } from '@/modes/settings';
+import { getModeSettings, getTonight, nightOf, storiesAsleep } from '@/modes/settings';
 import type { TimeOfDay } from '@/modes/time';
-import { timeForMood, useClock } from '@/modes/useMode';
-import { moodsOf } from '@/stories/catalog';
+import { moodAt, useClock } from '@/modes/useMode';
 import { brand, playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -32,14 +31,12 @@ let offered = false;
  * the book the child read last and hasn't finished, to go on with or to close.
  */
 export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
-  const { dayFrom, storiesPerNight } = useSuspense(getModeSettings);
-  const night = useClock((now) => nightOf(now, dayFrom), `${dayFrom}`);
-  const { finished, sleepy } = useSuspense(getTonight, { night });
-  // Only a book that opens now: the others sleep, and so do all of them after the night's last one.
-  const asleep = time === 'night' && (finished >= storiesPerNight || sleepy);
-  const book = useOpenBooks().find(
-    (left) => !asleep && moodsOf(left).some((mood) => timeForMood[mood] === time),
-  );
+  const modes = useSuspense(getModeSettings);
+  const night = useClock((now) => nightOf(now, modes.dayFrom), `${modes.dayFrom}`);
+  const tonight = useSuspense(getTonight, { night });
+  // Only a book that opens now: the others sleep, and so do all of them once the night's are over.
+  const [last] = useOpenBooks(moodAt[time]);
+  const book = time === 'night' && storiesAsleep(tonight, modes) ? undefined : last;
   const [open, setOpen] = useState(() => !offered && book !== undefined);
   useEffect(() => {
     offered = true;

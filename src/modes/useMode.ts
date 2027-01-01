@@ -56,6 +56,9 @@ export const timeForMood: Readonly<Record<Mood, TimeOfDay>> = {
   daytime: 'day',
 };
 
+/** The books that are awake at each time of day. */
+export const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
+
 /** Lets go of the vibe picked this visit when evening or morning comes, so Auto still turns. */
 export function useMoodUntilTheClockTurns() {
   const [, pick] = useWorldMood();

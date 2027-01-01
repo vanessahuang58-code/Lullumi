@@ -61,7 +61,7 @@ describe('Dashboard', () => {
   });
 
   // First, because the app is opened only once in this file.
-  it('offers the book left partway each time the app is opened, and only then', async () => {
+  it('offers the book left partway when the app is opened, and again after a while away', async () => {
     save('mode-settings', { choice: 'night' });
     save('open-books', [
       { book: 'dinosaur-who-ate-the-homework', page: 5, optional: false },

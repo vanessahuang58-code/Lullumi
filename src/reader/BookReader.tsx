@@ -26,11 +26,12 @@ import {
   getTonight,
   nightOf,
   sleepTonight,
+  storiesAsleep,
   type ModeSettings,
 } from '@/modes/settings';
 import { SleepyAsk } from '@/modes/SleepyAsk';
 import { timeOfDay } from '@/modes/time';
-import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { moodAt, useClock, useTimeOfDay } from '@/modes/useMode';
 import { asksIfSleepy, endsInTheDark, nightDepth, voiceAt } from '@/modes/windDown';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
@@ -275,7 +276,7 @@ function BookFlow({
   const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
   const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
   const restAt = steps.findIndex((step) => step.kind === 'rest');
-  const asleep = limited && (tonight.finished >= modes.storiesPerNight || tonight.sleepy);
+  const asleep = limited && storiesAsleep(tonight, modes);
   // Day and Night lay a book out in different steps, so a place is a page.
   const savedAt = steps.findIndex(
     (step) => step.kind === 'page' && step.pages.includes(bookmark.page),
@@ -324,11 +325,10 @@ function BookFlow({
   // At the grown-up's limit of books left partway, a new one waits until one is finished. Only
   // books for the same time of day count, so an adventure never keeps a bedtime book shut.
   // One finished before, or being tried, always opens.
-  const openBooks = useOpenBooks();
   const optional = !!reads[story.id] || (trying && book.cast !== undefined);
   // A book on both shelves goes by the time it is opened.
-  const mood = moodsOf(story).length > 1 ? (night ? 'bedtime' : 'daytime') : story.mood;
-  const unfinished = openBooks.filter((left) => !left.optional && moodsOf(left).includes(mood));
+  const mood = moodsOf(story).length > 1 ? moodAt[night ? 'night' : 'day'] : story.mood;
+  const unfinished = useOpenBooks(mood).filter((left) => !left.optional);
   const waits =
     !optional &&
     modes.unfinishedBooks !== null &&
