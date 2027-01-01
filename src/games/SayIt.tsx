@@ -1,6 +1,5 @@
-import { Button, Heading, Inline, Spinner, Stack, Text, Tooltip } from '@reactive/silk-native';
+import { Button, Heading, Inline, Spinner, Stack } from '@reactive/silk-native';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
 import { EarsNote } from '@/reading/EarsNote';
 import {
@@ -11,6 +10,7 @@ import {
   type Hearing,
   type Listener,
 } from '@/reading/listen';
+import { canHear } from '@/reading/listenTypes';
 import { hush, say } from '@/reading/speech';
 import { useWordToRead } from '@/ui/useWordToRead';
 import { useInFront } from '@/ui/useInFront';
@@ -112,8 +112,6 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
 
   // While the mic is open the speaker stays quiet, so the app can't hear its own voice.
   const quiet = mic !== 'off';
-  // Anything else that stops it is said in the note below, which can try again.
-  const canListen = hearing === 'ready' || hearing === 'needs-download';
   return (
     <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
@@ -143,9 +141,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
           </Button>
           {hearing === undefined || mic === 'readying' ? (
             <Spinner size="lg" />
-          ) : hearing === 'unavailable' ? (
-            <CantListen />
-          ) : !canListen ? null : mic === 'listening' ? (
+          ) : mic === 'listening' ? (
             <Button tone="accent" size="lg" onPress={() => listener.current?.stop()}>
               👂 Listening…
             </Button>
@@ -154,7 +150,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
               tone="accent"
               size="lg"
               accessibilityLabel={`Say ${word}`}
-              disabled={round.cheering}
+              disabled={round.cheering || !canHear(hearing)}
               onPress={() => void start(word)}
             >
               🎤 Say it!
@@ -163,7 +159,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
         </Inline>
         <EarsNote
           without="play another game"
-          hearing={hearing === 'needs-download' ? 'ready' : hearing}
+          hearing={hearing}
           onRetry={() => void hearingSupport().then(setHearing)}
         />
         {round.canSkip && mic === 'off' ? (
@@ -173,26 +169,5 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
         ) : null}
       </Stack>
     </GameShell>
-  );
-}
-
-/** The mic, shown off, where this device can't listen privately; a tap says why. */
-function CantListen() {
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger>
-        <Button tone="accent" size="lg" disabled accessibilityLabel="Say it, needs listening">
-          🎤 Say it!
-        </Button>
-        {/* A disabled button can swallow the tap, so a clear cover passes it to the tooltip. */}
-        <View style={StyleSheet.absoluteFill} />
-      </Tooltip.Trigger>
-      <Tooltip.Content>
-        <Text role="bodySm">
-          Listening works in Chrome on a computer, where it stays on the device. The iPhone app gets
-          it soon.
-        </Text>
-      </Tooltip.Content>
-    </Tooltip.Root>
   );
 }

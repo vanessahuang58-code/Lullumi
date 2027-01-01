@@ -110,8 +110,10 @@ describe('RepeatAfterMe', () => {
   it('tells what to do, then reads the page before its bits', async () => {
     await open('unavailable', 'intro', text);
     expect(lastWords()).toBe('Listen first.');
+    expect(glowing()).toBe('dark');
     await finishWords();
     expect(lastWords()).toBe(text);
+    expect(glowing()).toBe('dark');
     await finishWords();
     expect(lastWords()).toBe('Tansy runs down the lane.');
   });

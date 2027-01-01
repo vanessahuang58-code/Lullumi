@@ -6,6 +6,13 @@ export type Hearing = 'ready' | 'needs-download' | 'unavailable';
 /** Why listening failed: the microphone is off or missing, or the listener itself broke. */
 export type Deafness = 'blocked' | 'broken';
 
+/** Whether the child can be listened to, perhaps after a download. If not, `hearing` says why. */
+export function canHear(
+  hearing: Hearing | Deafness | undefined,
+): hearing is 'ready' | 'needs-download' {
+  return hearing === 'ready' || hearing === 'needs-download';
+}
+
 export interface ListenHandlers {
   /** The microphone is on: any question about using it was answered. */
   readonly onStart?: () => void;

@@ -9,7 +9,6 @@ import { heardWords, passes } from '@/reading/match';
 import { say } from '@/reading/speech';
 import { tokens } from '@/reading/words';
 import { buttonGlow } from '@/ui/buttonGlow';
-import { PickButton } from '@/ui/PickButton';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useInFront } from '@/ui/useInFront';
 
@@ -159,6 +158,7 @@ export function RepeatAfterMe({
           ) : null}
           <EarsNote
             hearing={ears.hearing}
+            downloading={ears.hearing === 'needs-download'}
             onRetry={() => {
               void ears.wake();
               // A turn opens the microphone only as it starts, so the bit starts over.
@@ -177,10 +177,12 @@ export function RepeatAfterMe({
             <ReadToMe size="small" text={check} />
           </Inline>
           <Inline gap="3" justify="center" wrap="wrap">
-            <PickButton onPress={onSaid}>⭐ We said it!</PickButton>
-            <PickButton variant="soft" onPress={again}>
+            <Button tone="accent" size="lg" onPress={onSaid}>
+              ⭐ We said it!
+            </Button>
+            <Button tone="accent" size="lg" variant="soft" onPress={again}>
               ↺ Again
-            </PickButton>
+            </Button>
           </Inline>
         </Stack>
       );
@@ -202,7 +204,9 @@ export function RepeatAfterMe({
 
 /** The words glowing in a phase, of a page whose bits these are. */
 export function glowingBit(phase: EchoPhase, bits: readonly EchoBit[]): EchoBit | undefined {
-  return 'bit' in phase ? bits[phase.bit] : undefined;
+  return phase.at === 'listen' || phase.at === 'turn' || phase.at === 'nudge'
+    ? bits[phase.bit]
+    : undefined;
 }
 
 /** Says some words as it appears. Another voice, such as 🔊, cuts it off. */
@@ -298,7 +302,10 @@ function ChildsTurn({
             return;
           }
           setEars('off');
-          if (failed) onDeaf(failed);
+          if (!failed) return;
+          // Not the child's silence, so it isn't asked for again.
+          opened.current = false;
+          onDeaf(failed);
         },
       });
     };
@@ -347,10 +354,12 @@ function ChildsTurn({
         <Progress value={gone * 100} accessibilityLabel="Time to say it" />
       </View>
       <Inline gap="3" justify="center" wrap="wrap">
-        <PickButton onPress={() => onDone('said')}>✓ I said it!</PickButton>
-        <PickButton variant="soft" onPress={onAgain}>
+        <Button tone="accent" size="lg" onPress={() => onDone('said')}>
+          ✓ I said it!
+        </Button>
+        <Button tone="accent" size="lg" variant="soft" onPress={onAgain}>
           🔊 Hear it again
-        </PickButton>
+        </Button>
       </Inline>
     </Stack>
   );

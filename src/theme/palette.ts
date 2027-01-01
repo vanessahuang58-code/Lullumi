@@ -254,9 +254,6 @@ export const icyLine = {
 /** The same line, resting: for a card that lights up only when it is pointed at. */
 export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
 
-/** How something to pick lights up when it is pointed at: a soft violet that also shows on pale panels. */
-export const pickLight = '#c9b6ff';
-
 /**
  * A loved book's heart button: a `face` the red heart stands out from, and gold
  * light round it. `night` is dimmer, for bedtime.

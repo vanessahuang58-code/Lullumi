@@ -6,9 +6,6 @@ import { GlowFrame } from '@/games/GlowFrame';
 import { Host } from '@/games/Host';
 import type { Earned } from '@/stickers/stickers';
 import { stickerWords } from '@/stickers/words';
-import { pickLight } from '@/theme/palette';
-import { PickButton } from '@/ui/PickButton';
-import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
 import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -63,20 +60,18 @@ export function LearnDone({
           )}
           <Inline gap="3" justify="center" wrap="wrap">
             {next ? (
-              <PickButton onPress={() => onLevel(next.id)}>
+              <Button tone="accent" size="lg" onPress={() => onLevel(next.id)}>
                 {`${next.icon} Try ${next.title}`}
-              </PickButton>
+              </Button>
             ) : null}
-            <PickButton variant="soft" onPress={onLevels}>
+            <Button tone="accent" variant="soft" size="lg" onPress={onLevels}>
               All levels
-            </PickButton>
-            <Livens light={pickLight} round={999}>
-              <PushLink href="/learn">
-                <Button tone="accent" variant="soft" size="lg">
-                  📚 Another book
-                </Button>
-              </PushLink>
-            </Livens>
+            </Button>
+            <PushLink href="/learn">
+              <Button tone="accent" variant="soft" size="lg">
+                📚 Another book
+              </Button>
+            </PushLink>
           </Inline>
         </Stack>
       </GlowFrame>
