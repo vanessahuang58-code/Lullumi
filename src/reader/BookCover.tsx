@@ -47,8 +47,8 @@ const styles = StyleSheet.create({
     right: 30,
     borderRadius: 14,
     overflow: 'hidden',
-    justifyContent: 'flex-end',
   },
+  // At the top: a book with many words on its first page is taller than the screen.
   plate: {
     margin: 14,
     paddingVertical: 12,

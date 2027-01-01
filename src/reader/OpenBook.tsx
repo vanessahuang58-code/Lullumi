@@ -426,16 +426,16 @@ const lyingDown = (aside: `${number}%`) =>
   css.keyframes({
     '0%': {
       transform: [
-        { perspective: 2000 },
+        { perspective: 2600 },
         { translateX: aside },
         { rotateX: '10deg' },
         { rotateY: '-32deg' },
-        { scale: 0.9 },
+        { scale: 0.8 },
       ],
     },
     '100%': {
       transform: [
-        { perspective: 2000 },
+        { perspective: 2600 },
         { translateX: '0%' },
         { rotateX: '0deg' },
         { rotateY: '0deg' },
