@@ -5,6 +5,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/family/days';
 import { promiseVersion } from '@/family/promise';
+import { forgetPin, setPin } from '@/grownUpPin/pin';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
@@ -41,10 +42,9 @@ function renderPage() {
   );
 }
 
-/** Answers the grown-up question, whose factors are 12 and 3 with Math.random at 0. */
-function answer(value: string) {
-  fireEvent.change(screen.getByRole('textbox'), { target: { value } });
-  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+/** Types a PIN on the number pad. */
+function typePin(pin: string) {
+  for (const digit of pin) fireEvent.click(screen.getByRole('button', { name: digit }));
 }
 
 describe('GrownUps', () => {
@@ -55,29 +55,44 @@ describe('GrownUps', () => {
     forget('language');
     forget('reader-settings');
     jest.spyOn(Math, 'random').mockReturnValue(0);
+    setPin('2468');
   });
   afterEach(() => {
     jest.restoreAllMocks();
   });
 
-  it('opens only for the right answer', async () => {
+  it('opens only for the right PIN', async () => {
     renderPage();
-    expect(await screen.findByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
-    answer('35');
-    expect(screen.getByTestId('wrong-answer')).toBeTruthy();
+    expect(await screen.findByText('Type your grown-up PIN')).toBeTruthy();
+    typePin('1357');
+    expect(screen.getByText('Not quite. 4 more tries before a short wait.')).toBeTruthy();
     expect(screen.queryByText('Safety notes ⓘ')).toBeNull();
-    answer('36');
+    typePin('2468');
     expect(await screen.findByText('Safety notes ⓘ')).toBeTruthy();
     expect(screen.getByTestId('no-notes')).toBeTruthy();
     // Nobody here has agreed to anything yet, so there is nothing to ask again.
     expect(screen.queryByText('Our promise changed')).toBeNull();
   });
 
+  it('asks a family from before PINs the grown-up question once, then a new PIN', async () => {
+    forgetPin();
+    renderPage();
+    expect(await screen.findByText('What is 12 × 3?')).toBeTruthy();
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '36' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByText('Pick your grown-up PIN')).toBeTruthy();
+    typePin('1357');
+    expect(await screen.findByText('Type it once more')).toBeTruthy();
+    typePin('1357');
+    expect(await screen.findByText('Safety notes ⓘ')).toBeTruthy();
+    expect(screen.getByText('Your grown-up PIN')).toBeTruthy();
+  });
+
   it('asks a grown-up who agreed to an older promise again, and keeps the new OK', async () => {
     save('family', { consentedAt: '2026-12-27T10:00:00Z', consentVersion: '2026-12-27b' });
     renderPage();
-    await screen.findByText('Grown-ups only: what is 12 × 3?');
-    answer('36');
+    await screen.findByText('Type your grown-up PIN');
+    typePin('2468');
     expect(await screen.findByText('Our promise changed')).toBeTruthy();
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: 'I agree' }));
@@ -88,7 +103,7 @@ describe('GrownUps', () => {
 
   it('lets a grown-up pick fewer new stories a day, or all the plan makes', async () => {
     renderPage();
-    answer('36');
+    typePin('2468');
     expect(await screen.findByText(/a day through March 4, then/)).toBeTruthy();
     const usual = screen.getByRole('radio', { name: '3' });
     expect(usual.getAttribute('aria-checked')).toBe('true');
@@ -104,7 +119,7 @@ describe('GrownUps', () => {
   it('shows a grown-up how many new stories were made today', async () => {
     save('story-limit', { perDay: null, day: dayOf(new Date()), made: 1 });
     renderPage();
-    answer('36');
+    typePin('2468');
     expect((await screen.findByTestId('made-today')).textContent).toBe('Made today: 1 of 2');
   });
 
@@ -113,7 +128,7 @@ describe('GrownUps', () => {
     try {
       mockPlan = { most: 1 };
       renderPage();
-      answer('36');
+      typePin('2468');
       expect(await screen.findByText(/The first story is free/)).toBeTruthy();
       expect(screen.queryByTestId('made-today')).toBeNull();
     } finally {
@@ -126,7 +141,7 @@ describe('GrownUps', () => {
     save('visits', { day: dayOf(new Date()), days: 5 });
     try {
       renderPage();
-      answer('36');
+      typePin('2468');
       expect((await screen.findByTestId('days-visited')).textContent).toContain('Lullumi: 5');
       expect(screen.getByTestId('made-today').textContent).toBe('Made today: 0 of 2');
     } finally {
@@ -137,7 +152,7 @@ describe('GrownUps', () => {
   it('lets a grown-up pick how books look, starting from the grade', async () => {
     save('reader-settings', { name: 'Mia', grade: '4' });
     renderPage();
-    answer('36');
+    typePin('2468');
     const open = await screen.findByRole('radio', { name: /^Open book.*our pick$/ });
     expect(open.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByRole('radio', { name: /^Chapter book/ }));
@@ -147,7 +162,7 @@ describe('GrownUps', () => {
 
   it('lets a grown-up pick the books’ language', async () => {
     renderPage();
-    answer('36');
+    typePin('2468');
     const english = await screen.findByRole('radio', { name: 'English' });
     expect(english.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByRole('radio', { name: 'Español' }));
@@ -157,7 +172,7 @@ describe('GrownUps', () => {
 
   it('links to the pages the true facts come from, once a grown-up asks', async () => {
     renderPage();
-    answer('36');
+    typePin('2468');
     const show = await screen.findByRole('button', { name: 'Show the sources' });
     expect(screen.queryByRole('link', { name: /NASA/ })).toBeNull();
     fireEvent.click(show);
@@ -168,7 +183,7 @@ describe('GrownUps', () => {
   it('changes the reading help, starting from our pick', async () => {
     save('reader-settings', { name: 'Mia' });
     renderPage();
-    answer('36');
+    typePin('2468');
     expect(
       (await screen.findByRole('radio', { name: 'Normal ⭐ our pick' })).getAttribute(
         'aria-checked',
@@ -184,7 +199,7 @@ describe('GrownUps', () => {
       notes: [{ at: 5, kind: 'worry', place: 'idea', said: 'my dad hits me', words: ['hits me'] }],
     });
     renderPage();
-    answer('36');
+    typePin('2468');
     expect(await screen.findByText('“my dad hits me”')).toBeTruthy();
     expect(screen.getByTestId('needs-look')).toBeTruthy();
     expect(screen.getByTestId('help')).toBeTruthy();

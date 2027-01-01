@@ -9,6 +9,7 @@ import { nextPage } from '@/account/nextPage';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
+import { afterSignIn } from '@/grownUpPin/afterSignIn';
 import { BackButton } from '@/ui/BackButton';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
@@ -52,7 +53,8 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  const leave = () => router.replace(next as never);
+  // Signed in: on to `next`, by way of the child's details and the grown-up PIN when this device has none.
+  const leave = () => router.replace(afterSignIn(next) as never);
 
   if (!accountsReady)
     return (
@@ -60,7 +62,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
         <Text role="body" tone="secondary" style={styles.center}>
           Grown-up accounts open very soon. Until then, everything works without one.
         </Text>
-        <Button tone="accent" size="lg" onPress={leave}>
+        <Button tone="accent" size="lg" onPress={() => router.replace(next as never)}>
           Keep going
         </Button>
       </Stack>
