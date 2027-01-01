@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 
 import { moodsOf, shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
+import { spookyBooks } from '@/stories/spooky';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -53,6 +54,10 @@ describe('Library', () => {
     mockSignedIn = false;
     mockSetParams.mockClear();
   });
+  afterEach(() => {
+    (spookyBooks as Set<string>).delete(stories[0]!.id);
+    forget('reader-settings');
+  });
 
   it('shows every story on the shelf', () => {
     renderLibrary();
@@ -80,6 +85,17 @@ describe('Library', () => {
     expect(story).toBeDefined();
     const row = screen.getByLabelText(new RegExp(`^${shelf}, \\d+ stories$`));
     expect(within(row).getByRole('img', { name: `Cover of ${story?.title}` })).toBeTruthy();
+  });
+
+  it.each([
+    ['2', 1],
+    ['3', 0],
+  ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
+    (spookyBooks as Set<string>).add(stories[0]!.id);
+    save('reader-settings', { name: 'Mia', grade });
+    renderLibrary();
+    await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
+    expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
   });
 
   it('counts one story as "1 story"', () => {
