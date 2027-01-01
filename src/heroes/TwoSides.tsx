@@ -10,6 +10,7 @@ export function TwoSides({
   ...props
 }: Omit<ViewProps, 'style'> & {
   readonly picture: ReactNode;
+  readonly children: ReactNode;
 }) {
   return (
     <View {...props} style={styles.sides}>
