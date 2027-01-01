@@ -106,7 +106,7 @@ export default {
   lesson:
     'Everyone gets nervous; a friend’s help and something that makes you feel safe can help you be brave.',
   artStyle:
-    'Dreamy, sparkly picture-book art in glowing watercolor with a soft galaxy shimmer: a moonlit fairy garden of giant silver-white moonflowers, tiny fairies in petal tutus with dragonfly wings, a big lily-pad stage lit by a thousand fireflies, an audience of beetles, bunnies and birds, spotted toadstools and rose petals, a fairy queen, a crown of moonflowers, soft lilacs, silvers and pinks, calm and magical. Luna is a small star pup with a softly glowing tail.',
+    'Dreamy, sparkly picture-book art in glowing watercolor with a soft galaxy shimmer: a moonlit fairy garden of giant silver-white moonflowers, tiny fairies in petal tutus with dragonfly wings, a big lily-pad stage lit by a thousand fireflies, an audience of beetles, bunnies and birds, spotted toadstools and rose petals, a fairy queen, a crown of moonflowers, soft lilacs, silvers and pinks, calm and magical. Luna is a small grey wolf pup with a glowing gold star on her head and a softly glowing tail.',
   scenes: [
     'Little Fern the fairy practicing; the child and Luna watching in the Moonflower Garden.',
     'Fern’s wings wobbling; Fern tripping over a rose petal.',

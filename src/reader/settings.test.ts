@@ -1,6 +1,13 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { Bookmark, ReaderSettings } from './settings';
+import {
+  Bookmark,
+  bookLengthOf,
+  bookLookOf,
+  nameSoundOf,
+  pageRestMs,
+  ReaderSettings,
+} from './settings';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
@@ -23,6 +30,38 @@ describe('Bookmark', () => {
       step: 0,
       picks: [],
     });
+  });
+});
+
+describe('how to say the name', () => {
+  const nameSound = { name: 'Lia', sound: 'leah' };
+
+  it('is kept for the name it was picked for, and no other', () => {
+    expect(ReaderSettings.process({ name: 'Lia', nameSound }).nameSound).toEqual(nameSound);
+    expect(nameSoundOf({ name: ' Lia ', nameSound })).toBe('leah');
+    expect(nameSoundOf({ name: 'Liam', nameSound })).toBeUndefined();
+    expect(nameSoundOf({ name: 'Lia', nameSound: null })).toBeUndefined();
+  });
+
+  it.each(['leah', { name: 'Lia' }, { name: 'Lia', sound: '../x' }, null])(
+    'drops a saved value that is not one (%j)',
+    (saved) => {
+      expect(ReaderSettings.process({ nameSound: saved } as never)).not.toHaveProperty('nameSound');
+    },
+  );
+});
+
+describe('how books look', () => {
+  it('goes by the grade until a grown-up picks', () => {
+    expect(bookLookOf({ bookLook: null, grade: '2' })).toBe('picture');
+    expect(bookLookOf({ bookLook: null, grade: '3' })).toBe('open');
+    expect(bookLookOf({ bookLook: 'picture', grade: '5' })).toBe('picture');
+    expect(bookLookOf({ bookLook: 'chapter', grade: 'K' })).toBe('chapter');
+  });
+
+  it('drops a saved look this version doesn’t know', () => {
+    expect(ReaderSettings.process({ bookLook: 'scroll' } as never)).not.toHaveProperty('bookLook');
+    expect(ReaderSettings.process({ bookLook: 'open' }).bookLook).toBe('open');
   });
 });
 
@@ -57,6 +96,15 @@ describe('ReaderSettings', () => {
     });
   });
 
+  it('keeps how to repeat after the storyteller, and drops answers it does not know', () => {
+    const echo = { echoWait: 'longer', echoExplained: true } as const;
+    expect(ReaderSettings.process(echo)).toEqual({ id: 'reader', name: '', ...echo });
+    expect(ReaderSettings.process({ echoWait: 9, echoExplained: 1 } as never)).toEqual({
+      id: 'reader',
+      name: '',
+    });
+  });
+
   it('drops easier or harder words a grade has no version for', () => {
     expect(ReaderSettings.process({ grade: 'pre', words: 'easier' })).toEqual({
       id: 'reader',
@@ -75,5 +123,48 @@ describe('ReaderSettings', () => {
       id: 'reader',
       name: '',
     });
+  });
+
+  it('keeps saved reading help and drops values it does not know', () => {
+    expect(
+      ReaderSettings.process({
+        name: 'Arya',
+        wordHelp: false,
+        pageRest: 'sometimes' as never,
+        echoWait: 'longer',
+      }),
+    ).toEqual({
+      id: 'reader',
+      name: 'Arya',
+      wordHelp: false,
+      echoWait: 'longer',
+    });
+  });
+});
+
+describe('pageRestMs', () => {
+  it('rests a short page a little and a long page a little more, within bounds', () => {
+    expect(pageRestMs('normal', 5)).toBe(1000);
+    expect(pageRestMs('normal', 50)).toBe(2000);
+    expect(pageRestMs('normal', 400)).toBe(3000);
+    expect(pageRestMs('short', 50)).toBe(1000);
+    expect(pageRestMs('short', 400)).toBe(1500);
+  });
+
+  it('does not rest when the grown-up turns it off', () => {
+    expect(pageRestMs('off', 200)).toBe(0);
+  });
+
+  it('keeps a saved choice it knows and drops one it does not', () => {
+    expect(ReaderSettings.process({ pageRest: 'short' }).pageRest).toBe('short');
+    expect(ReaderSettings.process({ pageRest: 'long' as never }).pageRest).toBeUndefined();
+  });
+});
+
+describe('bookLengthOf', () => {
+  it('is short for the youngest until the family picks', () => {
+    expect(bookLengthOf({ bookLength: null, grade: 'K' })).toBe('short');
+    expect(bookLengthOf({ bookLength: null, grade: '1' })).toBe('medium');
+    expect(bookLengthOf({ bookLength: 'long', grade: 'pre' })).toBe('long');
   });
 });
