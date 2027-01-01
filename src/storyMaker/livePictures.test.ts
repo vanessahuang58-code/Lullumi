@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
+import { newLook } from '@/artStyles/photo/newLook';
 import { AvatarLook } from '@/avatar/look';
 import { promiseVersion } from '@/family/promise';
 import { forget, save } from '@/storage/device';
@@ -11,6 +12,7 @@ import {
   picturesFor,
   sceneForPainter,
   starOf,
+  styleOf,
   typedNames,
 } from './livePictures';
 import { paintedChild } from './paintedChild';
@@ -129,6 +131,38 @@ it('turns every answer into a picture or a reason, never an error', async () => 
     throw new Error('offline');
   }) as unknown as typeof fetch;
   expect(await paintPage(at, 's', 'st', offline)).toEqual({ reason: 'unavailable' });
+});
+
+describe('the look the painter gets', () => {
+  const story = { mood: 'daytime', artStyle: 'soft watercolor' } as Parameters<
+    typeof styleOf
+  >[0]['story'];
+  // Five colors and the longest words for each part: as long as a new look gets.
+  const longest = newLook(
+    {
+      palette: ['#eab632', '#fbe04d', '#7d7f3b', '#93c455', '#a3b594'],
+      brightness: 0.2,
+      vividness: 0.5,
+      contrast: 0.9,
+      paper: 0.6,
+    },
+    'watercolor',
+  );
+
+  it('is the one made from a photo, before the best fit', () => {
+    expect(styleOf({ story, pictureStyle: 14, newLook: longest })).toBe(
+      `${longest.recipe} Light: ${longest.light}.`,
+    );
+  });
+
+  it('is calm at bedtime, and short enough for the painter', () => {
+    const style = styleOf({ story: { ...story, mood: 'bedtime' }, newLook: longest });
+    expect(style).toContain(longest.recipe);
+    expect(style).toContain('a dim, warm evening');
+    expect(style).not.toContain(longest.light);
+    // maxStyle in cloudflare/painter.js.
+    expect(style.length).toBeLessThanOrEqual(1200);
+  });
 });
 
 describe('who stars in the pictures', () => {

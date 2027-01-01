@@ -181,8 +181,18 @@ export async function paintPage(
   return { reason: 'unavailable' };
 }
 
-/** The look the family picked, in words for the painter, or the story's own. */
-function styleOf({ story, pictureStyle }: Pick<MadeStory, 'story' | 'pictureStyle'>): string {
+/** The light in a bedtime story, whatever the light in the family's photo. */
+const bedtimeLight =
+  'a dim, warm evening for a bedtime book, still and quiet, with all these colors softened';
+
+/** The look the family picked or made from a photo, in words for the painter, or the story's own. */
+export function styleOf({
+  story,
+  pictureStyle,
+  newLook,
+}: Pick<MadeStory, 'story' | 'pictureStyle' | 'newLook'>): string {
+  if (newLook)
+    return `${newLook.recipe} Light: ${story.mood === 'bedtime' ? bedtimeLight : newLook.light}.`;
   const picked = pictureStyle === undefined ? undefined : artStyle(pictureStyle);
   return picked ? `${picked.name}: ${picked.look}` : story.artStyle;
 }
@@ -218,7 +228,7 @@ export const mayPaint = async () => (await familyOk()) === 'today';
  * day once the picture maker's daily pictures are used up.
  */
 export function useLivePictures(
-  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends' | 'pictureStyle'>,
+  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends' | 'pictureStyle' | 'newLook'>,
   fallback: Picture,
 ): readonly Picture[] {
   const look = useSuspense(getAvatarLook);

@@ -4,6 +4,7 @@ import { isTrying } from '@/account/accounts';
 import { getAccount } from '@/account/session';
 import { daysVisited, savedVisits } from '@/account/visits';
 import { styleForStory } from '@/artStyles/forStory';
+import type { Look, NewLook } from '@/artStyles/photo/newLook';
 import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
@@ -63,6 +64,8 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The art style of its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
+  /** A look made from the family's photo, which its pictures have instead of pictureStyle. */
+  readonly newLook?: NewLook;
   /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
   readonly friends: readonly StoryFriend[] = [];
 
@@ -84,7 +87,10 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'> &
+type SavedStory = Pick<
+  MadeStory,
+  'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle' | 'newLook'
+> &
   Partial<Pick<MadeStory, 'friends'>>;
 
 /** Where the device keeps a story's painted pages, and how their child was described. */
@@ -129,8 +135,8 @@ function savedNotebook(): Notebook {
 
 /** What the screen asks for; the notebook is added here. */
 export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
-  /** The art style the family picked; the story's best fit is saved when it doesn't suit it. */
-  readonly pictureStyle?: number;
+  /** The look the family picked; the story's best fit is saved when a style doesn't suit it. */
+  readonly look?: Look;
 };
 
 class NoStoryLeftError extends Error {
@@ -144,7 +150,7 @@ class NoStoryLeftError extends Error {
 async function makeAndKeep(
   make: () => Promise<
     Pick<SavedStory, 'kind' | 'heard' | 'place'> &
-      Partial<Pick<SavedStory, 'pictureStyle' | 'friends'>> &
+      Partial<Pick<SavedStory, 'pictureStyle' | 'newLook' | 'friends'>> &
       Pick<MadeStoryValues, 'story'>
   >,
   onKeep?: () => void,
@@ -170,6 +176,7 @@ async function makeAndKeep(
     heard: made.heard,
     place: made.place,
     pictureStyle: made.pictureStyle,
+    ...(made.newLook && { newLook: made.newLook }),
     friends: made.friends ?? [],
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));
@@ -186,7 +193,7 @@ const madeSchema = {
 
 /** Makes a new story from the family's idea, and writes what it used in the child's notebook. */
 export const makeStory = new Endpoint(
-  ({ pictureStyle, ...input }: MakeStoryInput) => {
+  ({ look, ...input }: MakeStoryInput) => {
     let entry: NotebookEntry;
     return makeAndKeep(
       async () => {
@@ -201,8 +208,9 @@ export const makeStory = new Endpoint(
               bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
               scenes: made.story.scenes,
             },
-            pictureStyle,
+            typeof look === 'number' ? look : undefined,
           ),
+          ...(typeof look === 'object' && { newLook: look }),
         };
       },
       // Read the notebook again: another story may have been made meanwhile.

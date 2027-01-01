@@ -6,6 +6,7 @@ import { isTrying } from '@/account/accounts';
 import { agreedToToday } from '@/account/promiseOk';
 import { getAccount } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
+import type { Look } from '@/artStyles/photo/newLook';
 import { useToday } from '@/family/days';
 import { getFamilyProfile } from '@/family/profile';
 import { wordGradeOf } from '@/reader/autopilot';
@@ -90,14 +91,14 @@ export function useStoryStarter() {
   const makeFrom = (
     storyIdea: string,
     storyKind: StoryKind | undefined,
-    { pictureStyle, from }: { readonly pictureStyle?: number; readonly from?: Spark } = {},
+    { look, from }: { readonly look?: Look; readonly from?: Spark } = {},
   ) =>
     open(async () => {
       const result = await ctrl.fetch(makeStory, {
         idea: storyIdea,
         ...(storyKind && { kind: storyKind }),
         ...(from && { spark: from }),
-        ...(pictureStyle !== undefined && { pictureStyle }),
+        ...(look !== undefined && { look }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         length: bookLengthOf(settings),
         // Words the child's books use now, as Autopilot or a grown-up set them.
@@ -180,10 +181,9 @@ export function useStoryStarter() {
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi. */
-    make: (pictureStyle?: number) => {
+    make: (look?: Look) => {
       const checked = kindWords.finish();
-      if (!checked.worried)
-        void makeFrom(checked.text, spark?.kind ?? kind, { pictureStyle, from: spark });
+      if (!checked.worried) void makeFrom(checked.text, spark?.kind ?? kind, { look, from: spark });
     },
     /** Checks what the child typed and makes a true book, unless it worried Lumi. */
     makeTrue: (book: TrueBookInput) => {

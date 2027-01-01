@@ -11,24 +11,27 @@ import {
   Tooltip,
   useTheme,
 } from '@reactive/silk-native';
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { brand, lavender } from '@/theme/palette';
 import { ClearableBox, clearRoom } from '@/ui/ClearableBox';
 
 import type { ArtStyle } from './catalog';
+import type { Look, NewLook } from './photo/newLook';
+import { PhotoMatch } from './photo/PhotoMatch';
 import type { Ranked } from './recommend';
 import { stylePicture } from './samples';
+import { Swatches } from './Swatches';
 
 interface Props {
   /** The best fits for the story, best first. */
   readonly top: readonly Ranked<ArtStyle>[];
   /** Every other style that may be used for it, best first. */
   readonly more: readonly Ranked<ArtStyle>[];
-  /** The picked style's number; nothing picked means the best fit. */
-  readonly picked: number | undefined;
-  readonly onPick: (number: number | undefined) => void;
+  /** Nothing picked means the best fit. */
+  readonly picked: Look | undefined;
+  readonly onPick: (look: Look | undefined) => void;
 }
 
 /** Families spell colours both ways; search treats them the same. */
@@ -48,10 +51,16 @@ const aboutLooks =
 export function StylePicker({ top, more, picked, onPick }: Props) {
   const [showMore, setShowMore] = useState(false);
   const [search, setSearch] = useState('');
+  // The style last picked from a photo leads the row from then on: it can be any of them, and
+  // the family should see that their tap picked it.
+  const [matched, setMatched] = useState<Look | undefined>(undefined);
+  const rowView = useRef<ComponentRef<typeof ScrollView>>(null);
   // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
-  const pickedMore = more.find((r) => r.style.number === picked);
-  const row = pickedMore ? [...top, pickedMore] : top;
-  const rest = pickedMore ? more.filter((r) => r !== pickedMore) : more;
+  const leads = ({ style }: Ranked<ArtStyle>) => style.number === matched;
+  const kept = more.filter((r) => r.style.number === picked || leads(r));
+  const all = [...top, ...kept];
+  const row = [...all.filter(leads), ...all.filter((r) => !leads(r))];
+  const rest = more.filter((r) => !kept.includes(r));
   const words = spelling(search.trim());
   const found = words
     ? [...top, ...more].filter(({ style }) =>
@@ -81,14 +90,26 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
         <Tooltip.Content>{aboutLooks}</Tooltip.Content>
       </Tooltip.Root>
       <ScrollView
+        ref={rowView}
         horizontal
         contentContainerStyle={styles.row}
         accessibilityRole="radiogroup"
         accessibilityLabelledBy="story-look"
         testID="style-picks"
       >
-        {row.map((r, i) => card(r, i < top.length ? i : undefined))}
+        {typeof picked === 'object' ? (
+          <NewLookCard look={picked} onDrop={() => onPick(undefined)} />
+        ) : null}
+        {row.map((r) => card(r, top.includes(r) ? top.indexOf(r) : undefined))}
       </ScrollView>
+      <PhotoMatch
+        styles={[...top, ...more].map((r) => r.style)}
+        onPick={(look) => {
+          setMatched(look);
+          onPick(look);
+          rowView.current?.scrollTo({ x: 0, animated: false });
+        }}
+      />
       {more.length ? (
         showMore ? (
           <Stack gap="3" testID="more-styles">
@@ -248,6 +269,39 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
         </Dialog.Root>
       ) : null}
     </>
+  );
+}
+
+/** The look made from the family's photo, picked until they tap it or pick a style. */
+function NewLookCard({ look, onDrop }: { readonly look: NewLook; readonly onDrop: () => void }) {
+  const byDay = useTheme().theme.colorScheme === 'light';
+  return (
+    <Card
+      interactive="true"
+      padding="0"
+      radius="lg"
+      style={[styles.card, styles.picked, byDay && styles.pickedByDay]}
+      accessibilityRole="radio"
+      accessibilityLabel={`Your new look. ${look.look}`}
+      {...a11yState({ checked: true })}
+      onPress={onDrop}
+      testID="picked-new-look"
+    >
+      <View style={styles.art}>
+        <Swatches palette={look.palette} style={styles.picture} />
+        <Text role="bodySm" style={[styles.badge, styles.check]}>
+          ✓ Picked
+        </Text>
+      </View>
+      <Stack gap="1" style={styles.words}>
+        <Heading level="4" size="sm">
+          Your new look
+        </Heading>
+        <Text role="bodySm" tone="secondary">
+          {look.look}
+        </Text>
+      </Stack>
+    </Card>
   );
 }
 

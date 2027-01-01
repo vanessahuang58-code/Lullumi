@@ -6,6 +6,7 @@ import { StyleSheet } from 'react-native';
 
 import { PromiseUpdateLink } from '@/account/PromiseUpdate';
 import { artStyles } from '@/artStyles/catalog';
+import type { Look } from '@/artStyles/photo/newLook';
 import { recommend } from '@/artStyles/recommend';
 import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
@@ -160,7 +161,7 @@ function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
   const { spark } = starter;
   const idea = toldIdea(starter.idea, spark);
   const kind = spark?.kind ?? starter.kind;
-  const [picked, setPicked] = useState<number | undefined>(undefined);
+  const [look, setLook] = useState<Look | undefined>(undefined);
   // Worked out again as the child types (without holding up typing).
   const lookFor = useDeferredValue(idea);
   const looks = useMemo(
@@ -168,13 +169,14 @@ function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
     [lookFor, kind],
   );
   // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
-  const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
-    ? picked
-    : undefined;
+  const picked =
+    typeof look === 'object' || [...looks.top, ...looks.more].some((r) => r.style.number === look)
+      ? look
+      : undefined;
   return (
     <>
-      <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
-      <MakeRow starter={starter} make={() => starter.make(pickedStyle)} />
+      <StylePicker top={looks.top} more={looks.more} picked={picked} onPick={setLook} />
+      <MakeRow starter={starter} make={() => starter.make(picked)} />
     </>
   );
 }

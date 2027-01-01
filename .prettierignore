@@ -22,3 +22,6 @@ src/artStyles/catalog.json
 # The name listener, as its makers ship it.
 public/name-listener/*.js
 public/toy-cutter/
+# The photo matcher, as scripts/art-match/photo-match/train.py writes it.
+src/artStyles/photo/network.json
+src/artStyles/photo/library.json
