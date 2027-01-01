@@ -12,6 +12,7 @@ import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
 import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
+import { spookyBooks } from '@/stories/spooky';
 import clouds from '@/stories/starter/collected-clouds';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
@@ -193,6 +194,58 @@ function setMode(values: Partial<ModeSettingsValues>) {
   save('mode-settings', { choice: 'day', ...values });
 }
 
+/** Answers the grown-up question, whose factors are 12 and 3 with Math.random at 0. */
+function answerGrownUpQuestion() {
+  fireEvent.change(screen.getByLabelText('Grown-ups only: what is 12 × 3?'), {
+    target: { value: '36' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+}
+
+describe('a spooky book', () => {
+  // Stands in for the real ones, so these tests don't depend on which are in the library.
+  const shelf = spookyBooks as Set<string>;
+  beforeEach(() => {
+    localStorage.clear();
+    for (const name of ['reader-settings', 'spooky-books']) save(name, {});
+    setMode({ choice: 'day' });
+    shelf.add('night-bakery');
+    jest.spyOn(Math, 'random').mockReturnValue(0);
+  });
+  afterEach(() => {
+    shelf.delete('night-bakery');
+    jest.restoreAllMocks();
+  });
+
+  // By text: finding a button by role reads every element's styles, which is slow on a busy computer.
+  const locked = () => screen.findByText(/a bit spooky/);
+
+  it.each([undefined, 'pre', 'K', '1', '2'])('is locked for grade %s', async (grade) => {
+    if (grade) save('reader-settings', { name: 'Mia', grade });
+    renderReader('night-bakery');
+    expect(await locked()).toBeTruthy();
+    expect(screen.queryByText(/Open the book/)).toBeNull();
+  });
+
+  it.each(['3', '4', '5'])('opens for grade %s', async (grade) => {
+    save('reader-settings', { name: 'Mia', grade });
+    renderReader('night-bakery');
+    expect(await screen.findByText(/Open the book/)).toBeTruthy();
+  });
+
+  it('opens early when a grown-up answers, and stays open', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1' });
+    renderReader('night-bakery');
+    await locked();
+    fireEvent.click(screen.getByText('Grown-ups: open this book'));
+    answerGrownUpQuestion();
+    expect(await screen.findByText(/Open the book/)).toBeTruthy();
+    cleanup();
+    renderReader('night-bakery');
+    expect(await screen.findByText(/Open the book/)).toBeTruthy();
+  });
+});
+
 describe('Reader', () => {
   beforeEach(() => {
     mockWaits = false;
@@ -208,6 +261,7 @@ describe('Reader', () => {
 
   afterEach(() => {
     jest.useRealTimers();
+    jest.restoreAllMocks();
   });
 
   it('says so when the book is not on the shelf', async () => {
@@ -228,6 +282,31 @@ describe('Reader', () => {
     expect(screen.queryByPlaceholderText("Child's name")).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Change' }));
     expect((screen.getByPlaceholderText("Child's name") as HTMLInputElement).value).toBe('Mia');
+  });
+
+  it('lets only a grown-up move a child up to the grades with spooky books', async () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0);
+    save('reader-settings', { name: 'Mia', grade: '1', words: 'right' });
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: 'Change' }));
+    const grade = (name: string) => screen.getByRole('radio', { name });
+    fireEvent.click(grade('2nd'));
+    expect(grade('2nd').getAttribute('aria-checked')).toBe('true');
+    expect(screen.queryByText(/Grown-ups only/)).toBeNull();
+
+    fireEvent.click(grade('4th'));
+    expect(grade('4th').getAttribute('aria-checked')).toBe('false');
+    expect(grade('2nd').getAttribute('aria-checked')).toBe('true');
+    answerGrownUpQuestion();
+    expect(grade('4th').getAttribute('aria-checked')).toBe('true');
+    expect(screen.queryByText(/Grown-ups only/)).toBeNull();
+  });
+
+  it('asks a grown-up on a first visit too, before any name is saved', async () => {
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('radio', { name: '3rd' }));
+    expect(screen.getByRole('radio', { name: '3rd' }).getAttribute('aria-checked')).toBe('false');
+    expect(screen.getByText(/Grown-ups only/)).toBeTruthy();
   });
 
   it('opens straight away as the saved hero', async () => {

@@ -14,6 +14,7 @@ import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
 import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
+import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
@@ -56,8 +57,10 @@ import {
   stretchFor,
   withName,
 } from '@/stories/starter/reading';
+import { readyForSpooky } from '@/stories/spooky';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
+import { tapSounds } from '@/ui/tapSounds';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
@@ -766,7 +769,7 @@ function BookFlow({
           </Pager.Page>
         ))}
       </Pager.Root>
-      <Inline justify="between" align="center" style={styles.bar}>
+      <Inline justify="between" align="center" style={styles.bar} {...tapSounds.quiet}>
         <Button
           variant="ghost"
           tone="neutral"
@@ -1034,6 +1037,8 @@ function Cover({
   const copy = readerWords[book.language ?? 'en'];
   const wayBack = useWayBack(copy);
   const [changing, setChanging] = useState(!known);
+  /** The grade picked that waits for a grown-up. */
+  const [asked, setAsked] = useState<SchoolGrade>();
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -1043,6 +1048,17 @@ function Cover({
   });
 
   const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
+
+  function setGrade(grade: SchoolGrade) {
+    setAsked(undefined);
+    onHeroChange({ grade, words: stretchFor(grade, hero.words) });
+  }
+
+  /** A child can't move up to the spooky books alone. */
+  function pickGrade(grade: SchoolGrade) {
+    if (readyForSpooky(grade) && !readyForSpooky(hero.grade)) setAsked(grade);
+    else setGrade(grade);
+  }
 
   /** Opens the book once the name is checked, if a kind name is left. */
   function whenNamed(open: (heroName: string) => void) {
@@ -1074,7 +1090,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
-      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} night={night} />
     </Inline>
   );
   const reading = (
@@ -1083,8 +1099,15 @@ function Cover({
         label={copy.schoolGrade}
         options={schoolGrades.map((grade) => ({ value: grade, text: copy.grades[grade] }))}
         value={hero.grade}
-        onChange={(grade) => onHeroChange({ grade, words: stretchFor(grade, hero.words) })}
+        onChange={pickGrade}
       />
+      {asked ? (
+        <GrownUpQuestion
+          onPass={() => setGrade(asked)}
+          about={copy.spookyGrade}
+          words={copy.grownUpQuestion}
+        />
+      ) : null}
       <Choices
         label={copy.words}
         options={wordStretches.map((words) => ({

@@ -16,14 +16,14 @@ export function OwnShelves({ mood }: { readonly mood?: Mood }) {
   if (loved.length + made.length === 0) {
     return (
       <Text role="body" tone="secondary">
-        Books you give a heart 💜 and stories you make will show up here first.
+        Books you give a heart ❤️ and stories you make will show up here first.
       </Text>
     );
   }
   return (
     <>
       {loved.length > 0 && (
-        <ShelfRow name="💜 My Favorites" books={loved.map((story) => ({ story }))} />
+        <ShelfRow name="❤️ My Favorites" books={loved.map((story) => ({ story }))} />
       )}
       <MadeShelf made={made} />
     </>

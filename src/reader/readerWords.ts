@@ -1,3 +1,4 @@
+import { englishGrownUpQuestion, type GrownUpQuestionWords } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import type { ClawWords } from '@/modes/ClawMachine';
 import { englishPrizeWords, type PrizeWords } from '@/prizes/MysteryPrize';
@@ -42,6 +43,9 @@ export interface ReaderWords {
   /** Says who the hero is and the grade the words fit, once both are set. */
   readonly starring: (name: string, grade: SchoolGrade) => string;
   readonly change: string;
+  /** Why a move up to this grade needs a grown-up. */
+  readonly spookyGrade: string;
+  readonly grownUpQuestion: GrownUpQuestionWords;
   readonly print: string;
   readonly storySoFar: string;
   readonly readItToMe: string;
@@ -110,6 +114,8 @@ const en: ReaderWords = {
     return `⭐ Starring ${name} · ${/^\d/.test(grade) ? `${label} grade` : label}`;
   },
   change: 'Change',
+  spookyGrade: 'From 3rd grade on, the spooky books open too, so a grown-up picks this one.',
+  grownUpQuestion: englishGrownUpQuestion,
   print: '🖨️ Print',
   storySoFar: 'The story so far',
   readItToMe: 'Read it to me',
@@ -181,6 +187,13 @@ const es: ReaderWords = {
   starring: (name, grade) =>
     `⭐ Protagonista: ${name} · ${es.grades[grade]}${/^\d/.test(grade) ? ' grado' : ''}`,
   change: 'Cambiar',
+  spookyGrade:
+    'Desde 3.º también se abren los libros de miedo, así que este grado lo elige un adulto.',
+  grownUpQuestion: {
+    ask: (sum) => `Solo para adultos: ¿cuánto es ${sum}?`,
+    open: 'Abrir',
+    notQuite: 'Casi. Aquí tienes otra.',
+  },
   print: '🖨️ Imprimir',
   storySoFar: 'La historia hasta ahora',
   readItToMe: 'Léemelo',
@@ -277,6 +290,12 @@ const zh: ReaderWords = {
   readThisPage: '给我读这一页',
   starring: (name, grade) => `⭐ 主角：${name} · ${zh.grades[grade]}`,
   change: '修改',
+  spookyGrade: '从三年级起，吓人的书也会打开，所以这个年级要由大人来选。',
+  grownUpQuestion: {
+    ask: (sum) => `请大人回答：${sum} 等于多少？`,
+    open: '打开',
+    notQuite: '不太对，再来一题。',
+  },
   print: '🖨️ 打印',
   storySoFar: '前面的故事',
   readItToMe: '读给我听',
