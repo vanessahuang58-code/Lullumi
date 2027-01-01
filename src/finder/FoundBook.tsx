@@ -58,7 +58,11 @@ const styles = StyleSheet.create({
   stacked: { ...card, flex: 1 },
   cover: { width: 96, height: 128, borderRadius: 18 },
   // Short enough that the words under it stay on the screen.
-  bigCover: { width: '100%', height: cssSize('48vh', 260), borderRadius: 18 },
+  bigCover: {
+    width: '100%',
+    height: cssSize('min(48vh, max(96px, 100vh - 340px))', 260),
+    borderRadius: 18,
+  },
   words: { flex: 1 },
   title: {
     ...words,

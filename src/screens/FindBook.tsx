@@ -50,10 +50,15 @@ export function FindBook() {
 /** How long a picked answer glows before the next question comes. */
 const showPicked = 550;
 
+/** Starts over when bedtime or morning comes: it has other books and another number of questions. */
 function Finder() {
+  const mood = useBooksAwake();
+  return <Questions key={mood} mood={mood} />;
+}
+
+function Questions({ mood }: { readonly mood: Mood | undefined }) {
   const { reads } = useSuspense(getStickers);
   const locked = useLocked();
-  const mood = useBooksAwake();
   // At bedtime every book is a cozy one, so there's nothing to ask about its feeling.
   const asked = mood === 'bedtime' ? questions.filter(({ asks }) => asks !== 'feel') : questions;
 

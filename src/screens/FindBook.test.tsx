@@ -113,6 +113,25 @@ describe('FindBook', () => {
     for (const name of found()) expect(awake).toContain(name);
   });
 
+  it.each(['Who should be in it?', 'Short or long?', 'I found these for you!'])(
+    'starts over with the bedtime books when bedtime comes at "%s"',
+    async (reached) => {
+      jest.setSystemTime(new Date(2027, 0, 1, 17, 50));
+      save('mode-settings', { choice: 'auto' });
+      mockSignedIn = true;
+      await openFinder();
+      for (const answer of ['Silly', 'Robots', 'Short'])
+        if (question() !== reached) await pick(answer);
+      expect(question()).toBe(reached);
+
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(15 * 60_000);
+      });
+      expect(question()).toBe('Who should be in it?');
+      expect(screen.getByRole('img', { name: 'Question 1 of 2' })).toBeTruthy();
+    },
+  );
+
   it('leaves out the books this child finds locked', async () => {
     const open = stories.slice(0, 3);
     mockLocked = (book) => !open.some(({ id }) => id === book);
