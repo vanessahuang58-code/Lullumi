@@ -1336,7 +1336,11 @@
     "purple goat <bows>": "bˈaʊz",
     "small <tear> in": "tˈɛɹ",
     "with a <bow>, or with": "bˈaʊ",
-    "the <lead> in a stained": "lˈɛd"
+    "the <lead> in a stained": "lˈɛd",
+    "<Louis> (?:Braille|could(?! not sleep)|found|grew|learned|listened|showed|tried|worked|forgot|did it|thought too|was (?:just|so|ten|little|very|born|clever))": "lˈuːi",
+    "ago, a boy named <Louis>[.]": "lˈuːi",
+    "baby named <Louis>": "lˈuːi",
+    "<Louis>[’']s dots": "lˈuːi"
   },
   "names": {
     "IT": "ˈɪt",

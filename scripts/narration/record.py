@@ -62,6 +62,8 @@ SOUNDS = json.load(open(f'{os.path.dirname(os.path.abspath(__file__))}/sounds.js
 LISTED = re.compile(rf"""\b(?:(?:{'|'.join(SOUNDS['words'])})(?=(?:'?s)?\b)
                        |(?:{'|'.join(SOUNDS['by_grammar'])})(?=(?:'s)?\b)
                        |(?-i:{'|'.join(SOUNDS['names'])})(?=(?:'s)?\b))""", re.I | re.X)
+# A tapped word is listed in small letters; a name among them keeps its own sound.
+NAMED = {name.lower(): name for name in SOUNDS['names']}
 # Sentences to say before and after a short line, with the words next to it.
 AROUND = (('Here we go.', 'go', 'Then we went home.', 'then'),
           ('This is the book.', 'book', 'After that, we played.', 'after'),
@@ -114,11 +116,13 @@ def phonemes(text):
     if not chosen:
         return usual
     # A made-up word holds the place of each, so that the words around it sound as they should.
-    # It starts with a vowel, and ends without voice, where the word it stands for does.
+    # It starts with a vowel, and ends without voice or in a hiss ("Lucas's" has one more
+    # syllable), where the word it stands for does.
     for word, sound in reversed(chosen):
         start = 'oz' if re.match('[ˈˌ]?[aeiouæɑɐəɛɪɔʊʌᵻ]', sound) else 'z'
-        text = f'{text[:word.start()]}{start}or{"p" if sound[-1] in "ptkfθ" else "b"}{text[word.end():]}'
-    parts = re.split('[ˈˌ]?(?:ˈoʊ)?zˈ?ˌ?ɔːɹ[pb]', say(text))
+        end = 'ch' if sound[-1] in 'szʃʒ' else 'p' if sound[-1] in 'ptkfθ' else 'b'
+        text = f'{text[:word.start()]}{start}or{end}{text[word.end():]}'
+    parts = re.split('[ˈˌ]?(?:ˈoʊ)?zˈ?ˌ?ɔːɹ(?:[pb]|tʃ)', say(text))
     if len(parts) != len(chosen) + 1:
         raise ValueError(f'Lost a word of sounds.json in: {say(text)}')
     fixed = parts[0] + ''.join(sound + after for (_, sound), after in zip(chosen, parts[1:]))
@@ -374,6 +378,7 @@ def gap(before, after, comma):
 def sentence_pieces(sentence):
     """A sentence as clips, name slots and pauses in seconds, and whether it was heard right."""
     if NAME not in sentence:
+        sentence = re.sub('^[^\\W_]+(?=(?:’s)?$)', lambda m: NAMED.get(m[0], m[0]), sentence)
         sound, heard, right = best(sentence)
         return [sound], right, heard
     # So that the name can be cut out of "{name}-o-saurus".
