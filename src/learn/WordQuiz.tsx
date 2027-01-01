@@ -80,7 +80,11 @@ export function WordQuiz({
           />
         ) : null}
         <Inline gap="3" justify="center" wrap="wrap">
-          {won ? null : <Button tone="accent" size="lg" onPress={round.again}>↺ Play again</Button>}
+          {won ? null : (
+            <Button tone="accent" size="lg" onPress={round.again}>
+              ↺ Play again
+            </Button>
+          )}
           <Button tone="accent" size="lg" variant={won ? 'solid' : 'soft'} onPress={onDone}>
             All done →
           </Button>

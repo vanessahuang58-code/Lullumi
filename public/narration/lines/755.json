@@ -1,5 +1,4 @@
 {
-"": [],
 "A big blob of paint flies through the air and lands on Nibbleworth’s left horn.": ["a690a780656c9b4f713649a0aa9f9f07"],
 "A dry leaf goes CRINKLE.": ["407279cd25405e39331402c76d063315"],
 "A hedgehog is sleeping in it!": ["e87ae2246476b20bfdca9bd7dd4e3221"],
@@ -261,5 +260,6 @@
 "“Today is the Straight-Line Parade,” says Mama Clacksby, straightening a deckchair, a towel and a very startled starfish.": ["aa8794eccb4a675410aedbe8a9e1027f"],
 "“We need to be up high, where the whole town can hear,” says {name}.": ["6a92d2d0ef85bf58743a2ea9bfc0bf2f", 0.02, "{name}."],
 "“Whose scarf was that?” says {name}.": ["4efc5cc70b6697829f5ecec55f99d6b5", 0.02, "{name}."],
-"“You didn’t pay for her shadow!": ["2d747b53722c3adf036679d15c0cb7b1"]
+"“You didn’t pay for her shadow!": ["2d747b53722c3adf036679d15c0cb7b1"],
+"": []
 }

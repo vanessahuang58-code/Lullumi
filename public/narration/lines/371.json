@@ -1,5 +1,4 @@
 {
-"": [],
 "(He is not really a doctor.)": ["b9d285ff30bba52ec495cbd65e112743"],
 "A pomegranate tree and an apple tree squabble over who is prettiest, until a tiny bramble pops out of the hedge and declares himself the boss.": ["419d2bd092ce23d2b9aa2361b7ce49da"],
 "A postcard with a muddy corner: “Dear Ants, My leaf-float has a hole in it.": ["f8354a5b7f3fc3945ca46a03885b4ede"],
@@ -284,5 +283,6 @@
 "“Too pretty to sleep,” the mayor says.": ["ec248c922bbcb8dc7e27cde238230cfd"],
 "“Top bread is a kind word,” says Dad.": ["0c8eea8bf78a5da7efadde46f72f2b77"],
 "“What colors do you do?” asks {name}.": ["2f3f80a9f3d49439a0fccdf4f4ba6b7e", 0.02, "{name}."],
-"“When I feel shy,” says Dream, “I sing a little song to myself.": ["63bfd8b4886a5bb6ed6c62b979191752"]
+"“When I feel shy,” says Dream, “I sing a little song to myself.": ["63bfd8b4886a5bb6ed6c62b979191752"],
+"": []
 }

@@ -263,7 +263,9 @@ function MeetWord({
         <Saying key="meaning" words={meaning} onRead={() => setAt('met')} onCut={pause} />
       ) : (
         <Inline gap="3" justify="center" wrap="wrap">
-          <Button tone="accent" size="lg" onPress={onDone}>Got it! →</Button>
+          <Button tone="accent" size="lg" onPress={onDone}>
+            Got it! →
+          </Button>
           <Button tone="accent" size="lg" variant="soft" onPress={() => setAt('word')}>
             🔊 Hear it again
           </Button>

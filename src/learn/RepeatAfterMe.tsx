@@ -177,7 +177,9 @@ export function RepeatAfterMe({
             <ReadToMe size="small" text={check} />
           </Inline>
           <Inline gap="3" justify="center" wrap="wrap">
-            <Button tone="accent" size="lg" onPress={onSaid}>⭐ We said it!</Button>
+            <Button tone="accent" size="lg" onPress={onSaid}>
+              ⭐ We said it!
+            </Button>
             <Button tone="accent" size="lg" variant="soft" onPress={again}>
               ↺ Again
             </Button>
@@ -352,7 +354,9 @@ function ChildsTurn({
         <Progress value={gone * 100} accessibilityLabel="Time to say it" />
       </View>
       <Inline gap="3" justify="center" wrap="wrap">
-        <Button tone="accent" size="lg" onPress={() => onDone('said')}>✓ I said it!</Button>
+        <Button tone="accent" size="lg" onPress={() => onDone('said')}>
+          ✓ I said it!
+        </Button>
         <Button tone="accent" size="lg" variant="soft" onPress={onAgain}>
           🔊 Hear it again
         </Button>
