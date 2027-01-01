@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { CountVisits } from '@/account/CountVisits';
 import { ModeRoot } from '@/modes/ModeRoot';
+import { Opening } from '@/opening/Opening';
 import { ClickStars } from '@/ui/ClickStars';
 import { HoldOpens } from '@/ui/HoldOpens';
 import { Sky } from '@/ui/Sky';
@@ -21,6 +22,8 @@ export default function RootLayout() {
     <DataProvider>
       <GestureHandlerRootView style={styles.root}>
         <ModeRoot>
+          {/* It lies over everything, and comes first so a slow page can't show before it. */}
+          <Opening />
           <TabTitle />
           <CountVisits />
           <Sky />

@@ -1,17 +1,15 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
 import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useEffectEvent } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useTimeOfDay } from '@/modes/useMode';
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
 import { Notice } from '@/ui/Notice';
-import { StarTap } from '@/ui/StarTap';
 import { useHydrated } from '@/ui/useHydrated';
-import { Waiting } from '@/ui/Waiting';
+import { WaitingWithGame } from '@/ui/WaitingWithGame';
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
@@ -29,18 +27,7 @@ export function Reader() {
   );
 }
 
-/** On slow internet this can take a while, so on the web a game lies over the spinner,
-    or by night a calm sky. */
-function OpeningBook() {
-  const text = 'Opening the book…';
-  const { mode, settings } = useTimeOfDay();
-  return (
-    <View style={styles.opening}>
-      <Waiting text={text} />
-      <StarTap text={text} night={settings && mode === 'night'} />
-    </View>
-  );
-}
+const OpeningBook = () => <WaitingWithGame text="Opening the book…" />;
 
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
@@ -71,6 +58,23 @@ function CouldNotOpen({
       .fetch(getBook, { book: error.book, language: error.language })
       .then(resetErrorBoundary, resetErrorBoundary);
   };
+  const retryNow = useEffectEvent(retry);
+  useEffect(() => {
+    // The iPhone app has no such event, and its books are on the device.
+    const back = () => retryNow();
+    globalThis.addEventListener?.('online', back);
+    return () => globalThis.removeEventListener?.('online', back);
+  }, []);
+  if (globalThis.navigator?.onLine === false) {
+    return (
+      <View style={styles.offline}>
+        <WaitingWithGame text="No internet right now. Your book will open as soon as it’s back." />
+        <View style={styles.shelf}>
+          <ShelfLink variant="soft" />
+        </View>
+      </View>
+    );
+  }
   return (
     <Notice
       heading="📖 The book is stuck"
@@ -106,5 +110,6 @@ function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
 }
 
 const styles = StyleSheet.create({
-  opening: { flex: 1 },
+  offline: { flex: 1 },
+  shelf: { padding: 16, alignItems: 'center' },
 });

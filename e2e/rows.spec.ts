@@ -6,6 +6,7 @@ const widths = [320, 390, 600, 768, 1024, 1100, 1199, 1280, 1571, 1920, 2560];
 test('front page books stay in one row of whole books at every width', async ({ page }, info) => {
   test.skip(info.project.name !== 'tablet', 'sets its own window sizes');
   await page.goto('./');
+  await page.getByRole('button', { name: 'Skip the opening' }).click();
   const bed = page.getByRole('radio', { name: /Time for bed/ });
   // A tap on the prebuilt page is lost until its script runs, so tap until it takes.
   await expect(async () => {

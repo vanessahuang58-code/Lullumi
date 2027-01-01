@@ -267,6 +267,16 @@ describe('Reader', () => {
     expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
   });
 
+  it('offers the star game without internet, and opens the book once it is back', async () => {
+    mockLoad.fails = 1;
+    const online = jest.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    renderReader('night-bakery');
+    expect((await screen.findAllByText(/^No internet right now/)).length).toBeGreaterThan(0);
+    online.mockRestore();
+    fireEvent(window, new Event('online'));
+    expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
+  });
+
   it('opens only once the hero has a name', async () => {
     renderReader('secret-garden-kingdom');
     const open = await screen.findByRole('button', { name: /Open the book/ });

@@ -148,6 +148,10 @@ for (const path of pages) {
     await page.evaluate(() => document.fonts.ready);
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);
+    if (path === '') {
+      await page.getByRole('button', { name: 'Skip the opening' }).click();
+      await expect(page.getByTestId('opening')).toHaveCount(0);
+    }
     if (needsLogin) expect(page.url(), 'sent to sign up instead').not.toContain('signup');
 
     // An image tinted by the browser holds its whole sheet once more in an iPhone's memory,
