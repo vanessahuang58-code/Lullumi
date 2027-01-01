@@ -575,7 +575,10 @@ describe('Reader', () => {
     expect(Speech.speak).toHaveBeenCalledTimes(2);
     next();
     hearPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
+    // In front of the words, and in the bar, where it always shows.
+    const stops = screen.getAllByRole('button', { name: 'Stop reading' });
+    expect(stops).toHaveLength(2);
+    fireEvent.click(stops[1]!);
     next();
     expect(Speech.speak).toHaveBeenCalledTimes(3);
   });
