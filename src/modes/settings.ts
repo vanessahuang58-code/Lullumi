@@ -19,6 +19,9 @@ export const nightInteractions: readonly NightInteraction[] = ['listen', 'little
 /** The fewest and most stories a grown-up can allow in one night. */
 export const storiesPerNightRange = { min: 1, max: 6 } as const;
 
+/** How many books a child can leave partway before finishing one; null for no limit. */
+export const unfinishedBooksChoices: readonly (number | null)[] = [1, 2, 3, null];
+
 /** The grown-up's Day and Night settings: set once, used everywhere. */
 export class ModeSettings extends Entity {
   readonly id = 'modes';
@@ -41,6 +44,11 @@ export class ModeSettings extends Entity {
   readonly askNightShift: boolean = true;
   /** Near the night's last story, ask twice "Are you tired yet?"; the child can say no. */
   readonly sleepyNudges: boolean = true;
+
+  /** By day the narrator reads each page as it opens; at night it always does. */
+  readonly readByDay: boolean = true;
+  /** Books a child can leave partway before one must be finished to open another. */
+  readonly unfinishedBooks: number | null = 2;
 
   static override key = 'ModeSettings';
 
@@ -73,6 +81,10 @@ export class ModeSettings extends Entity {
       ...(typeof input.lightsOff === 'boolean' && { lightsOff: input.lightsOff }),
       ...(typeof input.warmLight === 'boolean' && { warmLight: input.warmLight }),
       ...(typeof input.askNightShift === 'boolean' && { askNightShift: input.askNightShift }),
+      ...(typeof input.readByDay === 'boolean' && { readByDay: input.readByDay }),
+      ...(unfinishedBooksChoices.includes(input.unfinishedBooks!) && {
+        unfinishedBooks: input.unfinishedBooks,
+      }),
       ...(typeof input.sleepyNudges === 'boolean' && { sleepyNudges: input.sleepyNudges }),
     };
   }
@@ -90,6 +102,8 @@ export type ModeSettingsValues = Pick<
   | 'lightsOff'
   | 'warmLight'
   | 'askNightShift'
+  | 'readByDay'
+  | 'unfinishedBooks'
   | 'sleepyNudges'
 >;
 
@@ -151,6 +165,12 @@ export class Tonight extends Entity {
 }
 
 type TonightValues = Pick<Tonight, 'night' | 'finished' | 'sleepy'>;
+
+/** Whether tonight's stories are over, by the grown-up's number or the child's own yes. */
+export const storiesAsleep = (
+  { finished, sleepy }: Pick<Tonight, 'finished' | 'sleepy'>,
+  { storiesPerNight }: Pick<ModeSettings, 'storiesPerNight'>,
+): boolean => sleepy || finished >= storiesPerNight;
 
 const tonightKey = 'tonight';
 

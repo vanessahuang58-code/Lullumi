@@ -1,6 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
+import { getModeSettings, saveModeSettings, unfinishedBooksChoices } from '@/modes/settings';
 import { wordGradeOf } from '@/reader/autopilot';
 import {
   bookLookOf,
@@ -28,6 +29,7 @@ export function ChildPreferences() {
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const { language } = useSuspense(getLanguage);
+  const { readByDay, unfinishedBooks } = useSuspense(getModeSettings);
   const wide = useWide();
   const { child } = wordsFor(settings.name);
   const look = bookLookOf(settings);
@@ -88,6 +90,31 @@ export function ChildPreferences() {
           checked={settings.pageWait}
           onChange={(pageWait) => save({ pageWait })}
         />
+        <SwitchRow
+          label="Read daytime books aloud"
+          help="Bedtime books always are."
+          checked={readByDay}
+          onChange={(readByDay) => void ctrl.fetch(saveModeSettings, { readByDay })}
+        />
+        <Row
+          label="Unfinished books at a time"
+          help={`Then ${child} finishes one before a new one opens. Day and bedtime count apart.`}
+          under
+        >
+          <Pick
+            label="Unfinished books at a time"
+            options={unfinishedBooksChoices.map((most) => ({
+              value: String(most),
+              text: most === null ? 'No limit' : String(most),
+            }))}
+            value={String(unfinishedBooks)}
+            onChange={(picked) =>
+              void ctrl.fetch(saveModeSettings, {
+                unfinishedBooks: picked === 'null' ? null : Number(picked),
+              })
+            }
+          />
+        </Row>
       </Group>
     </>
   );

@@ -6,32 +6,59 @@ import {
   Bookmark,
   bookLengthOf,
   bookLookOf,
+  getOpenBooks,
+  letGoOfOpenBook,
   nameSoundOf,
   ReaderSettings,
+  savePlace,
   saveReaderSettings,
 } from './settings';
+import { pagesBeforeRest } from './steps';
 
 describe('Bookmark', () => {
   it('keeps a saved place, reading unanswered questions as not yet', () => {
-    expect(Bookmark.process({ id: 'b', step: 9, picks: [1, null as never] })).toEqual({
+    expect(Bookmark.process({ id: 'b', page: 9, picks: [1, null as never] })).toEqual({
       id: 'b',
-      step: 9,
+      page: 9,
       picks: [1, -1],
     });
   });
 
+  it('reads the step an older version saved as the page after the rest moment', () => {
+    const old = { id: 'b', step: 11, picks: [0] };
+    expect(Bookmark.process(old)).toEqual({ id: 'b', page: pagesBeforeRest, picks: [0] });
+  });
+
   it.each([
-    { step: '9' },
-    { step: -1, picks: [] },
-    { step: 9, picks: 'x' },
-    { step: 9, picks: ['a'] },
+    { page: '9' },
+    { page: -1, picks: [] },
+    { page: 9, picks: 'x' },
+    { page: 9, picks: ['a'] },
     {},
   ])('starts from the cover when the saved place is unreadable (%j)', (saved) => {
     expect(Bookmark.process({ id: 'b', ...saved } as never)).toEqual({
       id: 'b',
-      step: 0,
+      page: 0,
       picks: [],
     });
+  });
+});
+
+describe('savePlace', () => {
+  it('keeps each book open until it is finished, the last one read first', async () => {
+    const left = { picks: [], optional: false, mood: 'daytime' } as const;
+    await savePlace({ ...left, id: 'a', page: 3 });
+    await savePlace({ ...left, id: 'b', page: 2, optional: true });
+    await savePlace({ ...left, id: 'a', page: 4 });
+    const [a, b] = [
+      { book: 'a', page: 4, optional: false, mood: 'daytime' },
+      { book: 'b', page: 2, optional: true, mood: 'daytime' },
+    ];
+    expect((await getOpenBooks()).books).toEqual([a, b]);
+    await savePlace({ ...left, id: 'a', page: 0 });
+    expect((await getOpenBooks()).books).toEqual([b]);
+    await letGoOfOpenBook({ book: 'b' });
+    expect((await getOpenBooks()).books).toEqual([]);
   });
 });
 

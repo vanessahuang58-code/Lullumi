@@ -17,6 +17,7 @@ import { checkGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
+import { KeepReadingPopUp } from '@/reader/KeepReadingPopUp';
 import { getReaderSettings } from '@/reader/settings';
 import { Puffy } from '@/ui/Puffy';
 import { StickerRow } from '@/stickers/StickerMeter';
@@ -94,6 +95,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
         </View>
       </ScrollView>
       {goalOpen && <OpenGoal onClose={() => setGoalOpen(false)} />}
+      <KeepReadingPopUp time={time} />
     </View>
   );
 }

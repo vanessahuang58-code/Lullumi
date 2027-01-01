@@ -12,9 +12,11 @@ import {
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 import { bookLengths, type BookLength } from '@/storyMaker/types';
+import type { Mood } from '@/stories/catalog';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 import { grow } from './autopilot';
+import { pagesBeforeRest } from './steps';
 
 const defaultGrade: SchoolGrade = 'K';
 
@@ -223,51 +225,119 @@ function saveValues(values: Partial<ReaderSettingsValues>) {
 }
 
 /**
- * Where a child stopped in a book at a rest-or-continue moment, and what was
- * picked at each choice so far. `step` 0 means the book starts from the cover.
+ * Where a child stopped in a book, and what was picked at each choice so far.
+ * `page` counts from 0, and 0 means the book starts from the cover.
  */
 export class Bookmark extends Entity {
   /** The book's id. */
   readonly id: string = '';
-  readonly step: number = 0;
+  readonly page: number = 0;
   /** The answer picked at each choice moment, by its index; -1 for not yet. */
   readonly picks: readonly number[] = [];
 
   static override key = 'Bookmark';
 
   /** Drops a saved place this version of the app can't read, so the book starts from its cover. */
-  static override process(input: Partial<Bookmark>): Partial<Bookmark> {
-    const step = input.step;
+  static override process(input: Partial<Bookmark> & LegacyBookmark): Partial<Bookmark> {
+    // Older versions saved a step, and only ever at the rest moment.
+    const page = input.page ?? (Number(input.step) > 0 ? pagesBeforeRest : 0);
     const picks = input.picks;
     const valid =
-      Number.isInteger(step) &&
-      step! >= 0 &&
+      Number.isInteger(page) &&
+      page >= 0 &&
       Array.isArray(picks) &&
       picks.every((p) => p === null || Number.isInteger(p));
     return valid
-      ? { id: input.id, step, picks: picks.map((p) => p ?? -1) }
-      : { id: input.id, step: 0, picks: [] };
+      ? { id: input.id, page, picks: picks.map((p) => p ?? -1) }
+      : { id: input.id, page: 0, picks: [] };
   }
 }
 
-export type BookmarkValues = Pick<Bookmark, 'id' | 'step' | 'picks'>;
+interface LegacyBookmark {
+  readonly step?: unknown;
+}
+
+export type BookmarkValues = Pick<Bookmark, 'id' | 'page' | 'picks'>;
 
 export const bookmarkName = (book: string) => `bookmark:${book}`;
 
-export const getBookmark = new Endpoint(
-  async ({ book }: { book: string }) => ({
-    step: 0,
-    picks: [],
-    ...loadSaved<BookmarkValues>(bookmarkName(book)),
-    id: book,
-  }),
-  { schema: Bookmark, name: 'getBookmark' },
+const savedBookmark = (book: string) => ({
+  picks: [],
+  ...loadSaved<BookmarkValues>(bookmarkName(book)),
+  id: book,
+});
+
+export const getBookmark = new Endpoint(async ({ book }: { book: string }) => savedBookmark(book), {
+  schema: Bookmark,
+  name: 'getBookmark',
+});
+
+/** A book the child is partway through. */
+export interface OpenBook {
+  /** The book's id. */
+  readonly book: string;
+  /** The page to go on from, as in its bookmark. */
+  readonly page: number;
+  /** A book read before, or one a family without an account is trying: it never keeps other books shut. */
+  readonly optional: boolean;
+  /** The shelf it was read from, as some books are on both. */
+  readonly mood?: Mood;
+}
+
+/** The books a child is partway through, the last one read first. */
+export class OpenBooks extends Entity {
+  readonly id = 'open';
+  readonly books: readonly OpenBook[] = [];
+
+  static override key = 'OpenBooks';
+
+  static override process(input: Partial<OpenBooks>): Partial<OpenBooks> {
+    const books = Array.isArray(input.books)
+      ? (input.books as readonly (Partial<OpenBook> | null)[])
+      : [];
+    return {
+      id: 'open',
+      books: books.flatMap((saved) => {
+        const { book, page, optional, mood } = saved ?? {};
+        return typeof book === 'string' && Number.isInteger(page) && page! > 0
+          ? [{ book, page: page!, optional: optional === true, mood }]
+          : [];
+      }),
+    };
+  }
+}
+
+const openBooksName = 'open-books';
+const savedOpenBooks = () =>
+  OpenBooks.process({ books: loadSaved<readonly OpenBook[]>(openBooksName) }).books!;
+
+function saveOpenBooks(books: readonly OpenBook[]) {
+  save(openBooksName, books);
+  return { id: 'open', books };
+}
+
+export const getOpenBooks = new Endpoint(async () => ({ id: 'open', books: savedOpenBooks() }), {
+  schema: OpenBooks,
+  name: 'getOpenBooks',
+});
+
+/** Saves the place in a book, which makes it an open one; back at page 0 it is open no more. */
+export const savePlace = new Endpoint(
+  async ({ optional, mood, ...bookmark }: BookmarkValues & Pick<OpenBook, 'optional' | 'mood'>) => {
+    save(bookmarkName(bookmark.id), bookmark);
+    const others = savedOpenBooks().filter(({ book }) => book !== bookmark.id);
+    const { id: book, page } = bookmark;
+    return {
+      bookmark,
+      open: saveOpenBooks(page > 0 ? [{ book, page, optional, mood }, ...others] : others),
+    };
+  },
+  { schema: { bookmark: Bookmark, open: OpenBooks }, name: 'savePlace', sideEffect: true },
 );
 
-export const saveBookmark = new Endpoint(
-  async (bookmark: BookmarkValues) => {
-    save(bookmarkName(bookmark.id), bookmark);
-    return bookmark;
-  },
-  { schema: Bookmark, name: 'saveBookmark', sideEffect: true },
+/** A grown-up lets the child leave a book unfinished. The place in it is kept. */
+export const letGoOfOpenBook = new Endpoint(
+  async ({ book }: Pick<OpenBook, 'book'>) =>
+    saveOpenBooks(savedOpenBooks().filter((open) => open.book !== book)),
+  { schema: OpenBooks, name: 'letGoOfOpenBook', sideEffect: true },
 );

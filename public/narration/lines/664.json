@@ -171,6 +171,7 @@
 "Up, up, up Hazel flies, quiet as moonlight, and tucks the little wren safely back into her nest beside her brothers and sisters.": ["d6ef50b7bff7fb7ce89b28eb128abdc5"],
 "Well!": ["d33c6d2aa7c98daa018e5861d8d775ea"],
 "What are sharks made of?": ["f985a03a2f5329836a9e59eca2bf7173"],
+"What happens next?": ["f7b3736a82f418c45ea92d5b4eebdb05"],
 "What should {name} give Thistlebelle for luck: an apple, or a kiss on the nose?": ["dcb774bc8cbf5221bb36882a42aa57c7", 0.02, "{name}", 0.02, "f49f2f8272387f58c6125e3f75eba4bd"],
 "What should {name} play for the jelly: a jumpy, bouncy song, or a twirly, swirly waltz?": ["c3d754d5ca4292def82b56636bb826d7", 0.02, "{name}", 0.02, "545333a9703fb7674006d71c38529a49"],
 "When night comes, there isn’t a single light on the whole island.": ["0cf3f5fa7644d216859b94d7413c290c"],

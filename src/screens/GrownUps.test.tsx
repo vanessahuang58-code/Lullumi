@@ -159,6 +159,21 @@ describe('GrownUps', () => {
       fireEvent.click(screen.getByRole('switch', { name: 'Page wait' }));
       await waitFor(() => expect(loadSaved('reader-settings')).toMatchObject({ pageWait: false }));
     });
+
+    it('sets how many books can wait unfinished, and who reads by day', async () => {
+      const most = within(screen.getByRole('radiogroup', { name: 'Unfinished books at a time' }));
+      const usual = most.getByRole('radio', { name: '2' });
+      expect(usual.getAttribute('aria-checked')).toBe('true');
+      fireEvent.click(most.getByRole('radio', { name: 'No limit' }));
+      await waitFor(() => expect(usual.getAttribute('aria-checked')).toBe('false'));
+      fireEvent.click(screen.getByRole('switch', { name: 'Read daytime books aloud' }));
+      await waitFor(() =>
+        expect(loadSaved('mode-settings')).toMatchObject({
+          unfinishedBooks: null,
+          readByDay: false,
+        }),
+      );
+    });
   });
 
   describe('Night settings', () => {

@@ -3,7 +3,7 @@ import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-rou
 import { Suspense } from 'react';
 
 import { clockHour, nightStarts, usualHours, type TimeOfDay } from '@/modes/time';
-import { useClock, useModeOf, useTimeOfDay } from '@/modes/useMode';
+import { moodAt, useClock, useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { useSignedIn } from '@/account/useSignedIn';
 import {
   isMood,
@@ -18,6 +18,7 @@ import {
 } from '@/stories/catalog';
 import { OwnShelves } from '@/stories/OwnShelves';
 import { ShelfRow, storyCount } from '@/stories/ShelfRow';
+import { KeepReading } from '@/reader/KeepReading';
 import { ChoiceChips } from '@/ui/ChoiceChips';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
@@ -27,9 +28,6 @@ import { useHydrated } from '@/ui/useHydrated';
 import { useWide } from '@/ui/wide';
 
 type Shelf = Mood | 'all';
-
-/** The books that are awake at each time of day. */
-const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
 
 const timesOfDay = ['day', 'night'] as const;
 const names: Readonly<Record<TimeOfDay, string>> = { day: '☀️ Daytime', night: '🌙 Nighttime' };
@@ -71,6 +69,7 @@ export function Library() {
       <Glass daytime={shelf === 'daytime'}>
         <Stack gap="5">
           <PageTitle>My Library</PageTitle>
+          <KeepReading mood={mood} />
           <Inline gap="2" wrap="wrap">
             <Link href="/words" asChild>
               <Button tone="accent" variant="soft" size={wide ? 'lg' : 'md'} style={tapSize.least}>

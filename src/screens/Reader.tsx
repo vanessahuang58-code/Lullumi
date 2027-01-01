@@ -18,7 +18,7 @@ import { Waiting } from '@/ui/Waiting';
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
-  const params = useLocalSearchParams<{ book?: string }>();
+  const params = useLocalSearchParams<{ book?: string; resume?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
   if (!hydrated) return <OpeningBook />;
@@ -26,7 +26,7 @@ export function Reader() {
   return (
     <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
       <Suspense fallback={<OpeningBook />}>
-        <OpenBook id={params.book} />
+        <OpenBook id={params.book} resume={params.resume !== undefined} />
       </Suspense>
     </ErrorBoundary>
   );
@@ -46,7 +46,7 @@ function OpeningBook() {
 }
 
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
-function OpenBook({ id }: { readonly id: string }) {
+function OpenBook({ id, resume }: { readonly id: string; readonly resume: boolean }) {
   const { language } = useSuspense(getLanguage);
   const locked = useLocked();
   const book = useSuspense(getBook, { book: id, language });
@@ -60,7 +60,7 @@ function OpenBook({ id }: { readonly id: string }) {
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />
-      <BookReader book={book} />
+      <BookReader book={book} resume={resume} />
     </>
   );
 }

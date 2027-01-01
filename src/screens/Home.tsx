@@ -10,6 +10,7 @@ import { dashboard } from '@/dashboard/places';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
+import { KeepReading } from '@/reader/KeepReading';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
@@ -46,6 +47,8 @@ function FrontPage() {
   return (
     <BandPage>
       <Band ground="sky" vines underBar>
+        {/* A phone shows it first; a laptop keeps the covers level with the picture show. */}
+        {wide ? null : <KeepReading />}
         <View style={[styles.hero, wide && styles.level]}>
           <View style={[styles.half, styles.pitch, wide && styles.clearOfControls]}>
             <Text role="heading" style={glow}>
@@ -73,6 +76,7 @@ function FrontPage() {
 
       <Band ground="violet">
         <View style={styles.stories}>
+          {wide ? <KeepReading /> : null}
           <TimeOfDay />
           <HomeStarter />
         </View>

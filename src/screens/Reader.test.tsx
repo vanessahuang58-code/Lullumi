@@ -31,7 +31,7 @@ import { Reader } from './Reader';
 // The whole screen can take over a second to show again on a busy machine.
 configure({ asyncUtilTimeout: 4_000 });
 
-const mockParams: { book?: string } = {};
+const mockParams: { book?: string; resume?: string } = {};
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -119,8 +119,8 @@ function AfterPicking({ mood }: { readonly mood: Mood }) {
   return picked ? <Reader /> : null;
 }
 
-function renderReader(book?: string, picked?: Mood) {
-  mockParams.book = book;
+function renderReader(book?: string, picked?: Mood, resume?: '1') {
+  Object.assign(mockParams, { book, resume });
   render(
     <DataProvider>
       <ThemeRoot>
@@ -263,8 +263,10 @@ describe('Reader', () => {
     mockWaits = false;
     localStorage.clear();
     // This visit's saves outlive the browser's storage, so start each test afresh.
-    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight'])
+    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight', 'open-books'])
       save(name, {});
+    for (const book of ['collected-clouds', 'night-the-stars-fell-down', 'night-bakery'])
+      save(`bookmark:${book}`, {});
     setMode({ choice: 'day' });
     mockSession = null;
     jest.mocked(Speech.speak).mockClear();
@@ -334,7 +336,6 @@ describe('Reader', () => {
     await openAs('Mia');
     expect(await screen.findByLabelText('Page 1 of 8')).toBeTruthy();
     expect(screen.getByLabelText('Page 2 of 8')).toBeTruthy();
-    fireEvent.click(screen.getByLabelText('Read this page to me'));
     const { text } = clouds;
     const both = text['6-7'].challenging.slice(0, 2).join(' ').replaceAll('{name}', 'Mia');
     await waitFor(() => expect(lastSaid()).toBe(both));
@@ -471,8 +472,8 @@ describe('Reader', () => {
     renderReader('collected-clouds');
     await openAs('Arya');
     next();
+    jest.mocked(Speech.speak).mockClear();
     next();
-    fireEvent.click(screen.getByRole('button', { name: 'Read it to me' }));
     await screen.findByRole('button', { name: 'Stop reading' });
     const said = () => jest.mocked(Speech.speak).mock.calls.map(([text]) => text);
     expect(said()).toEqual([
@@ -494,9 +495,11 @@ describe('Reader', () => {
     save('language', { language: 'es' });
     renderReader('night-the-stars-fell-down');
     await openInSpanish('Arya');
+    await waitFor(() => expect(Speech.speak).toHaveBeenCalledTimes(1));
     nextInSpanish();
+    await waitFor(() => expect(Speech.speak).toHaveBeenCalledTimes(2));
+    jest.mocked(Speech.speak).mockClear();
     nextInSpanish();
-    fireEvent.click(await screen.findByRole('button', { name: 'Léemelo' }));
     await screen.findByRole('button', { name: 'Dejar de leer' });
     const done = async (lines: number) => {
       await waitFor(() => expect(Speech.speak).toHaveBeenCalledTimes(lines));
@@ -531,6 +534,7 @@ describe('Reader', () => {
   });
 
   it('stops reading when an answer is picked, and never stops a voice it did not start', async () => {
+    setMode({ readByDay: false });
     renderReader('collected-clouds');
     await openAs('Arya');
     next();
@@ -544,7 +548,163 @@ describe('Reader', () => {
     expect(Speech.stop).toHaveBeenCalledTimes(1);
   });
 
+  it('reads each page aloud by day as it opens', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    expect(Speech.speak).toHaveBeenCalledTimes(1);
+    expect(lastSaid()).toMatch(/^Arya collects clouds in glass jars!/);
+    next();
+    expect(Speech.speak).toHaveBeenCalledTimes(2);
+    expect(lastSaid()).toMatch(/^Bump! The shelf wobbles/);
+  });
+
+  it('goes back to the page the child left by day', async () => {
+    renderReader('collected-clouds');
+    await openAs('Arya');
+    next();
+    // Turning back to the first page keeps the place.
+    fireEvent.click(screen.getByRole('button', { name: 'Back a page' }));
+    cleanup();
+    renderReader('collected-clouds', undefined, '1');
+    expect(await screen.findByText(words(/^Bump! The shelf wobbles/))).toBeTruthy();
+  });
+
+  it('goes back to the two pages that hold the one left in a picture at a time', async () => {
+    save('reader-settings', { name: 'Mia', grade: '3' });
+    save('bookmark:collected-clouds', { id: 'collected-clouds', page: 3, picks: [1] });
+    renderReader('collected-clouds', undefined, '1');
+    await waitFor(() => expect(Speech.speak).toHaveBeenCalled());
+    for (const text of clouds.text['6-7'].challenging.slice(2, 4))
+      expect(lastSaid()).toContain(text.replaceAll('{name}', 'Mia'));
+  });
+
+  it('goes on with the first two pages when the one left is the second', async () => {
+    save('reader-settings', { name: 'Mia', grade: '3' });
+    save('bookmark:night-bakery', { id: 'night-bakery', page: 1, picks: [] });
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
+    expect(await screen.findByLabelText('Next page')).toBeTruthy();
+  });
+
+  describe('with books left partway', () => {
+    const left = { optional: false, mood: 'bedtime' };
+    const stars = { ...left, book: 'night-the-stars-fell-down', page: 1 };
+    const poppy = { ...left, book: 'star-who-couldnt-fall-asleep', page: 3 };
+
+    /** A grown-up answers their quick question. */
+    function askToSwap() {
+      fireEvent.click(screen.getByRole('button', { name: /A grown-up can swap it/ }));
+      const [, a, b] = screen.getByText(/^Grown-ups only/).textContent!.match(/(\d+) × (\d+)/)!;
+      fireEvent.change(screen.getByRole('textbox'), {
+        target: { value: `${Number(a) * Number(b)}` },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+    }
+
+    const opens = async () =>
+      expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+
+    it('lets a child leave one book and start a second', async () => {
+      renderReader(stars.book);
+      await openAs('Arya');
+      next();
+      expect(loadSaved('open-books')).toEqual([stars]);
+      cleanup();
+      renderReader('night-bakery');
+      await opens();
+    });
+
+    it('keeps a third for after one of them, until a grown-up swaps one', async () => {
+      save('open-books', [stars, poppy]);
+      renderReader('night-bakery');
+      expect(await screen.findByText('Let’s finish one first!')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
+      const back = screen.getAllByRole('link', { name: /Keep reading/ });
+      expect(back.map((link) => link.getAttribute('href'))).toEqual([
+        `/read?book=${stars.book}&resume=1`,
+        `/read?book=${poppy.book}&resume=1`,
+      ]);
+      askToSwap();
+      fireEvent.click(screen.getByRole('button', { name: /Couldn’t Fall Asleep/ }));
+      await opens();
+      expect(loadSaved('open-books')).toEqual([stars]);
+    });
+
+    it('keeps the old place of a book started over until a page is turned', async () => {
+      save('open-books', [stars]);
+      save(`bookmark:${stars.book}`, { id: stars.book, page: 3, picks: [] });
+      save('reader-settings', { name: 'Arya' });
+      renderReader(stars.book);
+      fireEvent.click(await screen.findByRole('button', { name: /Start over/ }));
+      expect(loadSaved('open-books')).toEqual([stars]);
+      next();
+      expect(loadSaved('bookmark:night-the-stars-fell-down')).toMatchObject({ page: 1 });
+    });
+
+    it('still opens the books that are waiting', async () => {
+      save('open-books', [stars, poppy]);
+      renderReader(stars.book);
+      await opens();
+    });
+
+    it('opens one left by day at bedtime too', async () => {
+      save('open-books', [
+        stars,
+        poppy,
+        { ...left, book: 'collected-clouds', page: 2, mood: 'daytime' },
+      ]);
+      renderReader('collected-clouds');
+      expect(await screen.findByRole('button', { name: /how to read it/ })).toBeTruthy();
+    });
+
+    it('asks to finish the one book when a grown-up allows one', async () => {
+      setMode({ unfinishedBooks: 1 });
+      save('open-books', [stars]);
+      renderReader('night-bakery');
+      expect(await screen.findByText('Let’s finish this one first!')).toBeTruthy();
+      askToSwap();
+      await opens();
+    });
+
+    it('never counts one read before, tried by a visitor, or for another time of day', async () => {
+      const others = ['dinosaur-who-ate-the-homework', 'big-robot-race'];
+      save('open-books', [
+        stars,
+        { ...poppy, optional: true },
+        ...others.map((book) => ({ book, page: 2, optional: false })),
+      ]);
+      renderReader('night-bakery');
+      await opens();
+    });
+
+    it('counts a book on both shelves for the time of day it was read', async () => {
+      const both = { ...left, book: 'collected-clouds', page: 2 };
+      save('open-books', [stars, { ...both, mood: 'daytime' }]);
+      renderReader('night-bakery');
+      await opens();
+      cleanup();
+      save('open-books', [stars, both]);
+      renderReader('night-bakery');
+      expect(await screen.findByText('Let’s finish one first!')).toBeTruthy();
+    });
+
+    it('always opens a book the child has finished before', async () => {
+      save('open-books', [stars, poppy]);
+      save('stickers', { reads: { 'night-bakery': 1 } });
+      renderReader('night-bakery');
+      await opens();
+    });
+
+    it('opens any book when a grown-up set no limit', async () => {
+      setMode({ unfinishedBooks: null });
+      save('open-books', [stars, poppy]);
+      renderReader('night-bakery');
+      await opens();
+    });
+  });
+
   it('reads on by day, page after page and the question, until it is tapped off', async () => {
+    setMode({ readByDay: false });
     renderReader('collected-clouds');
     await openAs('Arya');
     next();
@@ -566,6 +726,7 @@ describe('Reader', () => {
   });
 
   it('can be tapped off by day after a page is read, and leaves a page a tapped word cut', async () => {
+    setMode({ readByDay: false });
     jest.useFakeTimers();
     renderReader('collected-clouds');
     await openAs('Arya');

@@ -17,6 +17,7 @@ import { starsOn } from '@/storyMaker/starsOn';
 import { Waiting } from '@/ui/Waiting';
 
 import { Count, Group, OpenRow, Row } from './controls';
+import { HomeScreenTip } from './HomeScreenTip';
 import { SafetyNotes } from './SafetyNotes';
 import { YourAccount } from './YourAccount';
 
@@ -38,6 +39,7 @@ export function SafetyAndAccount() {
       </Group>
       <NewStories />
       <YourAccount />
+      <HomeScreenTip />
     </>
   );
 }

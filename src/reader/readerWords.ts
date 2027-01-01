@@ -29,6 +29,17 @@ export interface ReaderWords {
   readonly stretches: Readonly<Record<WordStretch, string>>;
   readonly keepReading: string;
   readonly startOver: string;
+  /** Another book waits to be finished before this one opens. */
+  readonly finishFirst: string;
+  /** The same with a few books waiting, to pick one from. */
+  readonly finishOneFirst: string;
+  readonly whichOne: string;
+  readonly waitsAt: (title: string, page: number) => string;
+  /** `waitsAt` read aloud, without the page, so the storyteller has each sentence recorded. */
+  readonly waitsAloud: (title: string) => string;
+  readonly letThemSwap: string;
+  /** For the grown-up: which of the books waiting to leave unfinished. */
+  readonly whichToSwap: string;
   /** The heart that keeps a book in the child's own library. */
   readonly keepInMyLibrary: string;
   readonly openTheBook: string;
@@ -101,6 +112,13 @@ const en: ReaderWords = {
   stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
+  finishFirst: 'Let’s finish this one first!',
+  finishOneFirst: 'Let’s finish one first!',
+  whichOne: 'Which story shall we go back to?',
+  waitsAt: (title, page) => `${title} saved your spot on page ${page}. What happens next?`,
+  waitsAloud: (title) => `${title}. What happens next?`,
+  letThemSwap: 'Not the right book? A grown-up can swap it',
+  whichToSwap: 'Which book should go back on the shelf?',
   keepInMyLibrary: 'Keep it in My Library',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
@@ -176,6 +194,13 @@ const es: ReaderWords = {
   stretches: { easier: '🐢 Más fácil', right: '⭐ Justo a su nivel', harder: '🚀 Más difícil' },
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
+  finishFirst: '¡Primero terminemos este!',
+  finishOneFirst: '¡Primero terminemos uno!',
+  whichOne: '¿A qué cuento volvemos?',
+  waitsAt: (title, page) => `${title} te guardó el lugar en la página ${page}. ¿Qué pasará ahora?`,
+  waitsAloud: (title) => `${title}. ¿Qué pasará ahora?`,
+  letThemSwap: '¿No es el libro ideal? Un adulto puede cambiarlo',
+  whichToSwap: '¿Qué libro vuelve al estante?',
   keepInMyLibrary: 'Guardar en mi biblioteca',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
@@ -280,6 +305,13 @@ const zh: ReaderWords = {
   stretches: { easier: '🐢 简单一点', right: '⭐ 刚刚好', harder: '🚀 难一点' },
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
+  finishFirst: '我们先把这本读完吧！',
+  finishOneFirst: '我们先读完一本吧！',
+  whichOne: '想接着读哪一个故事呢？',
+  waitsAt: (title, page) => `《${title}》帮你留好了位置，在第${page}页。接下来会发生什么呢？`,
+  waitsAloud: (title) => `《${title}》。接下来会发生什么呢？`,
+  letThemSwap: '这本不合适？请大人帮你换一本',
+  whichToSwap: '把哪一本放回书架？',
   keepInMyLibrary: '放进我的书架',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,

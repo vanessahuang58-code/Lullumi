@@ -56,6 +56,12 @@ png(icon, 1024, 'icon.png');
 png(logo, 512, 'logo.png');
 png(favicon, 196, 'favicon.png');
 png(logo, 512, 'splash.png');
+// What a phone shows when a family adds Lullumi to its home screen (public/manifest.json).
+const icons = join(root, 'public/icons');
+mkdirSync(icons, { recursive: true });
+png(icon, 180, 'apple-touch-icon.png', icons);
+png(icon, 192, 'icon-192.png', icons);
+png(icon, 512, 'icon-512.png', icons);
 console.log('Wrote assets/brand: icon.png, logo.png, favicon.png, splash.png');
 
 /**
