@@ -125,7 +125,7 @@ export function Lumiverse({ fill = false, bare = false, galaxy }: LumiverseProps
 
   function open(i: number) {
     const story = galaxyStars[i]!.story;
-    const go = () => router.push({ pathname: '/read', params: { book: story } });
+    const go = () => router.navigate({ pathname: '/read', params: { book: story } });
     if (still) {
       go();
       return;

@@ -85,6 +85,7 @@ import { Loaded } from '@/ui/Loaded';
 import { AddToy } from '@/toy/AddToy';
 import { getToyBox, holdToy, isFull, nameOf } from '@/toy/toy';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { useGoBack } from '@/ui/useGoBack';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 
 /** Wider than this, the stage stands beside the choices; narrower, above them. */
@@ -522,7 +523,7 @@ function Builder({
           <MainButton
             label="Let’s Go!"
             // Straight to their own planet, to stand on it (Vanessa, 12-29).
-            onPress={() => router.replace(dashboard)}
+            onPress={() => router.dismissTo(dashboard)}
           />
         }
       />
@@ -1185,11 +1186,10 @@ function RoundButton({
 /** Leaves the builder for the page the child came from, once `look` is saved. */
 function CloseButton({ look }: { readonly look?: LookValues }) {
   const ctrl = useController();
-  const router = useRouter();
+  const goBack = useGoBack(dashboard);
   const [close, closing, failed] = useSubmit(async () => {
     if (look) await ctrl.fetch(saveAvatarLook, look);
-    if (router.canGoBack()) router.back();
-    else router.replace(dashboard);
+    goBack();
   });
   return (
     <View>

@@ -79,7 +79,7 @@ export function GrownUps() {
       <Screen.Screen options={{ title: 'Settings' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
+          <PageTitle>⚙️ Settings for grown-ups</PageTitle>
           {/* The question is random, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />
