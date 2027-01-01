@@ -11,7 +11,10 @@ import { clickable } from '@/theme/hoverGlow';
 
 import { justSounded } from './ownSound';
 
-/** Where taps pop: the character builder, which is the closet too, and the shop that fills it. */
+/**
+ * The pages whose taps all pop: the character builder, which is the closet too,
+ * and the shop that fills it. Elsewhere `tapSounds.pop` marks where a character is made.
+ */
 const bubbly = new Set(['/avatar', '/shop']);
 
 /** How loud the sounds are next to their recordings. */
@@ -20,11 +23,11 @@ const loudness = { day: 0.8, night: 0.35 };
 /**
  * A tiny stardust sound on every tap: a bubble pop where the child makes their
  * character, a rising twinkle everywhere else (Vanessa, 12-29). None on what is
- * marked `quietTaps`, while a voice speaks, when the tap makes a sound of its
+ * marked `tapSounds.quiet`, while a voice speaks, when the tap makes a sound of its
  * own, nor with the music or the sounds turned off.
  */
 export function TapSound() {
-  const sound = bubbly.has(usePathname()) ? pop : twinkle;
+  const pageSound = bubbly.has(usePathname()) ? pop : twinkle;
   const { mode, settings } = useTimeOfDay();
   const soundsOff = useSoundsOff();
   const on = settings?.music === true && !soundsOff;
@@ -32,11 +35,14 @@ export function TapSound() {
 
   useEffect(() => {
     if (!on) return;
-    // Loaded ahead, so the first tap doesn't wait for it.
-    void load(sound).catch(() => undefined);
+    // Loaded ahead, so the first tap doesn't wait for them.
+    for (const sound of [pop, twinkle]) void load(sound).catch(() => undefined);
     const tapped = ({ target }: MouseEvent) => {
       const thing = target instanceof Element ? target.closest(clickable) : null;
-      if (!thing || thing.matches(':disabled,[aria-disabled=true],[data-quiet-taps] *')) return;
+      if (!thing || thing.matches(':disabled,[aria-disabled=true]')) return;
+      const marked = thing.closest<HTMLElement>('[data-taps]')?.dataset.taps;
+      if (marked === 'quiet') return;
+      const sound = marked === 'pop' ? pop : pageSound;
       const player = wake();
       if (!player) return;
       // Once the tap has done its work, so what it plays or says itself is known.
@@ -47,7 +53,7 @@ export function TapSound() {
     // On the way down to the target: buttons keep their clicks from bubbling back up.
     window.addEventListener('click', tapped, true);
     return () => window.removeEventListener('click', tapped, true);
-  }, [on, sound, volume]);
+  }, [on, pageSound, volume]);
   return null;
 }
 

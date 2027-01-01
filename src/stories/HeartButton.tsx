@@ -107,7 +107,8 @@ const lit = StyleSheet.create({
 });
 
 const styles = css.create({
-  place: { width: size, height: size },
+  // At the top, where the buttons beside it put themselves.
+  place: { width: size, height: size, alignSelf: 'flex-start' },
   round: {
     width: size,
     height: size,

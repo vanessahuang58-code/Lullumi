@@ -4,8 +4,8 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { setSoundsOff } from '@/crew/sounds';
 
 import { soundsNow } from './ownSound';
-import { quietTaps } from './quietTaps';
 import { TapSound } from './TapSound.web';
+import { tapSounds } from './tapSounds';
 
 let mockPath = '/';
 let mockMode = 'day';
@@ -57,8 +57,11 @@ function show() {
       <button>Go</button>
       <button disabled>Later</button>
       <button onClick={soundsNow}>Moo</button>
-      <div data-quiet-taps="">
+      <div data-taps="quiet">
         <button>Next page</button>
+      </div>
+      <div data-taps="pop">
+        <button>Curly hair</button>
       </div>
     </>,
   );
@@ -101,6 +104,13 @@ describe('TapSound', () => {
     expect(played.map(({ file }) => file)).toEqual(['twinkle', 'pop', 'pop']);
   });
 
+  it('pops where a character is made on another page', async () => {
+    expect(tapSounds.pop).toEqual({ dataSet: { taps: 'pop' } });
+    show();
+    await tap('Curly hair');
+    expect(played.map(({ file }) => file)).toEqual(['pop']);
+  });
+
   it('is softer at night', async () => {
     show();
     await tap('Go');
@@ -112,7 +122,6 @@ describe('TapSound', () => {
   });
 
   it('stays quiet on words, on what is off, on page turns and on taps with their own sound', async () => {
-    expect(quietTaps).toEqual({ dataSet: { quietTaps: '' } });
     show();
     for (const name of ['words', 'Later', 'Next page', 'Moo']) await tap(name);
     expect(played).toEqual([]);
