@@ -8,7 +8,7 @@ import { loadSaved, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
-import { ModeSettingsPanel } from './ModeSettingsPanel';
+import { NightSettings } from '@/parents/NightSettings';
 import { useClock, useMoodUntilTheClockTurns, useTimeOfDay } from './useMode';
 
 beforeEach(() => {
@@ -37,7 +37,7 @@ async function open() {
     <DataProvider>
       <ThemeRoot>
         <Now />
-        <ModeSettingsPanel />
+        <NightSettings />
       </ThemeRoot>
     </DataProvider>,
   );
@@ -67,7 +67,7 @@ it('turns the app for this visit, until the clock turns', async () => {
 it('follows a grown-up who sets Day or Night after a tap', async () => {
   await open();
   fireEvent.click(screen.getByTestId('adventure'));
-  await act(async () => void fireEvent.click(screen.getByRole('radio', { name: /Night/ })));
+  await act(async () => void fireEvent.click(screen.getByRole('radio', { name: 'Night' })));
   expect(now()).toBe('night');
   expect(loadSaved('mode-settings')).toEqual({ choice: 'night' });
 });

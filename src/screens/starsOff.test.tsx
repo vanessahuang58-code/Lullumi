@@ -53,7 +53,8 @@ async function openGrownUps() {
   show(<GrownUps />);
   fireEvent.change(screen.getByRole('textbox'), { target: { value: '36' } });
   fireEvent.click(screen.getByRole('button', { name: 'Open' }));
-  const made = await screen.findByTestId('made-today');
+  fireEvent.click(await screen.findByRole('button', { name: /^Safety and account/ }));
+  const made = await screen.findByText(/^Made today/);
   random.mockRestore();
   return made.textContent;
 }
@@ -76,16 +77,17 @@ describe('with the stars switched off', () => {
   });
 
   it('shows grown-ups the plain number, and a pick only when there is one', async () => {
-    expect(await openGrownUps()).toBe('Made today: 0 of 1');
-    expect(screen.queryByTestId('days-visited')).toBeNull();
-    expect(document.body.innerHTML).not.toMatch(/extra story|At most in one day/);
+    expect(await openGrownUps()).toMatch(/^Made today: 0 of 1\./);
+    expect(document.body.innerHTML).not.toMatch(/extra story|Days so far|Most in one day/);
   });
 
   it('lets a grown-up pick fewer in the first days', async () => {
     mockMost = 2;
-    expect(await openGrownUps()).toBe('Made today: 0 of 2');
-    expect(screen.getByRole('radio', { name: '2' }).getAttribute('aria-checked')).toBe('true');
-    expect(screen.queryByRole('radio', { name: '3' })).toBeNull();
+    expect(await openGrownUps()).toMatch(/^Made today: 0 of 2\./);
+    const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name });
+    expect(button('More: Most in one day').disabled).toBe(true);
+    fireEvent.click(button('Less: Most in one day'));
+    expect(await screen.findByText(/^Made today: 0 of 1\./)).toBeTruthy();
   });
 
   it('counts no days', async () => {

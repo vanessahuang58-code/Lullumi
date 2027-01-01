@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 
 import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { choosePhoto, takePhoto } from '@/photo/photo';
+import { withTitle } from '@/reading/withTitle';
 import { removeBlocked } from '@/safety/blockedWords';
 import { storybook } from '@/theme/palette';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -403,7 +404,7 @@ function Page({
         <Text role="heading" style={styles.title}>
           {title}
         </Text>
-        <ReadToMe size="small" text={`${title} ${says}`} />
+        <ReadToMe size="small" text={withTitle(title, says)} />
       </View>
       <Text role="body" style={styles.says}>
         {says}

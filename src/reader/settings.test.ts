@@ -1,12 +1,14 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { loadSaved, save } from '@/storage/device';
+
 import {
   Bookmark,
   bookLengthOf,
   bookLookOf,
   nameSoundOf,
-  pageRestMs,
   ReaderSettings,
+  saveReaderSettings,
 } from './settings';
 
 describe('Bookmark', () => {
@@ -130,34 +132,37 @@ describe('ReaderSettings', () => {
       ReaderSettings.process({
         name: 'Arya',
         wordHelp: false,
-        pageRest: 'sometimes' as never,
+        autopilot: false,
+        wordLevel: '2',
+        feltInARow: 'many',
+        pageWait: 'sometimes' as never,
         echoWait: 'longer',
-      }),
+      } as never),
     ).toEqual({
       id: 'reader',
       name: 'Arya',
-      wordHelp: false,
+      autopilot: false,
+      wordLevel: '2',
       echoWait: 'longer',
     });
   });
 });
 
-describe('pageRestMs', () => {
-  it('rests a short page a little and a long page a little more, within bounds', () => {
-    expect(pageRestMs('normal', 5)).toBe(1000);
-    expect(pageRestMs('normal', 50)).toBe(2000);
-    expect(pageRestMs('normal', 400)).toBe(3000);
-    expect(pageRestMs('short', 50)).toBe(1000);
-    expect(pageRestMs('short', 400)).toBe(1500);
+describe('saveReaderSettings', () => {
+  it('starts the word level over for a new grade, and keeps it for anything else', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', wordLevel: '3', feltInARow: 2 });
+    await saveReaderSettings({ name: 'Mia Rose', grade: '1', words: 'right' });
+    expect(loadSaved('reader-settings')).toMatchObject({ wordLevel: '3', feltInARow: 2 });
+    await saveReaderSettings({ grade: '2' });
+    expect(loadSaved('reader-settings')).toMatchObject({ wordLevel: null, feltInARow: 0 });
   });
+});
 
-  it('does not rest when the grown-up turns it off', () => {
-    expect(pageRestMs('off', 200)).toBe(0);
-  });
-
-  it('keeps a saved choice it knows and drops one it does not', () => {
-    expect(ReaderSettings.process({ pageRest: 'short' }).pageRest).toBe('short');
-    expect(ReaderSettings.process({ pageRest: 'long' as never }).pageRest).toBeUndefined();
+describe('pageWait', () => {
+  it('is on until a grown-up turns it off', () => {
+    expect(new ReaderSettings().pageWait).toBe(true);
+    expect(ReaderSettings.process({ pageWait: false }).pageWait).toBe(false);
+    expect(ReaderSettings.process({ pageWait: 'no' as never })).not.toHaveProperty('pageWait');
   });
 });
 
