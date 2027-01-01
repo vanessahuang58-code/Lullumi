@@ -1,40 +1,42 @@
 import { useController } from '@data-client/react';
-import { Button, Heading, Inline, Input, Stack, Text } from '@reactive/silk-native';
+import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { usePathname, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { accountsReady, logOut } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 
 import { checkPin, hasPin, setPin, startPinReset, waitInWords, waitLeft } from './pin';
 import { PinNote, PinPad } from './PinPad';
-import { useGrownUpQuestion } from './useGrownUpQuestion';
 
 /**
  * What stands before settings and anything else little hands shouldn't
- * change: the grown-up PIN. A family that has none yet (it came before PINs)
- * answers the grown-up question once and picks one.
+ * change: the grown-up PIN. A device with none yet (its family came before
+ * PINs) has the grown-up pick one here.
  */
 export function GrownUpGate({
   onPass,
   title,
+  about,
 }: {
   readonly onPass: () => void;
   /** A heading over the pad, where the page has none that says it. */
   readonly title?: string;
+  /** Why a grown-up is needed here, in a line over the pad. */
+  readonly about?: string;
 }) {
   const [hasOne] = useState(hasPin);
-  const [asked, setAsked] = useState(false);
-  if (hasOne) return <EnterPin title={title} onPass={onPass} />;
-  if (!asked)
-    return (
-      <GrownUpQuestion
-        intro="First, a quick question only a grown-up can answer. Then you’ll pick your grown-up PIN."
-        onPass={() => setAsked(true)}
-      />
-    );
-  return <MakePin onDone={onPass} />;
+  return (
+    <Stack gap="3">
+      {about ? (
+        <Text role="bodySm" tone="secondary" style={styles.center}>
+          {about}
+        </Text>
+      ) : null}
+      {hasOne ? <EnterPin title={title} onPass={onPass} /> : <MakePin onDone={onPass} />}
+    </Stack>
+  );
 }
 
 /** Typing the PIN, with a wait after too many wrong tries and a way back in for a forgotten one. */
@@ -56,7 +58,7 @@ export function EnterPin({
     return () => clearTimeout(timer);
   }, [waitMs]);
 
-  if (forgot) return <ForgotPin onNewPin={onPass} onBack={() => setForgot(false)} />;
+  if (forgot) return <ForgotPin onBack={() => setForgot(false)} />;
 
   return (
     <Stack gap="4" align="center">
@@ -98,38 +100,35 @@ export function EnterPin({
 }
 
 /**
- * A grown-up who forgot their PIN: with an account, they log in again and
- * pick a new one; without, they answer a harder grown-up question.
+ * A grown-up who forgot their PIN logs in to their free grown-up account, or
+ * makes one, then picks a new PIN. Their child's things stay on the device.
  */
-function ForgotPin({
-  onNewPin,
-  onBack,
-}: {
-  readonly onNewPin: () => void;
-  readonly onBack: () => void;
-}) {
+function ForgotPin({ onBack }: { readonly onBack: () => void }) {
   const account = useKnownAccount();
   const ctrl = useController();
   const router = useRouter();
   const here = usePathname();
-  const [answered, setAnswered] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
   if (account === undefined) return null;
-  if (accountsReady && account.signedIn)
-    return (
-      <Stack gap="4" align="center">
-        <Heading level="2" size="md" style={styles.center}>
-          Forgot your PIN?
-        </Heading>
-        <Text role="body" tone="secondary" style={styles.center}>
-          Log in again to your grown-up account ({account.email}), then pick a new PIN. Your child’s
-          stories stay on this device.
-        </Text>
-        <Inline gap="3" justify="center" wrap="wrap">
-          <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
-            Back
-          </Button>
+  const signedIn = accountsReady && account.signedIn;
+  return (
+    <Stack gap="4" align="center">
+      <Heading level="2" size="md" style={styles.center}>
+        Forgot your PIN?
+      </Heading>
+      <Text role="body" tone="secondary" style={styles.center}>
+        {!accountsReady
+          ? 'Write to support@lullumi.app and we’ll help you pick a new one.'
+          : signedIn
+            ? `Log in again to your grown-up account (${account.email}), then pick a new PIN. Your child’s stories stay on this device.`
+            : 'Log in to your free grown-up account, or make one, then pick a new PIN. Your child’s stories stay on this device.'}
+      </Text>
+      <Inline gap="3" justify="center" wrap="wrap">
+        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
+          Back
+        </Button>
+        {accountsReady ? (
           <Button
             tone="accent"
             size="lg"
@@ -137,6 +136,7 @@ function ForgotPin({
             onPress={async () => {
               setLeaving(true);
               startPinReset();
+              if (!signedIn) return router.replace({ pathname: '/signup', params: { next: here } });
               try {
                 await ctrl.fetch(logOut);
               } finally {
@@ -144,19 +144,11 @@ function ForgotPin({
               }
             }}
           >
-            Log in again
+            {signedIn ? 'Log in again' : 'Log in or sign up'}
           </Button>
-        </Inline>
-      </Stack>
-    );
-  if (answered) return <MakePin onDone={onNewPin} />;
-  return (
-    <GrownUpQuestion
-      hard
-      intro="Answer this grown-up question to pick a new PIN. A free grown-up account lets you get back in with your login instead."
-      onPass={() => setAnswered(true)}
-      onBack={onBack}
-    />
+        ) : null}
+      </Inline>
+    </Stack>
   );
 }
 
@@ -208,58 +200,7 @@ export function MakePin({
   );
 }
 
-/** The multiplication only a grown-up can answer, for where no PIN can be asked. */
-function GrownUpQuestion({
-  intro,
-  hard = false,
-  onPass,
-  onBack,
-}: {
-  readonly intro: string;
-  readonly hard?: boolean;
-  readonly onPass: () => void;
-  readonly onBack?: () => void;
-}) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass, { hard });
-  return (
-    <Stack gap="3" align="center">
-      <Text role="body" tone="secondary" style={styles.center}>
-        {intro}
-      </Text>
-      <Text role="label" nativeID="grown-up-question" style={styles.sum}>
-        What is {question}?
-      </Text>
-      <Inline gap="3" align="center" justify="center" wrap="wrap">
-        <View style={styles.narrowField}>
-          <Input
-            size="lg"
-            value={answer}
-            onChangeText={(text) => setAnswer(text.replace(/[^0-9]/g, ''))}
-            onSubmitEditing={check}
-            inputMode="numeric"
-            keyboardType="number-pad"
-            accessibilityLabelledBy="grown-up-question"
-            autoComplete="off"
-            maxLength={3}
-          />
-        </View>
-        <Button tone="accent" size="lg" disabled={answer === ''} onPress={check}>
-          Check
-        </Button>
-      </Inline>
-      {wrong ? <PinNote>Not quite. Here is a new one.</PinNote> : null}
-      {onBack ? (
-        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
-          Back
-        </Button>
-      ) : null}
-    </Stack>
-  );
-}
-
 const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   middle: { alignSelf: 'center' },
-  sum: { fontSize: 24, lineHeight: 32, textAlign: 'center' },
-  narrowField: { width: 140 },
 });

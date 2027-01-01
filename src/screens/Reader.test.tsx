@@ -23,6 +23,7 @@ import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
 import { spookyBooks } from '@/stories/spooky';
 import clouds from '@/stories/starter/collected-clouds';
+import { setPin } from '@/grownUpPin/pin';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
@@ -206,12 +207,9 @@ function setMode(values: Partial<ModeSettingsValues>) {
   save('mode-settings', { choice: 'day', ...values });
 }
 
-/** Answers the grown-up question, whose factors are 12 and 3 with Math.random at 0. */
-function answerGrownUpQuestion() {
-  fireEvent.change(screen.getByLabelText('Grown-ups only: what is 12 × 3?'), {
-    target: { value: '36' },
-  });
-  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+/** Types the grown-up PIN that `setPin('2468')` saved. */
+function typeGrownUpPin() {
+  for (const digit of '2468') fireEvent.click(screen.getByRole('button', { name: digit }));
 }
 
 describe('a spooky book', () => {
@@ -245,12 +243,13 @@ describe('a spooky book', () => {
     expect(await screen.findByText(/Open the book/)).toBeTruthy();
   });
 
-  it('opens early when a grown-up answers, and stays open', async () => {
+  it('opens early when a grown-up types their PIN, and stays open', async () => {
     save('reader-settings', { name: 'Mia', grade: '1' });
+    setPin('2468');
     renderReader('night-bakery');
     await locked();
     fireEvent.click(screen.getByText('Grown-ups: open this book'));
-    answerGrownUpQuestion();
+    typeGrownUpPin();
     expect(await screen.findByText(/Open the book/)).toBeTruthy();
     cleanup();
     renderReader('night-bakery');
@@ -297,28 +296,28 @@ describe('Reader', () => {
   });
 
   it('lets only a grown-up move a child up to the grades with spooky books', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
     save('reader-settings', { name: 'Mia', grade: '1', words: 'right' });
+    setPin('2468');
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: 'Change' }));
     const grade = (name: string) => screen.getByRole('radio', { name });
     fireEvent.click(grade('2nd'));
     expect(grade('2nd').getAttribute('aria-checked')).toBe('true');
-    expect(screen.queryByText(/Grown-ups only/)).toBeNull();
+    expect(screen.queryByText(/grown-up PIN/)).toBeNull();
 
     fireEvent.click(grade('4th'));
     expect(grade('4th').getAttribute('aria-checked')).toBe('false');
     expect(grade('2nd').getAttribute('aria-checked')).toBe('true');
-    answerGrownUpQuestion();
+    typeGrownUpPin();
     expect(grade('4th').getAttribute('aria-checked')).toBe('true');
-    expect(screen.queryByText(/Grown-ups only/)).toBeNull();
+    expect(screen.queryByText(/grown-up PIN/)).toBeNull();
   });
 
   it('asks a grown-up on a first visit too, before any name is saved', async () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('radio', { name: '3rd' }));
     expect(screen.getByRole('radio', { name: '3rd' }).getAttribute('aria-checked')).toBe('false');
-    expect(screen.getByText(/Grown-ups only/)).toBeTruthy();
+    expect(screen.getByText('Pick your grown-up PIN')).toBeTruthy();
   });
 
   it('opens straight away as the saved hero', async () => {

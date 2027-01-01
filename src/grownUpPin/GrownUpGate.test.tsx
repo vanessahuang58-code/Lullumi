@@ -5,11 +5,12 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUpGate } from './GrownUpGate';
-import { checkPin, forgetPin, setPin } from './pin';
+import { forgetPin, resettingPin, setPin } from './pin';
 
+const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
-  useRouter: () => ({ replace: jest.fn() }),
+  useRouter: () => ({ replace: mockReplace }),
   usePathname: () => '/grown-ups',
 }));
 
@@ -31,7 +32,6 @@ function typePin(pin: string) {
 describe('GrownUpGate', () => {
   beforeEach(() => {
     setPin('2468');
-    jest.spyOn(Math, 'random').mockReturnValue(0);
   });
   afterEach(() => {
     jest.restoreAllMocks();
@@ -59,24 +59,21 @@ describe('GrownUpGate', () => {
     expect(onPass).not.toHaveBeenCalled();
   });
 
-  it('lets a family without an account pick a new PIN after a harder question', async () => {
-    const onPass = renderGate();
+  it('sends a family without an account to sign up or log in when the PIN is forgotten', async () => {
+    renderGate();
     fireEvent.click(screen.getByRole('button', { name: 'Forgot your PIN?' }));
-    // With Math.random at 0, the factors are 12 and 12.
-    expect(await screen.findByText('What is 12 × 12?')).toBeTruthy();
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: '144' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
-    typePin('1357');
-    typePin('1357');
-    expect(onPass).toHaveBeenCalled();
-    expect(checkPin('1357')).toEqual({ ok: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Log in or sign up' }));
+    expect(mockReplace).toHaveBeenCalledWith({
+      pathname: '/signup',
+      params: { next: '/grown-ups' },
+    });
+    expect(resettingPin()).toBe(true);
+    expect(screen.queryByRole('textbox')).toBeNull();
   });
 
   it('starts again when the second PIN doesn’t match', () => {
     forgetPin();
     renderGate();
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: '36' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
     typePin('1357');
     typePin('1358');
     expect(screen.getByText('Those didn’t match. Let’s start again.')).toBeTruthy();
