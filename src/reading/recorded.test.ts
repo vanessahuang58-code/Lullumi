@@ -87,6 +87,13 @@ describe('a word said on its own', () => {
       ['j1.mp3', 0.2],
       ['l1.mp3', 0.55],
     ]);
+    // A word that is also the child's name is said, and fetched, as the name.
+    const names = { ...hints, names: ['Hope'], namesPerFile: 10 };
+    const [named] = partsFor(names, 'That one says “Hope”.', 'Hope');
+    expect(named?.clips?.map(({ key }) => key)).toEqual([
+      undefined,
+      expect.stringMatching(/^hope/),
+    ]);
     expect(hintWithWord('That one says “jars”.')).toEqual(['That one says:', 'jars']);
     expect(hintWithWord('Luna whispers “jars”.')).toBeUndefined();
     expect(partsFor(hints, 'That one says “moon”.', '')).toEqual([

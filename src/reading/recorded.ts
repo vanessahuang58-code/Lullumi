@@ -133,7 +133,7 @@ export function listedAs(sentence: string): readonly string[] {
 }
 
 /**
- * The word games' hints that end on any word of the child's books: what they and the word
+ * The word games' hints (src/games/WordCatch.tsx, MeaningMatch.tsx) that end on any word of the child's books: what they and the word
  * were recorded under, to say one after the other. Undefined for other sentences.
  */
 export function hintWithWord(sentence: string): readonly [string, string] | undefined {
@@ -161,7 +161,9 @@ export function nameFile(
 
 /** A word game's hint put together with its word, if both were recorded. */
 function hintPieces(lines: Recorded['lines'], sentence: string): Pieces | undefined {
-  const [hint, word] = hintWithWord(sentence)?.map((said) => lines.get(said)) ?? [];
+  const [hint, word] = (hintWithWord(sentence) ?? []).map(
+    (said) => lines.get(said) ?? (nameSlots.includes(said) ? [said] : undefined),
+  );
   return hint && word && [...hint, wordPause, ...word];
 }
 
@@ -197,7 +199,7 @@ export function partsFor(
             recorded.lines.get(listed) ??
             (listed !== nameSlot && nameSlots.includes(listed) ? [listed] : undefined),
         )
-        .find((found) => found !== undefined) ?? hintPieces(recorded.lines, printed);
+        .find((found) => found !== undefined) ?? hintPieces(recorded.lines, sentence);
     if (pieces === undefined) return [{ words: text }];
     const unknownName = !nameKnown && pieces.some((piece) => slotKeys[piece] !== undefined);
     let part = parts.at(-1);
