@@ -1,4 +1,5 @@
 {
+"12:00": ["99060c6be83018858d3b03740095a6ec"],
 "A bit more sugar next time.’”": ["02c32f13485efefb5515b91ca1646a15"],
 "A boy named Ted.": ["f230128ab7728bd684681a841240bfbc"],
 "A man named Odysseus sails home across the sea.": ["45379c988579abd14de8470221975ca5"],
@@ -26,6 +27,7 @@
 "But {name} looks very closely at the note.": ["041c2ea7f90c1da6adcfc3de0bdb0a71", 0.02, "{name}", 0.02, "5ced72bfb9cbb7ebc012cc6a9a48794f"],
 "By midnight, everyone has rushed so much that they’re completely worn out.": ["4bcea81422cb5a17e9ea434a82c5bcca"],
 "Chimi faints flat on the tablecloth, very dramatically.": ["9812259110389a9bc91537f2e67a021b"],
+"Cloudy with a Chance of Lemonade.": ["8dd958e19f7270e4dc554137660a05ea"],
 "Completely and utterly ruined!”": ["7dc9f3e94acae32c548a79f14810cdf3"],
 "Dad has never, ever been able to choose anything.": ["497b573962de7273b7ce7ed997e9e777"],
 "Dez tucks the bouquet under his chin.": ["3aba28688841d296e55d2fc17d081c73"],
@@ -127,6 +129,7 @@
 "Ten bees!": ["8bb609b2828ae57e0e46ba5146f532bf"],
 "That night, {name} finds Pom-Pom’s secret nest under the bed.": ["84078278e414af0b3161e83060c34863", 0.15, "{name}", 0.02, "0b0ebe50957bbd86472ca7a798501d17"],
 "That one is “mug”.": ["3aa6488d76be8e3016e41696414c866d"],
+"The Case of the Missing Ticket.": ["3a9b3239304815c013cb93d3156d1fe9"],
 "The crab paddles round and round.": ["5ad77d12a4c7005a0cdaf176072d4d83"],
 "The doctor says, “Rest at home.”": ["0233119673caa8a6881896e7a57af2b3"],
 "The friends are back in the bedroom.": ["19b532227c418daa19df20fa73313267"],

@@ -1,4 +1,5 @@
 {
+"4,009": ["02b59e4d4b198680901da827a980fdaa"],
 "45 stars to go.": ["c131f2af61c7ec3ba6acbbf8176dc4ce"],
 "A big golden eagle glides right beside the bubble, wings stretched wide, and gives them a slow, friendly wink.": ["e823de97dd6cd8f232cee01644b93914"],
 "A bit sad, because my kite blew away on Tuesday.": ["f9839dd06878ae64f4d05cadebfea9f7"],
@@ -35,6 +36,7 @@
 "Clack, clack!": ["c7dba5abd6f9838287b8aac919bf2ea0"],
 "Clank wins the Most Original trophy.": ["466cb9037a16f3e3f72e5cd8f781fe5e"],
 "Clever, eh?": ["06d3ada30d558c6313d99c2476f67f50"],
+"Cloudy with a Chance of Cauliflower.": ["c4710c4381d4a75c635d4ad421eb0aac"],
 "Crunch goes the toast.": ["f275a0ab6b73d9ad5e1ed3b8cfb2c79b"],
 "Cushions on the door and the window and the bed.": ["17c92c60f3e912240b80d269c8bfe71a"],
 "Dear {name}, I saw a summer bird!!!": ["690f4f554888a26199e1d0aefc0725d6", 0.02, "{name}", 0.15, "f4cc4ac21b5f844f935fa272df4e46f8"],
@@ -137,7 +139,9 @@
 "Surprised eyebrows on the eyebrow bumps.": ["f6f508121b44d94fc5bf9cde3eab25e6"],
 "That was me!": ["5a6b2f6a88120f818fdcdf81e75188bc"],
 "That’s “Hello” backwards!": ["2d3bc9b605c1aedda9d5d55ceab8c15e"],
+"The Biggest Bridge Ever Built.": ["b44e0d22f485a2fb68501a5cdceb48d0"],
 "The Dragon Who Snored Too Loud.": ["265d24bcc0d2edf9c1173fd9fcb670ca"],
+"The Enormous Umbrella.": ["310c12ed233b1fe569b5b6c40d0a2607"],
 "The bath is full to the brim with foamy, lavender-scented bubbles, and {name}’s toy pirate ship bobs on top.": ["9c0b20506640f7fcb954ed94b9215e6b", 0.02, "{name}’s", 0.02, "70fd75fe8bab6446dc6ebe822f8b9c33"],
 "The bear is fast asleep.": ["911c549da022f1ba00843411d1ebb031"],
 "The bluebell phone rings.": ["b0ca97e1807946945bfa016189389c3e"],

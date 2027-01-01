@@ -1,4 +1,5 @@
 {
+"19": ["e351ccccbe66ff595426a1e3888b2b4d"],
 "A fable is short, sometimes only a few sentences long.": ["570b9bd6bafedd729e154d0fb372176a"],
 "A grand one looks fancy, much more than the rest!”": ["775c081e656a7681fdfc3c8b36c617ca"],
 "A rainbow-colored lizard with an orange head does three quick push-ups on the wall, nodding its head, then zips through the gate nose first, with its long tail held straight out behind it.": ["aabb65e222140feee07fb96ad37a8c8f"],
@@ -134,6 +135,7 @@
 "That night, Coral sings her song, and the coral gardens glow pink, gold and blue, brighter than they have ever glowed before.": ["7b587dcab582"],
 "That night, Greta sleeps very lumpily.": ["d93b2ee75a644bbfa577d996973cd3ea"],
 "The Big Buffer swishes past, shining the floor, whirr, whirr, so close that Hedda can see her own reflection in its side.": ["b3b505fbd1ec4c5a3a2c8808fe2c1fba"],
+"The Biggest Photo Ever Built.": ["e7fb2cdfccaeb969407c8cacf55429b2"],
 "The Reindeer Who Was Afraid of Heights.": ["ca7d848e11915f1ba9beb9626abd3e1e"],
 "The bath mat.": ["abd21627a034f882000f933e1149f536"],
 "The birds come home.": ["67fd25e0342409bd728c1064aa775791"],
@@ -166,6 +168,7 @@
 "Too loud to hear!": ["8689cb94c31835484254f2761974fc00"],
 "True words are as light as a bubble, you see.": ["0972c06eb0db864f556e6c90694d810f"],
 "We have to go slow!”": ["54c9370d53331d233584e7dffe9522fc"],
+"What Goes Boing?.": ["83f414d9a2daffca2fd859b06faa33b7"],
 "What should {name} add to the rocket for luck: a drawing of Mochi, or a big shiny star sticker?": ["bcd6b67ddf49dfd96ad784ad029a26cf", 0.02, "{name}", 0.02, "5a8e1f07d1c41aa3330d4f517346c01d"],
 "What should {name} make the dog cake from: sweet potato, or carrots?": ["afd30b8ae6cd43483b1a2b6db3148b24", 0.02, "{name}", 0.02, "35f27c69fb6264e683f95c6b41de81c6"],
 "What should {name} wear on the night case: soft slippers, or rain boots?": ["ab218920dc7d1d1bdf2481512d25c039", 0.02, "{name}", 0.02, "a9303e7e22afc8421d1fd65bf5a248f5"],

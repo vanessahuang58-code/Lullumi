@@ -1,4 +1,5 @@
 {
+"1826": ["abd50a0d0b3e1fee28617edc0769b9f1"],
 "199 stars to go.": ["8f49297495d9e4f521a5a3fe4c480d58"],
 "A dragonfly lands right on Ned’s nose, because he is so very still.": ["98dcb80f80b2d59818e710814219e33f"],
 "A mole in a woolly scarf puffs, “A snowstorm?": ["e3273bd766eb481e79473057f54c6e70"],
@@ -134,7 +135,9 @@
 "Stand up tall, sweep your arm and take a big bow, {name}.": ["81f33aa903ea52749a67aed988ccb7d7", 0.15, "{name}."],
 "Swish, swish, swish, in slow circles.": ["ecc5042d47e5ce352eae2349ae1b37b4"],
 "T. rex had fluffy relatives.": ["436364e0ee8a0825f8c93e8f489fd54d"],
+"The Case of the Missing Wheelbarrow.": ["8db25a66976b2cfed4131f383e3b9df7"],
 "The Moonmoths hum it over the hills.": ["8ea77e5f8858692406ec1b2e961067ba"],
+"The Mystery of the Creak Sound.": ["4d629d2b1d17231b65ab5a126d3d8824"],
 "The baker hums over her cinnamon buns.": ["0d8ef32f17b9cc9bccec684650f6f868"],
 "The biggest dinosaur ever is buried here!": ["578014aec89e9b85e7d0d945362aa94a"],
 "The cow has wheels!": ["3ac422d3b0b8c0f42fca643365627c0f"],
@@ -174,6 +177,7 @@
 "What should Granny tie the big pile of sticks with, {name}: a fishing line or her whisker bow?": ["ca2ca669528b84a3cfe077821c901108", 0.15, "{name}", 0.02, "3675657c230d7fcd1bca5b71d8ba8f6d"],
 "What should {name} do: blow the fly away, or whisper “You can do it”?": ["1d1197d41f25f8a37978ac9b542810b2", 0.02, "{name}", 0.02, "220c031be1d07b17d8fa2f36e7e395a6"],
 "When he finished, the whole room clapped.": ["38b71a71a44f82e22af3f4605cf84d67"],
+"When the Rag Doll Woke Up.": ["424c492a72e69a354237fe0aca717ee3"],
 "Which is it, cold or warm?": ["ae26c4e500bdab1d9389faa8b162ce6a"],
 "Which is it?": ["b7183712707f77d9524e0ffa85bec7f4"],
 "Who warms your beds?”": ["a3ca614cb6e189d76cd258b88444f56f"],

@@ -229,6 +229,7 @@
 "{name} brings him a toothbrush.": ["{name}", 0.02, "b1733fbc8ea314bc52d005a6c91a2bd0"],
 "{name} follows them both up the hill.": ["{name}", 0.02, "9d44d8d681b08d32f91c479937cc9010"],
 "{name} holds the blade of grass up high, as still as can be, and the wind blows across it, very carefully and gently.": ["{name}", 0.02, "5ef54123b960d5cda41df25d349f53d6"],
+"{name} leads?": ["{name}", 0.02, "945ae40e92f69e0d0dec0433fa3ac1f3"],
 "{name} looks for one friend, and there’s Stretch, way up high, wiggling his ears.": ["{name}", 0.02, "60e095dbd3187de771e0b6d15ef70eca"],
 "{name} pats down mud, smooth and flat.": ["{name}", 0.02, "7a8d49ed2ac7475140d311a9f7041367"],
 "{name} pats the shell and says, “Wake up, sleepy.”": ["{name}", 0.02, "3cf5143c7e77dff468d8d6f5ce7a6d57"],

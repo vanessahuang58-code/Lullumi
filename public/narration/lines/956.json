@@ -1,4 +1,5 @@
 {
+"50,000": ["069fc9ad742e47417c3e233980b1d7ab"],
 "A dragon named Ziggy is new here and does not know anybody yet.": ["a5d1add83d45ee2ce905d26b8f0d595b"],
 "A dragon named Ziggy is stuck on the far side.": ["938ca05003e8edac12e98a8369ffffec"],
 "A duck, a goose, a goat!": ["975cc9ae0ed32ffa2a890b1aad7c48ba"],
@@ -26,6 +27,7 @@
 "But where is the pool?”": ["ed257f8c6505ee02485b4dee6526c57d"],
 "CHEDDAR WINS!": ["ac340a806e793f48aa7c8db1045f16a3"],
 "Captain Teddy!": ["4ea34bab23767681364dff1d8995d651"],
+"Catch That Ravioli!.": ["110839299f5d7da54ad25e0698e74b3b"],
 "Clouds stretch thin, and clouds stretch round!": ["8d888b5371472f90557c0f288a2c3bc7"],
 "Cotton candy, which clouds think is a cousin.": ["e4417f7812085abde77dcae0435cc48a"],
 "Dear {name}, my wing is BETTER!": ["4ad617a86ad6c6af3af4848e9ca25c6d", 0.02, "{name}", 0.15, "3d277309d9758d97d40b9f7acd6a2a02"],
@@ -188,6 +190,7 @@
 "What if Toastini rode on her back, with his butter side up?”": ["58cd3aaf96346bd18f7820ab607a8e97"],
 "What makes that big jungle sound?": ["26ca464ac171b9b3b067dcf02205ac03"],
 "What should {name} help add to the rakhi: a tiny bell, or sparkly sequins?": ["14860242af7195237913a49b9c9cfe39", 0.02, "{name}", 0.02, "5f865c1f60e44a2de793f4b0192f374c"],
+"When the Rubber Duck Woke Up.": ["f8026ae3d1f5f7d57a5943e3d1f268a2"],
 "When you brush your teeth for bed, they’re just getting up.": ["edd6e678b60383650ffa8d5d6d4a67e7"],
 "Whizzleby runs off so fast.": ["5a1a304f75ebdd128e460fddeebbd645"],
 "Whoooosh!": ["9f7fa43f9031fdcee038d7ec36df2bae"],

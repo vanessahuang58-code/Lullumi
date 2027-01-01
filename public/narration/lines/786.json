@@ -1,4 +1,6 @@
 {
+"12:15": ["5b3a00163e05bbb85151a260b0677e10"],
+"23": ["972d5d4e1120725da903eb9529da89e8"],
 "A LION, {name}!": ["abe8de34becfe4e409bfc93fb7a3fd10", 0.15, "{name}."],
 "A burr in his fur?": ["efee4795361d7ba34b1ff151ef9a8d9b"],
 "A job!": ["fa097ffcf1eb76017e1cfddf617b4859"],
@@ -170,6 +172,7 @@
 "Wag, wag, wag.": ["21163ef045878076b303579578b462f8"],
 "What Tiny is like.": ["454af014dda4"],
 "What do you want to find out first?": ["56409b63ace2c2cb334076f186ee7f6a"],
+"When the Hand Puppet Woke Up.": ["400ff6160b4ade28fd7bc104879492d8"],
 "Where should {name} spread the picnic blanket: under the big pine tree, or by the burrows?": ["3c3acc6e1999b9354fc07e79edd3b6ee", 0.02, "{name}", 0.02, "da8544c91d80a2b01044e3e7022aa0da"],
 "Who’d notice?”": ["5fa06b48fb9c66c27d3b5707e5a8dddb"],
 "Wolfram Neatpaw has a perfectly combed tail and a feather duster in his belt.": ["7ff2b27f4eb5b60c41275214a20d6bd0"],

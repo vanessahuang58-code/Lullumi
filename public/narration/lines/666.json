@@ -1,4 +1,5 @@
 {
+"1914": ["d1c2e125a22eccc1b3b25b7036fb59ac"],
 "A bike?": ["b442cb8a0e0da9accb03979cd5943d08"],
 "A fancy tea party!": ["f90264892636b37bf422893502e30115"],
 "A little too orange for my taste.": ["a06bb9276a3795133630ca5b0e9a2076"],
@@ -24,6 +25,7 @@
 "But the moon is so far away!": ["a7cf8368ee181286ab79db6ac39ca52a"],
 "But the switch is old and rusty, and covered in dusty cobwebs.": ["11a93c08532ef576dcf0c4c0f3b4b0a0"],
 "Chip’s worrying made it just right.": ["e45d226b372d700971985021d088cd34"],
+"Cloudy with a Chance of Candy.": ["9dd9f813fad9b00041ef8ab8e1298997"],
 "Cosimo the beaver, Hogarth the pig and {name} sing.": ["4ba68d26c519aa9a82c9873c37bb776b", 0.02, "{name}", 0.02, "ec28e7c7eac563507d3f6f589ce566f6"],
 "Curl up, Prickle.": ["328d47172689b5497926429ebe37f5ca"],
 "Dear Crow, Love Seraphine (P.S.": ["181f51103e240ef666e0713f73f0322b"],
@@ -124,6 +126,7 @@
 "Thanks to you, {name}, I’m a waiting expert now.": ["ce4a44ffe09d6b6d58b472d2c2f2a4b4", 0.15, "{name}", 0.15, "3226c823270794bb7d1d651788c3e938"],
 "That’s how she got lost.": ["e9f3b3313c34d0774bd6d6afacef5994"],
 "The Moonmoths smile and start stitching.": ["98a77160cacfce15a2054e87671ed6aa"],
+"The Mystery of the Hiccup Sound.": ["93e515e72e0d91d090fc65c0108632d6"],
 "The Toybox Queen, a rag doll, throws a tea party for everyone!": ["c4ca11c53b18424986d84c6c7ab58364"],
 "The burps grow bigger and bigger.": ["30924ec4457622e263febbfbc6b82c44"],
 "The case is closed.": ["82d6ddb2a100e519a17504636d1d9df0"],
