@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Lumi the fox is a superhero. Lumi’s tail glows in the dark! When someone is lost, Lumi lights the way home.',
   'But one day, Lumi says, “I’m the best hero of all. I don’t need help from anyone!”',
-  'So Lumi goes to help people all alone. {name}, Nova, Dream and Luna want to come, too. “No, thanks!” says Lumi.',
+  'So Lumi runs off alone to help people. {name}, Nova, Dream and Luna want to come, too. “No, thanks!” says Lumi.',
   'Then Lumi’s tail starts to blink. On, off, on, off. Then it goes dark! “Oh no! My glow is gone!”',
   'That night, a little star named Twink is lost. Twink is crying. “I can’t find my way home! It’s too dark!”',
   '“I can’t help you,” says Lumi. “My tail doesn’t glow.” “You don’t have to do it alone,” says {name}. “We’ll all help!”',

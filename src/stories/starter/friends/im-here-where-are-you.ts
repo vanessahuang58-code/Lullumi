@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'Then they hear another howl. “We’re here!” It’s her big brother! Luna counts the howls. “One! Two!”',
   'More wolves howl back. Luna counts three, four, five, six. But she doesn’t hear Grandpa. Where is he?',
   'Luna howls into the horn again. She listens very hard. Then she hears a small, tired “Owoo.” It’s Grandpa! He’s stuck in the deep snow. Everyone runs to dig him out!',
-  'They dug and dug, and now Grandpa is out of the snow. He’s safe and warm! All the wolves are happy.',
+  'Dig, dig, dig! The wolves push the snow away. Grandpa is coming out! Now he’s safe, and everyone is happy.',
   '“Who found me?” asks Grandpa. “Luna did!” says Mama. “The smallest wolf of all found you!”',
   'Now Luna counts everyone in her family when they go for a walk. That way, nobody gets lost.',
   'And if she can’t see them, Luna howls, “I’m here! Where are you?” “We’re here!” they howl back. Everyone is here, {name}!',

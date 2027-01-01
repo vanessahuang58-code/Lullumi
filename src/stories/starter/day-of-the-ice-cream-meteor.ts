@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'It’s a very hot day. Hero {name} and the superheroes are having a picnic in the park.',
-  'Nova the cat looks up at the sky. “A giant ball is falling from space! And it’s made of ice cream!”',
+  'Nova the cat looks up at the sky. “A meteor is coming! That’s a big ball from space. And this one is made of ice cream!”',
   'The sun is hot, so the ice cream starts to melt. Drip! Splat! Chocolate falls on the ducks.',
   '“It’s so big!” says Nova. “If it lands, our town will be covered in ice cream!”',
   'Luna the wolf pup tries to push it away. She slips! Lumi the fox tries to blow it away. It just spins.',
@@ -35,8 +35,8 @@ const step2: PageTexts = [
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It’s the hottest day of the year in Star City. Hero {name}, Lumi, Dream, Nova and Luna are having a picnic in the park.',
-  'Nova peeks through her telescope. “Uh-oh. A giant meteor is coming! And it’s made of… ice cream?”',
-  'The meteor is melting as it zooms closer. Drip! Splat! Sprinkles rain down, and the ducks get covered in chocolate.',
+  'Nova peeks through her telescope. “Uh-oh. A giant meteor is coming! That’s a big ball from space. And it’s made of… ice cream?”',
+  'The day is so hot that the meteor is melting as it zooms closer. Drip! Splat! Sprinkles rain down, and the ducks get covered in chocolate.',
   'Nova does some sums. “If it lands, it will turn the whole town into one giant milkshake!”',
   'Luna tries to push it away but slips on a sprinkle. Lumi tries to blow it away, but it just spins faster.',
   'Now everything is sticky. Heroes are sliding, the mayor’s hat is full of mint chip, and the meteor is almost here!',

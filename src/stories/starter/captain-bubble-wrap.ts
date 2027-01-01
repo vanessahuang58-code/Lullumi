@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'Captain Bubble Wrap is a superhero. His suit is made of soft bubbles. When things fall, he bounces up and catches them. Boing!',
   'The kids love to pop the bubbles on his suit. Pop, pop! But every time a bubble pops, he can’t bounce as high.',
-  'Captain Bubble Wrap looks sad. “Do you like it when they pop your bubbles?” “Not really,” he says.',
+  'Captain Bubble Wrap looks sad. “Do you like it when they pop your bubbles?” asks {name}. “Not really,” he says.',
   'Then a big wind blows through the town. Whoosh! Flowerpots, cakes and hats all start to fall!',
   'Boing! Boing! Captain Bubble Wrap catches them all. But more bubbles pop. Now his suit is almost flat.',
   'Oh no! Look at Egg Hill! A giant egg is rolling down the hill. It’s going to crash!',

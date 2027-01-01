@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'On the day of the race, Mudbuster has a plan to stay clean. He puts boots on all four wheels. He has an umbrella, too!',
   'Ready, set, go! The other trucks drive right through the mud. Splash! But Mudbuster goes around it, very slowly.',
   'He sees a big puddle. He tries to jump over it. BOING! He lands in a pile of hay! Now there’s hay all over him.',
-  'Then he tries to drive backward, so he can see the mud behind him. Oops! He goes the wrong way and drives into the snack tent!',
+  'Next, he sees more puddles. He tries to drive around them backward. But he can’t see where he’s going! Oops! He drives into the snack tent!',
   'Now he’s almost at the end of the race. But there’s a very big mud puddle, and a little lamb is stuck in it! “Baa! Help!”',
   'Mudbuster looks at the mud. His wheels shake. He’s so scared! But the little lamb is scared, too.',
   '{name} sees a sign. It says: BUBBLE BATH FOR EVERY TRUCK! “Look, Mudbuster! If you get muddy, you can wash it off!”',

@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'That was nice and slow. Can we watch one more? Whisper “one more.” I’m not sleepy. Yawn! No, not at all.',
   'Here’s the next show. Luna opens her mouth. Yaaawn. She closes it. The end! That was the whole show.',
   'That was very short! I’m still not sleepy. Are you? Show me your biggest yawn. Oh! Now I’m yawning, too.',
-  'Okay. We can watch one more, and then it’s time for bed. Rub your eyes, and the lights will go down.',
+  'Okay. We can watch one last episode, and then it’s time for bed. An episode is one show. Rub your eyes, and the lights will go down.',
   'This is the last show. It’s called “{name} Goes to Sleep.” {name} gets into bed. Luna lies down by {name}’s feet.',
   'And now nothing happens. It’s so nice and quiet. Breathe in. Breathe out. Breathe in. Breathe out.',
   'The end. There are no more shows tonight. Now I’m going to turn off. Click! Goodnight, {name}.',

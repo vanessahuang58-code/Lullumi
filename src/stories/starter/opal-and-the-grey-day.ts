@@ -35,7 +35,7 @@ const step2: PageTexts = [
   'Opal stayed with them. A soft light came from his horn. “When you keep sad feelings inside, they get heavy,” he said. “Who wants to tell us first?”',
   '“My kite broke,” said Lumi. “I didn’t tell you because I didn’t want to bother anyone.” Opal listened, and his light got bigger.',
   '“I’m sad, too,” said Dream. “I miss my family.” Opal listened to her, and his light got even bigger.',
-  '“The picnic was too loud for me,” said Nova the cat. “My friend moved away,” said Luna the star pup. “I can’t see the moon today,” said Cheddar the mouse. “It looks like cheese!”',
+  '“The picnic was too loud for me,” said Nova the cat. “My friend moved away,” said Luna the star pup. “I can’t see the moon today,” said Cheddar the mouse. “I love it, because it looks like cheese.”',
   'Then {name} told them about something sad, too. They had all been sad on the same day! But nobody knew, because nobody said it.',
   '“You never bother your friends when you tell them you’re sad,” said Opal. “They want to know.” Now his light filled the whole treehouse!',
   'So the friends helped each other. They fixed Lumi’s kite. They made a quiet place for Nova. They helped Dream send a letter to her family.',

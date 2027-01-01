@@ -18,11 +18,11 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The fairies dance in the garden when the moon is full. Their dance makes the moonflowers open. Fern is the littlest fairy. {name} and Luna the star pup come to see her practice.',
+  'When the moon is full, the fairies dance the Moonflower Ballet. Their dance makes the moonflowers open. Fern is the littlest fairy. {name} and Luna the star pup come to see her practice.',
   'Fern spins and jumps. She’s good! But when someone looks at her, she gets scared. Her wings shake, and she falls down. Oops!',
   '“What if I forget my dance?” asks Fern. “Everyone will be looking at me! What if the flowers don’t open?”',
   'Then Fern dances alone, and she hums a song. Now she doesn’t fall at all! “What’s that song?” asks {name}. “My grandma sings it to me,” says Fern.',
-  'Now it’s the night of the big dance. The moon is up. The fairies will dance on a big leaf in the pond, and fireflies light it up.',
+  'Now it’s the night of the Moonflower Ballet. The moon is up. The fairies will dance on a big leaf in the pond, and fireflies light it up.',
   'The music starts, and all the fairies dance. Fern jumps up high. Then she stops! She forgot what to do next.',
   'Everyone looks at Fern. The flowers don’t open. Fern is so sad that her wings hang down.',
   '{name} remembers the song that helps Fern dance. So {name} starts to hum it, very softly. Luna hums, too. Hmm, hmm, hmm.',

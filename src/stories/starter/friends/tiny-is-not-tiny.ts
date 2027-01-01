@@ -33,7 +33,7 @@ const step2: PageTexts = [
   'Tiny is sad. He puts his head down, down, down. “I’m too big for everything,” he says. “I want to be small.”',
   '{name} looks up at Tiny. Up, up, up! “Tiny,” says {name}, “I don’t think you’re small.”',
   'Okay, okay. I have to tell you the truth. Tiny is not small. Tiny is very, very BIG. I just wanted to be nice.',
-  'Tonight they want to put a big lantern on top of the tallest tree. But it’s so high up that nobody can reach!',
+  'Tonight they want to put the Great Lantern on top of the tallest tree. But it’s so high up that nobody can reach!',
   'Everyone looks at Tiny. Tiny looks behind him. Nobody is there. “Me?” he asks. “You want ME to help?”',
   'Tiny has a very long neck. Up, up, up it goes, right to the top of the tree! He hangs the lantern there, and it glows.',
   '“Hooray for Tiny!” everyone cheers. Then Lumi has an idea. “Tiny, can we climb on you?”',

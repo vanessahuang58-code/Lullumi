@@ -24,11 +24,11 @@ const step2: PageTexts = [
   'Then the big town clock stops! The clock makes everything in town go. So now the trains stop, and all the lights go out!',
   'Luna the wolf pup tries to fix the clock. But her paws are too big! They don’t fit inside. Nobody can fit in there.',
   'Then {name} sees a tiny door in the clock. It’s as small as a cookie! “Captain Teacup can fit in there! He’s just the right size!”',
-  'Captain Teacup goes in. It’s dark inside, and there are wheels all around. {name} holds up a light and tells him which way to go.',
-  'He finds out what’s wrong! A sticky jellybean is stuck in the smallest wheel. So the wheel can’t turn, and the clock can’t go.',
+  'Captain Teacup goes in. It’s dark inside. There are wheels with teeth all around. They’re called gears. {name} holds up a light and tells him which way to go.',
+  'He finds out what’s wrong! A sticky jellybean is stuck in the smallest gear. So the gear can’t turn, and the clock can’t go.',
   'He pushes the jellybean, but it’s too heavy for him. So {name} gives him a toothpick. He pushes with that. Push! Pop! Out it comes!',
   'Tick-tock! The clock is going again! The lights come back on. The trains start to move. Choo-choo!',
-  'The big superheroes cheer. “We’re sorry.” “You’re not too small. You did what we couldn’t do!”',
+  'The big superheroes cheer. “We’re sorry. You’re not too small. You did what we couldn’t do!”',
   'Then they all have a tea party. Captain Teacup gets a tiny medal. And he gives {name} a tiny hug.',
 ];
 
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'Star City has big, strong superheroes. And it has Captain Teacup, a superhero no bigger than a teacup, with a thimble for a helmet.',
   'Every time he tries to help, the big heroes say, “Sorry, you’re too small. Mind you don’t get stepped on!” He feels very sad.',
   '{name} and Lumi the fox find him sitting all alone on a windowsill. “Hello,” says {name}. “Want to be friends?”',
-  'Then, clunk! The Great Clock in the middle of town stops. The trains stop. The lights go out. Everything is stuck!',
+  'Then, clunk! The Great Clock in the middle of town stops. That clock makes everything in town run on time! The trains stop. The lights go out. Everything is stuck!',
   'Luna the wolf pup tries to fix it, but her paws are too big. Nova’s tools are too big too. Nobody can fit inside.',
   'Then {name} spots a tiny door, no bigger than a cookie. “Captain Teacup can fit in there! He’s just the right size!”',
   'In goes Captain Teacup, into a dark maze of gears. {name} shines a flashlight through the keyhole and calls out the way.',

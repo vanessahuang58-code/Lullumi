@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Chompy gets very, very hungry. His tummy makes a big, loud sound. GRRRUMBLE!',
   'He’s so hungry that he starts to eat other things. Chomp! He eats a bench. Chomp! He eats a swing!',
   'Chomp! He eats the mayor’s bike! “Stop, Chompy!” everyone shouts.',
-  'Luna the wolf pup tries to pull him back. Lumi tries to play ball with him. But he’s too hungry to stop.',
+  'Luna the wolf pup tries to pull him back. Lumi the fox plays ball with him. But he’s too hungry to stop.',
   'Then {name} sees some words on Chompy’s tummy. They say: HUNGRY. NEEDS RECYCLING. That means old bottles and cans!',
   '“Chompy isn’t bad. He’s hungry!” says {name}. “Everyone, go and get your old bottles, cans and boxes!”',
   'Soon there’s a big pile of them. Chompy eats it all up. Crunch, crunch! Now there’s a happy face on his tummy.',

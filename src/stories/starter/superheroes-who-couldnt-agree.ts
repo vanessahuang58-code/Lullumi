@@ -27,7 +27,7 @@ const step2: PageTexts = [
   'Here’s the last game. But this one is real! A baby space whale is stuck in a net. “Help!” it cries.',
   'Luna pulls on the net, but it’s all in knots. Nova sees the knots, but she can’t lift the net. “You have to work together!” says {name}.',
   'So they do! Nova finds the big knot and unties it. Luna lifts up the net. The baby whale is free!',
-  'Luna won by just one point! Nova is a little sad. But she says, “Good job, Luna. You worked so hard.”',
+  'Then the judges pick the winner. It’s Luna, by just one point! Nova is a little sad. But she says, “Good job, Luna. You worked so hard.”',
   'Luna gives her a hug. “I couldn’t save the whale without you,” she says. “I’m sorry we had a fight. Let’s be a team!”',
   'Now Nova, Luna, {name} and Lumi are all on one team. They’re called the Super Squad! And they all share the gold cup.',
 ];
@@ -43,9 +43,9 @@ const step3: PageTexts = [
   'The last game is a real emergency. A baby space whale is tangled in an old net, crying, “Help! Help!”',
   'Luna pulls, but the net is too tangled. Nova thinks, but she can’t lift it. {name} says, “You each know half the answer! This game needs a brain and strong arms, too.”',
   'So Nova finds the right knot, and Luna lifts it gently. Lumi sings to keep the whale calm. Wiggle, wiggle, free!',
-  'The judges count. Luna wins by one point, because she practiced every morning. Nova takes a breath and says, “Well done, Luna.”',
+  'The judges count. Luna wins by one point, because she practiced every morning. Nova feels a little sad. But she takes a breath and says, “Well done, Luna.”',
   'Luna hugs her. “I’m sorry I argued. I couldn’t have saved the whale without you. Let’s stop fighting and be a team!”',
-  'So now Star City has the Super Squad: Nova, Luna, {name} and Lumi. And they share the cup. Hooray!',
+  'So now Star City has the Super Squad: Nova, Luna, {name} and Lumi. And they share the cup, because they saved the whale together. Hooray!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

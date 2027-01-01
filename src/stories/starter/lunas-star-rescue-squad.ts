@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Barnacle is a cat. He lives in a lighthouse by the sea. He sleeps in an old fish basket all day long.',
   'One day, Barnacle plays on the rocks. Splash! The water comes up all around him. Now he’s stuck on a rock! “Meow!”',
   'Odalys takes care of the lighthouse. She pushes a big button with a star on it. Ping! Ping! That tells Luna and her team to come and help!',
-  'Luna the star pup calls her team. {name} has the boat. Maple the red panda has the rope. Nova the cat has the light. They’re ready!',
+  'Luna the star pup calls her team. {name} has the round bubble-boat. Maple the red panda has the rope. Nova the cat has the light. They’re ready!',
   'They put on their life jackets, so they’ll be safe in the water. “Shine, team, shine!” they shout. They run down to the sea.',
   'They all get in the boat. {name} drives it over the waves. Nova holds up the light so they can see. Bob, bob, bob!',
   'They get to the rock. But Barnacle doesn’t like boats, and he doesn’t like water. He’s too scared to get in!',

@@ -36,7 +36,7 @@ const step2: PageTexts = [
   '{name}: “We’re not mad, Gumdrop. We just want to know. Why do you only eat leaves?”',
   'Gumdrop: “I’m a koala. Koalas eat leaves. If I eat other food, my tummy hurts.” Everyone: “Oh! Now we know!”',
   'Dream: “I’m sorry I kept asking you.” Gumdrop: “That’s okay. And I only like the leaves from MY tree.”',
-  '{name}: “I know! We can all eat together. Everyone can eat the food they like best!” Gumdrop: “I like that idea!”',
+  '{name}: “I know! We can all eat together. It will be a big feast. Everyone can eat what they like best!” Gumdrop: “I like that idea!”',
   'Luna: “Gumdrop, I found some new leaves for you!” Gumdrop: “Did they come from my tree?” Luna: “No. Do you want to try one?”',
   'Gumdrop: “Okay. I’ll take one very small bite.” Munch, munch, munch. Everyone: “Well? Do you like it?”',
   'Gumdrop: “It’s… okay.” Everyone: “HOORAY! You tried something new!” Gumdrop: “Please stop cheering. It was just a leaf.”',

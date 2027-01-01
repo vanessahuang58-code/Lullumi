@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Here is Lookout. “I’m not sleepy!” it says. But the little waves rock it like a baby. Its eyes close. Goodnight, little marshmallow.',
   'Here is Diver. It goes under the cocoa one last time. Then it comes up and lies down. Goodnight, little marshmallow.',
   'Now only Tiniest is awake. It’s the smallest one. “One more time!” it says. Around and around it goes, slower and slower.',
-  '{name} puts it all over the marshmallows, like a soft blanket. Now Tiniest lies down, too.',
+  'Shake, shake! {name} covers the marshmallows, just like with a soft blanket. Now Tiniest lies down, too.',
   '{name} takes the cup over to the bed. {name} walks very, very slowly. The cocoa doesn’t spill at all!',
   'Then Tiniest sings a very small song. “Goodnight, cocoa. Goodnight, cup. Goodnight, me.”',
   'The moon looks in the window. Luna the star pup turns around three times. Then she lies down to sleep.',

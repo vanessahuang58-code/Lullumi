@@ -27,7 +27,7 @@ const step2: PageTexts = [
   '{name} has the sock and puts it away in the drawer! Now Dustpan is happy. Goodnight, sock.',
   'Now they turn off the lights. Goodnight, red light. Goodnight, yellow light. Goodnight, blue light.',
   'A comet flies by, far away. It’s a ball of ice with a long, bright tail. Goodnight, comet.',
-  '{name}’s bed is on the wall! It zips up, so {name} won’t float away. Goodnight, Luna.',
+  '{name}’s bed is a sleeping bag on the wall! It zips up, so {name} won’t float away. Goodnight, Luna.',
   'Now it’s dark. The spaceship makes a soft sound. Hmmm. Goodnight, stars.',
   'The room is clean, and the sock is put away. Goodnight, {name}. Goodnight.',
 ];

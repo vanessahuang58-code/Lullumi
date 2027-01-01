@@ -18,12 +18,12 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} has a little night-light. Tonight it writes a letter to the Moon. Luna the star pup will take it up to the sky.',
+  '{name} has a little night-light. It looks like a lighthouse. Tonight it writes a letter to the Moon. Luna the star pup takes it up to the sky.',
   'The letter says, “Dear Moon, I’m a very small light. Am I doing a good job? Love, Night-Light.”',
   'The Moon writes a letter back. “Dear Night-Light, I can help you. First, be soft. Don’t be too bright.”',
   'So the night-light makes its light soft and warm. {name} starts to feel sleepy. Yawn!',
   '“I was soft! What do I do next?” asks the night-light. The Moon writes, “Stay on all night. Don’t hurry.”',
-  '“Should I blink on and off?” “No,” writes the Moon. “{name} is going to sleep. Just glow.”',
+  '“Should I blink, like a real lighthouse?” “No,” writes the Moon. “{name} is going to sleep. Just glow.”',
   'But the little light is worried. “You light up the whole sky. I just light up one small room.” Its light starts to shake.',
   'Now the night-light knows that {name} loves it. It isn’t worried anymore. Its light is warm and still again.',
   'Then the Moon writes one more letter. “I light up the sky. But you light up {name}. That’s the best job of all!”',
