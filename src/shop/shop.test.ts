@@ -10,6 +10,7 @@ import {
   kidLayers,
   kids,
 } from '@/avatar/options';
+import { charmAlone } from '@/avatar/charms';
 import { heldThing, strapOver, topHolding } from '@/avatar/holding';
 import { glowHair } from '@/avatar/glowArt';
 import { pieceFor } from '@/avatar/pieces';
@@ -43,6 +44,7 @@ describe('the shop', () => {
         if (sheet === 'hand') expect(heldThing(kid, frame)).toBeDefined();
         else if (sheet === 'hair')
           expect(glowHair[frame]![kid]).toHaveLength(kidLayers[kid].hair.length);
+        else if (sheet === 'charm') expect(charmAlone(frame)).toBeDefined();
         else for (const f of [frame, ...parts]) expect(pieceFor(f, kid)?.source).toBeDefined();
         if (back) expect(pieceFor(back, kid)?.source).toBeDefined();
       }

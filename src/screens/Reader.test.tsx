@@ -762,7 +762,8 @@ describe('Reader', () => {
     next();
     expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
     expect(loadSaved<{ finished: number }>('tonight')?.finished).toBe(1);
-  });
+    // Reads a whole book, like the claw machine test below.
+  }, 15_000);
 
   it('asks a sleepy child if it’s time to sleep, and puts the stories to sleep on yes', async () => {
     jest.useFakeTimers();

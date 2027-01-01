@@ -168,6 +168,10 @@ export const reward = {
   haze: '#b9a5d8',
 } as const;
 
+/** The dashes behind the bee that buzzes around the child's character. */
+export const beeTrail = '#704a26';
+export const beeTrailEdge = '#fff3d0cc';
+
 /** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
 export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
   Pink: ['#ff8fb8', '#ff5d9e', '#ffc2da', '#ffffff', '#ffc93c'],

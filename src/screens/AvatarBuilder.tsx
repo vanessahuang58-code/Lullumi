@@ -53,6 +53,7 @@ import {
   skinTones,
   smiles,
 } from '@/avatar/options';
+import { accessoryGroups, groupOf } from '@/avatar/accessoryGroups';
 import { FoldingChoices } from '@/avatar/FoldingChoices';
 import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
@@ -838,32 +839,50 @@ function KidChoices({
     }
     case 'Magic': {
       const shown = ownAccessories(kid, own);
-      return (
-        <Choices
-          strip={false}
-          title="Add a Little Magic"
-          options={[noneOption('None')].concat(shown.map((a) => accessoryChoice(look, a)))}
-          picked={-1}
-          isOn={(i) => (i ? look.accessories.includes(shown[i - 1]!) : !look.accessories.length)}
-          says={
-            look.accessories.length
-              ? look.accessories.map((a) => accessories[a]!.name).join(', ')
-              : 'Tap to wear or take off'
-          }
-          onPick={(i) => {
-            if (!i) {
-              if (look.accessories.length) onChange('hair', { ...look, accessories: [] });
-              return;
-            }
-            const a = shown[i - 1]!;
+      const { accessories: worn } = look;
+      /** One of each kind, with nothing to wear first. */
+      const sets = accessoryGroups.flatMap((title) => {
+        const ofKind = shown.filter((a) => groupOf(accessories[a]!) === title);
+        if (ofKind.length === 0) return [];
+        const on = ofKind.findIndex((a) => worn.includes(a));
+        return {
+          title,
+          options: [noneOption('None')].concat(ofKind.map((a) => accessoryChoice(look, a))),
+          picked: on + 1,
+          onPick: (i: number) => {
+            const a = ofKind[i - 1] ?? ofKind[on];
+            if (a === undefined) return;
             const { place } = accessories[a]!;
-            onChange(place === 'neck' || place === 'back' || place === 'bag' ? 'outfit' : 'hair', {
+            const low = place === 'neck' || place === 'back' || place === 'bag';
+            onChange(low ? 'outfit' : 'hair', {
               ...look,
-              accessories: toggleAccessory(look.accessories, a),
+              accessories: toggleAccessory(worn, a),
             });
-          }}
-          size={{ w: 92, h: 82 }}
-        />
+          },
+          shape: 0.89,
+        };
+      });
+      const first = sets.findIndex(({ picked }) => picked > 0);
+      return (
+        <>
+          <Choices
+            strip
+            title="Add a Little Magic"
+            options={[noneOption('None')]}
+            picked={-1}
+            isOn={() => worn.length === 0}
+            says={
+              worn.length
+                ? worn.map((a) => accessories[a]!.name).join(', ')
+                : 'Open a kind and tap to wear'
+            }
+            onPick={() => {
+              if (worn.length) onChange('hair', { ...look, accessories: [] });
+            }}
+            size={{ w: 104, h: 76 }}
+          />
+          <FoldingChoices first={Math.max(0, first)} sets={sets} />
+        </>
       );
     }
     case 'Friend':

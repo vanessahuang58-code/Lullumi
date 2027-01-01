@@ -440,20 +440,21 @@ export function shoesWith(kid: Kid, outfit: number): number {
  * Where an accessory goes. A kid wears one per place: picking another in the
  * same place swaps it. So there is one thing on the head, one on the face.
  */
-export type Place = 'head' | 'face' | 'ears' | 'neck' | 'back' | 'bag';
+export type Place = 'head' | 'face' | 'ears' | 'neck' | 'back' | 'bag' | 'around';
 
 /**
  * Accessories. `worn` ones are drawn around the kid's own head, `held` ones are
  * painted bags hanging from the hand (or painted in it, holding.ts), `piece` ones are paintings cut to fit each
  * kid (pieces.ts), `hand` ones are painted in the kid's own closed hand
  * (holding.ts), `strap` ones hang behind the kid from a strap laid over each top
- * (holding.ts), and `hair` ones are magic in the hairstyle itself, with their own
+ * (holding.ts), `charm` ones move by themselves in the hair, over the head or around the
+ * kid (Charm.tsx), and `hair` ones are magic in the hairstyle itself, with their own
  * layers for each.
  */
 export interface Accessory {
   readonly name: string;
   readonly place: Place;
-  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'hand' | 'strap';
+  readonly sheet: 'worn' | 'held' | 'hair' | 'piece' | 'hand' | 'strap' | 'charm';
   /** Its name in the worn sheet, among the pieces, the bags or the things in a hand. */
   readonly frame: string;
   /** The only kid it is made for. */
@@ -660,6 +661,14 @@ const freeAccessories = [
     only: 'boy',
     onBack: true,
   },
+  {
+    name: 'Starry backpack',
+    place: 'bag',
+    sheet: 'piece',
+    frame: 'starPack',
+    back: 'starPackBehind',
+    onBack: true,
+  },
   { name: 'Guitar', place: 'bag', sheet: 'strap', frame: 'guitar', onBack: true },
   { name: 'Ice cream', place: 'bag', sheet: 'hand', frame: 'cone' },
   { name: 'Ice pop', place: 'bag', sheet: 'hand', frame: 'pop' },
@@ -736,18 +745,21 @@ export const accessories: readonly Accessory[] = [
     hat: true,
     tall: true,
   },
-  ...shopDesigns.flatMap(({ name, frame, colors, held, back, overHair, parts = [], ...design }) =>
-    colors.map((color): Accessory => ({
-      ...design,
-      name: `${color} ${name}`,
-      design: name,
-      sheet: held ? 'hand' : 'piece',
-      frame: `${frame}:${color}`,
-      ...((design.place === 'head' && !design.allHair) || (held && back) ? { tall: true } : {}),
-      ...(design.hat || back ? { back: `${frame}Behind:${color}` } : {}),
-      ...(overHair ? { over: `${frame}Over:${color}` } : {}),
-      ...(parts.length ? { parts: parts.map((part) => `${part}:${color}`) } : {}),
-    })),
+  ...shopDesigns.flatMap(
+    ({ name, frame, colors, held, charm, back, overHair, parts = [], ...design }) =>
+      colors.map((color): Accessory => ({
+        ...design,
+        name: `${color} ${name}`,
+        design: name,
+        sheet: charm ? 'charm' : held ? 'hand' : 'piece',
+        frame: `${frame}:${color}`,
+        ...((design.place === 'head' && !design.allHair && !charm) || (held && back)
+          ? { tall: true }
+          : {}),
+        ...(design.hat || back ? { back: `${frame}Behind:${color}` } : {}),
+        ...(overHair ? { over: `${frame}Over:${color}` } : {}),
+        ...(parts.length ? { parts: parts.map((part) => `${part}:${color}`) } : {}),
+      })),
   ),
 ];
 

@@ -15,6 +15,8 @@ import Animated, { css } from 'react-native-reanimated';
 import kaching from '@/assets/sounds/kaching.mp3';
 import { accessoryChoice, closeUp } from '@/avatar/closeUp';
 import { KidWindow } from '@/avatar/Hero';
+import { Shines } from '@/avatar/Charm';
+import { charmKind, charmReach } from '@/avatar/charms';
 import { heldThing } from '@/avatar/holding';
 import { bareLegged, getAvatarLook, saveAvatarLook, type LookValues } from '@/avatar/look';
 import { accessories, kidLayers } from '@/avatar/options';
@@ -81,6 +83,8 @@ function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0])
   const [asking, setAsking] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [worn, setWorn] = useState(false);
+  const [shines, setShines] = useState(0);
+  const shiny = accessories.some((a) => a.name === item.name && charmKind(a) === 'rainbow');
 
   // The shop has the last word on whether there were stars enough.
   const { left, done: got } = useSpending(price, agreed && owned);
@@ -142,13 +146,23 @@ function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0])
           {got ? (
             <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
           ) : null}
-          <KidWindow
-            look={shown}
-            parts="all"
-            view={viewOf(shown, item)}
-            size={{ w: size, h: size }}
-            still={still}
-          />
+          <Shines value={shines}>
+            <KidWindow
+              look={shown}
+              parts="all"
+              view={viewOf(shown, item)}
+              size={{ w: size, h: size }}
+              still={still}
+            />
+          </Shines>
+          {shiny ? (
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              accessibilityRole="button"
+              accessibilityLabel="Make the rainbow shine"
+              onPress={() => setShines((n) => n + 1)}
+            />
+          ) : null}
         </View>
         {!owned || paying ? (
           <View style={styles.priceRow}>
@@ -272,7 +286,8 @@ function Colors({
 const colorSize = { w: 48, h: 48 };
 
 /** Where to look on the character to see it: by the face, the hand, the feet or the whole outfit. */
-function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem) {
+function viewOf(look: LookValues, { kind, name }: ShopItem) {
+  const { kid, accessories: worn } = look;
   if (kind === 'outfit') return closeUp.whole[kid];
   if (kind === 'shoes') return closeUp.shoeTile[kid];
   const thing = accessories.find((a) => a.name === name);
@@ -288,6 +303,15 @@ function viewOf({ kid, accessories: worn }: LookValues, { kind, name }: ShopItem
     const right = Math.max(x + w, ...boxes.map((box) => box[0] + box[2] + 12));
     const bottom = Math.max(y + w, ...boxes.map((box) => box[1] + box[3] + 12));
     const side = Math.max(right - left, bottom - top);
+    return [(left + right - side) / 2, top, side] as const;
+  }
+  if (thing?.sheet === 'charm') {
+    // All of its way, with the face under it.
+    const [fx, fy, fw] = closeUp.face[kid];
+    const [x, y, w, h] = charmReach(thing, look);
+    const [left, top] = [Math.min(fx, x), Math.min(fy, y - 24)];
+    const right = Math.max(fx + fw, x + w);
+    const side = Math.max(right - left, Math.max(fy + fw, y + h) - top) + 8;
     return [(left + right - side) / 2, top, side] as const;
   }
   if (thing?.place === 'neck') return closeUp.neck[kid];

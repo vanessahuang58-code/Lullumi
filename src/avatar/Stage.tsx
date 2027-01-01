@@ -5,7 +5,9 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
-import { glow, pedestal, pedestalPlace } from './art';
+import { faces, glow, pedestal, pedestalPlace } from './art';
+import { Shines } from './Charm';
+import { charmKind, charmReach } from './charms';
 import { camera, partsInRoom, standing, type Focus, type KidPart } from './camera';
 import { Companion, type Trick } from './Companion';
 import { Frame, frameFor } from './Frame';
@@ -114,6 +116,7 @@ export function Stage({
   readonly cheering?: boolean;
 }) {
   const still = useReducedMotion();
+  const [shines, setShines] = useState(0);
   const [trick, setTrick] = useState<{ kind: Trick; count: number } | null>(null);
   // With no frame, a margin keeps the friend's tail on a phone's screen.
   const { inset, radius } = cheering ? { inset: 18, radius: 0 } : frameFor(w, h);
@@ -133,7 +136,13 @@ export function Stage({
   const layers = kidLayers[look.kid];
   const magic = hairMagic(look.accessories);
   const hairTop = -(magic ? layers[magic.kind] : layers.heads)[look.hairStyle]![1];
-  const headroom =
+  const chin = faces[look.kid][look.faceShape]!.up;
+  const charms = worn.filter((a) => a.sheet === 'charm');
+  const charmTop = Math.max(
+    0,
+    ...charms.map((a) => 10 + (a.place === 'head' ? chin : 0) - charmReach(a, look)[1]),
+  );
+  const tallest =
     friendOnly || focus === 'shoes'
       ? 0
       : worn.some((a) => a.tall)
@@ -146,6 +155,7 @@ export function Stage({
         : focus === 'body'
           ? Math.max(0, hairTop)
           : 0;
+  const headroom = friendOnly || focus === 'shoes' ? 0 : Math.max(tallest, charmTop);
   const view = camera(
     look.kid,
     look.height,
@@ -171,6 +181,8 @@ export function Stage({
     height: bh * view.scale,
     borderRadius: 40 * view.scale,
   });
+  const rainbow = friendOnly ? undefined : charms.find((a) => charmKind(a) === 'rainbow');
+  const [rx, ry, rw, rh] = rainbow ? charmReach(rainbow, look) : [0, 0, 0, 0];
   const cheered = parts.find((p) => p.part === cheer?.part);
 
   function play() {
@@ -275,7 +287,9 @@ export function Stage({
                     style={[{ transformOrigin: '50% 100%' }, cheering && !still && rejoicing]}
                   >
                     <Zoom value={view.scale * place.scale}>
-                      <WholeHero look={look} still={still} />
+                      <Shines value={shines}>
+                        <WholeHero look={look} still={still} />
+                      </Shines>
                     </Zoom>
                   </Animated.View>
                 </Animated.View>
@@ -307,6 +321,19 @@ export function Stage({
               />
             ))
           : null}
+        {rainbow && focus !== 'shoes' ? (
+          <Pressable
+            onPress={() => setShines((n) => n + 1)}
+            accessibilityRole="button"
+            accessibilityLabel="Make the rainbow shine"
+            style={shown(
+              place.x + aside + rx * place.scale,
+              place.y + (ry - chin) * place.scale,
+              rw * place.scale,
+              rh * place.scale,
+            )}
+          />
+        ) : null}
         {companion && (friendOnly || focus === 'body') ? (
           <Pressable
             onPress={play}
