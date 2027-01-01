@@ -189,6 +189,15 @@ const breathMs = 1000;
 /** How long the ending stands on its own before the grown-up is asked anything. */
 const inviteAfterMs = 2500;
 
+/** What was true as a reading reached its end, kept while the ending shows. */
+interface Ended {
+  readonly earned: Earned;
+  /** The word level it was read in, so Autopilot moves the next book and not this one. */
+  readonly wordLevel: SchoolGrade;
+  /** Stories finished tonight before this one. */
+  readonly storiesBefore: number;
+}
+
 /**
  * Which screen shows: making the hero (in a book that stars the child), the
  * cover, a step of the book, goodnight after a bookmark, the sticker page, or
@@ -246,10 +255,9 @@ function BookFlow({
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
   const [lightsOn, setLightsOn] = useState(false);
-  /** What this reading earned, once it reached the end and was counted. */
-  const [earned, setEarned] = useState<Earned>();
-  /** The word level this reading ended in, kept so Autopilot moves the next book and not this one. */
-  const [endedIn, setEndedIn] = useState<SchoolGrade>();
+  /** How this reading ended, once it reached the end and was counted. */
+  const [ended, setEnded] = useState<Ended>();
+  const earned = ended?.earned;
   /** Whether the grown-up sees what a free account adds, a moment after a book that stars their child. */
   const [invited, setInvited] = useState(false);
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
@@ -277,7 +285,7 @@ function BookFlow({
   const [readingAlong, setReadingAlong] = useState(false);
 
   const questions = night ? nightQuestions[modes.nightInteraction] : Infinity;
-  const version = storyVersion(endedIn ?? wordGradeOf(hero), 'right');
+  const version = storyVersion(ended?.wordLevel ?? wordGradeOf(hero), 'right');
   const bookLook = fitsInPairs(story, version) ? bookLookOf(hero) : 'picture';
   const steps = bookSteps(story, { rest: night, questions, inPairs: bookLook !== 'picture' });
   const asleep = limited && (tonight.finished >= modes.storiesPerNight || tonight.sleepy);
@@ -304,8 +312,7 @@ function BookFlow({
       keptGoing: restAt >= 0 && from > restAt,
     });
     setLightsOn(false);
-    setEarned(undefined);
-    setEndedIn(undefined);
+    setEnded(undefined);
     setMetSteps(new Set());
     setHeardSteps(new Set());
     setReadingAlong(false);
@@ -337,8 +344,11 @@ function BookFlow({
       aloudPages: 0,
       canHear: language === 'en',
     };
-    setEarned(earnedBy(reading, reads));
-    setEndedIn(wordGradeOf(hero));
+    setEnded({
+      earned: earnedBy(reading, reads),
+      wordLevel: wordGradeOf(hero),
+      storiesBefore: tonight.finished,
+    });
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
     // A companion story lights its star in the story galaxy on the companions page.
@@ -376,7 +386,7 @@ function BookFlow({
       : 0;
   const depth = night
     ? nightDepth({
-        before: Math.max(0, tonight.finished - (earned && limited ? 1 : 0)),
+        before: ended?.storiesBefore ?? tonight.finished,
         perNight: modes.storiesPerNight,
         page: pagesRead,
         pages: pageCount,
@@ -649,12 +659,15 @@ function BookFlow({
                 />
               ) : null}
             </Suspense>
-            {night && limited && earned ? (
-              tonight.finished >= modes.storiesPerNight ? (
+            {night && limited && ended ? (
+              ended.storiesBefore + 1 >= modes.storiesPerNight ? (
                 <Text role="body" style={styles.center}>
                   {`${copy.lastStory} ${copy.storiesTomorrow}`}
                 </Text>
-              ) : modes.sleepyNudges && asksIfSleepy(tonight.finished, modes.storiesPerNight) ? (
+              ) : // In the dark the child may be asleep already: it asks once the lights are back on.
+              !inTheDark &&
+                modes.sleepyNudges &&
+                asksIfSleepy(ended.storiesBefore + 1, modes.storiesPerNight) ? (
                 <SleepyAsk
                   name={name}
                   language={language}

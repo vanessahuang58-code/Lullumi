@@ -21,6 +21,7 @@ import { Waiting } from '@/ui/Waiting';
 import { useWide } from '@/ui/wide';
 
 import { ChildPreferences } from './ChildPreferences';
+import { titleInset } from './controls';
 import { LookPreview } from './LookPreview';
 import { NightSettings } from './NightSettings';
 import { SafetyAndAccount } from './SafetyAndAccount';
@@ -145,7 +146,10 @@ function Sections() {
           ) : null}
         </View>
         <View style={[styles.sheet, wide && styles.words]}>
-          <Text accessibilityRole="header" style={[styles.title, !wide && styles.titleSmall]}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.title, !wide && styles.titleSmall, styles.sheetTitle]}
+          >
             {section.title}
           </Text>
           <Suspense fallback={<Waiting text="Opening…" />}>
@@ -264,6 +268,7 @@ const styles = StyleSheet.create({
     boxShadow: '0 0 28px rgba(120, 108, 240, 0.35)',
   },
   sheet: { gap: 22 },
+  sheetTitle: { marginLeft: titleInset },
   words: { flex: 1 },
   help: { fontSize: 16, lineHeight: 23, color: sky.quiet },
 });

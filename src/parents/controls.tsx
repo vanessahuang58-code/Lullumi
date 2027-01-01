@@ -208,9 +208,18 @@ export function Group({
   );
 }
 
+/** How far titles sit in from the page's edge, clear of the side menu's tab on a phone. */
+export const titleInset = 16;
+
 const styles = StyleSheet.create({
   group: { gap: 10 },
-  groupTitle: { fontSize: 15, lineHeight: 20, fontWeight: 700, color: sky.words, marginLeft: 6 },
+  groupTitle: {
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: 700,
+    color: sky.words,
+    marginLeft: titleInset,
+  },
   pane: {
     overflow: 'hidden',
     borderRadius: 24,

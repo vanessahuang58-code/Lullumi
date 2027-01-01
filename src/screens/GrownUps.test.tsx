@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { dayOf } from '@/family/days';
 import { promiseVersion } from '@/family/promise';
@@ -127,6 +127,21 @@ describe('GrownUps', () => {
       );
     });
 
+    it('starts the word level over from a new grade right away', async () => {
+      fireEvent.click(screen.getByRole('switch', { name: 'Autopilot' }));
+      fireEvent.click(await screen.findByRole('radio', { name: '4th' }));
+      await waitFor(() => expect(checked('radio', '4th')).toBe('true'));
+      press(/^School grade/);
+      const grades = within(screen.getByRole('radiogroup', { name: 'School grade' }));
+      fireEvent.click(grades.getByRole('radio', { name: '2nd' }));
+      const levels = within(screen.getByRole('radiogroup', { name: 'How hard the words are' }));
+      await waitFor(() =>
+        expect(levels.getByRole('radio', { name: '2nd' }).getAttribute('aria-checked')).toBe(
+          'true',
+        ),
+      );
+    });
+
     it('shows how books look as the choice changes, starting from the grade', async () => {
       expect(checked('radio', '1 page')).toBe('true');
       fireEvent.click(screen.getByRole('radio', { name: 'More words' }));
@@ -157,6 +172,11 @@ describe('GrownUps', () => {
           weekendNightFrom: 20,
         }),
       );
+      expect(await screen.findByText('6:30 pm to 6 am, weekends 8 pm')).toBeTruthy();
+
+      fireEvent.click(screen.getByRole('switch', { name: 'Different on weekends' }));
+      expect(await screen.findByText('6:30 pm to 6 am')).toBeTruthy();
+      expect(checked('switch', 'Different on weekends')).toBe('false');
     });
 
     it('rests the hours while Day or Night is picked', async () => {

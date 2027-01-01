@@ -44,6 +44,11 @@ export class ModeSettings extends Entity {
 
   static override key = 'ModeSettings';
 
+  /** Every save holds all the settings, so one a grown-up cleared goes away instead of coming back. */
+  static override merge(_before: unknown, now: unknown) {
+    return now;
+  }
+
   /** Drops saved values this version of the app doesn't know. */
   static override process(input: Partial<ModeSettings>): Partial<ModeSettings> {
     const perNight = input.storiesPerNight;

@@ -803,6 +803,7 @@ describe('Reader', () => {
       ),
     ).toBeTruthy();
     expect(screen.queryByText(/Are you tired yet/)).toBeNull();
+    expect(speak.mock.calls.join()).not.toMatch(/Are you tired yet/);
   });
 
   it('never asks if a grown-up turned the question off', async () => {
@@ -851,6 +852,9 @@ describe('Reader', () => {
     act(() => (speak.mock.lastCall?.[1] as { onStopped: () => void }).onStopped());
     expect(await screen.findByText('Sweet dreams.')).toBeTruthy();
     expect(lastSaid()).toBe(page);
+    // It asks if the child is tired only once the lights are back on.
+    fireEvent.click(screen.getByRole('button', { name: /Lights on/ }));
+    expect(lastSaid()).toBe('Are you tired yet, Arya? Let’s continue tomorrow.');
   });
 
   /** Reads the short book through by day. */
