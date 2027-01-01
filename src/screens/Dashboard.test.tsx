@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
+import { useOpenings } from '@/reader/openings';
 import { forget, save } from '@/storage/device';
 import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -47,11 +48,18 @@ const parent: User = {
 
 const pages = { dashboard: Dashboard, stories: Stories, 'front page': Home };
 
+/** What the layout around every page does. */
+function Layout() {
+  useOpenings();
+  return null;
+}
+
 async function open(page: keyof typeof pages) {
   const Page = pages[page];
   render(
     <DataProvider>
       <ThemeRoot>
+        <Layout />
         <Page />
       </ThemeRoot>
     </DataProvider>,
@@ -100,7 +108,12 @@ describe('Dashboard', () => {
     goAway();
     expect(screen.queryByRole('link', { name: '🔖 Keep reading' })).toBeNull();
     cleanup();
+    // That time away ends with the offer on the dashboard, and the next one brings a new one.
     await open('dashboard');
+    expect(screen.getByRole('link', { name: '🔖 Keep reading' })).toBeTruthy();
+    cleanup();
+    await open('dashboard');
+    expect(screen.queryByRole('link', { name: '🔖 Keep reading' })).toBeNull();
     goAway();
     expect(screen.getByRole('link', { name: '🔖 Keep reading' })).toBeTruthy();
     now.mockRestore();

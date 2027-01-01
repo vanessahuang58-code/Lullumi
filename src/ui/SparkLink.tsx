@@ -32,7 +32,9 @@ export function SparkLink({
   readonly children: string;
 }) {
   return (
-    <Link href={href} dismissTo={dismissTo} onPress={onPress} asChild>
+    // An `onPress`, even an undefined one, takes the place of the link's own
+    // step to the page on the web, where the whole site then loads again.
+    <Link href={href} dismissTo={dismissTo} {...(onPress && { onPress })} asChild>
       <SparkButton {...look}>{children}</SparkButton>
     </Link>
   );

@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { CountVisits } from '@/account/CountVisits';
 import { ModeRoot } from '@/modes/ModeRoot';
+import { useOpenings } from '@/reader/openings';
 import { ClickStars } from '@/ui/ClickStars';
 import { HoldOpens } from '@/ui/HoldOpens';
 import { Sky } from '@/ui/Sky';
@@ -18,6 +19,7 @@ const seeThrough = {
 };
 
 export default function RootLayout() {
+  useOpenings();
   return (
     <DataProvider>
       <GestureHandlerRootView style={styles.root}>

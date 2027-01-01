@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Dialog, Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { Link, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -15,16 +15,11 @@ import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 
 import { useOpenBooks } from './openBooks';
+import { takeOffer } from './openings';
 import { readerWords } from './readerWords';
 
 // The dashboard is in English, like the titles on it.
 const copy = readerWords.en;
-
-/** Coming back to the app after this long counts as opening it again. */
-const awayMs = 30 * 60_000;
-
-/** Whether the pop-up had its turn since the app was opened; the dashboard comes and goes with every book. */
-let offered = false;
 
 /**
  * Over the whole dashboard, once each time the app is opened (Vanessa, 12-28):
@@ -37,21 +32,17 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
   // Only a book that opens now: the others sleep, and so do all of them once the night's are over.
   const [last] = useOpenBooks(moodAt[time]);
   const book = time === 'night' && storiesAsleep(tonight, modes) ? undefined : last;
-  /** From opening the app on the dashboard until the child closes the pop-up or goes elsewhere. */
-  const [offering, setOffering] = useState(!offered);
-  useEffect(() => {
-    offered = true;
-  }, []);
-  // The dashboard stays under every page opened from it, so it listens only while it shows.
+  /** From opening the app until the child closes the pop-up or goes elsewhere. */
+  const [offering, setOffering] = useState(false);
+  // The dashboard stays under every page opened from it, so it offers only while it shows.
   useFocusEffect(
     useCallback(() => {
-      let leftAt: number | undefined;
+      const offer = () => {
+        if (takeOffer()) setOffering(true);
+      };
+      offer();
       const watching = AppState.addEventListener('change', (state) => {
-        if (state !== 'active') leftAt ??= Date.now();
-        else {
-          if (leftAt !== undefined && Date.now() - leftAt >= awayMs) setOffering(true);
-          leftAt = undefined;
-        }
+        if (state === 'active') offer();
       });
       return () => {
         watching.remove();
@@ -78,7 +69,7 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
       >
         <Sky at={time} />
         <Animated.View style={[styles.middle, wide && styles.beside, !still && motion.popping]}>
-          <Link href={book.href} onPress={close} asChild>
+          <Link href={book.href} asChild>
             <Pressable
               accessibilityRole="link"
               accessibilityLabel={`Go back to ${book.title}`}
@@ -107,9 +98,7 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
               />
             </View>
             <View style={styles.button}>
-              <SparkLink href={book.href} onPress={close}>
-                {copy.keepReading}
-              </SparkLink>
+              <SparkLink href={book.href}>{copy.keepReading}</SparkLink>
             </View>
           </View>
         </Animated.View>
