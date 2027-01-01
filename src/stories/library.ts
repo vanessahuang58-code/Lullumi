@@ -2216,6 +2216,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/rapunzel-and-the-blossom-tower'),
   },
   {
+    id: 'hansel-gretel-and-the-forgetting-house',
+    title: 'Hansel, Gretel and the Forgetting House',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Deep in a moonlit wood stands a house made of candy, and every bite makes you forget a little bit of home. When Hansel can’t remember his own sister, Gretel and {name} have to be cleverer than the candy lady.',
+    pages: 20,
+    load: () => import('./starter/hansel-gretel-and-the-forgetting-house'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',

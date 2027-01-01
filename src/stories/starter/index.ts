@@ -181,6 +181,7 @@ import grumpySnowman from './grumpy-snowman';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
 import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
+import hanselGretelAndTheForgettingHouse from './hansel-gretel-and-the-forgetting-house';
 import hatsOnAHippo from './hats-on-a-hippo';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
@@ -778,6 +779,7 @@ export const starterStories: readonly StarterStory[] = [
   twelvePrincessesAndTheThirteenthSwan,
   beautyTheBeastAndTheBorrowedStars,
   rapunzelAndTheBlossomTower,
+  hanselGretelAndTheForgettingHouse,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,

@@ -12,6 +12,7 @@ import { Band } from '@/ui/Band';
 import { BandPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { SparkButton } from '@/ui/SparkLink';
+import { tapSounds } from '@/ui/tapSounds';
 
 import { HeroCloseUp } from './HeroCast';
 import { hairNames, heroHair, type HeroLookValues } from './look';
@@ -54,6 +55,7 @@ export function HeroMaker({
           </PageTitle>
         </Stack>
         <TwoSides
+          {...tapSounds.pop}
           picture={
             <MovingPicture
               picture={book.pictures[art.showPage]!}

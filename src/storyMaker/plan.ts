@@ -17,7 +17,7 @@ export const welcomeDays = 5;
  * Launch day: accounts made before it start those days then. Opening sooner is
  * fine: they make the welcome number from the first day, through the same last one.
  */
-const welcomeBegins = '2026-12-30';
+const welcomeBegins = '2026-12-31';
 
 /** What a family's plan makes on one day. */
 export interface StoryPlan {
