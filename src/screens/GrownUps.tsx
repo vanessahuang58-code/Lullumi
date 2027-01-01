@@ -35,8 +35,8 @@ import {
   type SafetyNote,
   type SafetyPlace,
 } from '@/safety/safetyNotes';
+import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import { sourcesOf } from '@/facts/sourcesOf';
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { BookLookSettings } from '@/reader/BookLookSettings';
 import { ReadingHelpSettings } from '@/reader/ReadingHelpSettings';
 import {
@@ -79,7 +79,7 @@ export function GrownUps() {
       <Screen.Screen options={{ title: 'Settings' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle replace>⚙️ Settings for grown-ups</PageTitle>
+          <PageTitle>⚙️ Settings for grown-ups</PageTitle>
           {/* The question is random, so it waits for the page to run. */}
           {!hydrated ? (
             <Waiting text={opening} />
@@ -104,38 +104,6 @@ export function GrownUps() {
         </Stack>
       </Glass>
     </SkyPage>
-  );
-}
-
-function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
-
-  return (
-    <Stack gap="3">
-      <Text role="label" nativeID="grown-up-question">
-        Grown-ups only: what is {question}?
-      </Text>
-      <Inline gap="3" align="center" wrap="wrap">
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={setAnswer}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          accessibilityLabelledBy="grown-up-question"
-          autoComplete="off"
-          maxLength={3}
-        />
-        <Button tone="accent" size="lg" disabled={!answer.trim()} onPress={check}>
-          Open
-        </Button>
-      </Inline>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary" testID="wrong-answer">
-          Not quite. Here is a new one.
-        </Text>
-      ) : null}
-    </Stack>
   );
 }
 

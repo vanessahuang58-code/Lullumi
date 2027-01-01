@@ -24,7 +24,7 @@ const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
-  useRouter: () => ({ push: mockPush }),
+  useRouter: () => ({ navigate: mockPush }),
   useFocusEffect: () => {},
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
 }));

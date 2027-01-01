@@ -14,6 +14,7 @@ import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
 import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
+import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
@@ -51,15 +52,17 @@ import {
   stretchFor,
   withName,
 } from '@/stories/starter/reading';
+import { readyForSpooky } from '@/stories/spooky';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
+import { tapSounds } from '@/ui/tapSounds';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
-import { schoolGrades, wordStretches } from '@/words/grades';
+import { schoolGrades, wordStretches, type SchoolGrade } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
@@ -183,7 +186,8 @@ const inviteAfterMs = 2500;
  * getting the book ready to print.
  */
 type Place =
-  | { readonly at: 'hero' }
+  /** `fromCover` when it is being changed, so back leads to the cover. */
+  | { readonly at: 'hero'; readonly fromCover?: boolean }
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
   | { readonly at: 'saved' }
@@ -369,6 +373,7 @@ function BookFlow({
           void ctrl.fetch(saveHeroLook, look);
           setPlace({ at: 'cover' });
         }}
+        changing={place.fromCover === true}
       />
     );
   }
@@ -387,8 +392,8 @@ function BookFlow({
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
-        afterHero={startAt === 'hero'}
-        onChangeHero={book.cast && (() => setPlace({ at: 'hero' }))}
+        onBack={startAt === 'hero' ? () => setPlace({ at: 'hero' }) : undefined}
+        onChangeHero={book.cast && (() => setPlace({ at: 'hero', fromCover: true }))}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
         onPrint={(heroName) => {
@@ -434,7 +439,9 @@ function BookFlow({
             <SparkButton soft onPress={() => setPlace({ at: 'cover' })}>
               {copy.readAgain}
             </SparkButton>
-            <SparkLink href={wayBack.href}>{wayBack.button}</SparkLink>
+            <SparkLink href={wayBack.href} dismissTo>
+              {wayBack.button}
+            </SparkLink>
           </Inline>
         }
       />
@@ -714,7 +721,7 @@ function BookFlow({
           </Pager.Page>
         ))}
       </Pager.Root>
-      <Inline justify="between" align="center" style={styles.bar}>
+      <Inline justify="between" align="center" style={styles.bar} {...tapSounds.quiet}>
         <Button
           variant="ghost"
           tone="neutral"
@@ -947,7 +954,7 @@ function Cover({
   known,
   resumeAt,
   night,
-  afterHero,
+  onBack,
   onChangeHero,
   onOpen,
   onResume,
@@ -962,9 +969,9 @@ function Cover({
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
-  /** Whether making the hero came first, as step 1 of 2. */
-  readonly afterHero: boolean;
-  /** Goes back to making the hero, the step before this one in a book that stars the child. */
+  /** Goes back to making the hero, when that came first, as step 1 of 2. */
+  readonly onBack: (() => void) | undefined;
+  /** Changes the hero, in a book that stars the child. */
   readonly onChangeHero?: (() => void) | undefined;
   /** With the hero's name, checked for blocked words. */
   readonly onOpen: (heroName: string) => void;
@@ -976,6 +983,8 @@ function Cover({
   const copy = readerWords[book.language ?? 'en'];
   const wayBack = useWayBack(copy);
   const [changing, setChanging] = useState(!known);
+  /** The grade picked that waits for a grown-up. */
+  const [asked, setAsked] = useState<SchoolGrade>();
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
     text: hero.name,
@@ -986,13 +995,24 @@ function Cover({
 
   const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
 
+  function setGrade(grade: SchoolGrade) {
+    setAsked(undefined);
+    onHeroChange({ grade, words: stretchFor(grade, hero.words) });
+  }
+
+  /** A child can't move up to the spooky books alone. */
+  function pickGrade(grade: SchoolGrade) {
+    if (readyForSpooky(grade) && !readyForSpooky(hero.grade)) setAsked(grade);
+    else setGrade(grade);
+  }
+
   /** Opens the book once the name is checked, if a kind name is left. */
   function whenNamed(open: (heroName: string) => void) {
     const checked = kindWords.finish();
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back={wayBack.href} backLabel={wayBack.label} replace dim={night}>
+    <PageTitle back={wayBack.href} onBack={onBack} backLabel={copy.back} dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1016,7 +1036,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
-      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} night={night} />
     </Inline>
   );
   const reading = (
@@ -1025,8 +1045,15 @@ function Cover({
         label={copy.schoolGrade}
         options={schoolGrades.map((grade) => ({ value: grade, text: copy.grades[grade] }))}
         value={hero.grade}
-        onChange={(grade) => onHeroChange({ grade, words: stretchFor(grade, hero.words) })}
+        onChange={pickGrade}
       />
+      {asked ? (
+        <GrownUpQuestion
+          onPass={() => setGrade(asked)}
+          about={copy.spookyGrade}
+          words={copy.grownUpQuestion}
+        />
+      ) : null}
       <Choices
         label={copy.words}
         options={wordStretches.map((words) => ({
@@ -1072,7 +1099,7 @@ function Cover({
     return (
       <Page wide>
         <Stack gap="5">
-          {afterHero ? (
+          {onBack ? (
             <Text role="label" tone="secondary">
               Step 2 of 2
             </Text>
@@ -1228,7 +1255,7 @@ function Ending({
               {copy.readAgain}
             </Button>
           ) : null}
-          <Link href={wayBack.href} replace asChild>
+          <Link href={wayBack.href} dismissTo asChild>
             <Button tone="accent" size="lg">
               {wayBack.button}
             </Button>
