@@ -11,6 +11,7 @@ import { BookLoadError, getBook } from '@/reader/books';
 import { LockedBook } from '@/reader/LockedBook';
 import { useLocked } from '@/stories/useLocked';
 import { Notice } from '@/ui/Notice';
+import { SkyPage } from '@/ui/Page';
 import { StarTap } from '@/ui/StarTap';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
@@ -50,7 +51,12 @@ function OpenBook({ id }: { readonly id: string }) {
   const locked = useLocked();
   const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
-  if (locked(id)) return <LockedBook id={id} title={book.story.title} />;
+  if (locked(id))
+    return (
+      <SkyPage>
+        <LockedBook id={id} title={book.story.title} />
+      </SkyPage>
+    );
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />

@@ -5,11 +5,12 @@ import { useState } from 'react';
 
 import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import { openSpookyBook } from '@/stories/spooky';
-import { Notice } from '@/ui/Notice';
+import { NoticeCard } from '@/ui/Notice';
 
 /**
  * What a child under 3rd grade finds in place of a spooky book, however they
  * got here: when it opens, the way to other books, and a way in for a grown-up.
+ * It is one part of a page, which the screen brings.
  */
 export function LockedBook({ id, title }: { readonly id: string; readonly title: string }) {
   const ctrl = useController();
@@ -17,7 +18,8 @@ export function LockedBook({ id, title }: { readonly id: string; readonly title:
   return (
     <>
       <Screen.Screen options={{ title }} />
-      <Notice
+      <NoticeCard
+        level="1"
         heading="🔒 This one’s a bit spooky"
         text={`${title} opens when you’re in 3rd grade. Lots of other adventures are waiting for you right now!`}
         spoken={!asking}
@@ -41,7 +43,7 @@ export function LockedBook({ id, title }: { readonly id: string; readonly title:
             </Button>
           </>
         )}
-      </Notice>
+      </NoticeCard>
     </>
   );
 }
