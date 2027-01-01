@@ -118,7 +118,7 @@ export function Row({
 }) {
   const below = !useWide() && under;
   return (
-    <View style={[styles.divided, styles.setting, below && styles.under]}>
+    <View style={[styles.divided, styles.setting]}>
       <View style={[styles.words, below && styles.whole]}>
         <Label label={label} help={help} />
       </View>
@@ -178,7 +178,7 @@ export function OpenRow({
         style={styles.opener}
       >
         <View style={styles.nameAndValue}>
-          <View style={styles.name}>
+          <View style={styles.words}>
             <Label label={label} help={help} />
           </View>
           <Text style={styles.value}>{value}</Text>
@@ -239,14 +239,16 @@ const styles = StyleSheet.create({
   },
   setting: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 20,
+    columnGap: 20,
+    rowGap: 10,
     minHeight: 64,
     paddingVertical: 12,
   },
-  under: { flexWrap: 'wrap', gap: 10 },
   whole: { flexBasis: '100%' },
-  words: { flex: 1 },
+  // Room for a name's words; a control or value that leaves less goes under it.
+  words: { flexGrow: 1, flexShrink: 1, flexBasis: 130 },
   opener: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -254,7 +256,6 @@ const styles = StyleSheet.create({
     minHeight: 64,
     paddingVertical: 12,
   },
-  // A long value goes under the name instead of squeezing it.
   nameAndValue: {
     flex: 1,
     flexDirection: 'row',
@@ -262,7 +263,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     columnGap: 10,
   },
-  name: { flexGrow: 1, flexShrink: 1, flexBasis: 130 },
   inside: { gap: 14, paddingBottom: 18 },
   turned: { transform: [{ rotate: '90deg' }] },
   label: { fontSize: 18, lineHeight: 25, fontWeight: 600, color: brand.moonlight },

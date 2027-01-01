@@ -19,7 +19,10 @@ export function hoursInWords({
   weekendNightFrom,
 }: Pick<ModeSettingsValues, 'nightFrom' | 'dayFrom' | 'weekendNightFrom'>): string {
   const hours = `${clockHour(nightFrom)} to ${clockHour(dayFrom)}`;
-  return weekendNightFrom === null ? hours : `${hours}, weekends ${clockHour(weekendNightFrom)}`;
+  if (weekendNightFrom === null) return hours;
+  // Kept on one line.
+  const weekends = `weekends ${clockHour(weekendNightFrom)}`.replaceAll(' ', '\u00a0');
+  return `${hours}, ${weekends}`;
 }
 
 /** Whether a grown-up has new safety notes to read, in two or three words. */

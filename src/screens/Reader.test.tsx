@@ -764,8 +764,9 @@ describe('Reader', () => {
 
   it('shows on the cover where Autopilot moved the words, and starts over from a pick', async () => {
     save('reader-settings', { name: 'Arya', grade: '2', words: 'right', wordLevel: '4' });
-    renderReader('collected-clouds');
-    const words = within(await screen.findByRole('radiogroup', { name: 'Words' }));
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: 'Change' }));
+    const words = within(screen.getByRole('radiogroup', { name: 'Words' }));
     const picked = () =>
       words.getAllByRole('radio').filter((each) => each.getAttribute('aria-checked') === 'true');
     expect(picked()).toEqual([]);
