@@ -9,7 +9,6 @@ import { FamilyPage } from '@/dashboard/FamilyPage';
 import { OrbTouch } from '@/dashboard/OrbTouch';
 import { pane } from '@/dashboard/pane';
 import { dashboard, storyMap } from '@/dashboard/places';
-import { PlaceTabs } from '@/dashboard/PlaceTabs';
 import { StarCount } from '@/dashboard/StarCount';
 import { StoryMap } from '@/dashboard/StoryMap';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
@@ -41,7 +40,6 @@ function Journey() {
             <HomeButton />
             {wide && <StickerMeter />}
           </View>
-          {wide && <PlaceTabs wide />}
           <View style={styles.group}>
             {wide && <StarCount />}
             <MusicButton />
@@ -61,7 +59,6 @@ function Journey() {
           <UpNext />
           <Progress />
         </View>
-        {!wide && <PlaceTabs wide={false} />}
       </ScrollView>
       {opening && <OrbTouch star={opening} onClose={() => setOpening(undefined)} />}
     </View>
