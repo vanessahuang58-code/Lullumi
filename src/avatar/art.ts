@@ -112,6 +112,8 @@ import petTabSheet from '@/assets/avatar/pets/things/tabs.png';
 import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
 import frameCorner from '@/assets/avatar/frame-corner.png';
 import glow from '@/assets/avatar/glow.png';
+import boyHalo from '@/assets/avatar/halos/boy.webp';
+import girlHalo from '@/assets/avatar/halos/girl.webp';
 import pedestal from '@/assets/avatar/pedestal.png';
 import sky from '@/assets/avatar/sky.webp';
 
@@ -163,6 +165,17 @@ export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: num
   girl: { w: 332, h: 562 },
   boy: { w: 356, h: 718 },
 };
+
+/** Soft light in the shape of each kid as they first come, blurred beforehand to be light on a phone. */
+export const halos: Readonly<Record<Kid, number>> = { girl: girlHalo, boy: boyHalo };
+/** How far a halo reaches past the kid's drawing on every side, for the drawing's height. */
+export const haloReach = 0.1;
+
+/**
+ * How far right of their drawing's middle a kid seems to stand, hair and shoes
+ * counted. Taken off where a kid stands alone in a card.
+ */
+export const standsRight: Readonly<Record<Kid, number>> = { girl: 33, boy: 10 };
 
 /** Freckle dots, as [x, y, radius]. */
 export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, number, number])[]>> = {

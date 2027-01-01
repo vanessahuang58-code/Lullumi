@@ -20,13 +20,16 @@ export interface Scene {
 /** Phones and small tablets have no room for the meter and the goals between the corners' buttons. */
 export const meterOverCorners = (width: number) => width < 1000;
 
+/** How far down the lowest places stand, where the child's head leaves them room. */
+const lowest = 0.495;
+
 /** A tall window's places, from the lowest on the left, over the top, to the lowest on the right. */
 const columns = [
-  [0.23, 0.455],
+  [0.21, lowest],
   [0.23, 0.315],
   [0.5, 0.17],
   [0.77, 0.315],
-  [0.77, 0.455],
+  [0.79, lowest],
 ] as const;
 
 /** The child on a planet with the places in an arch over them, the way Vanessa picked it (12-28). */
@@ -37,13 +40,14 @@ export function sceneFor(width: number, height: number): Scene {
   if (height > width) {
     const ground = Math.min(height * 0.838, clear);
     const place = Math.min(width * 0.49, height * 0.225);
+    const child = Math.min(height * 0.3, width * 0.72);
     return {
       planet: { size: Math.max(width * 2.1, height * 0.8), top: ground - height * 0.048 },
       arch: { x: middle, y: height * 0.55, across: width * 0.37, up: height * 0.35 },
-      spots: columns.map(([x, y]) => ({ x: x * width, y: y * height })),
+      spots: columns.map(([x, y]) => ({ x: x * width, y: Math.min(y * height, ground - child) })),
       place,
       feet: { x: middle, y: ground },
-      child: Math.min(height * 0.3, width * 0.72),
+      child,
     };
   }
   const across = Math.min(width * 0.395, height * 0.92);

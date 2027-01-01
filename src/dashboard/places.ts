@@ -1,4 +1,3 @@
-import characterIcon from '@/assets/dashboard/character.svg';
 import companionsIcon from '@/assets/dashboard/companions.svg';
 import gamesIcon from '@/assets/dashboard/games.svg';
 import gamesLit from '@/assets/dashboard/games-night.svg';
@@ -36,13 +35,15 @@ export const storyMap = '/stories' as const;
 /** The books of the time of day it is, with the child's own first. */
 export const library = '/library' as const;
 
-/** Where the story map's tabs lead, in order; `short` names them on a phone. */
+/**
+ * Where the story map's tabs lead, in order; `short` names them on a phone.
+ * Not the character builder: the child on the dashboard opens it (Vanessa, 12-30).
+ */
 export const places = [
   { href: storyMap, icon: storiesIcon, title: 'Stories', short: 'Stories' },
   { href: library, icon: libraryIcon, title: 'My Library', short: 'Library' },
   { href: '/make', icon: makeIcon, title: 'Make a story', short: 'Make' },
   { href: '/shop', icon: shopIcon, title: 'Star shop', short: 'Shop' },
-  { href: '/avatar', icon: characterIcon, title: 'My character', short: 'Me' },
   { href: '/crew', icon: companionsIcon, title: 'Companions', short: 'Friends' },
   { href: '/arcade', icon: gamesIcon, title: 'Games', short: 'Games' },
 ] as const;

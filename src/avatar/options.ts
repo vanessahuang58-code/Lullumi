@@ -162,6 +162,8 @@ export function paintedOutfit(kid: Kid, outfit: number): number {
  * bald, so the hair of the closest style with sides shows instead.
  */
 const sidesUnderHat: Readonly<Partial<Record<Kid, Readonly<Record<string, string>>>>> = {
+  // A tail tied where a hat sits hangs lower instead, as a real one would.
+  girl: { 'High ponytail': 'Low ponytail' },
   boy: {
     'Side part': 'Slick back',
     'Spiky top': 'Slick back',

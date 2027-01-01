@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   phoneRow: { borderRadius: 26, width: '100%', maxWidth: 560, alignSelf: 'center' },
   share: { flexGrow: 1, flexBasis: 0 },
   tab: { alignItems: 'center', justifyContent: 'center', gap: 3, borderRadius: 999 },
-  // Seven of them fit beside the bubble and the stars from the narrowest laptop up.
+  // They all fit beside the bubble and the stars from the narrowest laptop up.
   wideTab: { height: 72, minWidth: fluid(76, 6.4, 92), paddingHorizontal: fluid(5, 0.8, 12) },
   phoneTab: { height: 58, borderRadius: 21 },
   here: {
