@@ -120,6 +120,15 @@ describe('lineFile', () => {
   });
 });
 
+it('tells the child from a friend with the same name in one sentence', () => {
+  const said = 'How should Luna wake {name}?';
+  const shared = { lines: new Map([[said, ['ask']]]), names: ['Luna'], namesPerFile: 1 };
+  expect(partsFor(shared, 'How should Luna wake Luna?', 'Luna')).toEqual([
+    { words: 'How should Luna wake Luna?', clips: [{ file: 'ask.mp3', pause: 0 }] },
+  ]);
+  expect(partsFor(shared, 'How should Luna wake Mia?', 'Mia')[0]?.clips).toHaveLength(1);
+});
+
 /** The recordings, for words that have them all, with no part left to the device. */
 const clipsFor = (...args: Parameters<typeof partsFor>) => {
   const [part, ...more] = partsFor(...args);

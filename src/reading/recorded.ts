@@ -145,6 +145,20 @@ export function hintWithWord(sentence: string): readonly [string, string] | unde
 /** Seconds of silence between such a hint and its word. */
 const wordPause = 0.2;
 
+/**
+ * Every way `sentence` may be listed where the child's name is also a friend's, with the
+ * printed name in some of its slots: "How should Luna wake {name}?".
+ */
+function sharedName(sentence: string, name: string): readonly string[] {
+  const [first = '', ...rest] = sentence.split(nameSlot);
+  // Two slots at least, and never so many that the ways run into the thousands.
+  if (rest.length < 2 || rest.length > 8) return [];
+  return rest.reduce<readonly string[]>(
+    (ways, after) => ways.flatMap((way) => [`${way}${name}${after}`, `${way}${nameSlot}${after}`]),
+    [first],
+  );
+}
+
 /** The slots that say the name, the most common first. */
 export const nameSlots = Object.keys(slotKeys);
 
@@ -193,7 +207,7 @@ export function partsFor(
     // The words as printed come first: a name can also be a word or friend in the story.
     // A name alone is said as at a sentence's end, never as inside one.
     const pieces =
-      [printed, ...listedAs(sentence)]
+      [printed, ...listedAs(sentence), ...sharedName(sentence, name)]
         .map(
           (listed) =>
             recorded.lines.get(listed) ??
