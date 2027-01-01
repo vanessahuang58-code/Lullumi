@@ -15,7 +15,6 @@ export function Livens({
   light = '#ffe2a8',
   round,
   grow = 1.05,
-  disabled = false,
   style,
   children,
 }: {
@@ -23,19 +22,16 @@ export function Livens({
   readonly round?: number;
   /** How big it gets. A wide thing needs less to show. */
   readonly grow?: number;
-  /** Stays calm when pointed at, because it can't be clicked. */
-  readonly disabled?: boolean;
   readonly style?: StyleProp<ViewStyle>;
   readonly children: ReactNode;
 }) {
   const still = useReducedMotion();
   const { pointed, pointing } = usePointed();
-  const lit = pointed && !disabled;
   return (
     <Animated.View
       {...ownGlow}
       {...pointing}
-      style={[style, motion.growing, lit && !still && { transform: [{ scale: grow }] }]}
+      style={[style, motion.growing, pointed && !still && { transform: [{ scale: grow }] }]}
     >
       <Animated.View
         pointerEvents="none"
@@ -50,7 +46,7 @@ export function Livens({
                 { borderRadius: round, boxShadow: `0 0 0 1.5px ${light}, 0 0 20px 6px ${light}` },
               ],
           motion.lighting,
-          { opacity: lit ? 0.75 : 0 },
+          { opacity: pointed ? 0.75 : 0 },
         ]}
       />
       {children}

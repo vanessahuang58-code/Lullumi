@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Heading, Inline, Stack } from '@reactive/silk-native';
+import { Button, Heading, Inline, Stack } from '@reactive/silk-native';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -12,7 +12,6 @@ import { ClawMachine } from '@/modes/ClawMachine';
 import { readerWords } from '@/reader/readerWords';
 import { wonRound } from '@/reading/vocab';
 import { winSticker } from '@/stickers/stickers';
-import { PickButton } from '@/ui/PickButton';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { getLearning, winPrize } from './progress';
@@ -34,10 +33,12 @@ export function WordQuiz({
   book,
   words,
   onDone,
+  onLevels,
 }: {
   readonly book: string;
   readonly words: readonly string[];
   readonly onDone: () => void;
+  readonly onLevels: () => void;
 }) {
   const ctrl = useController();
   const { prizes } = useSuspense(getLearning);
@@ -45,10 +46,15 @@ export function WordQuiz({
   const [hasPrize] = useState(prizes.includes(book));
   const round = useRound(() => meaningRound(words), { words: true });
   const { question } = round;
-  const back = { back: '/learn', backLabel: 'Pick another book' } as const;
   if (question) {
     return (
-      <GameShell {...back} game={game} at={round.at} of={round.of} feedback={round.feedback}>
+      <GameShell
+        onBack={onLevels}
+        game={game}
+        at={round.at}
+        of={round.of}
+        feedback={round.feedback}
+      >
         <PickMeaning round={round} question={question} />
       </GameShell>
     );
@@ -56,7 +62,7 @@ export function WordQuiz({
   const won = wonRound(round.stars ?? 0, round.of);
   const ending = endings[!won ? 'close' : hasPrize ? 'won' : 'prize'];
   return (
-    <GameShell {...back} game={game} at={round.of} of={round.of}>
+    <GameShell onBack={onLevels} game={game} at={round.of} of={round.of}>
       <Stack gap="5" align="center">
         <Inline gap="3" align="center" justify="center" wrap="nowrap">
           <Heading level="2" size="md" style={styles.ending}>
@@ -74,10 +80,10 @@ export function WordQuiz({
           />
         ) : null}
         <Inline gap="3" justify="center" wrap="wrap">
-          {won ? null : <PickButton onPress={round.again}>↺ Play again</PickButton>}
-          <PickButton variant={won ? 'solid' : 'soft'} onPress={onDone}>
+          {won ? null : <Button tone="accent" size="lg" onPress={round.again}>↺ Play again</Button>}
+          <Button tone="accent" size="lg" variant={won ? 'solid' : 'soft'} onPress={onDone}>
             All done →
-          </PickButton>
+          </Button>
         </Inline>
       </Stack>
     </GameShell>

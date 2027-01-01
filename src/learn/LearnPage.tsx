@@ -13,7 +13,6 @@ import { meanings } from '@/reading/meanings';
 import { useRecorded, useRecordings } from '@/reading/useStoryteller';
 import { soundParts, tokens } from '@/reading/words';
 import { useWordToRead } from '@/ui/useWordToRead';
-import { PickButton } from '@/ui/PickButton';
 import { PageTitle } from '@/ui/PageTitle';
 import { useWide } from '@/ui/wide';
 
@@ -72,9 +71,7 @@ export function LearnPage({
     <Stack gap="4">
       {/* On a phone the page itself needs the room, so the buttons stay in view. */}
       {wide ? (
-        <PageTitle back="/learn" backLabel="Pick another book">
-          {title}
-        </PageTitle>
+        <PageTitle onBack={onStop}>{title}</PageTitle>
       ) : (
         <Heading level="1" size="sm">
           {title}
@@ -266,10 +263,10 @@ function MeetWord({
         <Saying key="meaning" words={meaning} onRead={() => setAt('met')} onCut={pause} />
       ) : (
         <Inline gap="3" justify="center" wrap="wrap">
-          <PickButton onPress={onDone}>Got it! →</PickButton>
-          <PickButton variant="soft" onPress={() => setAt('word')}>
+          <Button tone="accent" size="lg" onPress={onDone}>Got it! →</Button>
+          <Button tone="accent" size="lg" variant="soft" onPress={() => setAt('word')}>
             🔊 Hear it again
-          </PickButton>
+          </Button>
         </Inline>
       )}
     </>

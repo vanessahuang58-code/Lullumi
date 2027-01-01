@@ -1,5 +1,4 @@
-import { Inline, Stack, Text } from '@reactive/silk-native';
-import { Link } from 'expo-router';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import lumi from '@/assets/games/hosts/lumi.webp';
@@ -7,8 +6,8 @@ import { GlowFrame } from '@/games/GlowFrame';
 import { Host } from '@/games/Host';
 import type { Earned } from '@/stickers/stickers';
 import { stickerWords } from '@/stickers/words';
-import { PickButton } from '@/ui/PickButton';
 import { PageTitle } from '@/ui/PageTitle';
+import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 
@@ -33,9 +32,7 @@ export function LearnDone({
   const words = stickerWords.en;
   return (
     <Stack gap="4">
-      <PageTitle back="/learn" backLabel="Pick another book">
-        You did it!
-      </PageTitle>
+      <PageTitle onBack={onLevels}>You did it!</PageTitle>
       <Host
         host={{ name: 'Lumi', picture: lumi, ask: '' }}
         says={`Hooray, ${name}! You finished the whole book!`}
@@ -58,16 +55,18 @@ export function LearnDone({
           )}
           <Inline gap="3" justify="center" wrap="wrap">
             {next ? (
-              <PickButton onPress={() => onLevel(next.id)}>
+              <Button tone="accent" size="lg" onPress={() => onLevel(next.id)}>
                 {`${next.icon} Try ${next.title}`}
-              </PickButton>
+              </Button>
             ) : null}
-            <PickButton variant="soft" onPress={onLevels}>
+            <Button tone="accent" variant="soft" size="lg" onPress={onLevels}>
               All levels
-            </PickButton>
-            <Link href="/learn" asChild>
-              <PickButton variant="soft">📚 Another book</PickButton>
-            </Link>
+            </Button>
+            <PushLink href="/learn">
+              <Button tone="accent" variant="soft" size="lg">
+                📚 Another book
+              </Button>
+            </PushLink>
           </Inline>
         </Stack>
       </GlowFrame>

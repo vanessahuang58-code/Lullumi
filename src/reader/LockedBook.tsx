@@ -33,7 +33,7 @@ export function LockedBook({ id, title }: { readonly id: string; readonly title:
           </Stack>
         ) : (
           <>
-            <Link href="/library" asChild>
+            <Link href="/library" dismissTo asChild>
               <Button tone="accent" size="lg">
                 📚 Find another book
               </Button>

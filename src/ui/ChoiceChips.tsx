@@ -1,9 +1,8 @@
 import { a11yState, Button, Inline } from '@reactive/silk-native';
 import { StyleSheet, Text as Words } from 'react-native';
 
-import { brand, pickLight } from '@/theme/palette';
+import { brand } from '@/theme/palette';
 
-import { Livens } from './Livens';
 import { tapSize } from './tapSize';
 
 /** A row of chips where one is picked, like radio buttons; `label` names the group. */
@@ -29,20 +28,19 @@ export function ChoiceChips<V extends string | number>({
       {options.map((option) => {
         const selected = option.value === value;
         return (
-          <Livens key={option.value} light={pickLight} disabled={option.disabled} round={999}>
-            <Button
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              size={size}
-              style={[tapSize.least, selected && styles.picked]}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              disabled={option.disabled}
-              onPress={() => onChange(option.value)}
-            >
-              {selected ? <Words style={styles.pickedWords}>{option.text}</Words> : option.text}
-            </Button>
-          </Livens>
+          <Button
+            key={option.value}
+            tone="accent"
+            variant={selected ? 'solid' : 'soft'}
+            size={size}
+            style={[tapSize.least, selected && styles.picked]}
+            accessibilityRole="radio"
+            {...a11yState({ checked: selected })}
+            disabled={option.disabled}
+            onPress={() => onChange(option.value)}
+          >
+            {selected ? <Words style={styles.pickedWords}>{option.text}</Words> : option.text}
+          </Button>
         );
       })}
     </Inline>
