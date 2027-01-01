@@ -12,9 +12,11 @@ export interface NewLook {
   readonly palette: readonly string[];
   /**
    * What the painter is told about the look itself, in the order of the catalog's descriptions.
-   * Rules for every book, such as calm light at bedtime, are the painter's to add.
+   * Rules for every book are the painter's to add.
    */
   readonly recipe: string;
+  /** The light in the photo, in words for the painter; a bedtime story has its own instead. */
+  readonly light: string;
 }
 
 /** What a family can pick for a story's pictures: a catalog style's number, or a new look. */
@@ -122,8 +124,9 @@ export function newLook(colors: ColorNotes, material: Material): NewLook {
     recipe: [
       `Children's picture book illustration: ${materials[material].paint}.`,
       `Colors: ${strength} ${listed(palette.map((c) => `${colorName(c)} ${c}`))}; most of the picture is ${names[0]}, the rest are accents.`,
-      `Light: ${light}; ${depth}.`,
+      `Contrast: ${depth}.`,
       `Background: ${background}.`,
     ].join(' '),
+    light,
   };
 }

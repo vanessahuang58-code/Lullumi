@@ -91,10 +91,10 @@ describe('a new look', () => {
   });
 
   it('tells the painter the material, colors, light and background', () => {
-    const { recipe, look } = newLook(night, 'watercolor');
+    const { recipe, look, light } = newLook(night, 'watercolor');
     expect(recipe).toContain(materials.watercolor.paint);
     expect(recipe).toMatch(/navy #1b2950 and bright yellow/);
-    expect(recipe).toContain('a dim night scene');
+    expect(light).toContain('a dim night scene');
     expect(look).toBe('Natural colors like navy and bright yellow. Watercolor.');
   });
 

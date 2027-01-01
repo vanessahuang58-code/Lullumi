@@ -11,7 +11,7 @@ import {
   Tooltip,
   useTheme,
 } from '@reactive/silk-native';
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { brand, lavender } from '@/theme/palette';
@@ -51,9 +51,15 @@ const aboutLooks =
 export function StylePicker({ top, more, picked, onPick }: Props) {
   const [showMore, setShowMore] = useState(false);
   const [search, setSearch] = useState('');
+  // The style picked from a photo, which then leads the row: it can be any of them, and the
+  // family should see that their tap picked it.
+  const [matched, setMatched] = useState<Look | undefined>(undefined);
+  const rowView = useRef<ComponentRef<typeof ScrollView>>(null);
   // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
   const pickedMore = more.find((r) => r.style.number === picked);
-  const row = pickedMore ? [...top, pickedMore] : top;
+  const all = pickedMore ? [...top, pickedMore] : top;
+  const leads = ({ style }: Ranked<ArtStyle>) => style.number === picked && picked === matched;
+  const row = [...all.filter(leads), ...all.filter((r) => !leads(r))];
   const rest = pickedMore ? more.filter((r) => r !== pickedMore) : more;
   const words = spelling(search.trim());
   const found = words
@@ -84,6 +90,7 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
         <Tooltip.Content>{aboutLooks}</Tooltip.Content>
       </Tooltip.Root>
       <ScrollView
+        ref={rowView}
         horizontal
         contentContainerStyle={styles.row}
         accessibilityRole="radiogroup"
@@ -93,9 +100,16 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
         {typeof picked === 'object' ? (
           <NewLookCard look={picked} onDrop={() => onPick(undefined)} />
         ) : null}
-        {row.map((r, i) => card(r, i < top.length ? i : undefined))}
+        {row.map((r) => card(r, top.includes(r) ? top.indexOf(r) : undefined))}
       </ScrollView>
-      <PhotoMatch styles={[...top, ...more].map((r) => r.style)} onPick={onPick} />
+      <PhotoMatch
+        styles={[...top, ...more].map((r) => r.style)}
+        onPick={(look) => {
+          setMatched(look);
+          onPick(look);
+          rowView.current?.scrollTo({ x: 0, animated: false });
+        }}
+      />
       {more.length ? (
         showMore ? (
           <Stack gap="3" testID="more-styles">

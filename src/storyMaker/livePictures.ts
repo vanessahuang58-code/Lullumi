@@ -181,9 +181,9 @@ export async function paintPage(
   return { reason: 'unavailable' };
 }
 
-/** A new look's words are the same by day and night, so a bedtime story adds this. */
-const calmAtBedtime =
-  'This is a bedtime book: a dim, warm evening version of these colors, still and quiet.';
+/** The light in a bedtime story, whatever the light in the family's photo. */
+const bedtimeLight =
+  'a dim, warm evening for a bedtime book, still and quiet, with all these colors softened';
 
 /** The look the family picked or made from a photo, in words for the painter, or the story's own. */
 export function styleOf({
@@ -192,7 +192,7 @@ export function styleOf({
   newLook,
 }: Pick<MadeStory, 'story' | 'pictureStyle' | 'newLook'>): string {
   if (newLook)
-    return story.mood === 'bedtime' ? `${newLook.recipe} ${calmAtBedtime}` : newLook.recipe;
+    return `${newLook.recipe} Light: ${story.mood === 'bedtime' ? bedtimeLight : newLook.light}.`;
   const picked = pictureStyle === undefined ? undefined : artStyle(pictureStyle);
   return picked ? `${picked.name}: ${picked.look}` : story.artStyle;
 }

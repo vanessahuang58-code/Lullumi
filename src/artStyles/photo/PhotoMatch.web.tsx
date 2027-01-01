@@ -168,7 +168,7 @@ function Found({ photo, reading, styles: allowed, onPick, onDone }: FoundProps) 
             ? 'We have looks like this! Tap the one you love.'
             : reading.styles.length
               ? 'Our closest look doesn’t suit this kind of story, so here is a new one.'
-              : 'Nothing we have is close enough, so here is a brand-new look.'}
+              : 'None of our looks is close enough, so here is a brand-new one.'}
         </Heading>
       </Inline>
       {close.length ? (

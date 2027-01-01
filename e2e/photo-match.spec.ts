@@ -34,7 +34,10 @@ test('a photo of a page in one of our looks finds that look', async ({ page }, i
   await expectFits(page);
   await page.screenshot({ path: info.outputPath('close.png') });
   await dialog.getByTestId('photo-styles').getByRole('button').first().click();
-  await expect(page.getByTestId('style-231').first()).toHaveAttribute('aria-checked', 'true');
+  // The family sees that their tap picked it: its card leads the row.
+  const card = page.getByTestId('style-231').first();
+  await expect(card).toHaveAttribute('aria-checked', 'true');
+  await expect(card).toBeInViewport({ ratio: 0.5 });
 });
 
 test('a photo that can’t be opened takes the last answer away', async ({ page }) => {

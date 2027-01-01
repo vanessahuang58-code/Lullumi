@@ -150,13 +150,16 @@ describe('the look the painter gets', () => {
   );
 
   it('is the one made from a photo, before the best fit', () => {
-    expect(styleOf({ story, pictureStyle: 14, newLook: longest })).toBe(longest.recipe);
+    expect(styleOf({ story, pictureStyle: 14, newLook: longest })).toBe(
+      `${longest.recipe} Light: ${longest.light}.`,
+    );
   });
 
   it('is calm at bedtime, and short enough for the painter', () => {
     const style = styleOf({ story: { ...story, mood: 'bedtime' }, newLook: longest });
     expect(style).toContain(longest.recipe);
-    expect(style).toContain('a dim, warm evening version');
+    expect(style).toContain('a dim, warm evening');
+    expect(style).not.toContain(longest.light);
     // maxStyle in cloudflare/painter.js.
     expect(style.length).toBeLessThanOrEqual(1200);
   });

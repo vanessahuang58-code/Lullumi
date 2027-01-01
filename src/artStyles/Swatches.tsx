@@ -10,8 +10,8 @@ export function Swatches({
 }) {
   return (
     <View style={[styles.swatches, style]}>
-      {palette.map((color) => (
-        <View key={color} style={[styles.swatch, { backgroundColor: color }]} />
+      {palette.map((color, i) => (
+        <View key={i} style={[styles.swatch, { backgroundColor: color }]} />
       ))}
     </View>
   );
