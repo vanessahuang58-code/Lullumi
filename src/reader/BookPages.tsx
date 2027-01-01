@@ -92,7 +92,7 @@ export function BookPages({
             saved={saved}
             secondary={i === 0}
             big={beside}
-            lead={at === 0 && part === (line ?? text) ? hear : undefined}
+            lead={at === 0 && i === (line === undefined ? 1 : 0) ? hear : undefined}
           />
         );
       })}

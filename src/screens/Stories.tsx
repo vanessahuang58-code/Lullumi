@@ -1,6 +1,6 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text } from '@reactive/silk-native';
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -56,7 +56,7 @@ function Journey() {
           <StoryMap onOpen={setOpening} />
         </View>
         <View style={styles.bottom}>
-          <UpNext />
+          <UpNext onOpen={setOpening} />
           <Progress />
         </View>
       </ScrollView>
@@ -65,30 +65,31 @@ function Journey() {
   );
 }
 
-function UpNext() {
+/** The story to read next: a tap opens its planet, like a tap on the map. */
+function UpNext({ onOpen }: { readonly onOpen: (star: GalaxyStar) => void }) {
   const wide = useWide();
+  const router = useRouter();
   const { next } = journey(useSuspense(getStoriesRead).read);
   const title = next ? next.title : 'You read them all!';
   const line = next ? 'Up next' : 'Pick a book from the library';
   return (
     <View style={[pane, styles.pill, styles.upNext, wide && styles.wideUpNext]}>
       <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
-      <Link
-        href={next ? { pathname: '/read', params: { book: next.story, from: 'map' } } : '/library'}
-        asChild
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => (next ? onOpen(next) : router.navigate('/library'))}
+        style={styles.upNextWords}
       >
-        <Pressable accessibilityRole="link" style={styles.upNextWords}>
-          <View style={styles.words}>
-            <Text style={styles.small}>{line}</Text>
-            <Text style={styles.big} numberOfLines={2}>
-              {title}
-            </Text>
-          </View>
-          <Text style={styles.arrow} accessible={false}>
-            ›
+        <View style={styles.words}>
+          <Text style={styles.small}>{line}</Text>
+          <Text style={styles.big} numberOfLines={2}>
+            {title}
           </Text>
-        </Pressable>
-      </Link>
+        </View>
+        <Text style={styles.arrow} accessible={false}>
+          ›
+        </Text>
+      </Pressable>
     </View>
   );
 }

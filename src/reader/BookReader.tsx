@@ -77,7 +77,7 @@ import type { Book } from './books';
 import { wordGradeOf } from './autopilot';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
-import { useWayBack } from './useWayBack';
+import { useFromMap, useWayBack } from './useWayBack';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { Question } from './Question';
@@ -255,10 +255,8 @@ function BookFlow({
    */
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
-  const [place, setPlace] = useState<Place>({ at: startAt });
   // Saving the hero turns `startAt` to the cover while the book is open.
   const [heroFirst] = useState(startAt === 'hero');
-  const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
@@ -305,6 +303,18 @@ function BookFlow({
   );
   const resumeAt = bookmark.step > 0 && afterRest > 0 ? afterRest : 0;
   const restAt = steps.findIndex((step) => step.kind === 'rest');
+  const fromMap = useFromMap();
+  // Its planet on the map was its cover, so the cover's questions would only ask again
+  // what the family saved (Vanessa, 1-1). A bookmark still offers to go on from there.
+  const [place, setPlace] = useState<Place>(
+    fromMap && startAt === 'cover' && settings.name !== '' && resumeAt === 0 && !asleep
+      ? { at: 'step', step: 0 }
+      : { at: startAt },
+  );
+  const [progress, setProgress] = useState<Progress>({
+    picks: withStoryPicks(story, questions, []),
+    keptGoing: false,
+  });
 
   /** Saves what the cover changed, with the name box's text once any blocked words are out. */
   function keepHero(heroName: string) {

@@ -1,6 +1,6 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
@@ -177,13 +177,17 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
         ]}
       >
         <View style={[styles.paper, StyleSheet.absoluteFill]}>
-          <BookIntro star={star} padding={28} />
+          {/* While the child's name loads, only the paper under the cover waits. */}
+          <Suspense fallback={null}>
+            <BookIntro star={star} padding={28} />
+          </Suspense>
         </View>
         <Animated.View
           pointerEvents="none"
           style={[
             StyleSheet.absoluteFill,
             styles.cover,
+            !tall && styles.twoSided,
             still ? (tall ? styles.gone : styles.turned) : tall ? motion.lifting : motion.opening,
           ]}
         >
@@ -282,7 +286,10 @@ const styles = StyleSheet.create({
     backgroundImage: 'linear-gradient(90deg, #ecd9b4 0, #fff6e2 9%, #fff9ec)',
     boxShadow: '0 18px 50px rgba(8, 2, 50, 0.55), 0 0 60px rgba(255, 214, 150, 0.5)',
   },
-  cover: { transformOrigin: '0% 50%', transformStyle: 'preserve-3d' } as object,
+  cover: { transformOrigin: '0% 50%' },
+  // Only for a cover whose back shows: with it, Safari draws the closed cover in the
+  // corner of a phone's screen until it turns.
+  twoSided: { transformStyle: 'preserve-3d' } as object,
   turned: { transform: [{ perspective: 1600 }, { rotateY: '-180deg' }] },
   gone: { opacity: 0 },
   face: {
