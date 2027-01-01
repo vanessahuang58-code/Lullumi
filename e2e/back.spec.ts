@@ -16,6 +16,8 @@ const at = (page: Page, path: string) =>
   expect.poll(() => page.url().replace(/^https?:\/\/[^/]+(\/Lullumi)?/, '')).toBe(path);
 
 async function back(page: Page) {
+  // The mouse starts in the corner, where it can open the side menu over the arrow.
+  await page.mouse.move(200, 400);
   // Longer than a double tap.
   await page.waitForTimeout(600);
   await page.getByRole('button', { name: 'Back', exact: true }).last().click();
