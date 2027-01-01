@@ -112,6 +112,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
 
   // While the mic is open the speaker stays quiet, so the app can't hear its own voice.
   const quiet = mic !== 'off';
+  // Anything else that stops it is said in the note below, which can try again.
   const canListen = hearing === 'ready' || hearing === 'needs-download';
   return (
     <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
@@ -142,9 +143,9 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
           </Button>
           {hearing === undefined || mic === 'readying' ? (
             <Spinner size="lg" />
-          ) : !canListen ? (
+          ) : hearing === 'unavailable' ? (
             <CantListen />
-          ) : mic === 'listening' ? (
+          ) : !canListen ? null : mic === 'listening' ? (
             <Button tone="accent" size="lg" onPress={() => listener.current?.stop()}>
               👂 Listening…
             </Button>

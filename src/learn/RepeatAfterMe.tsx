@@ -202,7 +202,7 @@ export function RepeatAfterMe({
 
 /** The words glowing in a phase, of a page whose bits these are. */
 export function glowingBit(phase: EchoPhase, bits: readonly EchoBit[]): EchoBit | undefined {
-  return phase.at === 'listen' || phase.at === 'turn' ? bits[phase.bit] : undefined;
+  return 'bit' in phase ? bits[phase.bit] : undefined;
 }
 
 /** Says some words as it appears. Another voice, such as 🔊, cuts it off. */

@@ -202,6 +202,7 @@ describe('RepeatAfterMe', () => {
     expect(screen.getByText(/I’m listening/)).toBeTruthy();
     await wait(10_000);
     expect(lastWords()).toMatch(/didn’t hear you/);
+    expect(glowing()).toBe('0-5 nudge');
     await finishWords();
     expect(lastWords()).toBe('Tansy runs down the lane.');
     await finishWords();
