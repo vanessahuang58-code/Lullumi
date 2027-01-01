@@ -1,4 +1,4 @@
-import { Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
+import { Heading, Inline, Pressable, Stack, Text, useTheme } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
 import { icyLineCalm } from '@/theme/palette';
@@ -26,6 +26,8 @@ export function LevelCard({
   readonly pages: number;
   readonly onPress: () => void;
 }) {
+  // Solid, so the light of the mouse stays round the card instead of filling it.
+  const backgroundColor = useTheme().theme.semantic.color.surface;
   return (
     <Inline gap="3" align="center" wrap="nowrap">
       <Pressable
@@ -33,7 +35,7 @@ export function LevelCard({
         accessibilityLabel={`Level ${number}: ${title}`}
         disabled={disabled}
         onPress={onPress}
-        style={[styles.card, disabled && styles.off]}
+        style={[styles.card, { backgroundColor }, disabled && styles.off]}
       >
         <Text role="headingXl" accessible={false}>
           {icon}
