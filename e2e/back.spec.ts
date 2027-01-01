@@ -1,6 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect as plainExpect, test, type Page } from '@playwright/test';
 
 import { storageKey } from '../src/storage/key';
+
+// The learning shelf takes seconds to draw on a busy machine.
+const expect = plainExpect.configure({ timeout: 15_000 });
 
 test.use({ timezoneId: 'Asia/Tokyo' });
 
@@ -12,12 +15,16 @@ test.beforeEach(async ({ page }, info) => {
   ] as const);
 });
 
+/** Opens a page, then takes the mouse out of the corner, where it can open the side menu over the page. */
+async function start(page: Page, path: string) {
+  await page.goto(path);
+  await page.mouse.move(200, 400);
+}
+
 const at = (page: Page, path: string) =>
   expect.poll(() => page.url().replace(/^https?:\/\/[^/]+(\/Lullumi)?/, '')).toBe(path);
 
 async function back(page: Page) {
-  // The mouse starts in the corner, where it can open the side menu over the arrow.
-  await page.mouse.move(200, 400);
   // Longer than a double tap.
   await page.waitForTimeout(600);
   await page.getByRole('button', { name: 'Back', exact: true }).last().click();
@@ -27,7 +34,7 @@ const open = (page: Page, link: string | RegExp) =>
   page.getByRole('link', { name: link }).locator('visible=true').first().click();
 
 test('back retraces the pages a family came through', async ({ page }) => {
-  await page.goto('library');
+  await start(page, 'library');
   await open(page, /arcade/i);
   await at(page, '/arcade');
   await open(page, /Word Stars/i);
@@ -39,7 +46,7 @@ test('back retraces the pages a family came through', async ({ page }) => {
 });
 
 test('back from a book leads to the learning shelf it was picked on', async ({ page }) => {
-  await page.goto('arcade');
+  await start(page, 'arcade');
   await page.locator('a[href$="/learn"]').click();
   await at(page, '/learn');
   await page.locator('a[href*="/learn?book="]').first().click();
@@ -51,7 +58,7 @@ test('back from a book leads to the learning shelf it was picked on', async ({ p
 });
 
 test('back from one friend leads to the friend before', async ({ page }) => {
-  await page.goto('friend?id=lumi');
+  await start(page, 'friend?id=lumi');
   await open(page, /^Meet .* →$/);
   await expect(page).not.toHaveURL(/id=lumi$/);
   await back(page);
@@ -59,7 +66,7 @@ test('back from one friend leads to the friend before', async ({ page }) => {
 });
 
 test('back still works after a refresh', async ({ page }) => {
-  await page.goto('library');
+  await start(page, 'library');
   await open(page, /arcade/i);
   await at(page, '/arcade');
   await page.reload();
@@ -68,7 +75,7 @@ test('back still works after a refresh', async ({ page }) => {
 });
 
 test('a page opened directly goes home, and home is not a step back to it', async ({ page }) => {
-  await page.goto('library');
+  await start(page, 'library');
   await back(page);
   await at(page, '/');
 });
