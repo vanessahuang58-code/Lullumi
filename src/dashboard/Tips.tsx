@@ -21,6 +21,7 @@ import {
   boxIn,
   isMeasured,
   layTip,
+  measuredTargets,
   onScreen,
   tips,
   type Box,
@@ -51,11 +52,11 @@ export function Tips({
   const [found, setFound] = useState<Partial<Record<MeasuredTarget, Box>>>({});
   // From the start, so the light is never without a place, and again once a tip gets there.
   useLayoutEffect(() => {
-    for (const of of ['goals', 'parents'] as const)
-      measured[of].current?.measureInWindow((x, y, width, height) =>
+    for (const target of measuredTargets)
+      measured[target].current?.measureInWindow((x, y, width, height) =>
         setFound((was) => ({
           ...was,
-          [of]: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 },
+          [target]: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 },
         })),
       );
   }, [measured, at, screen.width, screen.height]);

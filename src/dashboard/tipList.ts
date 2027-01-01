@@ -19,9 +19,10 @@ type PlaceName = keyof typeof openPlaces;
  */
 export type TipTarget = PlaceName | 'hero' | 'companions' | MeasuredTarget;
 /** What stands where the page puts it, so it is measured there. */
-export type MeasuredTarget = 'goals' | 'parents';
+export const measuredTargets = ['goals', 'parents'] as const;
+export type MeasuredTarget = (typeof measuredTargets)[number];
 export const isMeasured = (at: TipTarget): at is MeasuredTarget =>
-  at === 'goals' || at === 'parents';
+  (measuredTargets as readonly TipTarget[]).includes(at);
 
 export interface Tip {
   readonly at: TipTarget;

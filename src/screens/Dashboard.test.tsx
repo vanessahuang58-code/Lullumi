@@ -162,6 +162,8 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: /Show the tips/ }));
     expect(screen.getByText(tips[0]!.say)).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
   });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {
