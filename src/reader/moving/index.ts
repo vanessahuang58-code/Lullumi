@@ -4,6 +4,10 @@ import type { MovingPages } from './types';
 /** What moves in each painted book, by story id, loaded only when the book is opened. */
 export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: MovingPages }>> =
   new Map([
+    [
+      'beauty-the-beast-and-the-borrowed-stars',
+      () => import('./books/beauty-the-beast-and-the-borrowed-stars'),
+    ],
     ['birthday-cake-that-ran-away', () => import('./books/birthday-cake-that-ran-away')],
     ['christmas-star', () => import('./books/christmas-star')],
     ['collected-clouds', () => import('./books/collected-clouds')],
@@ -16,6 +20,10 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['forest-that-forgot-to-glow', () => import('./books/forest-that-forgot-to-glow')],
     ['godfrey-bushwell-might-need-that', () => import('./books/godfrey-bushwell-might-need-that')],
     ['halloween-costume-came-alive', () => import('./books/halloween-costume-came-alive')],
+    [
+      'hansel-gretel-and-the-forgetting-house',
+      () => import('./books/hansel-gretel-and-the-forgetting-house'),
+    ],
     [
       'how-to-get-seven-goats-out-of-a-cave',
       () => import('./books/how-to-get-seven-goats-out-of-a-cave'),
@@ -32,6 +40,7 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['perfectly-normal-egg', () => import('./books/perfectly-normal-egg')],
     ['prince-pemrose-is-perfectly-safe', () => import('./books/prince-pemrose-is-perfectly-safe')],
     ['race-that-ran-on-lunch', () => import('./books/race-that-ran-on-lunch')],
+    ['rapunzel-and-the-blossom-tower', () => import('./books/rapunzel-and-the-blossom-tower')],
     [
       'rennick-tattersnoot-is-going-to-tell',
       () => import('./books/rennick-tattersnoot-is-going-to-tell'),
@@ -46,6 +55,11 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     [
       'the-loveliest-baby-in-the-mango-wood',
       () => import('./books/the-loveliest-baby-in-the-mango-wood'),
+    ],
+    ['tin-soldier-and-the-paper-dancer', () => import('./books/tin-soldier-and-the-paper-dancer')],
+    [
+      'twelve-princesses-and-the-thirteenth-swan',
+      () => import('./books/twelve-princesses-and-the-thirteenth-swan'),
     ],
     ['whale-with-the-hiccups', () => import('./books/whale-with-the-hiccups')],
   ]);

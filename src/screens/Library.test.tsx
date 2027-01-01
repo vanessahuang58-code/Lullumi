@@ -67,7 +67,6 @@ describe('Library', () => {
     mockSetParams.mockClear();
   });
   afterEach(() => {
-    (spookyBooks as Set<string>).delete(stories[0]!.id);
     forget('reader-settings');
   });
 
@@ -100,14 +99,17 @@ describe('Library', () => {
   });
 
   it.each([
-    ['2', 1],
-    ['3', 0],
-  ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
-    (spookyBooks as Set<string>).add(stories[0]!.id);
+    ['2', true],
+    ['3', false],
+  ])('covers every spooky book with a lock for grade %s: %s', async (grade, locked) => {
+    const spooky = stories.filter((s) => spookyBooks.has(s.id)).length;
+    expect(spooky).toBeGreaterThan(0);
     save('reader-settings', { name: 'Mia', grade });
     renderLibrary();
-    await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
-    expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
+    await waitFor(() =>
+      expect(screen.queryAllByTestId('locked')).toHaveLength(locked ? spooky : 0),
+    );
+    expect(screen.getAllByText('👻 Spooky')).toHaveLength(spooky);
   });
 
   it('counts one story as "1 story"', () => {
