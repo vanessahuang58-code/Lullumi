@@ -5,25 +5,25 @@ import { playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 
 import type { Picture } from './books';
-import { toneOf } from './bookTones';
+import type { BookTone } from './bookTones';
 import { PageFrame } from './PageFrame';
 
 /** The front of a closed book, for `OpenBook` to open: its painting set in the cloth, and its title. */
 export function BookCover({
-  story,
+  tone,
   picture,
   title,
   lettering = playful,
 }: {
-  readonly story: string;
+  /** Its book's colors. */
+  readonly tone: BookTone;
   readonly picture: Picture;
   readonly title: string;
   /** The title's font. */
   readonly lettering?: string;
 }) {
   return (
-    // Left of it is the cover's hinge.
-    <View style={styles.cover}>
+    <View style={StyleSheet.absoluteFill}>
       <View style={styles.picture}>
         <Image
           source={picture}
@@ -35,13 +35,12 @@ export function BookCover({
           <Text style={[styles.title, { fontFamily: lettering }]}>{title}</Text>
         </View>
       </View>
-      <PageFrame tone={toneOf(story)} large dim={false} />
+      <PageFrame tone={tone} large dim={false} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  cover: { position: 'absolute', top: 0, bottom: 0, left: 20, right: 0 },
   picture: {
     position: 'absolute',
     top: 38,

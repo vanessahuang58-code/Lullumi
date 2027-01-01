@@ -2,7 +2,7 @@ import { useReducedMotion } from '@reactive/silk-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type GestureResponderEvent } from 'react-native';
 
-import { turnMs } from './OpenBook';
+import { turnMs, type TurningPage } from './OpenBook';
 import { StepStanding } from './shownStep';
 
 /** A finger that goes this far sideways, and mostly sideways, turns the page. */
@@ -12,10 +12,8 @@ const swipeFrom = 48;
 const ready = 2;
 
 /** A step on its way: the page between it and the step at `other` is turning over. */
-export interface Turn {
+export interface Turn extends Pick<TurningPage, 'to'> {
   readonly other: number;
-  /** Away to the left for the next step, back to the right for the one before. */
-  readonly to: 'left' | 'right';
 }
 
 /**

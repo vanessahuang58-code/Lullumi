@@ -22,7 +22,7 @@ export function Page({
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
       <ScrollView>
-        <Column underCorner style={wide && styles.beside}>
+        <Column belowCorner style={wide && styles.beside}>
           {children}
         </Column>
         <MusicCorner />
@@ -85,17 +85,17 @@ export function BandPage({ children }: { readonly children: ReactNode }) {
 
 function Column({
   children,
-  underCorner = false,
+  belowCorner = false,
   underBar = false,
   style,
 }: {
   readonly children: ReactNode;
-  readonly underCorner?: boolean;
+  readonly belowCorner?: boolean;
   readonly underBar?: boolean;
   readonly style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <View style={[styles.margins, underCorner && styles.belowCorner, underBar && styles.belowBar]}>
+    <View style={[styles.margins, belowCorner && styles.belowCorner, underBar && styles.belowBar]}>
       <View style={[styles.column, style]}>{children}</View>
     </View>
   );

@@ -19,15 +19,21 @@ const coverBelowPage = 22;
 const coverAbovePage = 10;
 /** Room an open book needs beyond its page's right edge, and its foot. */
 export const bookEdge = { side: coverPastPage + 4, foot: coverBelowPage + 34 } as const;
+/** The groove the cover bends at, beside the spine. */
+const hingeWidth = 20;
 /** The sheets drawn under the page on top, on both sides together. */
 const sheets = 16;
 const fewestSheets = 3;
 
 /** How long a page takes to turn over. */
 export const turnMs = 1100;
-/** When the closed book starts to open, and when its last loose sheet has landed. */
+/** In seconds: when the closed book starts to open, how long its cover and each loose sheet swing, and when the sheets follow. */
 const openAt = 0.35;
-const openedAt = openAt + 2.5;
+const swingsFor = 1.7;
+const firstSheetAt = openAt + 0.4;
+const secondSheetAt = openAt + 0.72;
+/** When the last sheet has landed. */
+const openedAt = secondSheetAt + swingsFor + 0.08;
 
 /** An open book needs this much width to show two pages side by side. */
 const spreadFrom = 700;
@@ -46,7 +52,7 @@ export function useSpread(both: boolean) {
 export interface TurningPage {
   /** What is on its other side, which becomes the left page. */
   readonly back: ReactNode;
-  /** Away to the left, or back again to the right. */
+  /** Away to the left for the next page, or back again to the right for the one before. */
   readonly to: 'left' | 'right';
 }
 
@@ -85,8 +91,8 @@ export function OpenBook({
 }) {
   const still = useReducedMotion();
   const [opened, setOpened] = useState(cover === undefined);
-  // Turning on before it has opened, or with reduced motion, it is simply open.
-  const opening = !opened && !still && cover !== undefined && !turning;
+  // Without its cover any more, or with reduced motion, it is simply open.
+  const opening = !opened && !still && cover !== undefined;
   useEffect(() => {
     if (!opening) return;
     const timer = setTimeout(() => setOpened(true), openedAt * 1000);
@@ -325,7 +331,7 @@ function Opening({
         ))}
         <View style={[styles.board, styles.closedBoard, styles.oneSided, clothOf(tone), lifted(8)]}>
           <View style={styles.hinge} />
-          {children}
+          <View style={styles.front}>{children}</View>
         </View>
         <View
           style={[
@@ -401,10 +407,11 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     left: 0,
-    width: 20,
+    width: hingeWidth,
     backgroundImage:
       'linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.18) 45%, rgba(0, 0, 0, 0.45))',
   },
+  front: { position: 'absolute', top: 0, bottom: 0, left: hingeWidth, right: 0 },
   inside: { borderWidth: 12, transform: [{ rotateY: '180deg' }] },
   fromSpine: { transformOrigin: '0% 50%' },
   back: { transform: [{ rotateY: '180deg' }], backfaceVisibility: 'hidden' },
@@ -447,7 +454,7 @@ const lyingDown = (aside: `${number}%`) =>
 
 const opens = {
   animationDelay: `${openAt}s`,
-  animationDuration: '1.7s',
+  animationDuration: `${swingsFor}s`,
   animationTimingFunction: softly,
   animationFillMode: 'both',
 } as const;
@@ -485,8 +492,8 @@ const motion = css.create({
     }),
   },
   coverOpening: { ...opens, animationName: over(5, 0.5) },
-  firstSheet: { ...opens, animationName: over(3, 2), animationDelay: `${openAt + 0.4}s` },
-  secondSheet: { ...opens, animationName: over(1.5, 3.5), animationDelay: `${openAt + 0.72}s` },
+  firstSheet: { ...opens, animationName: over(3, 2), animationDelay: `${firstSheetAt}s` },
+  secondSheet: { ...opens, animationName: over(1.5, 3.5), animationDelay: `${secondSheetAt}s` },
   turning: { ...turns, animationName: turningFrom(2000) },
   // From further away, so a big page stays inside the window.
   turningInSpread: { ...turns, animationName: turningFrom(4000) },

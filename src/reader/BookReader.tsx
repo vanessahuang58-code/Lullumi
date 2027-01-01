@@ -76,6 +76,7 @@ import { BookHero } from './BookHero';
 import { BookCover } from './BookCover';
 import { BookPages, fitsInPairs, type PageShown, type WordsOnPage } from './BookPages';
 import type { Book } from './books';
+import { toneOf } from './bookTones';
 import { wordGradeOf } from './autopilot';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
@@ -644,12 +645,13 @@ function BookFlow({
         }))
       : [];
 
+  const tone = toneOf(story.id);
   function renderStep(step: Step, at: number, turn: Turn | undefined) {
     switch (step.kind) {
       case 'page': {
         return (
           <BookPages
-            story={story.id}
+            tone={tone}
             pages={pagesOf(step)}
             turning={turn && { other: pagesOf(shown[turn.other]), to: turn.to }}
             look={bookLook}
@@ -660,7 +662,7 @@ function BookFlow({
             read={step.pages[0]! / pages.length}
             cover={
               at === opensAt ? (
-                <BookCover picture={book.pictures[0]!} title={story.title} story={story.id} />
+                <BookCover picture={book.pictures[0]!} title={story.title} tone={tone} />
               ) : undefined
             }
             hear={hear}

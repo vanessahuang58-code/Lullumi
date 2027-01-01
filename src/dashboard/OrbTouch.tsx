@@ -166,6 +166,7 @@ export function OrbTouch({
 function IntroBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
   const { width, height } = useWindowDimensions();
   const spread = useSpread(false);
+  const tone = toneOf(star.story);
   const page = spread
     ? { width: Math.min(width * 0.72, height * 1.3), height: Math.min(height * 0.74, 640) }
     : { width: Math.min(width - 60, 430), height: Math.min(height * 0.74, 640) };
@@ -173,7 +174,7 @@ function IntroBook({ star, onClose }: { readonly star: GalaxyStar; readonly onCl
     <View style={styles.reading}>
       <View style={page}>
         <OpenBook
-          tone={toneOf(star.story)}
+          tone={tone}
           spread={spread}
           left={
             spread && (
@@ -189,7 +190,7 @@ function IntroBook({ star, onClose }: { readonly star: GalaxyStar; readonly onCl
           rightToItsEdge
           cover={
             <BookCover
-              story={star.story}
+              tone={tone}
               picture={star.cover}
               title={star.title}
               lettering={lumiverse.title}

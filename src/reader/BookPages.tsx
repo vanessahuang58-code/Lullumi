@@ -9,10 +9,10 @@ import type { StarterStory } from '@/stories/starter/types';
 import { cssSize } from '@/ui/wide';
 
 import type { Picture } from './books';
-import { toneOf } from './bookTones';
+import type { BookTone } from './bookTones';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
-import { bookEdge, OpenBook, useSpread } from './OpenBook';
+import { bookEdge, OpenBook, useSpread, type TurningPage } from './OpenBook';
 import type { BookLook } from './settings';
 import { PageWords } from './WordHelp';
 
@@ -51,7 +51,7 @@ export interface PageShown extends WordsOnPage {
  * everything is on one page, the words under the painting.
  */
 export function BookPages({
-  story,
+  tone,
   pages,
   turning,
   look,
@@ -63,12 +63,12 @@ export function BookPages({
   cover,
   hear,
 }: {
-  /** The book's story id, which picks its colors. */
-  readonly story: string;
+  /** The book's colors. */
+  readonly tone: BookTone;
   readonly pages: readonly PageShown[];
   /** This page is turning over, with these pages before or after it on the other side. */
   readonly turning:
-    { readonly other: readonly PageShown[]; readonly to: 'left' | 'right' } | undefined;
+    (Pick<TurningPage, 'to'> & { readonly other: readonly PageShown[] }) | undefined;
   readonly look: BookLook;
   readonly night: boolean;
   /** Opens a tapped word's card; leave out where words can't be tapped. */
@@ -154,7 +154,7 @@ export function BookPages({
       <ScrollView contentContainerStyle={styles.scrolled}>
         <View style={[styles.around, spread && styles.aroundSpread]}>
           <OpenBook
-            tone={toneOf(story)}
+            tone={tone}
             dark={dark}
             spread={spread}
             left={spread ? leftPage(pages) : undefined}
