@@ -1,4 +1,4 @@
-import { Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { Inline, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
@@ -7,9 +7,7 @@ import { GlowFrame } from '@/games/GlowFrame';
 import { Host } from '@/games/Host';
 import type { Earned } from '@/stickers/stickers';
 import { stickerWords } from '@/stickers/words';
-import { pickLight } from '@/theme/palette';
 import { PickButton } from '@/ui/PickButton';
-import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
@@ -67,13 +65,9 @@ export function LearnDone({
             <PickButton variant="soft" onPress={onLevels}>
               All levels
             </PickButton>
-            <Livens light={pickLight} round={999}>
-              <Link href="/learn" asChild>
-                <Button tone="accent" variant="soft" size="lg">
-                  📚 Another book
-                </Button>
-              </Link>
-            </Livens>
+            <Link href="/learn" asChild>
+              <PickButton variant="soft">📚 Another book</PickButton>
+            </Link>
           </Inline>
         </Stack>
       </GlowFrame>

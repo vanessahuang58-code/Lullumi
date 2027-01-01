@@ -18,9 +18,10 @@ export function PickButton({
 }) {
   return (
     <Livens
-      light={button.disabled ? 'transparent' : pickLight}
+      light={pickLight}
+      disabled={button.disabled}
       round={999}
-      grow={button.disabled ? 1 : wide ? 1.012 : 1.05}
+      grow={wide ? 1.012 : undefined}
       style={wide && styles.wide}
     >
       <Button tone="accent" size="lg" {...button} style={[wide && styles.full, style]} />

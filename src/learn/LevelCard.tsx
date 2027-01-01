@@ -29,12 +29,7 @@ export function LevelCard({
 }) {
   return (
     <Inline gap="3" align="center" wrap="nowrap">
-      <Livens
-        light={disabled ? 'transparent' : pickLight}
-        round={radius}
-        grow={disabled ? 1 : 1.012}
-        style={styles.grow}
-      >
+      <Livens light={pickLight} disabled={disabled} round={radius} grow={1.012} style={styles.grow}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Level ${number}: ${title}`}

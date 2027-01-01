@@ -29,12 +29,7 @@ export function ChoiceChips<V extends string | number>({
       {options.map((option) => {
         const selected = option.value === value;
         return (
-          <Livens
-            key={option.value}
-            light={option.disabled ? 'transparent' : pickLight}
-            round={999}
-            grow={option.disabled ? 1 : undefined}
-          >
+          <Livens key={option.value} light={pickLight} disabled={option.disabled} round={999}>
             <Button
               tone="accent"
               variant={selected ? 'solid' : 'soft'}

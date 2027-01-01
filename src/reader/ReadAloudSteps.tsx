@@ -11,6 +11,7 @@ import {
   type Hearing,
   type Listener,
 } from '@/reading/listen';
+import { canHear } from '@/reading/listenTypes';
 import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
 import { isNewWord, soundParts, tokens } from '@/reading/words';
@@ -127,7 +128,7 @@ export function ReadAloudSteps({
     );
   }
 
-  const canListen = hearing === 'ready' || hearing === 'needs-download';
+  const canListen = canHear(hearing);
 
   return (
     <Stack gap="4" align="center">
@@ -207,10 +208,7 @@ export function ReadAloudSteps({
             </Button>
           )}
           {/* A download starts at the button, and says so itself. */}
-          <EarsNote
-            hearing={hearing === 'needs-download' ? 'ready' : hearing}
-            onRetry={() => void hearingSupport().then(setHearing)}
-          />
+          <EarsNote hearing={hearing} onRetry={() => void hearingSupport().then(setHearing)} />
         </>
       )}
       {phase.at === 'passed' || phase.at === 'listening' ? null : (

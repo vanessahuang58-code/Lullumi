@@ -159,6 +159,7 @@ export function RepeatAfterMe({
           ) : null}
           <EarsNote
             hearing={ears.hearing}
+            downloading={ears.hearing === 'needs-download'}
             onRetry={() => {
               void ears.wake();
               // A turn opens the microphone only as it starts, so the bit starts over.
@@ -202,7 +203,9 @@ export function RepeatAfterMe({
 
 /** The words glowing in a phase, of a page whose bits these are. */
 export function glowingBit(phase: EchoPhase, bits: readonly EchoBit[]): EchoBit | undefined {
-  return 'bit' in phase ? bits[phase.bit] : undefined;
+  return phase.at === 'listen' || phase.at === 'turn' || phase.at === 'nudge'
+    ? bits[phase.bit]
+    : undefined;
 }
 
 /** Says some words as it appears. Another voice, such as 🔊, cuts it off. */

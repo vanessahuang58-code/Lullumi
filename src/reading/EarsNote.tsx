@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 import { voicePromise } from '@/family/promise';
 
-import type { Deafness, Hearing } from './listenTypes';
+import { canHear, type Deafness, type Hearing } from './listenTypes';
 
 /** What each reason for not hearing means, and the way on, for the grown-up. */
 const trouble = {
@@ -27,21 +27,24 @@ const trouble = {
 /** Whether Lullumi can hear the child right now, always said plainly, with a way on when it can't. */
 export function EarsNote({
   hearing,
+  downloading = false,
   without = 'say the words out loud, then tap the button yourself',
   onRetry,
 }: {
   /** Nothing shows until it is known. */
   readonly hearing: Hearing | Deafness | undefined;
+  /** The listener is being fetched right now, while the child goes on without it. */
+  readonly downloading?: boolean;
   /** What to do when it can't hear, in the middle of a sentence. */
   readonly without?: string;
   /** Checks the listener again, so the next turn asks for the microphone. Runs straight from a tap. */
   readonly onRetry: () => void;
 }) {
   if (hearing === undefined) return null;
-  if (hearing === 'ready' || hearing === 'needs-download') {
+  if (canHear(hearing)) {
     return (
       <Stack gap="2" align="center">
-        {hearing === 'needs-download' ? (
+        {downloading ? (
           <Inline gap="2" align="center" justify="center" wrap="nowrap">
             <Spinner size="sm" />
             <Text role="body" style={styles.words}>
