@@ -221,6 +221,25 @@ export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
 /** How something to pick lights up when it is pointed at: a soft violet that also shows on pale panels. */
 export const pickLight = '#c9b6ff';
 
+/**
+ * A loved book's heart button: a `face` the red heart stands out from, and gold
+ * light round it. `night` is dimmer, for bedtime.
+ */
+export const heartGlow = {
+  day: {
+    edge: '#f6b94a',
+    face: '#fff6dc',
+    near: 'rgba(246, 176, 50, 0.85)',
+    far: 'rgba(255, 196, 90, 0.55)',
+  },
+  night: {
+    edge: 'rgba(246, 185, 74, 0.85)',
+    face: '#070518',
+    near: 'rgba(236, 170, 90, 0.5)',
+    far: 'rgba(236, 170, 90, 0.22)',
+  },
+};
+
 /** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
 export const pointedGlow = {
   day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },
