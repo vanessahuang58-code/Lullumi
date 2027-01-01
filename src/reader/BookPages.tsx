@@ -56,7 +56,7 @@ export function BookPages({
   readonly pages: readonly PageShown[];
   readonly look: BookLook;
   readonly night: boolean;
-  /** Opens a tapped word's card; leave out when word help is off. */
+  /** Opens a tapped word's card; leave out where words can't be tapped. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;

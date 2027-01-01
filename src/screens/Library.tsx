@@ -2,8 +2,8 @@ import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 
-import { clockHour, usualHours, type TimeOfDay } from '@/modes/time';
-import { useModeOf, useTimeOfDay } from '@/modes/useMode';
+import { clockHour, nightStarts, usualHours, type TimeOfDay } from '@/modes/time';
+import { useClock, useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { useSignedIn } from '@/account/useSignedIn';
 import {
   isMood,
@@ -51,7 +51,11 @@ export function Library() {
   const wide = useWide();
   const { mode, settings } = useTimeOfDay();
   const now = useModeOf()(settings?.choice ?? 'auto');
-  const { nightFrom, dayFrom } = settings ?? usualHours;
+  const hours = settings ?? usualHours;
+  const nightAt = useClock(
+    (at) => clockHour(nightStarts(at, hours)),
+    `${hours.nightFrom} ${hours.weekendNightFrom}`,
+  );
   const signedIn = useSignedIn() ?? false;
   // At night the shelf opens on bedtime stories; any other shelf is a tap away.
   const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
@@ -88,7 +92,7 @@ export function Library() {
                 text:
                   time === now
                     ? names[time]
-                    : `${names[time]} · Zzz… until ${clockHour(time === 'day' ? dayFrom : nightFrom)}`,
+                    : `${names[time]} · Zzz… until ${time === 'day' ? clockHour(hours.dayFrom) : nightAt}`,
                 disabled: time !== now,
               }))}
               value={now}

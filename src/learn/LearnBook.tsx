@@ -3,6 +3,7 @@ import { Heading, Inline, Stack } from '@reactive/silk-native';
 import { useRef, useState } from 'react';
 
 import { finishReading } from '@/goals/goals';
+import { wordGradeOf } from '@/reader/autopilot';
 import type { Book } from '@/reader/books';
 import { getReaderSettings, nameSoundOf, saveReaderSettings } from '@/reader/settings';
 import { pickedLine, withStoryPicks } from '@/reader/steps';
@@ -50,7 +51,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
 
   // Nobody stops for the story's questions here: it goes on with its own answers.
   const picks = withStoryPicks(story, 0, []);
-  const pages = storyPages(story, storyVersion(settings.grade, settings.words), name).map(
+  const pages = storyPages(story, storyVersion(wordGradeOf(settings), 'right'), name).map(
     (text, page) => {
       const line = pickedLine(story, page, picks);
       return line === undefined ? text : `${withName(line, name)} ${text}`;
@@ -127,6 +128,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
           book={story.id}
           words={fresh.map(({ base }) => base!)}
           onDone={() => finish(place.level)}
+          onLevels={showLevels}
         />
       );
     case 'done':
@@ -144,9 +146,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
     case 'levels':
       return (
         <Stack gap="5">
-          <PageTitle back="/learn" backLabel="Pick another book">
-            {story.title}
-          </PageTitle>
+          <PageTitle back="/learn">{story.title}</PageTitle>
           <Inline gap="3" align="center" wrap="nowrap">
             <Heading level="2" size="md" style={{ flexShrink: 1 }}>
               {ask}

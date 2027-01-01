@@ -10,6 +10,7 @@ import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
 import { afterSignIn } from '@/grownUpPin/afterSignIn';
+import { BackButton } from '@/ui/BackButton';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
 import { withEmail } from '@/ui/withEmail';
@@ -34,17 +35,7 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
     <Page>
       <Screen.Screen options={{ title: titles[mode] }} />
       <Stack gap="5">
-        <Link href="/" asChild>
-          <Button
-            variant="ghost"
-            tone="neutral"
-            size="lg"
-            accessibilityLabel="Back home"
-            style={styles.back}
-          >
-            ←
-          </Button>
-        </Link>
+        <BackButton style={styles.back} />
         <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         <Heading level="1" size="lg" style={styles.center}>
           {titles[mode]}
@@ -62,8 +53,13 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  // Signed in: on to `next`, by way of the child's details and the grown-up PIN when this device has none.
-  const leave = () => router.replace(afterSignIn(next) as never);
+  // Back to the page that sent the parent here, if it is still behind this one, by way of
+  // the child's details and the grown-up PIN when this device has none.
+  const leave = () => {
+    const then = afterSignIn(next);
+    if (then === next) router.dismissTo(next as never);
+    else router.replace(then as never);
+  };
 
   if (!accountsReady)
     return (
@@ -71,7 +67,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
         <Text role="body" tone="secondary" style={styles.center}>
           Grown-up accounts open very soon. Until then, everything works without one.
         </Text>
-        <Button tone="accent" size="lg" onPress={() => router.replace(next as never)}>
+        <Button tone="accent" size="lg" onPress={() => router.dismissTo(next as never)}>
           Keep going
         </Button>
       </Stack>

@@ -20,7 +20,8 @@ export function Choices<V extends string>({
     readonly text: string;
     readonly disabled?: boolean;
   }[];
-  readonly value: V;
+  /** The one picked; undefined when none of them fits. */
+  readonly value: V | undefined;
   readonly disabled?: boolean;
   readonly onChange: (value: V) => void;
 }) {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { shelfOf, stories } from '@/stories/catalog';
+import { spookyBooks } from '@/stories/spooky';
 
 import { coversFor, guideAt, guideLine, tourSteps } from './steps';
 
@@ -26,6 +27,16 @@ describe('tourSteps', () => {
   it('shows one cover from each of a stop’s first shelves', () => {
     for (const step of tourSteps)
       expect(coversFor(step).map(shelfOf)).toEqual(step.shelves.slice(0, 3));
+  });
+
+  it('shows the next cover instead of a spooky one', () => {
+    const step = tourSteps.find(({ shelves }) => shelves.length > 0)!;
+    const [first] = coversFor(step);
+    (spookyBooks as Set<string>).add(first!.id);
+    const [next] = coversFor(step);
+    (spookyBooks as Set<string>).delete(first!.id);
+    expect(next).not.toBe(first);
+    expect(shelfOf(next!)).toBe(shelfOf(first!));
   });
 });
 
