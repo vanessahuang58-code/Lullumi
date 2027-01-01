@@ -1,5 +1,8 @@
-/** The privacy promise's version; a parent's OK names the version they agreed to. */
-export const promiseVersion = '2026-12-27b';
+/**
+ * The version of Lullumi's privacy promise a grown-up agrees to on the consent
+ * step. Raise it when the promise changes, so families are asked again.
+ */
+export const promiseVersion = '2026-12-29c';
 
 /**
  * What Lullumi promises about voices, for the privacy promise and for every
@@ -13,4 +16,16 @@ export const voicePromise = {
   beside: 'Your voice stays on this device, and the sound is thrown away right after.',
   keyboard:
     'This uses your keyboard’s microphone, which belongs to your device’s maker, such as Apple or Google.',
+} as const;
+
+/**
+ * What Lullumi says about painting made stories, for the privacy promise and
+ * beside every button that makes one. Check it when what the app sends changes
+ * (`sceneForPainter` in src/storyMaker/livePictures.ts).
+ */
+export const paintingPromise = {
+  short: 'An AI picture service paints the stories your family makes.',
+  more: 'To paint a story your family makes, we send the service a short description of each page, which can use words from the idea, and of your child’s character: the hair, skin and clothes, and girl or boy. We take out your child’s name first. We don’t keep the descriptions.',
+  beside:
+    'Grown-ups: an AI picture service paints your story. We send it a short description of each page, without your child’s name.',
 } as const;

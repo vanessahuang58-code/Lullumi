@@ -133,7 +133,7 @@ export default {
   lesson:
     'Goodnight isn’t goodbye, and the people and places we love are still there when we can’t touch them.',
   artStyle:
-    'Hushed, dreamy bedtime art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode): deep indigo and violet skies, warm amber window light, lots of calm empty space. A silver-blue meadow with tall flowers and a winding river; a small cottage with one lit window. Luna is a small soft lavender star pup with a silver star-shaped patch that glows and flickers with her feelings. Star paths are drawn as thin glowing silver lines joining stars like dot-to-dot. Low contrast, gentle, slow.',
+    'Hushed, dreamy bedtime art in soft watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode): deep indigo and violet skies, warm amber window light, lots of calm empty space. A silver-blue meadow with tall flowers and a winding river; a small cottage with one lit window. Luna is a small grey wolf pup with a glowing gold star on her head, a star that glows and flickers with her feelings. Star paths are drawn as thin glowing silver lines joining stars like dot-to-dot. Low contrast, gentle, slow.',
   scenes: [
     'A tiny star far past the moon; Luna curled up asleep beside it.',
     'Luna peeking over the edge of the sky at a meadow and a lit window.',

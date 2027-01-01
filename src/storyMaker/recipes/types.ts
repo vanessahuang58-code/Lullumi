@@ -1,4 +1,5 @@
 import type { Habitat } from '../ingredients';
+import type { Trouble } from '../skeletons/types';
 import type { Line } from '../template';
 import type { StoryKind } from '../types';
 
@@ -25,11 +26,14 @@ export const solutionStyles = ['kindness', 'clever', 'patience', 'together'] as 
 export type SolutionStyle = (typeof solutionStyles)[number];
 
 /**
- * One plot: what goes wrong and how it grows. The rest of the story (opening,
- * middle, climax, solution, ending) comes from the recipe of its kind.
+ * One plot: what goes wrong and how it grows. The story skeleton adds the
+ * middle, the twist and the close; the recipe of its kind adds the opening,
+ * solution and ending.
  */
 export interface Premise {
   readonly id: string;
+  /** The kinds of trouble it is about, so a story skeleton's twist suits it. */
+  readonly troubles: readonly Trouble[];
   /** Book titles, with slots: "The Runaway {food.kind}". */
   readonly titles: readonly string[];
   /** One line for parents on what happens. */
@@ -79,14 +83,6 @@ export interface Recipe {
   /** The tones its stories may take. */
   readonly tones: readonly Tone[];
   readonly premises: readonly Premise[];
-  /** Page 5: on the way, a new friend joins, or a surprise. */
-  readonly middles: readonly Line[];
-  /** Page 6: a first try that doesn't quite work. */
-  readonly tries: readonly Line[];
-  /** Page 7: the big moment of this kind. */
-  readonly climaxes: readonly Line[];
-  /** Page 9: what happens right after. */
-  readonly aftermaths: readonly Line[];
   /** Page 10: the ending, which sets the feeling the story leaves. */
   readonly endings: readonly Toned[];
   /** The solution styles this kind leans on, most likely first. */
