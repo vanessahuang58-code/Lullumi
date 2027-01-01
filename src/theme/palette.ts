@@ -215,6 +215,12 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
+/** The same line, resting: for a card that lights up only when it is pointed at. */
+export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
+
+/** How something to pick lights up when it is pointed at: a soft violet that also shows on pale panels. */
+export const pickLight = '#c9b6ff';
+
 /** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
 export const pointedGlow = {
   day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },

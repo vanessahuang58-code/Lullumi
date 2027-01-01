@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { bitsToSay } from '@/reading/echo';
-import type { Hearing, ListenHandlers } from '@/reading/listen';
+import type { Deafness, Hearing, ListenHandlers } from '@/reading/listen';
 import type { SayOptions } from '@/reading/speech';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -26,6 +26,8 @@ jest.mock('expo-router', () => ({ useFocusEffect: () => undefined }));
 const text = 'Tansy runs down the lane. Peek!';
 const bits = bitsToSay(text, new Set());
 const onSaid = jest.fn();
+const wake = jest.fn(async () => {});
+let setEars: (hearing: Hearing | Deafness) => void;
 
 function Page({
   first,
@@ -33,11 +35,14 @@ function Page({
   story,
 }: {
   readonly first: EchoPhase;
-  readonly ears: Hearing;
+  readonly ears: Hearing | Deafness;
   readonly story?: string;
 }) {
   const [phase, setPhase] = useState(first);
-  const [hearing, setHearing] = useState(ears);
+  const [hearing, setHearing] = useState<Hearing | Deafness | undefined>(ears);
+  useEffect(() => {
+    setEars = setHearing;
+  }, []);
   const glow = glowingBit(phase, bits);
   return (
     <>
@@ -46,7 +51,7 @@ function Page({
         story={story}
         bits={bits}
         wait="normal"
-        ears={{ hearing, lose: () => setHearing('unavailable') }}
+        ears={{ hearing, lose: setHearing, wake }}
         phase={phase}
         onPhase={setPhase}
         onSaid={onSaid}
@@ -57,7 +62,7 @@ function Page({
 }
 
 const open = async (
-  ears: Hearing = 'unavailable',
+  ears: Hearing | Deafness = 'unavailable',
   at: 'intro' | 'listen' = 'listen',
   story?: string,
 ) => {
@@ -182,11 +187,64 @@ describe('RepeatAfterMe', () => {
     await finishWords();
     await wait(60_000);
     expect(glowing()).toBe('0-5 turn');
-    await act(async () => ears().onEnd(true));
+    await act(async () => ears().onEnd('blocked'));
     await wait(10_000);
     expect(lastWords()).toBe('Peek!');
     await finishWords();
     expect(mockListen).toHaveBeenCalledTimes(1);
+  });
+
+  it('says it heard nothing and gives the bit again, once', async () => {
+    await open('ready');
+    jest.useFakeTimers();
+    await finishWords();
+    await act(async () => ears().onStart!());
+    expect(screen.getByText(/I’m listening/)).toBeTruthy();
+    await wait(10_000);
+    expect(lastWords()).toMatch(/didn’t hear you/);
+    expect(glowing()).toBe('0-5 nudge');
+    await finishWords();
+    expect(lastWords()).toBe('Tansy runs down the lane.');
+    await finishWords();
+    expect(screen.getByText(/microphone isn’t muted/)).toBeTruthy();
+    await act(async () => ears().onStart!());
+    await wait(10_000);
+    expect(lastWords()).toBe('Peek!');
+  });
+
+  it('shows that it hears the child', async () => {
+    await open('ready');
+    await finishWords();
+    await act(async () => ears().onStart!());
+    await hear('tansy');
+    expect(screen.getByText(/I hear you/)).toBeTruthy();
+  });
+
+  it('says when the microphone is off, and can try again', async () => {
+    await open('ready');
+    await finishWords();
+    await act(async () => ears().onEnd('blocked'));
+    expect(screen.getByText(/The microphone is off/)).toBeTruthy();
+    wake.mockImplementationOnce(async () => setEars('ready'));
+    await press(/Try again/);
+    expect(glowing()).toBe('0-5 listen');
+    await finishWords();
+    expect(mockListen).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(/The microphone is off/)).toBeNull();
+  });
+
+  it('asks a grown-up to allow a microphone that is slow to open', async () => {
+    await open('ready');
+    jest.useFakeTimers();
+    await finishWords();
+    await wait(2000);
+    expect(screen.getByText(/Tap “Allow”/)).toBeTruthy();
+  });
+
+  it('says when the browser can’t hear at all', async () => {
+    await open('unavailable');
+    await finishWords();
+    expect(screen.getByText(/can’t hear you in this browser/)).toBeTruthy();
   });
 
   it('tells parents about the microphone only where it is used', async () => {

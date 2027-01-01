@@ -1,7 +1,8 @@
 import { Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-import { icyLine } from '@/theme/palette';
+import { icyLineCalm, pickLight } from '@/theme/palette';
+import { Livens } from '@/ui/Livens';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { LearnLevel } from './levels';
@@ -28,48 +29,57 @@ export function LevelCard({
 }) {
   return (
     <Inline gap="3" align="center" wrap="nowrap">
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Level ${number}: ${title}`}
-        disabled={disabled}
-        onPress={onPress}
-        style={[styles.card, disabled && styles.off]}
+      <Livens
+        light={disabled ? 'transparent' : pickLight}
+        round={radius}
+        grow={disabled ? 1 : 1.012}
+        style={styles.grow}
       >
-        <Text role="headingXl" accessible={false}>
-          {icon}
-        </Text>
-        <Stack gap="1" style={styles.words}>
-          <Text role="label" tone="accent">
-            {`Level ${number}${done ? ' ✓ Done!' : ''}`}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Level ${number}: ${title}`}
+          disabled={disabled}
+          onPress={onPress}
+          style={[styles.card, disabled && styles.off]}
+        >
+          <Text role="headingXl" accessible={false}>
+            {icon}
           </Text>
-          <Heading level="3" size="sm">
-            {title}
-          </Heading>
-          <Text role="bodySm" tone="secondary">
-            {disabled ? 'This book has no new words for you.' : blurb}
-          </Text>
-          {page > 0 ? (
+          <Stack gap="1" style={styles.words}>
             <Text role="label" tone="accent">
-              {`🔖 Go on from page ${page + 1} of ${pages}`}
+              {`Level ${number}${done ? ' ✓ Done!' : ''}`}
             </Text>
-          ) : null}
-        </Stack>
-      </Pressable>
+            <Heading level="3" size="sm">
+              {title}
+            </Heading>
+            <Text role="bodySm" tone="secondary">
+              {disabled ? 'This book has no new words for you.' : blurb}
+            </Text>
+            {page > 0 ? (
+              <Text role="label" tone="accent">
+                {`🔖 Go on from page ${page + 1} of ${pages}`}
+              </Text>
+            ) : null}
+          </Stack>
+        </Pressable>
+      </Livens>
       <ReadToMe size="small" text={`${title}. ${blurb}`} />
     </Inline>
   );
 }
 
+const radius = 20;
+
 const styles = StyleSheet.create({
+  grow: { flex: 1 },
   card: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
     padding: 16,
-    borderRadius: 20,
+    borderRadius: radius,
     borderWidth: 1.5,
-    ...icyLine,
+    borderColor: icyLineCalm,
   },
   off: { opacity: 0.5 },
   words: { flex: 1 },

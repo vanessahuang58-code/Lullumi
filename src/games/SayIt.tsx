@@ -2,11 +2,12 @@ import { Button, Heading, Inline, Spinner, Stack, Text, Tooltip } from '@reactiv
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { voicePromise } from '@/family/promise';
+import { EarsNote } from '@/reading/EarsNote';
 import {
   hearingSupport,
   listen,
   prepareHearing,
+  type Deafness,
   type Hearing,
   type Listener,
 } from '@/reading/listen';
@@ -34,7 +35,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
   const round = useRound(() => sayRound(practice()), { missesBeforeSkip: 3, words: true });
   const word = round.question;
   const wordStyle = useWordToRead(word ?? '');
-  const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
+  const [hearing, setHearing] = useState<Hearing | Deafness | undefined>(undefined);
   const [mic, setMic] = useState<Mic>('off');
   const listener = useRef<Listener | undefined>(undefined);
 
@@ -77,7 +78,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
     setMic('readying');
     if (hearing === 'needs-download') {
       const ready = await prepareHearing();
-      setHearing(ready ? 'ready' : 'unavailable');
+      setHearing(ready ? 'ready' : 'broken');
       // The child left during the download: don't start listening.
       if (!ready || !inFront.current) {
         setMic('off');
@@ -100,7 +101,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
       onEnd: (failed) => {
         listener.current = undefined;
         setMic('off');
-        if (failed) setHearing('unavailable');
+        if (failed) setHearing(failed);
         // Silence isn't a miss: the child just hasn't read yet.
         else if (!heardIt && saidSomething) {
           round.miss('So close! Tap the speaker to hear it, then try again.');
@@ -111,6 +112,8 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
 
   // While the mic is open the speaker stays quiet, so the app can't hear its own voice.
   const quiet = mic !== 'off';
+  // Anything else that stops it is said in the note below, which can try again.
+  const canListen = hearing === 'ready' || hearing === 'needs-download';
   return (
     <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
@@ -142,7 +145,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
             <Spinner size="lg" />
           ) : hearing === 'unavailable' ? (
             <CantListen />
-          ) : mic === 'listening' ? (
+          ) : !canListen ? null : mic === 'listening' ? (
             <Button tone="accent" size="lg" onPress={() => listener.current?.stop()}>
               👂 Listening…
             </Button>
@@ -158,11 +161,11 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
             </Button>
           )}
         </Inline>
-        {hearing === 'ready' || hearing === 'needs-download' ? (
-          <Text role="caption" tone="secondary" style={styles.center}>
-            {voicePromise.beside}
-          </Text>
-        ) : null}
+        <EarsNote
+          without="play another game"
+          hearing={hearing === 'needs-download' ? 'ready' : hearing}
+          onRetry={() => void hearingSupport().then(setHearing)}
+        />
         {round.canSkip && mic === 'off' ? (
           <Button variant="ghost" tone="neutral" onPress={round.skip}>
             Next one →
@@ -193,7 +196,3 @@ function CantListen() {
     </Tooltip.Root>
   );
 }
-
-const styles = StyleSheet.create({
-  center: { textAlign: 'center' },
-});

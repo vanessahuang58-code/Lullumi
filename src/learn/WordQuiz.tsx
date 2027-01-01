@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Button, Heading, Inline, Stack } from '@reactive/silk-native';
+import { Heading, Inline, Stack } from '@reactive/silk-native';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -12,7 +12,7 @@ import { ClawMachine } from '@/modes/ClawMachine';
 import { readerWords } from '@/reader/readerWords';
 import { wonRound } from '@/reading/vocab';
 import { winSticker } from '@/stickers/stickers';
-import { buttonGlow } from '@/ui/buttonGlow';
+import { PickButton } from '@/ui/PickButton';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import { getLearning, winPrize } from './progress';
@@ -74,14 +74,10 @@ export function WordQuiz({
           />
         ) : null}
         <Inline gap="3" justify="center" wrap="wrap">
-          {won ? null : (
-            <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={round.again}>
-              ↺ Play again
-            </Button>
-          )}
-          <Button tone="accent" variant={won ? 'solid' : 'soft'} size="lg" onPress={onDone}>
+          {won ? null : <PickButton onPress={round.again}>↺ Play again</PickButton>}
+          <PickButton variant={won ? 'solid' : 'soft'} onPress={onDone}>
             All done →
-          </Button>
+          </PickButton>
         </Inline>
       </Stack>
     </GameShell>
