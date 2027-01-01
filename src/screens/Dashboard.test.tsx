@@ -24,12 +24,6 @@ jest.mock('@supabase/supabase-js', () => ({
   }),
 }));
 
-const mockHush = jest.fn();
-jest.mock('@/reading/speech', () => ({
-  ...jest.requireActual<object>('@/reading/speech'),
-  hush: () => mockHush(),
-}));
-
 const mockPush = jest.fn();
 /** Stands in for the voice: what it says, and how it stops. */
 const mockSay = jest.fn();
