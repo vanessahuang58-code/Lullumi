@@ -71,10 +71,11 @@ export function Tada({
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const [stage, setStage] = useState({ w: 0, h: 0 });
   const wide = stage.w > 700 && stage.w > stage.h * 1.15;
-  // The big words shrink for a phone on its side, and the small ones grow on a tablet held upright.
+  // The big words shrink for a phone on its side. The small ones shrink on a very small phone
+  // and grow on a tablet held upright.
   const fit = wide
     ? Math.max(0.55, Math.min(1, stage.w / 1100, stage.h / 560))
-    : Math.max(1, Math.min(1.6, stage.w / 430));
+    : Math.max(0.7, Math.min(1, stage.w / 375, stage.h / 430), Math.min(1.6, stage.w / 430));
   // A tablet has room to keep the top ones clear of the title.
   const down = !wide && fit > 1 ? 0.05 : 0;
   return (

@@ -1,8 +1,11 @@
+import { existsSync } from 'node:fs';
+
 import { describe, expect, it } from '@jest/globals';
 
 import { startingLook } from './look';
-import { accessories, kidLayers, kids } from './options';
+import { accessories, kidLayers, kids, patternsFor } from './options';
 import { canPose, nextPose, poseArt, poseNames } from './poses';
+import { webpSize } from './webpSize.testing';
 
 describe.each(poseNames)('the %s pose', (pose) => {
   // A new top, bottom or shoe in the builder needs its painting in every pose.
@@ -31,6 +34,49 @@ describe.each(poseNames)('the %s pose', (pose) => {
       expect(Boolean(bottom.under)).toBe(Boolean(sheets.bottomUnders?.[i])),
     );
     expect(Boolean(layers.hands)).toBe(sheets.hands !== undefined);
+  });
+
+  // A sheet of another shape is stretched into its box, and its pattern hangs beside the clothes.
+  it.each(kids)('fits every picture of the %s’s clothes in its place', (kid) => {
+    const { layers } = poseArt(pose, kid);
+    const pieces = [
+      ...layers.tops.map((piece) => ({
+        ...piece,
+        part: 'top',
+        frames: 3,
+        patterns: patternsFor.top,
+      })),
+      ...layers.bottoms.map((piece) => ({
+        ...piece,
+        part: 'bottom',
+        frames: 2,
+        patterns: patternsFor.bottom,
+      })),
+      ...layers.shoes.map((piece, i) => ({
+        ...piece,
+        part: 'shoes',
+        // Boots once more, cut to stay under a hem.
+        frames: kidLayers[kid].shoeStyles[i]!.boots ? 6 : 3,
+        patterns: patternsFor.shoes,
+      })),
+    ];
+    for (const { name, box, part, frames, patterns } of pieces) {
+      const slug = name.toLowerCase().replaceAll(/[^a-z]+/g, '-');
+      const file = `assets/avatar/poses/${pose}/${kid}/${part}-${slug}`;
+      const across = (sheet: string, count: number) => {
+        const { width, height } = webpSize(sheet);
+        return height / count / width;
+      };
+      expect([file, across(`${file}.webp`, frames)]).toEqual([
+        file,
+        expect.closeTo(box[3] / box[2], 1),
+      ]);
+      if (!existsSync(`${file}-pattern.webp`)) continue;
+      expect([file, across(`${file}-pattern.webp`, patterns.length - 1)]).toEqual([
+        file,
+        expect.closeTo(box[3] / box[2], 1),
+      ]);
+    }
   });
 });
 
