@@ -9,6 +9,8 @@
  * Its trained numbers come from `outlineWeights.ts`, read in the order the
  * layers are listed in `layers` below.
  */
+import { halfToFloat } from '@/halfFloats';
+
 import { outlineWeights } from './outlineWeights';
 
 /** A stack of same-sized images, one per channel, row after row. */
@@ -73,18 +75,7 @@ function trained(): Layers {
 /** Decodes base64 16-bit floats (little-endian) into 32-bit ones. */
 function halfFloats(base64: string): Float32Array {
   const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
-  const out = new Float32Array(bytes.length / 2);
-  for (let i = 0; i < out.length; i++) {
-    const half = bytes[2 * i]! | (bytes[2 * i + 1]! << 8);
-    const sign = half & 0x8000 ? -1 : 1;
-    const exponent = (half >> 10) & 0x1f;
-    const fraction = half & 0x3ff;
-    out[i] =
-      exponent === 0
-        ? sign * 2 ** -14 * (fraction / 1024)
-        : sign * 2 ** (exponent - 15) * (1 + fraction / 1024);
-  }
-  return out;
+  return halfToFloat(new Uint16Array(bytes.buffer));
 }
 
 /**

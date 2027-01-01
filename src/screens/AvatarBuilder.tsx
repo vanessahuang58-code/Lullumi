@@ -3,7 +3,7 @@ import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { companionRibbon, glow, kidSize, paper, petTabSheet, sky, standsRight } from '@/avatar/art';
 import type { Focus, KidPart } from '@/avatar/camera';
@@ -35,6 +35,7 @@ import {
   freckles,
   garmentColor,
   bottomOf,
+  favoriteToy,
   looseBottoms,
   hairColors,
   neonHair,
@@ -66,6 +67,8 @@ import {
   noneOption,
   paintedPetOption,
   patternOption,
+  addOption,
+  toyOption,
   wordOption,
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
@@ -79,6 +82,8 @@ import { ownAccessories, ownHairColors, ownOutfits, ownShoes } from '@/prizes/pr
 import { useOwn } from '@/shop/useOwn';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
+import { AddToy } from '@/toy/AddToy';
+import { getToyBox, holdToy, isFull, nameOf } from '@/toy/toy';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useGoBack } from '@/ui/useGoBack';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
@@ -274,6 +279,7 @@ function Builder({
   const [tab, setTab] = useState<KidTab>('Hair');
   /** A height is picked with a close-up tab open, but shows on the whole kid. */
   const [whole, setWhole] = useState(false);
+  const [addingToy, setAddingToy] = useState(false);
   const { width, height } = useWindowDimensions();
   const wide = width >= sideBySide;
   /** Every pick is saved as it is made, so the child never has to make their character again. */
@@ -344,12 +350,30 @@ function Builder({
     setPage(next);
     top();
   };
+  if (addingToy) {
+    const close = () => setAddingToy(false);
+    const others = look.accessories.filter((a) => a !== favoriteToy);
+    return (
+      <AddToy
+        onAdded={() => {
+          change('outfit', { ...look, accessories: toggleAccessory(others, favoriteToy) });
+          close();
+        }}
+        onRemoved={() => {
+          wear({ ...look, accessories: others });
+          close();
+        }}
+        onClose={close}
+      />
+    );
+  }
   const choices = (
     <KidChoices
       tab={tab}
       look={look}
       strip={!wide}
       onChange={change}
+      onAddToy={() => setAddingToy(true)}
       onFriend={(companion) => {
         wear(switchCompanion(look, companion));
         turnTo(lastPage);
@@ -558,6 +582,7 @@ function KidChoices({
   look,
   strip,
   onChange,
+  onAddToy,
   onFriend,
 }: {
   readonly tab: KidTab;
@@ -565,6 +590,8 @@ function KidChoices({
   /** Lays each set of choices in one row to swipe. */
   readonly strip: boolean;
   readonly onChange: (part: KidPart, look: LookValues) => void;
+  /** Opens "Add your own". */
+  readonly onAddToy: () => void;
   /** Picks a friend and opens its dress-up page. */
   readonly onFriend: (companion: number) => void;
 }) {
@@ -836,36 +863,8 @@ function KidChoices({
         </>
       );
     }
-    case 'Magic': {
-      const shown = ownAccessories(kid, own);
-      return (
-        <Choices
-          strip={false}
-          title="Add a Little Magic"
-          options={[noneOption('None')].concat(shown.map((a) => accessoryChoice(look, a)))}
-          picked={-1}
-          isOn={(i) => (i ? look.accessories.includes(shown[i - 1]!) : !look.accessories.length)}
-          says={
-            look.accessories.length
-              ? look.accessories.map((a) => accessories[a]!.name).join(', ')
-              : 'Tap to wear or take off'
-          }
-          onPick={(i) => {
-            if (!i) {
-              if (look.accessories.length) onChange('hair', { ...look, accessories: [] });
-              return;
-            }
-            const a = shown[i - 1]!;
-            const { place } = accessories[a]!;
-            onChange(place === 'neck' || place === 'back' || place === 'bag' ? 'outfit' : 'hair', {
-              ...look,
-              accessories: toggleAccessory(look.accessories, a),
-            });
-          }}
-          size={{ w: 92, h: 82 }}
-        />
-      );
-    }
+    case 'Magic':
+      return <Magic look={look} onChange={onChange} own={own} onAddToy={onAddToy} />;
     case 'Friend':
       return (
         <Choices
@@ -880,6 +879,86 @@ function KidChoices({
         />
       );
   }
+}
+
+/** Everything the kid can wear or carry, and the child's own toys. */
+function Magic({
+  look,
+  onChange,
+  own,
+  onAddToy,
+}: {
+  readonly look: LookValues;
+  readonly onChange: (part: KidPart, look: LookValues) => void;
+  readonly own: ReturnType<typeof useOwn>;
+  readonly onAddToy: () => void;
+}) {
+  const ctrl = useController();
+  const { toys, held } = useSuspense(getToyBox);
+  const worn = look.accessories.filter((a) => a !== favoriteToy || toys.length);
+  const wear = (part: KidPart, next: readonly number[]) =>
+    onChange(part, { ...look, accessories: next });
+  const toggle = (a: number) => {
+    const { place } = accessories[a]!;
+    wear(
+      place === 'neck' || place === 'back' || place === 'bag' ? 'outfit' : 'hair',
+      toggleAccessory(look.accessories, a),
+    );
+  };
+  const tiles: readonly { option: Option; on: boolean; pick: () => void }[] = [
+    {
+      option: noneOption('None'),
+      on: !worn.length,
+      pick: () => {
+        if (look.accessories.length) wear('hair', []);
+      },
+    },
+    // Cutting a toy out of a photo needs the browser, so the iPhone app doesn't offer it yet.
+    ...(Platform.OS === 'web'
+      ? [
+          {
+            option: addOption(toys.length && isFull(toys) ? 'New toy' : 'Add your own'),
+            on: false,
+            pick: onAddToy,
+          },
+        ]
+      : []),
+    ...toys.map((toy, i) => ({
+      option: toyOption(toy),
+      on: worn.includes(favoriteToy) && i === held,
+      pick: () => {
+        // Swapping one toy for another keeps a toy in the hand.
+        const carrying = worn.includes(favoriteToy);
+        if (i !== held) void ctrl.fetch(holdToy, i);
+        if (!carrying || i === held) toggle(favoriteToy);
+      },
+    })),
+    ...ownAccessories(look.kid, own)
+      .filter((a) => a !== favoriteToy)
+      .map((a) => ({
+        option: accessoryChoice(look, a),
+        on: worn.includes(a),
+        pick: () => toggle(a),
+      })),
+  ];
+  return (
+    <Choices
+      strip={false}
+      title="Add a Little Magic"
+      options={tiles.map((t) => t.option)}
+      picked={-1}
+      isOn={(i) => tiles[i]!.on}
+      says={
+        worn.length
+          ? worn
+              .map((a) => (a === favoriteToy ? nameOf(toys[held]!) : accessories[a]!.name))
+              .join(', ')
+          : 'Tap to wear or take off'
+      }
+      onPick={(i) => tiles[i]!.pick()}
+      size={{ w: 92, h: 82 }}
+    />
+  );
 }
 
 /** A tab's picture: the part of the child's own character it changes, or a painted icon. */
