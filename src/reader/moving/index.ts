@@ -7,6 +7,10 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['birthday-cake-that-ran-away', () => import('./books/birthday-cake-that-ran-away')],
     ['christmas-star', () => import('./books/christmas-star')],
     ['collected-clouds', () => import('./books/collected-clouds')],
+    [
+      'cousin-roz-only-brushes-on-race-day',
+      () => import('./books/cousin-roz-only-brushes-on-race-day'),
+    ],
     ['dinosaur-who-ate-the-homework', () => import('./books/dinosaur-who-ate-the-homework')],
     ['easter-egg-mystery', () => import('./books/easter-egg-mystery')],
     ['forest-that-forgot-to-glow', () => import('./books/forest-that-forgot-to-glow')],
@@ -15,6 +19,7 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['little-lamp-diwali', () => import('./books/little-lamp-diwali')],
     ['lunar-new-year-dragon', () => import('./books/lunar-new-year-dragon')],
     ['moon-who-lost-her-slippers', () => import('./books/moon-who-lost-her-slippers')],
+    ['new-bunny-at-the-burrow', () => import('./books/new-bunny-at-the-burrow')],
     ['night-the-stars-fell-down', () => import('./books/night-the-stars-fell-down')],
     [
       'penguin-who-wanted-to-be-a-flamingo',
@@ -27,4 +32,5 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['secret-garden-kingdom', () => import('./books/secret-garden-kingdom')],
     ['sock-monster-who-wanted-a-pair', () => import('./books/sock-monster-who-wanted-a-pair')],
     ['whale-with-the-hiccups', () => import('./books/whale-with-the-hiccups')],
+    ['whatever-you-do-dont-say-itchy', () => import('./books/whatever-you-do-dont-say-itchy')],
   ]);

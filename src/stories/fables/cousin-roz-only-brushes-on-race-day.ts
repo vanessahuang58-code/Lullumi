@@ -38,7 +38,7 @@ const step2: PageTexts = [
   'They don’t race that night. They just walk up the hill together and look at the lights. And Thistlebelle hums a little.',
   'Roz gives Thistlebelle one of her own ribbons. It says BEST FRIEND, EVERY DAY.',
   'Now it’s bedtime. Thistlebelle gets warm food and a soft blanket. Jingle, jingle.',
-  'Roz puts a chart on the door, so they won’t forget. They’ll draw a star every day they take care of her. {name} draws the first one!',
+  'Roz puts up a chart by the door, so they won’t forget. They’ll draw a star every day they take care of her. {name} draws the first one!',
   'Thistlebelle hums her soft hum. Goodnight, pony. Goodnight, Roz. Goodnight, {name}.',
 ];
 
@@ -59,7 +59,7 @@ const step3: PageTexts = [
   '“No race tonight,” says Roz. They walk slowly up the hill, just to watch the lanterns glow. Thistlebelle hums, very quietly.',
   'Back home, Roz takes a rosette off her wall and pins it on Thistlebelle. It says: Best Friend, Every Day.',
   'In the stable it’s getting dark. Warm mash, a soft rug, a sleepy jingle. {name} yawns. Roz yawns. Thistlebelle yawns biggest.',
-  'Roz pins a chart to the door: Thistlebelle, Every Day. {name} draws one sleepy star for today.',
+  'Roz pins a chart beside the stable door: Thistlebelle, Every Day. {name} draws one sleepy star for today.',
   'Up in the hayloft, {name} and Roz snuggle down. Below, Thistlebelle hums her soft hum. Goodnight, Thistlebelle. Goodnight, {name}.',
 ];
 
@@ -80,7 +80,7 @@ const step4: PageTexts = [
   '“No race tonight,” Roz decides. “Tonight is just for you.” They walk slowly up the hill to watch the lanterns glow and the ponies run. Thistlebelle hums, very quietly.',
   'Back home, Roz takes the newest rosette off her wall and makes a new one with a felt pen. She pins it on Thistlebelle. It says: Best Friend, Every Day.',
   'In the stable it’s getting dark and cosy. Warm mash, a soft rug, a sleepy little jingle. {name} yawns. Roz yawns. Thistlebelle yawns the biggest yawn of all.',
-  'Roz pins a chart to the stable door: Thistlebelle, Every Day. It has boxes for Monday, Tuesday, every day. {name} draws one small, sleepy star for today.',
+  'Roz pins a chart beside the stable door: Thistlebelle, Every Day. It has boxes for Monday, Tuesday, every day. {name} draws one small, sleepy star for today.',
   'Up in the hayloft, {name} and Roz snuggle down in the sweet-smelling hay. Below, Thistlebelle hums her soft, happy hum. Goodnight, Thistlebelle. Goodnight, Roz. Goodnight, {name}.',
 ];
 
@@ -101,7 +101,7 @@ const step5: PageTexts = [
   '“No race tonight,” Roz decides. “Tonight is just for you.” They walk slowly up the hill, side by side, to watch the lanterns glow and the other ponies run. Thistlebelle hums, very quietly.',
   'Back home, Roz takes her newest rosette off the wall, turns it over and writes on the back with a felt pen. She pins it on Thistlebelle. It says: Best Friend, Every Day.',
   'In the stable it’s getting dark and cosy. There’s warm mash, a soft rug and one sleepy little jingle. {name} yawns. Roz yawns. Thistlebelle yawns the biggest, slowest yawn of all.',
-  'Roz pins a chart to the stable door: Thistlebelle, Every Day. It has a box for Monday, Tuesday and every single day after. {name} draws one small, sleepy star in the box for today.',
+  'Roz pins a chart beside the stable door: Thistlebelle, Every Day. It has a box for Monday, Tuesday and every single day after. {name} draws one small, sleepy star in the box for today.',
   'Up in the hayloft, {name} and Roz snuggle down in the warm, sweet-smelling hay. Below, Thistlebelle hums her soft, happy hum. Goodnight, Thistlebelle. Goodnight, Cousin Roz. Goodnight, {name}.',
 ];
 
@@ -122,7 +122,7 @@ const step6: PageTexts = [
   '“No race tonight,” Roz decides. “Tonight is just for you.” They walk slowly up the hill, side by side, to watch the lanterns glow and the other ponies race past. Thistlebelle hums, very, very quietly.',
   'Back home, Roz takes her newest rosette off the wall, turns it over and writes on the back in her best felt-pen letters. She pins it on Thistlebelle. It says: Best Friend, Every Day.',
   'In the stable it’s getting dark and cosy. There’s warm mash in the bucket, a soft rug over Thistlebelle’s back and one sleepy little jingle. {name} yawns. Roz yawns. Thistlebelle yawns the biggest, slowest yawn of all.',
-  'Roz pins a chart to the stable door: Thistlebelle, Every Day. It has a box for Monday, a box for Tuesday and a box for every single day after that. {name} draws one small, sleepy star in the box for today.',
+  'Roz pins a chart beside the stable door: Thistlebelle, Every Day. It has a box for Monday, a box for Tuesday and a box for every single day after that. {name} draws one small, sleepy star in the box for today.',
   'Up in the hayloft, {name} and Roz snuggle down in the warm, sweet-smelling hay and listen. Below, Thistlebelle hums her soft, happy hum, slower and slower. Goodnight, Thistlebelle. Goodnight, Cousin Roz. Goodnight, {name}.',
 ];
 
@@ -155,7 +155,7 @@ export default {
     'The three walking slowly up the hill at dusk to watch the lantern race from the side; the pony humming.',
     'Roz pinning a hand-written rosette reading Best Friend, Every Day on Thistlebelle.',
     'The cosy stable at night: warm mash, a soft rug on the pony, everyone yawning.',
-    'A chart on the stable door with boxes for every day; the child drawing a small star.',
+    'A chart beside the stable door with boxes for every day; the child drawing a small star.',
     'The hayloft: the child and Roz asleep in the hay; below, Thistlebelle dozing and humming, moonlight through the window.',
   ],
   text: {
