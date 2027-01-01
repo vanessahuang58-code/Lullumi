@@ -1,4 +1,4 @@
-import { Button, Heading, Stack, Text } from '@reactive/silk-native';
+import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -47,28 +47,30 @@ export function SleepyAsk({
       <Heading level="3" size="sm" style={styles.ask}>
         {ask}
       </Heading>
-      <Button
-        tone="accent"
-        size="lg"
-        onPress={() => {
-          setAnswer('sleepy');
-          onSleepy();
-          say(`${copy.sweetDreams(name)} ${copy.storiesTomorrow}`, { language });
-        }}
-      >
-        {copy.yesSleepy}
-      </Button>
-      <Button
-        tone="accent"
-        variant="soft"
-        size="lg"
-        onPress={() => {
-          hush();
-          setAnswer('not yet');
-        }}
-      >
-        {copy.notYet}
-      </Button>
+      <Inline gap="3" justify="center" wrap="wrap">
+        <Button
+          tone="accent"
+          size="lg"
+          onPress={() => {
+            setAnswer('sleepy');
+            onSleepy();
+            say(`${copy.sweetDreams(name)} ${copy.storiesTomorrow}`, { language });
+          }}
+        >
+          {copy.yesSleepy}
+        </Button>
+        <Button
+          tone="accent"
+          variant="soft"
+          size="lg"
+          onPress={() => {
+            hush();
+            setAnswer('not yet');
+          }}
+        >
+          {copy.notYet}
+        </Button>
+      </Inline>
     </Stack>
   );
 }

@@ -661,20 +661,22 @@ function BookFlow({
             note={copy.forGrownUps(story.lesson)}
             // Bedtime ends with goodnight, not another story.
             onAgain={night ? undefined : () => setPlace({ at: 'cover' })}
-          >
-            {night && limited && ended ? (
-              storiesBefore + 1 >= modes.storiesPerNight ? (
-                <Text role="body" style={styles.center}>
-                  {`${copy.lastStory} ${copy.storiesTomorrow}`}
-                </Text>
-              ) : modes.sleepyNudges && asksIfSleepy(storiesBefore + 1, modes.storiesPerNight) ? (
-                <SleepyAsk
-                  name={name}
-                  language={language}
-                  onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
-                />
+            first={
+              night && limited && ended ? (
+                storiesBefore + 1 >= modes.storiesPerNight ? (
+                  <Text role="body" style={styles.center}>
+                    {`${copy.lastStory} ${copy.storiesTomorrow}`}
+                  </Text>
+                ) : modes.sleepyNudges && asksIfSleepy(storiesBefore + 1, modes.storiesPerNight) ? (
+                  <SleepyAsk
+                    name={name}
+                    language={language}
+                    onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
+                  />
+                ) : null
               ) : null
-            ) : null}
+            }
+          >
             {/* Its saved answers load on their own, so the page before never blinks out. */}
             <Suspense fallback={null}>
               {english ? (
@@ -1301,6 +1303,7 @@ function Ending({
   title,
   note,
   onAgain,
+  first,
   children,
 }: {
   readonly book: Book;
@@ -1309,6 +1312,8 @@ function Ending({
   readonly note: string;
   /** Read the book again from its cover; leave out where that makes no sense. */
   readonly onAgain: (() => void) | undefined;
+  /** What a tired child should see without scrolling, right under the title. */
+  readonly first?: ReactNode;
   /** What the ending gives or asks, such as Day mode's sticker, above the buttons. */
   readonly children?: ReactNode;
 }) {
@@ -1324,6 +1329,7 @@ function Ending({
         <GlowHeading level="2" size="lg" style={styles.center}>
           {title}
         </GlowHeading>
+        {first}
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
