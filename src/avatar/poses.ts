@@ -48,6 +48,8 @@ interface PoseLayers {
   readonly head: { readonly at: Point; readonly by: Point; readonly tilt: number };
   /** How far the neckline moves, and what is worn around the neck with it. */
   readonly neck: Point;
+  /** How much higher a scarf sits than the rest worn around the neck, to hide the neck behind it. */
+  readonly scarfUp?: number;
   /** Where the hair behind the kid stops, for styles whose tip would show again past a knee. */
   readonly hairTo?: Readonly<Record<string, number>>;
   /** On the head: the corner past which a style's front hair is left out, as it would lie loose on an arm. */

@@ -299,7 +299,9 @@ export function Hero({
               <PieceOn key={a.name} look={look} name={a.frame} still={still} />
             ) : null,
           )}
-          {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
+          <View style={{ position: 'absolute', top: -(posed?.layers.scarfUp ?? 0) }}>
+            {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
+          </View>
         </OnNeckline>
         <Above y={hairTo}>
           <OnHead by={up} pose={posed}>
