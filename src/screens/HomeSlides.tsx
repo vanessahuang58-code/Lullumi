@@ -41,7 +41,10 @@ export const underPicture = 56;
 interface Slide {
   readonly source: number;
   readonly label: string;
-  /** Plays in place of the picture, from the same frame as `opening`, for `ms`. */
+  /**
+   * Plays in place of the picture, which then shows only with reduced motion. `opening` is
+   * its first frame and `ms` its length.
+   */
   readonly film?: { readonly source: number; readonly opening: number; readonly ms: number };
 }
 
@@ -211,7 +214,7 @@ export function HomeSlides() {
   );
 }
 
-/** `theme` with the pager's spring slowed to a glide. */
+/** `theme` with `brisk`, the spring Silk's pager turns on, slowed to a glide. */
 function slowed(theme: Theme): Theme {
   const { semantic } = theme;
   const brisk = { durationMs: glideMs, bounce: 0 };
