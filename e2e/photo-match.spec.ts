@@ -26,6 +26,22 @@ async function expectFits(page: Page) {
   expect(wide).toBeLessThanOrEqual(width! + 0.5);
 }
 
+/**
+ * A family can scroll to a button, holding the phone either way. Playwright's own click also
+ * reaches what a finger can't, so this turns the wheel, which moves only what really scrolls.
+ */
+async function expectReach(page: Page, name: RegExp) {
+  const upright = page.viewportSize()!;
+  for (const size of [upright, { width: upright.height, height: upright.width }]) {
+    await page.setViewportSize(size);
+    await page.mouse.move(size.width / 2, size.height / 2);
+    await page.mouse.wheel(0, 3000);
+    const button = page.getByRole('dialog').getByRole('button', { name });
+    await expect(button).toBeInViewport({ ratio: 1 });
+  }
+  await page.setViewportSize(upright);
+}
+
 test('a photo of a page in one of our looks finds that look', async ({ page }, info) => {
   const dialog = await matchPhoto(page, 'assets/style-samples/231.webp');
   await expect(dialog.getByTestId('photo-styles').getByRole('button').first()).toHaveAccessibleName(
@@ -33,6 +49,11 @@ test('a photo of a page in one of our looks finds that look', async ({ page }, i
   );
   await expectFits(page);
   await page.screenshot({ path: info.outputPath('close.png') });
+  await expectReach(page, /Make a new look/);
+  await dialog.getByRole('button', { name: /Make a new look/ }).click();
+  await dialog.getByRole('button', { name: 'More…' }).click();
+  await expectReach(page, /Use this new look/);
+  await expectReach(page, /^Close$/);
   await dialog.getByTestId('photo-styles').getByRole('button').first().click();
   // The family sees that their tap picked it: its card leads the row.
   const card = page.getByTestId('style-231').first();
@@ -89,6 +110,7 @@ test('a photo unlike all our looks becomes a new look', async ({ page }, info) =
   await dialog.getByRole('radio').nth(1).click();
   await expectFits(page);
   await page.screenshot({ path: info.outputPath('new.png') });
+  await expectReach(page, /Use this new look/);
   await dialog.getByRole('button', { name: /Use this new look/ }).click();
   await expect(page.getByTestId('picked-new-look')).toBeVisible();
   // The story keeps the look's words for its pictures, and nothing of the photo.

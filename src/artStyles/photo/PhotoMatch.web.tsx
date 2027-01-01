@@ -12,7 +12,7 @@ import {
 } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import { choosePhoto, takePhoto } from '@/photo/photo';
@@ -37,21 +37,25 @@ const aboutPhoto =
  */
 export function PhotoMatch(props: PhotoMatchProps) {
   const [open, setOpen] = useState(false);
+  const { height } = useWindowDimensions();
   return (
     <>
       <Button variant="soft" tone="accent" onPress={() => setOpen(true)} style={styles.start}>
         📷 Match a book you love
       </Button>
       <Dialog.Root open={open} onOpenChange={setOpen}>
-        <Dialog.Content size="lg">
-          <Stack gap="4">
-            <Dialog.Title>Match a book you love</Dialog.Title>
-            {/* Closing it drops the photo and everything read from it. */}
-            {open ? <Steps {...props} onDone={() => setOpen(false)} /> : null}
-            <Button variant="ghost" tone="neutral" onPress={() => setOpen(false)}>
-              Close
-            </Button>
-          </Stack>
+        <Dialog.Content size="lg" style={{ maxHeight: height - 24 }}>
+          {/* The answer can be taller than a phone. The margin keeps the glow round buttons whole. */}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.inside}>
+            <Stack gap="4">
+              <Dialog.Title>Match a book you love</Dialog.Title>
+              {/* Closing it drops the photo and everything read from it. */}
+              {open ? <Steps {...props} onDone={() => setOpen(false)} /> : null}
+              <Button variant="ghost" tone="neutral" onPress={() => setOpen(false)}>
+                Close
+              </Button>
+            </Stack>
+          </ScrollView>
         </Dialog.Content>
       </Dialog.Root>
     </>
@@ -168,7 +172,7 @@ function Found({ photo, reading, styles: allowed, onPick, onDone }: FoundProps) 
             ? 'We have looks like this! Tap the one you love.'
             : reading.styles.length
               ? 'Our closest look doesn’t suit this kind of story, so here is a new one.'
-              : 'None of our looks is close enough, so here is a brand-new one.'}
+              : 'None of our looks is quite the same, so here is a brand-new one.'}
         </Heading>
       </Inline>
       {close.length ? (
@@ -282,6 +286,8 @@ function MakeLook({
 }
 
 const styles = StyleSheet.create({
+  scroll: { margin: -20 },
+  inside: { padding: 20 },
   start: { alignSelf: 'flex-start' },
   shrink: { flexShrink: 1 },
   photo: { width: 96, height: 96, borderRadius: 12, borderWidth: 2, borderColor: brand.violet },
