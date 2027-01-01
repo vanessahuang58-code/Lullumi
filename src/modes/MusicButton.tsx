@@ -1,7 +1,7 @@
 import { useController, useSuspense } from '@data-client/react';
 import { a11yState, Pressable, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { Suspense } from 'react';
+import { type ReactNode, Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useSignedIn } from '@/account/useSignedIn';
@@ -16,7 +16,8 @@ const gear = '\u2699\uFE0E';
 
 /**
  * Turns the background music on or off, and remembers it: the same setting as
- * the grown-ups' page. The storyteller's voice and other sounds go on.
+ * the grown-ups' page. The sounds of taps go off with it; the
+ * storyteller's voice and other sounds go on.
  */
 export function MusicButton() {
   const ctrl = useController();
@@ -75,11 +76,12 @@ function Gear({ alert = false }: { readonly alert?: boolean }) {
 }
 
 /** Settings and music in a page's top right corner. Goes after the content, so the page's own controls come first. */
-export function MusicCorner() {
+export function MusicCorner({ children }: { readonly children?: ReactNode }) {
   return (
     <View style={styles.corner}>
       <SettingsButton />
       <MusicButton />
+      {children}
     </View>
   );
 }

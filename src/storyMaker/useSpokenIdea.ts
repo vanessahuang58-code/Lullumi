@@ -4,10 +4,8 @@ import { useMusicPaused } from '@/modes/music';
 import { hearingSupport, listen, mightHear, prepareHearing, type Listener } from '@/reading/listen';
 import { hush } from '@/reading/speech';
 import { removeBlocked } from '@/safety/blockedWords';
+import { longestSaid } from '@/safety/safetyNotes';
 import { useInFront } from '@/ui/useInFront';
-
-/** The longest idea the box takes; listening ends once it is full. */
-export const ideaMaxLength = 200;
 
 /** How long the child is quiet before the idea counts as said. Long enough to think mid-sentence. */
 const doneTalkingMs = 4000;
@@ -87,7 +85,7 @@ export function useSpokenIdea({
         heard.current = transcript;
         setSaid(transcript);
         clearTimeout(quiet.current);
-        if (join(latest.current.idea, transcript).length >= ideaMaxLength) stop();
+        if (join(latest.current.idea, transcript).length >= longestSaid) stop();
         else quiet.current = setTimeout(stop, doneTalkingMs);
       },
       onEnd: (failed) => {

@@ -4,7 +4,7 @@ import choiceWhaleWithTheHiccups01 from '@/assets/choices/whale-with-the-hiccups
 import choiceWhaleWithTheHiccups10 from '@/assets/choices/whale-with-the-hiccups/1-0.webp';
 import choiceWhaleWithTheHiccups11 from '@/assets/choices/whale-with-the-hiccups/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceWhaleWithTheHiccups00, choiceWhaleWithTheHiccups01],
   [choiceWhaleWithTheHiccups10, choiceWhaleWithTheHiccups11],

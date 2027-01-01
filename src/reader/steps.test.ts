@@ -3,7 +3,14 @@ import { describe, expect, it } from '@jest/globals';
 import clouds from '@/stories/starter/collected-clouds';
 import stars from '@/stories/starter/night-the-stars-fell-down';
 
-import { bookSteps, pagesBeforeRest, pickedLine, reachableSteps, withStoryPicks } from './steps';
+import {
+  bookSteps,
+  pagesBefore,
+  pagesBeforeRest,
+  pickedLine,
+  reachableSteps,
+  withStoryPicks,
+} from './steps';
 
 const night = { rest: true, questions: Infinity };
 
@@ -18,9 +25,30 @@ describe('bookSteps', () => {
   it('pauses a long book after eight pages, and only that', () => {
     const steps = bookSteps(stars, night);
     const rest = steps.findIndex((s) => s.kind === 'rest');
-    const pagesBefore = steps.slice(0, rest).filter((s) => s.kind === 'page').length;
-    expect(pagesBefore).toBe(pagesBeforeRest);
+    expect(pagesBefore(steps, rest)).toBe(pagesBeforeRest);
     expect(bookSteps(clouds, night).some((s) => s.kind === 'rest')).toBe(false);
+  });
+});
+
+describe('two pages at a time', () => {
+  const pagesOf = (steps: ReturnType<typeof bookSteps>) =>
+    steps.flatMap((step) => (step.kind === 'page' ? [step.pages] : []));
+
+  it('puts every page in one pair, in order, and none across a question or the rest', () => {
+    const steps = bookSteps(stars, { ...night, inPairs: true });
+    const pages = pagesOf(steps);
+    expect(pages.flat()).toEqual(stars.scenes.map((_, page) => page));
+    expect(pages.some((pair) => pair.length === 2)).toBe(true);
+    for (const { afterPage } of [...stars.choices!, { afterPage: pagesBeforeRest }]) {
+      expect(pages.some((pair) => pair[0] === afterPage)).toBe(true);
+    }
+  });
+
+  it('counts the pages before a step, not the turns', () => {
+    const steps = bookSteps(clouds, { rest: false, questions: 0, inPairs: true });
+    expect(pagesOf(steps)).toHaveLength(4);
+    expect(pagesBefore(steps, 2)).toBe(4);
+    expect(pagesBefore(steps, steps.length)).toBe(8);
   });
 });
 

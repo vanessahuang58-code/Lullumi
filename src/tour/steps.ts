@@ -1,14 +1,10 @@
 import { shelfOf, stories, type ShelfName, type Story } from '@/stories/catalog';
+import { spookyBooks } from '@/stories/spooky';
 
-/** Who shows the child around: Lumi the fox by day, Luna the star pup at night. */
+/** Who shows the child around: Lumi the fox by day, Luna the star wolf at night. */
 export type Guide = 'lumi' | 'luna';
 
-export const guides: Readonly<
-  Record<Guide, { readonly name: string; readonly pet: 'fox' | 'pup' }>
-> = {
-  lumi: { name: 'Lumi', pet: 'fox' },
-  luna: { name: 'Luna', pet: 'pup' },
-};
+export const guides: Readonly<Record<Guide, string>> = { lumi: 'Lumi', luna: 'Luna' };
 
 /** Night runs from 6 in the evening to 6 in the morning. */
 export function guideAt(time: Date): Guide {
@@ -100,17 +96,18 @@ export const tourSteps: readonly TourStep[] = everyStep.flatMap((step) => {
   return step.shelves.length > 0 && shelves.length === 0 ? [] : [{ ...step, shelves }];
 });
 
-/** The first cover on each of a stop's first few shelves. */
+/** The first cover on each of a stop's first few shelves. The tour shows no spooky cover, whatever the grade. */
 export function coversFor(step: TourStep, count = 3): Story[] {
   return step.shelves
     .slice(0, count)
-    .flatMap((shelf) => stories.find((story) => shelfOf(story) === shelf) ?? []);
+    .flatMap(
+      (shelf) =>
+        stories.find((story) => shelfOf(story) === shelf && !spookyBooks.has(story.id)) ?? [],
+    );
 }
 
 /** What the guide says, with the child's and guide's names filled in. */
 export function guideLine(step: TourStep, name: string, guide: Guide): string {
   // A function keeps `$` in a name as typed instead of reading it as a replacement pattern.
-  return step.say
-    .replaceAll('{name}', () => name || 'friend')
-    .replaceAll('{guide}', guides[guide].name);
+  return step.say.replaceAll('{name}', () => name || 'friend').replaceAll('{guide}', guides[guide]);
 }

@@ -1,9 +1,10 @@
 import { Card, Checkbox, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import { brand } from '@/theme/palette';
 
-import { voicePromise } from './promise';
+import { paintingPromise, voicePromise } from './promise';
 
 /**
  * What Lullumi promises a family, each with a tap-for-more note. It is the
@@ -13,8 +14,13 @@ import { voicePromise } from './promise';
 const promises = [
   {
     icon: '📱',
-    text: 'Your child’s details stay on this device.',
-    more: 'We don’t send them to us, so removing Lullumi or clearing its data on this device deletes them for good. They don’t move to another phone or tablet yet, even when you log in.',
+    text: 'Your child’s name, age and reading stay on this device.',
+    more: 'Apart from the short picture descriptions in the next line, we don’t send anything about your child, so removing Lullumi or clearing its data on this device deletes them for good. They don’t move to another phone or tablet yet, even when you log in.',
+  },
+  {
+    icon: '🎨',
+    text: paintingPromise.short,
+    more: paintingPromise.more,
   },
   {
     icon: '🎙️',
@@ -72,7 +78,7 @@ export function PromiseList() {
   );
 }
 
-/** The parent's tick: they are the parent or guardian and agree to the promise. */
+/** The parent's tick: they are the parent or guardian and agree to the promise, with the full policy to read. */
 export function ParentOk({
   checked,
   onChange,
@@ -81,13 +87,16 @@ export function ParentOk({
   readonly onChange: (checked: boolean) => void;
 }) {
   return (
-    <Card padding="4" radius="lg" style={[styles.ok, checked && styles.okOn]}>
-      <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)}>
-        <Text role="body" style={styles.shrink}>
-          I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise.
-        </Text>
-      </Checkbox>
-    </Card>
+    <Stack gap="2">
+      <Card padding="4" radius="lg" style={[styles.ok, checked && styles.okOn]}>
+        <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)}>
+          <Text role="body" style={styles.shrink}>
+            I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise.
+          </Text>
+        </Checkbox>
+      </Card>
+      <PrivacyLink />
+    </Stack>
   );
 }
 

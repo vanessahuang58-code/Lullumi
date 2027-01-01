@@ -1,30 +1,29 @@
+import { useSuspense } from '@data-client/react';
 import { useReducedMotion } from '@reactive/silk-native';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
-import girl from '@/assets/dashboard/map/girl.webp';
-import helmet from '@/assets/dashboard/map/helmet.webp';
 import pup from '@/assets/dashboard/map/pup.webp';
+import { Astronaut } from '@/avatar/Astronaut';
+import { getAvatarLook } from '@/avatar/look';
 import { Image } from '@/ui/Image';
 
 import { afloat } from './afloat';
-import type { Flight, Spot } from './orbit';
+import { alongside, type Flight, type Spot } from './orbit';
 
-const girlHeight = 497 / 560;
-
-/** The child and their pup in flight, `size` being the child's length. */
+/** The child in their space suit and their pup in flight, `size` being the child's length. */
 export function Flyers({ flight, size }: { readonly flight: Flight; readonly size: number }) {
   const still = useReducedMotion();
-  const height = size * girlHeight;
+  const look = useSuspense(getAvatarLook);
   return (
     <View
       pointerEvents="none"
       style={{
         position: 'absolute',
         width: size,
-        height,
+        height: size,
         left: flight.at.x - size / 2,
-        top: flight.at.y - height / 2,
+        top: flight.at.y - size / 2,
         transform: [{ scaleX: flight.left ? -1 : 1 }, { rotate: `${flight.tilt}deg` }],
       }}
     >
@@ -47,18 +46,7 @@ export function Flyers({ flight, size }: { readonly flight: Flight; readonly siz
         </Animated.View>
         <Animated.View style={[StyleSheet.absoluteFill, !still && motion.childAcross]}>
           <Animated.View style={[StyleSheet.absoluteFill, !still && motion.childUp]}>
-            <Image source={girl} accessible={false} style={StyleSheet.absoluteFill} />
-            <Image
-              source={helmet}
-              accessible={false}
-              style={{
-                position: 'absolute',
-                width: size * 0.76,
-                height: size * 0.76,
-                left: size * 0.145,
-                top: -size * 0.125,
-              }}
-            />
+            <Astronaut look={look} size={size} />
           </Animated.View>
         </Animated.View>
       </Animated.View>
@@ -67,14 +55,8 @@ export function Flyers({ flight, size }: { readonly flight: Flight; readonly siz
 }
 
 /** The curve their golden wake follows, ending at the child's feet. */
-export function wakeOf({ at, tilt, left }: Flight, size: number): readonly Spot[] {
-  const angle = (tilt * Math.PI) / 180;
-  const side = left ? -1 : 1;
-  // From the child's middle, turned and mirrored as they are.
-  const place = (x: number, y: number): Spot => ({
-    x: at.x + side * size * (x * Math.cos(angle) - y * Math.sin(angle)),
-    y: at.y + size * (x * Math.sin(angle) + y * Math.cos(angle)),
-  });
+export function wakeOf(flight: Flight, size: number): readonly Spot[] {
+  const place = (x: number, y: number) => alongside(flight, size, x, y);
   const [from, bend, to] = [place(-2.3, 0.75), place(-1.1, 0.95), place(-0.38, 0.4)];
   return Array.from({ length: 23 }, (_, i) => {
     const t = i / 22;

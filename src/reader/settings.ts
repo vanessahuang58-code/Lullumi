@@ -1,7 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { echoSizes, echoWaits, type EchoSize, type EchoWait } from '@/reading/echo';
-import { passLevels, type PassLevel } from '@/reading/match';
+import type { Feel } from '@/reading/vocab';
+import { echoWaits, type EchoWait } from '@/reading/echo';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
 import {
   ageGroups,
@@ -11,8 +11,10 @@ import {
 } from '@/stories/starter/types';
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
+import { bookLengths, type BookLength } from '@/storyMaker/types';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
+import { grow } from './autopilot';
 import { pagesBeforeRest } from './steps';
 
 const defaultGrade: SchoolGrade = 'K';
@@ -20,18 +22,42 @@ const defaultGrade: SchoolGrade = 'K';
 /** The longest name a child can type. */
 export const nameMaxLength = 24;
 
-/** How often a page waits for the child to read it aloud before the next one opens. */
-export const readAloudOften = ['off', 'some', 'every'] as const;
-export type ReadAloudOften = (typeof readAloudOften)[number];
+/**
+ * How a grown-up wants books to look: one page at a time, two side by side with
+ * both pictures, or the words of two pages with one picture.
+ */
+export const bookLooks = ['picture', 'open', 'chapter'] as const;
+export type BookLook = (typeof bookLooks)[number];
 
-/** Whether a page (counted from 0) waits to be read aloud: "Sometimes" is every third page. */
-export function pageWaits(often: ReadAloudOften, page: number): boolean {
-  return often === 'every' || (often === 'some' && page % 3 === 1);
+/** The look a grown-up picked, or the one that fits the child's grade until they do. */
+export function bookLookOf({
+  bookLook,
+  grade,
+}: Pick<ReaderSettings, 'bookLook' | 'grade'>): BookLook {
+  return bookLook ?? (schoolGrades.indexOf(grade) >= openFrom ? 'open' : 'picture');
 }
 
-/** What the child reads aloud at a read-aloud turn: the page's trickiest word, or the whole page. */
-export const readAloudWhat = ['word', 'page'] as const;
-export type ReadAloudWhat = (typeof readAloudWhat)[number];
+/** How long a made book is: what the family picked, or short for the youngest until they do. */
+export function bookLengthOf({
+  bookLength,
+  grade,
+}: Pick<ReaderSettings, 'bookLength' | 'grade'>): BookLength {
+  return bookLength ?? (schoolGrades.indexOf(grade) >= mediumFrom ? 'medium' : 'short');
+}
+
+const mediumFrom = schoolGrades.indexOf('1');
+
+/** Books open to two pages from 3rd grade on. */
+const openFrom = schoolGrades.indexOf('3');
+
+/**
+ * How long every page stays before the next one can open, by day and at bedtime,
+ * so a child can't flip through a book.
+ */
+const pageWaitLength = 5000;
+
+/** How long a page waits, in milliseconds, with the wait on or off. */
+export const pageWaitMs = (on: boolean): number => (on ? pageWaitLength : 0);
 
 /** How a grown-up wants a name said: like the recorded name `sound`. It counts only for that name. */
 export interface NameSound {
@@ -65,24 +91,29 @@ export class ReaderSettings extends Entity {
   readonly grade: SchoolGrade = defaultGrade;
   /** Easier or harder words than the child's grade, or just right. */
   readonly words: WordStretch = 'right';
-  /** A tap on a word says it, sounds it out and tells what it means. */
-  readonly wordHelp: boolean = true;
-  /** A soft dotted line under words that may be new. */
-  readonly markNewWords: boolean = true;
-  readonly readAloud: ReadAloudOften = 'off';
-  readonly readAloudWhat: ReadAloudWhat = 'page';
-  readonly passLevel: PassLevel = 'try';
-  /** Read-aloud turns in bedtime books too; off keeps Night mode calm. */
-  readonly readAloudAtBedtime: boolean = false;
-  /** How many books were started since the reading help last changed; it stays once covers stop asking. */
-  readonly sameHelp: number = 0;
-  /** "Repeat after me": how much is read at a time, and how long the child has to say it. */
-  readonly echoSize: EchoSize = 'few';
+  /** The grade whose words books use, once a grown-up or Autopilot picks one; until then `grade` and `words` say. */
+  readonly wordLevel: SchoolGrade | null = null;
+  /** Autopilot: how books felt to the child slowly moves `wordLevel`. */
+  readonly autopilot: boolean = true;
+  /** Books in a row that felt easy (above 0) or tricky (below 0) at this word level. */
+  readonly feltInARow: number = 0;
+  /** How books look, once a grown-up picks; until then it goes by the grade. */
+  readonly bookLook: BookLook | null = null;
+  /** A page waits a few seconds before the next one opens, by day and at bedtime. */
+  readonly pageWait: boolean = true;
+  /** Learning with a book: how long the child has to say each bit back. */
   readonly echoWait: EchoWait = 'normal';
-  /** Whether those two were asked already: they are asked once, then kept for every book. */
-  readonly echoAsked: boolean = false;
+  /** Whether the child was told how repeating goes, which happens once. */
+  readonly echoExplained: boolean = false;
+  /** How long the books this family makes are, once they pick; until then it goes by the grade. */
+  readonly bookLength: BookLength | null = null;
 
   static override key = 'ReaderSettings';
+
+  /** Every save holds all the settings, so one a grown-up cleared goes away instead of coming back. */
+  static override merge(_before: unknown, now: unknown) {
+    return now;
+  }
 
   /**
    * Drops saved values this version of the app doesn't know, and an easier or
@@ -103,18 +134,14 @@ export class ReaderSettings extends Entity {
       ...(isNameSound(input.nameSound) && { nameSound: input.nameSound }),
       ...(grade && { grade }),
       ...(keepWords && { words }),
-      ...(typeof input.wordHelp === 'boolean' && { wordHelp: input.wordHelp }),
-      ...(typeof input.markNewWords === 'boolean' && { markNewWords: input.markNewWords }),
-      ...(readAloudOften.includes(input.readAloud!) && { readAloud: input.readAloud }),
-      ...(readAloudWhat.includes(input.readAloudWhat!) && { readAloudWhat: input.readAloudWhat }),
-      ...(passLevels.includes(input.passLevel!) && { passLevel: input.passLevel }),
-      ...(typeof input.readAloudAtBedtime === 'boolean' && {
-        readAloudAtBedtime: input.readAloudAtBedtime,
-      }),
-      ...(Number.isInteger(input.sameHelp) && { sameHelp: input.sameHelp }),
-      ...(echoSizes.includes(input.echoSize!) && { echoSize: input.echoSize }),
+      ...(schoolGrades.includes(input.wordLevel!) && { wordLevel: input.wordLevel }),
+      ...(typeof input.autopilot === 'boolean' && { autopilot: input.autopilot }),
+      ...(Number.isInteger(input.feltInARow) && { feltInARow: input.feltInARow }),
+      ...(bookLooks.includes(input.bookLook!) && { bookLook: input.bookLook }),
+      ...(typeof input.pageWait === 'boolean' && { pageWait: input.pageWait }),
       ...(echoWaits.includes(input.echoWait!) && { echoWait: input.echoWait }),
-      ...(typeof input.echoAsked === 'boolean' && { echoAsked: input.echoAsked }),
+      ...(typeof input.echoExplained === 'boolean' && { echoExplained: input.echoExplained }),
+      ...(bookLengths.includes(input.bookLength!) && { bookLength: input.bookLength }),
     };
   }
 }
@@ -141,30 +168,15 @@ export type ReaderSettingsValues = Pick<
   | 'nameSound'
   | 'grade'
   | 'words'
-  | 'wordHelp'
-  | 'markNewWords'
-  | 'readAloud'
-  | 'readAloudWhat'
-  | 'passLevel'
-  | 'readAloudAtBedtime'
-  | 'echoSize'
+  | 'wordLevel'
+  | 'autopilot'
+  | 'feltInARow'
+  | 'bookLook'
+  | 'pageWait'
   | 'echoWait'
-  | 'echoAsked'
+  | 'echoExplained'
+  | 'bookLength'
 >;
-
-/** After this many books in a row with the same reading help, covers stop asking about it. */
-const sameHelpToSettle = 2;
-
-/** Whether covers still show the reading help box; once settled, it changes only in Settings. */
-export function asksReadingHelp({ sameHelp }: Pick<ReaderSettings, 'sameHelp'>): boolean {
-  return sameHelp < sameHelpToSettle;
-}
-
-/** The choices in the reading help box. */
-export type ReadingHelpValues = Omit<ReaderSettingsValues, keyof ChildSettings>;
-
-/** With the count that only `saveReadingHelp` and `countBookStarted` write. */
-type SavedSettings = ReaderSettingsValues & Pick<ReaderSettings, 'sameHelp'>;
 
 /** The child's part of the settings, which setup asks for. */
 export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' | 'words'>;
@@ -172,38 +184,44 @@ export type ChildSettings = Pick<ReaderSettings, 'name' | 'nameSound' | 'grade' 
 const settingsName = 'reader-settings';
 
 export const getReaderSettings = new Endpoint(
-  async () => ({ id: 'reader' as const, ...loadSaved<SavedSettings>(settingsName) }),
+  async () => ({ id: 'reader' as const, ...loadSaved<ReaderSettingsValues>(settingsName) }),
   { schema: ReaderSettings, name: 'getReaderSettings' },
 );
 
-/** Saves the changes to what is saved now, and keeps the rest. */
-function changeSaved(change: (sameHelp: number) => Partial<SavedSettings>) {
-  const saved = loadSaved<Partial<SavedSettings>>(settingsName);
-  const values = { ...saved, ...change(saved?.sameHelp ?? 0) };
-  save(settingsName, values);
-  return { id: 'reader', ...values };
-}
-
-/** Saves the settings given and keeps the rest, so setup and each page change only their own. */
+/**
+ * Saves the settings given and keeps the rest, so setup and each page change
+ * only their own. A new grade, or easier or harder words, starts the word
+ * level over from there.
+ */
 export const saveReaderSettings = new Endpoint(
-  async (changes: Partial<ReaderSettingsValues>) => changeSaved(() => changes),
+  async (changes: Partial<ReaderSettingsValues>) => {
+    const before = loadSaved<Partial<ReaderSettingsValues>>(settingsName);
+    const moved =
+      (changes.grade !== undefined && changes.grade !== before?.grade) ||
+      (changes.words !== undefined && changes.words !== (before?.words ?? 'right'));
+    return saveValues({
+      ...before,
+      ...(moved && { wordLevel: null, feltInARow: 0 }),
+      ...changes,
+    });
+  },
   { schema: ReaderSettings, name: 'saveReaderSettings', sideEffect: true },
 );
 
-/** Saves changes to the reading help. Until it has settled, the count of books starts over. */
-export const saveReadingHelp = new Endpoint(
-  async (changes: Partial<ReadingHelpValues>) =>
-    changeSaved((sameHelp) =>
-      asksReadingHelp({ sameHelp }) ? { ...changes, sameHelp: 0 } : changes,
-    ),
-  { schema: ReaderSettings, name: 'saveReadingHelp', sideEffect: true },
+/** Autopilot: the child said how a book felt, which slowly moves how hard the words are. */
+export const growReader = new Endpoint(
+  async (how: Feel) => {
+    const saved = loadSaved<Partial<ReaderSettingsValues>>(settingsName);
+    const reader = { ...new ReaderSettings(), ...ReaderSettings.process({ ...saved }) };
+    return saveValues({ ...saved, ...(reader.autopilot && grow(reader, how)) });
+  },
+  { schema: ReaderSettings, name: 'growReader', sideEffect: true },
 );
 
-/** Counts a book started from a cover that showed the reading help box. */
-export const countBookStarted = new Endpoint(
-  async () => changeSaved((sameHelp) => ({ sameHelp: sameHelp + 1 })),
-  { schema: ReaderSettings, name: 'countBookStarted', sideEffect: true },
-);
+function saveValues(values: Partial<ReaderSettingsValues>) {
+  save(settingsName, values);
+  return { id: 'reader' as const, ...values };
+}
 
 /**
  * Where a child stopped in a book, and what was picked at each choice so far.

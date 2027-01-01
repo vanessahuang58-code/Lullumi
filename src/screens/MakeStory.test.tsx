@@ -1,22 +1,36 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 import { artStyle } from '@/artStyles/catalog';
-import { voicePromise } from '@/family/promise';
+import { paintingPromise, promiseVersion, voicePromise } from '@/family/promise';
 import type { Hearing, ListenHandlers } from '@/reading/listen';
 import { forget, loadSaved, save } from '@/storage/device';
-import { dayOf } from '@/storyMaker/dailyLimit';
+import { dayOf } from '@/family/days';
 import { storyMaker } from '@/storyMaker/endpoints';
 import type { MadeStory } from '@/storyMaker/types';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { MakeStory } from './MakeStory';
 
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
+// So these don't change when the real plans' numbers do.
+let mockPlan: { most: number; welcomeThrough?: string } = { most: 3 };
+jest.mock('@/storyMaker/plan', () => ({
+  ...jest.requireActual<object>('@/storyMaker/plan'),
+  storyPlan: () => mockPlan,
+}));
+
 const mockPush = jest.fn();
 let mockParams: { type?: string } = {};
 
-jest.mock('@/reading/speech', () => ({ say: () => {}, hush: () => {} }));
+jest.mock('@/reading/speech', () => ({
+  say: () => {},
+  hush: () => {},
+  hasDeviceVoice: async () => false,
+}));
 
 let mockMightHear = true;
 let mockHearing: Hearing = 'ready';
@@ -49,7 +63,7 @@ jest.mock('@/facts/load');
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   useLocalSearchParams: () => mockParams,
-  useRouter: () => ({ push: mockPush }),
+  useRouter: () => ({ push: mockPush, setParams: () => {} }),
   useFocusEffect: (effect: () => () => void) =>
     jest.requireActual<typeof import('react')>('react').useEffect(() => {
       const leave = effect();
@@ -84,6 +98,17 @@ async function renderForm() {
   );
   return screen.findByPlaceholderText(/A dragon named Sparkle/);
 }
+
+/** The small print behind a star, opened with the keyboard and closed again. */
+async function smallPrint(label: string) {
+  const star = screen.getByRole('button', { name: label });
+  act(() => star.focus());
+  const words = (await screen.findByRole('tooltip')).textContent;
+  act(() => star.blur());
+  return words;
+}
+const expectVoiceNote = async (words: string) =>
+  expect(await smallPrint('About: your voice')).toBe(words);
 
 describe('MakeStory safety', () => {
   beforeEach(() => {
@@ -138,6 +163,50 @@ describe('MakeStory safety', () => {
 describe('MakeStory daily limit', () => {
   const made = (n: number) => save('story-limit', { perDay: 3, day: dayOf(new Date()), made: n });
 
+  it('says when a new account’s extra stories end, unless a grown-up picked fewer', async () => {
+    mockPlan = { most: 2, welcomeThrough: 'March 4' };
+    try {
+      save('story-limit', { perDay: null, day: '', made: 0 });
+      await renderForm();
+      expect(await smallPrint('About: your stories')).toContain('through March 4, then');
+      cleanup();
+      save('story-limit', { perDay: 1, day: '', made: 0 });
+      await renderForm();
+      expect(screen.queryByRole('button', { name: 'About: your stories' })).toBeNull();
+    } finally {
+      mockPlan = { most: 3 };
+    }
+  });
+
+  it('counts toward the extra story, unless a grown-up’s pick leaves no room for it', async () => {
+    save('visits', { day: dayOf(new Date()), days: 5 });
+    mockPlan = { most: 1 };
+    try {
+      save('story-limit', { perDay: null, day: '', made: 0 });
+      await renderForm();
+      expect(screen.getByTestId('stars').textContent).toContain('extra story today');
+      expect(screen.getByTestId('stories-left').textContent).toBe('2 new stories left today');
+      cleanup();
+      save('story-limit', { perDay: null, day: dayOf(new Date()), made: 2 });
+      render(
+        <DataProvider>
+          <ThemeRoot>
+            <MakeStory />
+          </ThemeRoot>
+        </DataProvider>,
+      );
+      expect(await screen.findByTestId('all-made')).toBeTruthy();
+      expect(screen.queryByTestId('stars')).toBeNull();
+      cleanup();
+      save('story-limit', { perDay: 1, day: '', made: 0 });
+      await renderForm();
+      expect(screen.queryByTestId('stars')).toBeNull();
+    } finally {
+      mockPlan = { most: 3 };
+      forget('visits');
+    }
+  });
+
   it('opens the last story of the day and counts it', async () => {
     made(2);
     mockPush.mockClear();
@@ -145,6 +214,7 @@ describe('MakeStory daily limit', () => {
       story: { title: 'The kite' } as MadeStory['story'],
       kind: 'silly',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'kite' },
     });
     await renderForm();
@@ -320,15 +390,15 @@ describe('MakeStory out loud', () => {
 
   it('promises beside the button that the voice is never kept', async () => {
     await talk();
-    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.beside);
+    await expectVoiceNote(voicePromise.beside);
     await tapMic();
-    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.beside);
+    await expectVoiceNote(voicePromise.beside);
   });
 
   it('says whose microphone it is, and promises nothing for it, where the keyboard listens', async () => {
     mockMightHear = false;
     await talk();
-    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.keyboard);
+    await expectVoiceNote(voicePromise.keyboard);
   });
 
   it('opens the keyboard, with its own microphone, where the device can’t listen', async () => {
@@ -355,7 +425,7 @@ describe('MakeStory out loud', () => {
     await tapMic();
     await act(async () => mockEar!.onEnd(true));
     expect(screen.getByTestId('keyboard-mic')).toBeTruthy();
-    expect(screen.getByTestId('voice-promise').textContent).toBe(voicePromise.keyboard);
+    await expectVoiceNote(voicePromise.keyboard);
   });
 
   it('listens once its listener is downloaded', async () => {
@@ -390,7 +460,7 @@ describe('MakeStory out loud', () => {
   it('stops once the box is full', async () => {
     await talk();
     await tapMic();
-    hear('a very long dragon '.repeat(11));
+    hear('a very long dragon '.repeat(16));
     expect(screen.queryByRole('button', { name: /Listening/ })).toBeNull();
   });
 });
@@ -406,6 +476,7 @@ describe('MakeStory look picker', () => {
       story: { title: 'The owl' } as MadeStory['story'],
       kind: 'bedtime',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'owl' },
     });
     const box = await renderForm();
@@ -453,6 +524,7 @@ describe('MakeStory look picker', () => {
       story: { title: 'One last snack', mood: 'bedtime' } as MadeStory['story'],
       kind: 'bedtime',
       heard: [],
+      friends: [],
       entry: { keys: [], combo: 'snack' },
     });
     const box = await renderForm();
@@ -506,4 +578,117 @@ describe('MakeStory look picker', () => {
         .some((r) => r.getAttribute('aria-checked') === 'true'),
     ).toBe(false);
   });
+});
+
+describe('MakeStory story starters', () => {
+  beforeEach(() => {
+    save('story-limit', { perDay: null, day: '', made: 0 });
+    mockPush.mockClear();
+  });
+  const shown = () => screen.getByTestId('spark').textContent;
+  const button = (name: RegExp) => screen.getByRole('button', { name });
+  const tab = (name: RegExp) => screen.getByRole('radio', { name });
+
+  it('gives a little idea to build on, and five more at most, all kept to compare', async () => {
+    await renderForm();
+    fireEvent.click(tab(/Story starter/));
+    expect(screen.getByText('What would you add?')).toBeTruthy();
+    // The starter has its own kind.
+    expect(screen.queryByRole('radiogroup', { name: 'Kind of story' })).toBeNull();
+    const first = shown();
+    for (let left = 5; left > 0; left--) {
+      const before = shown();
+      fireEvent.click(button(new RegExp(`Try another one \\(${left} left\\)`)));
+      expect(shown()).not.toBe(before);
+    }
+    expect((button(/Try another one \(0 left\)/) as HTMLButtonElement).disabled).toBe(true);
+    expect(button(/About: Try another one/)).toBeTruthy();
+
+    // Every one is still there, and an earlier one can be picked.
+    const all = screen.getAllByRole('radio').filter((r) => r.closest('[data-testid="sparks"]'));
+    expect(all).toHaveLength(6);
+    fireEvent.click(all[0]!);
+    expect(shown()).toBe(first);
+
+    // Closing and opening again brings the same pick back, not more tries.
+    const last = shown();
+    fireEvent.click(tab(/Made-up story/));
+    expect(screen.queryByTestId('spark')).toBeNull();
+    fireEvent.click(tab(/Story starter/));
+    expect(shown()).toBe(last);
+  });
+
+  it('gives one of the kind picked since the last starter', async () => {
+    await renderForm();
+    for (const kind of ['Little mystery', 'Bedtime adventure', 'Big galaxy adventure']) {
+      fireEvent.click(screen.getByRole('radio', { name: new RegExp(kind) }));
+      const before = screen.queryByTestId('spark');
+      expect(before).toBeNull();
+      fireEvent.click(tab(/Story starter/));
+      fireEvent.click(tab(/Made-up story/));
+    }
+    // The first came free; each new kind used a try.
+    fireEvent.click(tab(/Story starter/));
+    expect(button(/Try another one \(3 left\)/)).toBeTruthy();
+  });
+
+  it('makes the book as long as picked, and keeps the pick', async () => {
+    await renderForm();
+    const length = (name: RegExp) => screen.getByRole('radio', { name });
+    expect(length(/Short, 8 to 10 pages/).getAttribute('aria-checked')).toBe('true');
+    const long = length(/Long, 14 to 18 pages/);
+    fireEvent.click(long);
+    await waitFor(() => expect(long.getAttribute('aria-checked')).toBe('true'));
+    expect(loadSaved('reader-settings')).toMatchObject({ bookLength: 'long' });
+    forget('reader-settings');
+  });
+
+  it('makes the story from the starter and what was added, then starts fresh', async () => {
+    const box = await renderForm();
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue({
+      story: { title: 'Pip Goes to Work' } as MadeStory['story'],
+      kind: 'teamwork',
+      heard: [],
+      friends: [],
+      entry: { keys: [], combo: 'pip' },
+    });
+    try {
+      fireEvent.click(tab(/Story starter/));
+      fireEvent.change(box, { target: { value: 'it is blue' } });
+      fireEvent.click(button(/Make my story/));
+      await waitFor(() => expect(mockPush).toHaveBeenCalled());
+      const [request] = make.mock.calls[0]!;
+      expect(request.idea).toBe('it is blue');
+      expect(request.spark?.premise).toBeTruthy();
+      expect(request.kind).toBe(request.spark?.kind);
+      expect(screen.queryByTestId('spark')).toBeNull();
+      expect((box as HTMLTextAreaElement).value).toBe('');
+    } finally {
+      make.mockRestore();
+    }
+  });
+});
+
+it('empties the idea box in one tap, and brings the idea back after a slip', async () => {
+  save('story-limit', { perDay: null, day: '', made: 0 });
+  const box = (await renderForm()) as HTMLTextAreaElement;
+  expect(screen.queryByRole('button', { name: 'Clear my idea' })).toBeNull();
+  fireEvent.change(box, { target: { value: 'a sleepy bear' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Clear my idea' }));
+  expect(box.value).toBe('');
+  fireEvent.click(screen.getByRole('button', { name: /Bring it back/ }));
+  expect(box.value).toBe('a sleepy bear');
+});
+
+it('tells about painting only where stories are painted: once a grown-up agreed', async () => {
+  save('story-limit', { perDay: null, day: '', made: 0 });
+  forget('family');
+  await renderForm();
+  expect(document.body.textContent).not.toContain(paintingPromise.beside);
+  expect(screen.queryByRole('button', { name: 'About: your stories' })).toBeNull();
+  cleanup();
+  save('family', { consentedAt: '2026-12-29T10:00:00Z', consentVersion: promiseVersion });
+  await renderForm();
+  expect(await smallPrint('About: your stories')).toBe(paintingPromise.beside);
+  forget('family');
 });

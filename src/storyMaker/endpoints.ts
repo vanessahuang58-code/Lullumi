@@ -1,8 +1,10 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
 import { isTrying } from '@/account/accounts';
-import { isSignedIn } from '@/account/session';
+import { getAccount } from '@/account/session';
+import { daysVisited, savedVisits } from '@/account/visits';
 import { styleForStory } from '@/artStyles/forStory';
+import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
@@ -10,6 +12,9 @@ import { loadTopics, loadTrueBookWriter } from '@/facts/load';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
+import { storyPlan } from './plan';
+import { toldIdea } from './sparks';
+import { withExtra } from './stars';
 import type { Habitat } from './ingredients';
 import { newSeed, seededRandom } from './random';
 import { blockedIn } from './storyText';
@@ -19,6 +24,7 @@ import {
   type MadeStory as MadeStoryValues,
   type Notebook,
   type NotebookEntry,
+  type StoryFriend,
   type StoryKind,
   type StoryMaker,
   type StoryRequest,
@@ -57,6 +63,8 @@ export class MadeStory extends Entity {
   readonly place?: Habitat;
   /** The art style of its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
+  /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
+  readonly friends: readonly StoryFriend[] = [];
 
   static override key = 'MadeStory';
 }
@@ -65,8 +73,8 @@ const storyName = (id: string) => `made-story:${id}`;
 /** The made stories this device keeps, newest first. */
 const storyListName = 'made-stories';
 /**
- * How many made stories a device keeps (about 20 KB each): a month at the
- * usual three a day. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
+ * How many made stories a device keeps (about 20 KB each): a month or more at
+ * the plans' daily limits. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
  * are let go of to make room.
  */
 export const keptStories = 90;
@@ -76,7 +84,12 @@ function savedIds(): readonly string[] {
   return Array.isArray(saved) ? saved : [];
 }
 
-type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'>;
+type SavedStory = Pick<MadeStory, 'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle'> &
+  Partial<Pick<MadeStory, 'friends'>>;
+
+/** Where the device keeps a story's painted pages, and how their child was described. */
+export const picturesName = (id: string) => `made-pictures:${id}`;
+export const starName = (id: string) => `made-pictures-child:${id}`;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -91,7 +104,8 @@ function keepStory(id: string): readonly string[] {
   for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
-    forget(`made-pictures:${old}`);
+    forget(picturesName(old));
+    forget(starName(old));
   }
   save(storyListName, ids.slice(0, keptStories));
   return gone;
@@ -130,17 +144,23 @@ class NoStoryLeftError extends Error {
 async function makeAndKeep(
   make: () => Promise<
     Pick<SavedStory, 'kind' | 'heard' | 'place'> &
-      Partial<Pick<SavedStory, 'pictureStyle'>> &
+      Partial<Pick<SavedStory, 'pictureStyle' | 'friends'>> &
       Pick<MadeStoryValues, 'story'>
   >,
   onKeep?: () => void,
 ) {
   // Asked before making, so the second check below waits for nothing.
-  const trying = isTrying(await isSignedIn());
-  if (!storyIsLeft(trying)) throw new NoStoryLeftError();
+  const account = await getAccount();
+  const trying = isTrying(account.signedIn);
+  const isLeft = () => {
+    const on = today();
+    const most = withExtra(storyPlan(account, on).most, daysVisited(savedVisits(), on));
+    return storyIsLeft({ on, trying, most });
+  };
+  if (!isLeft()) throw new NoStoryLeftError();
   const made = await make();
   // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-  if (!storyIsLeft(trying)) throw new NoStoryLeftError();
+  if (!isLeft()) throw new NoStoryLeftError();
   onKeep?.();
   const id = newStoryId();
   const values = {
@@ -150,10 +170,11 @@ async function makeAndKeep(
     heard: made.heard,
     place: made.place,
     pictureStyle: made.pictureStyle,
+    friends: made.friends ?? [],
   };
   const gone = keepStory(values.id).map((old) => ({ id: old }));
   save(storyName(values.id), values);
-  const limit = countStory();
+  const limit = countStory(trying);
   return { made: values, limit, gone };
 }
 
@@ -174,7 +195,7 @@ export const makeStory = new Endpoint(
         return {
           ...made,
           pictureStyle: styleForStory(
-            input.idea,
+            toldIdea(input.idea, input.spark),
             {
               title: made.story.title,
               bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',

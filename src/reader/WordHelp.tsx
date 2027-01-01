@@ -3,7 +3,8 @@ import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
 import { isNewWord, noteFor, partInWord, soundParts, tokens } from '@/reading/words';
-import { wordToRead } from '@/theme/palette';
+import { useWordToRead } from '@/ui/useWordToRead';
+import { cssSize } from '@/ui/wide';
 
 /** On the web only; the iPhone app's pages don't follow the words yet. */
 function bringIntoView(word: unknown) {
@@ -26,9 +27,10 @@ export function PageWords({
   turn = false,
   follow = false,
   secondary = false,
+  big = false,
 }: {
   readonly text: string;
-  /** Opens a word's card; leave out when word help is off. */
+  /** Opens a word's card; leave out where words can't be tapped. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   /** The child's word stars, shown with a little star so they stand out. */
@@ -40,6 +42,8 @@ export function PageWords({
   readonly follow?: boolean;
   /** For the line an answer added: read softer, in italics. */
   readonly secondary?: boolean;
+  /** For words with a side of the screen to themselves: they grow with a big screen. */
+  readonly big?: boolean;
 }) {
   const { semantic } = useTheme().theme;
   const { accent, success } = semantic.color.tones;
@@ -48,7 +52,7 @@ export function PageWords({
     <Text
       role="body"
       tone={secondary ? 'secondary' : undefined}
-      style={[styles.words, secondary && styles.line]}
+      style={[styles.words, big && styles.bigWords, secondary && styles.line]}
     >
       {tokens(text).map((token, at) => {
         const lit = glowing?.[at] === true;
@@ -110,12 +114,13 @@ export function WordCard({
 }) {
   const parts = soundParts(word);
   const note = noteFor(word);
+  const wordStyle = useWordToRead(spoken);
   return (
     <Dialog.Root open={word !== ''} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Content placement="bottom">
         <Stack gap="4">
           <Inline justify="between" align="center" wrap="nowrap">
-            <Dialog.Title size="xl" style={wordToRead}>
+            <Dialog.Title size="xl" style={wordStyle}>
               {spoken}
             </Dialog.Title>
             <Button
@@ -194,6 +199,10 @@ export function SoundParts({ parts }: { readonly parts: readonly string[] }) {
 
 const styles = StyleSheet.create({
   words: { fontSize: 22, lineHeight: 34 },
+  bigWords: {
+    fontSize: cssSize('clamp(22px, min(100vw / 56, (100vh - 190px) / 24), 32px)', 22),
+    lineHeight: cssSize('1.55', 34),
+  },
   line: { fontStyle: 'italic' },
   star: { fontSize: 13 },
   save: { minHeight: 64 },

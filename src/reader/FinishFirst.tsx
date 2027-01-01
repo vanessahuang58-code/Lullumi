@@ -115,6 +115,7 @@ function Swap({
     // With one book waiting there is nothing to pick.
     return (
       <GrownUpQuestion
+        words={copy.grownUpQuestion}
         onPass={() => (books.length === 1 ? letGo(books[0]!) : setStep('picking'))}
       />
     );

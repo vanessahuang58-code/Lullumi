@@ -2,13 +2,14 @@ import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense } from 'react';
 
-import { clockHour, usualHours, type TimeOfDay } from '@/modes/time';
-import { useModeOf, useTimeOfDay } from '@/modes/useMode';
+import { clockHour, nightStarts, usualHours, type TimeOfDay } from '@/modes/time';
+import { useClock, useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { useSignedIn } from '@/account/useSignedIn';
 import {
   isMood,
   moodLabel,
   moodList,
+  moodsOf,
   shelfList,
   shelfNames,
   shelfOf,
@@ -51,14 +52,19 @@ export function Library() {
   const wide = useWide();
   const { mode, settings } = useTimeOfDay();
   const now = useModeOf()(settings?.choice ?? 'auto');
-  const { nightFrom, dayFrom } = settings ?? usualHours;
+  const hours = settings ?? usualHours;
+  const nightAt = useClock(
+    (at) => clockHour(nightStarts(at, hours)),
+    `${hours.nightFrom} ${hours.weekendNightFrom}`,
+  );
   const signedIn = useSignedIn() ?? false;
   // At night the shelf opens on bedtime stories; any other shelf is a tap away.
   const fallback: Shelf = mode === 'night' ? 'bedtime' : 'all';
   const asked = params.mood === 'all' || isMood(params.mood) ? params.mood : undefined;
   // A family's own hours decide (Vanessa, 12-28: "strictly"); a visitor may look at everything.
   const shelf: Shelf = signedIn ? moodAt[now] : hydrated && asked ? asked : fallback;
-  const shown = shelf === 'all' ? stories : stories.filter((s) => s.mood === shelf);
+  const mood = shelf === 'all' ? undefined : shelf;
+  const shown = mood ? stories.filter((s) => moodsOf(s).includes(mood)) : stories;
 
   return (
     <SkyPage wide>
@@ -88,7 +94,7 @@ export function Library() {
                 text:
                   time === now
                     ? names[time]
-                    : `${names[time]} · Zzz… until ${clockHour(time === 'day' ? dayFrom : nightFrom)}`,
+                    : `${names[time]} · Zzz… until ${time === 'day' ? clockHour(hours.dayFrom) : nightAt}`,
                 disabled: time !== now,
               }))}
               value={now}
@@ -110,7 +116,7 @@ export function Library() {
           {/* Saved stories are only known once the page is running. */}
           {hydrated ? (
             <Suspense fallback={null}>
-              <OwnShelves mood={shelf === 'all' ? undefined : shelf} />
+              <OwnShelves mood={mood} />
             </Suspense>
           ) : null}
 

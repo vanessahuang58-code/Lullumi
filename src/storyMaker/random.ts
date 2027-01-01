@@ -29,3 +29,12 @@ export function seededRandom(seed: number): Random {
 
 /** A seed that differs each time. */
 export const newSeed = (): number => Math.floor(Math.random() * 2 ** 32);
+
+/** A number for some words, the same every time (FNV-1a). */
+export function numberFrom(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  }
+  return hash >>> 0;
+}

@@ -1,11 +1,12 @@
 """Writes Lullumi's background music: two short, original, looping tunes.
 
 Both are made from plain sine tones here, so they are Lullumi's own and free
-to use. Run `python3 scripts/music.py`; it writes WAV files to a temp folder
+to use. Run `python3 scripts/music.py [name ...]`; it writes WAV files to a temp folder
 and MP3s to assets/music/ (ffmpeg needed).
 """
 import os
 import subprocess
+import sys
 import tempfile
 import wave
 
@@ -113,17 +114,54 @@ def playful():
     return echo(track, 0.18, 0.2, 2)
 
 
+def drift():
+    """The calmest night sound, for the end of the night: soft waves of hush
+    under long, slow chords and a rare far-off chime. 64 seconds, looping."""
+    length = 64.0
+    n = int(length * RATE)
+    t = np.arange(n) / RATE
+    # Soft noise, shaped like rain on a window: a little each of the low notes,
+    # far less of the high ones. Made over the whole loop at once, so it joins.
+    spectrum = np.fft.rfft(np.random.default_rng(7).standard_normal(n))
+    freqs = np.fft.rfftfreq(n, 1 / RATE)
+    spectrum *= 1 / np.maximum(freqs, 40) ** 1.2
+    spectrum[freqs > 2500] *= np.exp(-(freqs[freqs > 2500] - 2500) / 800)
+    hush = np.fft.irfft(spectrum, n)
+    hush /= np.max(np.abs(hush))
+    # It swells and settles like slow breathing: eight breaths a loop.
+    hush *= 0.55 + 0.45 * np.sin(2 * np.pi * 8 * t / length) ** 2
+    track = hush * 0.35
+    pad = ((1, 1.0), (2, 0.12))
+    chords = [('F3', 'A3', 'C4'), ('D3', 'F3', 'A3'), ('A#2', 'D3', 'F3'), ('C3', 'E3', 'G3')]
+    for bar in range(8):
+        for name in chords[bar % 4]:
+            seconds = 12.0
+            sound = tone(note(name), seconds, 6.0, pad, attack=3.0)
+            # Fades out as gently as it came in.
+            sound *= np.minimum(1, (seconds - np.arange(len(sound)) / RATE) / 4)
+            place(track, sound * 0.16, bar * 8.0)
+    chime = ((1, 1.0), (2.76, 0.2))
+    for at, name in ((5.0, 'C6'), (29.0, 'A5'), (45.0, 'F5')):
+        place(track, tone(note(name), 6.0, 2.0, chime) * 0.05, at)
+    return echo(track, 0.6, 0.3, 3)
+
+
 # How loud the peaks are. The narrator's recordings average about -20 LUFS and
 # these come out near -41, so they stay well under the voice. It has to be in
 # the files, because iPhones ignore a volume set by a web page.
-PEAKS = {'night-lullaby': 0.044, 'day-tune': 0.056}
+PEAKS = {'night-lullaby': 0.044, 'day-tune': 0.056, 'night-drift': 0.036}
 
 
-def main():
+TUNES = {'night-lullaby': lullaby, 'day-tune': playful, 'night-drift': drift}
+
+
+def main(names):
+    """Writes the tunes named, or all of them."""
     out = os.path.join(os.path.dirname(__file__), '..', 'assets', 'music')
     os.makedirs(out, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        for name, track in (('night-lullaby', lullaby()), ('day-tune', playful())):
+        for name in names or TUNES:
+            track = TUNES[name]()
             wav = os.path.join(tmp, name + '.wav')
             render(wav, track, PEAKS[name])
             subprocess.run(
@@ -134,4 +172,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

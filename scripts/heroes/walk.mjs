@@ -42,7 +42,7 @@ try {
       const o = p.getByRole('radio').first();
       if ((await o.count()) === 0) break;
       await o.click();
-      await p.waitForTimeout(1200);
+      await p.waitForTimeout(5000);
       if (await next.isDisabled()) break;
       continue;
     }

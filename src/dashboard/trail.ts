@@ -20,14 +20,15 @@ function dice(seed: number) {
  * blurs, which iPhones draw badly.
  */
 export function pathPicture(
-  { path, unit }: MapLayout,
+  layout: MapLayout,
   next: number | undefined,
   { width, height }: { readonly width: number; readonly height: number },
   flight: readonly Spot[] | undefined,
 ) {
+  const { path, unit } = layout;
   const roll = dice(42);
   const w = Math.max(0.55, unit);
-  const come = path.slice(alongPath(0), alongPath(next ?? 0) + 1);
+  const come = path.slice(alongPath(layout, 0), alongPath(layout, next ?? 0) + 1);
   const all = line(path);
   const gold = come.length > 1 ? line(come) : '';
   const dust = path

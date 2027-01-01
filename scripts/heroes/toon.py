@@ -166,6 +166,7 @@ def bald(B, p):
     cv2.imwrite(f"{B.O}room{p}.png", bg.astype(np.uint8))
     ear = getattr(B, "EARAT", {}).get(p, at)
     ears = P([tuple(v) for v in put(B.EARS[0], ear)]) | C(B.EARS[1])
+    ears &= ~P(getattr(B, "CHINKS", {}).get(p, []))
     clear &= ~(ears & ~H | friends | brows)
     if getattr(B, "WORN", False):
         # clothes are never background
@@ -339,6 +340,8 @@ def skinmask(B, p, b):
     # limbs traced so well that all in them but the clothes is skin
     if hasattr(B, "SOLID"):
         m |= P(B.SOLID.get(p, [])) & ~B.cloth(h, s, v)
+    # skin so bright beside a lamp that its color looks like the lamp's
+    m |= P(getattr(B, "BRIGHT", {}).get(p, [])) & (v > 150) & (h < 25) & ~never
     lab, _ = ni.label(m)
     z = np.bincount(lab.ravel())
     z[0] = 0
@@ -429,6 +432,7 @@ def pieces(B, p, b, m, keep):
         ink = rim & (b.max(-1) < 130) & (cv2.absdiff(b, room).max(-1) > 40)
         ink &= ni.binary_dilation(whole, iterations=5)
         whole |= ink if hasattr(B, "cloth") else ni.binary_dilation(ink)
+    whole |= poly(getattr(B, "FULL", {}).get(p, []), sh)
     hero = whole | keep | near | (m > 0.5)
     for name, q in ("hero", hero), ("near", near), ("hand", keep & ~near):
         cv2.imwrite(f"{B.O}{name}{p}.png", (soft(q) * 255).astype(np.uint8))
@@ -543,7 +547,7 @@ class Hair:
                 if style == "braids" and w < 4.2:
                     # finer lines in thin braids, or no hair shows between them
                     w *= getattr(me.B, "PLAIT", 1)
-                PEN.ink(s, p, me.B.WIDTH * w / 4.4)
+                PEN.ink(s, p, me.B.WIDTH * getattr(me.B, "OUTLINE", 1) * w / 4.4)
 
             def strands(
                 s, clip, curves, shine=(0.22, 0.42), n=1.0, lines=1.0, dash=(0.06, 0.17), fat=1.0
@@ -709,10 +713,10 @@ class Hair:
             q = np.stack([x + r * np.cos(t), y + r * 0.95 * np.sin(t)], 1)
             s.curly(q, q, 24, 32, y - r, y + r)
         c = (440, 318)
-        L = [(244, 604, 1), (226, 560), (217, 500), (228, 440), (254, 390), (300, 345), (360, 316)]
-        L += [(440, 304), (520, 312), (580, 336), (626, 384), (650, 440), (654, 500), (642, 560, 1)]
-        I = [(626, 540), (620, 505), (596, 470), (550, 444), (490, 434), (430, 440), (374, 460)]
-        I += [(334, 500), (314, 545), (300, 596, 1), (270, 588)]
+        L = [(250, 640, 1), (226, 572), (215, 500), (228, 440), (254, 390), (300, 345), (360, 316)]
+        L += [(440, 304), (520, 312), (580, 336), (626, 384), (650, 440), (652, 495), (638, 546, 1)]
+        I = [(624, 525), (614, 498), (594, 470), (550, 444), (490, 434), (430, 440), (374, 460)]
+        I += [(334, 500), (314, 545), (300, 604, 1), (276, 622)]
         p = hair.path(spline(L + I, True))
         s.fill(p, 290, 640)
         s.rim(p, 24)
@@ -768,7 +772,24 @@ CURLY = "puffs", "curls", "big"
 def tinted(B, both, st, c):
     """A style's two drawings, behind and in front, in one hair color."""
     hair.COLORS = {**hair.COLORS, **getattr(B, "COLORS", {})}
-    return [None if i is None else hair.tint(i, c, st in CURLY) for i in both]
+    back, front = [None if i is None else hair.tint(i, c, st in CURLY) for i in both]
+    return [back, seated(B, front) if hasattr(B, "SEAT") else front]
+
+
+def seated(B, im):
+    """Hair with the soft shadow it throws on the face, so it lies on the head and not in front of it."""
+    head = np.zeros(im.shape[:2], np.uint8)
+    for q in (np.vstack([B.SKULL, B.UNDER]), B.HEAD):
+        cv2.fillPoly(head, [np.int32((q + (0, B.DOWN)) * Z)], 1)
+    head = soft(cv2.erode(head, np.ones((7, 7))), 2)
+    a = im[..., 3].astype(np.float32) / 255
+    k = np.hypot(*fit(DINO, np.array(B.FIT, float))[:2])
+    low = cv2.warpAffine(a, np.float32([[1, 0, 0], [0, 1, 14 * k * Z]]), a.shape[::-1])
+    under = soft(low, 9 * k * Z) * head * B.SEAT * (1 - a)
+    both = a + under
+    c = im[..., :3] * a[..., None] + np.float32([38, 44, 96]) * under[..., None]
+    c /= np.maximum(both, 1e-3)[..., None]
+    return np.dstack([c, both * 255]).clip(0, 255).astype(np.uint8)
 
 
 def layer(im, at, sh, down=0):

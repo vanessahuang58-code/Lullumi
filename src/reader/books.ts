@@ -136,12 +136,14 @@ export async function loadBook(id: string, language: Language = 'en'): Promise<B
   ]);
   const read = { story, answers, language: translation ? language : 'en' } as const;
   // A book that stars the child keeps the pages made for them over any painted since.
+  // The painted answers hold another child, so its cards show each answer's emoji instead.
   const starring = starringPages(id);
-  if (starring) return { ...read, pictures: starring, hero: starringViews(id) };
+  if (starring) {
+    return { ...read, answers: undefined, pictures: starring, hero: starringViews(id) };
+  }
   const painted = paintedPages.get(id);
   if (painted && drawings) {
     const cast = new HeroArt(id, drawings);
-    // The drawn answers hold another child, so the cards show each answer's emoji instead.
     return { ...read, answers: undefined, pictures: painted, moving, cast, hero: 'cast' };
   }
   if (painted) return { ...read, pictures: painted, moving };

@@ -1,9 +1,10 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
-import { shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
+import { moodsOf, shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
+import { spookyBooks } from '@/stories/spooky';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -53,6 +54,10 @@ describe('Library', () => {
     mockSignedIn = false;
     mockSetParams.mockClear();
   });
+  afterEach(() => {
+    (spookyBooks as Set<string>).delete(stories[0]!.id);
+    forget('reader-settings');
+  });
 
   it('shows every story on the shelf', () => {
     renderLibrary();
@@ -72,7 +77,7 @@ describe('Library', () => {
   });
 
   it.each([
-    ['birthday-cake-that-ran-away', 'Lullumi Favorites'],
+    ['moon-who-lost-her-slippers', 'Lullumi Favorites'],
     ['secret-tunnel-under-the-garden', 'Big Adventures'],
   ])('puts %s on the %s row', (id, shelf) => {
     renderLibrary();
@@ -80,6 +85,17 @@ describe('Library', () => {
     expect(story).toBeDefined();
     const row = screen.getByLabelText(new RegExp(`^${shelf}, \\d+ stories$`));
     expect(within(row).getByRole('img', { name: `Cover of ${story?.title}` })).toBeTruthy();
+  });
+
+  it.each([
+    ['2', 1],
+    ['3', 0],
+  ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
+    (spookyBooks as Set<string>).add(stories[0]!.id);
+    save('reader-settings', { name: 'Mia', grade });
+    renderLibrary();
+    await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
+    expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
   });
 
   it('counts one story as "1 story"', () => {
@@ -97,11 +113,21 @@ describe('Library', () => {
 
   it('shows only bedtime stories when asked', () => {
     renderLibrary('bedtime');
-    const bedtime = stories.filter((s) => s.mood === 'bedtime');
+    const bedtime = stories.filter((s) => moodsOf(s).includes('bedtime'));
     expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(bedtime.length);
     expect(screen.getByRole('radio', { name: /Bedtime/ }).getAttribute('aria-checked')).toBe(
       'true',
     );
+  });
+
+  it('offers a book for both times under Daytime and under Bedtime', () => {
+    const title = 'The Earth Day Garden';
+    for (const mood of ['daytime', 'bedtime']) {
+      renderLibrary(mood);
+      const link = screen.getByLabelText(`Open ${title}`);
+      expect(link.getAttribute('href')).toBe('/read?book=earth-day-garden');
+      cleanup();
+    }
   });
 
   it.each(['spooky', 'toString', '__proto__'])(
@@ -154,7 +180,7 @@ describe('Library', () => {
       save('mode-settings', { choice });
       mockSignedIn = true;
       await openLibrary(asked);
-      const awake = stories.filter((s) => s.mood === mood);
+      const awake = stories.filter((s) => moodsOf(s).includes(mood));
       expect(screen.getAllByRole('img', { name: /^Cover of / })).toHaveLength(awake.length);
       expect(screen.getByRole('radio', { name: awakeTab }).getAttribute('aria-checked')).toBe(
         'true',
@@ -163,6 +189,15 @@ describe('Library', () => {
       expect(mockSetParams).not.toHaveBeenCalled();
     },
   );
+
+  it('says when a weekend night starts, if it has its own time', async () => {
+    jest.useFakeTimers({ now: new Date(2027, 0, 1, 18, 30), advanceTimers: true });
+    save('mode-settings', { nightFrom: 18, weekendNightFrom: 19 });
+    mockSignedIn = true;
+    await openLibrary();
+    expect(screen.getByRole('radio', { name: /Nighttime · Zzz… until 7 pm/ })).toBeTruthy();
+    jest.useRealTimers();
+  });
 
   it('says what will come first while there is nothing of their own', async () => {
     mockSignedIn = true;
@@ -177,7 +212,7 @@ describe('Library', () => {
     save('favorites', { books: [day!.id, night!.id] });
     mockSignedIn = true;
     await openLibrary();
-    const row = screen.getByLabelText('💜 My Favorites, 1 story');
+    const row = screen.getByLabelText('❤️ My Favorites, 1 story');
     expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
     expect(screen.queryByText(/^Books you give a heart/)).toBeNull();
     forget('favorites');

@@ -11,7 +11,7 @@ import { pane } from '@/dashboard/pane';
 import { dashboard, storyMap } from '@/dashboard/places';
 import { PlaceTabs } from '@/dashboard/PlaceTabs';
 import { StarCount } from '@/dashboard/StarCount';
-import { planets, StoryMap } from '@/dashboard/StoryMap';
+import { StoryMap } from '@/dashboard/StoryMap';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
 import { StickerMeter } from '@/stickers/StickerMeter';
 import { brand, playful, reward } from '@/theme/palette';
@@ -76,7 +76,10 @@ function UpNext() {
   return (
     <View style={[pane, styles.pill, styles.upNext, wide && styles.wideUpNext]}>
       <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
-      <Link href={next ? { pathname: '/read', params: { book: next.story } } : '/library'} asChild>
+      <Link
+        href={next ? { pathname: '/read', params: { book: next.story, from: 'map' } } : '/library'}
+        asChild
+      >
         <Pressable accessibilityRole="link" style={styles.upNextWords}>
           <View style={styles.words}>
             <Text style={styles.small}>{line}</Text>
@@ -96,15 +99,15 @@ function UpNext() {
 function Progress() {
   const wide = useWide();
   const { read } = useSuspense(getStoriesRead);
-  const done = planets.filter((star) => read.includes(star.story)).length;
+  const { done, of } = journey(read);
   return (
     <View style={[pane, styles.pill, styles.progress, wide && styles.wideProgress]}>
       <View style={styles.progressWords}>
         <Text style={styles.big}>The Lumiverse</Text>
-        <Text style={styles.big}>{`${done} of ${planets.length}`}</Text>
+        <Text style={styles.big}>{`${done} of ${of}`}</Text>
       </View>
       <View style={styles.track}>
-        <View style={[styles.fill, { width: `${(done / planets.length) * 100}%` }]} />
+        <View style={[styles.fill, { width: `${(done / of) * 100}%` }]} />
       </View>
     </View>
   );
@@ -113,7 +116,7 @@ function Progress() {
 /** Back to the child's planet. */
 function HomeButton() {
   return (
-    <Link href={dashboard} asChild>
+    <Link href={dashboard} dismissTo asChild>
       <Pressable accessibilityRole="link" accessibilityLabel="My dashboard" style={styles.home}>
         <Text style={styles.homeMark} accessible={false}>
           ‹

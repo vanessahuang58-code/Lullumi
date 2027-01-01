@@ -36,6 +36,7 @@ import {
 } from '@/family/profile';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -120,7 +121,8 @@ function Setup() {
 
   const at = grownUpSteps.indexOf(step);
   return (
-    <Page>
+    // Each step opens at its top, however far down the last one was read.
+    <Page key={step}>
       <Stack gap="5">
         {at >= 0 ? (
           <Text role="caption" tone="secondary" style={styles.center}>
@@ -179,7 +181,7 @@ function Setup() {
             canMakeCharacter={canMakeCharacter}
             onGo={() =>
               canMakeCharacter
-                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                ? router.replace('/avatar')
                 : router.replace(startWithoutAccount as never)
             }
           />
@@ -507,6 +509,7 @@ function AboutChild({
           />
         </Stack>
       ) : null}
+      <PrivacyLink />
       <Inline justify="end">
         <Button tone="accent" size="lg" disabled={!ready} onPress={onNext}>
           Next

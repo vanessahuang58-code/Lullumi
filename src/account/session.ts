@@ -1,6 +1,7 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 
+import { FamilyProfile, saveConsent } from '@/family/profile';
 import { promiseVersion } from '@/family/promise';
 import { forget, forNow, loadSaved, save } from '@/storage/device';
 
@@ -32,6 +33,10 @@ export class Account extends Entity {
   readonly consented: boolean = false;
   /** False for a parent who only ever signs in with Google, so has no password to change. */
   readonly hasPassword: boolean = false;
+  /** Which version of the promise that OK was for; empty without one. */
+  readonly consentVersion: string = '';
+  /** When the account was made (ISO time); empty when signed out. */
+  readonly createdAt: string = '';
 
   static override key = 'Account';
 }
@@ -42,6 +47,8 @@ const signedOut = {
   email: '',
   consented: false,
   hasPassword: false,
+  consentVersion: '',
+  createdAt: '',
 } as const;
 
 function fromUser(user: User | null | undefined) {
@@ -52,6 +59,8 @@ function fromUser(user: User | null | undefined) {
         email: user.email ?? '',
         consented: typeof user.user_metadata?.consentedAt === 'string',
         hasPassword: user.app_metadata?.providers?.includes('email') ?? true,
+        consentVersion: String(user.user_metadata?.consentVersion ?? ''),
+        createdAt: user.created_at,
       }
     : signedOut;
 }
@@ -299,21 +308,27 @@ export const logOut = new Endpoint(
 
 /**
  * Deletes the signed-in parent's account for good (the project's
- * `delete_my_account` function, in supabase/migrations), then forgets the
- * login on this device.
+ * `delete_my_account` function, in supabase/migrations), then forgets their OK
+ * to the privacy promise and the login on this device.
  */
 export const deleteAccount = new Endpoint(
   async () => {
     if (!accountsReady) throw new AccountProblem('Accounts aren’t open yet.');
     const { error } = await accounts().rpc('delete_my_account');
     if (error) throw explain(error);
+    // Before the sign-out, which can fail: the OK ends with the account.
+    const family = await saveConsent({ consentedAt: '', consentVersion: '' });
     forget(emailName);
     const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
     if (signOutError && (await isSignedIn()))
       throw new AccountProblem('Your account is deleted. Please reload the page to finish.');
-    return signedOut;
+    return { account: signedOut, family };
   },
-  { schema: Account, name: 'deleteAccount', sideEffect: true },
+  {
+    schema: { account: Account, family: FamilyProfile },
+    name: 'deleteAccount',
+    sideEffect: true,
+  },
 );
 
 /** The page Google sends the parent back to. */

@@ -8,9 +8,11 @@ import { crew, crewTimes, findFriend, type CrewFriend } from '@/crew/friends';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { StoryCard } from '@/stories/StoryCard';
+import { BackButton } from '@/ui/BackButton';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
+import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -27,16 +29,7 @@ export function Friend() {
       <Stack gap="5">
         <Glass style={styles.bar}>
           <Inline gap="2" align="center" wrap="nowrap">
-            <Link href="/crew" asChild>
-              <Button
-                variant="ghost"
-                tone="neutral"
-                size="lg"
-                accessibilityLabel="Back to the crew"
-              >
-                ←
-              </Button>
-            </Link>
+            <BackButton fallback="/crew" />
             <GlowHeading level="1" size="lg" style={styles.shrink}>
               {friend ? `Hi, I’m ${friend.name}!` : 'Meet the crew'}
             </GlowHeading>
@@ -125,20 +118,16 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
                 ))}
               </ScrollView>
             </Stack>
-          ) : (
-            <Text role="body" tone="secondary">
-              {`📖 ${friend.name}’s own book is coming soon!`}
-            </Text>
-          )}
+          ) : null}
         </Stack>
       </Glass>
 
       <Inline justify="center">
-        <Link href={{ pathname: '/friend', params: { id: next.id } }} asChild>
+        <PushLink href={{ pathname: '/friend', params: { id: next.id } }}>
           <Button tone="accent" size="lg">
             {`Meet ${next.name} →`}
           </Button>
-        </Link>
+        </PushLink>
       </Inline>
     </Stack>
   );

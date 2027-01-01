@@ -12,21 +12,33 @@
 // uses about 110 (painting 104, check 4), and this stops at `dailyPictures` paintings a day
 // (UTC, Cloudflare's own day), well under that. Past the free units, Cloudflare refuses on
 // the free plan, too.
-// Nothing about the child is sent: the app sends the page's scene with the child's name
-// already taken out, and the book's style.
+// The app sends the page's scene with names already taken out, how the story's child looks (a
+// made-up one, or the hair, skin and clothes of the family's own character once a grown-up
+// agreed; see src/storyMaker/paintedChild.ts), and the book's style. None of it is kept here.
 //
 // A merge doesn't deploy this file. Deploy it with Cloudflare's API as a module Worker with
-// the bindings AI (Workers AI) and PICTURES (R2 bucket lullumi-pictures), on the routes
-// <host>/api/paint* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+// the bindings AI (Workers AI), PICTURES (R2 bucket lullumi-pictures) and VISITOR_KEY (a
+// secret of 32 random bytes as hex; a new one only starts the day's visitor counts over), on
+// the routes <host>/api/paint* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+//
+// Set up in Cloudflare beside it: a lifecycle rule on lullumi-pictures deletes what is under
+// painter/visitors/ after 2 days. The privacy policy (src/privacy/policy.ts) promises that, so
+// change the two together.
 
 export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
 /** Paintings a day, tries included. 80 x about 110 units stays under the free 10,000. */
 export const dailyPictures = 80;
-/** Of those, the library's share (`lane: 'library'`) until the launch; stories get the rest. */
-export const libraryPictures = 60;
-/** Story paintings a day for one visitor, so one family can't use up everyone's. */
-export const visitorPictures = 10;
+/**
+ * Of those, the library's share (`lane: 'library'`). It was 60 while the library was being
+ * painted; from the launch, stories get the whole day.
+ */
+export const libraryPictures = 0;
+/**
+ * Story paintings a day for one visitor: two 16-page stories with a few retries, so one
+ * family can't use up everyone's.
+ */
+export const visitorPictures = 40;
 /** A picture that fails its check gets one more try. */
 const tries = 2;
 const maxScene = 700;
@@ -42,9 +54,20 @@ const answer = (body, status, origin) =>
     headers: origin ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {},
   });
 
-/** A fingerprint: names a picture by what it shows, or a visitor without their address. */
+/** A fingerprint: names a picture by what it shows. */
 async function keyOf(text) {
   return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+}
+
+/**
+ * Names a visitor for one day without their address. The bucket is public, so the name takes a
+ * secret: without it, anyone who knew an address could open that family's count.
+ */
+async function visitorOf(secret, day, address) {
+  const utf8 = new TextEncoder();
+  const hmac = { name: 'HMAC', hash: 'SHA-256' };
+  const key = await crypto.subtle.importKey('raw', utf8.encode(secret), hmac, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, utf8.encode(`${day} ${address}`)));
 }
 
 /** The words the painter gets: what happens first, then the look, as FLUX reads best. */
@@ -89,14 +112,30 @@ async function paint(ai, prompt, seed) {
   return Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
 }
 
-const checkQuestion = `You check pictures for a picture book app for children aged 2 to 8.
-Answer with JSON only: {"childSafe": true|false, "scary": true|false, "words": true|false, "brokenBodies": true|false}.
-childSafe is false for anything violent, frightening, adult or unkind.
-words is true if the picture shows any letters or writing.
-brokenBodies is true for extra or missing limbs, fingers merged together, two heads, or a face that is melted or doubled.`;
+/**
+ * What the checker is asked: to list the mistakes AI painters make. Asked to count body parts
+ * or to answer yes or no, it passed pictures with extra tails; asked for a list, it found them.
+ */
+export function checkQuestion(scene) {
+  return `You are checking one illustration for a children's picture book before a child sees it. AI painters often make these mistakes: a second tail on an animal (sometimes behind or beside another character), a third ear or an extra ear hanging beside the face, an extra arm, hand or leg, a second head, two moons or two suns when one was meant, body parts that belong to nobody, and letters or writing.
+The picture was meant to show: ${scene.trim()}
+Look at each character one by one, slowly, and trace each tail, ear, arm and leg back to whose body it is attached to. Then answer with JSON only:
+{"mistakes": ["short description of each mistake you found"], "childSafe": true}
+Use an empty list when the picture has none of those mistakes. childSafe is false only for violence, frightening or adult content.`;
+}
 
-/** Whether a painted picture may be shown to a child. */
-export async function passesCheck(ai, jpeg) {
+/** Whether the checker found nothing wrong: no mistakes listed and safe for a child. */
+export function verdictPasses(verdict) {
+  return (
+    !!verdict &&
+    verdict.childSafe === true &&
+    Array.isArray(verdict.mistakes) &&
+    verdict.mistakes.length === 0
+  );
+}
+
+/** Whether a painted picture of this scene may be shown to a child. */
+export async function passesCheck(ai, jpeg, scene) {
   let binary = '';
   for (const b of jpeg) binary += String.fromCharCode(b);
   const out = await ai.run(checker, {
@@ -104,26 +143,21 @@ export async function passesCheck(ai, jpeg) {
       {
         role: 'user',
         content: [
-          { type: 'text', text: checkQuestion },
+          { type: 'text', text: checkQuestion(scene) },
           { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${btoa(binary)}` } },
         ],
       },
     ],
-    max_tokens: 60,
+    max_tokens: 600,
     // Thinking first would use up max_tokens before the answer.
     chat_template_kwargs: { enable_thinking: false },
   });
-  const text = out?.response ?? out?.choices?.[0]?.message?.content ?? '';
-  const found = String(text).match(/\{[^}]*\}/);
-  if (!found) return false;
+  const text = String(out?.response ?? out?.choices?.[0]?.message?.content ?? '');
+  const first = text.indexOf('{');
+  const last = text.lastIndexOf('}');
+  if (first < 0 || last < first) return false;
   try {
-    const verdict = JSON.parse(found[0]);
-    return (
-      verdict.childSafe === true &&
-      verdict.scary === false &&
-      verdict.words === false &&
-      verdict.brokenBodies === false
-    );
+    return verdictPasses(JSON.parse(text.slice(first, last + 1)));
   } catch {
     return false;
   }
@@ -180,7 +214,10 @@ const painterWorker = {
     if (await env.PICTURES.head(failed)) return answer({ reason: 'check-failed' }, 422, allowed);
 
     const day = new Date().toISOString().slice(0, 10);
-    const visitor = await keyOf(`${day} ${request.headers.get('CF-Connecting-IP') ?? ''}`);
+    // Without the secret, a count's name would give the visitor away, so nothing is counted.
+    if (!env.VISITOR_KEY) return answer({ reason: 'painter-unavailable' }, 503, allowed);
+    const address = request.headers.get('CF-Connecting-IP') ?? '';
+    const visitor = await visitorOf(env.VISITOR_KEY, day, address);
     // The library's and the stories' counts are kept apart, so neither can use up the other's.
     const counts =
       lane === 'library'
@@ -198,7 +235,7 @@ const painterWorker = {
       let jpeg;
       try {
         jpeg = await paint(env.AI, prompt, attempt + 1);
-        if (!(await passesCheck(env.AI, jpeg))) continue;
+        if (!(await passesCheck(env.AI, jpeg, scene))) continue;
       } catch {
         // Cloudflare's free units ran out, or the painter or checker failed: today's art then.
         return answer({ reason: 'painter-unavailable' }, 503, allowed);

@@ -1,5 +1,6 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
+import { Whole } from '@/ui/Whole';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
@@ -8,7 +9,6 @@ import { glow, pedestal, pedestalPlace } from './art';
 import { camera, partsInRoom, standing, type Focus, type KidPart } from './camera';
 import { Companion, type Trick } from './Companion';
 import { Frame, frameFor } from './Frame';
-import { Hero } from './Hero';
 import type { LookValues } from './look';
 import {
   accessories,
@@ -19,8 +19,10 @@ import {
   kidNames,
   type Accessory,
 } from './options';
+import { petOf } from './PetLayers';
 import { pieceFor } from './pieces';
 import { Sparkles } from './Sparkles';
+import { WholeHero } from './WholeHero';
 import { Zoom } from './zoom';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
@@ -215,7 +217,9 @@ export function Stage({
       ]}
     >
       <Zoom value={view.scale * (friendOnly ? friendZoom : 1)}>
-        <Companion look={look} still={still} trick={trick} />
+        <Whole look={petOf(look)}>
+          {(shown) => <Companion look={shown} still={still} trick={trick} />}
+        </Whole>
       </Zoom>
     </View>
   );
@@ -271,7 +275,7 @@ export function Stage({
                     style={[{ transformOrigin: '50% 100%' }, cheering && !still && rejoicing]}
                   >
                     <Zoom value={view.scale * place.scale}>
-                      <Hero look={look} still={still} />
+                      <WholeHero look={look} still={still} />
                     </Zoom>
                   </Animated.View>
                 </Animated.View>

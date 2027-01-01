@@ -3,6 +3,7 @@ import type { StarterStory } from '@/stories/starter/types';
 import type { SchoolGrade } from '@/words/grades';
 
 import type { Habitat } from './ingredients';
+import type { Spark } from './sparks';
 
 /** The five kinds of story a family can ask for, each with its own kind of solution and ending. */
 export const storyKinds = ['silly', 'mystery', 'teamwork', 'galaxy', 'bedtime'] as const;
@@ -47,12 +48,28 @@ export const mascotKinds: Readonly<Record<Companion, string>> = {
   Nova: 'cat',
 };
 
+/** How long a made book can be; `pagesFor` picks its pages within that. A longer one has more happen in it, not more words for the same. */
+export const bookLengths = ['short', 'medium', 'long'] as const;
+export type BookLength = (typeof bookLengths)[number];
+
+export const bookLengthInfo: Readonly<
+  Record<BookLength, { readonly label: string; readonly fewest: number; readonly most: number }>
+> = {
+  short: { label: 'Short', fewest: 8, most: 10 },
+  medium: { label: 'Medium', fewest: 10, most: 14 },
+  long: { label: 'Long', fewest: 14, most: 18 },
+};
+
 /** What a family asks for when they make a story. */
 export interface StoryRequest {
   /** The idea, typed or said: "a dragon who loves pancakes". May be empty. */
   readonly idea: string;
+  /** The little idea it builds on, if the family took one: its plot and cast win over the kind. */
+  readonly spark?: Spark;
   /** The kind of story; picked from the idea when left out. */
   readonly kind?: StoryKind;
+  /** Medium when left out. */
+  readonly length?: BookLength;
   /** Bedtime stories are calm and end with goodnight. Bedtime kind is always bedtime. */
   readonly mood: Mood;
   /** The child's school grade, so ingredients use words the child knows. */
@@ -61,6 +78,16 @@ export interface StoryRequest {
   readonly companion?: Companion;
   /** What this child's earlier stories used, so nouns, places and story parts get a rest. */
   readonly notebook: Notebook;
+}
+
+/** A friend in a made story: how the pages name them, and what a picture of them shows. */
+export interface StoryFriend {
+  /** "Dottie" */
+  readonly name: string;
+  /** "bear" */
+  readonly kind: string;
+  /** "a shy bear with big wings" */
+  readonly look: string;
 }
 
 /** A story made from a request, ready to read like any book on the shelf. */
@@ -72,6 +99,8 @@ export interface MadeStory {
   readonly heard: readonly string[];
   /** The kind of place it happens, for its pictures: "ocean", "forest"; none for anywhere. */
   readonly place?: Habitat;
+  /** Who the child meets in it, besides our mascots, for its pictures. */
+  readonly friends: readonly StoryFriend[];
   /** What to write in the child's notebook. */
   readonly entry: NotebookEntry;
 }

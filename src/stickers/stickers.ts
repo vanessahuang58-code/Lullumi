@@ -144,7 +144,14 @@ export const placeSticker = new Endpoint(
   { schema: StickerBook, name: 'placeSticker', sideEffect: true },
 );
 
-/** The claw machine's catch: the friend on the sticker just won, unless it is already on its page. */
+/** A sticker won in a game: the friend the child caught. */
+export const winSticker = new Endpoint(
+  async (friend: StickerFriend) =>
+    changeStickers((now) => ({ ...now, stickers: [...now.stickers, { friend, gold: false }] })),
+  { schema: StickerBook, name: 'winSticker', sideEffect: true },
+);
+
+/** The claw machine's catch after a book: the friend on the sticker just won, unless it is already on its page. */
 export const chooseFriend = new Endpoint(
   async (friend: StickerFriend) =>
     changeStickers((now) => ({

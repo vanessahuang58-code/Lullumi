@@ -6,6 +6,8 @@ import Animated, { css } from 'react-native-reanimated';
 import { GiftBox } from '@/prizes/MysteryPrize';
 import { PrizeShelf, usePrizeWaiting } from '@/prizes/PrizeShelf';
 import { reward } from '@/theme/palette';
+import { buttonGlow } from '@/ui/buttonGlow';
+import { Livens } from '@/ui/Livens';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
@@ -25,7 +27,12 @@ export function Present({ scene }: { readonly scene: Scene }) {
       <View style={styles.over}>
         <View style={styles.card}>
           <PrizeShelf />
-          <Button tone="accent" variant="solid" onPress={() => setOpen(false)}>
+          <Button
+            tone="accent"
+            variant="solid"
+            style={[buttonGlow.bright, styles.back]}
+            onPress={() => setOpen(false)}
+          >
             Back to my planet
           </Button>
         </View>
@@ -46,16 +53,18 @@ export function Present({ scene }: { readonly scene: Scene }) {
         !still && motion.hopping,
       ]}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Open my present"
-        onPress={() => setOpen(true)}
-        style={styles.button}
-      >
-        <View style={{ transformOrigin: 'top left', transform: [{ scale }], ...box }}>
-          <GiftBox index={2} />
-        </View>
-      </Pressable>
+      <Livens round={20} style={StyleSheet.absoluteFill}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open my present"
+          onPress={() => setOpen(true)}
+          style={styles.button}
+        >
+          <View style={{ transformOrigin: 'top left', transform: [{ scale }], ...box }}>
+            <GiftBox index={2} />
+          </View>
+        </Pressable>
+      </Livens>
     </Animated.View>
   );
 }
@@ -71,6 +80,7 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: 'rgba(20, 12, 70, 0.55)',
   },
+  back: { alignSelf: 'center' },
   card: { gap: 14, alignItems: 'center', maxWidth: 520 },
 });
 

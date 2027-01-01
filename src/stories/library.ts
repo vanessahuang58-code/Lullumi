@@ -801,7 +801,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'bedtime',
     genre: 'sleepy',
     blurb:
-      'Every night Grandma Hoo the owl reads bedtime stories to the forest babies, but tonight she can’t find her reading glasses anywhere. You, Lumi and Dream go on a quiet, moonlit search.',
+      'Every night Grandma Hoo the owl reads bedtime stories to the forest babies, but tonight she can’t find her reading glasses anywhere. You and Lumi go on a quiet, moonlit search.',
     pages: 12,
     load: () => import('./starter/owl-who-read-bedtime-stories'),
   },
@@ -852,7 +852,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'sleepy',
     blurb:
       'Every night the flowers in the Lullaby Garden sing the world to sleep. But tonight the wind has blown their song away, and glowing notes are scattered everywhere, from the brook to the owl’s tree.',
-    pages: 12,
+    pages: 14,
     load: () => import('./starter/lullaby-garden'),
   },
   {
@@ -922,7 +922,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'magic',
     blurb:
       'Behind a little green door in an old wall, you find a greenhouse full of flowers made of glass. Grandpa Fern the mole says they used to sparkle and sing, but now they’re dull and silent.',
-    pages: 12,
+    pages: 14,
     load: () => import('./starter/glass-flower-garden'),
   },
   {
@@ -1056,16 +1056,6 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/lion-who-hated-losing'),
   },
   {
-    id: 'little-kangaroos-first-day',
-    title: 'The Little Kangaroo’s First Day',
-    mood: 'daytime',
-    genre: 'feelings',
-    blurb:
-      'It’s Kip the joey’s very first day at Bush School, and his tummy is full of butterflies. At the gate, he dives straight back into Mum’s pouch. “I don’t want to go!”',
-    pages: 12,
-    load: () => import('./starter/little-kangaroos-first-day'),
-  },
-  {
     id: 'mouse-and-the-new-baby',
     title: 'The Mouse and the New Baby',
     mood: 'daytime',
@@ -1102,7 +1092,7 @@ export const library: readonly LibraryEntry[] = [
     genre: 'feelings',
     blurb:
       'A new bunny called Clover moves into the burrow on the hill. She has one floppy ear and speaks different words, and the other bunnies whisper but don’t ask her to play.',
-    pages: 12,
+    pages: 14,
     load: () => import('./starter/new-bunny-at-the-burrow'),
   },
   {
@@ -2166,6 +2156,26 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/weaver-girl-and-the-magpie-bridge'),
   },
   {
+    id: 'fish-who-said-yes',
+    title: 'The Fish Who Said Yes',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'A shiny talking fish can never say no, so grumpy old Marta wishes for a roof, a house, a castle and a hundred trumpets. Only {name} sees that every wish costs the fish one of his rainbow scales, and asks the question nobody has ever asked him.',
+    pages: 16,
+    load: () => import('./starter/fish-who-said-yes'),
+  },
+  {
+    id: 'girl-who-came-in-with-the-tide',
+    title: 'The Girl Who Came In With the Tide',
+    mood: 'bedtime',
+    genre: 'fairytales',
+    blurb:
+      'Isla finds a silver coat on the beach and hides it. That night a girl with sea-dark eyes knocks at the door, looking for something she has lost. She becomes Isla’s best friend, and {name} begins to guess who she really is.',
+    pages: 18,
+    load: () => import('./starter/girl-who-came-in-with-the-tide'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',
@@ -3136,6 +3146,76 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/brave-little-pea'),
   },
   {
+    id: 'i-am-about-to-pop',
+    title: 'I Am About to Pop!',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Big Boom, the world’s most confident popcorn seed, tells {name} to cover both ears, because it is about to POP. Any second now. Any second. Then all the others pop first.',
+    pages: 16,
+    load: () => import('./starter/i-am-about-to-pop'),
+  },
+  {
+    id: 'best-by-friday',
+    title: 'Best by Friday',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Margo the milk carton reads “BEST BY FRIDAY” on her own top and thinks she has four days to become the best at something. Mustard, who has been in the fridge for years, tries to explain.',
+    pages: 16,
+    load: () => import('./starter/best-by-friday'),
+  },
+  {
+    id: 'we-are-not-babies',
+    title: 'We Are Not Babies!',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'When {name} opens a bag of baby carrots and says “Aww,” it is a big mistake. They have jobs, ties and a parsley mustache. They also really, really need a nap.',
+    pages: 16,
+    load: () => import('./starter/we-are-not-babies'),
+  },
+  {
+    id: 'great-toastini',
+    title: 'The Great Toastini (Always Lands Butter Side Down)',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. This time, {name} runs the show, and everyone guesses before each splat.',
+    pages: 16,
+    load: () => import('./starter/great-toastini'),
+  },
+  {
+    id: 'more-cake-please-love-your-tooth',
+    title: 'More Cake, Please! Love, Your Tooth',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Harriet the hippo gets a letter from her own tooth, and all he wants is cake, toffee and candy. Then Monty gets a little hole, and nine hundred Sugar Bugs move in.',
+    pages: 16,
+    load: () => import('./starter/more-cake-please-love-your-tooth'),
+  },
+  {
+    id: 'i-dont-like-kids',
+    title: 'I Don’t Like Kids (I’ve Never Tried One)',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Gus is a picky green bean. He likes butter, his blue bowl and nothing new. Then {name} sits down right in front of him, and they both say “Yuck!” at the very same time.',
+    pages: 16,
+    load: () => import('./starter/i-dont-like-kids'),
+  },
+  {
+    id: 'dumpling-who-got-bored',
+    title: 'The Dumpling Who Ran Away From Grandma’s',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Tuck the dumpling is tired of counting spoons in Grandma Lin’s warm kitchen, so he rolls out into the snow to find some fun. The world is big and cold, and everyone he meets thinks he’s a snack.',
+    pages: 16,
+    load: () => import('./starter/dumpling-who-got-bored'),
+  },
+  {
     id: 'muffin-who-bragged',
     title: 'The Muffin Who Bragged',
     mood: 'daytime',
@@ -3878,7 +3958,7 @@ export const library: readonly LibraryEntry[] = [
   {
     id: 'backyard-camping-on-mars',
     title: 'Backyard Camping on Mars',
-    mood: 'daytime',
+    mood: 'bedtime',
     genre: 'adventure',
     blurb:
       '5, 4, 3, 2, 1… blast off! {name}’s family camps in the back garden, which is Mars tonight. Dad has packed fourteen torches “just in case.” When a real thunderstorm rolls in, the mission is far from over.',
@@ -5046,6 +5126,36 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'sisters-who-knitted-the-snow',
+    title: 'The Sisters Who Knitted the Snow',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Two old sisters knit clouds into snow with the magic in their hands. Rilla’s magic is wild, Odile’s is neat, and when they stop sharing it, {name} has to find out what makes snow warm.',
+    pages: 16,
+    load: () => import('./starter/sisters-who-knitted-the-snow'),
+  },
+  {
+    id: 'night-we-listened-to-the-waves',
+    title: 'The Night We Listened to the Waves',
+    mood: 'bedtime',
+    genre: 'adventure',
+    blurb:
+      'Selina has water magic that splashes whenever she talks, and she talks a lot. When clouds hide the stars on a night sail in the Marshall Islands, {name} helps her calm the water so they can feel the way in the waves, as sailors there really learned to do.',
+    pages: 16,
+    load: () => import('./starter/night-we-listened-to-the-waves'),
+  },
+  {
+    id: 'lin-floats-off-again',
+    title: 'Lin Floats Off Again',
+    mood: 'daytime',
+    genre: 'heroes',
+    blurb:
+      'Lin the flying squirrel wants to be good at kung fu, but every little push sends her floating off. When a huge, huffing giant blocks the mountain road, {name} helps Lin find out what floating is good for, and why the giant is so cross.',
+    pages: 16,
+    load: () => import('./starter/lin-floats-off-again'),
+  },
+  {
     id: 'merlin-is-not-lost',
     title: 'Merlin Is Not Lost',
     mood: 'daytime',
@@ -5084,6 +5194,146 @@ export const library: readonly LibraryEntry[] = [
       'It’s Picture Day, and there is a new tree by the school gate. It has ears, and it’s wearing a bow tie. Soon {name} finds out why Stretch the giraffe would rather be a tree, and has an idea that gets his whole face into the picture.',
     pages: 16,
     load: () => import('./starter/stretch-is-not-a-tree'),
+  },
+  {
+    id: 'minute-that-wouldnt-leave',
+    title: 'The Minute That Wouldn’t Leave',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For New Year’s Eve. The whole town counts down to midnight, and nothing happens. It’s still 11:59. Up in the clock tower, {name} finds the very last minute of the year, holding on to the big hand with both arms. It won’t go, because it thinks that everybody will forget it.',
+    pages: 20,
+    load: () => import('./starter/minute-that-wouldnt-leave'),
+  },
+  {
+    id: 'garden-where-you-mustnt-sneeze',
+    title: 'The Garden Where You Mustn’t Sneeze',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Horace the rhinoceros promised his grandpa that he’d keep the glass flowers safe. But the glass is getting thinner every year, so there’s no running near his garden, no laughing, no sneezing, and no children. Then {name}’s kite gets stuck in a tree, and somebody tall has to come out and help. And Horace, who’s the grumpiest rhinoceros for miles, says that he’ll do it for FIVE minutes. And then a butterfly lands on the end of his nose.',
+    pages: 30,
+    load: () => import('./starter/garden-where-you-mustnt-sneeze'),
+  },
+  {
+    id: 'blanket-that-made-it-night',
+    title: 'The Blanket That Made It Night',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Grandma sends {name} a blanket made of night. Pull it up, and it’s night for the whole town. Kick it off, and it’s morning. It would be the best present ever, except that {name} kicks. By midnight, the baker has made breakfast four times, and he’d like a word.',
+    pages: 20,
+    load: () => import('./starter/blanket-that-made-it-night'),
+  },
+  {
+    id: 'giraffe-who-saw-it-coming',
+    title: 'The Giraffe Who Saw It Coming',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Otis the giraffe can see over every wall on Button Lane, so he knows what’s in all the presents, and he tells everybody. He can even stick his neck onto the next page to see what’s coming. Nobody has ever surprised him. Then {name} thinks of the one place where he never looks.',
+    pages: 20,
+    load: () => import('./starter/giraffe-who-saw-it-coming'),
+  },
+  {
+    id: 'puddle-kid-wont-copy',
+    title: 'The Puddle Kid Won’t Copy',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Every day of its life, {name}’s reflection has copied whatever {name} does. Today, in a puddle, it folds its arms and says no. It wants to go first. So {name} has to copy the puddle kid, and that’s how the boot ends up on {name}’s head.',
+    pages: 20,
+    load: () => import('./starter/puddle-kid-wont-copy'),
+  },
+  {
+    id: 'dandelion-goes-to-court',
+    title: 'The Dandelion Goes to Court',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For Earth Day. Mr. Prout has a perfect lawn, and a dandelion right in the middle of it. He wants it gone. The dandelion wants a lawyer. {name} takes the case, and the first witness is a bee.',
+    pages: 20,
+    load: () => import('./starter/dandelion-goes-to-court'),
+  },
+  {
+    id: 'ant-4012-steps-out-of-line',
+    title: 'Ant 4,012 Steps Out of Line',
+    mood: 'daytime',
+    genre: 'adventure',
+    blurb:
+      'Five thousand ants walk in a line, and every one of them has a number. Ant 4,012 has had enough of looking at the back of Ant 4,011. So she steps out, and she has the best day of her life with {name}. Then it gets dark, and nobody that she meets knows who she is.',
+    pages: 20,
+    load: () => import('./starter/ant-4012-steps-out-of-line'),
+  },
+  {
+    id: 'reindeer-who-took-the-bus',
+    title: 'The Reindeer Who Took the Bus',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For Christmas. Juniper the reindeer lives in New York, and she doesn’t fly. She takes the bus. The other reindeer think that it’s the funniest thing they’ve ever heard. Then comes a Christmas Eve when Santa can’t land anywhere without being seen, and somebody has to show him how to ride.',
+    pages: 20,
+    load: () => import('./starter/reindeer-who-took-the-bus'),
+  },
+  {
+    id: 'my-shadow-had-ice-cream-without-me',
+    title: 'My Shadow Had Ice Cream Without Me',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'One sunny day in the park, {name} looks down, and there’s no shadow there. It’s over by the ice cream truck, and it’s having a chocolate cone. Then it’s dancing in the fountain. It’s having the best day of its life, and it’s doing it without {name}. What on earth is going on?',
+    pages: 20,
+    load: () => import('./starter/my-shadow-had-ice-cream-without-me'),
+  },
+  {
+    id: 'moms-first-day',
+    title: 'Mom’s First Day',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Kip the little kangaroo loves his first day at Bush School. It’s his mom who can’t manage. There’s a new bush in the classroom, and it’s crying. There’s a new boy called Kevin, and he’s six feet tall.',
+    pages: 20,
+    load: () => import('./starter/moms-first-day'),
+  },
+  {
+    id: 'do-not-water-the-naps',
+    title: 'Do Not Water the Naps',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'In Miss Drowse’s garden, naps grow on stems, and there’s only one rule. Do not water the naps. Then {name} gives a droopy one a drink. By three o’clock, there are naps as big as houses floating over the village, everybody’s asleep in the middle of something, and there’s only one person left awake to fix it.',
+    pages: 18,
+    load: () => import('./starter/do-not-water-the-naps'),
+  },
+  {
+    id: 'rainbow-called-in-sick',
+    title: 'The Rainbow Called In Sick',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Rainbow has a cold, and there’s a rainbow due at four o’clock. {name} has to find somebody to do the job, and fast. The zebra has the wrong stripes. The traffic light only does three. The flamingo has brought her own spotlight.',
+    pages: 20,
+    load: () => import('./starter/rainbow-called-in-sick'),
+  },
+  {
+    id: 'there-it-is-its-a-melon',
+    title: 'There It Is! (It’s a Melon)',
+    mood: 'bedtime',
+    genre: 'seasons',
+    blurb:
+      'For Ramadan and Eid. Noor the lantern wants to be the very first to see the new moon. So she shouts, “There it is!” and the whole street runs out to look. It’s a melon. Then she shouts again. By the time that the real moon comes, who’s going to believe her?',
+    pages: 20,
+    load: () => import('./starter/there-it-is-its-a-melon'),
+  },
+  {
+    id: 'pumpkin-who-couldnt-be-scary',
+    title: 'The Pumpkin Who Couldn’t Be Scary',
+    mood: 'daytime',
+    genre: 'seasons',
+    blurb:
+      'For Halloween. Gus the pumpkin has the friendliest face on the street, and that’s a problem, because the pumpkins on the porch are professionals. They give him a job interview. He fails it. Then {name} hears somebody crying in the dark, and it turns out to be a real monster.',
+    pages: 20,
+    load: () => import('./starter/pumpkin-who-couldnt-be-scary'),
   },
   {
     id: 'passport-with-no-stamps',
@@ -5814,6 +6064,116 @@ export const library: readonly LibraryEntry[] = [
       'Detective Cheddar the mouse and {name} follow five true clues to find out what E. B. White carried from his Maine farm to New York in a candy box, and how a real barn spider led to “Charlotte’s Web.”',
     pages: 10,
     load: () => import('./starter/true-stories/the-case-of-the-candy-box'),
+  },
+  {
+    id: 'star-in-the-lost-and-found',
+    title: 'The Star in the Lost and Found',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Luna the wolf pup wakes up, and the gold star on her head has gone out for a walk without her. There’s only one place to look: the Lumiverse Lost and Found, where a very strict heron keeps everything that anybody ever lost. But Luna’s star isn’t the only one there. There are nine hundred of them, and she has to prove which one is hers.',
+    pages: 18,
+    load: () => import('./starter/lumiverse/star-in-the-lost-and-found'),
+  },
+  {
+    id: 'barnabys-dream-got-out',
+    title: 'Barnaby’s Dream Got Out',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Barnaby the bear is such a good sleeper that his dreams leak out of his ear, and whatever he dreams becomes real. First there’s a river of maple syrup. Then there are dancing pancakes. The whole village loves it. But then Barnaby starts to have a bad dream, and somebody’s got to go in and help him.',
+    pages: 18,
+    load: () => import('./starter/lumiverse/barnabys-dream-got-out'),
+  },
+  {
+    id: 'case-of-the-green-moon',
+    title: 'The Case of the Green Moon',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Somebody has painted the moon green. They’ve painted the pond purple, and they’ve done something terrible to the mayor’s hat. Nova the cat is on the case, with her whiskers, her notebook and her very good assistant, {name}. There are clues everywhere. But the more that they chase the painter, the more colorful it gets.',
+    pages: 18,
+    load: () => import('./starter/lumiverse/case-of-the-green-moon'),
+  },
+  {
+    id: 'cloud-on-stretchs-head',
+    title: 'There Is a Cloud on Stretch’s Head',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Stretch the giraffe is very tall and very shy, and he doesn’t like to be looked at. So it’s a bad day for a small lost cloud to sit down on his head, because it thinks that he’s a mountain. When it’s happy, it snows on him. When it’s sad, it rains. Now everybody’s looking. How do you tell a cloud that you’re not a mountain?',
+    pages: 17,
+    load: () => import('./starter/lumiverse/cloud-on-stretchs-head'),
+  },
+  {
+    id: 'blanket-that-wanted-a-day-off',
+    title: 'The Blanket That Wanted a Day Off',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Gumdrop the koala has never slept one single night without his soft blue blanket. Then he finds a note on his pillow. The blanket has gone on vacation. It sends postcards: “I was a sail!” and “I was a cape!” Gumdrop tries a towel, a scarf and a pancake. Nothing works. And then comes a postcard that says HELP.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/blanket-that-wanted-a-day-off'),
+  },
+  {
+    id: 'all-the-way-down-in-maples-bag',
+    title: 'All the Way Down in Maple’s Bag',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Maple the red panda never throws anything away, and never gives anything back. It all goes in the bag. When {name}’s lucky button falls in, there’s only one thing to do: climb in after it, past the string, past the spoons, all the way down to a country that nobody knew was there. It’s ruled by a sock. And he has some questions about Maple’s rules.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/all-the-way-down-in-maples-bag'),
+  },
+  {
+    id: 'town-on-mimis-back',
+    title: 'The Town on Mimi’s Back',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Mimi the turtle is a hundred years old, and he has an itch. It’s right in the middle of his shell, in the moss, where he can’t reach. So {name} gets a magnifying glass and has a look. There’s a town in there. It has a bakery and a mayor, and it’s drilling a well. And it has no idea that the world has a face.',
+    pages: 16,
+    load: () => import('./starter/lumiverse/town-on-mimis-back'),
+  },
+  {
+    id: 'bramble-goes-to-the-end-of-the-world',
+    title: 'Bramble Goes to the End of the World',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Bramble the hedgehog worries about everything, so when she hears that the world has an end, she has to go and check it. (What if somebody falls off?) She packs a rope, a whistle and eleven sandwiches. But the end of the world has a gift shop. It also has a gate. And behind the gate, every “what if” comes true.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/bramble-goes-to-the-end-of-the-world'),
+  },
+  {
+    id: 'tinys-egg-hatches-a-moon',
+    title: 'Tiny’s Egg Hatches a Moon',
+    mood: 'bedtime',
+    genre: 'friends',
+    blurb:
+      'Tiny is the biggest dinosaur in the valley, and he breaks everything that he touches. BOOM. Sorry. So nobody can believe it when he finds an egg, and keeps it safe for nine whole days. Then it hatches. It isn’t a dinosaur. It’s a moon. It’s very small, it’s very bright, and it thinks that Tiny is its mother.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/tinys-egg-hatches-a-moon'),
+  },
+  {
+    id: 'finally-the-story-about-the-goat',
+    title: 'Finally, the Story About the Goat',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Sparky the dragon has been saying “Did I ever tell you about the goat?” for years. Tonight, he’s finally going to tell it. There’s a storm, a pirate and a goat as tall as a mountain. There’s only one problem. The goat’s here. She’s called Winifred, she’s quite small, and that isn’t what happened.',
+    pages: 17,
+    load: () => import('./starter/lumiverse/finally-the-story-about-the-goat'),
+  },
+  {
+    id: 'asked-for-a-plumber-got-a-unicorn',
+    title: 'We Asked for a Plumber and Got a Unicorn',
+    mood: 'daytime',
+    genre: 'friends',
+    blurb:
+      'Grandpa’s sink won’t stop dripping, so he calls a plumber. What he gets is Opal, a unicorn with a toolbox, who puts one ear on the pipe and says, “It isn’t broken. It’s sad.” Grandpa thinks that this is nonsense. Then the bathtub starts to cry. Then the whole house does. And Grandpa is the only one who says that he’s fine. This is a funny book about something sad: missing Grandma, who died in the spring.',
+    pages: 16,
+    load: () => import('./starter/lumiverse/asked-for-a-plumber-got-a-unicorn'),
   },
   {
     id: 'cinderella',

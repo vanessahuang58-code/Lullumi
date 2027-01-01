@@ -1,8 +1,5 @@
-import { spokenWord, tokens, type Token } from './words';
-
-/** How much the storyteller reads before it is the child's turn to say it back. */
-export const echoSizes = ['few', 'one'] as const;
-export type EchoSize = (typeof echoSizes)[number];
+import { sentences } from './recorded';
+import { tokens, type Token } from './words';
 
 /** How long the child has to say a bit before the storyteller goes on. */
 export const echoWaits = ['normal', 'longer'] as const;
@@ -38,22 +35,37 @@ const leaning = set(
 const articles = set('a an the');
 const verbs = set('is was were are be been can could will would');
 
-/** Cuts a page into the bits it is read in: a few words that belong together, or word by word. */
-export function echoBits(text: string, size: EchoSize): readonly EchoBit[] {
+/**
+ * The bits of a page the storyteller can say: a few words at a time where those
+ * were recorded, and the whole sentence, which every recorded book has, where not.
+ */
+export function bitsToSay(text: string, recorded: ReadonlySet<string>): readonly EchoBit[] {
+  const bits = echoBits(text);
+  let from = 0;
+  return sentences(text).flatMap((say) => {
+    const start = from;
+    from += tokens(say).length;
+    const inside = bits.filter((bit) => bit.from >= start && bit.from < from);
+    if (inside.every((bit) => recorded.has(bit.say))) return inside;
+    return [{ say, from: start, to: from }];
+  });
+}
+
+/** Cuts a page into the bits it is read in: a few words that belong together. */
+export function echoBits(text: string): readonly EchoBit[] {
   const words = tokens(text);
   const bits: EchoBit[] = [];
   const add = (from: number, to: number) => {
     const printed = words.slice(from, to);
     // A mark alone, like "—", is nothing to say.
     if (printed.every(({ word }) => word === '')) return;
-    const cut = size === 'one' ? (to - from > 1 ? 1 : undefined) : bestCut(printed);
+    const cut = bestCut(printed);
     if (cut !== undefined) {
       add(from, from + cut);
       add(from + cut, to);
       return;
     }
-    const said = printed.map((token) => token.text).join(' ');
-    bits.push({ say: size === 'one' ? spokenWord(said) : said, from, to });
+    bits.push({ say: printed.map((token) => token.text).join(' '), from, to });
   };
   // A sentence is cut at its commas, unless the parts are short enough to say together.
   let from = 0;

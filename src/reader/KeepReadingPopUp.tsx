@@ -9,6 +9,7 @@ import { Sky } from '@/dashboard/Sky';
 import { getModeSettings, getTonight, nightOf } from '@/modes/settings';
 import type { TimeOfDay } from '@/modes/time';
 import { timeForMood, useClock } from '@/modes/useMode';
+import { moodsOf } from '@/stories/catalog';
 import { brand, playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -33,10 +34,12 @@ let offered = false;
 export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
   const { dayFrom, storiesPerNight } = useSuspense(getModeSettings);
   const night = useClock((now) => nightOf(now, dayFrom), `${dayFrom}`);
-  const { finished } = useSuspense(getTonight, { night });
+  const { finished, sleepy } = useSuspense(getTonight, { night });
   // Only a book that opens now: the others sleep, and so do all of them after the night's last one.
-  const asleep = time === 'night' && finished >= storiesPerNight;
-  const book = useOpenBooks().find(({ mood }) => !asleep && timeForMood[mood] === time);
+  const asleep = time === 'night' && (finished >= storiesPerNight || sleepy);
+  const book = useOpenBooks().find(
+    (left) => !asleep && moodsOf(left).some((mood) => timeForMood[mood] === time),
+  );
   const [open, setOpen] = useState(() => !offered && book !== undefined);
   useEffect(() => {
     offered = true;

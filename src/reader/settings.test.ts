@@ -1,13 +1,17 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { loadSaved, save } from '@/storage/device';
+
 import {
   Bookmark,
+  bookLengthOf,
+  bookLookOf,
   getOpenBooks,
   letGoOfOpenBook,
   nameSoundOf,
-  pageWaits,
   ReaderSettings,
   savePlace,
+  saveReaderSettings,
 } from './settings';
 import { pagesBeforeRest } from './steps';
 
@@ -76,6 +80,20 @@ describe('how to say the name', () => {
   );
 });
 
+describe('how books look', () => {
+  it('goes by the grade until a grown-up picks', () => {
+    expect(bookLookOf({ bookLook: null, grade: '2' })).toBe('picture');
+    expect(bookLookOf({ bookLook: null, grade: '3' })).toBe('open');
+    expect(bookLookOf({ bookLook: 'picture', grade: '5' })).toBe('picture');
+    expect(bookLookOf({ bookLook: 'chapter', grade: 'K' })).toBe('chapter');
+  });
+
+  it('drops a saved look this version doesn’t know', () => {
+    expect(ReaderSettings.process({ bookLook: 'scroll' } as never)).not.toHaveProperty('bookLook');
+    expect(ReaderSettings.process({ bookLook: 'open' }).bookLook).toBe('open');
+  });
+});
+
 describe('ReaderSettings', () => {
   it('keeps a saved grade and word stretch', () => {
     expect(ReaderSettings.process({ name: 'Arya', grade: '2', words: 'harder' })).toEqual({
@@ -108,11 +126,12 @@ describe('ReaderSettings', () => {
   });
 
   it('keeps how to repeat after the storyteller, and drops answers it does not know', () => {
-    const echo = { echoSize: 'one', echoWait: 'longer', echoAsked: true } as const;
+    const echo = { echoWait: 'longer', echoExplained: true } as const;
     expect(ReaderSettings.process(echo)).toEqual({ id: 'reader', name: '', ...echo });
-    expect(ReaderSettings.process({ echoSize: 'all', echoWait: 9, echoAsked: 1 } as never)).toEqual(
-      { id: 'reader', name: '' },
-    );
+    expect(ReaderSettings.process({ echoWait: 9, echoExplained: 1 } as never)).toEqual({
+      id: 'reader',
+      name: '',
+    });
   });
 
   it('drops easier or harder words a grade has no version for', () => {
@@ -140,31 +159,44 @@ describe('ReaderSettings', () => {
       ReaderSettings.process({
         name: 'Arya',
         wordHelp: false,
-        readAloud: 'every',
-        readAloudWhat: 'sometimes' as never,
-        passLevel: 'close',
-        readAloudAtBedtime: 'yes' as never,
-      }),
+        autopilot: false,
+        wordLevel: '2',
+        feltInARow: 'many',
+        pageWait: 'sometimes' as never,
+        echoWait: 'longer',
+      } as never),
     ).toEqual({
       id: 'reader',
       name: 'Arya',
-      wordHelp: false,
-      readAloud: 'every',
-      passLevel: 'close',
+      autopilot: false,
+      wordLevel: '2',
+      echoWait: 'longer',
     });
   });
 });
 
-describe('pageWaits', () => {
-  it('waits on every third page for "Sometimes" and every page for "Every page"', () => {
-    expect([0, 1, 2, 3, 4].map((page) => pageWaits('some', page))).toEqual([
-      false,
-      true,
-      false,
-      false,
-      true,
-    ]);
-    expect(pageWaits('every', 0)).toBe(true);
-    expect(pageWaits('off', 1)).toBe(false);
+describe('saveReaderSettings', () => {
+  it('starts the word level over for a new grade, and keeps it for anything else', async () => {
+    save('reader-settings', { name: 'Mia', grade: '1', wordLevel: '3', feltInARow: 2 });
+    await saveReaderSettings({ name: 'Mia Rose', grade: '1', words: 'right' });
+    expect(loadSaved('reader-settings')).toMatchObject({ wordLevel: '3', feltInARow: 2 });
+    await saveReaderSettings({ grade: '2' });
+    expect(loadSaved('reader-settings')).toMatchObject({ wordLevel: null, feltInARow: 0 });
+  });
+});
+
+describe('pageWait', () => {
+  it('is on until a grown-up turns it off', () => {
+    expect(new ReaderSettings().pageWait).toBe(true);
+    expect(ReaderSettings.process({ pageWait: false }).pageWait).toBe(false);
+    expect(ReaderSettings.process({ pageWait: 'no' as never })).not.toHaveProperty('pageWait');
+  });
+});
+
+describe('bookLengthOf', () => {
+  it('is short for the youngest until the family picks', () => {
+    expect(bookLengthOf({ bookLength: null, grade: 'K' })).toBe('short');
+    expect(bookLengthOf({ bookLength: null, grade: '1' })).toBe('medium');
+    expect(bookLengthOf({ bookLength: 'long', grade: 'pre' })).toBe('long');
   });
 });

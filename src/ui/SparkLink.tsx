@@ -20,16 +20,19 @@ interface Look {
 /** A glowing link in the playful lettering. */
 export function SparkLink({
   href,
+  dismissTo,
   onPress,
   children,
   ...look
 }: Look & {
   readonly href: Href;
+  /** Returns to that page if the family came through it, instead of opening it again. */
+  readonly dismissTo?: boolean;
   readonly onPress?: () => void;
   readonly children: string;
 }) {
   return (
-    <Link href={href} onPress={onPress} asChild>
+    <Link href={href} dismissTo={dismissTo} onPress={onPress} asChild>
       <SparkButton {...look}>{children}</SparkButton>
     </Link>
   );

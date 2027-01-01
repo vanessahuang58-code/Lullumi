@@ -12,6 +12,7 @@ import { MyHero } from '@/avatar/MyHero';
 import type { TimeOfDay } from '@/modes/time';
 import { brand, playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
+import { Livens } from '@/ui/Livens';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
@@ -78,53 +79,64 @@ export function OnMyPlanet({ scene, time }: { readonly scene: Scene; readonly ti
           !still && motion.glowing,
         ]}
       />
-      <Link href="/avatar" asChild>
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel="Dress up my character"
-          style={{
-            position: 'absolute',
-            left: feet.x - child * 0.48,
-            top: feet.y - child,
-            width: child * 0.62,
-            height: child,
-            alignItems: 'center',
-          }}
-        >
-          <Animated.View style={[styles.standing, !still && motion.breathing]}>
-            <MyHero show="whole" size={child} otherwise={<NoCharacterYet />} />
-          </Animated.View>
-        </Pressable>
-      </Link>
-      <Link href={{ pathname: '/avatar', params: { friend: '1' } }} asChild>
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel="Dress up my companion"
-          style={{
-            position: 'absolute',
-            left: feet.x + child * 0.17,
-            top: feet.y - pet,
-            width: pet,
-            height: pet,
-            // Every friend is painted looking right and a little up; turned round,
-            // it looks at its owner (Vanessa, 12-28).
-            transform: [{ scaleX: -1 }],
-          }}
-        >
-          <View
-            pointerEvents="none"
+      <Livens
+        style={{
+          position: 'absolute',
+          left: feet.x - child * 0.48,
+          top: feet.y - child,
+          width: child * 0.62,
+          height: child,
+          transformOrigin: '50% 100%',
+        }}
+      >
+        <Link href="/avatar" asChild>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Dress up my character"
+            style={{ flex: 1, alignItems: 'center' }}
+          >
+            <Animated.View style={[styles.standing, !still && motion.breathing]}>
+              <MyHero show="whole" size={child} otherwise={<NoCharacterYet />} />
+            </Animated.View>
+          </Pressable>
+        </Link>
+      </Livens>
+      <Livens
+        style={{
+          position: 'absolute',
+          left: feet.x + child * 0.17,
+          top: feet.y - pet,
+          width: pet,
+          height: pet,
+          transformOrigin: '50% 100%',
+        }}
+      >
+        <Link href={{ pathname: '/avatar', params: { friend: '1' } }} asChild>
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel="Dress up my companion"
             style={{
-              position: 'absolute',
-              left: pet / 2 - stage.cx * scale,
-              top: pet - stage.bottom * scale,
-              transformOrigin: 'top left',
-              transform: [{ scale }],
+              flex: 1,
+              // Every friend is painted looking right and a little up; turned round,
+              // it looks at its owner (Vanessa, 12-28).
+              transform: [{ scaleX: -1 }],
             }}
           >
-            <Companion look={look} still={still} trick={null} />
-          </View>
-        </Pressable>
-      </Link>
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                left: pet / 2 - stage.cx * scale,
+                top: pet - stage.bottom * scale,
+                transformOrigin: 'top left',
+                transform: [{ scale }],
+              }}
+            >
+              <Companion look={look} still={still} trick={null} />
+            </View>
+          </Pressable>
+        </Link>
+      </Livens>
     </>
   );
 }

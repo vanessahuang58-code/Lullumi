@@ -162,6 +162,8 @@ export function paintedOutfit(kid: Kid, outfit: number): number {
  * bald, so the hair of the closest style with sides shows instead.
  */
 const sidesUnderHat: Readonly<Partial<Record<Kid, Readonly<Record<string, string>>>>> = {
+  // A tail tied where a hat sits hangs lower instead, as a real one would.
+  girl: { 'High ponytail': 'Low ponytail' },
   boy: {
     'Side part': 'Slick back',
     'Spiky top': 'Slick back',
@@ -270,7 +272,7 @@ export const eyeColors: readonly Named[] = [
 export const smiles = ['Sweet', 'Happy', 'Big grin', 'Cheeky', 'Surprised', 'Shy'] as const;
 
 /** Face shapes, in the order of each kid's `faces` in ./art. */
-export const faceShapes = ['Round', 'Wide cheeks', 'Slim', 'Angular', 'Round cheeks'] as const;
+export const faceShapes = ['Round', 'Slim', 'Round cheeks'] as const;
 
 /** How tall the kid stands: its name and its size on the stage. */
 export const heights = [
@@ -624,6 +626,29 @@ const freeAccessories = [
   { name: 'Star necklace', place: 'neck', sheet: 'piece', frame: 'starNecklace' },
   { name: 'Bow tie', place: 'neck', sheet: 'piece', frame: 'bowtie' },
   { name: 'Cozy scarf', place: 'neck', sheet: 'worn', frame: 'scarf', under: true },
+  { name: 'Blue scarf', place: 'neck', sheet: 'worn', frame: 'scarfBlue', under: true },
+  { name: 'Tie-dye scarf', place: 'neck', sheet: 'worn', frame: 'scarfTieDye', under: true },
+  {
+    name: 'Lavender scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitScarf',
+    back: 'knitScarfBehind',
+  },
+  {
+    name: 'Pink knit scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitPink',
+    back: 'knitPinkBehind',
+  },
+  {
+    name: 'Galaxy scarf',
+    place: 'neck',
+    sheet: 'piece',
+    frame: 'knitGalaxy',
+    back: 'knitGalaxyBehind',
+  },
   { name: 'Black handbag', place: 'bag', sheet: 'held', frame: 'handbag', low: true },
   { name: 'Little purse', place: 'bag', sheet: 'held', frame: 'purse', low: true },
   {
@@ -648,6 +673,8 @@ const freeAccessories = [
     only: 'boy',
     low: true,
   },
+  // The hand is painted; the toy in it is the child's own (src/toy/).
+  { name: 'Favorite toy', place: 'bag', sheet: 'hand', frame: 'toy' },
 ] as const satisfies readonly Omit<Accessory, 'of' | 'theme'>[];
 export type FreeAccessoryName = (typeof freeAccessories)[number]['name'];
 
@@ -725,6 +752,8 @@ export const accessories: readonly Accessory[] = [
     })),
   ),
 ];
+/** The child's own toy, among the accessories. */
+export const favoriteToy = accessories.findIndex((a) => a.frame === 'toy');
 
 /** Magic that runs through the hair, whatever its style and colour. */
 export type HairMagic = 'fire' | 'electric';
@@ -832,15 +861,15 @@ export const petEyeColors: readonly Named[] = [
  * wears one painted outfit at a time, kept in `petHead`.
  */
 export const petOutfits: Readonly<Partial<Record<CutPet, readonly string[]>>> = {
-  lumi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
-  luna: ['Cozy beanie', 'Moon cape', 'Flower crown'],
-  lulu: ['Cozy beanie', 'Flower crown', 'Acorn explorer'],
-  dream: ['Cozy beanie', 'Little princess', 'Flower crown'],
-  nova: ['Cozy beanie', 'Little wizard', 'Flower crown'],
-  barnaby: ['Sleepy nightcap', 'Little king', 'Flower crown'],
-  cheddar: ['Cozy beanie', 'Little king', 'Flower crown'],
-  mochi: ['Cozy beanie', 'Little wizard', 'Flower crown'],
-  bramble: ['Cozy beanie', 'Little crown', 'Flower crown'],
+  lumi: ['Cozy beanie', 'Little wizard', 'Flower crown', 'Space explorer'],
+  luna: ['Cozy beanie', 'Moon cape', 'Flower crown', 'Space explorer'],
+  lulu: ['Cozy beanie', 'Flower crown', 'Acorn explorer', 'Space explorer'],
+  dream: ['Cozy beanie', 'Little princess', 'Flower crown', 'Space explorer'],
+  nova: ['Cozy beanie', 'Little wizard', 'Flower crown', 'Space explorer'],
+  barnaby: ['Sleepy nightcap', 'Little king', 'Flower crown', 'Space explorer'],
+  cheddar: ['Cozy beanie', 'Little king', 'Flower crown', 'Space explorer'],
+  mochi: ['Cozy beanie', 'Little wizard', 'Flower crown', 'Space explorer'],
+  bramble: ['Cozy beanie', 'Little crown', 'Flower crown', 'Space explorer'],
 };
 
 /** The painted friend a companion is, if any. */

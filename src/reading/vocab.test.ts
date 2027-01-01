@@ -54,14 +54,13 @@ describe('meetPage', () => {
 });
 
 describe('how a book felt', () => {
-  it('asks after every second finished book', () => {
+  it('asks after every finished book', () => {
+    expect(asksHowItFelt(fresh)).toBe(false);
     const one = finishBook(fresh);
-    expect(asksHowItFelt(one)).toBe(false);
-    const two = finishBook(one);
-    expect(asksHowItFelt(two)).toBe(true);
-    const answered = feel(two, 2, 'right');
+    expect(asksHowItFelt(one)).toBe(true);
+    const answered = feel(one, 2, 'right');
     expect(asksHowItFelt(answered)).toBe(false);
-    expect(asksHowItFelt(finishBook(finishBook(answered)))).toBe(true);
+    expect(asksHowItFelt(finishBook(answered))).toBe(true);
   });
 
   it('moves the level from the grade’s start: easy up, tricky down', () => {
