@@ -3196,6 +3196,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/great-toastini'),
   },
   {
+    id: 'shark-ate-the-flute',
+    title: 'The Shark Who Ate the Flute',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Gordon is the most polite shark in the sea, and he would love to play the flute, if only he could stop swallowing it. Then a pizza goes into the tuba, and the concert gets very fizzy.',
+    pages: 22,
+    load: () => import('./starter/shark-ate-the-flute'),
+  },
+  {
     id: 'everyone-cries-when-olga-walks-in',
     title: 'Everyone Cries When Olga Walks In',
     mood: 'daytime',
