@@ -1,1 +1,10 @@
-{ "lines": [], "names": [] }
+{
+  "lines": [
+    "Keep reading?",
+    "What happens next?",
+    "Let’s finish this one first!",
+    "Let’s finish one first!",
+    "Which story shall we go back to?"
+  ],
+  "names": []
+}
