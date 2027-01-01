@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { narrateAs, partsOf, prepareName, prepareNarration } from './recordedVoice';
+import { narrateAs, partsOf, prepareName, prepareNarration, type Narration } from './recordedVoice';
 
 /**
  * Gets ready to say `text` with the storyteller, so a tap plays it at once. Text
@@ -37,12 +37,23 @@ export function useRecorded(texts: readonly string[]): ReadonlySet<string> | und
 /** How long a name stays the same before it counts as typed. */
 const typedMs = 1_000;
 
-/** Has everything on this screen said with the child's name, and as the time of day calls for. */
+/** How each open screen that knows the child wants things said, the newest last. */
+const screens: Narration[] = [];
+
+/**
+ * Has everything on this screen said with the child's name, and as the time of day calls for.
+ * Once it closes, the screen under it is told so again.
+ */
 export function useStoryteller(time: TimeOfDay, name: string, nameSound?: string): void {
   // Before a page inside this screen says which one it is, in an effect of its own.
   useLayoutEffect(() => {
-    narrateAs({ time, name, nameSound, page: 0, pages: 1 });
-    return () => narrateAs();
+    const screen: Narration = { time, name, nameSound, page: 0, pages: 1 };
+    screens.push(screen);
+    narrateAs(screen);
+    return () => {
+      screens.splice(screens.indexOf(screen), 1);
+      narrateAs(screens.at(-1));
+    };
   }, [time, name, nameSound]);
   useEffect(() => {
     if (name === '') return;

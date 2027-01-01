@@ -120,9 +120,6 @@ export const reward = {
   meterTrack: 'rgba(255, 255, 255, 0.28)',
   star: '#ffc23d',
   wonPaper: '#fff3cf',
-  /** The paler button beside a gold one, for the way back, and its edge (Vanessa: "should be black"). */
-  wayBack: '#e4dffb',
-  wayBackEdge: '#000000',
   /** A button to press first. */
   gold: 'linear-gradient(180deg, #ffe9a6, #ffc23d 60%, #ffab3d)',
   wonGlow: 'rgba(255, 224, 143, 0.8)',
@@ -219,6 +216,25 @@ export const icyLine = {
   borderColor: 'rgba(170, 190, 255, 0.85)',
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
+
+/**
+ * A loved book's heart button: a `face` the red heart stands out from, and gold
+ * light round it. `night` is dimmer, for bedtime.
+ */
+export const heartGlow = {
+  day: {
+    edge: '#f6b94a',
+    face: '#fff6dc',
+    near: 'rgba(246, 176, 50, 0.85)',
+    far: 'rgba(255, 196, 90, 0.55)',
+  },
+  night: {
+    edge: 'rgba(246, 185, 74, 0.85)',
+    face: '#070518',
+    near: 'rgba(236, 170, 90, 0.5)',
+    far: 'rgba(236, 170, 90, 0.22)',
+  },
+};
 
 /** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
 export const pointedGlow = {

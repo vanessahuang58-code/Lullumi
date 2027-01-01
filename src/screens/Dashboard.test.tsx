@@ -37,7 +37,7 @@ jest.mock('@/reading/speech', () => ({
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
-  useRouter: () => ({ push: mockPush }),
+  useRouter: () => ({ navigate: mockPush }),
   useFocusEffect: () => {},
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
 }));
@@ -111,7 +111,8 @@ describe('Dashboard', () => {
     expect(screen.queryByRole('heading', { name: 'My goal' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
     expect(screen.getByRole('heading', { name: 'My goal' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Back to my planet' }));
+    expect(screen.queryByRole('button', { name: 'Back to my planet' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close my goal' }));
     expect(screen.queryByRole('heading', { name: 'My goal' })).toBeNull();
   });
 

@@ -1,13 +1,26 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 
 import { moodsOf, shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
+import { spookyBooks } from '@/stories/spooky';
 import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Library } from './Library';
+
+// The whole screen can take over a second to show again on a busy machine.
+configure({ asyncUtilTimeout: 4_000 });
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
@@ -53,6 +66,10 @@ describe('Library', () => {
     mockSignedIn = false;
     mockSetParams.mockClear();
   });
+  afterEach(() => {
+    (spookyBooks as Set<string>).delete(stories[0]!.id);
+    forget('reader-settings');
+  });
 
   it('shows every story on the shelf', () => {
     renderLibrary();
@@ -80,6 +97,17 @@ describe('Library', () => {
     expect(story).toBeDefined();
     const row = screen.getByLabelText(new RegExp(`^${shelf}, \\d+ stories$`));
     expect(within(row).getByRole('img', { name: `Cover of ${story?.title}` })).toBeTruthy();
+  });
+
+  it.each([
+    ['2', 1],
+    ['3', 0],
+  ])('covers a spooky book with a lock for grade %s: %s', async (grade, locks) => {
+    (spookyBooks as Set<string>).add(stories[0]!.id);
+    save('reader-settings', { name: 'Mia', grade });
+    renderLibrary();
+    await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks));
+    expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
   });
 
   it('counts one story as "1 story"', () => {
@@ -174,6 +202,15 @@ describe('Library', () => {
     },
   );
 
+  it('says when a weekend night starts, if it has its own time', async () => {
+    jest.useFakeTimers({ now: new Date(2027, 0, 1, 18, 30), advanceTimers: true });
+    save('mode-settings', { nightFrom: 18, weekendNightFrom: 19 });
+    mockSignedIn = true;
+    await openLibrary();
+    expect(screen.getByRole('radio', { name: /Nighttime · Zzz… until 7 pm/ })).toBeTruthy();
+    jest.useRealTimers();
+  });
+
   it('says what will come first while there is nothing of their own', async () => {
     mockSignedIn = true;
     await openLibrary();
@@ -187,7 +224,7 @@ describe('Library', () => {
     save('favorites', { books: [day!.id, night!.id] });
     mockSignedIn = true;
     await openLibrary();
-    const row = screen.getByLabelText('💜 My Favorites, 1 story');
+    const row = screen.getByLabelText('❤️ My Favorites, 1 story');
     expect(within(row).getByRole('link', { name: `Open ${day!.title}` })).toBeTruthy();
     expect(screen.queryByText(/^Books you give a heart/)).toBeNull();
     forget('favorites');

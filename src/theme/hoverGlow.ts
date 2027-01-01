@@ -1,7 +1,7 @@
 import { pointedGlow } from './palette';
 
 /** Everything that can be clicked, whichever way it is built. Pressables without a role take focus. */
-const clickable =
+export const clickable =
   ':is(a[href],button,input,textarea,select,summary,' +
   '[role=button],[role=link],[role=radio],[role=switch],[role=slider],[role=checkbox],[role=tab],' +
   '[role=menuitem],[role=option],[tabindex="0"])';

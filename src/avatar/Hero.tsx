@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { ToyInHand } from '@/toy/ToyInHand';
 import { Whole } from '@/ui/Whole';
 
 import {
@@ -309,6 +310,7 @@ export function Hero({
           )}
         </Raised>
         {/* In front of long hair too, so braids never hide what the kid holds. */}
+        {hand?.frame === 'toy' ? <ToyInHand kid={kid} /> : null}
         {thing && !raised ? (
           <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
         ) : null}

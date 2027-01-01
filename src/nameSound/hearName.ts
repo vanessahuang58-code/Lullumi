@@ -1,6 +1,8 @@
 import { Endpoint } from '@data-client/endpoint';
 import Constants from 'expo-constants';
 
+import { soundsNow } from '@/ui/ownSound';
+
 import { closestNames } from './alike';
 import { listenerRate } from './features';
 import { soundsIn, type ListenerModel, type Runtime, type Session } from './listener';
@@ -92,6 +94,7 @@ export class NoMicrophone extends Error {}
 
 /** Records until `signal` stops it, or a name's time is up. The microphone is off again after. */
 export async function recordName(signal: AbortSignal, onStart: () => void): Promise<Blob> {
+  soundsNow();
   let stream: MediaStream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });

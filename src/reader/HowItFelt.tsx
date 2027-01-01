@@ -11,26 +11,38 @@ import {
   getVocab,
   saveVocab,
   starterWords,
+  levelOf,
   vocabValues,
+  withHardWords,
   type Feel,
 } from '@/reading/vocab';
 import { getWordBank, saveWordBank } from '@/reading/wordBank';
 import { ReadToMe } from '@/ui/ReadToMe';
 
-const question = 'How did that book feel?';
+import { growReader } from './settings';
+
+const question = 'How was that book?';
 const faces: readonly { readonly how: Feel; readonly icon: string; readonly label: string }[] = [
-  { how: 'easy', icon: '😌', label: 'Easy' },
+  { how: 'easy', icon: '😌', label: 'Too easy' },
   { how: 'right', icon: '🙂', label: 'Just right' },
-  { how: 'tricky', icon: '😅', label: 'Tricky' },
+  { how: 'tricky', icon: '😅', label: 'Too hard' },
 ];
 
 /**
- * At the end of every second book: "How did that feel?" with three faces. The
- * answer moves the child's word level, which picks the words the games quiz.
+ * At the end of each book: "How was that book?" with three faces. The answer
+ * moves the level of the words the games quiz, and through Autopilot, slowly,
+ * how hard the words in books are.
  * The first answer also fills the word stars with practice words from the
- * child's books.
+ * child's books, and a book that was too hard adds its hardest words.
  */
-export function HowItFelt() {
+export function HowItFelt({
+  bookText,
+  name,
+}: {
+  /** The words of the pages just read. */
+  readonly bookText: string;
+  readonly name: string;
+}) {
   const vocab = useSuspense(getVocab);
   const { words: bank } = useSuspense(getWordBank);
   const { grade } = useSuspense(getArcade);
@@ -43,7 +55,7 @@ export function HowItFelt() {
       <Stack gap="3" align="center">
         <Text role="body" style={styles.center} accessibilityLiveRegion="polite">
           {added > 0
-            ? `Thank you! Lumi picked ${added} words from your books to practice. ⭐`
+            ? `Thank you! Lumi saved ${added} ${added === 1 ? 'word' : 'words'} from your books to practice. ⭐`
             : 'Thank you! Your games will fit just right.'}
         </Text>
         {added > 0 ? (
@@ -62,12 +74,13 @@ export function HowItFelt() {
     const first = vocab.askedAt === 0;
     const next = feel(vocabValues(vocab), grade, how);
     void ctrl.fetch(saveVocab, next);
-    if (!first) {
-      setAdded(0);
-      return;
-    }
+    void ctrl.fetch(growReader, how);
+    const kept =
+      how === 'tricky'
+        ? withHardWords(bank, bookText, { level: levelOf(vocab, grade), name })
+        : bank;
     // The first answer gives the child practice words, even if they never save one.
-    const filled = starterWords(next, grade, bank);
+    const filled = first ? starterWords(next, grade, kept) : kept;
     if (filled.length > bank.length) void ctrl.fetch(saveWordBank, filled);
     setAdded(filled.length - bank.length);
   }
@@ -80,11 +93,11 @@ export function HowItFelt() {
           text={`${question} ${faces.map(({ label }) => label).join(', ')}?`}
           label={`Read it to me: ${question}`}
         />
-        <Text role="headingSm" style={styles.question}>
+        <Text role="heading" style={styles.question}>
           {question}
         </Text>
       </Inline>
-      <Inline gap="3" justify="center" wrap="wrap">
+      <Inline gap="2" justify="center" wrap="nowrap" style={styles.faces}>
         {faces.map(({ how, icon, label }) => (
           <Button
             key={how}
@@ -99,7 +112,9 @@ export function HowItFelt() {
               <Text role="headingXl" accessible={false}>
                 {icon}
               </Text>
-              <Text role="bodySm">{label}</Text>
+              <Text role="label" numberOfLines={1}>
+                {label}
+              </Text>
             </Stack>
           </Button>
         ))}
@@ -111,5 +126,15 @@ export function HowItFelt() {
 const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   question: { textAlign: 'center', flexShrink: 1 },
-  face: { minWidth: 104, minHeight: 104, justifyContent: 'center' },
+  faces: { alignSelf: 'stretch' },
+  // Three in a row on a phone too.
+  face: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    maxWidth: 140,
+    minHeight: 112,
+    paddingHorizontal: 4,
+    justifyContent: 'center',
+  },
 });

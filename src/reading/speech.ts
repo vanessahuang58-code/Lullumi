@@ -3,6 +3,7 @@ import * as Speech from 'expo-speech';
 import { Platform } from 'react-native';
 
 import type { Language } from '@/language/language';
+import { soundsNow } from '@/ui/ownSound';
 
 import type { Part } from './recorded';
 import {
@@ -39,6 +40,7 @@ export function say(
     onDone,
   }: SayOptions = {},
 ): () => void {
+  soundsNow();
   hush();
   const turn = ++sayings;
   const stop = () => {

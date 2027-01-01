@@ -9,6 +9,7 @@ import { ClickStars } from '@/ui/ClickStars';
 import { HoldOpens } from '@/ui/HoldOpens';
 import { Sky } from '@/ui/Sky';
 import { TabTitle } from '@/ui/TabTitle';
+import { TapSound } from '@/ui/TapSound';
 
 /** Screens are see-through, so the sky shows behind the pages that don't paint their own surface. */
 const seeThrough = {
@@ -30,6 +31,7 @@ export default function RootLayout() {
           </ThemeProvider>
           <ClickStars />
           <HoldOpens />
+          <TapSound />
         </ModeRoot>
       </GestureHandlerRootView>
     </DataProvider>

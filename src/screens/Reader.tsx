@@ -8,7 +8,10 @@ import { useTimeOfDay } from '@/modes/useMode';
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
+import { LockedBook } from '@/reader/LockedBook';
+import { useLocked } from '@/stories/useLocked';
 import { Notice } from '@/ui/Notice';
+import { SkyPage } from '@/ui/Page';
 import { StarTap } from '@/ui/StarTap';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
@@ -45,8 +48,15 @@ function OpeningBook() {
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
   const { language } = useSuspense(getLanguage);
+  const locked = useLocked();
   const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
+  if (locked(id))
+    return (
+      <SkyPage>
+        <LockedBook id={id} title={book.story.title} />
+      </SkyPage>
+    );
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />
@@ -97,7 +107,7 @@ function NoBook() {
 
 function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
   return (
-    <Link href="/library" asChild>
+    <Link href="/library" dismissTo asChild>
       <Button tone="accent" variant={variant} size="lg">
         Go to the shelf
       </Button>

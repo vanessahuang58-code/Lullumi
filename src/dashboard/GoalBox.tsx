@@ -1,8 +1,8 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter, type Href } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import rays from '@/assets/dashboard/rays.webp';
@@ -82,12 +82,22 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const next = useMyGoal();
   const go = next && (goalInfo[next.goal].href as Href);
   const [all, setAll] = useState(false);
+  const toGoal = () => {
+    if (go) router.navigate(go);
+  };
+  const toAll = () => setAll(true);
   useEscape(onClose);
   // A goal still being read stops with the box.
   useEffect(() => hush, []);
   if (all) return <GoalScroll next={next?.goal} onClose={onClose} />;
   return (
     <View style={styles.over} accessibilityViewIsModal>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Close my goal"
+        onPress={onClose}
+        style={StyleSheet.absoluteFill}
+      />
       <Animated.View pointerEvents="none" style={[styles.burst, !still && motion.bursting]}>
         <Animated.View style={[StyleSheet.absoluteFill, !still && motion.turning]}>
           <Image source={rays} accessible={false} style={StyleSheet.absoluteFill} />
@@ -98,34 +108,64 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
           {next ? 'My goal' : 'You reached them all!'}
         </Text>
         {next && go && (
-          <>
+          <Roomy onPress={toGoal}>
             <Animated.View style={!still && motion.jiggling}>
               <Animated.View
                 pointerEvents="none"
                 style={[styles.shine, !still && motion.shining]}
               />
-              <GoalCard family={quill} now={next} on onPick={() => router.push(go)} />
+              <GoalCard family={quill} now={next} on onPick={toGoal} />
             </Animated.View>
-            <View style={styles.row}>
-              <SparkLink family={quill} href={go}>
-                {goalInfo[next.goal].go}
-              </SparkLink>
-            </View>
-          </>
+          </Roomy>
         )}
         <View style={styles.row}>
-          <SparkButton family={quill} gold onPress={() => setAll(true)}>
-            All my goals
-          </SparkButton>
-          <SparkButton family={quill} inked onPress={onClose}>
-            Back to my planet
-          </SparkButton>
+          {next && go && (
+            <Roomy onPress={toGoal} style={styles.half}>
+              <SparkLink family={quill} half href={go}>
+                {goalInfo[next.goal].go}
+              </SparkLink>
+            </Roomy>
+          )}
+          <Roomy onPress={toAll} style={styles.half}>
+            <SparkButton family={quill} half gold onPress={toAll}>
+              All my goals
+            </SparkButton>
+          </Roomy>
         </View>
       </Animated.View>
     </View>
   );
 }
 
+/**
+ * Forgives a near miss: a tap just beside what is inside counts as a tap on
+ * it, instead of closing the box (Vanessa, 2027-01-01).
+ */
+function Roomy({
+  onPress,
+  style,
+  children,
+}: {
+  readonly onPress: () => void;
+  readonly style?: ViewStyle;
+  readonly children: ReactNode;
+}) {
+  return (
+    <View style={style}>
+      <Pressable
+        accessibilityElementsHidden
+        aria-hidden
+        tabIndex={-1}
+        onPress={onPress}
+        style={styles.room}
+      />
+      {children}
+    </View>
+  );
+}
+
+/** Between the goal and its buttons. The room around each meets its neighbour's halfway. */
+const gap = 20;
 const lightSize = 210;
 const styles = StyleSheet.create({
   light: {
@@ -168,7 +208,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(20, 12, 70, 0.55)',
   },
   burst: { position: 'absolute', width: 900, height: 900 },
-  card: { gap: 16, width: '100%', maxWidth: 460 },
+  card: { gap, width: '100%', maxWidth: 460 },
   // Brighter than the card's own light, so the goal is what a child looks at (Vanessa, 12-29).
   shine: {
     ...StyleSheet.absoluteFill,
@@ -184,13 +224,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: brand.moonlight,
   },
-  row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 14,
-  },
+  room: { position: 'absolute', top: -gap / 2, right: -gap / 2, bottom: -gap / 2, left: -gap / 2 },
+  row: { flexDirection: 'row', justifyContent: 'center', gap },
+  half: { flex: 1, maxWidth: 220 },
 });
 
 const tilt = (deg: number, scale = 1) => ({
