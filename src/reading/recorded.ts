@@ -43,7 +43,7 @@ export function lineFile(sentence: string): string {
 
 /** One recording to play. */
 export interface Clip {
-  /** Its file under `narration/heart/`, or its whole address if it is stored apart from the site. */
+  /** Its file under `narration/heart/`, or its address if it is kept anywhere else. */
   readonly file: string;
   /**
    * Which recording in the file, for a name. Many names share each file, so

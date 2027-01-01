@@ -5,6 +5,7 @@ import { StyleSheet, View, type PointerEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useSignedIn } from '@/account/useSignedIn';
+import { Logo } from '@/brand/Logo';
 import { dashboard } from '@/dashboard/places';
 import { infoPages } from '@/info/pages';
 import { brand } from '@/theme/palette';
@@ -86,13 +87,25 @@ export function SideMenu() {
         >
           <Surface elevation="flat" radius="none" style={styles.surface}>
             <Stack gap="2">
-              <View>
+              <View style={styles.top}>
+                <LightsUp light="violet" style={styles.logo}>
+                  <Link href="/" asChild>
+                    <Pressable
+                      onPress={close}
+                      tabIndex={open ? 0 : -1}
+                      accessibilityRole="link"
+                      accessibilityLabel="Lullumi home"
+                    >
+                      <Logo size={64} />
+                    </Pressable>
+                  </Link>
+                </LightsUp>
                 <Button
                   variant="ghost"
                   tone="neutral"
                   size="sm"
                   accessibilityLabel="Close the menu"
-                  style={[tapSize.least, styles.close]}
+                  style={tapSize.least}
                   tabIndex={open ? 0 : -1}
                   onPress={close}
                 >
@@ -183,7 +196,9 @@ const styles = StyleSheet.create({
     borderColor: brand.glassEdge,
     boxShadow: `0 0 48px ${brand.violetGlow}`,
   },
-  close: { alignSelf: 'flex-end' },
+  top: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  // The logo's own corners, so the light follows them.
+  logo: { borderRadius: 14, marginLeft: 8, marginBottom: 8 },
   // Fills the box that glows.
   tab: { width: '100%', justifyContent: 'flex-start' },
 });

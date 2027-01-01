@@ -6,6 +6,7 @@ import {
   smallGoals,
   type BigGoal,
   type GoalId,
+  type GoalReached,
   type GoalValues,
   type SmallGoal,
 } from './goals';
@@ -28,7 +29,7 @@ const readOutLoud = {
   go: '🎤 Learn with a book',
   href: '/learn',
 } as const;
-const findABook = { go: '📖 Find a book', href: '/library' } as const;
+const findABook = { go: '📖 Help me find a book', href: '/library' } as const;
 
 export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
   character: {
@@ -152,4 +153,41 @@ export function nextGoal(
 ): GoalNow | undefined {
   const open = list.filter(({ done }) => !done);
   return open.find(({ goal }) => goal === picked) ?? open[0];
+}
+
+/** Every goal as it stands, in the order they come. */
+export const goalsNow = (now: GoalValues, week: string): readonly GoalNow[] =>
+  goalTabs.flatMap((tab) => tab.goals.map((goal) => goalNow(now, goal, week)));
+
+/** A goal just reached, at that step: a big goal may be on its next one already. */
+const goalWon = ({ goal, gave, of }: GoalReached): GoalNow => ({
+  goal,
+  title: goalInfo[goal].title(of),
+  at: of,
+  of,
+  done: true,
+  gives: gave,
+});
+
+/** How many goals a child sees at once. */
+const shown = 3;
+
+/**
+ * The goals to show now: the one to go for and those after it, or the last ones
+ * once all are reached. A goal just reached stands before them until it is
+ * checked off, and takes one's place.
+ */
+export function goalRows(
+  now: GoalValues,
+  week: string,
+): { readonly won: GoalNow | undefined; readonly rows: readonly GoalNow[] } {
+  const all = goalsNow(now, week);
+  const open = all.filter(({ done }) => !done);
+  const next = nextGoal(open, now.picked);
+  const [reached] = now.toCheer;
+  const room = reached ? shown - 1 : shown;
+  const rows = next
+    ? [next, ...open.filter(({ goal }) => goal !== next.goal)].slice(0, room)
+    : all.filter(({ goal }) => goal !== reached?.goal).slice(-room);
+  return { won: reached && goalWon(reached), rows };
 }

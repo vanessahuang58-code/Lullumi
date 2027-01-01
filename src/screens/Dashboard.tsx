@@ -1,5 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Text, useReducedMotion } from '@reactive/silk-native';
+import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -13,7 +14,7 @@ import { GoalBox, OpenGoal } from '@/dashboard/GoalBox';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
 import { dashboard, library, openPlaces } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
-import { checkGoals } from '@/goals/goals';
+import { checkGoals, getGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
@@ -50,6 +51,17 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   /** Whether the goals sit under the star chart, between the corners, for lack of room beside it. */
   const under = meterOverCorners(width);
   const [goalOpen, setGoalOpen] = useState(false);
+  const { toCheer } = useSuspense(getGoals);
+  const front = useIsFocused();
+  // The scroll opens by itself to check off a goal just reached (Vanessa, 12-29).
+  const cheers = front && toCheer.length > 0;
+  const [cheered, setCheered] = useState(false);
+  if (cheers !== cheered) {
+    setCheered(cheers);
+    if (cheers) setGoalOpen(true);
+  }
+  // Behind another page nothing stays open, or a goal could be checked off unseen.
+  if (!front && goalOpen) setGoalOpen(false);
   const goalBox = <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />;
   const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
   return (

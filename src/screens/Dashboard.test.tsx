@@ -1,9 +1,11 @@
-import { DataProvider } from '@data-client/react';
+import { DataProvider, useController } from '@data-client/react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
+import { setSoundsOff } from '@/crew/sounds';
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
+import { checkGoals } from '@/goals/goals';
 import { forget, save } from '@/storage/device';
 import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -21,13 +23,29 @@ jest.mock('@supabase/supabase-js', () => ({
 }));
 
 const mockPush = jest.fn();
+/** Stands in for the voice: what it says, and how it stops. */
+const mockSay = jest.fn();
+const mockHush = jest.fn();
+jest.mock('@/reading/speech', () => ({
+  ...jest.requireActual<object>('@/reading/speech'),
+  say: (words: string) => {
+    mockSay(words);
+    return mockHush;
+  },
+  hush: () => mockHush(),
+}));
+
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
   useRouter: () => ({ push: mockPush }),
   useFocusEffect: () => {},
+  useIsFocused: () => mockFront,
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
 }));
+
+/** Whether the page is in front, not behind another. */
+let mockFront = true;
 
 /** A parent who signed up and gave their OK to the privacy promise. */
 const parent: User = {
@@ -58,6 +76,8 @@ const sentTo = () => {
 describe('Dashboard', () => {
   afterEach(() => {
     mockSession = null;
+    mockFront = true;
+    act(() => setSoundsOff(false));
   });
 
   it('leads a signed-in family to everything', async () => {
@@ -107,11 +127,99 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
     fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
     expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /of \d+ done$/ })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /of \d+ done$/ })).toHaveLength(3);
     fireEvent.click(screen.getByRole('button', { name: /^Finish your first book/ }));
     expect(mockPush).toHaveBeenLastCalledWith('/library');
     fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
     expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+  });
+
+  it('unrolls by itself to check off a goal just reached, then reads the next one', async () => {
+    jest.useFakeTimers();
+    mockSay.mockClear();
+    save('goals', {
+      big: { character: 1 },
+      given: { character: 1 },
+      toCheer: [{ goal: 'character', gave: 'present', of: 1 }],
+    });
+    mockSession = { user: parent };
+    await open('dashboard');
+    expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Make your character\. You won a present!/ }));
+    expect(mockSay).not.toHaveBeenCalled();
+    // The scroll's pictures get up to 3 seconds to come, then the check mark and the crumbling.
+    await act(() => jest.advanceTimersByTimeAsync(3000));
+    await act(() => jest.advanceTimersByTimeAsync(6000));
+    expect(screen.queryByRole('button', { name: /^Make your character/ })).toBeNull();
+    expect(mockSay.mock.calls).toEqual([[expect.stringMatching(/^Finish your first book\. /)]]);
+    jest.useRealTimers();
+    forget('goals');
+  });
+
+  it('checks off a goal reached on another page once the child is back', async () => {
+    let check = async () => {};
+    function Check() {
+      const ctrl = useController();
+      check = async () => void (await ctrl.fetch(checkGoals));
+      return null;
+    }
+    const page = () => (
+      <DataProvider>
+        <ThemeRoot>
+          <Dashboard />
+          <Check />
+        </ThemeRoot>
+      </DataProvider>
+    );
+    mockSession = { user: parent };
+    const { rerender } = render(page());
+    await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    expect(screen.getByRole('heading', { name: 'My goal' })).toBeTruthy();
+
+    mockFront = false;
+    rerender(page());
+    save('goals', {
+      big: { firstBook: 1 },
+      given: { firstBook: 1 },
+      toCheer: [{ goal: 'firstBook', gave: 'present', of: 1 }],
+    });
+    await act(() => check());
+    expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+
+    mockFront = true;
+    rerender(page());
+    expect(screen.getByRole('heading', { name: 'My Goals' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Finish your first book\. You won a present!/ }));
+    forget('goals');
+  });
+
+  it("reads the scroll's top goal out loud, and any other from its button", async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    mockSay.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
+    expect(mockSay.mock.calls).toEqual([
+      ['Make your character. Pick your hair, your clothes and your friend. Win a present.'],
+    ]);
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Read this goal out loud: Finish your first book' }),
+    );
+    expect(mockSay).toHaveBeenLastCalledWith(expect.stringMatching(/^Finish your first book\. /));
+    mockHush.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
+    expect(mockHush).toHaveBeenCalled();
+  });
+
+  it('leaves the reading to the buttons when sounds are off', async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    act(() => setSoundsOff(true));
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
+    mockSay.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'All my goals' }));
+    expect(mockSay).not.toHaveBeenCalled();
   });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {

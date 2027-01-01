@@ -9,19 +9,23 @@ import { StarIcon } from '@/ui/StarIcon';
 
 import { goalInfo, type GoalNow } from './goalInfo';
 import type { GoalId } from './goals';
+import { goalSound, goalWords } from './goalVoice';
 
 /** A goal with its friend: what it asks, what it gives and how far along the child is. */
 export function GoalCard({
   now,
   on,
   onPick,
+  family = playful,
 }: {
   readonly now: GoalNow;
   readonly on: boolean;
   readonly onPick: (goal: GoalId) => void;
+  /** The letters it is written in. */
+  readonly family?: string;
 }) {
   const { goal, title, at, of, done, gives } = now;
-  const { friend, how } = goalInfo[goal];
+  const { friend } = goalInfo[goal];
   const win = done
     ? gives === 'star'
       ? 'You won a star!'
@@ -46,10 +50,17 @@ export function GoalCard({
           accessible={false}
         />
         <View style={styles.words}>
-          <Text style={styles.name}>{title}</Text>
+          <Text style={[styles.name, { fontFamily: family }]}>{title}</Text>
           <View style={styles.win}>
             {gives === 'star' ? <StarIcon size={24} /> : <Text accessible={false}>🎁</Text>}
-            <Text style={styles.small}>{win}</Text>
+            <Text
+              style={[
+                styles.small,
+                family !== playful && { fontFamily: family, fontSize: 18, lineHeight: 24 },
+              ]}
+            >
+              {win}
+            </Text>
           </View>
           {of <= 10 ? (
             <View style={styles.dots}>
@@ -67,7 +78,8 @@ export function GoalCard({
       <View>
         <ReadToMe
           size="small"
-          text={`${title}. ${done ? 'You did it!' : `${how} ${win}.`}`}
+          text={goalWords(now)}
+          sound={goalSound(now)}
           label={`Read this goal out loud: ${title}`}
         />
       </View>
@@ -85,7 +97,7 @@ export const goalPaper = {
 } as const;
 
 const styles = StyleSheet.create({
-  words: { flex: 1, gap: 4 },
+  words: { flex: 1, gap: 4, paddingVertical: 10 },
   name: {
     fontFamily: playful,
     fontSize: 19,
