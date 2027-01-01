@@ -43,7 +43,8 @@
           ]
         ],
         "flow": [0, 14],
-        "feather": 12
+        "feather": 12,
+        "glints": 0.15
       }
     ]
   },
@@ -116,7 +117,8 @@
           ]
         ],
         "flow": [3, 13],
-        "feather": 12
+        "feather": 12,
+        "glints": 0.15
       }
     ]
   },
