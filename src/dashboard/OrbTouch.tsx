@@ -15,7 +15,7 @@ import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
 import { getReaderSettings } from '@/reader/settings';
 import { library } from '@/stories/library';
-import { withName } from '@/stories/starter/reading';
+import { blurbFor } from '@/stories/starter/reading';
 import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -170,7 +170,7 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
   const { width, height } = useWindowDimensions();
   const { name } = useSuspense(getReaderSettings);
   const about = library.find((entry) => entry.id === star.story)?.blurb ?? '';
-  const intro = withName(about, name.split(/\s/)[0] || 'you');
+  const intro = blurbFor(about, name.split(/\s/)[0]!, 'your child');
   const tall = height > width;
   const page = tall
     ? { width: Math.min(width - 48, 420), height: Math.min(height * 0.66, 560) }

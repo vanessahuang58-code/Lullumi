@@ -46,6 +46,7 @@ import { spokenWord, tokens } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
+  blurbFor,
   storyPages,
   storyVersion,
   stretchAvailable,
@@ -989,7 +990,7 @@ function Cover({
     listen: true,
   });
 
-  const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
+  const blurb = blurbFor(story.blurb, hero.name.trim(), copy.yourChild);
 
   function setGrade(grade: SchoolGrade) {
     setAsked(undefined);

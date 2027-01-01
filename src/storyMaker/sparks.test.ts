@@ -45,11 +45,13 @@ describe('sparks', () => {
         .flat()
         .map((item) => item.text.toLowerCase()),
     );
-    const { names, ...lists } = sparkWords;
-    for (const word of Object.values(lists).flat()) {
+    const { friends, ...lists } = sparkWords;
+    for (const word of [...friends.map(({ kind }) => kind), ...Object.values(lists).flat()]) {
       expect([word, listed.has(word), isNeverCast(word)]).toEqual([word, true, false]);
     }
+    const names = friends.map(({ name }) => name);
     expect(names.filter((name) => !isFriendlyName(name))).toEqual([]);
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('come in the picked kind, and not twice while others are left', () => {
