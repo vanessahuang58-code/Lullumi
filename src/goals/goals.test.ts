@@ -142,9 +142,10 @@ describe('finishing a book', () => {
     expect(prizes.books).toBe(1);
     // The first book, and the first one read out loud.
     expect(prizes.waiting).toEqual(['goal', 'goal']);
+    expect(prizes.since).toBe(0);
   });
 
-  it('gives one star for the tenth book when every present is won, once', async () => {
+  it('gives nothing for the tenth book once every present is won', async () => {
     const look = startingLook('girl');
     const won: string[] = [];
     const prizes = { books: 9, themes: [...prizeThemes], waiting: [], won };
@@ -156,11 +157,8 @@ describe('finishing a book', () => {
     save('goals', { big: given, given });
     const reading = { story: 'collected-clouds', pages: 7, aloudPages: 0, canHear: true };
     await finishReading.fetch(reading);
-    const after = await getGoals.fetch();
     expect((await getPrizes.fetch()).waiting).toEqual([]);
-    expect(after.stars).toBe(1);
-    await checkGoals.fetch();
-    expect((await getGoals.fetch()).stars).toBe(1);
+    expect((await getGoals.fetch()).stars).toBe(0);
   });
 });
 

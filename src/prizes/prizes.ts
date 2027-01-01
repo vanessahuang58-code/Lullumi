@@ -20,6 +20,12 @@ import { themeOf } from './themes';
 /** Finished books for each mystery prize (Vanessa, 12-26: "every like 10 or 15 books"). */
 export const booksPerPrize = 10;
 
+/**
+ * Books without a prize after which the next themed book gives one of its theme's
+ * (Vanessa, 01-01: a book gives one "if he didn't get a prize for a while").
+ */
+export const booksBeforeThemed = 7;
+
 /** Boxes to choose from. Every one holds a prize. */
 export const boxCount = 3;
 
@@ -46,8 +52,9 @@ const allPrizes: readonly Prize[] = [
 ];
 
 /**
- * The child's mystery prizes. Every book finished counts toward the next one, and
- * the first book of a theme gives a prize from that theme. Prizes only come from
+ * The child's mystery prizes. No book has a prize of its own: once a child has gone
+ * a while without one, the next themed book they finish gives a prize of its theme,
+ * and any book does when none came along by then. Prizes only come from
  * reading: none of them is ever sold, runs out or is lost. What the Lumi shop has is
  * never a prize (src/shop).
  */
@@ -55,7 +62,9 @@ export class Prizes extends Entity {
   readonly id = 'prizes';
   /** Books finished so far. */
   readonly books: number = 0;
-  /** Themes that have given their prize. */
+  /** Books finished since the last prize was earned, from a book or a goal. */
+  readonly since: number = 0;
+  /** Themes the child has read a book of. */
   readonly themes: readonly PrizeTheme[] = [];
   /** Prizes earned and not opened yet, first come first. */
   readonly waiting: readonly Reason[] = [];
@@ -68,9 +77,14 @@ export class Prizes extends Entity {
     const list = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : []);
     const isTheme = (value: unknown): value is PrizeTheme =>
       prizeThemes.some((theme) => theme === value);
+    const count = (value: unknown) =>
+      Number.isInteger(value) && (value as number) > 0 ? (value as number) : 0;
+    const books = count(input.books);
     return {
       id: 'prizes',
-      books: Number.isInteger(input.books) && input.books! > 0 ? input.books! : 0,
+      books,
+      // Saved before this was counted: a prize came every ten books then.
+      since: input.since === undefined ? books % booksPerPrize : count(input.since),
       themes: list(input.themes).filter(isTheme),
       waiting: list(input.waiting).filter(
         (r): r is Reason => r === 'books' || r === 'goal' || r === 'streak' || isTheme(r),
@@ -80,22 +94,20 @@ export class Prizes extends Entity {
   }
 }
 
-type PrizeValues = Pick<Prizes, 'books' | 'themes' | 'waiting' | 'won'>;
+type PrizeValues = Pick<Prizes, 'books' | 'since' | 'themes' | 'waiting' | 'won'>;
 
 /** What finishing a book adds: one more book, and any prize it earns. */
 export function afterBook(now: PrizeValues, story: string): PrizeValues {
-  const books = now.books + 1;
+  const since = now.since + 1;
   const theme = themeOf(story);
-  const newTheme = theme && !now.themes.includes(theme) ? [theme] : [];
+  const earned: Reason | undefined =
+    theme && since > booksBeforeThemed ? theme : since >= booksPerPrize ? 'books' : undefined;
   return {
     ...now,
-    books,
-    themes: [...now.themes, ...newTheme],
-    waiting: [
-      ...now.waiting,
-      ...newTheme,
-      ...(books % booksPerPrize === 0 ? ['books' as const] : []),
-    ],
+    books: now.books + 1,
+    since: earned ? 0 : since,
+    themes: theme && !now.themes.includes(theme) ? [...now.themes, theme] : now.themes,
+    waiting: earned ? [...now.waiting, earned] : now.waiting,
   };
 }
 
@@ -214,10 +226,10 @@ const savedName = 'prizes';
 
 /** Changes the prizes as last saved, so two quick changes both stick. */
 export function changePrizes(next: (now: PrizeValues) => PrizeValues) {
-  const { books, themes, waiting, won } = Prizes.process({
+  const { books, since, themes, waiting, won } = Prizes.process({
     ...loadSaved<Partial<Prizes>>(savedName),
   }) as PrizeValues;
-  const values = next({ books, themes, waiting, won });
+  const values = next({ books, since, themes, waiting, won });
   save(savedName, values);
   return { id: 'prizes', ...values };
 }

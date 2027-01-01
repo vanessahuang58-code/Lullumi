@@ -47,9 +47,9 @@ interface SmallProgress {
   readonly doneIn: string;
 }
 
-/** A goal just reached, or `books`: a reading present none was left for, and what it gave. */
+/** A goal just reached, and what it gave. */
 export interface GoalNews {
-  readonly goal: GoalId | 'books';
+  readonly goal: GoalId;
   readonly gave: 'star' | 'present';
 }
 
@@ -182,7 +182,7 @@ interface Facts {
 
 /**
  * Brings the goals up to date and pays for each one reached. A child who has won
- * every present gets a star instead, also for those `waiting` that no box can fill.
+ * every present gets a star for a big goal instead.
  */
 export function settle(
   before: GoalValues,
@@ -217,11 +217,6 @@ export function settle(
     };
     news.push({ goal, gave: 'star' });
     reached.push({ goal, gave: 'star', of: smallGoals[goal] });
-  }
-  const empty = Math.max(0, waiting - left);
-  if (empty > 0) {
-    now = { ...now, stars: now.stars + empty };
-    news.push({ goal: 'books', gave: 'star' });
   }
   let presents = 0;
   for (const goal of bigGoalList) {
@@ -300,6 +295,8 @@ async function pay(change: (goals: GoalValues, week: string) => GoalValues) {
     goals: saveGoals(paid.goals, paid.news),
     prizes: changePrizes((before) => ({
       ...before,
+      // A present from a goal counts as having had one lately.
+      since: paid.presents > 0 ? 0 : before.since,
       waiting: [
         ...before.waiting.slice(0, left),
         ...Array.from({ length: paid.presents }, () => 'goal' as const),

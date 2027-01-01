@@ -1,5 +1,5 @@
 /** The date shown on the privacy page. Change it whenever the policy's words change. */
-export const policyUpdated = 'December 30, 2026';
+export const policyUpdated = 'December 31, 2026';
 
 /** Where parents send privacy questions and requests. */
 export const privacyEmail = 'privacy@lullumi.app';
@@ -102,6 +102,7 @@ export const policy: readonly PolicySection[] = [
     title: 'How long we keep things',
     text: [
       'We keep your account while it is open. When you delete it, your account and OK are removed from our account service right away. Our account service’s security logs may still hold a record of past sign-ins, which can include your email and internet address. Email us and we will erase it. What stays on your device is under your control and is removed when you clear it.',
+      'The daily picture counts, with the scrambled internet address, are deleted after 2 days. It can take up to one more day for them to disappear.',
     ],
   },
   {
