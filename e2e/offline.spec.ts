@@ -1,19 +1,27 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('without internet, any page is the star game, until the internet is back', async ({
-  page,
-  context,
-}, info) => {
-  test.skip(info.project.name !== 'phone', 'the same on every screen');
+/** Keeps the whole-page wait on the device, as a first visit does, and goes offline. */
+async function loseInternet(page: Page, time: 'day' | 'night') {
+  await page.addInitScript(
+    (choice) => localStorage.setItem('lullumi:mode-settings', JSON.stringify({ choice })),
+    time,
+  );
   await page.goto('./library');
-  // The game is on the device once public/sw.js has it.
+  // It is on the device once public/sw.js has it.
   await page.waitForFunction(async () => {
     const { scope } = await navigator.serviceWorker.ready;
     return Boolean(await caches.match(new URL('offline', scope)));
   });
-
-  await context.setOffline(true);
+  await page.context().setOffline(true);
   await page.goto('./arcade');
+}
+
+test('without internet, any page by day is the star game, until the internet is back', async ({
+  page,
+  context,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'the same on every screen');
+  await loseInternet(page, 'day');
   await expect(page.getByText('Catch all the stars!')).toBeVisible();
   // A star is out of reach while it hides behind its cloud, and can be caught once it peeks out.
   const starsAt = (seconds: number) =>
@@ -61,4 +69,13 @@ test('without internet, any page is the star game, until the internet is back', 
   await context.setOffline(false);
   // The game looks for the internet every few seconds, and then the whole app loads again.
   await expect(page.getByRole('heading', { name: /Star Arcade/ })).toBeVisible({ timeout: 20_000 });
+});
+
+test('without internet, any page by night is a friend on a cloud', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'the same on every screen');
+  await loseInternet(page, 'night');
+  const friend = page.locator('.night-friend-self').filter({ visible: true });
+  await expect(friend).toHaveCSS('opacity', '1');
+  await expect(page.locator('.night-friend > span')).toHaveText(/^No internet right now/);
+  await expect(page.getByText('Catch all the stars!')).toBeHidden();
 });

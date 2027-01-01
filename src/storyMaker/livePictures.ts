@@ -197,7 +197,7 @@ export async function starOf(
   look: AvatarLook,
 ): Promise<string> {
   const madeUp = paintedChild({ id, mood: story.mood });
-  const agrees = (await familyOk()) === 'today';
+  const agrees = await mayPaint();
   if (!agrees) return madeUp;
   const before = loadSaved<string>(starName(id));
   if (typeof before === 'string') return before;
@@ -207,13 +207,10 @@ export async function starOf(
 }
 
 /**
- * Whether a story's descriptions may go to the picture maker. A family that agreed to an earlier
- * promise is asked again first, and one without an account must have seen the note by the button.
+ * Whether a story's descriptions, which can hold a child's own words, may go to the picture maker:
+ * only once a grown-up has agreed to today's promise. Until then a story keeps our own pictures.
  */
-export async function mayPaint({ toldOfPainting }: Partial<MadeStory>): Promise<boolean> {
-  const ok = await familyOk();
-  return ok === 'today' || (ok === 'none' && toldOfPainting === true);
-}
+export const mayPaint = async () => (await familyOk()) === 'today';
 
 /**
  * The pictures for a made story's pages: today's place picture at first, then
@@ -221,7 +218,7 @@ export async function mayPaint({ toldOfPainting }: Partial<MadeStory>): Promise<
  * day once the picture maker's daily pictures are used up.
  */
 export function useLivePictures(
-  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends' | 'pictureStyle' | 'toldOfPainting'>,
+  made: Pick<MadeStory, 'id' | 'story' | 'heard' | 'friends' | 'pictureStyle'>,
   fallback: Picture,
 ): readonly Picture[] {
   const look = useSuspense(getAvatarLook);
@@ -237,7 +234,7 @@ export function useLivePictures(
     let stopped = false;
     void (async () => {
       const found = [...painted];
-      if (found.every(Boolean) || !(await mayPaint(made))) return;
+      if (found.every(Boolean) || !(await mayPaint())) return;
       const painting: Painting = {
         child: await starOf(made, look),
         // Stories saved before friends were kept have none.

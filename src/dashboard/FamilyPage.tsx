@@ -9,6 +9,7 @@ import type { TimeOfDay } from '@/modes/time';
 import { brand } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { Loaded } from '@/ui/Loaded';
+import { Waiting } from '@/ui/Waiting';
 
 import { Sky } from './Sky';
 
@@ -22,9 +23,17 @@ export function FamilyPage({
   readonly title: string;
   /** Where to come back to after signing up. */
   readonly path: string;
-  readonly sky: TimeOfDay;
+  /** Undefined until the family's hours are read: only a spinner shows, in the app's own look. */
+  readonly sky: TimeOfDay | undefined;
   readonly children: (account: Account) => ReactNode;
 }) {
+  if (!sky)
+    return (
+      <>
+        <Screen.Screen options={{ title }} />
+        <Waiting text="Getting ready…" />
+      </>
+    );
   return (
     <SilkProvider theme={sky === 'day' ? themes.light : themes.dark}>
       <Screen.Screen options={{ title }} />

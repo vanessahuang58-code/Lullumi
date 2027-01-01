@@ -2,6 +2,7 @@ import { ErrorBoundary, useSuspense } from '@data-client/react';
 import { Button, Stack } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { PromiseUpdateLink } from '@/account/PromiseUpdate';
 import { artStyles } from '@/artStyles/catalog';
@@ -9,6 +10,7 @@ import { recommend } from '@/artStyles/recommend';
 import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
+import { BookTabs, type BookTab } from '@/storyMaker/BookTabs';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
 import { kindHint } from '@/storyMaker/kindHints';
 import { useLivePictures } from '@/storyMaker/livePictures';
@@ -17,13 +19,13 @@ import { toldIdea } from '@/storyMaker/sparks';
 import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
 import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
 import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
-import { ChoiceChips } from '@/ui/ChoiceChips';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
+import { fluid } from '@/ui/wide';
 
 const gettingReady = 'Getting the story mixer ready…';
 
@@ -90,11 +92,6 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
   );
 }
 
-const bookTypes = [
-  { value: 'story', text: '✨ Made-up story' },
-  { value: 'true', text: '🔎 True book' },
-] as const;
-
 function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
   const router = useRouter();
   const starter = useStoryStarter();
@@ -112,27 +109,28 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
     );
   }
 
+  function go(tab: BookTab) {
+    router.setParams({ type: tab === 'true' ? tab : undefined });
+    if (tab === 'starter') starter.openSpark();
+    else starter.closeSpark();
+  }
+
   return (
     <SkyPage wide>
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Glass>
-        <Stack gap="5">
-          <GlowHeading level="1" size="lg">
+        <Stack gap="7">
+          <GlowHeading level="1" size="lg" style={styles.title}>
             {isTrue ? '🔎 Make a true book' : '✨ Make a new story'}
           </GlowHeading>
 
-          <ChoiceChips
-            label="Kind of book"
-            options={bookTypes}
-            value={isTrue ? 'true' : 'story'}
-            onChange={(type) => router.setParams({ type: type === 'true' ? type : undefined })}
-          />
+          <BookTabs value={isTrue ? 'true' : starter.spark ? 'starter' : 'story'} onChange={go} />
 
           {isTrue ? (
             <>
               <IdeaBox
                 spoken
-                sparks={false}
+                tabbed
                 starter={starter}
                 ask="What do you wonder about?"
                 example="Sharks, the Moon, honey bees…"
@@ -143,7 +141,7 @@ function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
             </>
           ) : (
             <>
-              <IdeaBox spoken starter={starter} />
+              <IdeaBox spoken tabbed starter={starter} />
               {/* A story starter already has its kind. */}
               {starter.spark ? null : <KindPicker spoken starter={starter} />}
               <LengthPicker spoken starter={starter} />
@@ -180,3 +178,8 @@ function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  // One line, even on a phone.
+  title: { fontSize: fluid(24, 7.4, 44), lineHeight: fluid(36, 9.6, 58) },
+});

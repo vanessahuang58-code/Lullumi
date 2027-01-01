@@ -6,6 +6,7 @@ import Animated, { css } from 'react-native-reanimated';
 import { GiftBox } from '@/prizes/MysteryPrize';
 import { PrizeShelf, usePrizeWaiting } from '@/prizes/PrizeShelf';
 import { reward } from '@/theme/palette';
+import { buttonGlow } from '@/ui/buttonGlow';
 import { Livens } from '@/ui/Livens';
 
 import { afloat } from './afloat';
@@ -26,7 +27,12 @@ export function Present({ scene }: { readonly scene: Scene }) {
       <View style={styles.over}>
         <View style={styles.card}>
           <PrizeShelf />
-          <Button tone="accent" variant="solid" onPress={() => setOpen(false)}>
+          <Button
+            tone="accent"
+            variant="solid"
+            style={[buttonGlow.bright, styles.back]}
+            onPress={() => setOpen(false)}
+          >
             Back to my planet
           </Button>
         </View>
@@ -74,6 +80,7 @@ const styles = StyleSheet.create({
     padding: 16,
     backgroundColor: 'rgba(20, 12, 70, 0.55)',
   },
+  back: { alignSelf: 'center' },
   card: { gap: 14, alignItems: 'center', maxWidth: 520 },
 });
 

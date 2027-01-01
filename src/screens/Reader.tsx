@@ -9,25 +9,25 @@ import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
 import { Notice } from '@/ui/Notice';
 import { useHydrated } from '@/ui/useHydrated';
-import { Waiting } from '@/ui/Waiting';
-
-const opening = 'Opening the book…';
+import { WaitingWithGame } from '@/ui/WaitingWithGame';
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
-  if (!hydrated) return <Waiting text={opening} />;
+  if (!hydrated) return <OpeningBook />;
   if (typeof params.book !== 'string') return <NoBook />;
   return (
     <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
-      <Suspense fallback={<Waiting text={opening} />}>
+      <Suspense fallback={<OpeningBook />}>
         <OpenBook id={params.book} />
       </Suspense>
     </ErrorBoundary>
   );
 }
+
+const OpeningBook = () => <WaitingWithGame text="Opening the book…" />;
 
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
@@ -68,7 +68,7 @@ function CouldNotOpen({
   if (globalThis.navigator?.onLine === false) {
     return (
       <View style={styles.offline}>
-        <Waiting now text="No internet right now. Your book will open as soon as it’s back." />
+        <WaitingWithGame text="No internet right now. Your book will open as soon as it’s back." />
         <View style={styles.shelf}>
           <ShelfLink variant="soft" />
         </View>

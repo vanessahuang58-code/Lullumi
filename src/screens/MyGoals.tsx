@@ -11,12 +11,12 @@ import { GoalCard, goalPaper } from '@/goals/GoalCard';
 import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
 import { checkGoals, getGoals, pickGoal, weekOf } from '@/goals/goals';
 import { NightVeil } from '@/modes/NightVeil';
-import { useClock, useTimeOfDay } from '@/modes/useMode';
+import { useClock } from '@/modes/useMode';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { getPrizes, prizesLeft } from '@/prizes/prizes';
 import { LumiHello } from '@/stickers/LumiHello';
 import { StarJar } from '@/stickers/StarJar';
-import { playful, reward, schemeSurfaces } from '@/theme/palette';
+import { reward } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { Image } from '@/ui/Image';
 import { SkyPage } from '@/ui/Page';
@@ -51,7 +51,6 @@ function GoalsPage() {
   const prizes = useSuspense(getPrizes);
   const look = useSuspense(getAvatarLook);
   const week = useClock(weekOf);
-  const { mode } = useTimeOfDay();
   // Gives what was reached since the last look, such as a character just made.
   useEffect(() => void ctrl.fetch(checkGoals), [ctrl]);
 
@@ -84,18 +83,9 @@ function GoalsPage() {
               <StarJar />
             </View>
             <LumiHello hello={tab.hello} line={tab.line} />
-            {/* Bedtime stays calm: presents wait for the day. */}
-            {mode === 'night' ? (
-              prizes.waiting.length > 0 ? (
-                <Text style={[goalPaper, styles.present, styles.waits]}>
-                  🎁 Your present is waiting. You can open it in the morning!
-                </Text>
-              ) : null
-            ) : (
-              <Suspense fallback={null}>
-                <Presents />
-              </Suspense>
-            )}
+            <Suspense fallback={null}>
+              <Presents />
+            </Suspense>
             <PillTabs
               label="Kinds of goals"
               names={goalTabs.map(({ name }) => name)}
@@ -143,11 +133,5 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   goals: { gap: 20, marginVertical: 6 },
   present: { padding: 16 },
-  waits: {
-    fontFamily: playful,
-    fontSize: 19,
-    lineHeight: 23,
-    color: schemeSurfaces.light.textPrimary,
-  },
   go: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
 });
