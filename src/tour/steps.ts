@@ -1,4 +1,5 @@
 import { shelfOf, stories, type ShelfName, type Story } from '@/stories/catalog';
+import { spookyBooks } from '@/stories/spooky';
 
 /** Who shows the child around: Lumi the fox by day, Luna the star wolf at night. */
 export type Guide = 'lumi' | 'luna';
@@ -95,11 +96,14 @@ export const tourSteps: readonly TourStep[] = everyStep.flatMap((step) => {
   return step.shelves.length > 0 && shelves.length === 0 ? [] : [{ ...step, shelves }];
 });
 
-/** The first cover on each of a stop's first few shelves. */
+/** The first cover on each of a stop's first few shelves. The tour shows no spooky cover, whatever the grade. */
 export function coversFor(step: TourStep, count = 3): Story[] {
   return step.shelves
     .slice(0, count)
-    .flatMap((shelf) => stories.find((story) => shelfOf(story) === shelf) ?? []);
+    .flatMap(
+      (shelf) =>
+        stories.find((story) => shelfOf(story) === shelf && !spookyBooks.has(story.id)) ?? [],
+    );
 }
 
 /** What the guide says, with the child's and guide's names filled in. */

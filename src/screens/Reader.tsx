@@ -8,6 +8,8 @@ import { useTimeOfDay } from '@/modes/useMode';
 import { BookReader } from '@/reader/BookReader';
 import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
+import { LockedBook } from '@/reader/LockedBook';
+import { useLocked } from '@/stories/useLocked';
 import { Notice } from '@/ui/Notice';
 import { StarTap } from '@/ui/StarTap';
 import { useHydrated } from '@/ui/useHydrated';
@@ -45,8 +47,10 @@ function OpeningBook() {
 /** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
   const { language } = useSuspense(getLanguage);
+  const locked = useLocked();
   const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
+  if (locked(id)) return <LockedBook id={id} title={book.story.title} />;
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />
