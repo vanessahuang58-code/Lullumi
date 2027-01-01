@@ -1,10 +1,12 @@
 import { DataProvider } from '@data-client/react';
-import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces, places } from '@/dashboard/places';
-import { forget, save } from '@/storage/device';
+import { tips } from '@/dashboard/tipList';
+import { tipsSeen } from '@/dashboard/tipsSeen';
+import { forget, loadSaved, save } from '@/storage/device';
 import { noteSafety } from '@/safety/safetyNotes';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
@@ -18,6 +20,12 @@ jest.mock('@supabase/supabase-js', () => ({
   createClient: () => ({
     auth: { getSession: async () => ({ data: { session: mockSession } }) },
   }),
+}));
+
+const mockHush = jest.fn();
+jest.mock('@/reading/speech', () => ({
+  ...jest.requireActual<object>('@/reading/speech'),
+  hush: () => mockHush(),
 }));
 
 const mockPush = jest.fn();
@@ -34,6 +42,16 @@ const parent: User = {
   email: 'parent@example.com',
   user_metadata: { consentedAt: '2026-12-27T00:00:00Z' },
 };
+
+/** The test browser's window has no size, and the tips wait for one tall enough. */
+beforeAll(() => {
+  const size = { clientWidth: { value: 390 }, clientHeight: { value: 844 } };
+  Object.defineProperties(document.documentElement, size);
+  window.dispatchEvent(new Event('resize'));
+});
+
+/** As a family that has seen the first visit's tips. */
+beforeEach(() => save(tipsSeen, true));
 
 const pages = { dashboard: Dashboard, stories: Stories, 'front page': Home };
 
@@ -57,6 +75,7 @@ const sentTo = () => {
 
 describe('Dashboard', () => {
   afterEach(() => {
+    jest.restoreAllMocks();
     mockSession = null;
   });
 
@@ -112,6 +131,39 @@ describe('Dashboard', () => {
     expect(mockPush).toHaveBeenLastCalledWith('/library');
     fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
     expect(screen.queryByRole('heading', { name: 'My Goals' })).toBeNull();
+  });
+
+  it('shows the tips one tap at a time on the first visit only', async () => {
+    forget(tipsSeen);
+    // The page has no sizes here, so say where the measured things are.
+    jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(20, 600, 120, 48));
+    mockSession = { user: parent };
+    await open('dashboard');
+    for (const { say } of tips) {
+      await waitFor(() => expect(screen.getByText(say)).toBeTruthy());
+      expect(loadSaved(tipsSeen)).toBeUndefined();
+      fireEvent.click(screen.getByRole('button', { name: /^(Next tip|Start exploring)$/ }));
+    }
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
+    expect(loadSaved(tipsSeen)).toBe(true);
+  });
+
+  it('closes the tips early, and shows them again from Settings', async () => {
+    forget(tipsSeen);
+    mockSession = { user: parent };
+    await open('dashboard');
+    mockHush.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: 'Close the tips' }));
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
+    expect(mockHush).toHaveBeenCalled();
+    expect(loadSaved(tipsSeen)).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /Show the tips/ }));
+    expect(screen.getByText(tips[0]!.say)).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
   });
 
   it('puts a dot on Parent controls when the story maker left a note for a grown-up', async () => {

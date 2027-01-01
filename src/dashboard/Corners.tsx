@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Pressable, Text, SilkProvider } from '@reactive/silk-native';
+import { Button, Pressable, Text, SilkProvider } from '@reactive/silk-native';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -45,10 +45,17 @@ export function ParentControls() {
 }
 
 /**
- * What anyone may change, even the child: music and sounds. Just a big cog; its
+ * What anyone may change, even the child: music, sounds, and the tips again. Just a big cog; its
  * name shows while it is pointed at (Vanessa, 12-29).
  */
-export function QuickSettings({ time }: { readonly time: TimeOfDay }) {
+export function QuickSettings({
+  time,
+  onTips,
+}: {
+  readonly time: TimeOfDay;
+  /** Shows the first visit's tips again; none while the window is too low for them. */
+  readonly onTips: (() => void) | undefined;
+}) {
   const { pointed, pointing } = usePointed();
   const ctrl = useController();
   const [open, setOpen] = useState(false);
@@ -70,6 +77,17 @@ export function QuickSettings({ time }: { readonly time: TimeOfDay }) {
               checked={!soundsOff}
               onChange={(on) => setSoundsOff(!on)}
             />
+            <Button
+              tone="accent"
+              variant="soft"
+              disabled={!onTips}
+              onPress={() => {
+                setOpen(false);
+                onTips?.();
+              }}
+            >
+              {onTips ? '💡 Show the tips' : '💡 Tips need a taller screen'}
+            </Button>
           </View>
         </SilkProvider>
       )}

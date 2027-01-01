@@ -1,6 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Text, useReducedMotion } from '@reactive/silk-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
@@ -11,8 +11,10 @@ import { clay, FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
 import { Livens } from '@/ui/Livens';
 import { GoalBox, OpenGoal } from '@/dashboard/GoalBox';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
-import { dashboard, library, openPlaces } from '@/dashboard/places';
+import { dashboard, openPlaces, placeWidth } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
+import { Tips } from '@/dashboard/Tips';
+import { getTipsSeen, markTipsSeen } from '@/dashboard/tipsSeen';
 import { checkGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
@@ -24,6 +26,11 @@ import { playful } from '@/theme/palette';
 import { useWide } from '@/ui/wide';
 
 const floating = Object.values(openPlaces);
+
+/** The least height everything has room in. */
+const leastHeight = 560;
+/** The least the tips fit: a small iPhone in Safari. A phone on its side has less, so they wait. */
+const leastForTips = 540;
 
 /**
  * Where a family lands once logged in (Vanessa, 12-28): the child and their
@@ -50,8 +57,18 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   /** Whether the goals sit under the star chart, between the corners, for lack of room beside it. */
   const under = meterOverCorners(width);
   const [goalOpen, setGoalOpen] = useState(false);
-  const goalBox = <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />;
-  const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
+  // Shown by themselves on the first visit, and again when asked for in Settings.
+  const { seen } = useSuspense(getTipsSeen);
+  const [askedTips, setAskedTips] = useState(false);
+  const fitsTips = height >= leastForTips;
+  const goals = useRef<ComponentRef<typeof View>>(null);
+  const parents = useRef<ComponentRef<typeof View>>(null);
+  const goalBox = (
+    <View ref={goals}>
+      <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />
+    </View>
+  );
+  const scene = useMemo(() => sceneFor(width, Math.max(height, leastHeight)), [width, height]);
   return (
     <View style={styles.page}>
       {/* It only scrolls where the planet doesn't fit, such as on a phone held sideways. */}
@@ -66,7 +83,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
               time={time}
               index={i}
               at={scene.spots[i]!}
-              width={scene.place * (place.href === library ? 1.12 : 1)}
+              width={placeWidth(scene, place)}
             />
           ))}
         </View>
@@ -86,13 +103,24 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
             {goalBox}
           </View>
         )}
-        <View style={styles.leftCorner}>
+        <View ref={parents} style={styles.leftCorner}>
           <ParentControls />
         </View>
         <View style={[styles.rightCorner, under && styles.closer]}>
-          <QuickSettings time={time} />
+          <QuickSettings time={time} onTips={fitsTips ? () => setAskedTips(true) : undefined} />
         </View>
       </ScrollView>
+      {(askedTips || !seen) && fitsTips && (
+        <Tips
+          scene={scene}
+          time={time}
+          measured={{ goals, parents }}
+          onDone={() => {
+            setAskedTips(false);
+            void ctrl.fetch(markTipsSeen);
+          }}
+        />
+      )}
       {goalOpen && <OpenGoal onClose={() => setGoalOpen(false)} />}
     </View>
   );
@@ -156,7 +184,7 @@ function Rainbow({ arch }: { readonly arch: ReturnType<typeof sceneFor>['arch'] 
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  scene: { flexGrow: 1, minHeight: 560, overflow: 'hidden' },
+  scene: { flexGrow: 1, minHeight: leastHeight, overflow: 'hidden' },
   top: {
     position: 'absolute',
     top: 0,
