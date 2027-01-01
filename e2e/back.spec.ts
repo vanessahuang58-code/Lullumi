@@ -79,3 +79,16 @@ test('a page opened directly goes home, and home is not a step back to it', asyn
   await back(page);
   await at(page, '/');
 });
+
+for (const [shelf, cover] of [
+  ['learn', 'a[href*="/learn?book="]'],
+  ['library', 'a[href*="/read?book="]'],
+] as const) {
+  test(`a double tap on a book in /${shelf} opens it once`, async ({ page }) => {
+    await start(page, shelf);
+    await page.locator(cover).first().dblclick();
+    await expect(page).toHaveURL(/\?book=/);
+    await back(page);
+    await at(page, `/${shelf}`);
+  });
+}

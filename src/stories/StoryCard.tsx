@@ -1,9 +1,10 @@
 import { Badge, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
 import { glowHere } from '@/ui/glowMarks';
 import { Image } from '@/ui/Image';
-import { Link, type Href } from 'expo-router';
+import type { Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { BookLink } from './BookLink';
 import { moodLabel, moodsOf, type Story } from './catalog';
 
 /**
@@ -13,7 +14,7 @@ import { moodLabel, moodsOf, type Story } from './catalog';
  */
 export function StoryCard({
   story,
-  href = { pathname: '/read', params: { book: story.id } },
+  href,
   big = false,
 }: {
   readonly story: Story;
@@ -22,8 +23,7 @@ export function StoryCard({
   readonly big?: boolean;
 }) {
   return (
-    // Pushed, so back leads to this shelf even when the book opens at the same path (/learn).
-    <Link href={href} push asChild>
+    <BookLink story={story} href={href}>
       <Pressable accessibilityRole="link" accessibilityLabel={`Open ${story.title}`}>
         <Stack gap="2">
           <View {...glowHere}>
@@ -64,7 +64,7 @@ export function StoryCard({
           </Inline>
         </Stack>
       </Pressable>
-    </Link>
+    </BookLink>
   );
 }
 

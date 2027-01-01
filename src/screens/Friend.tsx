@@ -12,6 +12,7 @@ import { BackButton } from '@/ui/BackButton';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
+import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useHydrated } from '@/ui/useHydrated';
 
@@ -122,12 +123,11 @@ function AboutFriend({ friend }: { readonly friend: CrewFriend }) {
       </Glass>
 
       <Inline justify="center">
-        {/* Pushed, so back leads to this friend. */}
-        <Link href={{ pathname: '/friend', params: { id: next.id } }} push asChild>
+        <PushLink href={{ pathname: '/friend', params: { id: next.id } }}>
           <Button tone="accent" size="lg">
             {`Meet ${next.name} →`}
           </Button>
-        </Link>
+        </PushLink>
       </Inline>
     </Stack>
   );

@@ -1,5 +1,4 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
-import { Link } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
 import lumi from '@/assets/games/hosts/lumi.webp';
@@ -9,6 +8,7 @@ import type { Earned } from '@/stickers/stickers';
 import { stickerWords } from '@/stickers/words';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { PageTitle } from '@/ui/PageTitle';
+import { PushLink } from '@/ui/PushLink';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkLink } from '@/ui/SparkLink';
 
@@ -68,12 +68,11 @@ export function LearnDone({
             <Button tone="accent" variant="soft" size="lg" onPress={onLevels}>
               All levels
             </Button>
-            {/* Pushed, so back leads here even though the books are at the same path. */}
-            <Link href="/learn" push asChild>
+            <PushLink href="/learn">
               <Button tone="accent" variant="soft" size="lg">
                 📚 Another book
               </Button>
-            </Link>
+            </PushLink>
           </Inline>
         </Stack>
       </GlowFrame>

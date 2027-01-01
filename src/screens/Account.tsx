@@ -52,7 +52,8 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  const leave = () => router.replace(next as never);
+  // Back to the page that sent the parent here, if it is still behind this one.
+  const leave = () => router.dismissTo(next as never);
 
   if (!accountsReady)
     return (

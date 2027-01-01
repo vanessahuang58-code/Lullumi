@@ -119,7 +119,7 @@ function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }
   const win = done ? 'You did it!' : gives === 'star' ? 'Win a star' : 'Win a present';
   const go = () => {
     void ctrl.fetch(pickGoal, goal);
-    router.push(goalInfo[goal].href as Href);
+    router.navigate(goalInfo[goal].href as Href);
   };
   return (
     <Livens round={18} grow={1.02} light="#f2b03c">
