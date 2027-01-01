@@ -27,6 +27,8 @@ import makeGalaxy from '@/assets/dashboard/galaxies/make.webp';
 import shopGalaxy from '@/assets/dashboard/galaxies/shop.webp';
 import type { TimeOfDay } from '@/modes/time';
 
+import type { Scene } from './arch';
+
 /** The dashboard's own page. */
 export const dashboard = '/dashboard' as const;
 /** The Lumiverse: the companion stories as planets to fly through. */
@@ -112,3 +114,7 @@ export const openPlaces = {
     glow: '#c070ff',
   },
 } satisfies Record<string, Floating>;
+
+/** How wide a floating place is: the library is a little bigger. */
+export const placeWidth = (scene: Scene, { href }: Floating) =>
+  scene.place * (href === library ? 1.12 : 1);

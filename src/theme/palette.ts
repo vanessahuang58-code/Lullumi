@@ -127,6 +127,9 @@ export const reward = {
   track: '#e3e2f6',
   /** The edge round a white title on a painting. */
   titleEdge: '#3b3a8d',
+  /** The dashboard's tips: the border round the words, and the dark over all but one thing. */
+  tipEdge: '#ffd98a',
+  tipDim: 'rgba(16, 9, 58, 0.72)',
   /** Behind the cheer for a star. */
   cheer: 'rgba(42, 32, 104, 0.92)',
   /** The golden light behind something just won. */
