@@ -218,31 +218,32 @@ describe('a spooky book', () => {
     jest.restoreAllMocks();
   });
 
+  // By text: finding a button by role reads every element's styles, which is slow on a busy computer.
   const locked = () => screen.findByText(/a bit spooky/);
 
   it.each([undefined, 'pre', 'K', '1', '2'])('is locked for grade %s', async (grade) => {
     if (grade) save('reader-settings', { name: 'Mia', grade });
     renderReader('night-bakery');
     expect(await locked()).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
+    expect(screen.queryByText(/Open the book/)).toBeNull();
   });
 
   it.each(['3', '4', '5'])('opens for grade %s', async (grade) => {
     save('reader-settings', { name: 'Mia', grade });
     renderReader('night-bakery');
-    expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+    expect(await screen.findByText(/Open the book/)).toBeTruthy();
   });
 
   it('opens early when a grown-up answers, and stays open', async () => {
     save('reader-settings', { name: 'Mia', grade: '1' });
     renderReader('night-bakery');
     await locked();
-    fireEvent.click(screen.getByRole('button', { name: 'Grown-ups: open this book' }));
+    fireEvent.click(screen.getByText('Grown-ups: open this book'));
     answerGrownUpQuestion();
-    expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+    expect(await screen.findByText(/Open the book/)).toBeTruthy();
     cleanup();
     renderReader('night-bakery');
-    expect(await screen.findByRole('button', { name: /Open the book/ })).toBeTruthy();
+    expect(await screen.findByText(/Open the book/)).toBeTruthy();
   });
 });
 
