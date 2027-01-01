@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Checkbox, Stack, Text } from '@reactive/silk-native';
 import { View } from 'react-native';
 
@@ -31,7 +32,7 @@ export function HeroMaker({
   onName,
   onLook,
   onDone,
-  onBack,
+  changing,
 }: {
   readonly book: Book;
   readonly name: string;
@@ -41,11 +42,21 @@ export function HeroMaker({
   readonly onLook: (look: HeroLookValues) => void;
   /** With the name, checked for blocked words. */
   readonly onDone: (name: string) => void;
-  /** Back to the book's cover, when the hero is being changed from there. */
-  readonly onBack?: (() => void) | undefined;
+  /** Whether the hero was already made, so the arrow keeps what was picked and goes back to the cover. */
+  readonly changing: boolean;
 }) {
   const kindWords = useKindWords({ text: name, onText: onName, place: 'name', listen: true });
   const art = book.cast!;
+  const [earlierName] = useState(name);
+
+  function backToCover() {
+    const read = kindWords.worry !== undefined;
+    const checked = kindWords.finish();
+    // The child sees Lumi's kind note before leaving it.
+    if (checked.worried && !read) return;
+    onDone(checked.text.trim() ? checked.text : earlierName);
+  }
+
   return (
     <BandPage>
       <Band ground="sky" underBar>
@@ -53,7 +64,7 @@ export function HeroMaker({
           <Text role="label" tone="secondary">
             Step 1 of 2
           </Text>
-          <PageTitle back="/library" onBack={onBack} dim={night}>
+          <PageTitle back="/library" onBack={changing ? backToCover : undefined} dim={night}>
             Who’s the hero?
           </PageTitle>
         </Stack>

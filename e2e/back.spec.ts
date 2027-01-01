@@ -117,3 +117,39 @@ test('back steps through the screens of one page', async ({ page }) => {
   await back(page);
   await expect(animals).toBeVisible();
 });
+
+test('back from changing the hero keeps the look, and never leaves the cover without a name', async ({
+  page,
+}) => {
+  await start(page, 'read?book=forest-that-forgot-to-glow');
+  const next = page.getByRole('button', { name: /how to read it/ });
+  const change = page.getByRole('button', { name: 'Change my hero' });
+  const name = page.getByLabel('Child’s first name');
+  await next.click();
+  await change.click();
+  await page.getByRole('radio', { name: 'Red', exact: true }).click();
+  await name.fill('');
+  await back(page);
+  await expect(page.getByText(/Starring Maya/)).toBeVisible();
+  await change.click();
+  await expect(page.getByRole('radio', { name: 'Red', exact: true })).toBeChecked();
+
+  // The child sees Lumi's kind note first; the next tap leaves.
+  await name.fill('I want to die');
+  await back(page);
+  await expect(page.getByText(/grown-up/i).first()).toBeVisible();
+  await expect(next).toBeVisible();
+  await back(page);
+  await expect(page.getByText(/Starring Maya/)).toBeVisible();
+});
+
+test('back skips a second copy of the page it is on after a refresh', async ({ page }) => {
+  await start(page, 'arcade');
+  await open(page, /Word Stars/i);
+  await at(page, '/words');
+  await page.reload();
+  await page.evaluate(() => history.pushState(null, '', location.href));
+  await page.reload();
+  await back(page);
+  await at(page, '/arcade');
+});

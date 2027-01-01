@@ -373,7 +373,7 @@ function BookFlow({
           void ctrl.fetch(saveHeroLook, look);
           setPlace({ at: 'cover' });
         }}
-        onBack={place.fromCover ? () => setPlace({ at: 'cover' }) : undefined}
+        changing={place.fromCover === true}
       />
     );
   }
