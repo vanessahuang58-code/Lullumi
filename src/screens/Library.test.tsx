@@ -55,7 +55,6 @@ describe('Library', () => {
     mockSetParams.mockClear();
   });
   afterEach(() => {
-    (spookyBooks as Set<string>).delete(stories[0]!.id);
     forget('reader-settings');
   });
 
