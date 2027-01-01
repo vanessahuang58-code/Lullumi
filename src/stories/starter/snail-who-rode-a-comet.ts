@@ -26,8 +26,8 @@ const step2: PageTexts = [
   'Shelby goes for a slow walk on the comet. She looks at all the ice. Snails leave a shiny line behind them, so now there’s a shiny line!',
   '“Look how fast I can go!” says the comet. He goes faster and faster. Oh no! He flies right into a big pink cloud, and he gets stuck!',
   'The cloud is so thick! Everything is pink. Which way is out? Nobody knows, not even the comet.',
-  'Then {name} sees something shiny. “It’s Shelby’s line! She made it all the way here. It will show us the way back!”',
-  'Shelby goes first, and they follow the shiny line. They go very slowly so they don’t lose it. And it works! They’re out!',
+  'Then {name} sees something shiny. “It’s Shelby’s line! It goes back to where we came in. It will show us the way out!”',
+  'Shelby goes first, and they follow the shiny line. They go very slowly so they don’t lose it. They’re out!',
   'The comet takes them home. This time he goes slowly. “I like going slow,” he says. “I can see things!”',
   'So it’s okay to be small, {name}. It’s okay to be slow. Small, slow Shelby went all the way to the stars!',
 ];

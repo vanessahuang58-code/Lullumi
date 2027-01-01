@@ -113,8 +113,8 @@ export default {
         'Luna howls. “Aroo!” But her echo isn’t here. They look and look for it. Luna is sad.',
         'Then they see a very big pile of soft snow. Dream hops into it. She goes in all the way up to her ears!',
         '{name} shouts at the snow, but no sound comes back. “Soft snow stops sounds! Luna’s echo is stuck under there!”',
-        '“Let’s push the snow away with our sled!” says {name}. They slide down again and again. Now they can see the ice.',
-        'Luna howls one more time. “Aroo!” “AROO-ROO-ROO!” say the mountains. Her echo is back!',
+        '“Let’s push the snow away with our sled!” says {name}. They slide down again and again. Now the hard ice shows. Sounds can bounce again!',
+        'Luna howls again. “Aroo!” “AROO-ROO-ROO!” say the mountains. Her echo is back!',
         'At dinner, Dream sneezes. “Achoo!” “Choo-choo-choo!” says a little echo in her ear. It came home with them! Everyone laughs.',
       ],
       harder: [

@@ -25,7 +25,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Lulu. She’s a firefly. That’s a very small bug with a light in its tail!',
+  'This is Lulu. She’s a firefly. That’s a bug with a light in its tail! She’s as small as a grain of rice.',
   'Lulu’s voice is so small that nobody can hear her talk. But everyone can see her light!',
   'Fireflies blink their lights on and off to say hello. Lulu wants to blink in a secret way that only {name} knows.',
   'Here are the other secret blinks. Two blinks mean “I’m here.” Three blinks mean “Come and see!” One long glow means “Goodnight.”',

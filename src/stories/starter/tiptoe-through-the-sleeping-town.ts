@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s late at night. {name} finds a tiny kitten by the door. She has a tag on her neck. It says: MUFFET. BLUE DOOR. BUTTON HILL.',
+  'It’s late at night. {name} finds a tiny kitten by the door. The kitten has a tag on her neck. It says: MUFFET. BLUE DOOR. BUTTON HILL.',
   '“She’s lost!” {name} tells Luna the star pup. “Let’s take her home.” But everyone in town is asleep. We can’t be loud, we’ll tiptoe through.',
   'They walk by the bakery. The bread dough goes puff, puff. We can’t be loud, we’ll tiptoe through.',
   'They walk over an old bridge. It’s made of wood. It goes creak, creak. We can’t be loud, we’ll tiptoe through.',

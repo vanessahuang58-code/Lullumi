@@ -27,7 +27,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'This is Tiny. He’s a dinosaur. He’s very, very small. Don’t look at the picture! I told you, he’s small.',
   'Tiny likes to eat leaves. He only eats a few. Well, he eats about a thousand every day!',
-  'Today Tiny comes to play with Lumi, Luna and {name}. Tiny tries to walk quietly. BOOM! BOOM! “Sorry,” says Tiny. “That was my feet.”',
+  'Today Tiny comes to play with Lumi, Luna and {name}. Tiny tries to walk quietly. BOOM! BOOM! “Sorry,” says Tiny. “Those were my feet.”',
   'They play hide-and-seek. Tiny hides behind a little bush. But the bush only hides his foot! “I see you,” says Luna.',
   'Then Tiny hides behind a tree. But they can see his head on top, and they can see his tail, too. “I see you,” says Lumi.',
   'Tiny is sad. He puts his head down, down, down. “I’m too big for everything,” he says. “I want to be small.”',

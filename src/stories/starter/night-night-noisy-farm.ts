@@ -26,7 +26,7 @@ const step2: PageTexts = [
   'Sleepy Goose, what do you hear? “I hear Horse. He’s moving his tail. Swish, swish. Neigh.” Hop, hop!',
   'Sleepy Horse, what do you hear? “I hear Cat. She’s lying down on the tractor. Purr.” Hop, hop!',
   'Sleepy Cat, what do you hear? “I hear Mouse. She’s using a sock for a blanket. Squeak.” Hop, hop!',
-  'Sleepy Mouse, what do you hear? “I hear Owl. He’s way up high in the barn. Hoo.” Hop, hop, up the ladder!',
+  'Sleepy Mouse, what do you hear? “I hear Owl. She’s way up high in the barn. Hoo.” Hop, hop, up the ladder!',
   'Owl, what do you hear? “I hear {name} saying goodnight. And I hear a peep! The lost little chick is up here with me!”',
   '“Goodnight, Cow. Goodnight, everyone,” whispers {name}. “Goodnight, little chick. Now it’s time to go home.”',
   'Owl takes the little chick home to Hen. She counts all six of her chicks! Now she can sleep. And {name} sleeps, too.',

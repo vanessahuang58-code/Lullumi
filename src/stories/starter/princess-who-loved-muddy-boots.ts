@@ -21,7 +21,7 @@ const step2: PageTexts = [
   'Princess Hazel likes to climb trees and jump in puddles. She always wears her muddy boots. {name} and Luna the wolf pup play with her every day.',
   'Tonight there’s a big party at the castle. It’s called a ball. “You have to stay clean today!” says Lady Prim, her teacher. Hazel is sad. She loves mud!',
   'Hazel finds a frog by the pond. CROAK! The Queen’s peacock jumps and drops a spoon. He took it from the kitchen! “He likes to take shiny things,” says {name}. “But he’s scared of frogs!”',
-  'Oh no! Hazel is all muddy. Lady Prim gives her a bath. Then Hazel puts on a big dress and little glass shoes. The shoes are too small. Ouch!',
+  'Oh no! Hazel got all muddy at the pond. Lady Prim gives her a bath. Then Hazel puts on a big dress and little glass shoes. They’re too small. Ouch!',
   'At the ball, Hazel tries to walk like a princess. She takes very small steps. But her dress is too long, and she trips on it. Oops!',
   'Then the peacock comes in. He sees the Queen’s shiny crown, and he takes it! He flies up to the top of a very tall tree.',
   '“My crown!” says the Queen. The knights try to climb the tree. But their metal clothes are too heavy. Clank, clank! They slide back down.',

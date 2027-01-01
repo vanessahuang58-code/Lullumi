@@ -39,7 +39,7 @@ const step2: PageTexts = [
   '“Can I ask a what if, too?” says {name}. “What if it’s wonderful?” Bramble stops. She never thought of that!',
   'So Bramble tries it. “What if the big tree is still there?” she says. “What if it has a swing?” says {name}.',
   'And there it is! The big tree is still there. And look! It does have a swing!',
-  'They eat their lunch under the tree. Then it starts to rain! Everyone gets under Bramble’s umbrella. Then they splash in the puddles.',
+  'They have a picnic under the tree. Then it starts to rain! Everyone gets under Bramble’s umbrella. Then they splash in the puddles.',
   'Now it’s time to go home. Bramble still asks what if. But now she says, “What if we do this again tomorrow?”',
   '“What if we do?” says {name}. Now that’s a happy what if! See you tomorrow, {name}!',
 ];

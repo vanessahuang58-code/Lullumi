@@ -36,7 +36,7 @@ const step2: PageTexts = [
   '“You all talk at once, so we can’t hear you,” says {name}. “Let’s hear one moth at a time.”',
   'Dash goes first. “I love numbers,” says Dash. “So I remember the time! Luna said twelve. That’s midnight!”',
   'Dusk goes next. “I love colors,” says Dusk. “So I remember the flowers! Luna said the white ones. Those are the moonflowers!”',
-  'Dot goes last. “I love sounds,” says Dot. “So I remember the word! It sounds like bunny. But she said HONEY! Honey for the party!”',
+  'Dot goes last. “I love sounds,” says Dot. “So I remember the word! It sounds like bunny. But Luna said HONEY! Honey for the party!”',
   'They put it all together. “The moonflowers open at midnight. Bring honey for the party!” “Oh! Honey, not a bunny,” says Barnaby. Dream hops out of the pot.',
   'At midnight, all the white moonflowers open up. They glow in the dark. Everyone sits on the grass and eats honey.',
   'Now everyone knows who is who. Dot loves sounds, so Dot hums. Dash loves numbers, so Dash counts. And Dusk names all the colors.',

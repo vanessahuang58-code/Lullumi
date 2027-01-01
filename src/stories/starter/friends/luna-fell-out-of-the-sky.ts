@@ -36,9 +36,9 @@ const step2: PageTexts = [
   '{name} gets a ladder, so that Luna can climb up to the sky. But the ladder is too short.',
   'Then Luna hums a song. The stars hear it, and they line up to make a path of light!',
   'The path goes all the way up to her star. Now Luna can go home! She puts one paw on it. Then she looks back at {name}.',
-  'Luna starts to cry. She wants to go home, but she doesn’t want to say goodbye to {name}. “I’m fine,” she says. Blink, blink goes her star.',
+  'Luna starts to cry. She wants to go home, but she doesn’t want to say goodbye to {name}. “I’m fine,” says Luna. Blink, blink goes her star.',
   'Then her big star shines down on her. It’s like it says, “I’m always here. You can look up and see me every night.”',
-  'So Luna stays here with {name} for now. That same night, she meets a lost moth. She makes a path of stars to help it get home.',
+  'So Luna stays here with {name} for now. That same night, Luna meets a lost moth. She makes a path of stars to help it get home.',
   'Now every night, Luna looks up at the sky. “Goodnight, star,” she says. And her star blinks back at her.',
   'Luna didn’t have to say goodbye. She just says goodnight. Goodnight, Luna. Goodnight, {name}.',
 ];

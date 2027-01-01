@@ -19,16 +19,16 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Nova the cat made a boat out of paper. She puts it in the pond. Oh no! It tips over. Nova is sad.',
-  '{name} was kind to Nova. Now {name} drops a pebble in the pond. A pebble is a little stone. PLOP! It makes a ring in the water. The ring gets bigger and bigger.',
-  'Little pebble, where did you go? Round to Nova! {name} was kind to her, so now she’s kind, too. She gets Luna’s kite out of a tree.',
+  '{name} was kind to Nova. Now {name} drops a pebble in the pond. A pebble is a little stone. PLOP! It makes a ring that gets bigger and bigger.',
+  'Little pebble, where did you go? Round to Nova! {name} was kind to her, so now she’s kind, too. She lets out a big, happy sigh. It blows Luna’s kite out of a tree!',
   'Little pebble, where did you go? Round to Luna! Now Luna the star pup is kind, too. She helps Toad get across the path.',
   'Little pebble, where did you go? Round to Toad! A baby swan is lost. Toad says, “Croak, croak!” The baby swan hears him and swims back to his mom.',
   'Little pebble, where did you go? Round to Swan! She’s the baby’s mom. Beaver’s stick is floating away, and she gets it for him. “Thank you!” says Beaver.',
   'Then the wind blows {name}’s yellow hat off. It lands in the pond! It floats away, and {name} can’t reach it.',
   'Look! Someone is swimming in the water. Who is it? Little pebble, little pebble, where did you go?',
-  'It’s Beaver! Swan helped him, so now he helps {name}. He pushes the hat back. Luna and Nova cheer!',
+  'It’s Beaver! Swan helped him, so now Beaver helps {name}. He pushes the hat back. Luna and Nova cheer!',
   'There’s something in the hat. It’s the pebble that {name} dropped in the pond! Beaver found it. “I think this is yours,” he says.',
-  '{name} was kind first. Then everyone else was kind, too. It went all the way around, and it came back to {name}!',
+  '{name} was kind first. Then everyone was kind. It went all the way around, and it came back to {name}!',
   '“Thank you, everyone!” says {name}. Then {name} drops the pebble in again. PLOP! Little pebble, where will you go next?',
 ];
 
