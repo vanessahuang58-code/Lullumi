@@ -14,7 +14,7 @@ import { getAvatarLook } from '@/avatar/look';
 import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
 import { getReaderSettings, nameSoundOf } from '@/reader/settings';
-import { useStoryteller } from '@/reading/useStoryteller';
+import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { library } from '@/stories/library';
 import { blurbFor } from '@/stories/starter/reading';
 import { brand, playful, reward } from '@/theme/palette';
@@ -176,6 +176,8 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
   useStoryteller('day', first, nameSound);
   const about = library.find((entry) => entry.id === star.story)?.blurb ?? '';
   const intro = blurbFor(about, first, 'your child');
+  // A friend in the book can have the child's name.
+  useRecordings(`${star.title}. ${about}`, true);
   const tall = height > width;
   const page = tall
     ? { width: Math.min(width - 48, 420), height: Math.min(height * 0.66, 560) }
