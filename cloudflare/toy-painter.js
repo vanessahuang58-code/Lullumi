@@ -36,7 +36,9 @@ const maxBytes = 400_000;
 const allowedOrigin = /^https:\/\/((test|preview)\.)?lullumi\.app$/;
 
 const prompt =
-  "Redraw this toy as a cute children's storybook cartoon illustration: hand painted with smooth simple colors, soft cel shading, and bold clean dark brown ink outlines around every shape. Big, friendly, simple shapes. Same toy, same pose, same colors, same details. No fur texture, not a photo, no shadow on the ground. The whole toy, alone on a plain pure white background.";
+  "Redraw this toy as a clean cartoon illustration for a children's app: flat solid colors, soft cel shading, and bold clean dark brown ink outlines around every shape. Big, friendly, simple shapes. Same toy, same pose, same details, and every part keeps the exact color it has in the picture. No fur texture, not a photo, no paint splashes, no border, no shadow on the ground. The whole toy, alone on a plain pure white background.";
+/** A random seed now and then gave a pale watercolor with splashes around it. This one draws like the builder's kids. */
+const seed = '7';
 const question = `This picture will be shown to a small child. Answer with JSON only: {"person": false, "childSafe": true}
 person is true only when a real, living human being is in it. A doll, an action figure, a statue or any other toy is not a person.
 childSafe is false only for violence, frightening or adult content.`;
@@ -99,6 +101,7 @@ async function isFine(ai, jpeg) {
 async function draw(ai, jpeg) {
   const form = new FormData();
   form.append('prompt', prompt);
+  form.append('seed', seed);
   form.append('input_image_0', new Blob([jpeg], { type: 'image/jpeg' }), 'toy.jpg');
   form.append('width', '768');
   form.append('height', '768');

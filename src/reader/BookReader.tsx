@@ -53,6 +53,7 @@ import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import {
+  blurbFor,
   storyPages,
   storyVersion,
   stretchAvailable,
@@ -599,6 +600,11 @@ function BookFlow({
   const soon = shown
     .slice(current, current + 2)
     .map((step) => {
+      if (step.kind === 'end') return copy.forGrownUps(story.lesson);
+      if (step.kind === 'choice') {
+        const { ask, options } = story.choices![step.choice]!;
+        return [ask, ...options.map(({ label }, at) => copy.answerAsked(label, at))].join('\n');
+      }
       if (step.kind !== 'page') return '';
       const written = story.text[version.age][version.level];
       return step.pages
@@ -1081,7 +1087,9 @@ function Cover({
       stretchedGrade(hero.grade, words) === wordGradeOf(hero),
   );
 
-  const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
+  const blurb = blurbFor(story.blurb, hero.name.trim(), copy.yourChild);
+  // A friend in the book can have the child's name.
+  useRecordings((book.language ?? 'en') === 'en' ? `${story.title}. ${story.blurb}` : '', true);
 
   function setGrade(grade: SchoolGrade) {
     setAsked(undefined);

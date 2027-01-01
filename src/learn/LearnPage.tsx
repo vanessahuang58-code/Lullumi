@@ -10,7 +10,7 @@ import { ReadAloudSteps } from '@/reader/ReadAloudSteps';
 import { PageWords } from '@/reader/WordHelp';
 import { bitsToSay, echoBits, type EchoBit, type EchoWait } from '@/reading/echo';
 import { meanings } from '@/reading/meanings';
-import { useRecorded, useRecordings } from '@/reading/useStoryteller';
+import { useRecorded } from '@/reading/useStoryteller';
 import { soundParts, tokens } from '@/reading/words';
 import { useWordToRead } from '@/ui/useWordToRead';
 import { PageTitle } from '@/ui/PageTitle';
@@ -64,8 +64,6 @@ export function LearnPage({
 }) {
   const wide = useWide();
   const text = pages[page]!;
-  // So the next page's voice starts at once.
-  useRecordings(pages[page + 1] ?? '');
   const shown = { text, name };
   return (
     <Stack gap="4">

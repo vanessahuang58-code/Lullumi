@@ -11,6 +11,7 @@ import { games, type GameInfo } from '@/games/games';
 import { paintedPages } from '@/reader/paintedPages';
 import { mightHear } from '@/reading/listen';
 import { getVocab, saveVocab, startLevel, vocabValues } from '@/reading/vocab';
+import { withTitle } from '@/reading/withTitle';
 import { icyLine, playful, storybook } from '@/theme/palette';
 import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
@@ -165,7 +166,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
     </Card>
   );
   // The speaker sits beside the card, since a tap on the card opens the game.
-  const hear = <ReadToMe size="small" text={`${asSentence(game.title)} ${game.blurb}`} />;
+  const hear = <ReadToMe size="small" text={withTitle(game.title, game.blurb)} />;
   if (!canPlay) {
     return (
       <Inline gap="3" align="center" wrap="nowrap">

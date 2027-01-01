@@ -92,7 +92,7 @@ function SpokenLabel({
     <Inline gap="3" align="center" wrap="nowrap">
       <ReadToMe
         size="small"
-        text={[text, ...options.map(asSentence)].join(' ')}
+        text={`${text} ${options.map((option) => (/[.!?]$/.test(option) ? option : `${option}.`)).join(' ')}`}
         label={`Read it to me: ${text}`}
       />
       <Text role="label" style={styles.shrink}>

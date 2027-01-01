@@ -9,7 +9,7 @@ import type { Book } from '@/reader/books';
 import { getReaderSettings, nameSoundOf, saveReaderSettings } from '@/reader/settings';
 import { pickedLine, withStoryPicks } from '@/reader/steps';
 import { echoWaits } from '@/reading/echo';
-import { useStoryteller } from '@/reading/useStoryteller';
+import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
 import { storyPages, storyVersion, withName } from '@/stories/starter/reading';
 import { earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -53,12 +53,16 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
 
   // Nobody stops for the story's questions here: it goes on with its own answers.
   const picks = withStoryPicks(story, 0, []);
-  const pages = storyPages(story, storyVersion(wordGradeOf(settings), 'right'), name).map(
-    (text, page) => {
+  const pagesFor = (childName: string) =>
+    storyPages(story, storyVersion(wordGradeOf(settings), 'right'), childName).map((text, page) => {
       const line = pickedLine(story, page, picks);
-      return line === undefined ? text : `${withName(line, name)} ${text}`;
-    },
-  );
+      return line === undefined ? text : `${withName(line, childName)} ${text}`;
+    });
+  const pages = pagesFor(name);
+  // The page showing and the next, so its voice starts at once. They are fetched as written,
+  // since a friend in the book can have the child's name.
+  const soon = place.at === 'page' ? pagesFor('{name}').slice(place.page, place.page + 2) : [];
+  useRecordings(soon.join('\n'), true);
   const fresh = newWords(pages, name);
   // A very short or easy book may have no new words to quiz.
   const offers = (level: LevelId) => level !== 'quiz' || fresh.length > 0;

@@ -26,6 +26,7 @@ import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import { getModeSettings } from '@/modes/settings';
 import { prizeKey, wearPrize } from '@/prizes/prizes';
+import { withTitle } from '@/reading/withTitle';
 import { StarCount } from '@/stickers/StarJar';
 import { useStars } from '@/stickers/useStars';
 import { playful, reward, schemeSurfaces, storybook } from '@/theme/palette';
@@ -189,7 +190,7 @@ function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0])
           </Dialog.Title>
           <Text style={styles.line}>{line}</Text>
         </View>
-        <ReadToMe size="small" text={`${title}. ${line}`} label="Read this out loud" />
+        <ReadToMe size="small" text={withTitle(title, line)} label="Read this out loud" />
       </Inline>
       {!owned && missing > 0 ? (
         <View style={styles.saving}>
