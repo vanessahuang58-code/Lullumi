@@ -107,7 +107,7 @@ export default {
     'Forgetful old Orla wakes up and her hoot is gone! {name} and Luna follow clues through the night wood, asking the crickets, the moths and the river, until a soft echo gives the secret away.',
   lesson: 'Careful clues and gentle listening find what rushing guesses miss.',
   artStyle:
-    'Hushed moonlit picture-book art in soft pastel chalk on deep navy paper, with glowing edges and velvety shadows: a night wood of silver birches, mossy paths, a slow river with round stones and tall reeds, an old hollow fallen log under the birches. Orla is a round, elderly tawny owl with big amber eyes, ruffled ear tufts and a shawl of soft speckled feathers; Luna is a small glowing star pup who lights the way. Tiny crickets with fiddle-like wings, pale cream moths, one grey fringed feather glowing on the path. Sound words drawn as faint swirls that fade to nothing. Gentle, cozy and calm, never spooky.',
+    'Hushed moonlit picture-book art in soft pastel chalk on deep navy paper, with glowing edges and velvety shadows: a night wood of silver birches, mossy paths, a slow river with round stones and tall reeds, an old hollow fallen log under the birches. Orla is a round, elderly tawny owl with big amber eyes, ruffled ear tufts and a shawl of soft speckled feathers; Luna is a small grey wolf pup with a glowing gold star on her head who lights the way. Tiny crickets with fiddle-like wings, pale cream moths, one grey fringed feather glowing on the path. Sound words drawn as faint swirls that fade to nothing. Gentle, cozy and calm, never spooky.',
   scenes: [
     'Orla in her tree under the moon, beak open, no hoot coming out.',
     '{name} and Luna beneath the tree, Orla checking under her wing.',

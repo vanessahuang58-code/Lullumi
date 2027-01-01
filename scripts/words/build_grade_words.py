@@ -60,13 +60,18 @@ BAD_ANYWHERE = (
     'dickhead orgasm masoch genital prostitut pervert erotic striptease transvestit homophob '
     'psychopath disembowel menstru cybersex seduc sexi sensual sensuo sexless brassiere '
     'helluva hellhole damnab nakedness lovechild bloodsuck bloodlett gunrun gunslinger fatwa '
-    'copulat vulv penile prostat virgin cannibal psychot psychos spank harem '
+    'copulat vulv penile prostat cannibal psychot psychos spank harem '
     'mammar maniac embalm autops ovulat'
 ).split()
+# A kept-out word (hand list or LDNOOBW) this long keeps out every word that contains it
+# (microbrewery contains brewery), unless hand/kept-in.txt lists that word (carousel
+# contains carouse).
+MIN_FAMILY_PART_LENGTH = 7
+
 # Word starts that make a word unfit for children (porn, pornography); slurs that are also the
 # start of innocent words (spic: spice) are whole words in kept-out.txt instead.
 BAD_STARTS = tuple((
-    'arous rearous phall ithyphall coit postcoit noncoit '
+    'arous rearous phall ithyphall coit postcoit noncoit virgin '
     'sexis sexual nigg slut penis vagin pussy tits boob porn masturb anal anus rectum clitor semen '
     'sperm orgas sodom pedo paedo bastard asshole arse wank twat bollock scrot testic fellat jizz '
     'dildo pubic ejacul incest bestial heroin cocain rapist molest fag dyke tranny retard '
@@ -74,7 +79,7 @@ BAD_STARTS = tuple((
     'smut lewd obscen horny crotch groin nipple buttock feces faeces excrem vomit puke diarrh enema '
     'condom contracept abort syphil gonorr herpes venereal lynch suicid homicid murder massacre '
     'slaughter genocid terroris torture behead decapit dismember mutilat corpse cadaver necro gore '
-    'satan demon devil exorc occult witchcraft voodoo cock perv sext sexpot phallus lust nudis '
+    'satan demon devil exorc occult witchcraft voodoo cock perv sext sexpot lust nudis '
     'pisser crapper whoris raper midget crippl ganja firebomb gunfight executioner intoxica '
     'alcoholism drunk miscarri queer turd adulter courtesan concubin kidnap assassin methadon '
     'hellbent hellcat hellhound hellion hellish heller'
@@ -83,7 +88,8 @@ BAD_STARTS = tuple((
 SAFE_STARTS = tuple((
     'analog analy analgesic arsen cockatoo cockatiel cockpit cockle '
     'cockroach cocky cockier cockiest cockily cockiness cocker cockerel cockscomb pedometer pimple '
-    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton sextu sextil'
+    'demonstr crotchet heroine condominium lustre luster lustrous pervad pervas sextan sextet sexton sextu sextil '
+    'virginia lustrine'
 ).split())
 
 
@@ -252,8 +258,13 @@ class HandLists:
 def kept_out_test(bad):
     """A test for whether a word, with its base word, must stay out of the list."""
 
+    long_bad = [b for b in bad if len(b) >= MIN_FAMILY_PART_LENGTH]
+    kept_in = set(hand_words('kept-in.txt'))
+
     def kept_out(word, base):
         if word in bad or base in bad or any(part in word for part in BAD_ANYWHERE):
+            return True
+        if word not in kept_in and any(b in word for b in long_bad):
             return True
         return word.startswith(BAD_STARTS) and not word.startswith(SAFE_STARTS)
 

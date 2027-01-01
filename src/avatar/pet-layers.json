@@ -1,0 +1,38 @@
+{
+  "fox": {
+    "markings": ["Patches", "Freckles", "Stripes"],
+    "eye": "#BD6E38"
+  },
+  "wolf": {
+    "markings": ["Patches", "Stripes", "Freckles"],
+    "eye": "#DC88F1"
+  },
+  "firefly": {
+    "markings": ["Stripes", "Spots", "Freckles"],
+    "eye": "#D29DE7"
+  },
+  "bunny": {
+    "markings": ["Patches", "Freckles", "Spots"],
+    "eye": "#855A81"
+  },
+  "cat": {
+    "markings": ["Tabby stripes", "Patches", "Spots"],
+    "eye": "#D58BE4"
+  },
+  "bear": {
+    "markings": ["Patches", "Spots", "Freckles"],
+    "eye": "#C07E3F"
+  },
+  "mouse": {
+    "markings": ["Spots", "Patches", "Stripes"],
+    "eye": "#CE8E3D"
+  },
+  "panda": {
+    "markings": ["Patches", "Spots", "Freckles"],
+    "eye": "#A15D3D"
+  },
+  "hedgehog": {
+    "markings": ["Patches", "Freckles", "Spots"],
+    "eye": "#A86E47"
+  }
+}

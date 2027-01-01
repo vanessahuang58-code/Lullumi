@@ -4,6 +4,7 @@ import { schoolGrades, stretchedGrade, type SchoolGrade, type WordStretch } from
 
 import {
   ageGroups,
+  type ChoiceMoment,
   readingLevels,
   type AgeGroup,
   type ReadingLevel,
@@ -50,6 +51,11 @@ export function stretchAvailable(grade: SchoolGrade, stretch: WordStretch): bool
   return stretched.age !== right.age || stretched.level !== right.level;
 }
 
+/** The stretch a new grade keeps: the same one where that grade has it, else just right. */
+export function stretchFor(grade: SchoolGrade, stretch: WordStretch): WordStretch {
+  return stretchAvailable(grade, stretch) ? stretch : 'right';
+}
+
 /**
  * The grade that reads a version, for settings an older version of the app
  * saved as an age group and reading level; the nearest younger grade when no
@@ -75,4 +81,19 @@ export function storyPages(
   childName: string,
 ): readonly string[] {
   return story.text[age][level].map((page) => withName(page, childName));
+}
+
+/** A choice moment's answers, each with its icon, as the child sees them. */
+export function answerLabels(moment: ChoiceMoment, childName: string): readonly string[] {
+  return moment.options.map((o) => `${o.icon} ${withName(o.label, childName)}`);
+}
+
+/** What a book teaches, said to the grown-up reading along. */
+export function grownUpsNote(story: StarterStory): string {
+  return `For grown-ups: ${story.lesson}`;
+}
+
+/** The last words of a book: goodnight at bedtime, a cheer by day. */
+export function farewell(night: boolean, childName: string): string {
+  return night ? `Goodnight, ${childName}.` : `Adventure complete, ${childName}!`;
 }

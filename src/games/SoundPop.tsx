@@ -1,0 +1,77 @@
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
+import { StyleSheet } from 'react-native';
+
+import { say } from '@/reading/speech';
+
+import type { Grade } from './content';
+import { wordToRead } from '@/theme/palette';
+import { buttonGlow } from '@/ui/buttonGlow';
+import { GameShell, RoundDone } from './GameShell';
+import type { GameInfo } from './games';
+import { soundRound } from './rounds';
+import { playClip } from './sounds';
+import { useRound } from './useRound';
+
+/** Sound Pop: hear a letter's sound, then pop the bubble with that letter. */
+export function SoundPop({ game, grade }: { readonly game: GameInfo; readonly grade: Grade }) {
+  const round = useRound(() => soundRound(grade));
+  const question = round.question;
+
+  if (!question) {
+    return (
+      <GameShell game={game} at={round.of} of={round.of}>
+        <RoundDone stars={round.stars ?? 0} onAgain={round.again} />
+      </GameShell>
+    );
+  }
+  const { answer, choices } = question;
+  return (
+    <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
+      <Stack gap="5" align="center">
+        <Button
+          tone="accent"
+          size="lg"
+          accessibilityLabel="Hear the sound"
+          onPress={() => playClip(answer.clip)}
+        >
+          🔊 Hear the sound
+        </Button>
+        <Inline gap="4" justify="center" wrap="wrap">
+          {choices.map((choice) => (
+            <Button
+              key={choice.letters}
+              tone="accent"
+              variant="soft"
+              size="lg"
+              style={[styles.bubble, buttonGlow.bright]}
+              disabled={round.cheering}
+              accessibilityLabel={`Letter ${choice.letters}`}
+              onPress={() => {
+                if (choice === answer) {
+                  round.correct();
+                  return;
+                }
+                round.miss(`Not quite! Listen: it starts “${answer.like}”.`);
+                playClip(answer.clip);
+                say(answer.like);
+              }}
+            >
+              <Text role="headingXl" style={wordToRead}>
+                {choice.letters}
+              </Text>
+            </Button>
+          ))}
+        </Inline>
+        {round.canSkip ? (
+          <Button variant="ghost" tone="neutral" onPress={round.skip}>
+            {`It was “${answer.letters}”. Next one →`}
+          </Button>
+        ) : null}
+      </Stack>
+    </GameShell>
+  );
+}
+
+const styles = StyleSheet.create({
+  bubble: { width: 96, height: 96, borderRadius: 48, justifyContent: 'center' },
+});

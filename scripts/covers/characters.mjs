@@ -369,6 +369,9 @@ export function critter(p, o) {
     extras.has('horn') || extras.has('hairtuft')
       ? `<path d="M-30,-82 C-10,-110 30,-110 44,-70 C26,-84 6,-84 -6,-70 C-14,-80 -22,-82 -30,-82Z" fill="${o.maneColor ?? '#ff9ad0'}" ${ink(3)}/>`
       : '';
+  const headstar = extras.has('headstar')
+    ? `<path d="${starPath(24)}" transform="translate(0 ${-50 - (o.headH ?? 58)})" fill="#f6c945" ${ink(3)}/>`
+    : '';
   const brows = extras.has('brows')
     ? `<path d="M-38,-46 L-10,-40 M38,-46 L10,-40" fill="none" ${ink(5)}/>`
     : '';
@@ -378,7 +381,7 @@ export function critter(p, o) {
   const scarf = extras.has('scarf')
     ? `<path d="M-50,6 C-20,24 20,24 50,6 L50,22 C20,40 -20,40 -50,22Z M20,30 l10,44 l20,-6 l-10,-36Z" fill="${p.fill(o.scarfColor ?? '#e05a5a')}" ${ink(3)}/>`
     : '';
-  const head = `<g transform="translate(0 ${headY})">${antennae}${feelers}${ears[o.ears ?? 'round'](o.headColor ?? c, inner, o)}<ellipse cx="0" cy="-20" rx="${o.headW ?? 64}" ry="${o.headH ?? 58}" fill="${p.ball(o.headColor ?? c)}" ${ink(4)}/>${o.facePatch ? `<path d="M-50,-10 C-56,-60 -20,-70 0,-50 C20,-70 56,-60 50,-10 C44,24 -44,24 -50,-10Z" fill="${o.facePatch}"/>` : ''}${o.mask ? `<path d="M-50,-20 C-40,-40 -10,-36 0,-24 C10,-36 40,-40 50,-20 C40,0 10,-4 0,-12 C-10,-4 -40,0 -50,-20Z" fill="${o.mask}" opacity="0.9"/>` : ''}${headPattern}${horn}${forelock}${extras.has('cap') ? `<ellipse cx="0" cy="${-6 - (o.headH ?? 58)}" rx="24" ry="13" fill="${o.capColor ?? '#e0303a'}" ${ink(3)}/>` : ''}${face(p, { y: -24, gap: 22, sleepy: o.sleepy, mouth: o.mouth ?? 'none', size: 1 })}<g transform="translate(0 ${o.snout === 'trunk' || o.snout === 'hippo' || o.snout === 'rhino' ? -6 : 4})">${snout}</g>${brows}${o.snout === 'fox' || o.snout === 'round' ? `<path d="M-8,${o.snout === 'fox' ? 16 : 20} q8,7 16,0" fill="none" ${ink(2.5)}/>` : ''}${glasses}</g>`;
+  const head = `<g transform="translate(0 ${headY})">${antennae}${feelers}${ears[o.ears ?? 'round'](o.headColor ?? c, inner, o)}<ellipse cx="0" cy="-20" rx="${o.headW ?? 64}" ry="${o.headH ?? 58}" fill="${p.ball(o.headColor ?? c)}" ${ink(4)}/>${o.facePatch ? `<path d="M-50,-10 C-56,-60 -20,-70 0,-50 C20,-70 56,-60 50,-10 C44,24 -44,24 -50,-10Z" fill="${o.facePatch}"/>` : ''}${o.mask ? `<path d="M-50,-20 C-40,-40 -10,-36 0,-24 C10,-36 40,-40 50,-20 C40,0 10,-4 0,-12 C-10,-4 -40,0 -50,-20Z" fill="${o.mask}" opacity="0.9"/>` : ''}${headPattern}${headstar}${horn}${forelock}${extras.has('cap') ? `<ellipse cx="0" cy="${-6 - (o.headH ?? 58)}" rx="24" ry="13" fill="${o.capColor ?? '#e0303a'}" ${ink(3)}/>` : ''}${face(p, { y: -24, gap: 22, sleepy: o.sleepy, mouth: o.mouth ?? 'none', size: 1 })}<g transform="translate(0 ${o.snout === 'trunk' || o.snout === 'hippo' || o.snout === 'rhino' ? -6 : 4})">${snout}</g>${brows}${o.snout === 'fox' || o.snout === 'round' ? `<path d="M-8,${o.snout === 'fox' ? 16 : 20} q8,7 16,0" fill="none" ${ink(2.5)}/>` : ''}${glasses}</g>`;
   const extrasFront = o.hat ? (hats[o.hat]?.(p) ?? '') : '';
   const lifted = `${back.join('')}${tails[o.tail ?? 'none'](c, o.tailTip ?? '#fffaf0')}${lift ? '' : feet}${neck}${body}${pattern}${armsSvg}${scarf}${head}<g transform="translate(0 ${headY + 20 + (o.hatDy ?? 0)})">${extrasFront}</g>${front.join('')}`;
   return `<g filter="url(#ink)">${lift ? `${feet}<g transform="translate(0 ${-lift})">${lifted}</g>` : lifted}</g>`;
