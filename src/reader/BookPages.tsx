@@ -61,6 +61,7 @@ export function BookPages({
   saved,
   read,
   cover,
+  hear,
 }: {
   /** The book's story id, which picks its colors. */
   readonly story: string;
@@ -78,6 +79,8 @@ export function BookPages({
   readonly read: number;
   /** The front of the closed book, which opens on these pages. */
   readonly cover: ReactNode;
+  /** The button that reads the pages aloud, in front of their first sentence. */
+  readonly hear: ReactNode;
 }) {
   const dark = useTheme().theme.colorScheme === 'dark';
   const eachOnASide = look === 'open' && pages.length > 1;
@@ -94,7 +97,7 @@ export function BookPages({
       playful={!night}
     />
   );
-  const words = ({ label, line, text }: PageShown) => (
+  const words = ({ label, line, text }: PageShown, at = 0) => (
     <Stack key={label} gap="4">
       {[line, text].map((part, i) =>
         part === undefined ? null : (
@@ -106,18 +109,19 @@ export function BookPages({
             saved={saved}
             secondary={i === 0}
             big={spread && !eachOnASide}
+            lead={at === 0 && i === (line === undefined ? 1 : 0) ? hear : undefined}
           />
         ),
       )}
     </Stack>
   );
   /** A painting over its words, as big as leaves those of `together` on the screen. */
-  const under = (page: PageShown, together: readonly PageShown[], inLine: number) => (
+  const under = (page: PageShown, together: readonly PageShown[], inLine: number, at = 0) => (
     <View key={page.label} style={styles.under}>
       <View style={[styles.painting, { maxWidth: paintingWidth(together, inLine) }]}>
         {painting(page)}
       </View>
-      <View>{words(page)}</View>
+      <View>{words(page, at)}</View>
     </View>
   );
 
@@ -136,12 +140,12 @@ export function BookPages({
         </View>
       ) : (
         <View style={styles.stacked}>
-          {shown.map((page) => under(page, [page], lettersInWideLine))}
+          {shown.map((page, at) => under(page, [page], lettersInWideLine, at))}
         </View>
       );
     }
     // The story can end on a left page.
-    if (eachOnASide) return shown[1] && under(shown[1], shown, lettersInLine);
+    if (eachOnASide) return shown[1] && under(shown[1], shown, lettersInLine, 1);
     return <View style={styles.words}>{shown.map(words)}</View>;
   };
 

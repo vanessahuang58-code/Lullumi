@@ -14,7 +14,7 @@ import { StarCount } from '@/dashboard/StarCount';
 import { StoryMap } from '@/dashboard/StoryMap';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
 import { StickerMeter } from '@/stickers/StickerMeter';
-import { brand, playful, reward } from '@/theme/palette';
+import { brand, lumiverse, reward } from '@/theme/palette';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useWide } from '@/ui/wide';
 
@@ -127,7 +127,7 @@ function HomeButton() {
   );
 }
 
-const words = { fontFamily: playful, color: brand.moonlight } as const;
+const words = { fontFamily: lumiverse.words, color: brand.moonlight } as const;
 
 const styles = StyleSheet.create({
   whole: { flex: 1 },

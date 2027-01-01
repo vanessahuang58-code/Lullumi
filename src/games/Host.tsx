@@ -46,6 +46,7 @@ export function Host({
           { borderColor: accent.border, backgroundColor: semantic.color.surface },
         ]}
       >
+        <ReadToMe text={says} />
         <View style={styles.words}>
           <Text role="label" tone="secondary">
             {host.name}
@@ -54,7 +55,6 @@ export function Host({
             {says}
           </Text>
         </View>
-        <ReadToMe text={says} />
       </View>
     </View>
   );

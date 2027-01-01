@@ -146,16 +146,22 @@ export function StickerPage({
               <View style={styles.wonStar}>
                 <StarIcon size={96} />
               </View>
-              <Text role="headingLg" style={[styles.center, styles.light]} aria-live="polite">
-                {words.star}
-              </Text>
-              <Inline gap="3" align="center" justify="center">
+              <Inline gap="3" align="center" justify="center" wrap="nowrap">
                 <ReadToMe
                   size="small"
                   language={language}
                   text={words.star}
                   label={words.readItToMe}
                 />
+                <Text
+                  role="headingLg"
+                  style={[styles.center, styles.light, styles.shrink]}
+                  aria-live="polite"
+                >
+                  {words.star}
+                </Text>
+              </Inline>
+              <Inline gap="3" align="center" justify="center">
                 <SparkButton
                   soft
                   onPress={() => {
@@ -171,10 +177,10 @@ export function StickerPage({
         </View>
         <View style={styles.footer}>
           <Inline gap="3" align="center" justify="center" wrap="nowrap">
+            <ReadToMe size="small" language={language} text={line} label={words.readItToMe} />
             <Text style={styles.line} aria-live="polite">
               {line}
             </Text>
-            <ReadToMe size="small" language={language} text={line} label={words.readItToMe} />
           </Inline>
           <View style={styles.pips} role="img" accessibilityLabel={words.progress(count)}>
             {Array.from({ length: stickersPerPage }, (_, i) => (
@@ -218,6 +224,7 @@ export function StickerPage({
 }
 
 const styles = StyleSheet.create({
+  shrink: { flexShrink: 1 },
   page: { flex: 1, backgroundColor: brand.moonlight },
   fill: { flexGrow: 1 },
   stage: { flex: 1, minHeight: 340, overflow: 'hidden' },

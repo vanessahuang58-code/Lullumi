@@ -1,6 +1,5 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
@@ -16,15 +15,11 @@ import type { GalaxyStar } from '@/crew/storyGalaxy';
 import { BookCover } from '@/reader/BookCover';
 import { toneOf } from '@/reader/bookTones';
 import { OpenBook as Book, useSpread } from '@/reader/OpenBook';
-import { getReaderSettings, nameSoundOf } from '@/reader/settings';
-import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
-import { library } from '@/stories/library';
-import { blurbFor } from '@/stories/starter/reading';
-import { brand, playful } from '@/theme/palette';
+import { brand, lumiverse } from '@/theme/palette';
 import { Image } from '@/ui/Image';
-import { ReadToMe } from '@/ui/ReadToMe';
 
 import { afloat } from './afloat';
+import { BookIntro } from './BookIntro';
 import { pane } from './pane';
 import { Ring } from './Ring';
 import { Sky } from './Sky';
@@ -169,52 +164,30 @@ export function OrbTouch({
 
 /** The book, its cover swinging open on what the story is about. */
 function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
-  const router = useRouter();
   const { width, height } = useWindowDimensions();
-  const settings = useSuspense(getReaderSettings);
-  const first = settings.name.trim().split(/\s/)[0]!;
-  // How a grown-up picked the whole name to sound says nothing of its first part.
-  const nameSound = first === settings.name.trim() ? nameSoundOf(settings) : undefined;
-  useStoryteller('day', first, nameSound);
-  const about = library.find((entry) => entry.id === star.story)?.blurb ?? '';
-  const intro = blurbFor(about, first, 'your child');
-  // A friend in the book can have the child's name.
-  useRecordings(`${star.title}. ${about}`, true);
   const spread = useSpread(true) && width > height;
   const page = spread
     ? { width: Math.min(width * 0.72, height * 1.3), height: Math.min(height * 0.74, 640) }
-    : { width: Math.min(width - 60, 430), height: Math.min(height * 0.7, 600) };
-  const tone = toneOf(star.story);
-  const cover = <BookCover story={star.story} picture={star.cover} title={star.title} />;
-  const introPage = (
-    <View style={styles.paper}>
-      <Text role="heading" style={styles.bookTitle}>
-        {star.title}
-      </Text>
-      <Text style={styles.intro}>{intro}</Text>
-      <View style={styles.speaker}>
-        <ReadToMe size="small" text={`${star.title}. ${intro}`} label="Read it to me" />
-      </View>
-      <Pressable
-        accessibilityRole="link"
-        onPress={() =>
-          router.navigate({ pathname: '/read', params: { book: star.story, from: 'map' } })
-        }
-        style={styles.start}
-      >
-        <Text style={styles.startWords}>Start the story</Text>
-      </Pressable>
-    </View>
-  );
+    : { width: Math.min(width - 60, 430), height: Math.min(height * 0.74, 640) };
   return (
     <View style={styles.reading}>
       <View style={page}>
         <Book
-          tone={tone}
+          tone={toneOf(star.story)}
           spread={spread}
-          left={spread && <LeftPicture picture={star.cover} />}
-          right={introPage}
-          cover={cover}
+          left={
+            spread && (
+              <Image
+                source={star.cover}
+                contentFit="cover"
+                accessible={false}
+                style={styles.painting}
+              />
+            )
+          }
+          right={<BookIntro star={star} padding={spread ? 40 : 30} />}
+          rightToItsEdge
+          cover={<BookCover story={star.story} picture={star.cover} title={star.title} />}
         />
       </View>
       <Pressable accessibilityRole="button" onPress={onClose} style={styles.close}>
@@ -222,11 +195,6 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
       </Pressable>
     </View>
   );
-}
-
-/** The story's painting, on the page beside its intro. */
-function LeftPicture({ picture }: { readonly picture: GalaxyStar['cover'] }) {
-  return <Image source={picture} contentFit="cover" accessible={false} style={styles.painting} />;
 }
 
 const styles = StyleSheet.create({
@@ -245,7 +213,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
   },
   title: {
-    fontFamily: playful,
+    fontFamily: lumiverse.title,
     fontWeight: 600,
     fontSize: 25,
     lineHeight: 32,
@@ -280,29 +248,9 @@ const styles = StyleSheet.create({
   },
   light: { ...StyleSheet.absoluteFill, backgroundColor: '#fffaf0', opacity: 0 },
   reading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 34 },
-  paper: { gap: 20, alignItems: 'center' },
   painting: { width: '100%', aspectRatio: 1, borderRadius: 14 },
-  bookTitle: {
-    fontFamily: playful,
-    fontWeight: 600,
-    fontSize: 27,
-    lineHeight: 34,
-    textAlign: 'center',
-    color: '#432893',
-  },
-  intro: { fontSize: 20, lineHeight: 30, textAlign: 'center', color: '#3a2c66' },
-  speaker: { alignSelf: 'center' },
-  start: {
-    minHeight: 54,
-    justifyContent: 'center',
-    paddingHorizontal: 30,
-    borderRadius: 27,
-    backgroundImage: brand.spark,
-    boxShadow: `0 0 24px ${brand.violetGlow}`,
-  },
-  startWords: { fontFamily: playful, fontWeight: 600, fontSize: 20, color: '#ffffff' },
   close: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 18 },
-  closeWords: { fontFamily: playful, fontSize: 18, color: brand.moonlight },
+  closeWords: { fontFamily: lumiverse.words, fontSize: 18, color: brand.moonlight },
 });
 
 const softly = cubicBezier(0.37, 0, 0.63, 1);

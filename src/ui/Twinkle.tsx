@@ -4,9 +4,11 @@ import Animated, { css } from 'react-native-reanimated';
 
 import spark from '@/assets/brand/frame/spark.png';
 import violet from '@/assets/brand/frame/spark-violet.png';
+import gold from '@/assets/dashboard/map/gold-spark.svg';
 import star from '@/assets/brand/frame/star.png';
 
-const lights = { star, spark, violet };
+/** `gold` is for paper, where the white ones don't show. */
+const lights = { star, spark, violet, gold };
 
 /** One glowing light, centered on its place, that softly fades on and off. Taps go through it. */
 export function Twinkle({

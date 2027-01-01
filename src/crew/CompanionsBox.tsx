@@ -1,5 +1,5 @@
 import { useSuspense } from '@data-client/react';
-import { Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
+import { Inline, Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -45,9 +45,12 @@ export function CompanionsBox() {
           Why we have companions
         </GlowHeading>
         <Stack gap="2">
-          <Text role="body" style={styles.light}>
-            {why}
-          </Text>
+          <Inline gap="3" align="center" wrap="nowrap">
+            <ReadToMe size="small" text={`Why we have companions. ${why} ${what} ${universe}`} />
+            <Text role="body" style={[styles.light, styles.shrink]}>
+              {why}
+            </Text>
+          </Inline>
           <Text role="body" style={styles.light}>
             {what}
           </Text>
@@ -55,7 +58,6 @@ export function CompanionsBox() {
             {universe}
           </Text>
         </Stack>
-        <ReadToMe size="small" text={`Why we have companions. ${why} ${what} ${universe}`} />
       </View>
       <Loaded>
         <Lumiverse />
@@ -520,6 +522,7 @@ function Flyer({
 }
 
 const styles = StyleSheet.create({
+  shrink: { flexShrink: 1 },
   floater: { position: 'absolute', alignItems: 'center' },
   helmet: {
     position: 'absolute',

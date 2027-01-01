@@ -61,6 +61,7 @@ export function OpenBook({
   spread,
   left,
   right,
+  rightToItsEdge = false,
   read = 0,
   cover,
   turning,
@@ -73,6 +74,8 @@ export function OpenBook({
   readonly spread: boolean;
   readonly left?: ReactNode;
   readonly right: ReactNode;
+  /** The right page keeps its own distance from the frame. */
+  readonly rightToItsEdge?: boolean;
   /** How far into the book this is, from 0 to 1: the sheets move from right to left. */
   readonly read?: number;
   /** Starts closed, with this on its front, and opens. Leave it out for a book that is open. */
@@ -127,7 +130,7 @@ export function OpenBook({
             turning?.to === 'right' && styles.reversed,
           ]}
         >
-          <Paper {...paper} side={1} hidesBack={!!turning}>
+          <Paper {...paper} side={1} hidesBack={!!turning} toItsEdge={rightToItsEdge}>
             {right}
           </Paper>
           {turning ? (
@@ -155,6 +158,7 @@ function Paper({
   large,
   side,
   hidesBack = false,
+  toItsEdge = false,
   children,
 }: {
   readonly tone: BookTone;
@@ -164,6 +168,8 @@ function Paper({
   readonly side: -1 | 1;
   /** Turning in 3D, so its other side covers it once it's over. */
   readonly hidesBack?: boolean;
+  /** Leaves out the room round what's on it. */
+  readonly toItsEdge?: boolean;
   readonly children?: ReactNode;
 }) {
   return (
@@ -173,6 +179,7 @@ function Paper({
         side < 0 ? styles.leftCorners : styles.rightCorners,
         { backgroundImage: paperLight(side, dark) },
         large && styles.largePaper,
+        toItsEdge && styles.noRoom,
         hidesBack && styles.oneSided,
       ]}
     >
@@ -350,6 +357,7 @@ const styles = StyleSheet.create({
   reversed: { animationDirection: 'reverse' } as object,
   paper: { flexGrow: 1, justifyContent: 'center', paddingVertical: 38, paddingHorizontal: 26 },
   largePaper: { paddingVertical: 42, paddingHorizontal: 44 },
+  noRoom: { paddingVertical: 0, paddingHorizontal: 0 },
   leftCorners: {
     borderTopLeftRadius: 12,
     borderBottomLeftRadius: 12,

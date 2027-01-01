@@ -67,10 +67,9 @@ export function Crew() {
                   {friend.name}
                 </GlowHeading>
                 <Text role="bodySm" style={[styles.light, styles.center]}>
-                  {friend.about}
+                  <ReadToMe size="small" text={`${friend.name}. ${friend.about}`} /> {friend.about}
                 </Text>
                 <Inline gap="2" justify="center" align="center">
-                  <ReadToMe size="small" text={`${friend.name}. ${friend.about}`} />
                   <Link href={{ pathname: '/friend', params: { id: friend.id } }} asChild>
                     <Button tone="accent" variant="soft" size="sm" style={tapSize.least}>
                       {`More about ${friend.name}`}
