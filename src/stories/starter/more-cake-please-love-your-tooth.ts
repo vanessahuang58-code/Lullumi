@@ -2,22 +2,22 @@ import type { PageTexts, StarterStory } from './types';
 
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
-  'Dear Hippo: MORE CAKE! Love, Tooth.',
-  'Dear Tooth: YES! Love, Hippo.',
-  'Dear Hippo: NO carrots! Love, Tooth.',
+  'Dear Harriet: MORE CAKE! Love, Monty, your tooth.',
+  'Dear Monty: YES! Love, Harriet.',
+  'Dear Harriet: NO carrots! Love, Monty.',
   'Dear Toothbrush: Go away! I’m asleep!',
-  'Dear Tooth: You are sticky. Love, Moira.',
-  'Dear Hippo: Look! A little hole! Love, Tooth.',
-  'Dear Tooth: We live here now! Love, Bugs.',
-  'Dear Bugs: Stop digging! Love, Tooth.',
-  'Dear Hippo: OW! Love, Tooth.',
-  'Dear Tooth: We can help! Love, {name}.',
+  'Dear Monty: You are sticky. Love, Moira.',
+  'Dear Harriet: Look! A little hole! Love, Monty.',
+  'Dear Monty: We live here now! Love, Bugs.',
+  'Dear Bugs: Stop digging! Love, Monty.',
+  'Dear Harriet: OW! Love, Monty.',
+  'Dear Monty: We can help! Love, {name}.',
   'Open wide! Hello, Monty!',
   'Whoosh! Bye-bye, bugs!',
-  'Dear {name}: No more OW! Love, Tooth.',
-  'Dear Tooth: Yes! Then brush! Love, {name}.',
-  'Dear Toothbrush: Me! Pick me! Love, Tooth.',
-  'Dear Hippo: One carrot, please! Love, Tooth.',
+  'Dear {name}: No more OW! Love, Monty.',
+  'Dear Monty: Yes! Then brush! Love, {name}.',
+  'Dear Toothbrush: Me! Pick me! Love, Monty.',
+  'Dear Harriet: One carrot, please! Love, Monty.',
 ];
 
 /** Ages 2-3 harder and ages 4-5 simple. */
