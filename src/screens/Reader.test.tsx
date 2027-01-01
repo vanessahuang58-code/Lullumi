@@ -710,7 +710,8 @@ describe('Reader', () => {
       ),
     ).toBeTruthy();
     expect(screen.queryByText(/Are you tired yet/)).toBeNull();
-  });
+    // Two whole books, page by page: slower than Jest's default on CI.
+  }, 20_000);
 
   it('never asks if a grown-up turned the question off', async () => {
     jest.useFakeTimers();
