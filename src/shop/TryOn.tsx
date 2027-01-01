@@ -170,13 +170,13 @@ function Wearing({ item, colors, onPick, onClose }: Parameters<typeof TryOn>[0])
         <Colors item={item} colors={colors} look={look} bought={bought} onPick={onPick} />
       ) : null}
       <Inline gap="3" align="center" justify="center" wrap="nowrap">
+        <ReadToMe size="small" text={withTitle(title, line)} label="Read this out loud" />
         <View style={styles.words} aria-live="polite">
           <Dialog.Title size="lg" style={styles.title}>
             {title}
           </Dialog.Title>
           <Text style={styles.line}>{line}</Text>
         </View>
-        <ReadToMe size="small" text={withTitle(title, line)} label="Read this out loud" />
       </Inline>
       {!owned && missing > 0 ? (
         <View style={styles.saving}>

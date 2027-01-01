@@ -401,10 +401,10 @@ function Page({
         </Text>
       </Pressable>
       <View style={styles.ask}>
+        <ReadToMe size="small" text={withTitle(title, says)} />
         <Text role="heading" style={styles.title}>
           {title}
         </Text>
-        <ReadToMe size="small" text={withTitle(title, says)} />
       </View>
       <Text role="body" style={styles.says}>
         {says}

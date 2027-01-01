@@ -101,6 +101,7 @@ const learnBlurb = 'Pick a book and learn its words!';
 function LearnCard() {
   return (
     <Inline gap="3" align="center" wrap="nowrap">
+      <ReadToMe size="small" text={`Learn with a book. ${learnBlurb}`} />
       <Livens {...lights} style={styles.grow}>
         <Link href="/learn" asChild>
           <Card
@@ -123,7 +124,6 @@ function LearnCard() {
           </Card>
         </Link>
       </Livens>
-      <ReadToMe size="small" text={`Learn with a book. ${learnBlurb}`} />
     </Inline>
   );
 }
@@ -170,6 +170,7 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
   if (!canPlay) {
     return (
       <Inline gap="3" align="center" wrap="nowrap">
+        {hear}
         <View style={styles.grow}>
           <Tooltip.Root>
             <Tooltip.Trigger>{card}</Tooltip.Trigger>
@@ -181,18 +182,17 @@ function Machine({ game, canPlay }: { readonly game: GameInfo; readonly canPlay:
             </Tooltip.Content>
           </Tooltip.Root>
         </View>
-        {hear}
       </Inline>
     );
   }
   return (
     <Inline gap="3" align="center" wrap="nowrap">
+      {hear}
       <Livens {...lights} style={styles.grow}>
         <Link href={{ pathname: '/play', params: { game: game.id } }} asChild>
           {card}
         </Link>
       </Livens>
-      {hear}
     </Inline>
   );
 }

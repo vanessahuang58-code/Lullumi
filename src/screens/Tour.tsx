@@ -74,10 +74,12 @@ function Walk() {
             <Heading level="1" size="sm" style={styles.bubbleTitle}>
               {step.title}
             </Heading>
-            <Text role="body" style={styles.bubbleText}>
-              {line}
-            </Text>
-            <ReadToMe size="small" text={`${step.title}. ${line}`} />
+            <Inline gap="3" align="center" wrap="nowrap">
+              <ReadToMe size="small" text={`${step.title}. ${line}`} />
+              <Text role="body" style={styles.bubbleText}>
+                {line}
+              </Text>
+            </Inline>
           </View>
         </View>
 
@@ -154,7 +156,7 @@ const styles = StyleSheet.create({
     borderColor: storybook.edge,
   },
   bubbleTitle: { color: storybook.accent, fontSize: 18 },
-  bubbleText: { color: storybook.ink, fontSize: 20, lineHeight: 28 },
+  bubbleText: { flexShrink: 1, color: storybook.ink, fontSize: 20, lineHeight: 28 },
   cover: { width: 96, height: 128, borderRadius: 12 },
   center: { textAlign: 'center' },
   bold: { fontWeight: '700' },

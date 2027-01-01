@@ -60,6 +60,7 @@ export function PickMeaning({
         {choices.map((choice) => (
           // Hearing a meaning doesn't give the answer away, so each one has a speaker.
           <Inline key={choice.word} gap="3" align="center" wrap="nowrap">
+            <ReadToMe size="small" text={choice.meaning} />
             <Button
               tone="accent"
               variant="soft"
@@ -73,7 +74,6 @@ export function PickMeaning({
             >
               {choice.meaning}
             </Button>
-            <ReadToMe size="small" text={choice.meaning} />
           </Inline>
         ))}
       </Stack>

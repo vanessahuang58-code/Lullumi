@@ -1,14 +1,18 @@
-import { Stack } from '@reactive/silk-native';
-import { StyleSheet, View } from 'react-native';
+import { Stack, useTheme } from '@reactive/silk-native';
+import type { ReactNode } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { MusicCorner } from '@/modes/MusicButton';
 import { tokens } from '@/reading/words';
 import type { StoryVersion } from '@/stories/starter/reading';
 import type { StarterStory } from '@/stories/starter/types';
 import { cssSize } from '@/ui/wide';
 
 import type { Picture } from './books';
+import type { BookTone } from './bookTones';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
+import { bookEdge, OpenBook, useSpread, type TurningPage } from './OpenBook';
 import type { BookLook } from './settings';
 import { PageWords } from './WordHelp';
 
@@ -31,7 +35,7 @@ export interface WordsOnPage {
   readonly text: string;
 }
 
-interface PageShown extends WordsOnPage {
+export interface PageShown extends WordsOnPage {
   readonly picture: Picture;
   readonly details: MovingDetails | undefined;
   /** What the picture is called: "Page 3 of 12". */
@@ -39,29 +43,50 @@ interface PageShown extends WordsOnPage {
 }
 
 /**
- * The pages on screen: each one's painting, then its words, big enough to read
- * together. A picture book has the words under the painting. In the other looks
- * two pages sit side by side like an open book, or in a chapter book share the
- * first one's painting beside the words, as a page on its own does; on a phone
- * everything is stacked.
+ * An open book with the pages on screen: their paintings and words, big enough
+ * to read together. On a wide screen a story page takes both sides, the
+ * painting on the left and its words on the right; in the two-page look each
+ * story page has a side, and in a chapter book two of them share the first
+ * one's painting. On a phone, or an upright tablet with one story page,
+ * everything is on one page, the words under the painting.
  */
 export function BookPages({
+  tone,
   pages,
+  turning,
   look,
   night,
   onWord,
   markNewWords,
   saved,
+  read,
+  cover,
+  hear,
 }: {
+  /** The book's colors. */
+  readonly tone: BookTone;
   readonly pages: readonly PageShown[];
+  /** This page is turning over, with these pages before or after it on the other side. */
+  readonly turning:
+    (Pick<TurningPage, 'to'> & { readonly other: readonly PageShown[] }) | undefined;
   readonly look: BookLook;
   readonly night: boolean;
   /** Opens a tapped word's card; leave out where words can't be tapped. */
   readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;
+  /** How far into the book these pages are, from 0 to 1. */
+  readonly read: number;
+  /** The front of the closed book, which opens on these pages. */
+  readonly cover: ReactNode;
+  /** The button that reads the pages aloud, in front of their first sentence. */
+  readonly hear: ReactNode;
 }) {
-  const paintings = pages.map(({ picture, details, label }) => (
+  const dark = useTheme().theme.colorScheme === 'dark';
+  const eachOnASide = look === 'open' && pages.length > 1;
+  const spread = useSpread(eachOnASide);
+
+  const painting = ({ picture, details, label }: PageShown) => (
     <MovingPicture
       key={label}
       picture={picture}
@@ -71,15 +96,11 @@ export function BookPages({
       // A tap makes it wiggle: Day mode's playful touch.
       playful={!night}
     />
-  ));
-
-  const beside = look === 'chapter' || (look === 'open' && pages.length === 1);
-
-  const words = pages.map(({ label, line, text }) => (
+  );
+  const words = ({ label, line, text }: PageShown, at = 0) => (
     <Stack key={label} gap="4">
-      {[line, text].map((part, i) => {
-        if (part === undefined) return null;
-        return (
+      {[line, text].map((part, i) =>
+        part === undefined ? null : (
           <PageWords
             key={i}
             text={part}
@@ -87,74 +108,91 @@ export function BookPages({
             markNewWords={markNewWords}
             saved={saved}
             secondary={i === 0}
-            big={beside}
+            big={spread && !eachOnASide}
+            lead={at === 0 && i === (line === undefined ? 1 : 0) ? hear : undefined}
           />
-        );
-      })}
+        ),
+      )}
     </Stack>
-  ));
+  );
+  /** A painting over its words, as big as leaves those of `together` on the screen. */
+  const under = (page: PageShown, together: readonly PageShown[], inLine: number, at = 0) => (
+    <View key={page.label} style={styles.under}>
+      <View style={[styles.painting, { maxWidth: paintingWidth(together, inLine) }]}>
+        {painting(page)}
+      </View>
+      <View>{words(page, at)}</View>
+    </View>
+  );
 
-  if (look === 'picture') {
+  const leftPage = (shown: readonly PageShown[]) => {
+    if (eachOnASide) return under(shown[0]!, shown, lettersInLine);
     return (
-      <View style={styles.under}>
-        <View
-          style={[
-            styles.painting,
-            { maxWidth: paintingWidth(pages, leastPainting, lettersInWideLine) },
-          ]}
-        >
-          {paintings}
+      <View style={[styles.painting, { maxWidth: paintingWidth() }]}>{painting(shown[0]!)}</View>
+    );
+  };
+  const rightPage = (shown: readonly PageShown[]) => {
+    if (!spread) {
+      return look === 'chapter' ? (
+        <View style={styles.under}>
+          <View style={styles.painting}>{painting(shown[0]!)}</View>
+          {shown.map(words)}
         </View>
-        <View>{words}</View>
-      </View>
-    );
-  }
-  if (beside) {
-    const half = [styles.side, styles.besideSide, { maxWidth: paintingWidth([], leastBeside) }];
-    return (
-      <View style={[styles.sides, styles.beside]}>
-        <View style={half}>{paintings[0]}</View>
-        <View style={half}>{words}</View>
-      </View>
-    );
-  }
+      ) : (
+        <View style={styles.stacked}>
+          {shown.map((page, at) => under(page, [page], lettersInWideLine, at))}
+        </View>
+      );
+    }
+    // The story can end on a left page.
+    if (eachOnASide) return shown[1] && under(shown[1], shown, lettersInLine, 1);
+    return <View style={styles.words}>{shown.map(words)}</View>;
+  };
+
   return (
-    <View style={styles.sides}>
-      {pages.map(({ label }, i) => (
-        <View key={label} style={[styles.side, { maxWidth: paintingWidth(pages, leastSide) }]}>
-          <View style={[styles.painting, { maxWidth: paintingWidth(pages) }]}>{paintings[i]}</View>
-          {words[i]}
+    <View style={styles.page}>
+      <ScrollView contentContainerStyle={styles.scrolled}>
+        <View style={[styles.around, spread && styles.aroundSpread]}>
+          <OpenBook
+            tone={tone}
+            dark={dark}
+            spread={spread}
+            left={spread ? leftPage(pages) : undefined}
+            right={rightPage(pages)}
+            read={read}
+            cover={cover}
+            turning={
+              turning && {
+                to: turning.to,
+                back: spread && turning.other.length > 0 ? leftPage(turning.other) : undefined,
+              }
+            }
+          />
         </View>
-      ))}
+        {turning ? null : <MusicCorner />}
+      </ScrollView>
     </View>
   );
 }
 
-/** The space above and below a painting that the page's edges and the buttons take. */
-const aroundPainting = 190;
-/** How many letters fit in a line under a painting that shares the screen with another page's. */
+/** The space above and below a painting that the book's edges and the buttons take. */
+const aroundPainting = 250;
+/** How many letters fit in a line under a painting, on one side of a wide book. */
 const lettersInLine = 42;
-/** The same in a picture book, whose words are as wide as the page. */
+/** The same on an upright tablet, where the book is one page wide. */
 const lettersInWideLine = 64;
 const lineHeight = 34;
 /** However low the window, a painting is at least this wide. */
-const leastPainting = 300;
-/** Words get a column at least this wide, when the screen has it: beside a painting, and under one. */
-const leastBeside = 360;
-const leastSide = 480;
+const leastPainting = 240;
 /** Above each paragraph under a painting. */
 const gap = 16;
 
 /**
- * How wide a painting gets, or the column that holds it: at least `least`. The
- * painting is square, so on a low window it leaves room for `wordsUnder`, those
- * of the page with the most. The iPhone and iPad app's screens are tall enough.
+ * How wide a painting gets. It is square, so on a low window it leaves room for
+ * `wordsUnder`, those of the page with the most. The iPhone and iPad app's
+ * screens are tall enough.
  */
-function paintingWidth(
-  wordsUnder: readonly WordsOnPage[] = [],
-  least = leastPainting,
-  inLine = lettersInLine,
-) {
+function paintingWidth(wordsUnder: readonly WordsOnPage[] = [], inLine = lettersInLine) {
   const heights = wordsUnder.map(({ line, text }) =>
     [line, text].reduce(
       (height, part) =>
@@ -163,24 +201,34 @@ function paintingWidth(
     ),
   );
   const under = Math.max(0, ...heights);
-  return cssSize(`max(${least}px, 100vh - ${aroundPainting + under}px)`, '100%' as const);
+  return cssSize(`max(${leastPainting}px, 100vh - ${aroundPainting + under}px)`, '100%' as const);
 }
 
 const styles = StyleSheet.create({
-  under: { alignItems: 'center', gap },
-  painting: { width: '100%', alignSelf: 'center' },
-  sides: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 32,
-    alignItems: 'flex-start',
-    justifyContent: 'center',
+  page: { flex: 1 },
+  // The book is as tall as the screen has room for, and grows when its words need more.
+  scrolled: { flexGrow: 1 },
+  around: {
+    flexGrow: 1,
+    width: '100%',
+    maxWidth: 800,
+    alignSelf: 'center',
+    // Clears the music button.
+    paddingTop: 68,
+    paddingBottom: bookEdge.foot,
+    // The left page's edge shows too.
+    paddingLeft: 24,
+    paddingRight: bookEdge.side,
   },
-  // The words level with the middle of the painting. The painting is on the
-  // right, under the music button, but first when they wrap.
-  beside: { flexDirection: 'row-reverse', alignItems: 'center' },
-  // Two of these fit beside each other on a tablet, and wrap under each other on a phone.
-  side: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, gap },
-  // An upright tablet has room for the painting above the words.
-  besideSide: { flexBasis: 420 },
+  aroundSpread: {
+    maxWidth: cssSize('clamp(900px, 165vh - 200px, 1500px)', 1500),
+    // The music button sits beside it.
+    paddingTop: 28,
+    paddingLeft: 68,
+    paddingRight: 68,
+  },
+  under: { alignItems: 'center', gap },
+  stacked: { gap: 32 },
+  words: { gap },
+  painting: { width: '100%', alignSelf: 'center' },
 });

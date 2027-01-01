@@ -255,6 +255,12 @@ export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sa
 /** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
 export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
 
+/** The Lumiverse's own lettering: a puffy face for story names, and a wobbly hand for everything else. */
+export const lumiverse = {
+  title: 'DynaPuff, Fredoka, ui-rounded, system-ui, sans-serif',
+  words: 'Grandstander, Fredoka, ui-rounded, system-ui, sans-serif',
+} as const;
+
 /** An old scribe's pen, for writing on a scroll. */
 export const quill = 'Fondamento, "Macondo Swash Caps", ui-rounded, system-ui, serif';
 
