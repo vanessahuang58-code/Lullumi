@@ -53,7 +53,7 @@ const cards = [0, 1].flatMap((n) =>
 
 /**
  * Picks the friend the next night wait shows, so each one shows somebody else. It also runs as a
- * script of its own in the page (`pickFirstNightFriend`), so it can't use anything from around it.
+ * script of its own in the page (`startNightFriends`), so it can't use anything from around it.
  */
 function pick(key: string, count: number) {
   let n = 0;
@@ -70,8 +70,30 @@ const key = storageKey('night-friend');
 
 export const pickNightFriend = () => pick(key, cards.length);
 
-/** For a page that opens on a book, before anything shows. */
-export const pickFirstNightFriend = `if(location.pathname.endsWith('/read'))(${pick})(${JSON.stringify(key)},${cards.length})`;
+/**
+ * Notes on the page which pictures have come in whole, so none shows half drawn on slow internet.
+ * The page keeps the note, not the picture, so the app's own copy of a friend shows at once. It
+ * runs in the page like `pick`, before the app does.
+ */
+function noteWholePictures() {
+  const whole = document.documentElement.dataset;
+  document.addEventListener(
+    'load',
+    (event) => {
+      const picture = event.target as Element;
+      const card = picture.closest('.night-friend-card');
+      if (!card) return;
+      const name =
+        picture.className === 'night-friend-self' ? card.className.split('-').pop() : 'cloud';
+      const noted = whole.wholePictures || '';
+      if (!noted.includes(` ${name}`)) whole.wholePictures = `${noted} ${name}`;
+    },
+    true,
+  );
+}
+
+/** For every page, before anything shows; one that opens on a book also needs its first friend. */
+export const startNightFriends = `(${noteWholePictures})();if(location.pathname.endsWith('/read'))(${pick})(${JSON.stringify(key)},${cards.length})`;
 
 /** A friend on a cloud, under a sky of their own, who they are, and a bar that fills: what Night mode shows in a wait. */
 export function NightFriend({
@@ -83,7 +105,7 @@ export function NightFriend({
   readonly text: string;
   readonly sky: ReactNode;
   readonly cloud: ReactNode;
-  readonly art: (source: number) => ReactNode;
+  readonly art: (source: number, className: string) => ReactNode;
 }) {
   return (
     <div className="night-friend">
@@ -98,7 +120,7 @@ export function NightFriend({
             {cloud}
             {cloud}
             {cloud}
-            {art(picture)}
+            {art(picture, 'night-friend-self')}
           </div>
           <b>{name}</b>
           <strong>{title}</strong>
@@ -117,6 +139,16 @@ export function NightFriend({
   );
 }
 
+const notWholeYet = friends
+  .map(({ name }) => name.toLowerCase())
+  .map(
+    (name) => `html:not([data-whole-pictures~="${name}"]) .night-friend-${name} .night-friend-self`,
+  )
+  .concat(
+    'html:not([data-whole-pictures~="cloud"]) .night-friend-picture img:not(.night-friend-self)',
+  )
+  .join();
+
 const which = cards
   .map((_, n) => `[data-night-friend="${n}"] .night-friend-${n}`)
   .concat('html:not([data-night-friend]) .night-friend-0')
@@ -129,7 +161,7 @@ export const nightFriendCss = `
 .night-friend-place{position:absolute;inset:0}
 .night-friend-lumi .night-friend-place{background:radial-gradient(90% 16% at 20% 13%,#5fe0b066,transparent),radial-gradient(80% 13% at 75% 21%,#ff9a5a55,transparent),radial-gradient(120% 45% at 50% 105%,#c9622f77,transparent)}
 .night-friend-luna .night-friend-place{background:radial-gradient(circle at 16% 12%,#fff 0 3px,transparent 4px),radial-gradient(circle at 34% 7%,#fff 0 3px,transparent 4px),radial-gradient(circle at 52% 13%,#fff 0 4px,transparent 5px),radial-gradient(circle at 70% 8%,#fff 0 3px,transparent 4px),radial-gradient(circle at 86% 15%,#fff 0 3px,transparent 4px),linear-gradient(#17357dbb,#2b62a855)}
-.night-friend-dream .night-friend-place{background:radial-gradient(circle at 86% 11%,#fff3d6 0 34px,#fff3d655 36px,transparent 130px),linear-gradient(#5a2a7a55,#c25a9a77)}
+.night-friend-dream .night-friend-place{background:radial-gradient(circle at var(--moon,86% 11%),#fff3d6 0 34px,#fff3d655 36px,transparent 130px),linear-gradient(#5a2a7a55,#c25a9a77)}
 .night-friend-nova .night-friend-place{background:radial-gradient(ellipse 16px 20px at 14% 13%,#ffd27a 0 70%,transparent),radial-gradient(ellipse 12px 15px at 33% 7%,#ff9d5c 0 70%,transparent),radial-gradient(ellipse 14px 18px at 68% 9%,#ffc46b 0 70%,transparent),radial-gradient(ellipse 18px 22px at 88% 16%,#ff9d5c 0 70%,transparent),radial-gradient(100% 22% at 50% 10%,#ffb45a33,transparent),linear-gradient(#0d2b4faa,#14606877)}
 .night-friend-picture,.night-friend b,.night-friend strong,.night-friend p,.night-friend>span{position:relative}
 .night-friend-picture{width:min(300px,68vw,36vh);aspect-ratio:1;margin-bottom:26px;display:flex;align-items:flex-end;justify-content:center}
@@ -143,14 +175,27 @@ export const nightFriendCss = `
 .night-friend-picture img:nth-child(2){left:50%;bottom:-13%}
 .night-friend-picture img:nth-child(3){left:14%;width:72%;bottom:-21%}
 .night-friend-picture img:last-child{position:relative;left:0;bottom:4%;width:84%;filter:brightness(.94);animation:night-friend-breathe 5s ease-in-out infinite alternate;transform-origin:50% 100%}
+.night-friend-picture img{transition:opacity .4s}
+:is(${notWholeYet}){opacity:0}
 .night-friend-card b{font-size:46px;line-height:1.15}
 .night-friend-card strong{font-size:21px;font-weight:700;opacity:.92}
-.night-friend-card p{margin:12px 0 0;min-height:3.1em;font-size:20px;line-height:1.5;text-wrap:balance}
+.night-friend-card p{margin:12px 0 0;min-height:3.1em;font-size:20px;line-height:1.5;text-wrap:balance;text-shadow:0 0 6px ${brand.night},0 0 12px ${brand.night}}
 .night-friend-bar{position:relative;width:min(300px,76vw);height:20px;margin:18px 0 12px}
 .night-friend-bar>div{position:absolute;inset:0;overflow:hidden;border-radius:10px;background:${brand.night};border:2px solid ${brand.moonlight}88}
 .night-friend-bar i{position:absolute;inset:0;font-style:normal;transform:translateX(-50%);animation:night-friend-fill 30s cubic-bezier(.08,.6,.3,1) .5s both}
 .night-friend-bar div i{background:linear-gradient(90deg,#f0a94a,#ffe09a)}
 .night-friend-bar>i::after{content:"★";position:absolute;right:-17px;top:-8px;font:700 34px/34px ${sans};color:#ffe9a8;text-shadow:0 0 10px #ffc95c}
+@media (orientation:landscape) and (min-width:480px){
+.night-friend{display:grid;grid-template:1fr repeat(5,auto) 1fr/auto min(520px,42vw);justify-content:center;column-gap:clamp(48px,8vw,120px)}
+:is(${which}){display:contents}
+.night-friend-dream{--moon:93% 16%}
+.night-friend-picture{grid-area:1/1/-1;align-self:center;width:min(600px,38vw,58vh);margin:0}
+.night-friend-card b{grid-area:2/2;font-size:clamp(44px,11vh,96px)}
+.night-friend-card strong{grid-area:3/2;font-size:clamp(21px,4.4vh,32px)}
+.night-friend-card p{grid-area:4/2;font-size:clamp(19px,3.6vh,27px)}
+.night-friend-bar{grid-area:5/2;justify-self:center;width:min(400px,100%)}
+.night-friend>span{grid-area:6/2;justify-self:center;font-size:clamp(17px,2.6vh,20px)}
+}
 @keyframes night-friend-fill{from{transform:translateX(-94%)}to{transform:translateX(-8%)}}
 @keyframes night-friend-breathe{from{transform:none}to{transform:scale(1.015,1.03)}}
 `;

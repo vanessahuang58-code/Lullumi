@@ -64,31 +64,56 @@ test('by day a child can play the star game while a book is still on its way', a
   await expect(page.locator('.star-tap')).toHaveCount(0);
 });
 
-test('by night a book opens from the calm spinner, without the game', async ({ page }, info) => {
+test('by night a book opens from a friend who changes each time, without the game', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'phone', 'the same on every screen');
   await page.addInitScript(() =>
     localStorage.setItem('lullumi:mode-settings', JSON.stringify({ choice: 'night' })),
   );
   let arrive = () => {};
   const arrived = new Promise<void>((resolve) => (arrive = resolve));
+  // The book's own words come even later, once the app itself runs.
   await page.route('**/*.js', async (route) => {
     await arrived;
+    if (route.request().url().includes('/night-bakery')) await page.waitForTimeout(3000);
     await route.continue();
   });
   await page.goto('./read?book=night-bakery', { waitUntil: 'commit' });
-  await expect(page.getByTestId('waiting')).toBeVisible();
+  const seesFriend = async (name: string, line: RegExp) => {
+    await page.waitForTimeout(2500);
+    const card = page.locator('.night-friend-card').filter({ visible: true });
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText(name);
+    await expect(card).toContainText(line);
+    const picture = page.locator('.night-friend-card .night-friend-self').filter({ visible: true });
+    expect(await picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(picture).toHaveCSS('opacity', '1');
+    await expect(page.getByText('Catch all the stars!')).toBeHidden();
+    await expect(page.getByRole('checkbox')).toHaveCount(0);
+  };
+  await seesFriend('Lumi', /His tail glows/);
   // Dark already, on a device with the light look.
   await expect(page.locator('html')).toHaveClass(/opened-at-night/);
   const [red] = await page
     .getByTestId('waiting')
     .evaluate((waiting) => getComputedStyle(waiting).backgroundColor.match(/\d+/g)!.map(Number));
   expect(red).toBeLessThan(60);
-  // Past the moment the game would come in by day.
-  await page.waitForTimeout(2500);
-  await expect(page.getByText('Catch all the stars!')).toBeHidden();
-  await expect(page.locator('.night-friend')).toBeHidden();
-  await expect(page.getByRole('checkbox')).toHaveCount(0);
-
   arrive();
+  await expect(page.locator('.star-tap-night')).toHaveCount(1);
+  await seesFriend('Lumi', /His tail glows/);
+
+  // A friend whose picture is still coming in isn't drawn yet, so never by half.
+  let showLuna = () => {};
+  const lunaCame = new Promise<void>((resolve) => (showLuna = resolve));
+  await page.route('**/luna*.webp', async (route) => {
+    await lunaCame;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: 'commit' });
+  await expect(page.locator('.night-friend-1 .night-friend-self')).toHaveCSS('opacity', '0');
+  showLuna();
+  await seesFriend('Luna', /nobody gets left behind/);
   await expect(page.getByRole('button', { name: /Open the book/ })).toBeVisible();
+  await expect(page.locator('.star-tap')).toHaveCount(0);
 });

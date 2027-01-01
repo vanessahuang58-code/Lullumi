@@ -23,6 +23,7 @@ import { useToday } from '@/family/days';
 import { MyHero } from '@/avatar/MyHero';
 import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
 import { ModeSettingsPanel } from '@/modes/ModeSettingsPanel';
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import {
   clearSafetyNotes,
@@ -117,6 +118,7 @@ function YourAccount() {
           Your account
         </Heading>
         {account.signedIn ? <SignedIn account={account} /> : <WaysIn />}
+        <PrivacyLink />
       </Stack>
     </Card>
   );

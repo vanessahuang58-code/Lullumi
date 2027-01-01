@@ -157,15 +157,13 @@ describe('who stars in the pictures', () => {
 
   it('sends nothing for a family that agreed to an earlier promise, until they agree again', async () => {
     agree('2026-12-27b');
-    expect(await mayPaint({ toldOfPainting: true })).toBe(false);
+    expect(await mayPaint()).toBe(false);
     agree(promiseVersion);
-    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
-    expect(await mayPaint({})).toBe(true);
+    expect(await mayPaint()).toBe(true);
   });
 
-  it('paints for a family without an account only what was made beside the note', async () => {
-    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
-    expect(await mayPaint({})).toBe(false);
+  it('sends nothing for a visitor whose grown-up never agreed', async () => {
+    expect(await mayPaint()).toBe(false);
   });
 
   it('is a made-up child again once the OK is taken back, also in a book already begun', async () => {
