@@ -15,7 +15,8 @@ import { answerAsked, lowerFirst } from './answerAsked';
 
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
-  readonly backToShelf: string;
+  /** The arrow to the page the family was just on. */
+  readonly back: string;
   readonly backToMap: string;
   readonly coverOf: (title: string) => string;
   /** Stands in for the child's name in the blurb before it is typed. */
@@ -60,6 +61,13 @@ export interface ReaderWords {
   readonly goodnight: (name: string) => string;
   /** Said after goodnight, in the dark. */
   readonly sleepTight: string;
+  /** Asked near the night's last story; the child can say no. */
+  readonly tiredYet: (name: string) => string;
+  readonly yesSleepy: string;
+  readonly notYet: string;
+  /** After the child said they're sleepy, or after the night's last story. */
+  readonly storiesTomorrow: string;
+  readonly lastStory: string;
   readonly lightsOff: string;
   readonly picturesSleeping: string;
   readonly lightsOn: string;
@@ -81,7 +89,7 @@ export interface ReaderWords {
 }
 
 const en: ReaderWords = {
-  backToShelf: 'Back to the shelf',
+  back: 'Back',
   backToMap: 'Back to the map',
   coverOf: (title) => `Cover of ${title}`,
   yourChild: 'your child',
@@ -121,6 +129,11 @@ const en: ReaderWords = {
   placeSaved: 'Your place is saved. Tomorrow the story starts right where you stopped.',
   goodnight: (name) => farewell(true, name),
   sleepTight: 'Sleep tight.',
+  tiredYet: (name) => `Are you tired yet${name ? `, ${name}` : ''}? Let’s continue tomorrow.`,
+  yesSleepy: '😴 Yes, goodnight',
+  notYet: '📖 Not yet',
+  storiesTomorrow: 'The stories will be here tomorrow night.',
+  lastStory: 'That was tonight’s last story.',
   lightsOff: 'Lights off. Just listen.',
   picturesSleeping: 'The pictures are sleeping. The story goes on.',
   lightsOn: '☀️ Lights on',
@@ -143,7 +156,7 @@ const en: ReaderWords = {
 };
 
 const es: ReaderWords = {
-  backToShelf: 'Volver al librero',
+  back: 'Volver',
   backToMap: 'Volver al mapa',
   coverOf: (title) => `Portada de ${title}`,
   yourChild: 'tu peque',
@@ -201,6 +214,11 @@ const es: ReaderWords = {
   placeSaved: 'Tu página está guardada. Mañana la historia sigue justo donde la dejaste.',
   goodnight: (name) => `Buenas noches, ${name}.`,
   sleepTight: 'Que descanses.',
+  tiredYet: (name) => `¿Ya tienes sueño${name ? `, ${name}` : ''}? Seguimos mañana.`,
+  yesSleepy: '😴 Sí, buenas noches',
+  notYet: '📖 Todavía no',
+  storiesTomorrow: 'Los cuentos te esperan mañana por la noche.',
+  lastStory: 'Ese fue el último cuento de esta noche.',
   lightsOff: 'Luces apagadas. Solo escucha.',
   picturesSleeping: 'Los dibujos duermen. La historia sigue.',
   lightsOn: '☀️ Encender la luz',
@@ -242,7 +260,7 @@ const es: ReaderWords = {
 };
 
 const zh: ReaderWords = {
-  backToShelf: '回到书架',
+  back: '返回',
   backToMap: '回到地图',
   coverOf: (title) => `《${title}》的封面`,
   yourChild: '你的孩子',
@@ -294,6 +312,11 @@ const zh: ReaderWords = {
   placeSaved: '已经记下这一页了。明天故事会从你停下的地方接着讲。',
   goodnight: (name) => `晚安，${name}。`,
   sleepTight: '睡个好觉。',
+  tiredYet: (name) => `${name ? `${name}，` : ''}困了吗？我们明天接着读吧。`,
+  yesSleepy: '😴 困了，晚安',
+  notYet: '📖 还不困',
+  storiesTomorrow: '故事明晚还在这里等你。',
+  lastStory: '这是今晚的最后一个故事。',
   lightsOff: '关灯啦，静静地听。',
   picturesSleeping: '图画睡着了，故事还在继续。',
   lightsOn: '☀️ 开灯',

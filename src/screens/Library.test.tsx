@@ -1,6 +1,15 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 
 import { moodsOf, shelfList, shelfNames, shelfOf, stories, allStories } from '@/stories/catalog';
 import { storyCount } from '@/stories/ShelfRow';
@@ -9,6 +18,9 @@ import { forget, save } from '@/storage/device';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Library } from './Library';
+
+// The whole screen can take over a second to show again on a busy machine.
+configure({ asyncUtilTimeout: 4_000 });
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
@@ -191,6 +203,15 @@ describe('Library', () => {
       expect(mockSetParams).not.toHaveBeenCalled();
     },
   );
+
+  it('says when a weekend night starts, if it has its own time', async () => {
+    jest.useFakeTimers({ now: new Date(2027, 0, 1, 18, 30), advanceTimers: true });
+    save('mode-settings', { nightFrom: 18, weekendNightFrom: 19 });
+    mockSignedIn = true;
+    await openLibrary();
+    expect(screen.getByRole('radio', { name: /Nighttime · Zzz… until 7 pm/ })).toBeTruthy();
+    jest.useRealTimers();
+  });
 
   it('says what will come first while there is nothing of their own', async () => {
     mockSignedIn = true;

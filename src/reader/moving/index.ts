@@ -13,6 +13,10 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['collected-clouds', () => import('./books/collected-clouds')],
     ['dinosaur-who-ate-the-homework', () => import('./books/dinosaur-who-ate-the-homework')],
     ['easter-egg-mystery', () => import('./books/easter-egg-mystery')],
+    [
+      'everyone-cries-when-olga-walks-in',
+      () => import('./books/everyone-cries-when-olga-walks-in'),
+    ],
     ['forest-that-forgot-to-glow', () => import('./books/forest-that-forgot-to-glow')],
     ['halloween-costume-came-alive', () => import('./books/halloween-costume-came-alive')],
     [
@@ -28,6 +32,8 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       'penguin-who-wanted-to-be-a-flamingo',
       () => import('./books/penguin-who-wanted-to-be-a-flamingo'),
     ],
+    ['perfectly-normal-egg', () => import('./books/perfectly-normal-egg')],
+    ['race-that-ran-on-lunch', () => import('./books/race-that-ran-on-lunch')],
     ['rapunzel-and-the-blossom-tower', () => import('./books/rapunzel-and-the-blossom-tower')],
     [
       'robot-who-couldnt-follow-instructions',

@@ -2,7 +2,7 @@ import type { PageTexts, StarterStory } from './types';
 
 /** Ages 2-3 at the simplest level. */
 const step1: PageTexts = [
-  '“Hello!” says Milk. “Hmm,” says Mustard.',
+  '“Hello!” says Margo Milk. “Hmm,” says Mustard.',
   '“What does my top say?”',
   '“I’ll be the BEST! By Friday!”',
   '“LA LA LAAA!” Oh dear.',
@@ -183,7 +183,7 @@ export default {
           line: '{name} gets a soft, bubbly sponge. “That tickles!” says Margo.',
         },
         {
-          icon: '🫧',
+          icon: '🪥',
           label: 'A brush',
           line: '{name} gets a soft, bubbly brush. “That tickles!” says Margo.',
         },
