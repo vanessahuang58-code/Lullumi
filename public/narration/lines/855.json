@@ -1,4 +1,5 @@
 {
+"A baby bird has fallen into your child’s garden, and only Map Owl knows the way home.": ["94224abbb59a393f29bc7c5f4229d954"],
 "A little star twinkles back!": ["52dd4350fcac933c1e55dc0cd188f5ad"],
 "A new envelope, from the mitten drawer.": ["110570374ab1fc04482c4e7ae8213359"],
 "A raccoon named Bo just landed in a tiny rocket to ask for help.": ["8b1d182da1a47059b8da6e04606e0f5b"],
@@ -32,6 +33,7 @@
 "But tonight it isn’t the garden.": ["2eb15027dafb916935965ec6c4490aa2"],
 "But you could have kept it, and I’d never have known.": ["01120bcc34c9d32db41bd7bd0e27cb87"],
 "Cai Lun wanted something light and cheap to write on.": ["326f36903877763a6099d1ce2a214fd7"],
+"Can your child answer every wish?": ["370d5b9a115a9b02ddd685cf62cd9c3f"],
 "Close your eyes and hope!”": ["12558796de11df92e91b3552f5b9218b"],
 "Coco Curl, the famous poodle singer, bounces on stage in pink boots with tiny bells on them.": ["232bd6c6e21ccb7abf79a1fa7e08e9c7"],
 "Cora’s shell is covered in tiny footprints and smudges and one small sandy heart.": ["7c840f149a2222f6da7783ff961fd621"],
@@ -165,6 +167,7 @@
 "What should {name} say to the tired little planet: “Hello, little planet,” or “Don’t worry, we’re here to help”?": ["8396fc9bddc11e4e0e3fbbabee98decd", 0.02, "{name}", 0.02, "fd13b4c5c548a646ce36f8e47c7c7ea9"],
 "When Dream huffs, the storm puffs!": ["a650333640a240fe0f11eb6a4d7befbf"],
 "Whoops, off flies the cap!": ["28c519e97c74c2c5cd611a758c88828f"],
+"Your child paints the portrait and finds out the true story is the best one.": ["702a9f640f7868f3726e6b8570a10c60"],
 "[a]top": ["79a7a216db04bc80f31d4cb88ea97100"],
 "[de]monstrate": ["ab31d661d912bc6368ae07250bcf19b8"],
 "[de]vil": ["ab31d661d912bc6368ae07250bcf19b8"],
