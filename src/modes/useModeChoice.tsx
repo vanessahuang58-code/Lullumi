@@ -14,13 +14,6 @@ import {
 import type { TimeOfDay } from './time';
 import { useModeOf, useTimeOfDay } from './useMode';
 
-/** Labels for each choice a grown-up can make. */
-export const modeChoiceText: Readonly<Record<ModeChoice, string>> = {
-  auto: '🕖 Auto',
-  day: '☀️ Day',
-  night: '🌙 Night',
-};
-
 /**
  * The grown-up's saved settings, and `choose` to save Day, Night or Auto, which
  * also lets go of a vibe picked this visit. Turning to Night offers the Night

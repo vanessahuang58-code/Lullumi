@@ -190,6 +190,15 @@ describe('Library', () => {
     },
   );
 
+  it('says when a weekend night starts, if it has its own time', async () => {
+    jest.useFakeTimers({ now: new Date(2027, 0, 1, 18, 30), advanceTimers: true });
+    save('mode-settings', { nightFrom: 18, weekendNightFrom: 19 });
+    mockSignedIn = true;
+    await openLibrary();
+    expect(screen.getByRole('radio', { name: /Nighttime · Zzz… until 7 pm/ })).toBeTruthy();
+    jest.useRealTimers();
+  });
+
   it('says what will come first while there is nothing of their own', async () => {
     mockSignedIn = true;
     await openLibrary();

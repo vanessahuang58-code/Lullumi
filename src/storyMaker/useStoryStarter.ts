@@ -8,9 +8,9 @@ import { getAccount } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
 import { getFamilyProfile } from '@/family/profile';
+import { wordGradeOf } from '@/reader/autopilot';
 import { bookLengthOf, getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
-import { stretchedGrade } from '@/words/grades';
 
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory, makeTrueBook, type TrueBookInput } from './endpoints';
@@ -100,8 +100,8 @@ export function useStoryStarter() {
         ...(pictureStyle !== undefined && { pictureStyle }),
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         length: bookLengthOf(settings),
-        // Words the child is reading now: the parent's easier or harder setting counts.
-        grade: stretchedGrade(settings.grade, settings.words),
+        // Words the child's books use now, as Autopilot or a grown-up set them.
+        grade: wordGradeOf(settings),
       });
       if (from) {
         // It is told: the next story starts with an empty box and all its tries.

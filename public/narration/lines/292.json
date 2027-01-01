@@ -15,6 +15,7 @@
 "And there’s a little can inside it.": ["7cf7fe604ce63634e85a4d693b220f17"],
 "And who comes by each morning to greet?": ["cefbf2526b7c602535f8aeda1a07c829"],
 "And {name} and the friends flew Lumi’s mended kite, higher than ever, all of them holding the string.": ["540b98c40849d3410f2d8a058029652d", 0.02, "{name}", 0.04, "21b6f4b3bfcd20746353a29f17bd806e"],
+"Are you tired yet, {name}?": ["20bcfd9eb5c11b1f8777d35bb21838b2", 0.15, "{name}."],
 "Arlo hiccups.": ["b1b57f4d70392b979f3a3bd1ea4e60da"],
 "Ask someone who knows.": ["9c4aaadc8dc01107bd6c544cf26d873a"],
 "Ask the ram.”": ["d5ee78ad524420ca2b8a0317aefe7af8"],
