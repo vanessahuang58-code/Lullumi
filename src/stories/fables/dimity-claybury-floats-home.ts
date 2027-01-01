@@ -21,19 +21,19 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'Here is the Milkwater River. Here is the moon.',
-  'Here is Dimity, a little clay pot. Here is Bosworth. BONG!',
-  'A sleepy goat bumps the stall. Plip! Plop! Into the river.',
-  'Here is {name}, walking home with a lantern.',
+  'Here is Dimity, a little pot made of clay. Here is Bosworth, a big pot made of metal. BONG!',
+  'The pots are for sale by the river. A sleepy goat bumps the table. Plip! Plop! Both pots fall in and float away.',
+  'Here is {name}, walking home with a lantern. “I will walk next to you, all the way home.”',
   '“Float close to me, little pot!” says Bosworth. BONG!',
-  '“Thank you,” says Dimity. “But brass can crack clay.”',
-  'Bosworth floats closer anyway. Bump. Tink! A tiny chip.',
-  '{name} sees it. Every big BONG makes a big wave.',
-  'Bosworth is very quiet. “I only wanted to help.” Bong.',
-  'Here is Pottle, an old clay flowerpot. Tink, tink. No cracks.',
-  'Bosworth floats a little way off. He hums very softly.',
-  'Here is the Potter’s cottage. Here is the shelf.',
+  '“Thank you,” says Dimity. “But you are hard metal, and I am clay. If you bump me, I could crack.”',
+  'Bosworth wants to keep her safe, so he floats closer anyway. Bump. Tink! A tiny bit of Dimity chips off.',
+  '{name} sees why they bump. Every big BONG makes a big wave. The wave pushes the pots together.',
+  'Bosworth is very quiet. “I only wanted to help,” he says, in a very small voice. Bong.',
+  'Here is Pottle, an old clay flowerpot. Pottle is clay, just like Dimity. They touch. Tink, tink. No cracks.',
+  'Now Bosworth knows what to do. He floats a little way off and hums very softly. No big waves. Dimity is safe.',
+  'Here is the house of the Potter, who makes pots. Here is the shelf. {name} lifts up each pot.',
   'Goodnight, Pottle. Goodnight, Dimity. Goodnight, Bosworth.',
-  'Goodnight, little space between them. Goodnight, {name}.',
+  'Goodnight, little space between them, so nobody gets bumped. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

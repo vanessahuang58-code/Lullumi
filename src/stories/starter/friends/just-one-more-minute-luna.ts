@@ -133,7 +133,7 @@ export default {
   lesson:
     'Endings are hard, but the good things we share stay with us, and every goodnight is a see-you-tomorrow.',
   artStyle:
-    'Soft, glowing night-fair art in watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode): deep blue and violet sky, warm amber paper lanterns strung between trees, a pond with floating candles, a swing hanging down from a big crescent moon, fireflies. Each countdown page shows the number large and soft in the scene (five swings, four lanterns, three songs, two hugs, one moment). Luna is a small lavender star pup with a silver star patch; Dream is a white bunny with a pink nose; Mochi is a round calm giant panda; Barnaby is a big sleepy brown bear in a striped nightcap. Gentle and cozy.',
+    'Soft, glowing night-fair art in watercolour and ink, in the Lullumi Storybook Galaxy look (Night mode): deep blue and violet sky, warm amber paper lanterns strung between trees, a pond with floating candles, a swing hanging down from a big crescent moon, fireflies. Each countdown page shows the number large and soft in the scene (five swings, four lanterns, three songs, two hugs, one moment). Luna is a small grey wolf pup with a glowing gold star on her head; Dream is a white bunny with a pink nose; Mochi is a round calm giant panda; Barnaby is a big sleepy brown bear in a striped nightcap. Gentle and cozy.',
   scenes: [
     'The Firefly Fair: lanterns, fiddle, honey cakes, the moon swing; Luna delighted.',
     'Dream saying five more minutes; Luna’s worried face.',

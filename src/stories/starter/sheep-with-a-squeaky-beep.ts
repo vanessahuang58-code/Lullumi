@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On the farm, {name} meets a sheep. “Baa?” says {name}.',
-  '“BEEP!” says the sheep. She is a squeaky-beep sheep!',
-  'She wears one boot. A one-boot, squeaky-beep sheep! BEEP!',
-  'The boot squelches. She dances like a jelly! BEEP!',
-  'Bonk! A flowerpot lands on her head. A pot hat! BEEP!',
-  'Achoo! She sneezes into a puddle. Plop! BEEP!',
-  'Her feet are cold. So she knits socks! BEEP!',
-  'Farmer Gwen paints her name on the gate. And the pig.',
-  '{name} tries to say the whole long name. Giggle!',
-  '{name} topples into the hay. The sheep does too. BEEP!',
-  'Farmer Gwen never laughs. But now she does. “BEEP!”',
-  'Now the sheep is just {name}’s friend. BEEP, BEEP!',
+  '{name} meets a sheep on a farm. Sheep say baa. So {name} says, “Baa?”',
+  '“BEEP!” says the sheep. What? She doesn’t say baa. She says beep! She’s a squeaky-beep sheep!',
+  'She found one boot, and she wears it every day. Now she’s a one-boot, squeaky-beep sheep! BEEP!',
+  'The sheep loves her boot so much that she dances! She wobbles just like jelly! BEEP!',
+  'Bonk! She bumps into a flowerpot. It lands on her head! Now she has a flowerpot hat! BEEP!',
+  'The flower in the pot tickles her nose. Achoo! She sneezes so hard that she falls into a puddle. Plop! BEEP!',
+  'Her three bare feet get cold. So she knits some socks! BEEP!',
+  'Farmer Gwen paints the sheep’s name on the gate. But now her name is so long! There’s no more room! So she paints the rest on the pig.',
+  '{name} tries to say the whole long name. “The sock… puddle… wobble… beep…” It’s too funny! {name} giggles.',
+  '{name} giggles so hard that {name} falls into the hay. The sheep falls in too! BEEP!',
+  'Off comes the pot! Off comes the boot! Farmer Gwen never laughs. But now she laughs so hard that she says, “BEEP!”',
+  'Now the sheep doesn’t need a long name. She’s just {name}’s friend. BEEP, BEEP!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

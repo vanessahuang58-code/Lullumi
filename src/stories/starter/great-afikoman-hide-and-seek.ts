@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Passover! Maya’s family has a special dinner.',
-  'There’s flat bread called matzah. Crunch, crunch!',
-  'Maya asks, “Why is this night different?”',
-  'Grandpa hides a piece of matzah. Eyes closed!',
-  'Time to seek! Under the table? No!',
-  '“I hid it so well, I forgot!” laughs Grandpa.',
-  'Nobody can have dessert till it’s found!',
-  '{name} hears a crunch when Grandpa leans back!',
-  'It’s under Grandpa’s pillow! Everyone laughs!',
-  'Everyone gets a piece and a prize. They sing!',
-  'The candles burn low. Everyone is cozy.',
-  'Lumi hides a piece too. In Lumi’s tummy!',
+  'It’s Passover! It is a Jewish holiday. Maya’s family has a special dinner, and {name} and Lumi come too.',
+  'They eat matzah. It is flat bread that goes crunch, crunch! Long ago, people had to leave in a hurry. Their bread had no time to puff up.',
+  'Maya is the youngest, so she asks the special question. “Why is this night different from all the other nights?”',
+  'Now there is a game! Grandpa hides a piece of matzah, called the afikoman. The kids have to find it. Eyes closed!',
+  'After dinner, it’s time to look for it! Is it under the table? No! Is it behind the books? No!',
+  '“Where did you hide it, Grandpa?” asks Maya. Grandpa laughs. “I hid it so well that I forgot!”',
+  'Uh-oh. The dinner isn’t over until they find it and eat it. So nobody can have dessert yet!',
+  'Grandpa leans back on his big pillow. Crunch! {name} hears it. He leans back again. Crunch! Pillows don’t go crunch!',
+  '{name} looks under Grandpa’s pillow. There’s the matzah! Grandpa was sitting on it all the time! Everyone laughs.',
+  'The matzah broke into lots of little pieces. That’s good! Now every kid gets a piece, and a prize. They sing!',
+  'The candles burn low. Everyone eats sweet cookies. They are cozy and sleepy.',
+  'Lumi hides the last piece of matzah. Where? In Lumi’s tummy! Crunch!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

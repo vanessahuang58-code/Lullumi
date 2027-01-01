@@ -9,6 +9,24 @@ import { setPerDay } from './dailyLimit';
 import { getMadeStories, getMadeStory, keptStories, makeStory, storyMaker } from './endpoints';
 import type { MadeStory, Notebook } from './types';
 
+// The stars' own tests: families don't see them yet.
+jest.mock('@/storyMaker/starsOn', () => ({ starsOn: true }));
+
+// So these don't change when the real plans' numbers do.
+let mockMost = 1000;
+jest.mock('@/storyMaker/plan', () => ({
+  storiesPerDay: {},
+  storyPlan: () => ({ most: mockMost }),
+}));
+
+const signedIn = { user: { email: 'parent@example.com' } };
+let mockSession: typeof signedIn | null = signedIn;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
+
 const input = { idea: '', mood: 'daytime', grade: 'K' } as const;
 
 /** A tiny made story, with `title` as its only text. */
@@ -17,14 +35,15 @@ function madeWith(title: string, n: number): MadeStory {
     story: { title } as MadeStory['story'],
     kind: 'silly',
     heard: [],
+    friends: [],
     entry: { keys: [`key-${n}`], combo: `combo-${n}` },
     place: 'forest',
   };
 }
 
 describe('makeStory', () => {
-  // These make many stories, so without a daily limit unless a test sets one.
-  beforeEach(() => save('story-limit', { perDay: null, day: '', made: 0 }));
+  // These make many stories, so the mocked plan allows plenty unless a test sets a limit.
+  beforeEach(() => forget('story-limit'));
 
   it('never shows a story with a blocked word: it asks again, then gives up', async () => {
     const make = jest.spyOn(storyMaker, 'make');
@@ -83,8 +102,43 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
+  it('makes a family that is trying Lullumi one story, and the whole day’s once it signs up', async () => {
+    await setPerDay({ perDay: 1 });
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    mockSession = null;
+    try {
+      await makeStory(input);
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      mockSession = signedIn;
+      await expect(makeStory(input)).resolves.toBeTruthy();
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+    } finally {
+      mockSession = signedIn;
+      make.mockRestore();
+    }
+  });
+
+  it('makes one extra on the fifth day, unless a grown-up picked fewer', async () => {
+    mockMost = 1;
+    const make = jest.spyOn(storyMaker, 'make').mockResolvedValue(madeWith('The kite', 1));
+    jest.useFakeTimers({ now: new Date(2027, 0, 14, 7) });
+    save('visits', { day: '2027-1-13', days: 4 });
+    try {
+      await makeStory(input);
+      await setPerDay({ perDay: 1 });
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+      await setPerDay({ perDay: null });
+      await expect(makeStory(input)).resolves.toBeTruthy();
+      await expect(makeStory(input)).rejects.toThrow('No new story');
+    } finally {
+      mockMost = 1000;
+      forget('visits');
+      jest.useRealTimers();
+      make.mockRestore();
+    }
+  });
+
   it('gives the last story of the day to only one of two tabs', async () => {
-    forget('story-limit');
     await setPerDay({ perDay: 1 });
     const make = jest.spyOn(storyMaker, 'make');
     make.mockImplementation(async () => madeWith('The kite', 1));
@@ -93,8 +147,8 @@ describe('makeStory', () => {
     make.mockRestore();
   });
 
-  it('makes three a day, counting only stories that worked, and more the next day', async () => {
-    forget('story-limit');
+  it('keeps to the day’s limit, counting only stories that worked, and makes more the next day', async () => {
+    await setPerDay({ perDay: 3 });
     const make = jest.spyOn(storyMaker, 'make');
     jest.useFakeTimers({ now: new Date(2026, 11, 24, 20) });
     try {
@@ -104,7 +158,7 @@ describe('makeStory', () => {
       for (let i = 1; i <= 3; i++) {
         expect((await makeStory(input)).limit).toMatchObject({ perDay: 3, made: i });
       }
-      await expect(makeStory(input)).rejects.toThrow('All of today’s');
+      await expect(makeStory(input)).rejects.toThrow('No new story');
       expect(make).toHaveBeenCalledTimes(4);
 
       jest.setSystemTime(new Date(2026, 11, 25, 7));

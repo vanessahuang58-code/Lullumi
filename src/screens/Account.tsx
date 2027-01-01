@@ -4,18 +4,22 @@ import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-rou
 import { StyleSheet } from 'react-native';
 
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
+import { ConsentStep } from '@/account/ConsentStep';
 import { nextPage } from '@/account/nextPage';
 import { accountsReady, getAccount } from '@/account/session';
+import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
+import { BackButton } from '@/ui/BackButton';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
+import { withEmail } from '@/ui/withEmail';
 
 const titles: Readonly<Record<AccountMode, string>> = {
   signup: 'Create your grown-up account',
   login: 'Welcome back, grown-up',
 };
 
-/** The sign-up page: a free parent account. */
+/** The sign-up page: a free parent account, so the family can make more stories. */
 export function SignUp() {
   return <AccountPage mode="signup" />;
 }
@@ -30,20 +34,8 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
     <Page>
       <Screen.Screen options={{ title: titles[mode] }} />
       <Stack gap="5">
-        <Link href="/" asChild>
-          <Button
-            variant="ghost"
-            tone="neutral"
-            size="lg"
-            accessibilityLabel="Back home"
-            style={styles.back}
-          >
-            ←
-          </Button>
-        </Link>
-        <Text role="body" style={styles.fox} accessible={false}>
-          🦊
-        </Text>
+        <BackButton style={styles.back} />
+        <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         <Heading level="1" size="lg" style={styles.center}>
           {titles[mode]}
         </Heading>
@@ -60,7 +52,8 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  const leave = () => router.replace(next as never);
+  // Back to the page that sent the parent here, if it is still behind this one.
+  const leave = () => router.dismissTo(next as never);
 
   if (!accountsReady)
     return (
@@ -73,6 +66,9 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
         </Button>
       </Stack>
     );
+
+  if (account.signedIn && !account.consented)
+    return <ConsentStep onDone={leave} onDeleted={() => router.replace('/')} />;
 
   if (account.signedIn)
     return (
@@ -92,22 +88,33 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
       {mode === 'signup' ? (
         <>
           <Text role="body" tone="secondary" style={styles.center}>
-            It’s free. Here’s what we keep and why. Tap any line for more.
+            It’s free, and lets your family make more stories. Here’s what we keep and why. Tap any
+            line for more.
           </Text>
           <PromiseList />
         </>
       ) : null}
-      <AccountForm mode={mode} onDone={leave} />
+      <AccountForm mode={mode} next={next} onDone={leave} />
+      {mode === 'login' ? (
+        <Text role="bodySm" tone="secondary" style={styles.center}>
+          {withEmail(forgotPassword)}
+        </Text>
+      ) : null}
       <Inline gap="2" justify="center" align="center" wrap="wrap">
         <Text role="bodySm" tone="secondary">
           {mode === 'signup' ? 'Already have an account?' : 'New to Lullumi?'}
         </Text>
         <Link
-          href={{ pathname: other === 'signup' ? '/signup' : '/login', params: { next } }}
+          // A new family with nowhere to go back to gets the whole setup: their child, then a character.
+          href={
+            other === 'signup' && !params.next
+              ? '/welcome'
+              : { pathname: other === 'signup' ? '/signup' : '/login', params: { next } }
+          }
           replace
           asChild
         >
-          <Button variant="ghost" tone="accent" size="sm">
+          <Button variant="soft" tone="accent" size="lg">
             {other === 'signup' ? 'Create an account' : 'Log in'}
           </Button>
         </Link>
@@ -116,8 +123,17 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   );
 }
 
+/**
+ * What a parent who forgot their password can do until we can send reset
+ * emails: Google sign-in joins the same account, and otherwise we delete the
+ * account by hand so they can sign up again. It holds only their email and
+ * OK; their child's things stay on the device.
+ */
+export const forgotPassword =
+  'Forgot your password? If your email is a Google one, use “Continue with Google”. Or write to support@lullumi.app from that email and we’ll clear your account so you can sign up again. Your child’s stories stay on this device.';
+
 const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start' },
-  fox: { fontSize: 72, lineHeight: 84, textAlign: 'center' },
   center: { textAlign: 'center' },
+  middle: { alignSelf: 'center' },
 });

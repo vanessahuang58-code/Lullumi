@@ -1,20 +1,31 @@
 import { Collection, Endpoint, Entity, Invalidate } from '@data-client/endpoint';
 
+import { isTrying } from '@/account/accounts';
+import { getAccount } from '@/account/session';
+import { daysVisited, savedVisits } from '@/account/visits';
 import { styleForStory } from '@/artStyles/forStory';
 import type { Look, NewLook } from '@/artStyles/photo/newLook';
+import { today } from '@/family/days';
 import type { StarterStory } from '@/stories/starter/types';
 import { bookmarkName } from '@/reader/settings';
 import { findWorry } from '@/safety/worry';
+import { loadTopics, loadTrueBookWriter } from '@/facts/load';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import { countStory, DailyLimit, storyIsLeft } from './dailyLimit';
+import { storyPlan } from './plan';
+import { toldIdea } from './sparks';
+import { withExtra } from './stars';
 import type { Habitat } from './ingredients';
+import { newSeed, seededRandom } from './random';
 import { blockedIn } from './storyText';
 import {
   emptyNotebook,
   writeInNotebook,
   type MadeStory as MadeStoryValues,
   type Notebook,
+  type NotebookEntry,
+  type StoryFriend,
   type StoryKind,
   type StoryMaker,
   type StoryRequest,
@@ -45,15 +56,18 @@ const safeTries = 5;
 export class MadeStory extends Entity {
   readonly id: string = '';
   readonly story!: StarterStory;
-  readonly kind: StoryKind = 'silly';
+  /** The kind of made-up story, or a true book (`src/facts/`). */
+  readonly kind: StoryKind | 'true' = 'silly';
   /** The idea's words the story used. */
   readonly heard: readonly string[] = [];
   /** The kind of place it happens, for its pictures. */
   readonly place?: Habitat;
-  /** The art style picked for its pictures: a style's number in src/artStyles/catalog.json. */
+  /** The art style of its pictures: a style's number in src/artStyles/catalog.json. */
   readonly pictureStyle?: number;
-  /** A look made from the family's photo, for its pictures instead of pictureStyle once made stories are painted. */
+  /** A look made from the family's photo, which its pictures have instead of pictureStyle. */
   readonly newLook?: NewLook;
+  /** Who the child meets in it, for its pictures; none for stories made before this was kept. */
+  readonly friends: readonly StoryFriend[] = [];
 
   static override key = 'MadeStory';
 }
@@ -62,8 +76,8 @@ const storyName = (id: string) => `made-story:${id}`;
 /** The made stories this device keeps, newest first. */
 const storyListName = 'made-stories';
 /**
- * How many made stories a device keeps (about 20 KB each): a month at the
- * usual three a day. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
+ * How many made stories a device keeps (about 20 KB each): a month or more at
+ * the plans' daily limits. Capped so browser storage never fills up and the freshness notebook can always be saved. Older ones
  * are let go of to make room.
  */
 export const keptStories = 90;
@@ -76,7 +90,12 @@ function savedIds(): readonly string[] {
 type SavedStory = Pick<
   MadeStory,
   'id' | 'story' | 'kind' | 'heard' | 'place' | 'pictureStyle' | 'newLook'
->;
+> &
+  Partial<Pick<MadeStory, 'friends'>>;
+
+/** Where the device keeps a story's painted pages, and how their child was described. */
+export const picturesName = (id: string) => `made-pictures:${id}`;
+export const starName = (id: string) => `made-pictures-child:${id}`;
 
 /** A saved story, or undefined when it is gone or can't be read. */
 function savedStory(id: string): SavedStory | undefined {
@@ -91,6 +110,8 @@ function keepStory(id: string): readonly string[] {
   for (const old of gone) {
     forget(storyName(old));
     forget(bookmarkName(old));
+    forget(picturesName(old));
+    forget(starName(old));
   }
   save(storyListName, ids.slice(0, keptStories));
   return gone;
@@ -118,57 +139,110 @@ export type MakeStoryInput = Omit<StoryRequest, 'notebook'> & {
   readonly look?: Look;
 };
 
-class AllMadeTodayError extends Error {
-  override message = 'All of today’s new stories are made';
+class NoStoryLeftError extends Error {
+  override message = 'No new story is left to make';
 }
 
 /**
- * Makes a new story from the family's idea, writes what it used in the
- * child's notebook, counts it toward the day's limit, and saves the story on
- * the shelf. Rejects once the day's new stories are all made.
+ * Makes a book with `make`, counts it toward the day's limit, and saves it on
+ * the shelf. Rejects once the day's new stories, or a trying family's free one, are made.
  */
+async function makeAndKeep(
+  make: () => Promise<
+    Pick<SavedStory, 'kind' | 'heard' | 'place'> &
+      Partial<Pick<SavedStory, 'pictureStyle' | 'newLook' | 'friends'>> &
+      Pick<MadeStoryValues, 'story'>
+  >,
+  onKeep?: () => void,
+) {
+  // Asked before making, so the second check below waits for nothing.
+  const account = await getAccount();
+  const trying = isTrying(account.signedIn);
+  const isLeft = () => {
+    const on = today();
+    const most = withExtra(storyPlan(account, on).most, daysVisited(savedVisits(), on));
+    return storyIsLeft({ on, trying, most });
+  };
+  if (!isLeft()) throw new NoStoryLeftError();
+  const made = await make();
+  // Again, now that nothing below waits: another tab may have made the last one meanwhile.
+  if (!isLeft()) throw new NoStoryLeftError();
+  onKeep?.();
+  const id = newStoryId();
+  const values = {
+    id,
+    story: { ...made.story, id },
+    kind: made.kind,
+    heard: made.heard,
+    place: made.place,
+    pictureStyle: made.pictureStyle,
+    ...(made.newLook && { newLook: made.newLook }),
+    friends: made.friends ?? [],
+  };
+  const gone = keepStory(values.id).map((old) => ({ id: old }));
+  save(storyName(values.id), values);
+  const limit = countStory(trying);
+  return { made: values, limit, gone };
+}
+
+const madeSchema = {
+  made: getMadeStories.schema.unshift,
+  limit: DailyLimit,
+  gone: [new Invalidate(MadeStory)],
+};
+
+/** Makes a new story from the family's idea, and writes what it used in the child's notebook. */
 export const makeStory = new Endpoint(
-  async ({ look, ...input }: MakeStoryInput) => {
-    if (!storyIsLeft()) throw new AllMadeTodayError();
-    const made = await makeSafely(input);
-    const bedtime = made.kind === 'bedtime' || made.story.mood === 'bedtime';
-    const pictureStyle = styleForStory(
-      input.idea,
-      {
-        title: made.story.title,
-        bedtime,
-        scenes: made.story.scenes,
+  ({ look, ...input }: MakeStoryInput) => {
+    let entry: NotebookEntry;
+    return makeAndKeep(
+      async () => {
+        const made = await makeSafely(input);
+        entry = made.entry;
+        return {
+          ...made,
+          pictureStyle: styleForStory(
+            toldIdea(input.idea, input.spark),
+            {
+              title: made.story.title,
+              bedtime: made.kind === 'bedtime' || made.story.mood === 'bedtime',
+              scenes: made.story.scenes,
+            },
+            typeof look === 'number' ? look : undefined,
+          ),
+          ...(typeof look === 'object' && { newLook: look }),
+        };
       },
-      typeof look === 'number' ? look : undefined,
+      // Read the notebook again: another story may have been made meanwhile.
+      () => save(notebookName, writeInNotebook(savedNotebook(), entry)),
     );
-    // Again, now that nothing below waits: another tab may have made the last one meanwhile.
-    if (!storyIsLeft()) throw new AllMadeTodayError();
-    // Read the notebook again: another story may have been made meanwhile.
-    save(notebookName, writeInNotebook(savedNotebook(), made.entry));
-    const id = newStoryId();
-    const values = {
-      id,
-      story: { ...made.story, id },
-      kind: made.kind,
-      heard: made.heard,
-      place: made.place,
-      pictureStyle,
-      ...(typeof look === 'object' && { newLook: look }),
-    };
-    const gone = keepStory(values.id).map((old) => ({ id: old }));
-    save(storyName(values.id), values);
-    const limit = countStory();
-    return { made: values, limit, gone };
   },
-  {
-    schema: {
-      made: getMadeStories.schema.unshift,
-      limit: DailyLimit,
-      gone: [new Invalidate(MadeStory)],
-    },
-    name: 'makeStory',
-    sideEffect: true,
-  },
+  { schema: madeSchema, name: 'makeStory', sideEffect: true },
+);
+
+/** Every topic a true book can be about. */
+export const getTopics = new Endpoint(loadTopics, {
+  name: 'getTopics',
+  dataExpiryLength: Infinity,
+});
+
+export interface TrueBookInput {
+  /** A topic's id. */
+  readonly topic: string;
+  /** The ids of what the child wonders about most, which come first. */
+  readonly wonders: readonly string[];
+}
+
+/** Makes a true book from the fact library. */
+export const makeTrueBook = new Endpoint(
+  ({ topic: id, wonders }: TrueBookInput) =>
+    makeAndKeep(async () => {
+      const [topics, writeTrueBook] = await Promise.all([loadTopics(), loadTrueBookWriter()]);
+      const topic = topics.find((one) => one.id === id);
+      if (!topic) throw new Error(`No facts about ${id}`);
+      return writeTrueBook(topic, wonders, seededRandom(newSeed()));
+    }),
+  { schema: madeSchema, name: 'makeTrueBook', sideEffect: true },
 );
 
 /** A name for a new story: the time it was made, plus random letters so two made at once differ. */
@@ -181,7 +255,7 @@ function newStoryId(): string {
  * blocked-words list, whoever wrote it. A live AI writer can slip; the mixer
  * should never, so a miss here is a bug in its parts.
  */
-async function makeSafely(input: Omit<StoryRequest, 'notebook'>): Promise<MadeStoryValues> {
+async function makeSafely(input: MakeStoryInput): Promise<MadeStoryValues> {
   const notebook = savedNotebook();
   // The screen answers a worrying idea with a kind note and the grown-ups' note; should one
   // still get here, no story tells it.

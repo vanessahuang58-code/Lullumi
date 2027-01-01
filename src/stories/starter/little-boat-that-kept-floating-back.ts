@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Loy Krathong night in Thailand!',
-  'Ploy and Grandma make a little flower boat.',
-  'They light the candle. Float away, little boat!',
-  'But the boat floats back. Bump!',
-  'Again! It comes back with a frog on it.',
-  'Lumi wades in to help. Splash!',
-  '“Doesn’t the river want my boat?” asks Ploy.',
-  '{name} sees a little fish nibbling the boat!',
-  'They sprinkle crumbs. The fish eats those instead!',
-  'The little boat floats away with the others.',
-  '“Thank you, river,” whispers Ploy.',
-  'Three ducks follow Lumi home. Goodnight!',
+  'It’s a special night in Thailand. The moon is full. People put little boats on the river to say thank you for the water.',
+  'Ploy and Grandma make a little boat. It has leaves, flowers and a tiny candle. {name} and Lumi help.',
+  'They light the candle and put the boat on the river. “Thank you, river,” says Ploy. Float away, little boat!',
+  'The boat goes out. But then it turns around and comes back. Bump!',
+  'Ploy pushes it again. It comes back again! Now there’s a frog on it! Ribbit!',
+  'Lumi goes into the water to push it. Splash! But the boat still comes back.',
+  'All the other boats float away. “Doesn’t the river want my boat?” asks Ploy. She is sad.',
+  '{name} looks closely. A little fish is eating the boat! When it takes a bite, it pushes the boat back!',
+  'The boat is made of bread, and fish love bread! So they drop some crumbs in the water. The fish goes to eat those.',
+  'Now the little boat floats away with all the other boats. Their candles twinkle on the river.',
+  'They sit and watch. It’s so quiet. “Thank you, river,” whispers Ploy.',
+  'Then they walk home. Three ducks follow Lumi. They want some crumbs too! Goodnight, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -1,4 +1,4 @@
-import { S, kid } from '../shorthands.mjs';
+import { S, kid, luna } from '../shorthands.mjs';
 
 export default {
   'freeze-dance-at-the-zoo': {
@@ -112,7 +112,7 @@ export default {
     ground: 'snow',
     subjects: [
       S('penguin', 300, 460, 0.95, { mouth: 'o' }),
-      S('wolf', 480, 610, 0.45),
+      luna(480, 610, 0.45),
       kid(110, 600, 0.5, { hat: 'beanie', pose: 'point' }),
       S('gem', 300, 660, 0.22, { color: '#9aa0a8' }),
     ],

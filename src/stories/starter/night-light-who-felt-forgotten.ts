@@ -16,28 +16,28 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Every night, Nell the night light glows for {name}.',
-  'Now {name} is bigger. No night light needed!',
-  'Nell goes in a box, up to the attic.',
-  'The attic is dark and dusty. Nell feels sad.',
-  'Nell glows for the mice’s dinner.',
-  'Nell glows for a lost little moth.',
-  'Downstairs, baby cousin Pip is scared of the dark.',
-  '{name} remembers Nell!',
-  'Nell glows for Pip. Pip smiles!',
-  '{name} waves goodnight to Nell.',
+  'Nell is a little night light. She looks like a moon. Every night, she glows next to {name}’s bed.',
+  'Now {name} is getting big. One night, {name} says, “I don’t need a night light anymore!”',
+  'So Nell goes into a box. The box goes up to the attic, the room at the very top of the house. “Goodbye,” she whispers.',
+  'The attic is dark and dusty. “Nobody needs me now,” says Nell. She feels so sad that her light gets very small.',
+  'Squeak, squeak! It’s a mouse family. It is so dark that they can’t see their dinner. Nell glows a little. Now they can see it! “Hooray!”',
+  'Then a little moth gets lost in the dark. Nell glows brighter, and the moth finds the window. “Thank you!”',
+  'Downstairs, baby cousin Pip has come to stay. Pip is scared of the dark and cries and cries.',
+  '{name} thinks and thinks. What could help Pip in the dark? Then {name} remembers. “Nell!”',
+  '{name} runs up to the attic and brings Nell down to Pip’s room. Nell glows a soft, warm glow. Pip stops crying and smiles!',
+  'Nell isn’t sad now. Pip needs her. And every night, {name} comes in to say, “Goodnight, Nell.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Nell is a little night light shaped like a moon. Every night, she glows softly beside {name}’s bed.',
-  'But {name} is growing bigger. One night, {name} says, “I don’t need a night light anymore!”',
+  'But {name} is growing bigger. One night, {name} says, “I don’t need a night light anymore!” Nell’s glow gives a sad little flicker.',
   'So Nell is put into a box and carried up to the attic. “Goodbye,” she whispers. Nobody hears.',
-  'The attic is dark and dusty. “Nobody needs me now,” Nell sighs. Her glow goes very dim.',
-  'Then she hears squeaks. A mouse family can’t see their dinner! Nell glows a little, and they cheer.',
+  'The attic is dark and dusty. “Nobody needs me now,” Nell sighs. Her glow goes very dim. She is so sad that she can hardly shine.',
+  'Then she hears squeaks. A mouse family can’t see their dinner! Nell glows a little, and they cheer. It feels good to help.',
   'Then a tiny moth gets lost. Nell glows a little brighter, and the moth finds the window. “Thank you!”',
   'Downstairs, baby cousin Pip has come to stay. But Pip is scared of the dark and cries and cries.',
-  '{name}, Lumi the fox and Dream the bunny think hard. Then {name} remembers. “Nell!”',
+  '{name}, Lumi the fox and Dream the bunny think hard. Then {name} remembers. “Nell!” A night light is just what Pip needs!',
   '{name} climbs to the attic and brings Nell down to Pip’s room. Nell glows her softest glow. Pip smiles.',
   'Nell isn’t forgotten. She’s needed again. And {name} still pops in every night to wave goodnight.',
 ];

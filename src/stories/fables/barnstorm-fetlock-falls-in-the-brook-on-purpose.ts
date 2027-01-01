@@ -22,50 +22,50 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} helps Granny Chalkhorn and Barnstorm the donkey.',
-  'On goes a sack of salt. “Oh woe!” sings Barnstorm.',
-  'On goes sugar. Sugar and salt! “Oh woe, my load!”',
-  'On goes sherbet. Sherbet, sugar and salt! “OH WOE!”',
-  'Barnstorm sings with his eyes shut. Trip! SPLASH!',
-  'Fizz! Everything melts away. “Oh JOY!” sings Barnstorm.',
-  'Next day, Barnstorm falls in on purpose. SPLASH! Fizz!',
-  '{name} sees Barnstorm wink. Then SPLASH! A trick!',
-  'In a bucket test, the sponge drinks water. HEAVY!',
-  'New load! On goes a sponge. “Very light!”',
-  'On goes a pillow. A pillow and a sponge!',
-  'On goes a rug. A rug, a pillow and a sponge!',
-  'Barnstorm winks and falls in. SPLOOSH!',
-  'Glug, glug! Now it’s SO heavy. “Oh WOE!”',
-  'Barnstorm says sorry. “Next time, I’ll just ask.”',
-  'A duck lands on top. TOPPLE! “Oh JOY!”',
+  '{name} helps Granny Chalkhorn. She’s a goat. They take things to the market. Barnstorm the donkey carries it all on his back.',
+  'They put a big bag of salt on his back. It’s heavy! Barnstorm makes a big, sad fuss about it. “Oh woe!” That means “Poor me!”',
+  'Then they put on a bag of sugar. Now he has sugar and salt! “Oh woe, poor me!”',
+  'Then they put on a bag of fizzy candy powder. It’s called sherbet. Sherbet, sugar and salt! “OH WOE!”',
+  'They come to a little river. Barnstorm shuts his eyes when he wails, so he doesn’t see a stone. He trips! SPLASH!',
+  'Fizz! The water gets into the bags. The salt, the sugar and the sherbet all melt away! Now the bags are empty and light. “Oh JOY!” says Barnstorm.',
+  'The next day, his bags are heavy again. Barnstorm has an idea. He falls in the water on purpose! SPLASH! Now the bags are light again!',
+  'The next day, {name} watches him. Barnstorm winks! Then he falls in. SPLASH! It’s a trick! He just doesn’t want to carry the bags.',
+  '{name} and Granny try something. They put some sugar in a bucket of water. It melts away! Then they put in a sponge. It soaks up the water, and it gets very HEAVY!',
+  'That gives them an idea! The next day, they don’t put sugar on Barnstorm. They put on a big sponge. “Ooh, it’s so light!” he says.',
+  'Then they put on a pillow. A pillow and a sponge! That’s still very light.',
+  'Then they put on a fluffy rug. A rug, a pillow and a sponge! Barnstorm smiles. He thinks today will be easy!',
+  'They come to the water. Barnstorm winks. Then he falls in on purpose. SPLOOSH!',
+  'Glug, glug! This load doesn’t melt. The sponge and the rug soak up all the water! Now they’re SO heavy! “Oh WOE!”',
+  '“I’m sorry I tricked you,” says Barnstorm. “Next time, I’ll just tell you when it’s too heavy.” “Good idea,” says Granny.',
+  'The next day, a duck sits on top of all the bags. “It’s too heavy!” says Barnstorm. TOPPLE! It all falls off, and they laugh. “Oh JOY!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   '{name} is helping Granny Chalkhorn the goat take things to the Moon Market. Barnstorm Fetlock the donkey carries everything.',
-  'Barnstorm sings sad songs about everything. On goes a sack of salt. “Oh woe, my load!” sings Barnstorm.',
+  'Barnstorm doesn’t like heavy things, and he sings sad songs about all of them. On goes a big sack of salt. “Oh woe, my load!” wails Barnstorm.',
   'On goes a sack of sugar. A sack of sugar and a sack of salt! “Oh woe, my load!”',
   'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!”',
-  'At Fizzleford Brook, Barnstorm is singing with his eyes shut. He trips on a stone. SPLASH!',
-  'Fizz, FIZZ! The salt melts, the sugar melts, the sherbet bubbles away. The sacks are light! “Oh JOY!”',
-  'Next day, at the brook, Barnstorm does a grand, slow faint. SPLASH! Fizz! Light again! Granny says, “Hmm.”',
-  'Next day, {name} sees something. Just before Barnstorm falls, he WINKS. SPLASH! “It’s a trick!” whispers {name}.',
-  '{name} and Granny try a bucket test. A sugar lump melts. But a sponge drinks the water and gets HEAVY.',
-  'Next day, there’s a new load. On goes a sponge. “Ooh, very light,” says Barnstorm.',
+  'At Fizzleford Brook, Barnstorm is singing with his eyes shut, so he doesn’t see the stone. He trips! SPLASH! In he goes, sacks and all!',
+  'Fizz, FIZZ! The salt melts in the water, the sugar melts, and the sherbet bubbles away. Now the sacks are empty and light! “Oh JOY!”',
+  'Next day, the sacks are full again. At the brook, Barnstorm does a grand, slow faint, right into the water. SPLASH! Fizz! Light again! Granny says, “Hmm.”',
+  'Next day, {name} watches closely. Just before Barnstorm falls, he WINKS. SPLASH! “It’s a trick!” whispers {name}. “He’s falling in on purpose, to melt his load!”',
+  '{name} and Granny try a test with a bucket of water. A sugar lump melts away. But a sponge drinks the water up and gets HEAVY. That gives them an idea.',
+  'Next day, there’s a new kind of load. No salt and no sugar. On goes a big, dry sponge. “Ooh, very light,” says Barnstorm.',
   'On goes a fluffy pillow. A fluffy pillow and a sponge! “Light as a cloud,” hums Barnstorm.',
-  'On goes a woolly rug. A woolly rug, a fluffy pillow and a sponge! Barnstorm trots off, grinning.',
-  'At the brook, Barnstorm winks. He does his grandest faint ever. “Oh, I faaaall!” SPLOOSH!',
-  'Glug, glug, glug! The sponge, pillow and rug drink up the brook. Now the load is SO heavy! “Oh WOE!”',
-  '“The same trick doesn’t always work twice,” says Granny. “Sorry,” says Barnstorm. “Next time, I’ll just ask.”',
-  'Next day, a duck lands on top of the load. “Too heavy, please!” says Barnstorm. TOPPLE! “Oh JOY!”',
+  'On goes a woolly rug. A woolly rug, a fluffy pillow and a sponge! Barnstorm trots off, grinning. He thinks this will be easy.',
+  'At the brook, Barnstorm winks. He wants his load to melt again. He does his grandest faint ever. “Oh, I faaaall!” SPLOOSH!',
+  'Glug, glug, glug! Nothing melts this time. The sponge, the pillow and the rug drink up the brook. Now the load is SO heavy! “Oh WOE!”',
+  '“The same trick doesn’t always work twice,” says Granny. “I’m sorry I tricked you,” says Barnstorm. “Next time it’s too heavy, I’ll just tell you.”',
+  'Next day, a duck lands on top of the load. “Too heavy, please!” says Barnstorm. They stop to help him. TOPPLE! It all falls off. “Oh JOY!”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'Granny Chalkhorn the goat sells things at the Moon Market, over Fizzleford Brook. Her shopping list is chalked on her horns. {name} is helping, and so is Barnstorm Fetlock the donkey.',
-  'Barnstorm wears a frilly collar and sings sad songs about everything. On Monday, on goes a sack of salt. “Oh woe, my load!” sings Barnstorm. “My poor, poor back!”',
-  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and sings louder. “Oh woe, my load, my terrible load!”',
-  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” sings Barnstorm, eyes shut tight, wobbling down the lane.',
+  'Barnstorm wears a frilly collar and sings sad songs about everything. On Monday, on goes a sack of salt. “Oh woe, my load!” wails Barnstorm. “My poor, poor back!”',
+  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and wails louder. “Oh woe, my load, my terrible load!”',
+  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” wails Barnstorm, eyes shut tight, wobbling down the lane.',
   'At Fizzleford Brook, Barnstorm is still singing with his eyes shut. He doesn’t see the slippery stone. Trip, wobble, SPLASH! In he goes, sacks and all.',
   'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade. Barnstorm stands up, and his sacks are as light as feathers. “Oh… JOY!”',
   'On Tuesday: sherbet, sugar, salt. At the brook, Barnstorm does a very grand, very slow faint. “Oh, I fall!” SPLASH. Fizz. Light again. Granny chalks “Hmm” on her horn.',
@@ -83,9 +83,9 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'Granny Chalkhorn the goat sells things at the Moon Market, over Fizzleford Brook. Her shopping list is chalked on her curly horns. {name} is helping today, and so is Barnstorm Fetlock the donkey.',
-  'Barnstorm wears a frilly white collar and sings sad songs about absolutely everything. On Monday, on goes a sack of salt. “Oh woe, my load!” sings Barnstorm. “My poor, poor back!”',
-  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and sings even louder. “Oh woe, my load, my terrible, terrible load!”',
-  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” sings Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane.',
+  'Barnstorm wears a frilly white collar and sings sad songs about absolutely everything. On Monday, on goes a sack of salt. “Oh woe, my load!” wails Barnstorm. “My poor, poor back!”',
+  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes and wails even louder. “Oh woe, my load, my terrible, terrible load!”',
+  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” wails Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane.',
   'At Fizzleford Brook, Barnstorm is still singing with his eyes shut. He doesn’t see the slippery green stone. Trip, wobble, SPLASH! In he goes, sacks and all, frilly collar first.',
   'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade, and the brook tastes sweet for a week. Barnstorm stands up. His sacks are light as feathers. “Oh… JOY!”',
   'On Tuesday: sherbet, sugar, salt. At the brook, Barnstorm does a very grand, very slow faint. “Oh, I fall!” SPLASH. Fizz. Light again. Granny Chalkhorn chalks a little “Hmm” on her horn.',
@@ -97,17 +97,17 @@ const step5: PageTexts = [
   'At the brook, Barnstorm looks left. He looks right. He winks. Then he does his grandest, slowest, most dramatic faint ever, one hoof on his forehead. “Oh, I faaaall!” SPLOOSH!',
   'Glug, glug, glug. The sponge drinks. The pillow drinks. The rug drinks. Now the load is as heavy as a hippo! Barnstorm can’t even get up. “Oh woe,” he groans. “A REAL woe this time.”',
   'Bit by bit, they squeeze everything out. “Sorry, Granny. It was a trick,” says Barnstorm. “The same trick doesn’t always work twice, dear,” says Granny. “Next time, just tell me it’s too heavy. We’ll make two trips.”',
-  'On Friday, Barnstorm carries a dry rug, a dry pillow, a dry sponge… and a duck lands on top! “Too heavy, please!” says Barnstorm. Wobble, wobble, TOPPLE! It all tumbles onto {name}. “Oh JOY!” sings Barnstorm.',
+  'On Friday, Barnstorm carries a dry rug, a dry pillow, a dry sponge… and a duck lands on top! “Too heavy, please!” says Barnstorm. Wobble, wobble, TOPPLE! It all tumbles onto {name}. “Oh JOY!” says Barnstorm.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'Granny Chalkhorn the goat sells things at the Moon Market, just over Fizzleford Brook. She never loses her shopping list, because it’s chalked on her curly horns. {name} is helping today, and so is Barnstorm Fetlock the donkey.',
-  'Barnstorm wears a frilly white collar and sings sad, swooping songs about absolutely everything. On Monday morning, on goes a sack of salt. “Oh woe, my load!” sings Barnstorm, as if it weighs a ton. “My poor, poor back!”',
-  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes, lifts his chin and sings even louder. “Oh woe, my load, my terrible, terrible load!” A bird on the fence covers its ears.',
-  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” sings Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane towards the brook. {name} runs ahead to warn Barnstorm.',
+  'Barnstorm wears a frilly white collar and sings sad, swooping songs about absolutely everything. On Monday morning, on goes a sack of salt. “Oh woe, my load!” wails Barnstorm, as if it weighs a ton. “My poor, poor back!”',
+  'On goes a sack of sugar. A sack of sugar and a sack of salt! Barnstorm closes his eyes, lifts his chin and wails even louder. “Oh woe, my load, my terrible, terrible load!” A bird on the fence covers its ears.',
+  'On goes a sack of sherbet. A sack of sherbet, a sack of sugar and a sack of salt! “OH WOE!” wails Barnstorm, eyes shut tight, wobbling down Tumbleweed Lane towards the brook. {name} runs ahead to warn Barnstorm.',
   'Too late! At Fizzleford Brook, Barnstorm is still singing with his eyes shut. He doesn’t see the slippery green stone. Trip, wobble, SPLASH! In he goes, sacks and all, frilly collar first.',
-  'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade, and the brook tastes sweet for a week. Barnstorm stands up, dripping. His sacks are as light as feathers. “Oh… JOY!” he sings.',
+  'Fizz, fizz, FIZZ! The salt melts. The sugar melts. The sherbet bubbles up like lemonade, and the brook tastes sweet for a week. Barnstorm stands up, dripping. His sacks are as light as feathers. “Oh… JOY!” he says.',
   'On Tuesday: sherbet, sugar, salt. At the brook, Barnstorm does a very grand, very slow faint, like the end of an opera. “Oh, I fall!” SPLASH. Fizz. Light again. Granny Chalkhorn quietly chalks a little “Hmm” on her horn.',
   'On Wednesday: sherbet, sugar, salt. This time {name} is watching very closely. Just before Barnstorm falls, he looks left, he looks right, and he WINKS. SPLASH. Fizz. Light. “Barnstorm is doing it on purpose!” whispers {name}.',
   'Back home, {name} and Granny Chalkhorn try a bucket test. What gets heavier in water? A sugar lump melts away to nothing. A pebble stays exactly the same. But a sponge drinks and drinks and drinks, and gets very, very HEAVY.',
@@ -117,7 +117,7 @@ const step6: PageTexts = [
   'At the brook, Barnstorm looks left. He looks right. He winks. Then he does his grandest, slowest, most dramatic faint ever, with one hoof pressed to his forehead. “Oh, I faaaall!” SPLOOSH!',
   'Glug, glug, glug. The sponge drinks. The pillow drinks. The rug drinks up half the brook. Now the load is as heavy as a hippo! Barnstorm can’t even get up. “Oh woe,” he groans, in a tiny voice. “A REAL woe this time.”',
   'Bit by bit, they squeeze everything out. “Sorry, Granny. It was a trick,” says Barnstorm. “The same trick doesn’t always work twice, dear,” says Granny Chalkhorn. “Next time, just tell me when it’s too heavy. We’ll make two trips.”',
-  'On Friday, Barnstorm carries a dry rug, a dry pillow, a dry sponge… and then a duck lands on top! “Too heavy, please!” says Barnstorm, honestly. Wobble, wobble, TOPPLE! Everything tumbles onto {name}, duck and all. “Oh JOY!” sings Barnstorm.',
+  'On Friday, Barnstorm carries a dry rug, a dry pillow, a dry sponge… and then a duck lands on top! “Too heavy, please!” says Barnstorm, honestly. Wobble, wobble, TOPPLE! Everything tumbles onto {name}, duck and all. “Oh JOY!” says Barnstorm.',
 ];
 
 export default {
@@ -132,7 +132,7 @@ export default {
     origin: 'Aesop’s Fables (Townsend no. 57)',
   },
   blurb:
-    'Barnstorm Fetlock, a donkey who sings “Oh woe!” about everything, discovers that a fall in Fizzleford Brook melts his salty, sugary, sherbety load away. So he keeps falling in. On purpose. Until {name} and Granny Chalkhorn try a little bucket test.',
+    'Barnstorm Fetlock, a donkey who wails “Oh woe!” about everything, discovers that a fall in Fizzleford Brook melts his salty, sugary, sherbety load away. So he keeps falling in. On purpose. Until {name} and Granny Chalkhorn try a little bucket test.',
   lesson:
     'The same trick doesn’t always work twice, so it’s better to be honest and just ask for help.',
   artStyle:

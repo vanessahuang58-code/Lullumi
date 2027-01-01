@@ -5,6 +5,7 @@ vendor
 yarn.lock
 assets/brand
 public/fonts
+public/narration
 test-results
 playwright-report
 .agents
@@ -18,6 +19,9 @@ src/storyMaker/madePictures.ts
 src/storyMaker/givenNamesData.ts
 data/art-styles
 src/artStyles/catalog.json
-src/artStyles/sampleImages.ts
+# The name listener, as its makers ship it.
+public/name-listener/*.js
+public/toy-cutter/
+# The photo matcher, as scripts/art-match/photo-match/train.py writes it.
 src/artStyles/photo/network.json
 src/artStyles/photo/library.json

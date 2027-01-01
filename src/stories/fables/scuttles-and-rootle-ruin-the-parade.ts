@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} is at Periwinkle Beach. Clack-clack! Here comes Scuttles the crab.',
-  '“Walk straight for the parade!” says Mama. Scuttle-scuttle… CRASH!',
-  'POP! A little mole pops up. “I can see EVERYTHING!”',
-  '“I see a ship!” says Rootle. It’s a bucket. Bonk!',
-  'Mama Mole holds up a strawberry. “What’s this?” “A pebble!”',
-  '“I’ll see, you walk!” Rootle hops on Scuttles. Go!',
-  'BONK into a ball! PLOP in a pool! SPLAT on a picnic!',
-  'Boom-boom goes the parade drum. CLATTER! Crabs tumble everywhere.',
-  '“Walk STRAIGHT!” says Mama Crab. “Show me, Mama!” says Scuttles.',
-  'Mama tries. Sideways! All the big crabs try. Sideways!',
-  '“Oh!” laughs Mama Crab. “I can’t do it either!”',
-  '“Can you really see, Rootle?” asks Mama Mole. “…No.”',
-  'Rootle’s whiskers twitch. Rumble… “A big wave is coming!”',
-  'Dig-dig-dig! Rootle digs a ditch. Splosh! The wave goes round.',
-  'Clack-clack! A Sideways Parade! {name} scuttles too!',
-  '“What’s this, Rootle?” “I can’t see it… but I can taste it!” Chomp!',
+  '{name} is at the beach, making a sandcastle. Clack-clack! Here comes Scuttles. He’s a little crab.',
+  '“There’s a parade today,” says his mama. “So walk STRAIGHT!” But he walks to the side. CRASH! There goes the sandcastle.',
+  'POP! Up comes a little mole. His name is Rootle. “I can see EVERYTHING!” he says. But moles can’t see well.',
+  '“I see a ship!” says Rootle. No, it’s a bucket! “I see a whale!” No, it’s a ball! Bonk!',
+  'His mama holds up a strawberry. “What’s this, Rootle?” Sniff, sniff. “It’s a rock!” he says.',
+  '“I’ll look, and you walk!” says Rootle. He gets on Scuttles. But one can’t see, and one can’t walk straight. Uh-oh!',
+  'BONK! They hit the ball. PLOP! They fall in some water. SPLAT! They land on the picnic!',
+  'Boom-boom! The parade starts. They run right into it! CLATTER! All the crabs fall down.',
+  '“Scuttles! Walk STRAIGHT!” says Mama Crab. “Can you show me how, Mama?” he asks.',
+  'So Mama tries it. But she walks to the side too! All the big crabs do. That’s how crabs walk!',
+  '“Oh!” laughs Mama Crab. “I can’t do it! So I can’t ask you to do it.”',
+  '“Can you really see, Rootle?” asks Mama Mole. “No,” he says. “I can’t see at all.”',
+  'But he can feel things! He puts his paws on the sand. Rumble… “A big wave is coming!”',
+  'Dig-dig-dig! Moles dig so fast! He makes a long ditch. SPLOOSH! The wave goes in there, and the parade is safe!',
+  'Now it’s a Sideways Parade! All the crabs walk to the side. {name} does too! Clack-clack!',
+  'Then they eat. “What’s this, Rootle?” “I can’t see it,” he says. “But I can taste it! It’s a strawberry!” Chomp!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

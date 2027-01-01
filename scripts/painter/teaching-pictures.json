@@ -1,0 +1,45 @@
+{
+  "styles": {
+    "crayon": {
+      "trigger": "LULCRAYON",
+      "look": "Wax crayon drawing on rough white paper, filling the whole page to every edge. Dense, waxy strokes layered in several bright colors, following the shape of each thing. White paper speckles show through everywhere, most of all in the sky and water. Soft, slightly wobbly dark crayon outlines. Rich, joyful, saturated color: turquoise, coral, golden orange, violet and leaf green. Broad, simple crayon strokes fill the background.",
+      "lookOverLayout": "Keep the colors of the layout. Wax crayon drawing on rough white paper, filling the whole page to every edge. Dense, waxy strokes following the shape of each thing, white paper speckles everywhere, soft, slightly wobbly dark crayon outlines, rich saturated color. No writing, no letters, no signature."
+    },
+    "cut-paper": {
+      "trigger": "LULPAPER",
+      "look": "Children's picture-book page built from many layers of thick cut paper, photographed like a deep shadow box. Every shape is a separate piece of textured paper with a crisp cut edge, and casts a soft shadow on the layer behind it. Five or more layers, from large framing shapes at the front to pale shapes far away. Visible paper fiber, gentle embossing and slightly curled edges. Rich teal, forest green, warm cream, coral and golden yellow. Warm light glows from behind the farthest layer."
+    }
+  },
+  "scenes": [
+    "A girl with two black braids and a yellow raincoat jumps in a puddle on a village street",
+    "A boy with short curly brown hair flies a red kite on a windy green hill",
+    "A small brown bear reads a book under a big oak tree full of golden leaves",
+    "A whale swims past a sunken castle with coral towers and little orange fish",
+    "A white rabbit in a blue scarf rows a wooden boat across a calm lake at sunset",
+    "Three hot-air balloons float over snowy mountains in the early morning",
+    "An old lighthouse shines over a stormy sea at night",
+    "A girl in a wheelchair picks apples in an orchard with a hedgehog on her lap",
+    "A sleepy owl sits on a branch in front of a full moon",
+    "A grandmother with a gray bun bakes round bread in a cozy kitchen",
+    "A green dragon toasts marshmallows for two mice at a campfire",
+    "A row of crooked colorful houses along a canal with a stone bridge",
+    "A boy with black hair and round glasses looks through a telescope on a rooftop at night",
+    "An elephant waters a garden of sunflowers with its trunk",
+    "A red train crosses a high bridge above a misty forest",
+    "A girl with red curly hair hugs a big gray wolf in the snow",
+    "A turtle carries a tiny village on its shell along a sandy beach",
+    "A bakery window full of cakes, tarts and pretzels, with no people",
+    "Two foxes dance in a meadow of wildflowers under a rainbow",
+    "A boy with dark skin and a green sweater plants a seed in a clay pot",
+    "A tall treehouse with rope ladders and round windows lit up at dusk",
+    "A purple octopus plays four drums on the sea floor",
+    "A mother duck leads five yellow ducklings through tall reeds",
+    "A small rocket stands on a moon of craters with a blue planet in the sky",
+    "A girl with a hijab paints a big picture of the sun on a wall",
+    "A kitten sleeps in a basket of yarn beside a warm fireplace",
+    "A market street with fruit stalls, striped awnings and strings of flags",
+    "A giraffe looks over the clouds at a flock of white birds",
+    "A father and a small child walk through an autumn forest with one lantern",
+    "A frog in a tiny crown sits on a lily pad in a pond full of stars"
+  ]
+}

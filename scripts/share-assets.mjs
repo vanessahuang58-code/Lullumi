@@ -6,10 +6,13 @@
 // Expo puts a hash of its contents in the name of every file in these folders
 // and writes its full address into the scripts, so a preview's file that the live
 // site also has can be dropped and its address pointed at the live one. A story's
-// script is the same in both because metro.config.js numbers modules by path.
+// script is the same in both because metro.config.js numbers modules by path. The
+// storyteller's recordings in narration/ keep plain names, so that folder is
+// dropped only when all of it matches; the app then plays the live site's
+// (src/reading/recordedVoice.ts).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const [base, ...previews] = process.argv.slice(2);
 
@@ -27,6 +30,16 @@ function files(folder, name) {
 const addresses = (site) => new RegExp(`${site}/((?:${shared.join('|')})[^"'\`\\\\?#)]+)`, 'g');
 
 const same = (a, b) => existsSync(a) && existsSync(b) && readFileSync(a).equals(readFileSync(b));
+
+/** Whether two folders hold the same files with the same contents. */
+function sameFolder(a, b) {
+  if (!existsSync(a) || !existsSync(b)) return false;
+  const inside = (folder) => files(folder, /./).map((file) => relative(folder, file));
+  const names = inside(a);
+  return (
+    names.length === inside(b).length && names.every((name) => same(join(a, name), join(b, name)))
+  );
+}
 
 /** The files that `file` names on the live site but that aren't there. */
 function missing(file) {
@@ -58,6 +71,10 @@ for (const preview of previews) {
     }
   }
   for (const asset of dropped) rmSync(join(preview, asset));
+  if (sameFolder(join(preview, 'narration'), 'narration')) {
+    rmSync(join(preview, 'narration'), { recursive: true });
+    console.log(`${preview}: plays the live site's narration`);
+  }
   console.log(`${preview}: shares ${dropped.size} files with the live site`);
 }
 

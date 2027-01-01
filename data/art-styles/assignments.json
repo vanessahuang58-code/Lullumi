@@ -9,7 +9,7 @@
   "audience": 10,
   "character": 5
  },
- "books": 940,
+ "books": 938,
  "styles": 210,
  "shelf_names": {
   "starter": "First books",
@@ -17864,49 +17864,6 @@
    "care_note": "Popular feel: Llama Llama, Guess How Much I Love You. Our own animals only."
   },
   {
-   "book_id": "grown-ups-come-back",
-   "title": "Grown-Ups Come Back",
-   "shelf": "feelings",
-   "mood": "daytime",
-   "series": null,
-   "assigned_style_id": "STYLE_208",
-   "assigned_style_name": "Soft Glow Portraits",
-   "compatibility_score": 90,
-   "diversity_score": 84,
-   "confidence": "High",
-   "explanation": "Picked because its atmosphere fits the story (feels tender, brave; suits family, feelings).",
-   "factor_scores": {
-    "emotion": 67,
-    "atmosphere": 94,
-    "genre": 82,
-    "visual": 78,
-    "palette": 87,
-    "audience": 100,
-    "character": 90
-   },
-   "assignment_status": "approved",
-   "alternative_styles": [
-    {
-     "id": "STYLE_027",
-     "name": "Pencil Sketch Classic",
-     "score": 94,
-     "kind": "strong alternative"
-    },
-    {
-     "id": "STYLE_149",
-     "name": "Gelli Print Layers",
-     "score": 84,
-     "kind": "adventurous"
-    }
-   ],
-   "best_possible": {
-    "id": "STYLE_027",
-    "score": 94
-   },
-   "warnings": [],
-   "care_note": "Popular feel: Love Like Sky, Little Leaders (Vashti Harrison, living)."
-  },
-  {
    "book_id": "bike-with-no-pedals",
    "title": "The Bike With No Pedals",
    "shelf": "funny",
@@ -17945,49 +17902,6 @@
    "best_possible": {
     "id": "STYLE_064",
     "score": 93
-   },
-   "warnings": [],
-   "care_note": null
-  },
-  {
-   "book_id": "wiggle-your-wings-little-moth",
-   "title": "Wiggle Your Wings, Little Moth",
-   "shelf": "sleepy",
-   "mood": "bedtime",
-   "series": null,
-   "assigned_style_id": "STYLE_112",
-   "assigned_style_name": "Gouache Night Garden",
-   "compatibility_score": 90,
-   "diversity_score": 64,
-   "confidence": "High",
-   "explanation": "Picked because its feeling matches the story (feels calm, cozy, wonder; calm enough for bedtime; suits bedtime, bug, magic).",
-   "factor_scores": {
-    "emotion": 68,
-    "atmosphere": 83,
-    "genre": 100,
-    "visual": 90,
-    "palette": 83,
-    "audience": 75,
-    "character": 100
-   },
-   "assignment_status": "approved",
-   "alternative_styles": [
-    {
-     "id": "STYLE_025",
-     "name": "Cozy Crayon Clouds",
-     "score": 98,
-     "kind": "strong alternative"
-    },
-    {
-     "id": "STYLE_065",
-     "name": "Monotype Mist",
-     "score": 83,
-     "kind": "adventurous"
-    }
-   ],
-   "best_possible": {
-    "id": "STYLE_025",
-    "score": 98
    },
    "warnings": [],
    "care_note": null
@@ -22303,8 +22217,8 @@
    "care_note": null
   },
   {
-   "book_id": "storm-is-not-scared-of-thunder",
-   "title": "Storm Is NOT Scared of Thunder",
+   "book_id": "luna-is-not-scared-of-thunder",
+   "title": "Luna Is NOT Scared of Thunder",
    "shelf": "friends",
    "mood": "bedtime",
    "series": "lullumi-friends",
@@ -22604,8 +22518,8 @@
    "care_note": null
   },
   {
-   "book_id": "lotti-and-the-wiggly-letters",
-   "title": "Lotti and the Wiggly Letters",
+   "book_id": "braille-and-the-wiggly-letters",
+   "title": "Braille and the Wiggly Letters",
    "shelf": "friends",
    "mood": "daytime",
    "series": "lullumi-friends",
@@ -22647,8 +22561,8 @@
    "care_note": null
   },
   {
-   "book_id": "liberty-is-in-charge",
-   "title": "Liberty Is in Charge",
+   "book_id": "merlin-is-in-charge",
+   "title": "Merlin Is in Charge",
    "shelf": "friends",
    "mood": "daytime",
    "series": "lullumi-friends",
@@ -22776,8 +22690,8 @@
    "care_note": null
   },
   {
-   "book_id": "pebble-has-ten-ideas",
-   "title": "Pebble Has Ten Ideas",
+   "book_id": "homer-has-ten-ideas",
+   "title": "Homer Has Ten Ideas",
    "shelf": "friends",
    "mood": "daytime",
    "series": "lullumi-friends",
@@ -22948,8 +22862,8 @@
    "care_note": null
   },
   {
-   "book_id": "mossy-takes-the-long-way",
-   "title": "Mossy Takes the Long Way",
+   "book_id": "mimi-takes-the-long-way",
+   "title": "Mimi Takes the Long Way",
    "shelf": "friends",
    "mood": "bedtime",
    "series": "lullumi-friends",
@@ -23120,8 +23034,8 @@
    "care_note": null
   },
   {
-   "book_id": "ripple-has-something-to-say",
-   "title": "Ripple Has Something to Say",
+   "book_id": "hypa-has-something-to-say",
+   "title": "Hypa Has Something to Say",
    "shelf": "friends",
    "mood": "daytime",
    "series": "lullumi-friends",
@@ -23983,7 +23897,7 @@
   },
   {
    "book_id": "bartrum-hushmane-must-never-hear-a-rooster",
-   "title": "Bartrum Hushmane Must NEVER Hear a Rooster (Hmm-hmm-HMMM)",
+   "title": "Bartrum Hushmane Must NEVER Hear a Rooster",
    "shelf": "fablesYourself",
    "mood": "daytime",
    "series": null,
@@ -33027,7 +32941,7 @@
   },
   {
    "book_id": "minnet-flinderling-and-the-very-loud-bedtime",
-   "title": "Minnet Flinderling and the Very Loud Bedtime (La-LAAA!)",
+   "title": "Minnet Flinderling and the Very Loud Bedtime",
    "shelf": "fablesTogether",
    "mood": "bedtime",
    "series": null,

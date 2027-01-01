@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sunday at Abuela’s. Chimi the jar asks, “Empanada! What’s inside you?”',
-  '“A secret,” says Pepa. Chimi gets so excited the lid pops off!',
-  '“Beef!” says Chimi. “Most empanadas are beef!” “Nope,” says Pepa.',
-  '{name} comes in. “Can I guess too?” “Yes! Help!” says Chimi.',
-  '“Nope,” says Pepa. “Ham and cheese?” “Nope.” “Chicken?” “Nope.”',
-  '“Is it… a SURPRISE?” Chimi faints. POP! The lid rolls away.',
-  '{name} crawls under the table for the lid. Look! Pepa’s edge is twisty!',
-  'And Pepa has sugar on top. The others don’t. Hmm.',
-  '“I know!” shouts Chimi. “You’re full of chimichurri!” “Nope.”',
-  'Pepa blushes golden. “Dulce de leche! Sweet milk caramel!”',
-  'Abuela smiles. “Every filling has its own edge. Let me show you.”',
-  '“Now I have a secret,” says Chimi. “Garlic.” “Everyone knows, Chimi.”',
+  '{name} is at Abuela’s house in Argentina. Abuela means Grandma. She made empanadas. They’re little pies with food inside. Chimi is a jar of sauce. “What’s inside YOU?” he asks one.',
+  '“It’s a secret,” says Pepa the empanada. A secret! Chimi is so excited that his lid pops off! POP!',
+  '“Is it meat?” asks Chimi. “Most empanadas have meat inside!” “Nope,” says Pepa. It isn’t meat.',
+  '{name} comes in. “Can I guess too?” asks {name}. “Yes, please help me!” says Chimi. “I need to know!”',
+  '“Nope,” says Pepa. “Is it ham?” asks Chimi. “Nope.” “Is it chicken?” “Nope.” It isn’t any of those!',
+  '“Is it a SURPRISE?” asks Chimi. Pepa nods. That’s too exciting for Chimi! He falls over. POP! His lid rolls under the table.',
+  '{name} crawls under the table to get the lid. From down there, {name} sees something. The edge of Pepa is all twisty, like a braid! The other empanadas are not like that.',
+  '{name} sees one more thing. Pepa has sugar on top! The other empanadas don’t have any sugar. Hmm! That’s a good clue.',
+  '“I know!” shouts Chimi. “You have ME inside! You have my sauce!” Pepa laughs. “You’re made of garlic, Chimi. Nope!”',
+  '“Yes!” says Pepa. “You got it! I have caramel inside. It’s sweet and sticky and made from milk. Abuela made me just for {name}!”',
+  '“Every kind of empanada has its own edge,” says Abuela. “So you can look at the edge and know what’s inside! I’ll show you how to make them.”',
+  '“Now I have a secret too,” says Chimi. “What is it?” asks {name}. “I’m made of garlic!” “We all know that, Chimi.” “Oh.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Sunday lunch at Abuela’s house in Tucumán, Argentina. On the table sits a tray of empanadas. “Empanada!” says Chimi the jar. “What’s inside you?”',
+  'It’s Sunday lunch at Abuela’s house in Tucumán, Argentina. On the table sits a tray of empanadas, little folded pies with a filling inside. “Empanada!” says Chimi the sauce jar. “What’s inside you?”',
   '“…It’s a secret,” says Pepa the empanada. “A SECRET?!” Chimi jiggles so hard that the lid pops right off. POP!',
   '“Beef!” says Chimi, screwing the lid back on. “Most empanadas are beef!” Pepa smiles. “Nope.” “Are you sure?” “Mm-hm.”',
-  '{name} comes in from the garden. “What are we doing?” “Guessing!” says Chimi. “Help me! I can’t stand it!”',
-  '“Nope,” says Pepa. “Ham and cheese?” asks Chimi. “Nope.” “Chicken?” “Nope.” “Spinach?” “Nope, nope, nope.”',
+  '{name} comes in from the garden. “What are we doing?” “Guessing what’s inside Pepa!” says Chimi. “Help me! I can’t stand it!”',
+  '“Nope,” says Pepa. “Is it ham and cheese?” asks Chimi, jiggling. “Nope.” “Chicken?” “Nope.” “Spinach?” “Nope, nope, nope.”',
   '“Wait,” whispers Chimi. “Is it… a SURPRISE?” Pepa nods. Chimi faints flat on the table. POP! The lid rolls under the table.',
   '{name} crawls under the table to get the lid. From down there, Pepa’s edge looks different. Not pressed with a fork. Twisty, like a braid!',
   '{name} climbs back up with the lid. “Clue number two,” says {name}. “Pepa has sugar on top. The other empanadas don’t.”',
-  '“I KNOW!” shouts Chimi. “You’re full of… ME! Chimichurri!” Pepa laughs so hard she wobbles. “You’re green and garlicky, Chimi. Nope.”',
-  'Pepa blushes golden from edge to edge. “Fine! It’s dulce de leche! Sweet milk caramel! Abuela made me for {name}.”',
-  'Abuela laughs. “That twisty edge is called the repulgue. Every filling has its own pattern, so you know what’s inside. I’ll teach you.”',
-  'Chimi sniffs. “Well, now I have a secret too.” “What is it?” asks {name}. “…Garlic.” “Chimi. Everyone knows that.” “…Oh.”',
+  '“I KNOW!” shouts Chimi. “You’re full of… ME! Chimichurri sauce!” Pepa laughs so hard she wobbles. “You’re green and garlicky, Chimi. Nope.”',
+  'Pepa blushes golden from edge to edge. “Fine! You guessed it! It’s dulce de leche! That’s sweet, sticky caramel made from milk. Abuela made me for {name}.”',
+  'Abuela laughs. “That twisty edge is called the repulgue. Every filling has its own pattern, so you can tell what’s inside. Come on, I’ll teach you.”',
+  'Chimi sniffs. “Well, now I have a secret too.” “What is it?” asks {name}. “…I’m full of garlic.” “Chimi. Everyone knows that.” “…Oh.”',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

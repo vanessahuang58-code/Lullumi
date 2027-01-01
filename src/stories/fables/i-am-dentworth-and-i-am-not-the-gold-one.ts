@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Dentworth, a rusty old spade. I am the best digger.',
-  'Dulcie the mole and {name} dig carrots. She wears buttercups.',
-  'Buttercups make Dulcie sneeze. ACHOO! I fly into the river!',
-  'I land in the otter’s Lost Property Office. Next to me: gold!',
-  'The otter holds up the gold spade. “Is this yours?” “No.”',
-  'She holds up a silver spade. “No. Mine is a bit grumpy.”',
-  '{name} says, “Dulcie’s spade has a heart on it!” That’s me!',
-  '“You told the truth,” says the otter. “Keep all three!”',
-  'A show-off stoat drops his own spade in. Plop! “Oh no!”',
-  '“Is this gold one yours?” “YES!” says the stoat. That’s a fib.',
-  'The otter keeps both spades. Splash! The stoat goes home wet.',
-  'The gold spade bends like a noodle. Gold is too soft to dig!',
-  'The stoat says sorry, and gets his own spade back.',
-  'I am still rusty. I am still the real one. Ah… ACHOO!',
+  'I’m Dentworth. I’m a spade, so I dig. I’m old, but I’m the best!',
+  'Dulcie the mole digs carrots with me and {name}. She has yellow flowers on her hat.',
+  'But the flowers make her sneeze. ACHOO! She sneezes so hard that I fly right into the river!',
+  'I sink to the bottom. An otter lives here, and she keeps lost things. She has a GOLD spade!',
+  'The otter takes the gold spade up to Dulcie. “Is this yours?” “No,” says Dulcie. Phew!',
+  'The otter holds up a silver spade. “Is it this one?” “No,” says Dulcie. “Mine is old, and a bit grumpy.”',
+  '“Dulcie’s spade has a heart on it!” says {name}. That’s me! The otter brings me up, and Dulcie hugs me.',
+  '“You told me the truth,” says the otter. “So you can keep all three!” Now I live with two shiny spades.',
+  'Fenwick the stoat wants gold too! So he drops his spade in the river. Plop! “Oh no!” he says.',
+  'The otter comes up with a gold spade. “Is this yours?” “YES!” says Fenwick. But that isn’t true!',
+  '“That’s not true,” says the otter. She keeps the gold spade, and his old one too. Fenwick goes home sad.',
+  'The next day, Dulcie digs with the gold spade. It bends! Gold is too soft for digging. So she needs me!',
+  'Fenwick says he’s sorry, and tells the truth. So he gets his own spade back.',
+  'I’m still old and rusty. But I’m the one who digs! And I’m NOT grumpy. Oh no, the flowers. Ah… ACHOO!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

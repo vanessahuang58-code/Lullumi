@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the music box, with a little gold key.',
-  'Click, click. Ting, ting. Here is a tiny door.',
-  'Here is {name}, stepping into a tiny, quiet room.',
-  'Here is the dancer, turning slowly round and round.',
-  'Here are three tiny lamps and soft curtains, swaying.',
-  'Here is a little clock. It is always a bit late.',
-  'The dancer is sleepy. But the late clock starts the song again!',
-  'Goodnight, tiny lamps. One, two, three. Dimmer now.',
-  'Goodnight, tiny curtains. Sway… and still.',
-  'Goodnight, dancer. Slower… slower… and she stops.',
-  'Goodnight, little clock. Tick… … tock. Late, and fast asleep.',
-  'Here is {name}’s own bed. Goodnight, {name}.',
+  'This is a little blue music box. It has a gold key. When you turn the key, it plays a song.',
+  '{name} turns the key. Click, click. Ting, ting. The box opens. Look! There’s a tiny door inside.',
+  'Now {name} is inside the music box, in a tiny, quiet room.',
+  'There’s a dancer in the room. She turns slowly, round and round, to the music.',
+  'There are three tiny lamps. There are soft curtains. They sway to the music too.',
+  'There’s a little clock on the wall. Tick… … tock. It’s always a little bit late.',
+  'The dancer is so sleepy. She can rest when the song ends. But the clock is late, so the song starts again and again!',
+  '{name} will help everyone go to sleep. Goodnight, tiny lamps. One, two, three. Now their light is low.',
+  'Goodnight, soft curtains. They sway one more time. Then they’re still.',
+  'Goodnight, dancer. The music gets slower and slower. She turns one last time. Then she stops, and she smiles.',
+  'Goodnight, little clock. {name} waits. Tick… … … tock. It’s late again. But now it’s asleep too.',
+  'The music box closes. {name} is back in bed, warm and cozy. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

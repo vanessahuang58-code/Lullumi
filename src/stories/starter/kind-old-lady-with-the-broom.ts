@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Italy, on the night of January 5, La Befana comes!',
-  'She’s a kind old lady who flies on a broom with sweets.',
-  'But Giulia’s new apartment has no chimney!',
-  'They make a chimney from a big box. Flop! It falls down.',
-  'Lumi climbs in the box and gets stuck. Wiggle, wiggle!',
-  'It’s almost bedtime, and there’s still no way in.',
-  '“How will La Befana find us?” asks Giulia.',
-  '{name} sees Nonna’s old broom on the balcony, in the moonlight.',
-  'They hang a stocking by the balcony door, with an orange.',
-  'Giulia snuggles into bed, warm and cozy.',
-  'Swish, swish… a broom sweeps softly outside.',
-  'Lumi’s tail sweeps too, in a dream. Goodnight, {name}.',
+  '{name} and Lumi visit Giulia in Italy. Tonight, La Befana will come!',
+  'La Befana is a kind old lady who flies on a broom. She comes down the chimney at night and leaves candy in the kids’ stockings.',
+  'But Giulia has a new home in the city. It has no chimney! How will La Befana get in?',
+  'They make a chimney out of a big box. But it wobbles. Flop! It falls down.',
+  'Lumi climbs in the box and gets stuck! Wiggle, wiggle! Only a fluffy tail sticks out.',
+  'Now it’s almost time for bed. And there’s still no way in.',
+  '“How will La Befana find us?” asks Giulia. She is sad.',
+  '{name} looks out. Grandma’s old broom is on the balcony. “In the city, La Befana doesn’t need a chimney,” says Grandma. “She lands on the balcony!”',
+  'So they hang the stocking by the balcony door. They leave an orange for La Befana, in case she’s hungry.',
+  'Giulia gets into bed. She’s warm and cozy.',
+  'Swish, swish. What’s that sound outside? It’s a broom, sweeping softly.',
+  'Lumi is asleep. Lumi’s tail goes swish, swish too. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

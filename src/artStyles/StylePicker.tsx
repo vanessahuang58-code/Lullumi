@@ -9,11 +9,13 @@ import {
   Stack,
   Text,
   Tooltip,
+  useTheme,
 } from '@reactive/silk-native';
 import { useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { brand } from '@/theme/palette';
+import { brand, lavender } from '@/theme/palette';
+import { ClearableBox, clearRoom } from '@/ui/ClearableBox';
 
 import type { ArtStyle } from './catalog';
 import type { Look, NewLook } from './photo/newLook';
@@ -76,7 +78,7 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
       <Tooltip.Root>
         <Tooltip.Trigger accessibilityHint={aboutLooks} style={styles.trigger}>
           <Text role="label" nativeID="story-look">
-            🎨 Pick a look for the pictures ⓘ
+            🎨 Pick a look ⓘ
           </Text>
         </Tooltip.Trigger>
         <Tooltip.Content>{aboutLooks}</Tooltip.Content>
@@ -105,25 +107,30 @@ export function StylePicker({ top, more, picked, onPick }: Props) {
                 Show fewer
               </Button>
             </Inline>
-            <Input
-              value={search}
-              onChangeText={setSearch}
-              placeholder="Search styles, like crayon, comic or glow"
-              accessibilityLabel="Search styles"
-              autoComplete="off"
-            />
+            <ClearableBox
+              label="Clear the search"
+              filled={search !== ''}
+              onClear={() => setSearch('')}
+            >
+              <Input
+                style={styles.search}
+                value={search}
+                onChangeText={setSearch}
+                placeholder="Search styles, like crayon, comic or glow"
+                accessibilityLabel="Search styles"
+                autoComplete="off"
+              />
+            </ClearableBox>
+            {found.length ? null : (
+              <Text role="body">Nothing by that name. Do you like one of these?</Text>
+            )}
             <View
               style={styles.grid}
               accessibilityRole="radiogroup"
               accessibilityLabel="More styles"
             >
-              {found.map((r) => card(r))}
+              {(found.length ? found : top.slice(0, 4)).map((r) => card(r))}
             </View>
-            {found.length ? null : (
-              <Text role="bodySm" tone="secondary">
-                No style matches that. Try another word.
-              </Text>
-            )}
           </Stack>
         ) : (
           <Button
@@ -152,6 +159,7 @@ interface CardProps {
 function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
   const picture = stylePicture(style.number);
   const [big, setBig] = useState(false);
+  const byDay = useTheme().theme.colorScheme === 'light';
   const [a, b, c, d] = style.palette;
   return (
     <>
@@ -159,7 +167,12 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
         interactive="true"
         padding="0"
         radius="lg"
-        style={[styles.card, picked && styles.picked]}
+        style={[
+          styles.card,
+          byDay && styles.mist,
+          picked && styles.picked,
+          byDay && picked && styles.pickedByDay,
+        ]}
         accessibilityRole="radio"
         accessibilityLabel={`${style.name}. ${style.look}`}
         {...a11yState({ checked: picked })}
@@ -247,12 +260,13 @@ function StyleCard({ style, why, rank, picked, onPress }: CardProps) {
 
 /** The look made from the family's photo, picked until they tap it or pick a style. */
 function NewLookCard({ look, onDrop }: { readonly look: NewLook; readonly onDrop: () => void }) {
+  const byDay = useTheme().theme.colorScheme === 'light';
   return (
     <Card
       interactive="true"
       padding="0"
       radius="lg"
-      style={[styles.card, styles.picked]}
+      style={[styles.card, styles.picked, byDay && styles.pickedByDay]}
       accessibilityRole="radio"
       accessibilityLabel={`Your new look. ${look.look}`}
       {...a11yState({ checked: true })}
@@ -291,11 +305,15 @@ function because(why: readonly string[]): string {
 }
 
 const styles = StyleSheet.create({
+  search: { paddingRight: clearRoom },
   trigger: { alignSelf: 'flex-start' },
   row: { gap: 12, paddingBottom: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   card: { width: 240, overflow: 'hidden' },
   picked: { borderWidth: 3, borderColor: brand.violet },
+  // By day the story maker is lavender.
+  mist: { backgroundColor: lavender.mist, borderColor: lavender.edge },
+  pickedByDay: { backgroundColor: lavender.picked },
   // Square, like the painted samples, so the whole picture fills the card.
   art: { aspectRatio: 1, overflow: 'hidden' },
   picture: { width: '100%', height: '100%' },

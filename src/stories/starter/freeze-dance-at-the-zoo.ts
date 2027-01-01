@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Keeper Fenna likes rules and clipboards. Today she brings a radio too!',
-  'Click! The music starts, and every animal in the zoo dances!',
-  '{name} dances too. Wiggle, jiggle, jump! When it stops: FREEZE!',
-  'The music stops. FREEZE! The giraffe freezes in a loopy knot!',
-  'FREEZE! The flamingo on one leg. The penguin halfway down the slide!',
-  'FREEZE! The elephant freezes with her trunk up. Splash! Everyone’s wet!',
-  'Bongo the monkey can’t freeze. His tail wiggles and bumps the radio. Click!',
-  '“My wiggles won’t stop!” says Bongo, still wiggling, very sadly.',
-  '{name} finds a banana in the wheelbarrow and holds it very, very still.',
-  'Bongo stares at the banana. The music stops. FREEZE! Bongo is frozen!',
-  'Last song! Everybody dances, and everybody freezes together. Ta-da!',
-  'Fenna writes: “Tortoise, a hundred points.” She’s been frozen since song one!',
+  'Keeper Fenna takes care of the animals at the zoo. Today she has something new for them. It’s a little red radio!',
+  'Click! She turns it on. Music plays, and all the animals start to dance!',
+  '{name} dances too. Wiggle, jiggle, jump! “Here’s the game,” says Fenna. “When the music stops, you have to FREEZE!”',
+  'The music stops. FREEZE! The giraffe was twisting. Now her long neck is in a knot!',
+  'The music plays, and then it stops. FREEZE! The flamingo is on one leg. The penguin stops in the middle of the slide!',
+  'Dance, dance! FREEZE! The elephant stops with her trunk up. But water is still coming out! Splash! Everyone gets wet!',
+  'But Bongo the monkey can’t freeze. His tail wiggles and wiggles. It bumps the radio. Click! The music starts again!',
+  '“I can’t make my wiggles stop,” says Bongo. He’s sad. He goes and sits on a rock.',
+  'Then {name} sees a banana. Monkeys love bananas! {name} holds it up and keeps it very, very still.',
+  'Bongo looks at the banana. He looks and looks. He forgets to wiggle! The music stops. FREEZE! Bongo is frozen!',
+  'One last song! Everybody dances. Everybody freezes. Even Bongo! Ta-da!',
+  '“The winner is… the tortoise!” says Fenna. The tortoise hasn’t moved since the very first song!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

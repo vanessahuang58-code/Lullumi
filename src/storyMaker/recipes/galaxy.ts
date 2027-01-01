@@ -10,6 +10,7 @@ export const galaxy: Recipe = {
   premises: [
     {
       id: 'stars-going-out',
+      troubles: ['night', 'journey', 'search'],
       titles: ['The Night the Stars Went Out', 'Light Up the Sky'],
       blurb: 'One by one, the stars go dark, and only a brave crew can light them again.',
       problem: 'the fading stars',
@@ -39,6 +40,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'planet-rescue',
+      troubles: ['journey', 'build', 'object'],
       titles: ['The Planet That Lost Its Spin', 'Spin, Little Planet!'],
       blurb: 'A little planet stops spinning, and its day never ends. Can they get it going?',
       problem: 'the stuck planet',
@@ -68,6 +70,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'comet-crash',
+      troubles: ['creature', 'journey'],
       titles: ['The Comet Who Couldn’t Steer', 'Watch Out, Comet!'],
       blurb: 'A young comet zooms out of control, and the whole galaxy is in its path.',
       problem: 'the runaway comet',
@@ -97,6 +100,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'moon-melting',
+      troubles: ['night', 'search', 'journey'],
       titles: ['The Melting Moon', 'Save the Moon!'],
       blurb: 'The moon is getting smaller every night. A brave crew sets off to find out why.',
       problem: 'the melting moon',
@@ -126,6 +130,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'rainbow-bridge',
+      troubles: ['journey', 'build', 'weather'],
       titles: ['The Rainbow That Broke', 'Mend the Rainbow'],
       blurb:
         'The rainbow bridge between two worlds breaks, and a friend is stuck on the other side.',
@@ -155,6 +160,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'space-storm',
+      troubles: ['weather', 'journey'],
       titles: ['The Great Space Storm', 'Through the Storm'],
       blurb: 'A giant space storm is coming, and the crew must guide everyone to safety.',
       problem: 'the giant space storm',
@@ -184,6 +190,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'dragon-egg',
+      troubles: ['creature', 'journey', 'search'],
       titles: ['The Star Egg', 'Something Is Hatching!'],
       blurb: 'A glowing egg falls from the sky, and its family is a whole galaxy away.',
       problem: 'the lost star egg',
@@ -212,6 +219,7 @@ export const galaxy: Recipe = {
     },
     {
       id: 'sun-overslept',
+      troubles: ['weather', 'night', 'event'],
       titles: ['The Sun Who Overslept', 'Wake Up, Sun!'],
       blurb: 'The sun won’t wake up, and morning is waiting. Time for a gentle rescue.',
       problem: 'the sleepy sun',
@@ -238,66 +246,6 @@ export const galaxy: Recipe = {
       words: ['sun', 'morning', 'wake', 'sleep', 'overslept', 'day'],
       leansOn: ['friend', 'ride', 'food'],
     },
-  ],
-  middles: [
-    line(
-      '{pal} joined the crew!',
-      'At the space station, {pal} was waiting in a shiny helmet. “I’ve got the map!” said {pal}. The crew was complete.',
-    ),
-    line(
-      'Past the planets!',
-      'They flew past planets of every color: a striped one, a spotty one, and one that looked just like a giant marble.',
-    ),
-    line(
-      'A meteor shower! Whee!',
-      'A meteor shower sparkled all around them, like flying through fireworks. {buddy} pressed a nose against the window. “Wow!”',
-    ),
-    line(
-      '{pal} knew a shortcut.',
-      '“I know a shortcut,” said {pal}, “through the Nebula of Nonsense.” Inside, the clouds were shaped like ducks and spoons. It was very confusing, and very fast.',
-    ),
-  ],
-  tries: [
-    line(
-      'It did not work!',
-      'They tried their first plan, but a gust of stardust blew it all away. “Back to the drawing board,” said {buddy}.',
-    ),
-    line(
-      'The engine sputtered.',
-      'Sputter, sputter, clunk. The engine coughed. {name} gave it a pat, and it puffed back to life, just barely.',
-    ),
-    line(
-      'Not strong enough!',
-      'They pushed with all their might, but space is very big, and they were very small. It wasn’t enough. Yet.',
-    ),
-  ],
-  climaxes: [
-    line(
-      'The whole sky shook!',
-      'Then the whole sky shook. Stars wobbled. Planets trembled. If they didn’t {goal} right now, the whole galaxy would be in trouble!',
-    ),
-    line(
-      'Now or never!',
-      'It was now or never. The galaxy was waiting. {name} stood at the front of the ship, brave and steady. “Let’s do this,” said {name}.',
-    ),
-    line(
-      'Everyone held on tight!',
-      'A great wind of stardust roared past. Everyone held on tight. Only one chance left to {goal}!',
-    ),
-  ],
-  aftermaths: [
-    line(
-      'The galaxy cheered!',
-      'All across the galaxy, planets cheered and stars did happy twirls. {friend} gave {name} a shiny star badge.',
-    ),
-    line(
-      'A space party!',
-      'There was a space party with floating {food} and music played on {instrument}. Everyone danced, upside down and right way up.',
-    ),
-    line(
-      'Heroes of the stars!',
-      '“You saved the day,” said {friend}. {name} blushed. “We all did.” And the stars spelled out a thank-you in the sky.',
-    ),
   ],
   endings: [
     {

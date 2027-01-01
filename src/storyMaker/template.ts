@@ -24,6 +24,8 @@ export interface Mention {
   readonly later: string;
   /** The word for what it is, without "a" or "the": "narwhal", "golden key". */
   readonly kind: string;
+  /** What a picture of a new friend shows: "a shy bear with big wings". */
+  readonly look?: string;
   /**
    * True when it is one item that reads as many ("mittens", "building
    * blocks"), so it takes "were" and "are". Set only for our own list words:
@@ -160,6 +162,11 @@ export class Mentions {
 
 const slotPattern = /\{([a-zA-Z]+)(?:\.([a-zA-Z]+)|('s))?\}/g;
 
+/** The slots a template names, each once: "{thing.was}" names "thing". */
+export function slotsIn(template: string): readonly string[] {
+  return [...new Set([...template.matchAll(slotPattern)].map(([, slot]) => slot!))];
+}
+
 /**
  * The template with every slot filled from the cast. Slots that hold other
  * slots (the problem, the goal) are filled too. `{name}` is left for the reader.
@@ -175,7 +182,8 @@ export function fill(template: string, cast: Cast, said: Mentions, depth = 0): s
     },
   );
   // Slots inside slots ("{goal}" holds "{food}") are capitalized with the sentence around them.
-  return depth === 0 ? capitalize(out) : out;
+  // "a whale who loved pancakes, who had forgotten to eat" says "and who" the second time.
+  return depth === 0 ? capitalize(out.replace(/( who [^.,!?“”]+), who /g, '$1 and who ')) : out;
 }
 
 function slotValue(

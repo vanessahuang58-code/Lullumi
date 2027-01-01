@@ -1,0 +1,93 @@
+name: Record narration
+
+# Records what scripts/narration/to-record.json asks for with the free storyteller voice, on many
+# computers at once. Each part lands as a file on the "narration-work" prerelease, for a person
+# (or a Claude) to unpack, check and pack into public/narration.
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: [scripts/narration/to-record.json]
+
+permissions:
+  contents: write
+
+# One run at a time, and one waiting. A merge that brings a list along starts nothing: the
+# branch the list came from has recorded it. So it mustn't take the waiting place either.
+concurrency:
+  group: ${{ startsWith(github.event.head_commit.message, 'Merge') && github.run_id || 'narration' }}
+
+env:
+  # Computers for this. The free plan runs 20 jobs at once, and pull requests need some.
+  COMPUTERS: 12
+
+jobs:
+  record:
+    name: Part ${{ matrix.part }}
+    if: ${{ !startsWith(github.event.head_commit.message, 'Merge') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Check out (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git config http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git fetch -q --depth=1 --filter=blob:none origin "${{ github.sha }}"
+          git sparse-checkout set --no-cone /scripts/narration/
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Get the voice, the recognizer and the grammar reader
+        run: |
+          mkdir -p models/pk && cd models
+          from=https://github.com
+          curl -fsSL --retry 5 -o kokoro.onnx $from/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx &
+          curl -fsSL --retry 5 -o voices.bin $from/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin &
+          curl -fsSL --retry 5 $from/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 |
+            tar xj --strip-components=1 -C pk &
+          pip install -q kokoro-onnx==0.7.0 sherpa-onnx==2.0.4 soundfile==0.14.0 numpy==2.5.5 spacy==3.8.21 \
+            $from/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+          wait
+          sudo apt-get install -yq ffmpeg >/dev/null
+          ls -l . pk
+      - name: Record
+        env:
+          NARRATION_MODELS: ${{ github.workspace }}/models
+          OMP_NUM_THREADS: 1
+        run: |
+          cd scripts/narration
+          for what in lines names; do
+            python -c "import json; json.dump(json.load(open('to-record.json'))['$what'], open('$what.json', 'w'))"
+          done
+          shard() {
+            python record.py lines lines.json out "$1/$((COMPUTERS * 4))" &&
+              python record.py names names.json out "$1/$((COMPUTERS * 4))"
+          }
+          for core in 0 1 2 3; do
+            shard $((${{ matrix.part }} * 4 + core)) >"$core.log" 2>&1 &
+            running+=($!)
+          done
+          failed=0
+          for one in "${running[@]}"; do wait "$one" || failed=1; done
+          tail -n 5 ./*.log
+          tar cf "$GITHUB_WORKSPACE/${GITHUB_SHA:0:8}-${{ matrix.part }}.tar" -C out .
+          exit $failed
+      - name: Keep the recordings
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view narration-work >/dev/null 2>&1 ||
+            gh release create narration-work --prerelease --title 'Narration work files' \
+              --notes 'Voice recordings on their way into the app.' || true
+          gh release upload narration-work --clobber "${GITHUB_SHA:0:8}-${{ matrix.part }}.tar"

@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s raining. {name} has nothing to do.',
-  '“I’m bored,” sighs {name}.',
-  'Plop! A gray blob sits on the sofa.',
-  'The blob makes the toys turn gray!',
-  '“So bored,” says Lumi. Lumi turns gray!',
-  'Now the whole house is gray!',
-  'The blob is as big as the room!',
-  'Dream’s ears make a funny shape. A sail!',
-  '{name} turns the blob into a pirate ship!',
-  'Grandpa says, “I’m bored.” Plop!',
+  'It is raining. {name}, Lumi and Dream can’t play outside. There is nothing to do.',
+  '“I’m bored,” says {name} with a big sigh. “So bored.”',
+  'Plop! A big gray blob lands on the sofa. It is the Boredom Blob! It comes when people are bored.',
+  'Everything the blob touches turns gray. It touches the toys. Now all the toys are gray!',
+  '“I’m so bored,” says Lumi. That makes the blob grow. It touches Lumi, and Lumi’s tail turns gray too!',
+  'Every time someone says “bored,” the blob gets bigger. Now the whole house is gray!',
+  'Now the blob is as big as the room! Everyone is stuck in the soft, squishy blob.',
+  'Dream’s long ears flop over the blob. They look like the sail on a ship! {name} starts to laugh.',
+  '“Let’s play pirates!” says {name}. They pretend the blob is a ship. POP! All the colors come back!',
+  'No one is bored now. Then Grandpa says, “I’m bored.” Plop! A tiny gray blob lands on his newspaper.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

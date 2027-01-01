@@ -19,17 +19,17 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'In a moon castle, a baby princess is born. Her name is Briar Rose.',
-  'The King has twelve gold plates, so he asks twelve star fairies to the party.',
-  'Each fairy gives the baby a happy wish. Twinkle, twinkle!',
-  'But Fairy Thistle was left out. “Hmph! She will sleep and sleep!”',
-  'Years later, Briar Rose pricks her finger. Yawn! Everyone falls asleep.',
-  'Prickly briars grow all around the castle for a hundred years.',
-  '{name} and Lumi find the castle. Fairy Thistle sits outside, all alone.',
-  '“I was sad and left out,” says Thistle. “I’m sorry I was mean.”',
-  '{name} says, “You need a plate of your own. Let’s make one!”',
-  'The briars bend away. They set the table. “Sit with us, Thistle!”',
-  'Thistle sings. The briars turn into roses, and everyone wakes up!',
-  'Now there are thirteen plates, and everyone is friends. Goodnight!',
+  'The King wants a party. Thirteen star fairies live nearby, but he has only twelve gold plates. So he asks just twelve fairies.',
+  'At the party, each fairy gives the baby a happy wish. “Be kind!” “Be clever!” Twinkle, twinkle!',
+  'Then in comes Fairy Thistle. She is the one who was left out. “Hmph! One day the princess will prick her finger and sleep and sleep!”',
+  'Years later, Briar Rose pricks her finger on a spinning wheel. The magic starts. Yawn! Everyone in the castle falls asleep.',
+  'They sleep for a hundred years. Prickly bushes called briars grow all around the castle.',
+  'One day, {name} and Lumi find the castle. Fairy Thistle is sitting outside, all alone. She is crying.',
+  '“I was sad because I was left out,” says Thistle. “I’m sorry I made that mean wish. Can you help me fix it?”',
+  '“There was no plate for you,” says {name}. “You need a plate of your own. Let’s make one!”',
+  'The briars bend out of the way to let them in. They put the new plate on the table. “Sit with us, Thistle!”',
+  'Thistle is so happy that she sings. Her song stops the sleepy magic. The briars turn into roses, and everyone wakes up!',
+  'Now the King has thirteen plates, so nobody is left out. Everyone is friends. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -44,7 +44,7 @@ const step3: PageTexts = [
   '“I was so sad to be left out,” says Thistle. “I’m sorry I said that wish. Now I can’t fix it alone.”',
   '{name} thinks hard. “You never got a plate! Let’s make you a thirteenth plate, so you belong too.”',
   'The briars bend aside to let them in. They set the table, and {name} says, “Come and sit with us, Thistle.”',
-  'Fairy Thistle sings a wake-up song. The briars turn into roses, and everyone wakes up with a giant yawn!',
+  'Fairy Thistle sings a wake-up song. The briars turn into roses, and everyone wakes up with a giant yawn! The sleeping spell is broken because Thistle isn’t sad anymore.',
   'The King says sorry. Thistle says sorry. Now there are thirteen plates and lots of new friends. Goodnight!',
 ];
 

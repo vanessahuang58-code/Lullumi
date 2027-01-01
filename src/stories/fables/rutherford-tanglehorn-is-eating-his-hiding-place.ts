@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Clap, clap! {name} and Rutherford the stag play hide-and-seek!',
-  'Petula the warthog counts. Rutherford’s big antlers stick out everywhere!',
-  'Auntie Curlicue the vine says, “Hide in my leaves, dear!”',
-  'Petula snuffles closer. FREEZE! Rutherford’s tummy rumbles. He’s nervous!',
-  '“I munch when I’m nervous.” Munch. Just one leaf.',
-  'Munch, munch, crunch, crunch! Is it his hideout or his lunch?',
-  '{name} whispers from a barrel, “Rutherford, stop eating your hideout!”',
-  'But crunch, crunch! Now the vine has no leaves left.',
-  'FREEZE! Petula grins. “Found you! Nice socks!”',
-  'Auntie Curlicue is bare and shivery. “I hid you, dear.”',
-  'Rutherford says sorry. Everyone helps water her and tie her up.',
-  'Clap, clap! She grows back, right up his antlers!',
-  'Now Rutherford hides with her, and snacks on carrots. Wiggle!',
+  'Clap, clap! {name} is playing hide-and-seek. Rutherford plays too. He’s a big deer with antlers on his head.',
+  'Petula the pig counts. Where can Rutherford hide? His antlers are too big! They stick out everywhere.',
+  '“Hide in my leaves, dear!” It’s Auntie Curlicue. She’s a plant who can talk! He hides, and nobody can see him.',
+  'Petula comes close. Everybody FREEZE! Rutherford is scared that she’ll find him. His tummy rumbles.',
+  'When he’s scared, he eats. “I’ll just eat one leaf,” he whispers. Munch! “That tickles, dear!”',
+  'Munch, munch, crunch, crunch! Is it his hiding place? Or is it his lunch?',
+  '{name} is hiding in a barrel. “Rutherford!” whispers {name}. “Stop! You’re eating your hiding place!”',
+  'But he can’t stop. Crunch, crunch, crunch! Now all of the leaves are gone!',
+  'Petula turns around. FREEZE! There’s nothing to hide him now. “I found you!” she says.',
+  'Now Auntie Curlicue has no leaves, and she’s cold. “I hid you, dear,” she says. “And you ate me.”',
+  '“I’m so sorry,” says Rutherford. “How can we help?” asks {name}. They all bring her water.',
+  'Clap, clap! She needs something to climb up. So Rutherford stands still, and she grows up his antlers!',
+  'Now her leaves are back. When they play, he wears her like a hat! And he eats carrots, not leaves.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

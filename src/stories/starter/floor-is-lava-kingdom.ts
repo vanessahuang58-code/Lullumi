@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Saturday morning. {name} points at the rug. “Dad! The floor is LAVA!”',
-  'Dad leaps onto the couch, toast and all. The couch is a castle!',
-  'Dad puts on a paper crown. “HA-HAAA! I am the Lava King!”',
-  '{name} crosses the cushions. The round orange one wobbles!',
-  '“Halt!” booms the King. “Only Lava Dancers may pass!” {name} wiggles.',
-  'The King twirls, toast held high. Whoops-a-daisy! He slips onto the rug!',
-  '“Help!” calls the King. “The lava is tickling my royal toes!”',
-  '{name} tips the socks out of the laundry basket. It’s a boat!',
-  'Row, row, across the lava. “Grab on, Your Majesty!”',
-  'Heave, ho! The King is saved! “Rise, Knight of the Cushions!”',
-  'Mum walks in with her tea. “Mum! The floor is LAVA!”',
-  '“I’m the Volcano Queen!” BOOM! Sock rain! And Dad’s toast? She eats it.',
+  'It’s Saturday morning. {name} wants to play a game. “Dad! Let’s pretend the floor is LAVA! It’s very hot, so you can’t touch it!”',
+  'Dad jumps up on the couch, with his toast in his hand. “The couch is a castle!” says {name}. “And the cushions are rocks to walk on.”',
+  'Dad puts on a paper crown. “HA-HAAA!” he says. “I’m the Lava King!”',
+  '{name} has to cross the lava to get to the castle. {name} steps from cushion to cushion. The last one wobbles!',
+  '“Stop!” says the Lava King. “You have to do a dance to come in here!” So {name} does a silly, wiggly dance.',
+  'The King wants to dance too. But he still has his toast! He wobbles and wobbles. Whoops! He falls off the couch, right into the lava!',
+  '“Help!” says the King. “The lava is tickling my toes! Only a boat can save me!”',
+  'A boat? {name} sees the laundry basket. {name} takes out all the socks and climbs in. Now it’s a boat!',
+  'Row, row, across the lava! “Grab on, King!” says {name}. The King grabs the boat with one hand. He has toast in the other!',
+  'Pull! The King is back on the couch. He’s safe! “Thank you, brave {name}! Now you’re a knight!”',
+  'Then Mum walks in with her tea. “Mum, look out! The floor is LAVA!”',
+  'Mum jumps up on a cushion. “Then I’m the Volcano Queen!” BOOM! She throws socks up in the air. And then she eats the King’s toast!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

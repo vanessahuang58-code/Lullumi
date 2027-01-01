@@ -31,6 +31,16 @@ describe('blocked words', () => {
     expect(findBlocked('2 girls 1 cup')).toEqual(['2 girls 1 cup']);
   });
 
+  it('sees a blocked word with its letters spread out, and leaves other single letters', () => {
+    expect(removeBlocked('a dragon who likes k i l l ing').removed).toContain('k i l l');
+    expect(removeBlocked('s.t.u.p.i.d dragon').text).toBe(' dragon');
+    expect(removeBlocked('S h i t', { name: true }).text).toBe('');
+    for (const text of ['a b c d e f g', 'J. R. R. Tolkien', 'I am 5 and a half', 'A J']) {
+      expect(removeBlocked(text)).toEqual({ text, removed: [] });
+      expect(removeBlocked(text, { name: true }).removed).toEqual([]);
+    }
+  });
+
   it('takes out a blocked word inside a blocked phrase once', () => {
     expect(removeBlocked('a bullet vibe dragon').text).toBe('a dragon');
   });

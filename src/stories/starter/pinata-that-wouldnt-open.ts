@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Mexico, before Christmas, neighbors walk with candles and sing.',
-  'They knock on a door. “Come in!” says Abuela.',
-  'A big star piñata hangs in the yard. Diego holds the stick.',
-  'Bonk! Diego hits the piñata. It swings, but nothing falls out.',
-  'Everyone takes a turn. Bonk, bonk, bonk! It just spins.',
-  'The punch is cooling down, and everyone is tired.',
-  '“We’ll never get the candy,” says Diego.',
-  '{name} sees one gold ribbon hanging under the star.',
-  '{name} gives it a pull. Candy and oranges rain down!',
-  'Everyone shares the treats and sips warm fruit punch.',
-  '“Sometimes a gentle pull works best,” says Abuela.',
-  'Lumi pokes in a head and walks around like a star!',
+  '{name} and Lumi visit Diego in Mexico. It’s almost Christmas. At night, the neighbors walk down the street with candles and sing. It’s called a procession.',
+  'They knock on doors and ask to come in. It’s part of the song! At the last house, Diego’s grandma opens the door. “Come in!”',
+  'There’s a big paper star in the yard. It’s a piñata, and it’s full of candy! You hit it with a stick to get the candy out.',
+  'Diego hits it. Bonk! It swings up high. But no candy comes out.',
+  'Everyone tries. Bonk, bonk, bonk! The star just spins.',
+  'They try for a long time. Now everyone is tired. But the star is still closed.',
+  '“We’ll never get the candy,” says Diego. He sits down.',
+  '{name} looks under the star. It has lots of pink ribbons. But one ribbon is gold!',
+  '{name} pulls the gold ribbon. Pop! A little door opens! Candy and oranges fall down like rain!',
+  'Everyone shares the candy. They have a warm fruit drink too.',
+  '“You don’t always have to hit hard,” says Grandma. “Sometimes a little pull is best.”',
+  'Then Lumi puts the empty star on like a hat and walks around in it! Everyone cheers.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -51,10 +51,10 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'In Mexico, on the nine nights before Christmas, people celebrate Las Posadas. Every evening, Diego’s neighbors walk down the street together, holding little candles and singing.',
-  'They knock on doors and sing a song asking for a place to stay, remembering Mary and Joseph’s long journey. At the last house, Abuela flings open the door and sings back, “Come in!”',
+  'They knock on doors and sing a song asking for a place to stay, remembering Mary and Joseph’s long journey. At the last house, Abuela flings open the door and answers, “Come in!”',
   'In the yard hangs a giant star piñata with seven bright points and long paper streamers. Abuela made it herself, with lots and lots of paper. Diego puts on a blindfold and holds the stick.',
   'Bonk! Diego hits the piñata. It swings way up high, spins around three times… and not one piece of candy falls out.',
-  'Everyone takes a turn: the cousins, Tío and even Abuelo. Bonk, bonk, bonk! Tío pulls the rope so the star bobs up and down, and the kids sing, “Dale, dale, dale!” It just keeps spinning.',
+  'Everyone takes a turn: the cousins, Tío and even Abuelo. Bonk, bonk, bonk! Tío pulls the rope so the star bobs up and down, and the kids shout, “Dale, dale, dale!” It just keeps spinning.',
   'The warm fruit punch is cooling down. The little ones are yawning. And the star is still in one perfect piece. “Abuela, did you make it out of rocks?” asks a cousin.',
   '“We’ll never get the candy,” sighs Diego, sitting down on the step with the stick across his knees.',
   'Then {name} notices something small. Hidden in the streamers under the star, one ribbon is shiny gold, not pink like all the others.',
@@ -67,10 +67,10 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'In Mexico, on the nine nights before Christmas, people celebrate Las Posadas. Every evening, Diego’s neighbors walk down the street together, holding little candles in paper cups and singing under the stars.',
-  'They knock on doors and sing a song asking for a place to stay, remembering Mary and Joseph’s long journey. People inside sing back that there’s no room. But at the last house, Abuela flings open the door and sings, “Come in!”',
+  'They knock on doors and sing a song asking for a place to stay, remembering Mary and Joseph’s long journey. People inside sing back that there’s no room. But at the last house, Abuela flings open the door and says, “Come in!”',
   'In the yard hangs a giant star piñata with seven bright points and long, swishy paper streamers. Abuela made it herself, with lots and lots of layers of paper. Diego puts on a blindfold and holds the stick.',
   'Bonk! Diego hits the piñata. It swings way up high, spins around three times, bumps the lemon tree… and not one piece of candy falls out.',
-  'Everyone takes a turn: the cousins, Tío and even Abuelo, who swings so hard his glasses slide down his nose. Bonk, bonk, bonk! Tío pulls the rope so the star bobs up and down, and the kids sing, “Dale, dale, dale!” It just keeps spinning.',
+  'Everyone takes a turn: the cousins, Tío and even Abuelo, who swings so hard his glasses slide down his nose. Bonk, bonk, bonk! Tío pulls the rope so the star bobs up and down, and the kids shout, “Dale, dale, dale!” It just keeps spinning.',
   'The warm fruit punch is cooling down in its big pot. The little ones are yawning. And the star is still in one perfect piece. “Abuela, did you make it out of rocks?” asks a cousin.',
   '“We’ll never get the candy,” sighs Diego, sitting down on the step with the stick across his knees.',
   'Then {name} notices something small. Hidden in the streamers under the star, one ribbon is shiny gold, not pink like all the others. And it has a tiny knot at the end.',
@@ -83,10 +83,10 @@ const step5: PageTexts = [
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
   'In Mexico, on the nine nights before Christmas, from December 16 to Christmas Eve, people celebrate Las Posadas. Every evening, Diego’s neighbors walk down the street together, holding little candles in paper cups and singing under the stars.',
-  'They knock on doors and sing a song asking for a place to stay, remembering Mary and Joseph’s long journey to Bethlehem. People inside sing back that there’s no room. But at the last house, Abuela flings open the door and sings, “Come in, come in!”',
+  'They knock on doors and sing a song asking for a place to stay, remembering Mary and Joseph’s long journey to Bethlehem. People inside sing back that there’s no room. But at the last house, Abuela flings open the door and says, “Come in, come in!”',
   'In the yard hangs a giant star piñata with seven bright points and long, swishy paper streamers in pink, orange and green. Abuela made it herself, with lots and lots of layers of paper and paste. Diego puts on a blindfold and holds the stick.',
   'Bonk! Diego hits the piñata. It swings way up high, spins around three times, bumps the lemon tree, sends a lemon rolling across the yard… and not one piece of candy falls out.',
-  'Everyone takes a turn: the cousins, Tío and even Abuelo, who swings so hard his glasses slide down his nose. Bonk, bonk, bonk! Tío pulls the rope so the star bobs up and down, and the kids sing the piñata song, “Dale, dale, dale!” It just keeps spinning.',
+  'Everyone takes a turn: the cousins, Tío and even Abuelo, who swings so hard his glasses slide down his nose. Bonk, bonk, bonk! Tío pulls the rope so the star bobs up and down, and the kids chant the piñata song, “Dale, dale, dale!” It just keeps spinning.',
   'The warm fruit punch is cooling down in its big clay pot. The little ones are yawning. And the star is still in one perfect, shiny piece. “Abuela, did you make it out of rocks?” asks a cousin, rubbing a sore arm.',
   '“We’ll never get the candy,” sighs Diego, sitting down on the step with the stick across his knees and the blindfold pushed up on his head.',
   'Then {name} notices something small. Hidden in the streamers under the star, one ribbon is shiny gold, not pink like all the others. And it has a tiny knot at the very end, just right for little fingers.',

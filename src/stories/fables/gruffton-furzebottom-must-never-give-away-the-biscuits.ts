@@ -23,23 +23,23 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is all you need to know about Gruffton’s goats, {name}.',
-  'Rule one: goats love to chew. Gruffton’s notes. Chomp!',
-  'Rule two: goats love to climb. Mostly on Gruffton.',
-  'Rule three: every morning, the Biscuit Song. One biscuit each.',
-  'The biggest rule: NEVER give your goats’ biscuits away.',
-  'But one night, a blizzard blows. Knock, knock, knock!',
-  'Three fancy wild goats! “Darling, may we come in?”',
-  'Gruffton gives them the warm spot. His goats get the door.',
-  'In the morning, he gives THEM the biscuits! Oh no.',
-  '“A pillow, darling! A mirror!” Gruffton runs and runs.',
-  '{name} sees the old goats shivering. “Hmph. They’re fine.”',
-  'The sun comes out. The fancy goats skip away!',
-  '“Why?” asks {name}. “You forgot your old friends, darling.”',
-  'The old goats turn their backs. Gruffton feels small.',
-  'So Gruffton sings the Biscuit Song. All the verses. Badly.',
-  'Tiny Neville gives Gruffton a biscuit he saved. Sniff.',
-  'New rule: old friends first. Scrumple eats the note.',
+  '{name} is visiting Gruffton. He’s grumpy, and he takes care of some goats. Here are the rules about his goats!',
+  'Rule one! Goats love to chew. Gruffton writes a note that says NO CHEWING. Chomp! A goat named Scrumple eats the note.',
+  'Rule two! Goats love to climb. They climb on rocks. They climb on Gruffton most of all!',
+  'Rule three! Every morning, Gruffton sings the Biscuit Song. Then each goat gets one biscuit.',
+  'Here’s the biggest rule! NEVER give your goats’ biscuits to anybody else.',
+  'One night, there’s a big snowstorm. Knock, knock, knock! Who’s at the door?',
+  'It’s three fancy wild goats, the Glitterhorns! They have pretty blue ribbons. “Darling, may we come in?” they ask.',
+  'Gruffton thinks they’re so fancy! He lets them sleep by the warm stove. His own goats have to sleep by the cold door.',
+  'In the morning, he gives the fancy goats ALL the biscuits! His own goats don’t get any. That’s the biggest rule! Oh no!',
+  '“Get me a pillow, darling! Get me a mirror!” say the fancy goats. Gruffton runs and runs for them.',
+  '{name} sees the old goats by the door. They’re shaking. “They’re cold,” says {name}. “They’re fine,” says Gruffton.',
+  'Then the snow stops. The sun comes out. The fancy goats run away! “But I gave you everything!” says Gruffton.',
+  '“Why are you going?” asks {name}. “He forgot his old friends for us,” they say. “One day, he’ll forget us too.”',
+  'Gruffton looks at his old goats. They turn their backs on him. Now he feels so bad.',
+  'So he puts them all by the warm stove. He sings the Biscuit Song, just for them. He sings the whole thing!',
+  'Then Tiny Neville, the smallest goat, gives Gruffton a biscuit. He saved it for him all this time! Sniff. Gruffton almost cries.',
+  'Gruffton writes a new rule. OLD FRIENDS COME FIRST. Chomp! A goat eats it. Gruffton just laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -58,7 +58,7 @@ const step3: PageTexts = [
   'On the fourth day the sun comes out. The Glitterhorns pack their tassels and skip off. “But I gave you everything!”',
   '“Why are you leaving?” asks {name}. Valentina sniffs. “You forgot your old friends for us. Soon you’d forget us too.”',
   'Gruffton turns around. His old goats turn their backs. Tiny Neville bleats. Gruffton’s grumpy face goes very wobbly.',
-  'So Gruffton gives them the warm spot and sings the Biscuit Song, every verse, very badly. “Honey-oat, honey-oat…”',
+  'So Gruffton gives them the warm spot and sings the Biscuit Song, every verse, very badly. The goats love it.',
   'Then Tiny Neville brings out one squashed biscuit. He saved it for Gruffton, all along. “Hmph,” says Gruffton. Sniff.',
   'Gruffton writes a new rule: OLD FRIENDS FIRST. Scrumple eats it. Gruffton laughs. He doesn’t need the note anyway.',
 ];
@@ -79,7 +79,7 @@ const step4: PageTexts = [
   'On the fourth day the sun comes out. The Glitterhorns shake their tassels and skip off up the mountain. “Wait!” cries Gruffton. “But I gave you everything!”',
   '“Why are you leaving?” asks {name}. Valentina tosses her beard. “Darling, you forgot your old friends the moment we arrived. When newer goats come along, you’d forget us too.”',
   'Gruffton turns around. His old goats turn their backs on him. Tiny Neville gives a small, sad bleat. Gruffton’s grumpy face goes very, very wobbly.',
-  'So Gruffton moves his old goats to the warm spot by the stove, and he sings the Biscuit Song, every single verse, very loudly and very badly. “Honey-oat, honey-oat…”',
+  'So Gruffton moves his old goats to the warm spot by the stove, and he sings the Biscuit Song, every single verse, very loudly and very badly. The goats love it.',
   'Then Tiny Neville brings out one squashed biscuit from under the hay. He saved it for Gruffton, all along, in case Gruffton got hungry. “Hmph,” says Gruffton. Then, “Sniff.”',
   'Gruffton writes a brand-new rule: OLD FRIENDS FIRST. Scrumple eats it. Chomp. And Gruffton laughs, a real laugh, because he won’t ever need that note again.',
 ];
@@ -100,7 +100,7 @@ const step5: PageTexts = [
   'On the fourth day the sun comes out, bright and blue. The Glitterhorns shake their tassels and skip off up the mountain without a backward glance. “Wait!” cries Gruffton. “But I gave you everything!”',
   '“Why are you leaving?” asks {name}. Valentina tosses her frosty beard. “Darling, you forgot your old friends the moment we walked in. When newer, fancier goats come along, you’d forget us too.”',
   'Gruffton turns around slowly. His old goats turn their backs on him, all four in a row. Tiny Neville gives a small, sad bleat. Gruffton’s grumpy face goes very, very wobbly.',
-  'So Gruffton moves his old goats to the warm spot by the stove, sets the best biscuits in front of them, and sings the Biscuit Song, every single verse, very loudly and very badly. “Honey-oat, honey-oat…”',
+  'So Gruffton moves his old goats to the warm spot by the stove, sets the best biscuits in front of them, and sings the Biscuit Song, every single verse, very loudly and very badly. The goats love it.',
   'Then Tiny Neville trots out one squashed biscuit from under the hay. He saved it for Gruffton, all along, in case Gruffton got hungry running about. “Hmph,” says Gruffton. Then, very quietly, “Sniff.”',
   'Gruffton writes a brand-new rule in big letters: OLD FRIENDS FIRST. Scrumple eats it. Chomp. And Gruffton laughs, a real laugh, because he will never, ever need that note again.',
 ];
@@ -121,7 +121,7 @@ const step6: PageTexts = [
   'On the fourth day the sun comes out, bright and blue and dazzling. The Glitterhorns shake their tassels and skip off up the mountain without even a backward glance. “Wait!” cries Gruffton. “But I gave you everything!”',
   '“Why are you leaving?” asks {name}. Valentina tosses her frosty beard. “Darling, you forgot your old friends the very moment we walked in. So when newer, fancier goats come along, you would forget us too. Ta-ta!”',
   'Gruffton turns around slowly. His old goats turn their backs on him, all four in a row, like a woolly wall. Tiny Neville gives a small, sad bleat. And Gruffton’s grumpy face goes very, very wobbly indeed.',
-  'So Gruffton moves his old goats to the warm spot by the stove, sets the best biscuits in front of them, and sings the Biscuit Song, every single verse, even the forgotten ones, very loudly and very badly. “Honey-oat, honey-oat…”',
+  'So Gruffton moves his old goats to the warm spot by the stove, sets the best biscuits in front of them, and sings the Biscuit Song, every single verse, even the forgotten ones, very loudly and very badly. The goats love it.',
   'Then Tiny Neville trots out one squashed biscuit from under the hay. He had saved it for Gruffton, all along, in case Gruffton got hungry running about after fancy goats. “Hmph,” says Gruffton. Then, very quietly, “Sniff.”',
   'Gruffton writes a brand-new rule in big, careful letters: OLD FRIENDS FIRST. Scrumple eats it. Chomp. And Gruffton laughs, a real, rumbly laugh, because he knows he will never, ever need that note again.',
 ];
