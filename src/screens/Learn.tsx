@@ -7,11 +7,13 @@ import lumi from '@/assets/games/hosts/lumi.webp';
 import { Host } from '@/games/Host';
 import { LearnBook } from '@/learn/LearnBook';
 import { getBook } from '@/reader/books';
+import { LockedBook } from '@/reader/LockedBook';
 import { getReaderSettings, nameMaxLength, saveReaderSettings } from '@/reader/settings';
 import { NameBox } from '@/safety/NameBox';
 import { useKindWords } from '@/safety/useKindWords';
 import { shelfList, shelfNames, shelfOf, stories } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
+import { useLocked } from '@/stories/useLocked';
 import { Glass } from '@/ui/Glass';
 import { Loaded } from '@/ui/Loaded';
 import { SkyPage } from '@/ui/Page';
@@ -26,35 +28,38 @@ export function Learn() {
   return (
     <SkyPage wide>
       <Screen.Screen options={{ title: 'Learn with a book' }} />
-      <Glass>
-        <Loaded text="Opening the books…">
-          {typeof book === 'string' ? <OpenBook key={book} id={book} /> : <PickBook />}
-        </Loaded>
-      </Glass>
+      <Loaded text="Opening the books…">
+        {typeof book === 'string' ? <OpenBook key={book} id={book} /> : <PickBook />}
+      </Loaded>
     </SkyPage>
   );
 }
 
 function PickBook() {
   return (
-    <Stack gap="5">
-      <PageTitle back="/arcade" backLabel="Back to the arcade">
-        Learn with a book
-      </PageTitle>
-      <Host
-        host={{ name: 'Lumi', picture: lumi, ask: '' }}
-        says="Pick a book you love. We will learn its words together!"
-      />
-      {shelfList.map((name) => (
-        <ShelfRow
-          key={name}
-          name={shelfNames[name]}
-          books={stories
-            .filter((story) => shelfOf(story) === name)
-            .map((story) => ({ story, href: { pathname: '/learn', params: { book: story.id } } }))}
+    <Glass>
+      <Stack gap="5">
+        <PageTitle back="/arcade" backLabel="Back to the arcade">
+          Learn with a book
+        </PageTitle>
+        <Host
+          host={{ name: 'Lumi', picture: lumi, ask: '' }}
+          says="Pick a book you love. We will learn its words together!"
         />
-      ))}
-    </Stack>
+        {shelfList.map((name) => (
+          <ShelfRow
+            key={name}
+            name={shelfNames[name]}
+            books={stories
+              .filter((story) => shelfOf(story) === name)
+              .map((story) => ({
+                story,
+                href: { pathname: '/learn', params: { book: story.id } },
+              }))}
+          />
+        ))}
+      </Stack>
+    </Glass>
   );
 }
 
@@ -62,8 +67,10 @@ function OpenBook({ id }: { readonly id: string }) {
   // Listening, word meanings and the storyteller know English words only.
   const book = useSuspense(getBook, { book: id, language: 'en' });
   const { name } = useSuspense(getReaderSettings);
+  const locked = useLocked();
   if (!book) return <PickBook />;
-  return name === '' ? <WhoLearns /> : <LearnBook book={book} name={name} />;
+  if (locked(id)) return <LockedBook id={id} title={book.story.title} />;
+  return <Glass>{name === '' ? <WhoLearns /> : <LearnBook book={book} name={name} />}</Glass>;
 }
 
 /** Asks for the child's name, which the stories use, if setup hasn't yet. */
