@@ -45,8 +45,8 @@ const pages: MovingPages = new Map([
     22,
     {
       cutOuts: {
-        sheet: { picture: sheet22, size: [600, 370] },
-        water: [{ box: [561, 829, 334, 370], crop: [0, 0, 334, 370], flow: [-4, 13] }],
+        sheet: { picture: sheet22, size: [600, 375] },
+        water: [{ box: [559, 824, 345, 375], crop: [0, 0, 345, 375], flow: [-4, 13] }],
       },
     },
   ],
