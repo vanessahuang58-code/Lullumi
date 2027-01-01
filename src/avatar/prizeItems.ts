@@ -1,6 +1,6 @@
 /**
- * The kinds of books that give a prize of their own the first time a child
- * finishes one. Which books they are is in src/prizes/themes.ts.
+ * The kinds of books with prizes of their own, given to a child who has gone a
+ * while without one. Which books they are is in src/prizes/themes.ts.
  */
 export const prizeThemes = ['halloween', 'sea', 'space', 'royal', 'winter'] as const;
 export type PrizeTheme = (typeof prizeThemes)[number];
