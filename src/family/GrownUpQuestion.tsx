@@ -1,8 +1,10 @@
 import { Button, Inline, Input, Stack, Text } from '@reactive/silk-native';
+import { useState } from 'react';
 
+import { EnterPin } from '@/grownUpPin/GrownUpGate';
+import { hasPin } from '@/grownUpPin/pin';
+import { useGrownUpQuestion } from '@/grownUpPin/useGrownUpQuestion';
 import { SettingLabel } from '@/ui/InfoTip';
-
-import { useGrownUpQuestion } from './useGrownUpQuestion';
 
 /** What the question says, in one language. */
 export interface GrownUpQuestionWords {
@@ -18,17 +20,20 @@ export const englishGrownUpQuestion: GrownUpQuestionWords = {
   notQuite: 'Not quite. Here is a new one.',
 };
 
-/** Asks a question only a grown-up can answer, then calls `onPass`. */
-export function GrownUpQuestion({
-  onPass,
-  about,
-  words = englishGrownUpQuestion,
-}: {
+type Asking = {
   readonly onPass: () => void;
   /** Why a grown-up is needed, behind an ⓘ. */
   readonly about?: string;
   readonly words?: GrownUpQuestionWords;
-}) {
+};
+
+/** Asks for the grown-up PIN, or a question only a grown-up can answer where there is none, then calls `onPass`. */
+export function GrownUpQuestion(props: Asking) {
+  const [pin] = useState(hasPin);
+  return pin ? <EnterPin onPass={props.onPass} /> : <SumQuestion {...props} />;
+}
+
+function SumQuestion({ onPass, about, words = englishGrownUpQuestion }: Asking) {
   const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPass);
 
   return (

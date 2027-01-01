@@ -174,6 +174,8 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: /Show the tips/ }));
     expect(screen.getByText(tips[0]!.say)).toBeTruthy();
+  });
+
   it('unrolls by itself to check off a goal just reached, then reads the next one', async () => {
     jest.useFakeTimers();
     mockSay.mockClear();
