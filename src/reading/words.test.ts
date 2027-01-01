@@ -32,6 +32,11 @@ describe('tokens', () => {
 });
 
 describe('soundParts', () => {
+  it('leaves a stretched noise whole', () => {
+    expect(soundParts('baaaa')).toEqual(['baaaa']);
+    expect(soundParts("princess's")).toHaveLength(2);
+  });
+
   it.each([
     ['window', ['win', 'dow']],
     ['garden', ['gar', 'den']],

@@ -150,6 +150,10 @@ def spoken_text(text):
     """The text as the voice should read it."""
     text = re.sub(r'\bI’M\b', 'I’m', text)
     text = re.sub(r'(?<![\d,.])(1[1-9]|20(?=[1-9]))(\d\d)(s?)\b(?!,\d)', year_words, text)
+    # Times of day: "12:00", "12:05", "11:59".
+    text = re.sub(r'\b(\d\d?):00\b', r'\1 o’clock', text)
+    text = re.sub(r'\b(\d\d?):0(\d)\b', r'\1 oh \2', text)
+    text = re.sub(r'\b(\d\d?):(\d\d)\b', r'\1 \2', text)
     # Scores, as in "Floating: 10/10."
     text = re.sub(r'\b(\d+)/(10)\b', r'\1 out of \2', text)
     # Shouted words in capitals would be spelled out.

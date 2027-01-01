@@ -156,6 +156,8 @@ const endPairs = new Set(['ck', 'ng']);
 export function soundParts(word: string): readonly string[] {
   const letters = word.replace(/[^\p{L}]/gu, '');
   if (letters.length <= 3) return [word];
+  // A stretched noise, as in "Baaaa!", has no parts to sound out.
+  if (/(\p{L})\1\1/u.test(word)) return [word];
 
   // The "e" of "some" stays silent in "some-one" and "some-thing".
   if (/^some(?!r)\p{L}{2}/u.test(letters)) return ['some', ...soundParts(letters.slice(4))];
