@@ -168,6 +168,7 @@
 "When {name} is asleep, {name} KICKS.": ["6a7361d5e44c6a5aace635e2cc66b3ce", 0.02, "{name}", 0.05, "8f0e363d77a34e3d0aab52564da96a4e", 0.15, "{name}", 0.02, "93b0df7de280bdfaf4109ae368613e0d"],
 "Whizzleby, puffing, holds out her parcel.": ["0a97655d30f210df89eab5b1b0e27e91"],
 "You will have 161 stars left.": ["c642113058a7db0c14ffedad0dae8294"],
+"[bur]ger": ["bd6fb887f34ad2584431febf35f43793"],
 "[can]dy": ["e90c5f4e3b1802fbde66b4e479e0dff4"],
 "[ding]a": ["dfe321b6434f5686e56ea1d2ea4bfabd"],
 "[fier]cest": ["2288a59708991f6195e9d29dabbe3f11"],
