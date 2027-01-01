@@ -29,6 +29,7 @@ import stretch from '@/assets/crew/sounds/stretch.mp3';
 import tiny from '@/assets/crew/sounds/tiny.mp3';
 
 import { loadSaved, save } from '@/storage/device';
+import { soundsNow } from '@/ui/ownSound';
 
 /**
  * Each friend's short, soft sound when tapped (how they are made:
@@ -99,6 +100,7 @@ export function playFriendSound(id: string): void {
   const sound = crewSounds[id];
   const Player = globalThis.Audio;
   if (sound === undefined || !Player || isOff()) return;
+  soundsNow();
   try {
     const player = new Player(Asset.fromModule(sound).uri);
     player.volume = 0.6;

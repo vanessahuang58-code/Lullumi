@@ -16,7 +16,8 @@ const gear = '\u2699\uFE0E';
 
 /**
  * Turns the background music on or off, and remembers it: the same setting as
- * the grown-ups' page. The storyteller's voice and other sounds go on.
+ * the grown-ups' page. The sounds of taps go off with it; the
+ * storyteller's voice and other sounds go on.
  */
 export function MusicButton() {
   const ctrl = useController();
