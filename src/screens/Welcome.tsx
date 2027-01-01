@@ -34,7 +34,9 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -112,6 +114,8 @@ function Setup() {
       ctrl.fetch(saveFamilyProfile, family),
       ctrl.fetch(saveReaderSettings, { ...child, name }),
     ]);
+    // Night starts by the child's age until the grown-up picks an hour.
+    await ctrl.fetch(getModeSettings);
     setStep('handover');
   });
 
@@ -177,7 +181,7 @@ function Setup() {
             canMakeCharacter={canMakeCharacter}
             onGo={() =>
               canMakeCharacter
-                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                ? router.replace('/avatar')
                 : router.replace(startWithoutAccount as never)
             }
           />
@@ -463,7 +467,8 @@ function AboutChild({
           </Tooltip.Trigger>
           <Tooltip.Content>
             <Text role="bodySm">
-              Just the month and year, so stories fit their age. We never ask for the day.
+              Just the month and year, so stories and bedtime fit their age. We never ask for the
+              day.
             </Text>
           </Tooltip.Content>
         </Tooltip.Root>
@@ -504,6 +509,7 @@ function AboutChild({
           />
         </Stack>
       ) : null}
+      <PrivacyLink />
       <Inline justify="end">
         <Button tone="accent" size="lg" disabled={!ready} onPress={onNext}>
           Next

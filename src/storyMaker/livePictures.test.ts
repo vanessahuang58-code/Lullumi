@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import { AvatarLook } from '@/avatar/look';
 import { promiseVersion } from '@/family/promise';
-import { save } from '@/storage/device';
+import { forget, save } from '@/storage/device';
 
 import { picturesName, starName } from './endpoints';
 import {
@@ -47,6 +47,35 @@ it('says how the child, the friends and the mascots look on every page they are 
     `The bear hugged the snail. Lumi clapped. ${theChild} The bear is a shy bear with big wings. Lumi is a little orange fox with a white tail tip.`,
   );
   expect(paint('Zoe flew.')).toContain('The dragon is a blue dragon.');
+});
+
+it('says who "the friends" are, counting only the ones met so far', () => {
+  const friends = [
+    { name: 'Pip', kind: 'penguin', look: 'a tiny penguin' },
+    { name: 'Mo', kind: 'snail', look: 'a snail' },
+  ];
+  const paint = (scene: string, before: string[]) =>
+    sceneForPainter(scene, { ...painting, friends }, before);
+  const pages = ['{name} met a tiny penguin named Pip.', 'Lumi waved.'];
+  const looks = 'The penguin is a tiny penguin. Lumi is a little orange fox with a white tail tip.';
+  expect(paint('Then the friends sat in a row.', pages)).toBe(
+    `Then the friends sat in a row. ${theChild} With the child are the penguin and Lumi. ${looks}`,
+  );
+  expect(paint('Everyone slept.', pages.slice(0, 1))).toBe(
+    `Everyone slept. ${theChild} With the child is the penguin. The penguin is a tiny penguin.`,
+  );
+  expect(paint('Pip watched everyone else play.', pages)).toContain(
+    'With the child is Lumi. The penguin is a tiny penguin.',
+  );
+  // A page without the whole group shows only who it names.
+  expect(paint('{name} slept.', pages)).toBe(`The child slept. ${theChild}`);
+});
+
+it('never sends a name the family typed, even one of our mascots’', () => {
+  const friends = [{ name: 'Luna', kind: 'wolf', look: 'a wolf' }];
+  expect(
+    sceneForPainter('Everyone waved.', { ...painting, friends }, ['{name} met a wolf named Luna.']),
+  ).toBe(`Everyone waved. ${theChild} With the child is the wolf.`);
 });
 
 it('keeps a long page short enough for the painter, with the looks whole', () => {
@@ -128,15 +157,20 @@ describe('who stars in the pictures', () => {
 
   it('sends nothing for a family that agreed to an earlier promise, until they agree again', async () => {
     agree('2026-12-27b');
-    expect(await mayPaint({ toldOfPainting: true })).toBe(false);
+    expect(await mayPaint()).toBe(false);
     agree(promiseVersion);
-    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
-    expect(await mayPaint({})).toBe(true);
+    expect(await mayPaint()).toBe(true);
   });
 
-  it('paints for a family without an account only what was made beside the note', async () => {
-    expect(await mayPaint({ toldOfPainting: true })).toBe(true);
-    expect(await mayPaint({})).toBe(false);
+  it('sends nothing for a visitor whose grown-up never agreed', async () => {
+    expect(await mayPaint()).toBe(false);
+  });
+
+  it('is a made-up child again once the OK is taken back, also in a book already begun', async () => {
+    agree(promiseVersion);
+    save(starName('made-1'), await star('made-1'));
+    forget('family');
+    expect(await star('made-1')).toBe(madeUp('made-1'));
   });
 
   it('stays the same child in a book that has painted pages', async () => {

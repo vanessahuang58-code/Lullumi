@@ -1,6 +1,7 @@
 import { Card, Checkbox, Inline, Stack, Text, Tooltip } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import { brand } from '@/theme/palette';
 
 import { paintingPromise, voicePromise } from './promise';
@@ -77,7 +78,7 @@ export function PromiseList() {
   );
 }
 
-/** The parent's tick: they are the parent or guardian and agree to the promise. */
+/** The parent's tick: they are the parent or guardian and agree to the promise, with the full policy to read. */
 export function ParentOk({
   checked,
   onChange,
@@ -86,13 +87,16 @@ export function ParentOk({
   readonly onChange: (checked: boolean) => void;
 }) {
   return (
-    <Card padding="4" radius="lg" style={[styles.ok, checked && styles.okOn]}>
-      <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)}>
-        <Text role="body" style={styles.shrink}>
-          I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise.
-        </Text>
-      </Checkbox>
-    </Card>
+    <Stack gap="2">
+      <Card padding="4" radius="lg" style={[styles.ok, checked && styles.okOn]}>
+        <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)}>
+          <Text role="body" style={styles.shrink}>
+            I’m my child’s parent or legal guardian, and I agree to Lullumi’s privacy promise.
+          </Text>
+        </Checkbox>
+      </Card>
+      <PrivacyLink />
+    </Stack>
   );
 }
 

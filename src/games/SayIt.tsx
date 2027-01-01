@@ -12,7 +12,7 @@ import {
   type Listener,
 } from '@/reading/listen';
 import { hush, say } from '@/reading/speech';
-import { wordToRead } from '@/theme/palette';
+import { useWordToRead } from '@/ui/useWordToRead';
 import { useInFront } from '@/ui/useInFront';
 
 import type { Grade } from './content';
@@ -34,6 +34,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
   const practice = usePractice(grade);
   const round = useRound(() => sayRound(practice()), { missesBeforeSkip: 3, words: true });
   const word = round.question;
+  const wordStyle = useWordToRead(word ?? '');
   const [hearing, setHearing] = useState<Hearing | Deafness | undefined>(undefined);
   const [mic, setMic] = useState<Mic>('off');
   const listener = useRef<Listener | undefined>(undefined);
@@ -115,7 +116,7 @@ export function SayIt({ game, grade }: { readonly game: GameInfo; readonly grade
   return (
     <GameShell game={game} at={round.at} of={round.of} feedback={round.feedback}>
       <Stack gap="5" align="center">
-        <Heading level="2" size="xl" style={wordToRead}>
+        <Heading level="2" size="xl" style={wordStyle}>
           {word}
         </Heading>
         <Inline gap="3" justify="center" wrap="wrap">

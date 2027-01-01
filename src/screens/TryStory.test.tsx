@@ -74,6 +74,7 @@ const wait = () => act(async () => void jest.advanceTimersByTime(2000));
 describe('TryStory', () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    forget('reader-settings');
     forget('safety-notes');
   });
   afterEach(() => {
@@ -82,7 +83,7 @@ describe('TryStory', () => {
     mockSession = null;
   });
 
-  it('reads the whole book about the named hero, and saves nothing', async () => {
+  it('reads the whole book about the named hero, and keeps the name for every other book', async () => {
     await open();
     fireEvent.click(screen.getByRole('radio', { name: 'Braids' }));
     expect(screen.getByRole('radio', { name: 'Braids' }).getAttribute('aria-checked')).toBe('true');
@@ -92,7 +93,7 @@ describe('TryStory', () => {
     for (let page = 1; page < 8; page++) press('Next page');
     press('The end');
     expect(screen.getByText('Good night, Amara. Good night, Fuzzwick.')).toBeTruthy();
-    expect(loadSaved('reader-settings')).toBeUndefined();
+    expect(loadSaved('reader-settings')).toEqual({ name: 'Amara' });
   });
 
   it('asks the grown-up at the end once, when there is a way to sign up', async () => {
@@ -156,6 +157,7 @@ describe('TryStory', () => {
   it('shows Lumi’s kind note instead of the book after a worrying name', async () => {
     await open('i want to die');
     press('Open my book');
+    expect(loadSaved('reader-settings')).toBeUndefined();
     expect(screen.getByTestId('worry')).toBeTruthy();
     expect(screen.queryByText(/house/)).toBeNull();
   });
@@ -164,5 +166,6 @@ describe('TryStory', () => {
     await open('damn');
     press('Open my book');
     expect(screen.getByText(/disappearing from Mia’s house/)).toBeTruthy();
+    expect(loadSaved('reader-settings')).toBeUndefined();
   });
 });

@@ -50,6 +50,9 @@ export const brand = {
   dayVeil: 'rgba(251, 248, 255, 0.62)',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The dashboard's panes of dark glass, and the dark that lets its galaxy shine. */
+  nightGlass: 'linear-gradient(180deg, rgba(58, 44, 130, 0.92), rgba(30, 22, 84, 0.94))',
+  goldEdge: 'rgba(255, 214, 140, 0.75)',
   /** The music button's dark glass. */
   noteGlass: 'rgba(52, 42, 116, 0.86)',
   /** Behind the row that stays at the top of a page. */
@@ -98,6 +101,13 @@ export const lavender = {
   /** The box that is picked. */
   picked: '#e4dbff',
   edge: '#d5caf5',
+} as const;
+
+/** The story maker's tabs, a color each: picked, resting, and the words on it once picked. */
+export const bookTab = {
+  story: { picked: '#6c5ce7', rest: 'rgba(108, 92, 231, 0.18)', words: '#ffffff' },
+  starter: { picked: '#f6b94a', rest: 'rgba(246, 185, 74, 0.16)', words: '#2b2350' },
+  true: { picked: '#0f7f86', rest: 'rgba(38, 178, 176, 0.18)', words: '#ffffff' },
 } as const;
 
 /** Stickers, stars and goals: gold for what is won, violet for what is picked. */
@@ -151,6 +161,8 @@ export const modeColors = {
   moonGlow: 'rgba(236, 179, 125, 0.25)',
   /** The extra-warm night light: multiplying by this peach cuts blue to about half. */
   warmFilter: '#ffc78a',
+  /** Multiplies a page painted for the day down to a bedtime blue. */
+  nightVeil: '#7d7cb0',
 } as const;
 
 /**
@@ -180,7 +192,7 @@ export const storybook = {
   /** The pager's small parchment buttons. */
   tab: '#F3E3C6',
   tabEdge: '#B89A6A',
-  /** The gold frame's line where the vines thin out, and its light. */
+  /** The gold frame's line where its corners fade out, and its light. */
   frameLine: 'rgba(255, 222, 150, 0.4)',
   frameGlow: 'rgba(255, 205, 120, 0.22)',
   /** The builder's panels: night glass over the galaxy, with gold for what is picked. */
@@ -209,6 +221,16 @@ export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
 /** How something to pick lights up when it is pointed at: a soft violet that also shows on pale panels. */
 export const pickLight = '#c9b6ff';
 
+/** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
+export const pointedGlow = {
+  day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },
+  night: {
+    near: 'rgba(246, 209, 157, 0.6)',
+    far: 'rgba(236, 179, 125, 0.4)',
+    wash: 'rgba(246, 209, 157, 0.1)',
+  },
+} as const;
+
 /** Body text: Nunito, rounded and easy for early readers. */
 export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**
@@ -219,6 +241,9 @@ export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sans-serif';
 /** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
 export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
+
+/** An old scribe's pen, for writing on a scroll. */
+export const quill = 'Fondamento, "Macondo Swash Caps", ui-rounded, system-ui, serif';
 
 /** A word or letter a child is learning to read: plain shapes, never the display font's flourishes. */
 export const wordToRead = { fontFamily: sans, fontWeight: 700 } as const;

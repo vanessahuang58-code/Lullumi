@@ -1,22 +1,21 @@
 import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useSuspense } from '@data-client/react';
-import { Link } from 'expo-router';
+import { Link, Redirect } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { SignUpButton } from '@/account/SignUpButton';
+import { useKnownAccount } from '@/account/useSignedIn';
+import { dashboard } from '@/dashboard/places';
 import { welcome } from '@/info/content';
 import { timeForMood } from '@/modes/useMode';
 import { useModeChoice } from '@/modes/useModeChoice';
-import { GoalShelf } from '@/goals/GoalShelf';
-import { PrizeShelf } from '@/prizes/PrizeShelf';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
-import { LibraryButton } from '@/ui/LibraryButton';
 import { BandPage } from '@/ui/Page';
 import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
@@ -33,11 +32,16 @@ import { VibeTile } from './VibeTile';
 const shelfPeek = 12;
 
 /**
- * The front page, for a family's first visit and every one after: what Lullumi
- * is beside the picture show, a story to pick or make, then what a parent
- * wants to know.
+ * The front page, for people finding out about Lullumi: what it is beside the
+ * picture show, a story to pick or make, then what a parent wants to know. A
+ * family that is logged in goes to its dashboard instead.
  */
 export function Home() {
+  const account = useKnownAccount();
+  return account?.signedIn && account.consented ? <Redirect href={dashboard} /> : <FrontPage />;
+}
+
+function FrontPage() {
   const wide = useWide();
   return (
     <BandPage>
@@ -58,7 +62,6 @@ export function Home() {
               <SparkLink soft href="/make">
                 ✨ Make my own story
               </SparkLink>
-              <LibraryButton soft />
             </Inline>
             <HomeCovers />
           </View>
@@ -71,8 +74,6 @@ export function Home() {
       <Band ground="violet">
         <View style={styles.stories}>
           <TimeOfDay />
-          <PrizeShelf />
-          <GoalShelf />
           <HomeStarter />
         </View>
       </Band>

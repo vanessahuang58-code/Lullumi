@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
+
+import { Whole } from '@/ui/Whole';
 
 import {
   type Face,
@@ -68,26 +70,52 @@ const vapor = css.keyframes({
   '100%': { opacity: 0, transform: [{ scale: 1.17 }] },
 });
 
-/** Eyelids close and open: once, then later a quick double blink. */
-const blinkFor = (h: number) =>
+/** When the eyes blink, in percent of the loop: once, then later a quick double blink. */
+const blinkTimes = [
+  { closing: 0.4, shut: 1.7, opening: 2.5, open: 5 },
+  { closing: 63, shut: 64.2, opening: 64.8, open: 66.6 },
+  { closing: 67.6, shut: 68.8, opening: 69.5, open: 71.9 },
+] as const;
+type EyeState = { opacity: number; transform: { scaleY: number }[] };
+const blink = (open: EyeState, almost: EyeState, shut: EyeState) =>
   css.keyframes({
-    '0%': { height: 0 },
-    '1.3%': { height: h },
-    '2.1%': { height: h },
-    '4.2%': { height: 0 },
-    '63%': { height: 0 },
-    '64.2%': { height: h },
-    '64.8%': { height: h },
-    '66.4%': { height: 0 },
-    '67.6%': { height: h },
-    '68.2%': { height: h },
-    '70.2%': { height: 0 },
-    '100%': { height: 0 },
+    '0%': open,
+    ...Object.fromEntries(
+      blinkTimes.flatMap((t) => [
+        [`${t.closing}%`, open],
+        [`${t.shut - 0.2}%`, almost],
+        [`${t.shut}%`, shut],
+        [`${t.opening}%`, shut],
+        [`${t.opening + 0.2}%`, almost],
+        [`${t.open}%`, open],
+      ]),
+    ),
+    '100%': open,
   });
+const eyeState = (opacity: number, scaleY: number): EyeState => ({
+  opacity,
+  transform: [{ scaleY }],
+});
+/** The open eye narrows down to its lower lid; there the closed lashes take its place. */
 const blinks = {
-  girl: faces.girl.map(({ lids }) => lids.map(([, , , h]) => blinkFor(h))),
-  boy: faces.boy.map(({ lids }) => lids.map(([, , , h]) => blinkFor(h))),
+  eye: blink(eyeState(1, 1), eyeState(1, 0.3), eyeState(0, 0.22)),
+  lashes: blink(eyeState(0, 0.8), eyeState(0, 0.8), eyeState(1, 1)),
 };
+const blinking = {
+  position: 'absolute',
+  left: 0,
+  top: 0,
+  right: 0,
+  bottom: 0,
+  // Where the lashes of a closed eye lie.
+  transformOrigin: '50% 86%',
+  animationDuration: '7.4s',
+  animationDelay: '1.2s',
+  // Without it the closed lashes lie on the open eyes until the first blink's delay is over.
+  animationFillMode: 'backwards',
+  animationIterationCount: 'infinite',
+  animationTimingFunction: 'ease-in-out',
+} as const;
 
 /** What each frame of a sheet holds, top to bottom. White shapes are tinted to a picked colour. */
 const headFrame = {
@@ -117,7 +145,7 @@ const jawFrame = { skin: 0, ink: 1, count: 2 } as const;
 const faceFrame = {
   iris: 1,
   eyes: 2,
-  lids: 3,
+  // 3 is an eyelid, which nothing draws.
   lashes: 4,
   blush: [0, 6, 8],
   marks: [5, 7, 9],
@@ -181,10 +209,13 @@ export type Parts = 'all' | 'head' | 'clothes';
 export function Hero({
   look,
   still,
+  sways = true,
   parts = 'all',
 }: {
   readonly look: LookValues;
   readonly still: boolean;
+  /** False when what is around it sways already. */
+  readonly sways?: boolean;
   readonly parts?: Parts;
 }) {
   const kid = look.kid;
@@ -212,18 +243,7 @@ export function Hero({
 
   return (
     <View style={{ width: w, height: h }}>
-      <Animated.View
-        style={[
-          { position: 'absolute', left: 0, top: 0, width: w, height: h },
-          { transformOrigin: '50% 100%' },
-          !still && {
-            animationName: idle,
-            animationDuration: '4.8s',
-            animationIterationCount: 'infinite',
-            animationTimingFunction: 'ease-in-out',
-          },
-        ]}
-      >
+      <Sway still={still || !sways}>
         <Raised by={face.up}>
           {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
@@ -292,8 +312,34 @@ export function Hero({
         {thing && !raised ? (
           <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
         ) : null}
-      </Animated.View>
+      </Sway>
     </View>
+  );
+}
+
+/** Sways the kid gently from the feet, unless `still`. */
+export function Sway({
+  still,
+  children,
+}: {
+  readonly still: boolean;
+  readonly children: ReactNode;
+}) {
+  return (
+    <Animated.View
+      style={[
+        StyleSheet.absoluteFill,
+        { transformOrigin: '50% 100%' },
+        !still && {
+          animationName: idle,
+          animationDuration: '4.8s',
+          animationIterationCount: 'infinite',
+          animationTimingFunction: 'ease-in-out',
+        },
+      ]}
+    >
+      {children}
+    </Animated.View>
   );
 }
 
@@ -443,8 +489,7 @@ function Head({
       <Frame {...jaw} index={jawFrame.ink} />
       <Frame {...paint} box={box} index={faceFrame.blush[depth]} />
       <Freckles kid={look.kid} face={face} amount={look.freckles} />
-      <Frame {...paint} box={box} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
-      <Frame {...paint} box={box} index={faceFrame.eyes} />
+      <Eyes look={look} still={still} />
       <Frame {...paint} box={box} index={faceFrame.marks[depth]} />
       <Fitted
         source={smileSheet}
@@ -454,30 +499,6 @@ function Head({
         at={face.mouth}
         scale={1}
       />
-      {still
-        ? null
-        : face.lids.map(([x, y, w], eye) => (
-            <Animated.View
-              key={x}
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                left: box[0] + x,
-                top: box[1] + y,
-                width: w,
-                height: 0,
-                overflow: 'hidden',
-                animationName: blinks[look.kid][look.faceShape]![eye],
-                animationDuration: '7.4s',
-                animationDelay: '1.2s',
-                animationIterationCount: 'infinite',
-                animationTimingFunction: 'ease-in-out',
-              }}
-            >
-              <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lids} tint={skin} />
-              <Frame {...paint} box={[-x, -y, box[2], box[3]]} index={faceFrame.lashes} />
-            </Animated.View>
-          ))}
       <Frame {...sheet} index={headFrame.hair} tint={hair} />
       {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
       <Frame {...sheet} index={headFrame.shade} />
@@ -485,6 +506,45 @@ function Head({
       {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
     </>
   );
+}
+
+/** Both eyes; each blinks inside its own box unless `still`. */
+function Eyes({ look, still }: { readonly look: LookValues; readonly still: boolean }) {
+  const { box, lids } = faces[look.kid][look.faceShape]!;
+  const paint = {
+    source: kidSheets[look.kid].faces[look.faceShape]!.face,
+    count: faceFrame.count,
+  };
+  const eyes = (at: Face['box']) => (
+    <>
+      <Frame {...paint} box={at} index={faceFrame.iris} tint={eyeColors[look.eye]![1]} />
+      <Frame {...paint} box={at} index={faceFrame.eyes} />
+    </>
+  );
+  if (still) return eyes(box);
+  return lids.map(([x, y, width, height], side) => {
+    const at: Face['box'] = [-x, -y, box[2], box[3]];
+    return (
+      <View
+        // The same two eyes for every face, so a new shape doesn't start the blink over.
+        key={side}
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          left: box[0] + x,
+          top: box[1] + y,
+          width,
+          height,
+          overflow: 'hidden',
+        }}
+      >
+        <Animated.View style={[blinking, { animationName: blinks.eye }]}>{eyes(at)}</Animated.View>
+        <Animated.View style={[blinking, { animationName: blinks.lashes }]}>
+          <Frame {...paint} box={at} index={faceFrame.lashes} />
+        </Animated.View>
+      </View>
+    );
+  });
 }
 
 /**
@@ -987,12 +1047,14 @@ export function KidWindow({
           position: 'absolute',
           left: -x * scale,
           top: -y * scale,
+          width: kidSize[look.kid].w,
+          height: kidSize[look.kid].h,
           transformOrigin: 'top left',
           transform: [{ scale }],
         }}
       >
         <Zoom value={scale}>
-          <Hero look={look} parts={parts} still={still} />
+          <Whole look={{ look, parts }}>{(shown) => <Hero {...shown} still={still} />}</Whole>
         </Zoom>
       </View>
     </View>

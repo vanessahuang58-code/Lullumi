@@ -3,6 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
+import { ownGlow } from './glowMarks';
 import { usePointed } from './usePointed';
 
 /** The light round a button that is under a mouse, a finger or keyboard focus. */
@@ -31,7 +32,7 @@ export function LightsUp({
 }) {
   const { pointed, pointing } = usePointed();
   return (
-    <View {...pointing} style={[styles.box, pointed && lights[light], style]}>
+    <View {...ownGlow} {...pointing} style={[styles.box, pointed && lights[light], style]}>
       {children}
     </View>
   );

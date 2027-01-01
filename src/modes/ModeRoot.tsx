@@ -18,7 +18,7 @@ export function ModeRoot({ children }: { readonly children: ReactNode }) {
   const night = mode === 'night';
   const warm = night && settings?.warmLight === true;
   return (
-    <ThemeRoot night={night}>
+    <ThemeRoot night={settings && night}>
       <View style={styles.fill}>
         <BackgroundMusic mode={mode} on={settings?.music === true}>
           {children}

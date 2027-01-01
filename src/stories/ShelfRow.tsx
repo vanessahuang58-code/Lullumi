@@ -36,6 +36,9 @@ const layouts = [
 /** How a row of only covers fits: this many at any width, with this space between two. */
 const covers = { fit: 5, gap: 14 };
 
+/** Space inside the scrolling row's edges, so the glow of a book pointed at isn't cut off. Less than any gap. */
+const glowRoom = 12;
+
 /** A book from this width has room for bigger words. */
 const bigFrom = 215;
 
@@ -114,9 +117,9 @@ export function ShelfRow({
         snapToInterval={bookWidth + gap}
         decelerationRate="fast"
         style={snap.row}
-        contentContainerStyle={[!coversOnly && styles.row, { gap }]}
+        contentContainerStyle={[styles.row, { gap }]}
         accessibilityLabel={`${name}, ${storyCount(books.length)}`}
-        onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
+        onLayout={(event) => setRoom(event.nativeEvent.layout.width - 2 * glowRoom)}
         onScroll={(event) => setOffset(event.nativeEvent.contentOffset.x)}
         scrollEventThrottle={100}
       >
@@ -155,14 +158,18 @@ export function storyCount(count: number): string {
 
 /** A swipe ends with a book at the row's start, so whole ones are in view. */
 const snap = StyleSheet.create({
-  row: { scrollSnapType: 'x mandatory' } as ViewStyle,
+  row: {
+    scrollSnapType: 'x mandatory',
+    scrollPaddingInline: glowRoom,
+    margin: -glowRoom,
+  } as ViewStyle,
   book: { scrollSnapAlign: 'start' } as ViewStyle,
 });
 
 const styles = StyleSheet.create({
   name: { flexShrink: 1 },
   controls: { marginLeft: 'auto' },
-  row: { paddingBottom: 4 },
+  row: { padding: glowRoom },
   // The edge is inside, so the row ends where its covers do.
   cover: { borderRadius: 14, borderWidth: 1.5, borderColor: brand.glassEdge, overflow: 'hidden' },
   picture: { width: '100%', aspectRatio: 3 / 4 },

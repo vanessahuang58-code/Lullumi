@@ -80,7 +80,10 @@ export const promises = [
     title: 'A real ending',
     text: 'Every story finishes, so it is easy to say goodnight.',
   },
-  { title: 'Kept at home', text: 'Names and made stories stay on your own device.' },
+  {
+    title: 'Kept at home',
+    text: 'Names and made stories stay on your own device. Only short picture descriptions are sent, without your child’s name.',
+  },
   {
     title: 'You hold the key',
     text: 'You choose how many new stories they can make each day.',
@@ -143,32 +146,35 @@ export const world = {
   },
 } as const;
 
+/** The book with its own page to make the hero on, `/try`. */
+export const bookToTry = 'sock-monster-who-wanted-a-pair';
+
 /**
  * Books whose pictures show the hero a visitor makes, in the front page's order.
- * The first has its own page to make the hero on. The boldest looks come next, each unlike
- * the one before it.
+ * The first five show before the arrow is tapped, so each has a different child,
+ * with their own face and hair.
  */
 export const starringBooks: readonly string[] = [
-  'sock-monster-who-wanted-a-pair',
-  'hush-goes-the-wheat',
   'mermaid-who-lost-her-voice',
+  'hush-goes-the-wheat',
+  'day-the-colors-got-mixed-up',
+  'butterflys-big-change',
+  'bubblegum-bubble-ride',
+  bookToTry,
+  'journey-of-a-raindrop',
+  'great-galaxy-bubble',
+  'moonmoths-lost-lullaby',
+  'collected-clouds',
+  'great-jelly-wobble',
+  'captain-whiskers',
+  'hero-school-test-day',
+  'haunted-house-pumpkin-street',
   'easter-egg-mystery',
   'why-do-we-sleep',
   'robot-who-couldnt-follow-instructions',
-  'great-jelly-wobble',
-  'haunted-house-pumpkin-street',
-  'moonmoths-lost-lullaby',
-  'captain-whiskers',
-  'great-galaxy-bubble',
-  'dinosaur-who-ate-the-homework',
-  'collected-clouds',
-  'forest-that-forgot-to-glow',
-  'bubblegum-bubble-ride',
   'dragon-who-only-blew-bubbles',
-  'hero-school-test-day',
-  'butterflys-big-change',
-  'day-the-colors-got-mixed-up',
-  'journey-of-a-raindrop',
+  'dinosaur-who-ate-the-homework',
+  'forest-that-forgot-to-glow',
 ];
 
 /** The most books on each half of our world's shelf. */

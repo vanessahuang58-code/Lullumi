@@ -14,7 +14,7 @@ import {
 import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
 import { isNewWord, soundParts, tokens } from '@/reading/words';
-import { wordToRead } from '@/theme/palette';
+import { useWordToRead } from '@/ui/useWordToRead';
 import { useInFront } from '@/ui/useInFront';
 
 import { PageWords, SoundParts } from './WordHelp';
@@ -254,10 +254,11 @@ function Practice({
   readonly onSaidIt: () => void;
   readonly onAgain: () => void;
 }) {
+  const wordStyle = useWordToRead(word);
   return (
     <>
       <TurnTitle>{`So close, ${name}! Let’s try this one together.`}</TurnTitle>
-      <Text role="headingXl" style={wordToRead}>
+      <Text role="headingXl" style={wordStyle}>
         {word}
       </Text>
       <Inline gap="2" wrap="wrap" justify="center">

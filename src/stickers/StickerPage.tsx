@@ -17,6 +17,7 @@ import { findFriend } from '@/crew/friends';
 import { useSoundsOff } from '@/crew/sounds';
 import { playClip } from '@/games/sounds';
 import type { Language } from '@/language/language';
+import { NightVeil } from '@/modes/NightVeil';
 import { getModeSettings } from '@/modes/settings';
 import { brand, playful, schemeSurfaces, reward } from '@/theme/palette';
 import { themes } from '@/theme/themes';
@@ -211,6 +212,7 @@ export function StickerPage({
           </Stack>
         </View>
       </ScrollView>
+      <NightVeil />
     </SilkProvider>
   );
 }

@@ -5,9 +5,9 @@ import { say } from '@/reading/speech';
 import { isPracticeWord } from '@/reading/vocab';
 
 import type { Grade } from './content';
-import { wordToRead } from '@/theme/palette';
 import { PickButton } from '@/ui/PickButton';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { useWordToRead } from '@/ui/useWordToRead';
 import { GameShell, RoundDone } from './GameShell';
 import type { GameInfo } from './games';
 import { meaningRound, type MeaningQuestion } from './rounds';
@@ -41,16 +41,18 @@ export function PickMeaning({
   readonly round: Round<MeaningQuestion>;
   readonly question: MeaningQuestion;
 }) {
+  const wordStyle = useWordToRead(answer.word);
   return (
     <Stack gap="5" align="center">
       <Button
         variant="ghost"
         tone="accent"
         size="lg"
+        style={styles.word}
         accessibilityLabel={`Hear ${answer.word}`}
         onPress={() => say(answer.word)}
       >
-        <Heading level="2" size="xl" style={wordToRead}>
+        <Heading level="2" size="xl" style={wordStyle}>
           {answer.word}
         </Heading>
       </Button>
@@ -84,6 +86,7 @@ export function PickMeaning({
 }
 
 const styles = StyleSheet.create({
+  word: { alignSelf: 'center' },
   choices: { width: '100%', maxWidth: 520 },
   choice: { minHeight: 64, justifyContent: 'flex-start' },
 });

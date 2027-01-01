@@ -3,9 +3,11 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 
 import { isTrying } from '@/account/accounts';
+import { agreedToToday } from '@/account/promiseOk';
 import { getAccount } from '@/account/session';
 import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
+import { getFamilyProfile } from '@/family/profile';
 import { bookLengthOf, getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
 import { stretchedGrade } from '@/words/grades';
@@ -34,6 +36,7 @@ export function useStoryStarter() {
   const limit = useSuspense(getDailyLimit);
   const on = useToday();
   const account = useSuspense(getAccount);
+  const family = useSuspense(getFamilyProfile);
   const trying = isTrying(account.signedIn);
   const plan = storyPlan(account, on);
   const days = daysVisited(useSuspense(getVisits), on);
@@ -172,6 +175,8 @@ export function useStoryStarter() {
     stars: showStars ? starsInWords(days) : undefined,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
+    /** Whether made stories get painted: a grown-up agreed to today's promise (`mayPaint`). */
+    paints: agreedToToday(family, account),
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
     /** Checks the idea and makes a story from it, unless it worried Lumi. */

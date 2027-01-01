@@ -90,5 +90,11 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   tip: { maxWidth: 280 },
   words: { flexGrow: 1, flexShrink: 1, minHeight: 44, justifyContent: 'center' },
-  trigger: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  trigger: {
+    borderRadius: 999,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
