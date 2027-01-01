@@ -206,7 +206,7 @@ export function soundParts(word: string): readonly string[] {
     if (joins) last[1] = at + 1;
     else groups.push([at, at + 1]);
   }
-  if (groups.length < 2) return [letters];
+  if (groups.length < 2) return [word];
 
   const cuts: number[] = [];
   for (let g = 1; g < groups.length; g++) {
