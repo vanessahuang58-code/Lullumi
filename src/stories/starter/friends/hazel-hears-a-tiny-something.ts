@@ -32,7 +32,7 @@ const step2: PageTexts = [
   '“Hazel is no fun,” says Cheddar the mouse. That’s not nice, and it’s not true. And Hazel heard him!',
   'Then Hazel hears another sound. It’s very, very small. (peep) The party is so loud that nobody else can hear it.',
   '(peep… peep…) Someone is scared! “Please be quiet!” says Hazel. But she only whispers, so nobody hears her.',
-  'So Hazel waves her wings up and down. {name} looks up and sees her. She’s pointing at her ears. What does she want?',
+  'So Hazel waves her wings up and down. {name} looks up and sees Hazel. Hazel is pointing at her ears. What does she want?',
   '{name} thinks, “Hazel wants us to be quiet!” So {name} shouts, “Let’s play a game! When the drums stop, nobody can move or talk!”',
   'The drums stop. Now it’s very quiet. Hazel listens. (peep… peep…) “It’s coming from under that big plant!” she whispers.',
   'Hazel flies down to look. It’s a baby bird! The baby bird fell out of her nest.',

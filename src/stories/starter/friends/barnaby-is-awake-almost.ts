@@ -34,7 +34,7 @@ const step2: PageTexts = [
   'Now Luna the wolf pup howls as loud as she can. Awooo! She wakes up the owls and the frogs. But Barnaby doesn’t wake up.',
   'Lumi the fox has a tail that lights up. Lumi makes it very bright. But Barnaby hugs the warm tail like a blanket! Zzz.',
   'Let’s all shout! “BARNABY!” He opens one eye. “Is it snowing?” “Not yet.” “Okay,” he says. Zzz.',
-  'Now it’s very late, and everyone is tired. {name} does a big yawn and lies down next to Barnaby. He’s so warm!',
+  'Now it’s very late, and everyone is tired. {name} does a big yawn and lies down next to Barnaby. Barnaby is so warm!',
   'Then Barnaby opens his eyes. He had a good long nap, so he’s not sleepy at all. But now all his friends are asleep!',
   'It’s the middle of the night. One little snowflake comes down from the sky. It lands right on Barnaby’s nose!',
   'Then more and more snow comes down. Barnaby stays awake all night. He brushes the snow off his friends while they sleep.',
