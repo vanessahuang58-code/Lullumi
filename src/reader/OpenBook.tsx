@@ -74,7 +74,7 @@ export function OpenBook({
   readonly spread: boolean;
   readonly left?: ReactNode;
   readonly right: ReactNode;
-  /** The right page keeps its own distance from the frame. */
+  /** What's on the right page goes to the paper's edge, and keeps clear of the frame itself. */
   readonly rightToItsEdge?: boolean;
   /** How far into the book this is, from 0 to 1: the sheets move from right to left. */
   readonly read?: number;
@@ -85,7 +85,8 @@ export function OpenBook({
 }) {
   const still = useReducedMotion();
   const [opened, setOpened] = useState(cover === undefined);
-  const opening = !opened && !still;
+  // Turning on before it has opened, or with reduced motion, it is simply open.
+  const opening = !opened && !still && cover !== undefined && !turning;
   useEffect(() => {
     if (!opening) return;
     const timer = setTimeout(() => setOpened(true), openedAt * 1000);

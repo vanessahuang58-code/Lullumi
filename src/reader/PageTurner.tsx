@@ -45,7 +45,7 @@ export function PageTurner({
   /** The step showing, and the one it was turned from until that page has landed. */
   const [turned, setTurned] = useState<{ at: number; from?: number }>({ at: current });
   if (turned.at !== current) {
-    const turns = !still && hasPage(Math.min(turned.at, current));
+    const turns = !still && hasPage(turned.at) && hasPage(current);
     setTurned({ at: current, ...(turns && { from: turned.at }) });
   }
   const { from } = turned;
@@ -117,6 +117,7 @@ export function PageTurner({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, overflow: 'hidden' },
-  away: { display: 'none' },
+  // Not `display: none`: a browser puts off loading the pictures in that.
+  away: { opacity: 0, pointerEvents: 'none' },
   top: { zIndex: 1 },
 });

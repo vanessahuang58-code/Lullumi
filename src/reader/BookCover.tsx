@@ -13,10 +13,13 @@ export function BookCover({
   story,
   picture,
   title,
+  lettering = playful,
 }: {
   readonly story: string;
   readonly picture: Picture;
   readonly title: string;
+  /** The title's font. */
+  readonly lettering?: string;
 }) {
   return (
     // Left of it is the cover's hinge.
@@ -29,7 +32,7 @@ export function BookCover({
           style={StyleSheet.absoluteFill}
         />
         <View style={styles.plate}>
-          <Text style={styles.title}>{title}</Text>
+          <Text style={[styles.title, { fontFamily: lettering }]}>{title}</Text>
         </View>
       </View>
       <PageFrame tone={toneOf(story)} large dim={false} />
@@ -57,7 +60,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(30, 16, 92, 0.86)',
   },
   title: {
-    fontFamily: playful,
     fontWeight: 600,
     fontSize: 24,
     lineHeight: 30,

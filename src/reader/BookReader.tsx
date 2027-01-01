@@ -260,8 +260,8 @@ function BookFlow({
   const [place, setPlace] = useState<Place>({ at: startAt });
   // Saving the hero turns `startAt` to the cover while the book is open.
   const [heroFirst] = useState(startAt === 'hero');
-  /** The step the closed book opens on. */
-  const [opensAt, setOpensAt] = useState(0);
+  /** The step the closed book opens on, until it is turned. */
+  const [opensAt, setOpensAt] = useState<number>();
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
@@ -336,6 +336,7 @@ function BookFlow({
 
   /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
+    setOpensAt(undefined);
     setPlace({ at: 'step', step });
     setResting(undefined);
     if (steps[step]?.kind === 'end') finishBook();

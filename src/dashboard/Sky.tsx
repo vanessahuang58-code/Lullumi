@@ -19,12 +19,17 @@ const skies = {
   day: { wide: dayWide, tall: dayTall },
 } as const;
 
+/** The sky's painting that fits the window's shape. */
+function Painted({ at }: { readonly at: TimeOfDay }) {
+  const { width, height } = useWindowDimensions();
+  return <Layer source={skies[at][height > width ? 'tall' : 'wide']} />;
+}
+
 /** The same sky holding still, and dimmer at night, behind a book to read. */
 export function SkyPicture({ at }: { readonly at: TimeOfDay }) {
-  const { width, height } = useWindowDimensions();
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Layer source={skies[at][height > width ? 'tall' : 'wide']} />
+      <Painted at={at} />
       {at === 'night' ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: brand.skyVeil.dark }]} />
       ) : null}
@@ -35,7 +40,6 @@ export function SkyPicture({ at }: { readonly at: TimeOfDay }) {
 /** The galaxy, or by day the soft blue sky, behind the whole page, slowly floating by. */
 export function Sky({ at }: { readonly at: TimeOfDay }) {
   const still = useReducedMotion();
-  const { width, height } = useWindowDimensions();
   // The pre-rendered page can't know the window's shape, so it leaves the night color.
   if (!useHydrated()) return null;
   return (
@@ -44,7 +48,7 @@ export function Sky({ at }: { readonly at: TimeOfDay }) {
         pointerEvents="none"
         style={[StyleSheet.absoluteFill, !still && motion.drifting]}
       >
-        <Layer source={skies[at][height > width ? 'tall' : 'wide']} />
+        <Painted at={at} />
       </Animated.View>
       <SkyLife at={at} />
     </>

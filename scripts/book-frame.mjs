@@ -1,7 +1,7 @@
 // Draws the frame round an open book's pages. Run `node scripts/book-frame.mjs` after
 // changing it; never edit what it writes in assets/brand/book-frame by hand:
 //   <look>.png  two thin strands twining round a corner, with a few curls and leaves
-//               and one small star, fading out along both edges. src/reader/BookFrame.tsx
+//               and one small star, fading out along both edges. src/reader/PageFrame.tsx
 //               mirrors it into all four corners and joins them with a thin line.
 import { join } from 'node:path';
 

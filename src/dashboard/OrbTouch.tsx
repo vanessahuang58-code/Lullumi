@@ -14,7 +14,7 @@ import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
 import { BookCover } from '@/reader/BookCover';
 import { toneOf } from '@/reader/bookTones';
-import { OpenBook as Book, useSpread } from '@/reader/OpenBook';
+import { OpenBook, useSpread } from '@/reader/OpenBook';
 import { brand, lumiverse } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 
@@ -63,7 +63,7 @@ export function OrbTouch({
     return (
       <View style={styles.page}>
         {sky}
-        <OpenBook star={star} onClose={onClose} />
+        <IntroBook star={star} onClose={onClose} />
         {!still && <Animated.View pointerEvents="none" style={[styles.light, motion.clearing]} />}
       </View>
     );
@@ -163,16 +163,16 @@ export function OrbTouch({
 }
 
 /** The book, its cover swinging open on what the story is about. */
-function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
+function IntroBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
   const { width, height } = useWindowDimensions();
-  const spread = useSpread(true) && width > height;
+  const spread = useSpread(false);
   const page = spread
     ? { width: Math.min(width * 0.72, height * 1.3), height: Math.min(height * 0.74, 640) }
     : { width: Math.min(width - 60, 430), height: Math.min(height * 0.74, 640) };
   return (
     <View style={styles.reading}>
       <View style={page}>
-        <Book
+        <OpenBook
           tone={toneOf(star.story)}
           spread={spread}
           left={
@@ -187,7 +187,14 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
           }
           right={<BookIntro star={star} padding={spread ? 40 : 30} />}
           rightToItsEdge
-          cover={<BookCover story={star.story} picture={star.cover} title={star.title} />}
+          cover={
+            <BookCover
+              story={star.story}
+              picture={star.cover}
+              title={star.title}
+              lettering={lumiverse.title}
+            />
+          }
         />
       </View>
       <Pressable accessibilityRole="button" onPress={onClose} style={styles.close}>

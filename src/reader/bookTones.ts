@@ -20,17 +20,18 @@ export interface BookTone {
   readonly lining: string;
 }
 
+/** Golden vines, which suit two of the covers. */
+const golden = { frame: gold, line: 'rgba(196, 146, 70, 0.55)' } as const;
+
 const tones = {
   gold: {
-    frame: gold,
-    line: 'rgba(196, 146, 70, 0.55)',
+    ...golden,
     cloth: ['#b8633f', '#94432c', '#74301f'],
     edge: '#54200f',
     lining: '#f6dfc4',
   },
   violet: {
-    frame: gold,
-    line: 'rgba(196, 146, 70, 0.55)',
+    ...golden,
     cloth: ['#6a4ac0', '#4a2f9e', '#3a2385'],
     edge: '#2b1966',
     lining: '#dccff5',

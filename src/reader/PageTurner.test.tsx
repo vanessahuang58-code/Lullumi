@@ -48,9 +48,11 @@ describe('PageTurner', () => {
     expect(screen.getByText('0 to the right, 1')).toBeTruthy();
   });
 
-  it('turns nothing after a question, or when motion is reduced', () => {
+  it('turns nothing to or from a question, or when motion is reduced', () => {
     const { rerender } = render(steps(2));
     rerender(steps(3));
+    expect(screen.queryByText(/to the/)).toBeNull();
+    rerender(steps(2));
     expect(screen.queryByText(/to the/)).toBeNull();
     jest.mocked(silk.useReducedMotion).mockReturnValue(true);
     rerender(steps(4));
