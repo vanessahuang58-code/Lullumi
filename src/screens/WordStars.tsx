@@ -22,9 +22,7 @@ export function WordStars() {
       <Screen.Screen options={{ title: 'My word stars' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle back="/library" backLabel="Back to the shelf">
-            ⭐ My word stars
-          </PageTitle>
+          <PageTitle back="/library">⭐ My word stars</PageTitle>
           {/* Saved words are only known once the page is running. */}
           {hydrated ? (
             <Suspense fallback={<Spinner size="lg" />}>

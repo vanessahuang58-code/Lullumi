@@ -38,9 +38,7 @@ export function Learn() {
 function PickBook() {
   return (
     <Stack gap="5">
-      <PageTitle back="/arcade" backLabel="Back to the arcade">
-        Learn with a book
-      </PageTitle>
+      <PageTitle back="/arcade">Learn with a book</PageTitle>
       <Host
         host={{ name: 'Lumi', picture: lumi, ask: '' }}
         says="Pick a book you love. We will learn its words together!"
@@ -73,9 +71,7 @@ function WhoLearns() {
   const kindWords = useKindWords({ text: name, onText: setName, place: 'name', listen: true });
   return (
     <Stack gap="4">
-      <PageTitle back="/learn" backLabel="Pick another book">
-        Learn with a book
-      </PageTitle>
+      <PageTitle back="/learn">Learn with a book</PageTitle>
       <NameBox
         label="Who is learning today?"
         name={name}

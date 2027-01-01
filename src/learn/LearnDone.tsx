@@ -35,9 +35,7 @@ export function LearnDone({
   const words = stickerWords.en;
   return (
     <Stack gap="4">
-      <PageTitle back="/learn" backLabel="Pick another book">
-        You did it!
-      </PageTitle>
+      <PageTitle back="/learn">You did it!</PageTitle>
       <Host
         host={{ name: 'Lumi', picture: lumi, ask: '' }}
         says={`Hooray, ${name}! You finished the whole book!`}
@@ -67,8 +65,9 @@ export function LearnDone({
             <PickButton variant="soft" onPress={onLevels}>
               All levels
             </PickButton>
+            {/* Pushed, so back leads here even though the books are at the same path. */}
             <Livens light={pickLight} round={999}>
-              <Link href="/learn" asChild>
+              <Link href="/learn" push asChild>
                 <Button tone="accent" variant="soft" size="lg">
                   📚 Another book
                 </Button>

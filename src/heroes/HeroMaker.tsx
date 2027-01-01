@@ -50,7 +50,7 @@ export function HeroMaker({
           <Text role="label" tone="secondary">
             Step 1 of 2
           </Text>
-          <PageTitle back="/library" backLabel="Back to the shelf" replace dim={night}>
+          <PageTitle back="/library" dim={night}>
             Who’s the hero?
           </PageTitle>
         </Stack>

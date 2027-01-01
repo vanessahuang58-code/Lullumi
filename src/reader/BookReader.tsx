@@ -437,7 +437,9 @@ function BookFlow({
             <SparkButton soft onPress={() => setPlace({ at: 'cover' })}>
               {copy.readAgain}
             </SparkButton>
-            <SparkLink href={wayBack.href}>{wayBack.button}</SparkLink>
+            <SparkLink href={wayBack.href} dismissTo>
+              {wayBack.button}
+            </SparkLink>
           </Inline>
         }
       />
@@ -1008,7 +1010,7 @@ function Cover({
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back={wayBack.href} backLabel={wayBack.label} replace dim={night}>
+    <PageTitle back={wayBack.href} backLabel={copy.back} dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1251,7 +1253,7 @@ function Ending({
               {copy.readAgain}
             </Button>
           ) : null}
-          <Link href={wayBack.href} replace asChild>
+          <Link href={wayBack.href} dismissTo asChild>
             <Button tone="accent" size="lg">
               {wayBack.button}
             </Button>
