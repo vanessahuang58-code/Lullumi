@@ -1,10 +1,14 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 // jest.mock calls below run first, so this module sees an open account service.
+import { saveConsent } from '@/family/profile';
+import { promiseVersion } from '@/family/promise';
 import { save } from '@/storage/device';
 
+import { familyOk } from './promiseOk';
 import {
   AccountProblem,
+  changePassword,
   deleteAccount,
   dropPendingConsent,
   finishGoogle,
@@ -49,7 +53,7 @@ jest.mock('@supabase/supabase-js', () => ({
   },
 }));
 
-const user = { email: 'parent@example.com' };
+const user = { email: 'parent@example.com', created_at: '2027-01-05T09:00:00Z' };
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -66,6 +70,9 @@ describe('who is signed in', () => {
       signedIn: true,
       email: 'parent@example.com',
       consented: false,
+      hasPassword: true,
+      consentVersion: '',
+      createdAt: '2027-01-05T09:00:00Z',
     });
   });
 
@@ -84,6 +91,9 @@ describe('signUp', () => {
       signedIn: true,
       email: 'parent@example.com',
       consented: false,
+      hasPassword: true,
+      consentVersion: '',
+      createdAt: '2027-01-05T09:00:00Z',
     });
     expect(mockAuth.signUp).toHaveBeenCalledWith({
       email: 'parent@example.com',
@@ -181,15 +191,68 @@ describe('deleteAccount', () => {
   it('deletes the account, then forgets the login here', async () => {
     mockRpc.mockResolvedValue({ error: null });
     mockAuth.signOut.mockResolvedValue({ error: null });
-    await expect(deleteAccount()).resolves.toMatchObject({ signedIn: false });
+    await expect(deleteAccount()).resolves.toMatchObject({ account: { signedIn: false } });
     expect(mockRpc).toHaveBeenCalledWith('delete_my_account');
     expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('takes back the OK this device kept too, even when the sign-out fails', async () => {
+    const agreed = { consentedAt: '2026-12-29T12:00:00.000Z', consentVersion: promiseVersion };
+    mockAuth.getSession.mockResolvedValue({ data: { session: null } });
+    for (const signOutError of [null, { message: 'Network error' }]) {
+      await saveConsent(agreed);
+      await expect(familyOk()).resolves.toBe('today');
+      mockRpc.mockResolvedValue({ error: null });
+      mockAuth.signOut.mockResolvedValue({ error: signOutError });
+      await deleteAccount();
+      await expect(familyOk()).resolves.toBe('none');
+    }
   });
 
   it('keeps the login when the account could not be deleted', async () => {
     mockRpc.mockResolvedValue({ error: { message: 'Network error' } });
     await expect(deleteAccount()).rejects.toBeInstanceOf(AccountProblem);
     expect(mockAuth.signOut).not.toHaveBeenCalled();
+  });
+});
+
+describe('hasPassword', () => {
+  const having = async (providers: string[]) => {
+    mockAuth.getSession.mockResolvedValue({
+      data: { session: { user: { ...user, app_metadata: { providers } } } },
+    });
+    return (await getAccount()).hasPassword;
+  };
+
+  it('is false only for a parent who never made one', async () => {
+    expect(await having(['google'])).toBe(false);
+    expect(await having(['email', 'google'])).toBe(true);
+  });
+});
+
+describe('changePassword', () => {
+  const values = { current: 'moonbeam', password: 'starlight' };
+
+  it('checks the password they have now, then saves the new one', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
+    mockAuth.signInWithPassword.mockResolvedValue({ data: { user }, error: null });
+    mockAuth.updateUser.mockResolvedValue({ data: { user }, error: null });
+    await expect(changePassword(values)).resolves.toMatchObject({ signedIn: true });
+    expect(mockAuth.signInWithPassword).toHaveBeenCalledWith({
+      email: 'parent@example.com',
+      password: 'moonbeam',
+    });
+    expect(mockAuth.updateUser).toHaveBeenCalledWith({ password: 'starlight' });
+  });
+
+  it('changes nothing when the password they have now is wrong', async () => {
+    mockAuth.getSession.mockResolvedValue({ data: { session: { user } } });
+    mockAuth.signInWithPassword.mockResolvedValue({
+      data: { user: null },
+      error: { message: 'Invalid login credentials', code: 'invalid_credentials' },
+    });
+    await expect(changePassword(values)).rejects.toThrow('isn’t the password you have now');
+    expect(mockAuth.updateUser).not.toHaveBeenCalled();
   });
 });
 

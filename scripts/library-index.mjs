@@ -29,6 +29,7 @@ for (const folder of [
   'starter',
   'starter/friends',
   'starter/how-the-world-works',
+  'starter/true-stories',
   'starter/lumiverse',
   'fables',
 ]) {

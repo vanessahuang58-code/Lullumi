@@ -27,6 +27,12 @@ need a check on a device.
 - **Painted pages** (`assets/books/`) aren't in the site's own files: publishing stores new ones on
   Cloudflare (`scripts/upload-pages.mjs`) and the app loads them from `https://pictures.lullumi.app`.
   Add or change them as `scripts/painted-pages.mjs` says.
+- **Books that star the visitor's child** (`src/heroes/`): the hero is made before the cover, and each
+  picture is stacked from pieces in `assets/heroes/`. `scripts/heroes/README.md` says how a book gets
+  them; repainting such a book's page means making its pieces again.
+- **The storyteller's recordings** come from `.github/workflows/narration.yml`. `record.py pack`
+  (`scripts/narration/`) adds their sentences to `public/narration/`, and publishing stores the
+  sound on Cloudflare (`scripts/upload-voice.mjs`).
 - **iOS**: every push to `main` builds on EAS once the `EXPO_TOKEN` secret exists.
 - **Router**: `asyncRoutes` off, typed routes and the React Compiler on. Navigation runs in
   transitions, set in `src/navigation.ts`, which `index.ts` imports before the router loads.
@@ -51,6 +57,11 @@ need a check on a device.
 - **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
   assets in `assets/brand/` only through that script.
+- **Favorite toy** (`src/toy/`): cut out of a photo on the family's device. `public/toy-cutter/` holds
+  Google's "magic touch" model as written by `scripts/toy-cutter/convert.py`, run by our own small
+  runner. Don't swap in Google's MediaPipe package: it reports usage to Google, and the grown-up is
+  told that only the cut-out toy is sent, to our own painter (`cloudflare/toy-painter.js`), which
+  keeps no pictures. The toy never goes into print or anything shown to others.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.

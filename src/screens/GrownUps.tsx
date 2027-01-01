@@ -1,423 +1,46 @@
-import { useController, useSuspense } from '@data-client/react';
-import {
-  a11yState,
-  Button,
-  Card,
-  Heading,
-  Inline,
-  Input,
-  Stack,
-  Text,
-  Tooltip,
-} from '@reactive/silk-native';
-import { Link, Stack as Screen } from 'expo-router';
-import { Suspense, useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { Stack } from '@reactive/silk-native';
+import { Stack as Screen, useFocusEffect } from 'expo-router';
+import { Suspense, useCallback, useState } from 'react';
 
-import { accountsReady, deleteAccount, getAccount, logOut } from '@/account/session';
-import { getLanguage, languageNames, languages, setLanguage } from '@/language/language';
-import {
-  clearSafetyNotes,
-  getSafetyLog,
-  isUnseen,
-  markSafetySeen,
-  needsGrownUp,
-  unseenNotes,
-  type SafetyNote,
-  type SafetyPlace,
-} from '@/safety/safetyNotes';
-import { dailyLimits, getDailyLimit, setPerDay } from '@/storyMaker/dailyLimit';
-import { Page } from '@/ui/Page';
-import { useSubmit } from '@/ui/useSubmit';
+import { GrownUpQuestion } from '@/family/GrownUpQuestion';
+import { ParentControls } from '@/parents/ParentControls';
+import { Glass } from '@/ui/Glass';
+import { SkyPage } from '@/ui/Page';
+import { PageTitle } from '@/ui/PageTitle';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 
-const opening = 'Opening the grown-ups area…';
-/** How long the second tap that clears the notes may wait. */
-const confirmMs = 4000;
+const opening = 'Opening the settings…';
 
 /**
- * The grown-ups area: the books' language, how many new stories a day, and safety notes from the story maker, behind a quick
- * question a young child can't answer.
+ * Parent controls: what suits the child, bedtime, and safety and the parent's
+ * account, behind a quick question a young child can't answer.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
+  // Another page leaves this one waiting underneath, and a child's back arrow leads here again.
+  useFocusEffect(useCallback(() => () => setOpen(false), []));
   return (
-    <Page>
-      <Screen.Screen options={{ title: 'For grown-ups' }} />
-      <Stack gap="5">
-        <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
-          <Heading level="1" size="lg">
-            🔒 For grown-ups
-          </Heading>
-        </Inline>
-        {/* The question is random, so it waits for the page to run. */}
-        {!hydrated ? (
-          <Waiting text={opening} />
-        ) : open ? (
-          <Suspense fallback={<Waiting text={opening} />}>
-            <Stack gap="6">
-              {accountsReady ? <YourAccount /> : null}
-              <BookLanguage />
-              <StoriesPerDay />
-              <SafetyNotes />
-            </Stack>
-          </Suspense>
-        ) : (
-          <GrownUpQuestion onPass={() => setOpen(true)} />
-        )}
-      </Stack>
-    </Page>
-  );
-}
-
-/** The parent's account: who is signed in, and a way out; or ways in. Hidden until accounts open. */
-function YourAccount() {
-  const ctrl = useController();
-  const account = useSuspense(getAccount);
-  const [signOut, signingOut, signOutFailed] = useSubmit(async () => {
-    await ctrl.fetch(logOut);
-  });
-  const [askingToDelete, setAskingToDelete] = useState(false);
-  const [remove, removing, removeFailed] = useSubmit(async () => {
-    await ctrl.fetch(deleteAccount);
-    setAskingToDelete(false);
-  });
-  const busy = signingOut || removing;
-  const failed = signOutFailed || removeFailed;
-  return (
-    <Card padding="4" radius="lg">
-      <Stack gap="3">
-        <Heading level="2" size="md">
-          Your account
-        </Heading>
-        {account.signedIn ? (
-          <Inline gap="3" align="center" justify="between" wrap="wrap">
-            <Text role="body" numberOfLines={1} style={styles.email}>
-              Signed in as {account.email}
-            </Text>
-            <Button variant="soft" tone="neutral" size="sm" disabled={busy} onPress={signOut}>
-              Log out
-            </Button>
-          </Inline>
-        ) : null}
-        {account.signedIn && !account.consented ? (
-          <Inline>
-            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
-              <Button tone="accent" size="sm">
-                Finish signing up
-              </Button>
-            </Link>
-          </Inline>
-        ) : null}
-        {account.signedIn && !askingToDelete ? (
-          <Inline>
-            <Button
-              variant="ghost"
-              tone="neutral"
-              size="sm"
-              disabled={busy}
-              onPress={() => setAskingToDelete(true)}
-            >
-              Delete my account
-            </Button>
-          </Inline>
-        ) : null}
-        {account.signedIn && askingToDelete ? (
-          <Stack gap="2">
-            <Text role="body">
-              Delete your account for good? Your email and your OK go away and can’t be brought
-              back. Stories and settings on this device stay.
-            </Text>
-            <Inline gap="3" wrap="wrap">
-              <Button
-                variant="soft"
-                tone="neutral"
-                size="sm"
-                disabled={busy}
-                onPress={() => setAskingToDelete(false)}
-              >
-                Keep my account
-              </Button>
-              <Button tone="accent" size="sm" disabled={busy} onPress={remove}>
-                Yes, delete it
-              </Button>
-            </Inline>
-          </Stack>
-        ) : null}
-        {!account.signedIn ? (
-          <Inline gap="3" align="center" wrap="wrap">
-            <Link href={{ pathname: '/signup', params: { next: '/grown-ups' } }} asChild>
-              <Button tone="accent" size="sm">
-                Create a free account
-              </Button>
-            </Link>
-            <Link href={{ pathname: '/login', params: { next: '/grown-ups' } }} asChild>
-              <Button variant="soft" tone="neutral" size="sm">
-                Log in
-              </Button>
-            </Link>
-          </Inline>
-        ) : null}
-        {failed ? (
-          <Text role="bodySm" tone="secondary">
-            That didn’t work. Please try again.
-          </Text>
-        ) : null}
-      </Stack>
-    </Card>
-  );
-}
-
-/** A number from `low` to `high`. */
-const randomFrom = (low: number, high: number) =>
-  low + Math.floor(Math.random() * (high - low + 1));
-const newFactors = () => [randomFrom(12, 19), randomFrom(3, 9)] as const;
-
-/** A two-digit multiplication: a quick sum for a grown-up, past a young child's times tables. */
-function GrownUpQuestion({ onPass }: { readonly onPass: () => void }) {
-  const [[a, b], setFactors] = useState(newFactors);
-  const [answer, setAnswer] = useState('');
-  const [wrong, setWrong] = useState(false);
-
-  function check() {
-    if (Number(answer.trim()) === a * b) return onPass();
-    setWrong(true);
-    setAnswer('');
-    setFactors(newFactors());
-  }
-
-  return (
-    <Stack gap="3">
-      <Text role="label" nativeID="grown-up-question">
-        Grown-ups only: what is {a} × {b}?
-      </Text>
-      <Inline gap="3" align="center" wrap="wrap">
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={setAnswer}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          accessibilityLabelledBy="grown-up-question"
-          autoComplete="off"
-          maxLength={3}
-        />
-        <Button tone="accent" size="lg" disabled={!answer.trim()} onPress={check}>
-          Open
-        </Button>
-      </Inline>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary" testID="wrong-answer">
-          Not quite. Here is a new one.
-        </Text>
-      ) : null}
-    </Stack>
-  );
-}
-
-const aboutPerDay =
-  'How many new stories your child can make each day. Reading them again is always unlimited.';
-
-function StoriesPerDay() {
-  const ctrl = useController();
-  const limit = useSuspense(getDailyLimit);
-  return (
-    <Stack gap="3">
-      <Tooltip.Root>
-        <Tooltip.Trigger accessibilityHint={aboutPerDay} style={styles.trigger}>
-          <Heading level="2" size="md">
-            New stories each day ⓘ
-          </Heading>
-        </Tooltip.Trigger>
-        <Tooltip.Content>{aboutPerDay}</Tooltip.Content>
-      </Tooltip.Root>
-      <Inline
-        gap="2"
-        wrap="wrap"
-        accessibilityRole="radiogroup"
-        accessibilityLabel="New stories each day"
-      >
-        {dailyLimits.map((perDay) => {
-          const selected = perDay === limit.perDay;
-          return (
-            <Button
-              key={perDay ?? 'none'}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => void ctrl.fetch(setPerDay, { perDay })}
-            >
-              {perDay ?? 'No limit'}
-            </Button>
-          );
-        })}
-      </Inline>
-    </Stack>
-  );
-}
-
-// Said in all three languages, so a grown-up who reads any of them finds it.
-const aboutLanguage =
-  'The language your child’s books are read in. Books not translated yet stay in English. · El idioma de los libros. Los que aún no están traducidos siguen en inglés. · 故事书的语言。还没有翻译的书仍然是英文。';
-
-function BookLanguage() {
-  const ctrl = useController();
-  const { language } = useSuspense(getLanguage);
-  return (
-    <Stack gap="3">
-      <Tooltip.Root>
-        <Tooltip.Trigger accessibilityHint={aboutLanguage} style={styles.trigger}>
-          <Heading level="2" size="md">
-            🌎 Language · Idioma · 语言 ⓘ
-          </Heading>
-        </Tooltip.Trigger>
-        <Tooltip.Content>{aboutLanguage}</Tooltip.Content>
-      </Tooltip.Root>
-      <Inline gap="2" wrap="wrap" accessibilityRole="radiogroup" accessibilityLabel="Language">
-        {languages.map((each) => {
-          const selected = each === language;
-          return (
-            <Button
-              key={each}
-              tone="accent"
-              variant={selected ? 'solid' : 'soft'}
-              accessibilityRole="radio"
-              {...a11yState({ checked: selected })}
-              onPress={() => void ctrl.fetch(setLanguage, { language: each })}
-            >
-              {languageNames[each]}
-            </Button>
-          );
-        })}
-      </Inline>
-    </Stack>
-  );
-}
-
-const placeLabels: Readonly<Record<SafetyPlace, string>> = {
-  idea: 'Story idea',
-  name: 'Hero’s name',
-};
-
-const aboutNotes =
-  'Lumi notes when your child types something worrying, or tries words that aren’t for stories. Notes stay on this device.';
-
-const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
-/** What the story maker noticed, newest first, and what a grown-up can do about it. */
-function SafetyNotes() {
-  const ctrl = useController();
-  const log = useSuspense(getSafetyLog);
-  const unseen = unseenNotes(log).length;
-  const anyWorry = log.notes.some((note) => note.kind === 'worry');
-  // Clearing can't be undone, so it asks for a second tap within a few seconds.
-  const [clearing, setClearing] = useState(false);
-  useEffect(() => {
-    if (!clearing) return;
-    const timer = setTimeout(() => setClearing(false), confirmMs);
-    return () => clearTimeout(timer);
-  }, [clearing]);
-
-  function clear() {
-    if (clearing) {
-      setClearing(false);
-      void ctrl.fetch(clearSafetyNotes);
-    } else {
-      setClearing(true);
-    }
-  }
-
-  return (
-    <Stack gap="4">
-      <Tooltip.Root>
-        <Tooltip.Trigger accessibilityHint={aboutNotes} style={styles.trigger}>
-          <Heading level="2" size="md">
-            Safety notes ⓘ
-          </Heading>
-        </Tooltip.Trigger>
-        <Tooltip.Content>{aboutNotes}</Tooltip.Content>
-      </Tooltip.Root>
-
-      {needsGrownUp(log) ? (
-        <Card padding="4" radius="lg" testID="needs-look">
-          <Text role="body">💛 Some new notes may need your attention.</Text>
-        </Card>
-      ) : null}
-
-      {anyWorry ? (
-        <Card padding="4" radius="lg" testID="help">
-          <Text role="body">
-            Worried about your child? In the US, Childhelp (call or text 1-800-422-4453) and the 988
-            Lifeline (call or text 988) can help, any time. If someone is in danger right now, call
-            911.
-          </Text>
-        </Card>
-      ) : null}
-
-      {log.notes.length === 0 ? (
-        <Text role="body" tone="secondary" testID="no-notes">
-          🌙 No notes. All quiet.
-        </Text>
+    <SkyPage wide>
+      <Screen.Screen options={{ title: 'Parent controls' }} />
+      {open ? (
+        <Suspense fallback={<Waiting text={opening} />}>
+          <ParentControls />
+        </Suspense>
       ) : (
-        <Stack gap="3">
-          {log.notes.map((note, i) => (
-            <NoteCard key={`${note.at}-${i}`} note={note} isNew={isUnseen(note, log)} />
-          ))}
-        </Stack>
+        <Glass>
+          <Stack gap="5">
+            <PageTitle>Parent controls</PageTitle>
+            {/* The question is random, so it waits for the page to run. */}
+            {hydrated ? (
+              <GrownUpQuestion onPass={() => setOpen(true)} />
+            ) : (
+              <Waiting text={opening} />
+            )}
+          </Stack>
+        </Glass>
       )}
-
-      <Inline gap="3" wrap="wrap">
-        <Button
-          tone="accent"
-          size="lg"
-          disabled={unseen === 0}
-          onPress={() => void ctrl.fetch(markSafetySeen)}
-        >
-          ✓ Mark as seen
-        </Button>
-        <Button
-          tone={clearing ? 'danger' : 'neutral'}
-          variant="soft"
-          size="lg"
-          disabled={log.notes.length === 0}
-          onPress={clear}
-        >
-          {clearing ? '🗑 Tap again to clear all' : '🗑 Clear notes'}
-        </Button>
-      </Inline>
-    </Stack>
+    </SkyPage>
   );
 }
-
-function NoteCard({ note, isNew }: { readonly note: SafetyNote; readonly isNew: boolean }) {
-  const title =
-    note.kind === 'worry'
-      ? '💛 Something that may need a grown-up'
-      : `🚫 Tried: ${note.words.join(', ')}`;
-  return (
-    <Card padding="4" radius="lg">
-      <Stack gap="1">
-        <Heading level="3" size="sm">
-          {isNew ? `${title} · new` : title}
-        </Heading>
-        <Text role="body">“{note.said}”</Text>
-        <Text role="bodySm" tone="secondary">
-          {placeLabels[note.place]} · {when.format(note.at)}
-        </Text>
-      </Stack>
-    </Card>
-  );
-}
-
-const styles = StyleSheet.create({
-  email: { flexShrink: 1, minWidth: 0 },
-  trigger: { alignSelf: 'flex-start' },
-});

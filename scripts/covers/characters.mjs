@@ -369,6 +369,9 @@ export function critter(p, o) {
     extras.has('horn') || extras.has('hairtuft')
       ? `<path d="M-30,-82 C-10,-110 30,-110 44,-70 C26,-84 6,-84 -6,-70 C-14,-80 -22,-82 -30,-82Z" fill="${o.maneColor ?? '#ff9ad0'}" ${ink(3)}/>`
       : '';
+  const headstar = extras.has('headstar')
+    ? `<path d="${starPath(24)}" transform="translate(0 ${-50 - (o.headH ?? 58)})" fill="#f6c945" ${ink(3)}/>`
+    : '';
   const brows = extras.has('brows')
     ? `<path d="M-38,-46 L-10,-40 M38,-46 L10,-40" fill="none" ${ink(5)}/>`
     : '';
@@ -378,7 +381,7 @@ export function critter(p, o) {
   const scarf = extras.has('scarf')
     ? `<path d="M-50,6 C-20,24 20,24 50,6 L50,22 C20,40 -20,40 -50,22Z M20,30 l10,44 l20,-6 l-10,-36Z" fill="${p.fill(o.scarfColor ?? '#e05a5a')}" ${ink(3)}/>`
     : '';
-  const head = `<g transform="translate(0 ${headY})">${antennae}${feelers}${ears[o.ears ?? 'round'](o.headColor ?? c, inner, o)}<ellipse cx="0" cy="-20" rx="${o.headW ?? 64}" ry="${o.headH ?? 58}" fill="${p.ball(o.headColor ?? c)}" ${ink(4)}/>${o.facePatch ? `<path d="M-50,-10 C-56,-60 -20,-70 0,-50 C20,-70 56,-60 50,-10 C44,24 -44,24 -50,-10Z" fill="${o.facePatch}"/>` : ''}${o.mask ? `<path d="M-50,-20 C-40,-40 -10,-36 0,-24 C10,-36 40,-40 50,-20 C40,0 10,-4 0,-12 C-10,-4 -40,0 -50,-20Z" fill="${o.mask}" opacity="0.9"/>` : ''}${headPattern}${horn}${forelock}${extras.has('cap') ? `<ellipse cx="0" cy="${-6 - (o.headH ?? 58)}" rx="24" ry="13" fill="${o.capColor ?? '#e0303a'}" ${ink(3)}/>` : ''}${face(p, { y: -24, gap: 22, sleepy: o.sleepy, mouth: o.mouth ?? 'none', size: 1 })}<g transform="translate(0 ${o.snout === 'trunk' || o.snout === 'hippo' || o.snout === 'rhino' ? -6 : 4})">${snout}</g>${brows}${o.snout === 'fox' || o.snout === 'round' ? `<path d="M-8,${o.snout === 'fox' ? 16 : 20} q8,7 16,0" fill="none" ${ink(2.5)}/>` : ''}${glasses}</g>`;
+  const head = `<g transform="translate(0 ${headY})">${antennae}${feelers}${ears[o.ears ?? 'round'](o.headColor ?? c, inner, o)}<ellipse cx="0" cy="-20" rx="${o.headW ?? 64}" ry="${o.headH ?? 58}" fill="${p.ball(o.headColor ?? c)}" ${ink(4)}/>${o.facePatch ? `<path d="M-50,-10 C-56,-60 -20,-70 0,-50 C20,-70 56,-60 50,-10 C44,24 -44,24 -50,-10Z" fill="${o.facePatch}"/>` : ''}${o.mask ? `<path d="M-50,-20 C-40,-40 -10,-36 0,-24 C10,-36 40,-40 50,-20 C40,0 10,-4 0,-12 C-10,-4 -40,0 -50,-20Z" fill="${o.mask}" opacity="0.9"/>` : ''}${headPattern}${headstar}${horn}${forelock}${extras.has('cap') ? `<ellipse cx="0" cy="${-6 - (o.headH ?? 58)}" rx="24" ry="13" fill="${o.capColor ?? '#e0303a'}" ${ink(3)}/>` : ''}${face(p, { y: -24, gap: 22, sleepy: o.sleepy, mouth: o.mouth ?? 'none', size: 1 })}<g transform="translate(0 ${o.snout === 'trunk' || o.snout === 'hippo' || o.snout === 'rhino' ? -6 : 4})">${snout}</g>${brows}${o.snout === 'fox' || o.snout === 'round' ? `<path d="M-8,${o.snout === 'fox' ? 16 : 20} q8,7 16,0" fill="none" ${ink(2.5)}/>` : ''}${glasses}</g>`;
   const extrasFront = o.hat ? (hats[o.hat]?.(p) ?? '') : '';
   const lifted = `${back.join('')}${tails[o.tail ?? 'none'](c, o.tailTip ?? '#fffaf0')}${lift ? '' : feet}${neck}${body}${pattern}${armsSvg}${scarf}${head}<g transform="translate(0 ${headY + 20 + (o.hatDy ?? 0)})">${extrasFront}</g>${front.join('')}`;
   return `<g filter="url(#ink)">${lift ? `${feet}<g transform="translate(0 ${-lift})">${lifted}</g>` : lifted}</g>`;
@@ -1113,34 +1116,4 @@ export function snail(p, { shell = '#f2a05a', body = '#c8e08a' } = {}) {
 
 export function ghost(p, { color = '#f6f2ff' } = {}) {
   return `<g filter="url(#ink)"><path d="M-80,100 C-90,-20 -60,-110 0,-110 C60,-110 90,-20 80,100 C60,80 50,110 30,96 C10,110 -10,90 -30,104 C-50,90 -60,110 -80,100Z" fill="${p.fill(color)}" ${ink(4)}/>${face(p, { y: -30, gap: 26, mouth: 'o' })}</g>`;
-}
-
-/** A friendly mummy, neatly wrapped, with one loose end trailing. */
-export function mummy(p, { color = '#f1e4c8' } = {}) {
-  const strip = (d) => `<path d="${d}" fill="none" ${ink(2.5)} opacity="0.55"/>`;
-  return `<g filter="url(#ink)"><path d="M60,70 C110,70 90,120 140,112" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"/>
-<path d="M-30,90 L-30,140 M30,90 L30,140" stroke="${dark(color, 0.08)}" stroke-width="38" stroke-linecap="round"/>
-<path d="M-56,10 L-104,-26" stroke="${dark(color, 0.05)}" stroke-width="30" stroke-linecap="round"/><path d="M56,14 L88,58" stroke="${dark(color, 0.05)}" stroke-width="30" stroke-linecap="round"/>
-<path d="M-62,-6 C-72,60 -60,110 0,110 C60,110 72,60 62,-6Z" fill="${p.fill(color)}" ${ink(4)}/>${strip('M-64,26 Q0,46 64,20')}${strip('M-64,56 Q0,40 64,62')}${strip('M-58,82 Q0,98 58,80')}
-<ellipse cx="0" cy="-70" rx="74" ry="72" fill="${p.ball(color)}" ${ink(4)}/>${strip('M-58,-114 Q0,-92 60,-112')}${strip('M-50,-22 Q0,-10 52,-24')}${strip('M-30,-134 Q10,-122 40,-130')}
-<path d="M-66,-88 Q0,-104 66,-88 L68,-56 Q0,-42 -68,-56Z" fill="${dark(color, 0.18)}" opacity="0.6"/>${face(p, { y: -72, gap: 26, mouth: 'smile' })}</g>`;
-}
-
-/** A kindly inventor in goggles and a lab coat, his hair standing out with static. */
-export function inventor(p, { coat = '#3f9c97', skin = '#d9a47c', hair = '#d5d3dc' } = {}) {
-  const strands = Array.from({ length: 25 }, (_, i) => {
-    const angle = Math.PI * (1.1 + (i / 24) * 0.8) + (i % 2 ? 0.02 : -0.02);
-    const reach = i % 2 ? 150 : 134;
-    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-    return `M${(cos * 56).toFixed(1)},${(-66 + sin * 56).toFixed(1)} L${(cos * reach).toFixed(1)},${(-66 + sin * reach).toFixed(1)}`;
-  }).join(' ');
-  const goggle = (x) =>
-    `<circle cx="${x}" cy="-126" r="21" fill="#cfeef2" stroke="#8a5a34" stroke-width="8"/>`;
-  return `<g filter="url(#ink)"><path d="${strands}" fill="none" stroke="${dark(hair, 0.35)}" stroke-width="11" stroke-linecap="round"/><path d="${strands}" fill="none" stroke="${hair}" stroke-width="6" stroke-linecap="round"/>
-<path d="M-24,120 L-24,150 M24,120 L24,150" stroke="#4b4a63" stroke-width="28" stroke-linecap="round"/>
-<path d="M-50,18 L-104,-20" stroke="${dark(coat, 0.1)}" stroke-width="30" stroke-linecap="round"/><path d="M50,18 L104,-20" stroke="${dark(coat, 0.1)}" stroke-width="30" stroke-linecap="round"/>
-<circle cx="-112" cy="-28" r="15" fill="${skin}" ${ink(3)}/><circle cx="112" cy="-28" r="15" fill="${skin}" ${ink(3)}/>
-<path d="M-54,-8 C-60,50 -68,90 -72,128 L72,128 C68,90 60,50 54,-8Z" fill="${p.fill(coat)}" ${ink(4)}/><path d="M0,14 L0,126" ${ink(3)}/>
-<path d="M0,8 L-24,-4 L-24,20Z M0,8 L24,-4 L24,20Z" fill="#f2b84b" ${ink(3)}/>
-<circle cx="0" cy="-66" r="68" fill="${p.ball(skin)}" ${ink(4)}/><path d="M-66,-118 Q0,-138 66,-118" fill="none" stroke="#8a5a34" stroke-width="9"/>${goggle(-26)}${goggle(26)}${face(p, { y: -58, gap: 26, mouth: 'open' })}</g>`;
 }

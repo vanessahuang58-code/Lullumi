@@ -7,7 +7,9 @@ import { AccountForm, type AccountMode } from '@/account/AccountForm';
 import { ConsentStep } from '@/account/ConsentStep';
 import { nextPage } from '@/account/nextPage';
 import { accountsReady, getAccount } from '@/account/session';
+import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
+import { BackButton } from '@/ui/BackButton';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
 import { withEmail } from '@/ui/withEmail';
@@ -17,7 +19,7 @@ const titles: Readonly<Record<AccountMode, string>> = {
   login: 'Welcome back, grown-up',
 };
 
-/** The sign-up page: a free parent account. */
+/** The sign-up page: a free parent account, so the family can make more stories. */
 export function SignUp() {
   return <AccountPage mode="signup" />;
 }
@@ -32,20 +34,8 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
     <Page>
       <Screen.Screen options={{ title: titles[mode] }} />
       <Stack gap="5">
-        <Link href="/" asChild>
-          <Button
-            variant="ghost"
-            tone="neutral"
-            size="lg"
-            accessibilityLabel="Back home"
-            style={styles.back}
-          >
-            ←
-          </Button>
-        </Link>
-        <Text role="body" style={styles.fox} accessible={false}>
-          🦊
-        </Text>
+        <BackButton style={styles.back} />
+        <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         <Heading level="1" size="lg" style={styles.center}>
           {titles[mode]}
         </Heading>
@@ -62,7 +52,8 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  const leave = () => router.replace(next as never);
+  // Back to the page that sent the parent here, if it is still behind this one.
+  const leave = () => router.dismissTo(next as never);
 
   if (!accountsReady)
     return (
@@ -97,14 +88,10 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
       {mode === 'signup' ? (
         <>
           <Text role="body" tone="secondary" style={styles.center}>
-            It’s free. Here’s what we keep and why. Tap any line for more.
+            It’s free, and lets your family make more stories. Here’s what we keep and why. Tap any
+            line for more.
           </Text>
           <PromiseList />
-          <Link href="/privacy" asChild>
-            <Button variant="ghost" tone="accent" size="sm">
-              Read our full privacy policy
-            </Button>
-          </Link>
         </>
       ) : null}
       <AccountForm mode={mode} next={next} onDone={leave} />
@@ -118,11 +105,16 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
           {mode === 'signup' ? 'Already have an account?' : 'New to Lullumi?'}
         </Text>
         <Link
-          href={{ pathname: other === 'signup' ? '/signup' : '/login', params: { next } }}
+          // A new family with nowhere to go back to gets the whole setup: their child, then a character.
+          href={
+            other === 'signup' && !params.next
+              ? '/welcome'
+              : { pathname: other === 'signup' ? '/signup' : '/login', params: { next } }
+          }
           replace
           asChild
         >
-          <Button variant="ghost" tone="accent" size="sm">
+          <Button variant="soft" tone="accent" size="lg">
             {other === 'signup' ? 'Create an account' : 'Log in'}
           </Button>
         </Link>
@@ -142,6 +134,6 @@ export const forgotPassword =
 
 const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start' },
-  fox: { fontSize: 72, lineHeight: 84, textAlign: 'center' },
   center: { textAlign: 'center' },
+  middle: { alignSelf: 'center' },
 });

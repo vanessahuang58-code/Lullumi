@@ -61,15 +61,6 @@ ${cups.map((x) => `<rect x="${x - 7}" y="${x === 0 ? -70 : -56}" width="14" heig
 <ellipse cx="-50" cy="0" rx="56" ry="78" fill="${p.ball(o.color ?? '#f58a2a')}" ${ink(4)}/><ellipse cx="50" cy="0" rx="56" ry="78" fill="${p.ball(o.color ?? '#f58a2a')}" ${ink(4)}/><ellipse cx="0" cy="0" rx="56" ry="84" fill="${p.ball(light(o.color ?? '#f58a2a', 0.1))}" ${ink(4)}/>
 ${o.glow ? `<path d="M-50,-20 l18,-22 l18,22Z M14,-20 l18,-22 l18,22Z M-44,20 q44,40 88,0 q-44,16 -88,0Z" fill="#ffe08a" ${ink(2.5)}/>` : happy(p, -6, { mouth: 'smile' })}</g>`,
 
-  /** A dark wooden staircase; one step is really somebody hiding, with an eye open. */
-  stairs: (p) =>
-    `<g filter="url(#ink)">${[0, 1, 2, 3, 4]
-      .map((i) => {
-        const [x, y] = [-170 + i * 70, 90 - i * 62];
-        const hiding = i === 3;
-        return `<rect x="${x}" y="${y}" width="${230 - x}" height="62" rx="${hiding ? 16 : 3}" fill="${p.fill(hiding ? '#8d8496' : '#6b4a3a')}" ${ink(4)}/>${hiding ? `<circle cx="${x + 32}" cy="${y + 30}" r="15" fill="#ffd36a" ${ink(3)}/><circle cx="${x + 35}" cy="${y + 31}" r="6" fill="#2b1f3f"/>` : ''}`;
-      })
-      .join('')}</g>`,
   hauntedHouse: (
     p,
     o,
@@ -761,6 +752,9 @@ function edgeSpot(rand) {
 
 /** Small scattered things, drawn over the scene. */
 export const props = {
+  /** An emoji, big and softly glowing, at (x, y): `{ kind: 'emoji', icon, x, y }`. */
+  emoji: (p, _rand, { icon, x, y }) =>
+    `<circle cx="${f(x)}" cy="${f(y)}" r="120" fill="${p.glow('#fff8e6', 0.75)}"/><text x="${f(x)}" y="${f(y)}" font-family="Noto Color Emoji" font-size="150" text-anchor="middle" dominant-baseline="central">${icon.replace(/[&<>]/g, '')}</text>`,
   confetti: (p, rand) =>
     Array.from(
       { length: 50 },

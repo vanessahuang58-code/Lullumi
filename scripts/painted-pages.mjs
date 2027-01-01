@@ -2,6 +2,7 @@
 // that file by hand. To give a book painted pages: save one square 1200px WebP
 // per page as assets/books/<story id>/page-01.webp onward, then run
 //   node scripts/painted-pages.mjs
+// Then mark its fire, water, vapor and shiny things: scripts/moving/README.md.
 // The first page becomes the book's cover, so this also removes its drawn one.
 // The app loads the pictures from https://pictures.lullumi.app, not from the
 // website's own files: publishing sends new ones there (upload-pages.mjs).

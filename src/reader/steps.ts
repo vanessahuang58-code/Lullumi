@@ -1,31 +1,49 @@
 import type { StarterStory } from '@/stories/starter';
 
 /**
- * One screen of a book after its cover: a page, a question for the child, the
- * rest-or-continue moment of a bedtime book, or the ending.
+ * One screen of a book after its cover: a page (or two read together), a question for the child, the
+ * rest-or-continue moment of a book read at night, or the ending.
  */
 export type Step =
-  | { readonly kind: 'page'; readonly page: number }
+  | { readonly kind: 'page'; readonly pages: readonly number[] }
   | { readonly kind: 'choice'; readonly choice: number }
   | { readonly kind: 'rest' }
   | { readonly kind: 'end' };
 
 /**
- * Pages a bedtime book reads before asking whether to keep going or bookmark
+ * Pages a book read at night goes through before asking whether to keep going or bookmark
  * it for tomorrow; a book this long or shorter just ends.
  */
 export const pagesBeforeRest = 8;
 
+/** How a book reads: Night mode has the rest moment and asks fewer questions. */
+interface StepOptions {
+  /** Pause for rest-or-continue after eight pages. */
+  readonly rest: boolean;
+  /** How many of the book's questions the child answers; the story picks the rest. */
+  readonly questions: number;
+  /** Show two pages at once, wherever no question or rest comes between them. */
+  readonly inPairs?: boolean;
+}
+
 /** Every step of the book, in reading order. Pages count from 0. */
-export function bookSteps(story: StarterStory): readonly Step[] {
+export function bookSteps(
+  story: StarterStory,
+  { rest, questions, inPairs = false }: StepOptions,
+): readonly Step[] {
   const steps: Step[] = [];
   const pageCount = story.scenes.length;
   for (let page = 0; page < pageCount; page++) {
-    steps.push({ kind: 'page', page });
+    const before = steps.at(-1);
+    if (inPairs && before?.kind === 'page' && before.pages.length === 1) {
+      steps[steps.length - 1] = { kind: 'page', pages: [...before.pages, page] };
+    } else {
+      steps.push({ kind: 'page', pages: [page] });
+    }
     const read = page + 1;
     const choice = story.choices?.findIndex((c) => c.afterPage === read) ?? -1;
-    if (choice >= 0) steps.push({ kind: 'choice', choice });
-    if (story.mood === 'bedtime' && read === pagesBeforeRest && pageCount > read) {
+    if (choice >= 0 && choice < questions) steps.push({ kind: 'choice', choice });
+    if (rest && read === pagesBeforeRest && pageCount > read) {
       steps.push({ kind: 'rest' });
     }
   }
@@ -33,13 +51,11 @@ export function bookSteps(story: StarterStory): readonly Step[] {
   return steps;
 }
 
-/**
- * The step a saved place reopens at, or 0 for the cover. Places are saved at the rest moment, so a
- * book without one, as when read by day, starts over. So does a book whose saved place is gone
- * because it changed shape.
- */
-export function resumeStep(steps: readonly Step[], saved: number): number {
-  return steps.some((step) => step.kind === 'rest') && saved < steps.length - 1 ? saved : 0;
+/** How many of the book's pages come before a step. */
+export function pagesBefore(steps: readonly Step[], at: number): number {
+  return steps
+    .slice(0, at)
+    .reduce((count, step) => count + (step.kind === 'page' ? step.pages.length : 0), 0);
 }
 
 /** How far into a book a child has got: answers so far, and past the rest moment or not. */
@@ -74,4 +90,19 @@ export function pickedLine(
   const choice = story.choices?.findIndex((c) => c.afterPage === page) ?? -1;
   if (choice < 0) return undefined;
   return story.choices?.[choice]?.options[picks[choice] ?? -1]?.line;
+}
+
+/**
+ * The answers so far, with the story's own pick (the first answer) for each
+ * question the child isn't asked.
+ */
+export function withStoryPicks(
+  story: StarterStory,
+  questions: number,
+  picks: readonly number[],
+): readonly number[] {
+  return (story.choices ?? []).map((_, choice) => {
+    const pick = picks[choice] ?? -1;
+    return choice >= questions && pick < 0 ? 0 : pick;
+  });
 }
