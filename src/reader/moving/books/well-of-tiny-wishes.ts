@@ -37,7 +37,7 @@ const pages: MovingPages = new Map([
     {
       cutOuts: {
         sheet: { picture: sheet16, size: [600, 64] },
-        glow: [{ box: [750, -11, 130, 130], crop: [0, 0, 64, 64] }],
+        glow: [{ box: [761, 0, 108, 108], crop: [0, 0, 64, 64] }],
       },
     },
   ],

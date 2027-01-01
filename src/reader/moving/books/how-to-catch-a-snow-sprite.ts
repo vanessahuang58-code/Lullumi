@@ -13,8 +13,8 @@ const pages: MovingPages = new Map([
     9,
     {
       cutOuts: {
-        sheet: { picture: sheet9, size: [600, 80] },
-        vapor: [{ box: [478, 560, 113, 130], crop: [0, 0, 240, 80], flow: [57, 0] }],
+        sheet: { picture: sheet9, size: [600, 240] },
+        vapor: [{ box: [480, 550, 65, 120], crop: [0, 0, 80, 240], flow: [0, -60] }],
       },
     },
   ],
@@ -57,7 +57,7 @@ const pages: MovingPages = new Map([
     {
       cutOuts: {
         sheet: { picture: sheet33, size: [600, 240] },
-        vapor: [{ box: [1000, 520, 190, 160], crop: [0, 0, 80, 240], flow: [0, -80] }],
+        vapor: [{ box: [1030, 500, 80, 240], crop: [0, 0, 80, 240], flow: [0, -120] }],
       },
     },
   ],
