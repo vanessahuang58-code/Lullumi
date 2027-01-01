@@ -12,6 +12,7 @@ import {
 import { removeBlocked } from '@/safety/blockedWords';
 import { loadSaved, save } from '@/storage/device';
 import { bookLengths, type BookLength } from '@/storyMaker/types';
+import type { Mood } from '@/stories/catalog';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
 import { grow } from './autopilot';
@@ -279,6 +280,8 @@ export interface OpenBook {
   readonly page: number;
   /** A book read before, or one a family without an account is trying: it never keeps other books shut. */
   readonly optional: boolean;
+  /** The shelf it was read from, as some books are on both. */
+  readonly mood?: Mood;
 }
 
 /** The books a child is partway through, the last one read first. */
@@ -295,9 +298,9 @@ export class OpenBooks extends Entity {
     return {
       id: 'open',
       books: books.flatMap((saved) => {
-        const { book, page, optional } = saved ?? {};
+        const { book, page, optional, mood } = saved ?? {};
         return typeof book === 'string' && Number.isInteger(page) && page! > 0
-          ? [{ book, page: page!, optional: optional === true }]
+          ? [{ book, page: page!, optional: optional === true, mood }]
           : [];
       }),
     };
@@ -320,13 +323,13 @@ export const getOpenBooks = new Endpoint(async () => ({ id: 'open', books: saved
 
 /** Saves the place in a book, which makes it an open one; back at page 0 it is open no more. */
 export const savePlace = new Endpoint(
-  async ({ optional, ...bookmark }: BookmarkValues & Pick<OpenBook, 'optional'>) => {
+  async ({ optional, mood, ...bookmark }: BookmarkValues & Pick<OpenBook, 'optional' | 'mood'>) => {
     save(bookmarkName(bookmark.id), bookmark);
     const others = savedOpenBooks().filter(({ book }) => book !== bookmark.id);
     const { id: book, page } = bookmark;
     return {
       bookmark,
-      open: saveOpenBooks(page > 0 ? [{ book, page, optional }, ...others] : others),
+      open: saveOpenBooks(page > 0 ? [{ book, page, optional, mood }, ...others] : others),
     };
   },
   { schema: { bookmark: Bookmark, open: OpenBooks }, name: 'savePlace', sideEffect: true },

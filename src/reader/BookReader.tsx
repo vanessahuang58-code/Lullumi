@@ -330,12 +330,13 @@ function BookFlow({
   const optional = !!reads[story.id] || (trying && book.cast !== undefined);
   // A book on both shelves goes by the time it is opened.
   const mood = moodsOf(story).length > 1 ? moodAt[night ? 'night' : 'day'] : story.mood;
-  const unfinished = useOpenBooks(mood).filter((left) => !left.optional);
+  const openBooks = useOpenBooks();
+  const unfinished = openBooks.filter((left) => !left.optional && left.readAs === mood);
   const waits =
     !optional &&
     modes.unfinishedBooks !== null &&
     unfinished.length >= modes.unfinishedBooks &&
-    !unfinished.some(({ id }) => id === story.id);
+    !openBooks.some(({ id }) => id === story.id);
 
   /** Shows a step, and keeps it as the place to come back to until the book is finished. */
   function moveTo(step: number, picks = progress.picks) {
@@ -349,7 +350,7 @@ function BookFlow({
     const page = last?.pages[0];
     // The first page is no place to go back to, and turning back to it keeps the last one.
     if (!page) return;
-    void ctrl.fetch(savePlace, { id: story.id, page, picks, optional });
+    void ctrl.fetch(savePlace, { id: story.id, page, picks, optional, mood });
   }
 
   /** Saves what the cover changed, with the name box's text once any blocked words are out. */
@@ -388,7 +389,7 @@ function BookFlow({
    */
   function finishBook() {
     if (earned) return;
-    void ctrl.fetch(savePlace, { id: story.id, page: 0, picks: [], optional });
+    void ctrl.fetch(savePlace, { id: story.id, page: 0, picks: [], optional, mood });
     const reading = {
       story: story.id,
       pages: steps.filter((step) => step.kind === 'page').length,

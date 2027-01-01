@@ -587,8 +587,9 @@ describe('Reader', () => {
   });
 
   describe('with books left partway', () => {
-    const stars = { book: 'night-the-stars-fell-down', page: 1, optional: false };
-    const poppy = { book: 'star-who-couldnt-fall-asleep', page: 3, optional: false };
+    const left = { optional: false, mood: 'bedtime' };
+    const stars = { ...left, book: 'night-the-stars-fell-down', page: 1 };
+    const poppy = { ...left, book: 'star-who-couldnt-fall-asleep', page: 3 };
 
     /** A grown-up answers their quick question. */
     function askToSwap() {
@@ -646,6 +647,16 @@ describe('Reader', () => {
       await opens();
     });
 
+    it('opens one left by day at bedtime too', async () => {
+      save('open-books', [
+        stars,
+        poppy,
+        { ...left, book: 'collected-clouds', page: 2, mood: 'daytime' },
+      ]);
+      renderReader('collected-clouds');
+      expect(await screen.findByRole('button', { name: /how to read it/ })).toBeTruthy();
+    });
+
     it('asks to finish the one book when a grown-up allows one', async () => {
       setMode({ unfinishedBooks: 1 });
       save('open-books', [stars]);
@@ -666,8 +677,13 @@ describe('Reader', () => {
       await opens();
     });
 
-    it('counts a book on both shelves with the other bedtime books', async () => {
-      save('open-books', [stars, { book: 'collected-clouds', page: 2, optional: false }]);
+    it('counts a book on both shelves for the time of day it was read', async () => {
+      const both = { ...left, book: 'collected-clouds', page: 2 };
+      save('open-books', [stars, { ...both, mood: 'daytime' }]);
+      renderReader('night-bakery');
+      await opens();
+      cleanup();
+      save('open-books', [stars, both]);
       renderReader('night-bakery');
       expect(await screen.findByText('Let’s finish one first!')).toBeTruthy();
     });

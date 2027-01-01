@@ -46,13 +46,13 @@ describe('Bookmark', () => {
 
 describe('savePlace', () => {
   it('keeps each book open until it is finished, the last one read first', async () => {
-    const left = { picks: [], optional: false };
+    const left = { picks: [], optional: false, mood: 'daytime' } as const;
     await savePlace({ ...left, id: 'a', page: 3 });
     await savePlace({ ...left, id: 'b', page: 2, optional: true });
     await savePlace({ ...left, id: 'a', page: 4 });
     const [a, b] = [
-      { book: 'a', page: 4, optional: false },
-      { book: 'b', page: 2, optional: true },
+      { book: 'a', page: 4, optional: false, mood: 'daytime' },
+      { book: 'b', page: 2, optional: true, mood: 'daytime' },
     ];
     expect((await getOpenBooks()).books).toEqual([a, b]);
     await savePlace({ ...left, id: 'a', page: 0 });
