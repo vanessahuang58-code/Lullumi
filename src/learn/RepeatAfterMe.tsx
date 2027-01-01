@@ -129,10 +129,10 @@ export function RepeatAfterMe({
       return (
         <Stack gap="3" align="center">
           <Inline gap="3" align="center" wrap="nowrap">
+            <ReadToMe size="small" text={check} />
             <Text role="headingSm" style={styles.shrink}>
               {check}
             </Text>
-            <ReadToMe size="small" text={check} />
           </Inline>
           <Inline gap="3" justify="center" wrap="wrap">
             <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={onSaid}>

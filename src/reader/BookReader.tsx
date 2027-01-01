@@ -67,6 +67,7 @@ import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { SpeakerInLine } from '@/ui/SpeakerInLine';
 import { tapSize } from '@/ui/tapSize';
 import { schoolGrades, stretchedGrade, wordStretches, type SchoolGrade } from '@/words/grades';
 
@@ -608,6 +609,24 @@ function BookFlow({
     })
     .join('\n');
 
+  // In front of each page's first sentence, where websites put it (Vanessa, 1-1).
+  const hear = (
+    <SpeakerInLine
+      on={along}
+      label={along ? copy.stopReading : copy.readThisPage}
+      dim={night}
+      onPress={() => {
+        // At night the narrator starts over, so the page still waits for it.
+        if (night) {
+          setReplay(replay + 1);
+          setResting(undefined);
+        } else {
+          setReadingAlong(!readingAlong);
+        }
+      }}
+    />
+  );
+
   function renderStep(step: Step, at: number) {
     switch (step.kind) {
       case 'page': {
@@ -624,6 +643,7 @@ function BookFlow({
             onWord={openWord}
             markNewWords={english}
             saved={savedWords}
+            hear={hear}
           />
         );
       }
@@ -702,15 +722,15 @@ function BookFlow({
                   language={language}
                   otherwise={
                     <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                      <Text role="body" style={[styles.center, styles.shrink]}>
-                        {inTheMorning}
-                      </Text>
                       <ReadToMe
                         size="small"
                         language={language}
                         text={inTheMorning}
                         label={copy.readItToMe}
                       />
+                      <Text role="body" style={[styles.center, styles.shrink]}>
+                        {inTheMorning}
+                      </Text>
                     </Inline>
                   }
                 />
@@ -720,15 +740,15 @@ function BookFlow({
                 {earned ? (
                   <>
                     <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                      <Text style={[styles.center, styles.shrink, styles.won]}>
-                        {stickerWords[language].earned[earned]}
-                      </Text>
                       <ReadToMe
                         size="small"
                         language={language}
                         text={stickerWords[language].earned[earned]}
                         label={copy.readItToMe}
                       />
+                      <Text style={[styles.center, styles.shrink, styles.won]}>
+                        {stickerWords[language].earned[earned]}
+                      </Text>
                     </Inline>
                     <Inline justify="center">
                       {earned === 'tryAloud' ? (
@@ -821,26 +841,6 @@ function BookFlow({
           onPress={() => setPlace({ at: 'cover' })}
         >
           ✕
-        </Button>
-        <Button
-          variant="ghost"
-          tone="neutral"
-          size="lg"
-          accessibilityLabel={
-            currentText !== undefined && along ? copy.stopReading : copy.readThisPage
-          }
-          disabled={currentText === undefined}
-          onPress={() => {
-            // At night the narrator starts over, so the page still waits for it.
-            if (night) {
-              setReplay(replay + 1);
-              setResting(undefined);
-            } else {
-              setReadingAlong(!readingAlong);
-            }
-          }}
-        >
-          {currentText !== undefined && along ? '⏹️' : '🔊'}
         </Button>
         <Button
           variant={hearing || dayResting ? 'outline' : 'soft'}
@@ -1122,15 +1122,15 @@ function Cover({
   );
   const about = (
     <Inline gap="3" align="center" wrap="nowrap">
-      <Text role="body" tone="secondary" style={styles.blurb}>
-        {blurb}
-      </Text>
       <ReadToMe
         size="small"
         text={`${story.title}. ${blurb}`}
         language={book.language}
         label={copy.readItToMe}
       />
+      <Text role="body" tone="secondary" style={styles.blurb}>
+        {blurb}
+      </Text>
       <HeartButton story={story.id} label={copy.keepInMyLibrary} night={night} />
     </Inline>
   );
@@ -1282,15 +1282,17 @@ function RestOrContinue({
           🌙
         </Text>
         <BookHero hero={book.hero} show="face" size={96} />
-        <Heading level="2" size="sm" style={styles.ask}>
-          {copy.journey(name)}
-        </Heading>
-        <ReadToMe
-          size="small"
-          text={`${copy.journey(name)} ${copy.keepGoing}. ${copy.saveMyPlace}.`}
-          language={book.language}
-          label={copy.readItToMe}
-        />
+        <Inline gap="3" align="center" justify="center" wrap="nowrap">
+          <ReadToMe
+            size="small"
+            text={`${copy.journey(name)} ${copy.keepGoing}. ${copy.saveMyPlace}.`}
+            language={book.language}
+            label={copy.readItToMe}
+          />
+          <Heading level="2" size="sm" style={[styles.ask, styles.shrink]}>
+            {copy.journey(name)}
+          </Heading>
+        </Inline>
         <Stack gap="3" align="stretch" style={styles.answers}>
           <Button tone="accent" variant="soft" size="lg" onPress={onKeepGoing}>
             {copy.keepGoing}
@@ -1334,19 +1336,21 @@ function Ending({
           {icon}
         </Text>
         <BookHero hero={book.hero} show="whole" size={240} />
-        <GlowHeading level="2" size="lg" style={styles.center}>
-          {title}
-        </GlowHeading>
+        <Inline gap="3" align="center" justify="center" wrap="nowrap">
+          <ReadToMe
+            size="small"
+            text={`${title} ${note}`}
+            language={book.language}
+            label={copy.readItToMe}
+          />
+          <GlowHeading level="2" size="lg" style={[styles.center, styles.shrink]}>
+            {title}
+          </GlowHeading>
+        </Inline>
         {first}
         <Text role="bodySm" tone="secondary" style={styles.center}>
           {note}
         </Text>
-        <ReadToMe
-          size="small"
-          text={`${title} ${note}`}
-          language={book.language}
-          label={copy.readItToMe}
-        />
         {children}
         <Inline gap="3" wrap="wrap" justify="center">
           {onAgain ? (

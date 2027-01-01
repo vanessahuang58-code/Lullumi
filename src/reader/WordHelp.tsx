@@ -1,4 +1,5 @@
 import { a11yState, Button, Dialog, Inline, Stack, Text, useTheme } from '@reactive/silk-native';
+import type { ReactNode } from 'react';
 import { StyleSheet, Text as Words } from 'react-native';
 
 import { say } from '@/reading/speech';
@@ -28,6 +29,7 @@ export function PageWords({
   follow = false,
   secondary = false,
   big = false,
+  lead,
 }: {
   readonly text: string;
   /** Opens a word's card; leave out where words can't be tapped. */
@@ -44,6 +46,8 @@ export function PageWords({
   readonly secondary?: boolean;
   /** For words with a side of the screen to themselves: they grow with a big screen. */
   readonly big?: boolean;
+  /** Stands before the first word, in its line. */
+  readonly lead?: ReactNode;
 }) {
   const { semantic } = useTheme().theme;
   const { accent, success } = semantic.color.tones;
@@ -54,37 +58,41 @@ export function PageWords({
       tone={secondary ? 'secondary' : undefined}
       style={[styles.words, big && styles.bigWords, secondary && styles.line]}
     >
-      {tokens(text).map((token, at) => {
-        const lit = glowing?.[at] === true;
-        const star = saved?.has(token.word) === true;
-        const dotted = onWord !== undefined && markNewWords && !star && isNewWord(token.word);
-        const style = [
-          dotted && [styles.dotted, { textDecorationColor: accent.border }],
-          star && { color: accent.text, fontWeight: '700' as const },
-          lit && { backgroundColor: light.subtle, color: light.text },
-        ];
-        const mark = star ? <Words style={styles.star}>⭐</Words> : null;
-        const space = at > 0 ? ' ' : '';
-        const press = onWord !== undefined && token.word !== '';
-        return (
-          <Words key={at}>
-            {space}
-            <Words
-              // The first glowing word gets the ref, so each new glow scrolls once.
-              ref={follow && lit && glowing[at - 1] !== true ? bringIntoView : undefined}
-              style={style}
-              {...(press && {
-                accessibilityRole: 'button' as const,
-                accessibilityLabel: `Hear the word ${token.word}`,
-                onPress: () => onWord(token.word, token.text),
-              })}
-            >
-              {token.text}
-              {mark}
+      {lead}
+      {/* One piece of their own, so a speaker in front isn't part of the words. */}
+      <Words>
+        {tokens(text).map((token, at) => {
+          const lit = glowing?.[at] === true;
+          const star = saved?.has(token.word) === true;
+          const dotted = onWord !== undefined && markNewWords && !star && isNewWord(token.word);
+          const style = [
+            dotted && [styles.dotted, { textDecorationColor: accent.border }],
+            star && { color: accent.text, fontWeight: '700' as const },
+            lit && { backgroundColor: light.subtle, color: light.text },
+          ];
+          const mark = star ? <Words style={styles.star}>⭐</Words> : null;
+          const space = at > 0 ? ' ' : '';
+          const press = onWord !== undefined && token.word !== '';
+          return (
+            <Words key={at}>
+              {space}
+              <Words
+                // The first glowing word gets the ref, so each new glow scrolls once.
+                ref={follow && lit && glowing[at - 1] !== true ? bringIntoView : undefined}
+                style={style}
+                {...(press && {
+                  accessibilityRole: 'button' as const,
+                  accessibilityLabel: `Hear the word ${token.word}`,
+                  onPress: () => onWord(token.word, token.text),
+                })}
+              >
+                {token.text}
+                {mark}
+              </Words>
             </Words>
-          </Words>
-        );
-      })}
+          );
+        })}
+      </Words>
     </Text>
   );
 }

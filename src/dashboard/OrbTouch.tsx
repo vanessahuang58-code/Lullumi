@@ -1,6 +1,5 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
@@ -13,15 +12,11 @@ import { Astronaut, astronautHand } from '@/avatar/Astronaut';
 import { getAvatarLook } from '@/avatar/look';
 import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
-import { getReaderSettings, nameSoundOf } from '@/reader/settings';
-import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
-import { library } from '@/stories/library';
-import { blurbFor } from '@/stories/starter/reading';
-import { brand, playful, reward } from '@/theme/palette';
+import { brand, lumiverse, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
-import { ReadToMe } from '@/ui/ReadToMe';
 
 import { afloat } from './afloat';
+import { BookIntro } from './BookIntro';
 import { pane } from './pane';
 import { Ring } from './Ring';
 import { Sky } from './Sky';
@@ -167,17 +162,7 @@ export function OrbTouch({
 /** The book, its cover swinging open on what the story is about. */
 function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
   const still = useReducedMotion();
-  const router = useRouter();
   const { width, height } = useWindowDimensions();
-  const settings = useSuspense(getReaderSettings);
-  const first = settings.name.trim().split(/\s/)[0]!;
-  // How a grown-up picked the whole name to sound says nothing of its first part.
-  const nameSound = first === settings.name.trim() ? nameSoundOf(settings) : undefined;
-  useStoryteller('day', first, nameSound);
-  const about = library.find((entry) => entry.id === star.story)?.blurb ?? '';
-  const intro = blurbFor(about, first, 'your child');
-  // A friend in the book can have the child's name.
-  useRecordings(`${star.title}. ${about}`, true);
   const tall = height > width;
   const page = tall
     ? { width: Math.min(width - 48, 420), height: Math.min(height * 0.66, 560) }
@@ -192,22 +177,7 @@ function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClo
         ]}
       >
         <View style={[styles.paper, StyleSheet.absoluteFill]}>
-          <Text role="heading" style={styles.bookTitle}>
-            {star.title}
-          </Text>
-          <Text style={styles.intro}>{intro}</Text>
-          <View style={styles.speaker}>
-            <ReadToMe size="small" text={`${star.title}. ${intro}`} label="Read it to me" />
-          </View>
-          <Pressable
-            accessibilityRole="link"
-            onPress={() =>
-              router.navigate({ pathname: '/read', params: { book: star.story, from: 'map' } })
-            }
-            style={styles.start}
-          >
-            <Text style={styles.startWords}>Start the story</Text>
-          </Pressable>
+          <BookIntro star={star} padding={28} />
         </View>
         <Animated.View
           pointerEvents="none"
@@ -272,7 +242,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
   },
   title: {
-    fontFamily: playful,
+    fontFamily: lumiverse.title,
     fontWeight: 600,
     fontSize: 25,
     lineHeight: 32,
@@ -309,32 +279,9 @@ const styles = StyleSheet.create({
   reading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22 },
   paper: {
     borderRadius: 18,
-    padding: 28,
-    gap: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundImage: 'linear-gradient(90deg, #ecd9b4 0, #fff6e2 9%, #fff9ec)',
     boxShadow: '0 18px 50px rgba(8, 2, 50, 0.55), 0 0 60px rgba(255, 214, 150, 0.5)',
   },
-  bookTitle: {
-    fontFamily: playful,
-    fontWeight: 600,
-    fontSize: 27,
-    lineHeight: 34,
-    textAlign: 'center',
-    color: '#432893',
-  },
-  intro: { fontSize: 20, lineHeight: 30, textAlign: 'center', color: '#3a2c66' },
-  speaker: { alignSelf: 'center' },
-  start: {
-    minHeight: 54,
-    justifyContent: 'center',
-    paddingHorizontal: 30,
-    borderRadius: 27,
-    backgroundImage: brand.spark,
-    boxShadow: `0 0 24px ${brand.violetGlow}`,
-  },
-  startWords: { fontFamily: playful, fontWeight: 600, fontSize: 20, color: '#ffffff' },
   cover: { transformOrigin: '0% 50%', transformStyle: 'preserve-3d' } as object,
   turned: { transform: [{ perspective: 1600 }, { rotateY: '-180deg' }] },
   gone: { opacity: 0 },
@@ -359,7 +306,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(30, 16, 92, 0.86)',
   },
   coverTitle: {
-    fontFamily: playful,
+    fontFamily: lumiverse.title,
     fontWeight: 600,
     fontSize: 24,
     lineHeight: 30,
@@ -367,7 +314,7 @@ const styles = StyleSheet.create({
     color: '#ffffff',
   },
   close: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 18 },
-  closeWords: { fontFamily: playful, fontSize: 18, color: brand.moonlight },
+  closeWords: { fontFamily: lumiverse.words, fontSize: 18, color: brand.moonlight },
 });
 
 const softly = cubicBezier(0.37, 0, 0.63, 1);

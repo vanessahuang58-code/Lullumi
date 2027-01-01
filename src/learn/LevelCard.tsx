@@ -28,6 +28,7 @@ export function LevelCard({
 }) {
   return (
     <Inline gap="3" align="center" wrap="nowrap">
+      <ReadToMe size="small" text={`${title}. ${blurb}`} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Level ${number}: ${title}`}
@@ -55,7 +56,6 @@ export function LevelCard({
           ) : null}
         </Stack>
       </Pressable>
-      <ReadToMe size="small" text={`${title}. ${blurb}`} />
     </Inline>
   );
 }

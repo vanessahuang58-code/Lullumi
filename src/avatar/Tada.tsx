@@ -72,12 +72,12 @@ export function Tada({
     >
       {room.w > 0 ? <Confetti {...room} still={still} layer="behind" /> : null}
       <View style={styles.top}>
+        <ReadToMe size="small" text={allWords} />
         <Animated.View style={[styles.rising, !still && moving.pop]}>
           <Text role="headingXl" aria-level={1} style={[styles.tada, lit]}>
             Ta-da!
           </Text>
         </Animated.View>
-        <ReadToMe size="small" text={allWords} />
       </View>
       <View
         style={styles.stage}
