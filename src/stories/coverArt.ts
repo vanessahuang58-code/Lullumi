@@ -18,6 +18,7 @@ import coverAuntiePlumblyPacksOneMoreBite from '@/assets/covers/auntie-plumbly-p
 import coverAureliaHighcrestThrowsAwayTheUntidyOnes from '@/assets/covers/aurelia-highcrest-throws-away-the-untidy-ones.webp';
 import coverAvocadoWhoLostHerPit from '@/assets/covers/avocado-who-lost-her-pit.webp';
 import coverBabyBrothersVeryLoudDay from '@/assets/covers/baby-brothers-very-loud-day.webp';
+import coverBackyardCampingOnMars from '@/assets/covers/backyard-camping-on-mars.webp';
 import coverBadgeForBeingBrave from '@/assets/covers/badge-for-being-brave.webp';
 import coverBadgerAndTheBigMad from '@/assets/covers/badger-and-the-big-mad.webp';
 import coverBaguetteBand from '@/assets/covers/baguette-band.webp';
@@ -78,7 +79,6 @@ import coverClubhouseInTheClouds from '@/assets/covers/clubhouse-in-the-clouds.w
 import coverCookieJarThatBurped from '@/assets/covers/cookie-jar-that-burped.webp';
 import coverCorneliusDroopwhistleHasAStoryAboutThat from '@/assets/covers/cornelius-droopwhistle-has-a-story-about-that.webp';
 import coverCousinRozOnlyBrushesOnRaceDay from '@/assets/covers/cousin-roz-only-brushes-on-race-day.webp';
-import coverCowpokeAndRunawayTriceratops from '@/assets/covers/cowpoke-and-runaway-triceratops.webp';
 import coverCraftBoxKitten from '@/assets/covers/craft-box-kitten.webp';
 import coverCrayonWhoColoredOutsideTheLines from '@/assets/covers/crayon-who-colored-outside-the-lines.webp';
 import coverCressidaPottinghamSaysAndThen from '@/assets/covers/cressida-pottingham-says-and-then.webp';
@@ -226,7 +226,6 @@ import coverHowToBeAFancyFly from '@/assets/covers/how-to-be-a-fancy-fly.webp';
 import coverHowToBeEverythingAtOnce from '@/assets/covers/how-to-be-everything-at-once.webp';
 import coverHowToBuildATrapForABirthdayWish from '@/assets/covers/how-to-build-a-trap-for-a-birthday-wish.webp';
 import coverHowToCatchAHareByDunstableFlopjowl from '@/assets/covers/how-to-catch-a-hare-by-dunstable-flopjowl.webp';
-import coverHowToCatchASnowSprite from '@/assets/covers/how-to-catch-a-snow-sprite.webp';
 import coverHowToCureAbsolutelyEverything from '@/assets/covers/how-to-cure-absolutely-everything.webp';
 import coverHowToDeliverTheQueensGoldenSpoons from '@/assets/covers/how-to-deliver-the-queens-golden-spoons.webp';
 import coverHowToEscapeABathByRingwaldFiddlesby from '@/assets/covers/how-to-escape-a-bath-by-ringwald-fiddlesby.webp';
@@ -565,7 +564,6 @@ import coverVincenzoPlushwoolLooksInEverySpoon from '@/assets/covers/vincenzo-pl
 import coverWaffleWhoWantedSquares from '@/assets/covers/waffle-who-wanted-squares.webp';
 import coverWallopSlurpwellWillDrinkTheWholePond from '@/assets/covers/wallop-slurpwell-will-drink-the-whole-pond.webp';
 import coverWalterPeerwellDidNotSeeThatComing from '@/assets/covers/walter-peerwell-did-not-see-that-coming.webp';
-import coverWellOfTinyWishes from '@/assets/covers/well-of-tiny-wishes.webp';
 import coverWellingtonPuddinghamIsVeryImportantHere from '@/assets/covers/wellington-puddingham-is-very-important-here.webp';
 import coverWendelineTwitchwhiskerHasNoClaws from '@/assets/covers/wendeline-twitchwhisker-has-no-claws.webp';
 import coverWhatDidTeacherKongSay from '@/assets/covers/what-did-teacher-kong-say.webp';
@@ -624,6 +622,7 @@ export const coverArt: Readonly<Record<string, number>> = {
   'aurelia-highcrest-throws-away-the-untidy-ones': coverAureliaHighcrestThrowsAwayTheUntidyOnes,
   'avocado-who-lost-her-pit': coverAvocadoWhoLostHerPit,
   'baby-brothers-very-loud-day': coverBabyBrothersVeryLoudDay,
+  'backyard-camping-on-mars': coverBackyardCampingOnMars,
   'badge-for-being-brave': coverBadgeForBeingBrave,
   'badger-and-the-big-mad': coverBadgerAndTheBigMad,
   'baguette-band': coverBaguetteBand,
@@ -684,7 +683,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'cookie-jar-that-burped': coverCookieJarThatBurped,
   'cornelius-droopwhistle-has-a-story-about-that': coverCorneliusDroopwhistleHasAStoryAboutThat,
   'cousin-roz-only-brushes-on-race-day': coverCousinRozOnlyBrushesOnRaceDay,
-  'cowpoke-and-runaway-triceratops': coverCowpokeAndRunawayTriceratops,
   'craft-box-kitten': coverCraftBoxKitten,
   'crayon-who-colored-outside-the-lines': coverCrayonWhoColoredOutsideTheLines,
   'cressida-pottingham-says-and-then': coverCressidaPottinghamSaysAndThen,
@@ -840,7 +838,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'how-to-be-everything-at-once': coverHowToBeEverythingAtOnce,
   'how-to-build-a-trap-for-a-birthday-wish': coverHowToBuildATrapForABirthdayWish,
   'how-to-catch-a-hare-by-dunstable-flopjowl': coverHowToCatchAHareByDunstableFlopjowl,
-  'how-to-catch-a-snow-sprite': coverHowToCatchASnowSprite,
   'how-to-cure-absolutely-everything': coverHowToCureAbsolutelyEverything,
   'how-to-deliver-the-queens-golden-spoons': coverHowToDeliverTheQueensGoldenSpoons,
   'how-to-escape-a-bath-by-ringwald-fiddlesby': coverHowToEscapeABathByRingwaldFiddlesby,
@@ -1188,7 +1185,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'waffle-who-wanted-squares': coverWaffleWhoWantedSquares,
   'wallop-slurpwell-will-drink-the-whole-pond': coverWallopSlurpwellWillDrinkTheWholePond,
   'walter-peerwell-did-not-see-that-coming': coverWalterPeerwellDidNotSeeThatComing,
-  'well-of-tiny-wishes': coverWellOfTinyWishes,
   'wellington-puddingham-is-very-important-here': coverWellingtonPuddinghamIsVeryImportantHere,
   'wendeline-twitchwhisker-has-no-claws': coverWendelineTwitchwhiskerHasNoClaws,
   'what-did-teacher-kong-say': coverWhatDidTeacherKongSay,
