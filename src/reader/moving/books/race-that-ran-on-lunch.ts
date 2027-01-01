@@ -1,10 +1,33 @@
 // Made by scripts/moving/cut.py; do not edit.
+import sheet2 from '@/assets/moving/race-that-ran-on-lunch/page-02.webp';
+import sheet10 from '@/assets/moving/race-that-ran-on-lunch/page-10.webp';
 import sheet11 from '@/assets/moving/race-that-ran-on-lunch/page-11.webp';
+import sheet12 from '@/assets/moving/race-that-ran-on-lunch/page-12.webp';
+import sheet14 from '@/assets/moving/race-that-ran-on-lunch/page-14.webp';
 import sheet15 from '@/assets/moving/race-that-ran-on-lunch/page-15.webp';
 
 import type { MovingPages } from '../types';
 
 const pages: MovingPages = new Map([
+  [
+    2,
+    {
+      cutOuts: {
+        sheet: { picture: sheet2, size: [600, 80] },
+        vapor: [{ box: [605, 20, 180, 80], crop: [0, 0, 240, 80], flow: [90, 0] }],
+      },
+    },
+  ],
+  [
+    10,
+    {
+      cutOuts: {
+        sheet: { picture: sheet10, size: [600, 80] },
+        water: [{ box: [669, 213, 73, 43], crop: [244, 0, 73, 43], flow: [-3, 11] }],
+        vapor: [{ box: [274, 20, 213, 90], crop: [0, 0, 240, 80], flow: [107, 0] }],
+      },
+    },
+  ],
   [
     11,
     {
@@ -15,6 +38,24 @@ const pages: MovingPages = new Map([
           { box: [805, 202, 70, 87], crop: [0, 0, 80, 240], flow: [0, -43] },
           { box: [44, 320, 173, 90], crop: [84, 0, 240, 80], flow: [87, 0] },
         ],
+      },
+    },
+  ],
+  [
+    12,
+    {
+      cutOuts: {
+        sheet: { picture: sheet12, size: [600, 80] },
+        vapor: [{ box: [290, 80, 200, 90], crop: [0, 0, 240, 80], flow: [100, 0] }],
+      },
+    },
+  ],
+  [
+    14,
+    {
+      cutOuts: {
+        sheet: { picture: sheet14, size: [600, 96] },
+        water: [{ box: [918, 345, 64, 96], crop: [0, 0, 64, 96], flow: [1, 12] }],
       },
     },
   ],
