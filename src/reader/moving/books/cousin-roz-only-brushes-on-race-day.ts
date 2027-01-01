@@ -2,7 +2,10 @@
 import sheet2 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-02.webp';
 import sheet3 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-03.webp';
 import sheet4 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-04.webp';
+import sheet5 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-05.webp';
+import sheet6 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-06.webp';
 import sheet9 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-09.webp';
+import sheet10 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-10.webp';
 import sheet11 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-11.webp';
 import sheet12 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-12.webp';
 import sheet13 from '@/assets/moving/cousin-roz-only-brushes-on-race-day/page-13.webp';
@@ -50,11 +53,38 @@ const pages: MovingPages = new Map([
     },
   ],
   [
+    5,
+    {
+      cutOuts: {
+        sheet: { picture: sheet5, size: [600, 80] },
+        vapor: [{ box: [558, 70, 233, 100], crop: [0, 0, 240, 80], flow: [117, 0] }],
+      },
+    },
+  ],
+  [
+    6,
+    {
+      cutOuts: {
+        sheet: { picture: sheet6, size: [600, 80] },
+        vapor: [{ box: [115, 110, 220, 90], crop: [0, 0, 240, 80], flow: [110, 0] }],
+      },
+    },
+  ],
+  [
     9,
     {
       cutOuts: {
         sheet: { picture: sheet9, size: [600, 64] },
         glow: [{ box: [445, -45, 320, 320], crop: [0, 0, 64, 64] }],
+      },
+    },
+  ],
+  [
+    10,
+    {
+      cutOuts: {
+        sheet: { picture: sheet10, size: [600, 64] },
+        glow: [{ box: [802, 143, 190, 190], crop: [0, 0, 64, 64] }],
       },
     },
   ],
