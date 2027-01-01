@@ -5,7 +5,7 @@ import { starringPages } from '@/reader/starring';
 import { onBothShelves } from './bothShelves';
 import { heldBack } from './heldBack';
 import { library } from './library';
-import { withName } from './starter/reading';
+import { blurbFor } from './starter/reading';
 import { genres, type Genre } from './starter/types';
 
 /** Night stories are slow and end with goodnight; day stories are playful. */
@@ -26,13 +26,8 @@ export interface Story {
 
 /**
  * A story's blurb for the shelf, which is for grown-ups choosing, before a hero is named.
- * A sentence that opens with "your child" still starts with a capital.
  */
-export function shelfBlurb(blurb: string): string {
-  return withName(blurb, 'your child').replace(/(^|[.!?]\s+)([a-z])/g, (start) =>
-    start.toUpperCase(),
-  );
-}
+export const shelfBlurb = (blurb: string) => blurbFor(blurb, '', 'your child');
 
 /**
  * Shows only the books whose every page is illustrated. The others stay in the app,

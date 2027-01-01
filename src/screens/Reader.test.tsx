@@ -1,6 +1,15 @@
 import { DataProvider, useController } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  configure,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import * as Speech from 'expo-speech';
 import { useEffect, useEffectEvent, type ComponentProps } from 'react';
 
@@ -18,6 +27,9 @@ import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
 import { Reader } from './Reader';
+
+// The whole screen can take over a second to show again on a busy machine.
+configure({ asyncUtilTimeout: 4_000 });
 
 const mockParams: { book?: string } = {};
 

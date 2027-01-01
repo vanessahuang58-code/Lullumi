@@ -13,7 +13,7 @@ import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
-import { useStoryteller } from '@/reading/useStoryteller';
+import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
 
@@ -47,6 +47,8 @@ function Walk() {
   const open = () => router.replace('/library');
   const covers = coversFor(step);
   const line = guideLine(step, name, guide);
+  // The guide can have the child's name.
+  useRecordings(`${step.title}. ${guideLine(step, '{name}', guide)}`, true);
 
   return (
     <Page>

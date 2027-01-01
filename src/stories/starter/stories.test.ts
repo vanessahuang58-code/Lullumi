@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import { schoolGrades } from '@/words/grades';
 
 import { starterStories } from '.';
-import { gradeForVersion, storyPages, storyVersion, stretchAvailable } from './reading';
+import { blurbFor, gradeForVersion, storyPages, storyVersion, stretchAvailable } from './reading';
 import { ageGroups, readingLevels } from './types';
 import type { PageTexts } from './types';
 
@@ -114,5 +114,13 @@ describe('storyVersion', () => {
   it('stays at the shortest and longest versions at the ends', () => {
     expect(storyVersion('pre', 'easier')).toEqual(storyVersion('pre', 'right'));
     expect(storyVersion('5', 'harder')).toEqual(storyVersion('5', 'right'));
+  });
+
+  it('tells what a book is about before it knows the child’s name', () => {
+    const blurb = '{name} meets a bull. {name}’s hat helps {name}.';
+    expect(blurbFor(blurb, 'Mia', 'your child')).toBe('Mia meets a bull. Mia’s hat helps Mia.');
+    expect(blurbFor(blurb, '', 'your child')).toBe(
+      'Your child meets a bull. Your child’s hat helps your child.',
+    );
   });
 });
