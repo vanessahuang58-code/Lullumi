@@ -78,7 +78,7 @@ function TopicRound({
 
   if (!question) {
     return (
-      <GameShell game={title} at={round.of} of={round.of}>
+      <GameShell game={title} at={round.of} of={round.of} onBack={onTopics}>
         <Stack gap="3">
           <RoundDone stars={round.stars ?? 0} onAgain={round.again} />
           <Button variant="ghost" tone="accent" size="lg" onPress={onTopics}>
@@ -90,7 +90,7 @@ function TopicRound({
   }
   const { answer, choices } = question;
   return (
-    <GameShell game={title} at={round.at} of={round.of} feedback={round.feedback}>
+    <GameShell game={title} at={round.at} of={round.of} feedback={round.feedback} onBack={onTopics}>
       <Stack gap="5" align="center">
         <View style={styles.halo}>
           <Text role="headingXl" style={styles.picture} accessibilityLabel="Which word is this?">
