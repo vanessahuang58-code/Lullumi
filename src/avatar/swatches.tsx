@@ -30,7 +30,10 @@ import {
   type CutPet,
 } from './options';
 import { PaintedFriend, type PetLook } from './PetLayers';
-import { bags, pieceFor } from './pieces';
+import { bagFor, pieceFor } from './pieces';
+import { alonePrizeArt } from './prizeArt';
+import { shopShoeArt } from './shopShoes';
+import { shopWornAlone } from './shopWorn';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -120,8 +123,45 @@ export function accessoryOption(accessory: Accessory, kid: Kid, skin: string): O
   };
 }
 
+/** An accessory by itself, large: its own picture when the way it is worn leaves some out. */
+export function AccessoryAlone({
+  accessory,
+  kid,
+  skin,
+  size,
+}: {
+  readonly accessory: Accessory;
+  readonly kid: Kid;
+  /** The colour of a hand holding it. */
+  readonly skin: string;
+  readonly size: Size;
+}) {
+  const own = alonePrizeArt[accessory.frame];
+  if (!own) return <AccessoryPicture accessory={accessory} kid={kid} skin={skin} size={size} />;
+  return <Alone source={own} size={size} />;
+}
+
+/** A pair of shoes from the shop by itself, by its name in shopShoes.ts. */
+export function shoesOption(label: string, art: string): Option {
+  return { label, render: (size) => <Alone source={shopShoeArt[art]!.alone} size={size} /> };
+}
+
+/** A picture of the whole thing by itself, fitted into the cell. */
+function Alone({ source, size }: { readonly source: number; readonly size: Size }) {
+  return (
+    <View style={styles.middle}>
+      <Image
+        source={source}
+        style={{ width: size.w * 0.82, height: size.h * 0.8 }}
+        contentFit="contain"
+        accessible={false}
+      />
+    </View>
+  );
+}
+
 function AccessoryPicture({
-  accessory: { sheet, frame, back, apart },
+  accessory: { sheet, frame, back, apart, parts: front = [] },
   kid,
   skin,
   size: { w, h },
@@ -132,6 +172,8 @@ function AccessoryPicture({
   readonly skin: string;
   readonly size: Size;
 }) {
+  const alone = shopWornAlone[frame];
+  if (alone) return <Alone source={alone} size={{ w, h }} />;
   if (sheet === 'worn') {
     const { frame: box, names, inked } = fitted.worn;
     const i = names.indexOf(frame);
@@ -169,8 +211,10 @@ function AccessoryPicture({
   }
   const parts =
     sheet === 'held'
-      ? [bags[frame]]
-      : [back === undefined || apart ? undefined : pieceFor(back, kid), pieceFor(frame, kid)];
+      ? [bagFor(frame)]
+      : [...(back === undefined || apart ? [] : [back]), frame, ...front].map((name) =>
+          pieceFor(name, kid),
+        );
   const shown = parts.flatMap((part) => part ?? []);
   const left = Math.min(...shown.map(({ box }) => box[0]));
   const top = Math.min(...shown.map(({ box }) => box[1]));
@@ -180,7 +224,7 @@ function AccessoryPicture({
   return (
     <View style={styles.middle}>
       <View style={{ width: across * s, height: down * s }}>
-        {shown.map(({ source, box, under = [] }) => (
+        {shown.map(({ source, box, under = [], turn = 0 }) => (
           <View
             key={source}
             style={{
@@ -188,8 +232,10 @@ function AccessoryPicture({
               left: (box[0] - left) * s,
               top: (box[1] - top) * s,
               width: box[2] * s,
-              height: box[3] * s,
+              // A hair less with another frame below, whose top edge would show.
+              height: box[3] * s - Math.sign(under.length),
               overflow: 'hidden',
+              transform: [{ rotate: `${turn}deg` }],
             }}
           >
             <Image

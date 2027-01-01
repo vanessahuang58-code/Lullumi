@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} plans a Mother’s Day surprise.',
-  'Grandpa helps at the stove. {name} mixes.',
-  'POOF! Flour gets everywhere!',
-  'A pancake flips and sticks to the ceiling!',
-  'Juice squirts right in Dream’s ear.',
-  'Dream brings muddy flowers and a snail.',
-  'The toast pops up and lands on the cat!',
-  'They carry the wobbly tray upstairs.',
-  'The door opens. Mum is awake!',
-  '“Happy Mother’s Day!” says {name}.',
-  'Mum laughs and hugs everyone. Yum!',
-  'But the pancake is still on the ceiling!',
+  'It’s Mother’s Day! {name}, Lumi and Dream want to surprise Mum. They will make her breakfast in bed!',
+  'Grandpa cooks at the stove. {name} mixes the pancakes. Stir, stir!',
+  'POOF! The flour bag pops! Now everyone is white, like snowmen!',
+  'Grandpa flips a pancake. It goes up, up, up. Splat! It sticks to the ceiling!',
+  'Lumi squeezes an orange to make juice. Squirt! It goes in Dream’s ear!',
+  'Dream picks some flowers for Mum. They are muddy, and there’s a snail on one!',
+  'Pop! The toast jumps up and lands on the cat. The cat stays asleep!',
+  'Now breakfast is ready. They carry it up the stairs. Wobble, wobble!',
+  'Creak! The door opens. Mum is awake! She sees them all covered in flour.',
+  '“Happy Mother’s Day!” says {name}. {name} gives Mum the food and a card.',
+  'Mum laughs and hugs everyone. “This is the best breakfast ever!” They all eat in the big bed.',
+  'But the pancake is still on the ceiling! Nobody can reach it.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

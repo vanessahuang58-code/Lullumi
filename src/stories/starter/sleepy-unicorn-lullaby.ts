@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Lullaby Meadow, Moonbeam the baby unicorn should be sleeping. {name} and Dream are tucked in the hay beside her.',
-  '“I can’t sleep,” says Moonbeam. “The sky is too dark. The stars aren’t out.”',
-  'They tiptoe to Old Hoot the owl, who lights the stars. He is snoring, with his lantern in his lap.',
+  'It’s bedtime for Moonbeam, the baby unicorn. {name} and Dream are in the soft hay next to her.',
+  '“I can’t sleep,” says Moonbeam. “It’s too dark. There are no stars tonight.”',
+  'They go to see Old Hoot the owl. It’s his job to light the stars every night. But he is asleep! Snore, snore.',
   '“Shh,” says Dream. “Let’s not wake him. He’s tired.”',
-  'Moonbeam yawns a big yawn. Her horn glows, and twinkle! A star appears in the sky!',
-  '{name} smiles. “Moonbeam, when you yawn, a star lights up!”',
-  'So Moonbeam yawns again. Twinkle! {name} yawns. Dream yawns. Twinkle, twinkle!',
-  'Soon the sheep and the frogs and the rabbits are yawning too. The sky fills with stars.',
-  'Last of all, Old Hoot yawns in his sleep, and up comes the round, silver moon.',
-  'The whole meadow glows softly. Moonbeam’s eyes get heavy.',
+  'Then Moonbeam yawns a big yawn. Her horn glows. Twinkle! A new star comes out in the sky!',
+  '“Moonbeam!” says {name}. “When you yawn, you make a star!”',
+  'So Moonbeam yawns again. Twinkle! Then {name} yawns, and Dream yawns. Twinkle, twinkle! Each yawn makes one more star.',
+  'Yawns are catching! Soon the sheep yawn. The frogs yawn. The rabbits yawn. Now the sky is full of stars.',
+  'Then Old Hoot yawns in his sleep. It’s the biggest yawn of all. And up comes the moon!',
+  'Now it isn’t dark. Everything glows softly. Moonbeam’s eyes start to close.',
   'They walk slowly back to the hay. Moonbeam curls up with {name} and Dream.',
-  '“Goodnight, stars,” whispers Moonbeam. If you yawn now, maybe another star will light up. Goodnight.',
+  '“Goodnight, stars,” says Moonbeam. If you yawn now, maybe you’ll make a star too. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

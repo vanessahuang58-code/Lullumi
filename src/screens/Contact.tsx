@@ -1,6 +1,7 @@
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Link } from 'expo-router';
 
-import { questions } from '@/info/content';
+import { questions, supportEmail } from '@/info/content';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { InfoPage } from '@/ui/InfoPage';
 
@@ -13,11 +14,16 @@ export function Contact() {
           A question, an idea or a story to tell us? We would love to hear it.
         </Text>
         <Inline>
-          {/* Off until Lullumi has an address for parents to write to. */}
-          <Button tone="accent" size="lg" disabled>
-            ✉️ Email us (coming soon)
-          </Button>
+          <Link href={`mailto:${supportEmail}`} asChild>
+            <Button tone="accent" size="lg">
+              ✉️ Email us
+            </Button>
+          </Link>
         </Inline>
+        {/* Written out too, for a computer with no mail app to open. */}
+        <Text role="body" selectable>
+          {supportEmail}
+        </Text>
       </Stack>
       <GlowHeading level="2" size="md">
         Questions parents ask

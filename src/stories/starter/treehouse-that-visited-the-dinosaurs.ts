@@ -18,34 +18,34 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} pulls a “why” from the jar. The treehouse spins!',
-  'A long-neck dinosaur eats leaves from the very top.',
-  'A dinosaur with feathers runs by. “Why feathers?”',
-  'Crack! A baby dinosaur hatches from an egg.',
-  'A bumpy baby ankylosaur is lost and crying.',
-  '{name} finds big, round footprints in the mud.',
-  'Nova measures them. “These are grown-up prints!”',
-  '{name} and Nova follow the prints through the ferns.',
-  'There is the bumpy baby’s family, munching plants!',
-  'The baby runs to its mom. Bump! A nose hug.',
-  'The treehouse creaks. Time to spin home for dinner.',
-  'A little bird lands. “Hello, little dinosaur,” says {name}.',
+  '{name} has a magic jar full of questions. {name} and Nova the cat take one out. It’s about dinosaurs. The treehouse starts to spin! It takes them to see the dinosaurs!',
+  'Bump! They land. A dinosaur with a very long neck is eating leaves. Why is its neck so long? So it can reach the leaves at the very top!',
+  'A little dinosaur runs by. It has feathers! Some dinosaurs had feathers, just like birds do now.',
+  'Crack! An egg is opening. A baby dinosaur comes out! Baby dinosaurs hatched from eggs, just like baby birds.',
+  'Then they hear crying. It’s a baby dinosaur with hard bumps all over its back. The bumps keep it safe. But this baby is lost!',
+  '“Where is your family?” asks {name}. {name} looks down and sees footprints in the mud. There are big ones and small ones.',
+  'Nova measures them. “These ones are the biggest and the deepest,” she says. “A grown-up dinosaur made them!”',
+  'So {name}, Nova and the baby follow the big footprints. They walk through the tall plants.',
+  'There is the baby’s family! They are big and bumpy too, and they are eating plants.',
+  'The baby runs to its mom. She bends down, and they bump noses. It’s a dinosaur hug!',
+  'The treehouse creaks. It’s time to go home for dinner. {name} and Nova wave goodbye and climb in. The treehouse spins them home.',
+  'They are home! A little bird lands next to them. Birds and dinosaurs are part of one big family. “Hello, little dinosaur!” says {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  '{name} keeps a jar of “why” questions in the treehouse. Nova the cat measures everything. {name} pulls a question, and the treehouse spins!',
-  'Bump! A long-neck dinosaur is eating leaves from the treetops. Why the long neck? To reach the highest leaves. Nova’s tape runs out.',
+  '{name} keeps a magic jar of “why” questions in the treehouse. Nova the cat measures everything. {name} pulls out a dinosaur question, and the treehouse spins them back to the dinosaurs!',
+  'Bump! They land. A long-neck dinosaur is eating leaves from the treetops. Why the long neck? To reach the highest leaves. Nova’s measuring tape runs out.',
   'Something small and feathery runs past. Why feathers? Some dinosaurs had feathers, and today’s birds are their relatives!',
   'In a nest of leaves, an egg wobbles. Crack! Baby dinosaurs hatched from eggs, just like baby birds do.',
   'Then, a squeak. A baby ankylosaur sits alone, covered in hard bumps. Those bumps were like armor. But this baby is lost.',
   '“Where’s your family?” asks {name}. In the mud are lots of footprints, big and small, going every which way.',
   'Nova measures them all. {name} presses a hand in the mud. Heavy animals sink deeper. These deep, round prints are grown-ups!',
-  'So {name}, Nova and the baby follow the deep prints through the ferns and over a stream, step by stumpy step.',
+  'So {name}, Nova and the baby follow the deep prints to find its family. They go through the ferns and over a stream, step by stumpy step.',
   'In a sunny clearing, a family of big, bumpy ankylosaurs is munching low plants. The baby squeaks and runs!',
   'Its mom bends down, and they bump noses. Nova measures the hug. “Just the right size,” she says.',
   'Far away, the treehouse creaks. Dinner time! {name} and Nova wave goodbye, climb in, and spin home.',
-  'Back home, a little bird lands on the railing. “Hello, little dinosaur,” says {name}, and writes a new why.',
+  'Back home, a little bird lands on the railing. Birds and dinosaurs are one big family. “Hello, little dinosaur,” says {name}, and writes a new why.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

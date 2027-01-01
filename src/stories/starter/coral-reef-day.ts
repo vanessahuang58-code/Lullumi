@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} puts on a bubble helmet. Splash!',
-  'Shelly the sea turtle gives them a ride.',
-  'Coral looks like rock, but it’s alive!',
-  'Lots and lots of fish live on the reef.',
-  'Clownfish live in wiggly anemones.',
-  'Parrotfish crunch coral. They poop sand!',
-  'An octopus changes color to hide!',
-  'Tiny shrimp clean a big fish’s teeth.',
-  'Some reefs are huge! Let’s keep them safe.',
-  'Dream looks at her sandcastle. “Is this poop?”',
+  '{name} puts on a magic bubble helmet, to breathe under the water. Lumi and Dream have one too. Splash!',
+  'Shelly the sea turtle swims up. “Hop on! I’ll show you the coral reef!” Down, down they go.',
+  'This is the reef. The coral looks like rocks. But it is alive! It is made of lots of tiny animals.',
+  'Lots and lots of fish live on the reef. Some have stripes. Some have spots. The coral is their home.',
+  'Orange clownfish hide in a wiggly sea animal called an anemone. It stings other fish, but it doesn’t hurt the clownfish.',
+  'Crunch, crunch! The parrotfish bites the hard coral. Its tummy grinds the coral up. Then it poops out sand!',
+  'Something moves! It is an octopus. It can change its color to look like the rocks, so it can hide.',
+  'A big fish opens its mouth wide. Tiny shrimp go in and clean its teeth. The big fish doesn’t eat them.',
+  'Some reefs are huge! They need clean water. We can help to keep them safe.',
+  'Back on the beach, Dream makes a sandcastle. Then she thinks about the parrotfish. “Wait. Is this sand… poop?”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

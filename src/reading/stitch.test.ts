@@ -12,29 +12,19 @@ const sound = (quiet: number, loud: number, after: number) =>
 const breath = 480;
 
 describe('stitch', () => {
-  it('cuts the silence around a name, and keeps the pause after a sentence', () => {
+  it('leaves only the pause a clip asks for between it and the one before', () => {
     const whole = stitch([
-      { samples: sound(1000, 10, 5000), joined: false },
-      { samples: sound(5000, 10, 5000), joined: true },
-      { samples: sound(5000, 10, 9000), joined: true },
-      { samples: sound(1000, 10, 9000), joined: false },
+      { samples: sound(1000, 10, 5000), pause: 0 },
+      { samples: sound(5000, 10, 5000), pause: 0.1 },
+      { samples: sound(5000, 10, 9000), pause: 0 },
     ]);
     expect(whole).toEqual(
       Float32Array.from([
-        ...sound(1000, 10, 2 * breath),
-        ...sound(0, 10, 2 * breath),
-        ...sound(0, 10, 9000 + 1000),
-        ...sound(0, 10, 9000),
+        ...sound(breath, 10, breath + 2400),
+        ...sound(breath, 10, 2 * breath),
+        ...sound(0, 10, breath),
       ]),
     );
-  });
-
-  it('keeps a pause that was recorded as a clip of its own', () => {
-    const whole = stitch([
-      { samples: sound(0, 10, 0), joined: false },
-      { samples: sound(7000, 0, 0), joined: true },
-    ]);
-    expect(whole.length).toBe(10 + 7000);
   });
 });
 
@@ -68,8 +58,8 @@ describe('recordingOf', () => {
       }
     } as unknown as typeof OfflineAudioContext;
     const clips = [
-      { file: 'a1.mp3', joined: false },
-      { file: 'names/0.json', key: 'emma', joined: true },
+      { file: 'a1.mp3', pause: 0 },
+      { file: 'names/0.json', key: 'emma', pause: 0 },
     ];
     const recording = await recordingOf(clips, '/n/', 1, new AbortController().signal);
     expect(recording.size).toBe(44 + 2 * (3 + 5));

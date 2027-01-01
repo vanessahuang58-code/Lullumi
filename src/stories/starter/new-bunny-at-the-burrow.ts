@@ -5,6 +5,8 @@ const step1: PageTexts = [
   'A new bunny!',
   'One floppy ear.',
   'Whisper, whisper.',
+  '“Shh! She’s coming.”',
+  'Clover counts. They’ve all gone.',
   'Clover sits alone.',
   'Dream remembers.',
   '{name} asks, “How would you feel?”',
@@ -18,17 +20,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A new bunny moves into the burrow.',
-  'Clover has one floppy ear.',
-  'The other bunnies whisper. Nobody plays.',
-  'Clover sits alone by her door.',
-  '“I was new once too,” says Dream.',
-  '{name} asks how it feels to be new.',
-  '{name} and Dream say hello to Clover.',
-  'Clover shows them leaf-boat racing!',
-  'Everyone joins in. Splash! What fun!',
-  'Clover teaches them words from her home.',
-  'They make Clover a daisy chain.',
+  'A new bunny comes to live on the hill. Her name is Clover.',
+  'Clover comes from far away. She has one floppy ear, and she says some words in a new way.',
+  'The other bunnies whisper about her. Nobody asks her to play.',
+  'Clover hops down to see them. “Shh! Here she comes,” says one bunny. They all stop talking. Clover smiles. Nobody smiles back.',
+  'The bunnies run away. “Oh! It’s hide-and-seek!” thinks Clover. She shuts her eyes and counts. She looks and looks. But nobody is hiding. They’ve all gone to play without her.',
+  'Clover sits all alone by her door. She is sad.',
+  '{name} and Dream see her. “I was new once too,” says Dream. “I felt just like that.”',
+  '{name} asks the bunnies, “How would you feel if you were new?” They think. “We would feel sad and scared,” they say.',
+  '{name} and Dream go to see Clover. “Hello!” they say. Clover smiles.',
+  'Clover shows them a game. You put a leaf in the water, and it’s a boat! Then you race!',
+  'Now all the bunnies want to play. Splash! What fun!',
+  'Clover teaches them some words from her old home. Hop, hop!',
+  'They make Clover a chain of flowers to wear. They love her floppy ear!',
   'Now everyone plays together. Welcome, Clover!',
 ];
 
@@ -37,6 +41,8 @@ const step3: PageTexts = [
   'A new family moves into the empty burrow on the hill. Their little bunny is called Clover.',
   'Clover comes from a faraway meadow. She has one floppy ear, and she speaks different words.',
   'The other bunnies play carrot-pull. They whisper about Clover, but nobody asks her to play.',
+  'Clover hops down to the field. “Shh! Here she comes,” says a bunny. “Why does her ear do that?” whispers another. When Clover gets there, they all stop talking, and nobody smiles back.',
+  'Then the bunnies all run off. Clover thinks it’s hide-and-seek! She covers her eyes and counts to ten. She looks behind the tree and under the bush. But nobody is hiding. They’ve gone to play somewhere else.',
   'Clover sits alone by her door, holding her toy. She looks small and sad.',
   '{name} sees her. Dream remembers. “When I was new, I felt just like that,” Dream says quietly.',
   '{name} asks the bunnies, “How would you feel if you were new?” They think. “Lonely. Scared.”',
@@ -53,6 +59,8 @@ const step4: PageTexts = [
   'One morning, a new family moves into the empty burrow at the top of the hill. Their little bunny is called Clover, and she peeks out shyly at her new home.',
   'Clover comes from a meadow far, far away. She has one ear that stands up and one that flops down. And she speaks different words from everyone else.',
   'The other bunnies are playing carrot-pull in the field. They look over at Clover and whisper behind their paws. But nobody asks her to come and play.',
+  'Clover hops down to the field to see what they’re playing. “Shh! Here she comes,” whispers one bunny. “Why does her ear do that?” whispers another. “She talks funny, too.” When Clover gets there, they all go quiet. She smiles at them. Nobody smiles back.',
+  'Then the bunnies all run off at once. “Oh!” thinks Clover. “It’s hide-and-seek!” She covers her eyes and counts to ten in her own words. She looks behind the tree. She looks under the bush. It takes her a long time to understand. Nobody is hiding. They’ve gone to play without her.',
   'So Clover sits all alone outside her new front door, holding her toy tight. She looks very small, and very sad, and very far from home.',
   '{name} notices her. Dream notices too, and remembers. “When I was new here,” Dream says quietly, “I felt just like that. Lonely, and a bit scared.”',
   'So {name} asks the other bunnies, “How would you feel if you were the new one, in a new place, where nobody played with you?” They think. “Lonely,” they say. “Sad.”',
@@ -69,6 +77,8 @@ const step5: PageTexts = [
   'One spring morning, a new family moves into the empty burrow at the top of the hill. Their little bunny is called Clover, and she peeks out shyly at her new home, her nose twitching.',
   'Clover comes from a meadow far, far away, over the mountains. She has one ear that stands straight up and one that flops right down. And she speaks different words from everyone else.',
   'The other bunnies are playing carrot-pull in the field below. They look up at Clover and whisper behind their paws. But nobody, not one bunny, asks her to come and play.',
+  'Clover hops all the way down to the field to see what they’re playing. “Shh! Here she comes,” whispers one bunny. “Why does her ear do that?” whispers another. “She talks funny, too.” When Clover gets there, they all go quiet and look at their feet. She smiles at them. Nobody smiles back.',
+  'Then the bunnies all run off at once. “Oh!” thinks Clover, and her heart jumps. “It’s hide-and-seek!” She covers her eyes and counts to ten in her own words. She looks behind the tree. She looks under the bush. It takes her a long time to understand. Nobody is hiding. They’ve gone to play somewhere else, without her.',
   'So Clover sits all alone outside her new front door, holding her little toy tight. She looks very small, and very sad, and very far away from home.',
   '{name} notices her. Dream notices too, and remembers something. “When I was new here,” Dream says quietly, “I felt just like that. Lonely, and a little bit scared.”',
   'So {name} asks the other bunnies a question. “How would you feel if you were the new one, in a new place, where nobody played with you?” They think hard. “Lonely,” they say. “Sad.”',
@@ -85,6 +95,8 @@ const step6: PageTexts = [
   'One spring morning, a new family moves into the empty burrow at the very top of the hill, carrying bundles and baskets. Their little bunny is called Clover, and she peeks out shyly at her new home, her nose twitching at all the strange new smells.',
   'Clover comes from a meadow far, far away, over the mountains and across a wide river. She has one ear that stands straight up and one that flops right down over her eye. And she speaks different words from everyone else here.',
   'The other bunnies are playing carrot-pull in the field below the hill. They look up at Clover and whisper to each other behind their paws. But nobody, not one single bunny, asks her to come down and play.',
+  'Clover takes a big breath and hops all the way down to the field to see what they’re playing. “Shh! Here she comes,” whispers one bunny. “Why does her ear do that?” whispers another. “She talks funny, too,” says a third, and somebody giggles. When Clover gets there, they all go quiet and look at their feet. She smiles at them. Nobody smiles back.',
+  'Then the bunnies all run off at once, over the hill. “Oh!” thinks Clover, and her heart jumps. “It’s hide-and-seek! They do like me!” She covers her eyes and counts to ten in her own words. She looks behind the tree. She looks under the bush. It takes her a long, long time to understand. Nobody is hiding. They’ve gone to play somewhere else, without her.',
   'So Clover sits all alone on the doorstep of her new burrow, holding her little knitted toy tight. She looks very small, and very sad, and very, very far away from everything she knows.',
   '{name} notices her sitting there. Dream notices too, and remembers something from long ago. “When I first came here,” Dream says quietly, “I felt exactly like that. Lonely, and a little bit scared, and as if I didn’t belong.”',
   'So {name} walks over to the other bunnies and asks them a question. “How would you feel if you were the new one, in a brand-new place, where nobody played with you?” They stop and think hard. “Lonely,” they say slowly. “Sad.”',
@@ -110,6 +122,8 @@ export default {
     'A new bunny family moving into a burrow on a green hill; Clover peeking out shyly.',
     'Close-up of Clover with one upright ear and one floppy ear.',
     'Bunnies playing carrot-pull below, whispering behind their paws.',
+    'Clover hopping down to the field with a hopeful smile; the bunnies bunched together with their backs to her, whispering behind paws, one of them hiding the carrot rope behind his back.',
+    'Clover standing by a tree with her paws over her eyes, counting happily for hide-and-seek; behind her, all the other bunnies tiptoeing away over the hill with the ball.',
     'Clover sitting alone on her doorstep, holding a knitted toy.',
     'Dream the white bunny remembering being new; the child listening.',
     'The child asking the bunnies how it would feel to be new; bunnies thinking.',
@@ -128,7 +142,7 @@ export default {
   },
   choices: [
     {
-      afterPage: 6,
+      afterPage: 8,
       ask: 'What should {name} bring to say hello to Clover: a crunchy carrot, or a pretty flower?',
       options: [
         {
@@ -144,7 +158,7 @@ export default {
       ],
     },
     {
-      afterPage: 9,
+      afterPage: 11,
       ask: 'Whose leaf boat should win the race: {name}’s, or Clover’s?',
       options: [
         {

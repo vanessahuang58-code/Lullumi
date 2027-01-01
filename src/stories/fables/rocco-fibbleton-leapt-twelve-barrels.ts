@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“I leapt twelve barrels!” Curly-curl! goes Rocco’s tail.',
-  '“Watch this!” SPLOSH! Rocco lands on a dolphin. Phew!',
-  'Coralie the dolphin carries {name} and Rocco. “Hang on!”',
-  '“I’m captain of seven ships!” Curly-curl, curly-curl!',
-  '“Shinglesnap Point is my best friend!” Curly-curl, curly-curl!',
-  '“Shinglesnap Point is a beach!” laughs Coralie. “No fibs!”',
-  'Down on a sandbar. {name} stays with Rocco.',
-  '“I leapt barrels, a dozen!” Curly-curl, curly-curl!',
-  '“Here is a rock,” says the turtle. “Jump it here.”',
-  'Rocco wiggles. Rocco waggles. No jump. Curl, curl, curl!',
-  '“The truth? I can hop this far.” Hop! Straight tail!',
-  '“A small, true hop beats a big fib!” Clap, clap!',
-  'Coralie is back. “True words are light. Hop on!”',
-  'Home over the sea, Rocco sings only true songs.',
-  'Rocco curls up in his bunk. His tail is straight.',
-  'Straight and true. Goodnight, Rocco, and {name} too.',
+  'Rocco’s a monkey. “I jumped twelve barrels!” he says. It’s not true! When he fibs, his tail goes curly-curl!',
+  '“Watch me!” he says, and he jumps on the boat. SPLOSH! He falls off! He lands on a dolphin.',
+  'The dolphin is Coralie. {name} is on her back too! “Hang on!” she says. She’s taking them home.',
+  '“I’m the captain of seven ships!” says Rocco. That’s a fib too. Curly-curl goes his tail!',
+  '“Do you know Shinglesnap Point?” asks Coralie. “Yes! He’s my best friend!” says Rocco. Curly-curl!',
+  '“It’s not a person! It’s a beach!” laughs Coralie. “I can’t carry you if you fib. Fibs are too heavy.”',
+  'So she lets him off on some sand in the sea. {name} gets off too, so Rocco won’t be alone.',
+  'An old turtle wakes up. “I jumped twelve barrels!” Rocco tells her. Curly-curl goes his tail!',
+  '“Here’s a little rock,” says the turtle. “Show me! Jump over it right here.” Uh-oh!',
+  'The crabs all come to watch. Rocco wiggles. But he doesn’t jump. His tail curls and curls.',
+  '“Do you want the truth?” says Rocco. “I can only hop this far.” Hop! And his tail goes straight!',
+  'The crabs all clap! “A little hop that’s true is better than a big fib,” says the turtle.',
+  'Coralie comes back. “You told the truth!” she says. “That’s not heavy at all. Hop on!”',
+  'They ride home over the sea. Rocco sings songs, and they’re all true now. He says, “I like figs. I snore.”',
+  'Now Rocco’s in bed. Look at his tail! It isn’t curly at all. It’s straight.',
+  'That’s because he told the truth. Goodnight, Rocco. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -55,7 +55,7 @@ const step3: PageTexts = [
   '“The truth?” says Rocco. “I can hop this far.” Hop! And his tail goes as straight as a star.',
   'The crabs clap. “A small, true hop beats a big fib,” says Auntie. Now Rocco tells only true things.',
   'Back swims Coralie. “I heard you,” she clicks. “True words are light! Hop on, you two!”',
-  'Home over the sea, Rocco strums his banjo and sings true things: “I like figs. I snore.”',
+  'Home over the sea, Rocco strums his banjo and says true things: “I like figs. I snore.”',
   'At the dock, Rocco curls up in his bunk. His tail hangs as straight as a string.',
   'No curly-curl now. Straight and true, straight and true. Goodnight, Rocco, and {name} too.',
 ];
@@ -75,7 +75,7 @@ const step4: PageTexts = [
   'Rocco looks at his toes. “The truth? Not that high. I can hop about… this far.” And he hops, just a bit, and his tail goes as straight as a candle that’s lit.',
   'The crabs clap their claws. Auntie Shellbright says, “There! A small, true hop beats a big fib, anywhere.” Then Rocco tells more, and it all comes out true.',
   'Back swims Coralie, her speckles aglow. “True words are as light as a bubble, you know. Hop on, both of you. You’re as light as a pea!”',
-  'Home through the hush of the starry night sea, Rocco strums his small banjo and sings only true things: “I like figs. I snore. I fell off a ferry. I won’t anymore.”',
+  'Home through the hush of the starry night sea, Rocco strums his small banjo and says only true things: “I like figs. I snore. I fell off a ferry. I won’t anymore.”',
   'The ferry dock glimmers. The lanterns burn low. Rocco curls in his bunk, all cosy and slow, his tail hanging straight, like a long piece of string.',
   'The moon tucks the bay in. The crabs snore below. No curly-curl now, not a twist, not a twirl. Straight and true, straight and true… goodnight, Rocco, and {name} too.',
 ];
@@ -95,7 +95,7 @@ const step5: PageTexts = [
   'Rocco looks at his toes, and he lets out a sigh. “The truth? I can’t jump twelve barrels. Not high. I can hop about… this far.” And he hops, just a bit, and his tail goes as straight as a candle that’s lit.',
   'The crabs clap their claws, and Auntie Shellbright says, “There! A small, true hop beats a big fib, anywhere.” Then Rocco tells more, and it all comes out true: “I’ve never seen Leapington. I can’t sail a canoe.”',
   'Splish! Back swims Coralie, her speckles aglow. “I heard you,” she clicks, “from the water below. True words are as light as a bubble, you see. Hop on, both of you. You’re as light as a pea!”',
-  'Home through the hush of the starry night sea, Rocco strums his small banjo, as soft as can be. He sings only true things: “I like figs. I snore. I once fell off a ferry. I won’t anymore.”',
+  'Home through the hush of the starry night sea, Rocco strums his small banjo, as soft as can be. He says only true things: “I like figs. I snore. I once fell off a ferry. I won’t anymore.”',
   'The ferry dock glimmers. The lanterns burn low. Rocco curls in his bunk, all cosy and slow. His tail, long and straight, hangs down like a string, as he hums a true lullaby: “Goodnight, everything.”',
   'The moon tucks the bay in. The waves whisper low. The crabs and the turtle are snoring below. No curly-curl now, not a twist, not a twirl. Straight and true, straight and true… goodnight, Rocco, and {name} too.',
 ];
@@ -115,7 +115,7 @@ const step6: PageTexts = [
   'Rocco looks at his toes, and he lets out a sigh. “The truth? I can’t jump twelve barrels. Not high. I can hop about… this much.” And he hops, just a bit, and his tail goes as straight as a candle that’s lit.',
   'The crabs clap their claws, and Auntie Shellbright says, “There! A small, true hop beats a big fib, anywhere.” Then Rocco tells more, and it all comes out true: “I’ve never seen Leapington. I can’t sail a canoe.”',
   'Splish! Back swims Coralie, her speckles aglow. “I heard you,” she clicks, “from the water below. True words are as light as a bubble, you see. Hop on, both of you. You’re as light as a pea!”',
-  'Home through the hush of the starry night sea, Rocco strums his small banjo, as soft as can be. He sings only true things: “I like figs. I snore. I once fell off a ferry. I won’t anymore.”',
+  'Home through the hush of the starry night sea, Rocco strums his small banjo, as soft as can be. He says only true things: “I like figs. I snore. I once fell off a ferry. I won’t anymore.”',
   'The ferry dock glimmers. The lanterns burn low. Rocco curls in his bunk, all cosy and slow. His tail, long and straight, hangs down like a string, as he hums a true lullaby: “Goodnight, everything.”',
   'The moon tucks the bay in. The waves whisper low. The crabs and the turtle are snoring below. No curly-curl now, not a twist, not a twirl. Straight and true, straight and true… goodnight, Rocco, and {name} too.',
 ];

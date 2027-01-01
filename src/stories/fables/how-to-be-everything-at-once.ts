@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'How to win the Song Show, by Sebastiano the peacock!',
-  'Step one: be gorgeous. Done! Gargle, gargle, honey!',
-  'Step two: sing. “HONK-SCRAAAWK!” {name} covers both ears.',
-  'Step three: copy Wrenna the nightingale. A leaf sticks on.',
-  'Step four: “Grey as porridge!” he tells the crane. Not kind.',
-  'Step five: practise! His sticky tail picks up a sock.',
-  'The crane flies up high. “Step six: fly higher!”',
-  'Flap, flap! Too sticky. He gets as high as a wheelbarrow.',
-  'Step seven: ask the Gift Keeper for a swap!',
-  'Big Bathilda the yak says, “Everyone has a gift. NO SWAPS.”',
-  'Wrenna is too shy to sing. {name} looks at the big tail.',
-  'Not in the guide: the tail is a curtain for Wrenna!',
-  '{name} picks out the sock. Wrenna gets the honey.',
-  'Lanterns glow. The tail shimmers. Wrenna sings. Shhh.',
-  'They win together! “I only needed to be me.”',
-  'New guide! Step one: be you. Step two: find friends.',
+  'Sebastiano is a peacock. He made a book for {name}. It tells you how to win the Song Show!',
+  'Step one: look good. He does! He eats honey to help him sing. Oops! Some drips on his tail.',
+  'Step two: sing. “HONK-SCRAAAWK!” Oh dear! It sounds so bad that {name} covers both ears.',
+  'Step three: copy the best singer. That’s Wrenna, a little bird. HONK! It doesn’t work. A leaf sticks to his tail.',
+  'Step four: be mean. “You’re as grey as porridge!” he tells Peregrina, a big grey crane. That’s not kind.',
+  'Step five: sing again! HONK! His tail is so sticky that he picks up a sock!',
+  'The big grey bird flies up to hang lights in the sky. “Step six: fly higher than her!” says Sebastiano.',
+  'Flap, flap! But his tail is too heavy, with all that stuff on it. He can’t get up very high.',
+  'Step seven: ask for a new gift! There’s an office for that.',
+  'A yak works there. “Everyone has one gift,” she says. “Wrenna sings. Peregrina flies. You have a pretty tail. No trades!”',
+  'It’s time for the show. Wrenna is shaking. “I can’t sing if they look at me!” {name} looks at the big tail. An idea!',
+  'Sebastiano opens his tail very wide. Wrenna can hide behind it, and sing!',
+  '{name} picks the sock and leaves off the tail. Sebastiano gives Wrenna the last of his honey.',
+  'The lights shine. The tail shines too. And Wrenna sings! Nobody can see her, so she isn’t shy.',
+  'They all win together! “I’m sorry I was mean,” Sebastiano tells the grey bird. “I just had to be me.”',
+  'Here’s his new book! Step one: be you. Step two: find some friends, and let them be them.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

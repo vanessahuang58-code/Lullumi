@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Boing, boing! Dougal is back, in a postcard cape!',
-  '“I jumped Glumbledoo Gorge in far-off Zabbadoo!”',
-  '“It was ten tails wide! No, twenty! No, fifty!”',
-  '“A zillion and two!” But {name} spots a tiny crack on a postcard.',
-  '“Who saw you jump?” “The bees in Zabbadoo!”',
-  '{name} chalks the Great Purple Puddle. “Jump it here!”',
-  '“Um… my socks are new, and the wind is wumbly!”',
-  'Dougal jumps. SPLUDGE! Right in the middle.',
-  '“The gorge was just a crack,” says soggy Dougal.',
-  '“Words can’t jump,” says {name}. “Legs can. Let’s practise!”',
-  'Over socks, over shoes, over one sleepy snail.',
-  'Dougal says nothing at all. One, two, three…',
-  'WHEE! Dry feet! Now Dougal shows. No more telling.',
+  'Boing, boing! Dougal is back from his trip! He wears a cape made of postcards, and he likes to brag.',
+  '“I jumped over Glumbledoo Gorge!” says Dougal. A gorge is a big, deep gap in the ground. “It was in far-off Zabbadoo!”',
+  '“How wide was it?” asks the yak. “Ten tails wide! No, twenty! No, fifty!” The number gets bigger and bigger.',
+  '“A zillion and two!” says Dougal. Then {name} looks at a postcard on Dougal’s cape. It shows a tiny crack in the ground.',
+  '“Did anyone see you jump?” asks {name}. “Yes! The bees in Zabbadoo!” But the bees are too far away to ask.',
+  '{name} draws lines by the Great Purple Puddle. “This can be the gorge. Show us! Jump it here!”',
+  'Now Dougal doesn’t want to. “Um… my socks are new, and the wind is wumbly!”',
+  'Everyone waits. So Dougal jumps. SPLUDGE! He lands right in the middle. He is purple all over!',
+  '“It was not a gorge,” says soggy Dougal, very quietly. “It was just a little crack.”',
+  '“Saying it won’t make you jump far,” says {name}. “But your legs can learn. Let’s practise!”',
+  'So he jumps over little things first. Over socks, over shoes, over one sleepy snail. Boing!',
+  'Now he is back at the puddle. This time, Dougal doesn’t brag. He says nothing at all. One, two, three…',
+  'WHEE! He jumps right over it! His feet are dry! Now Dougal doesn’t tell. He shows.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

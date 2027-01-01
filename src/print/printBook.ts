@@ -1,3 +1,4 @@
+import type { HeroLayer } from '@/heroes/heroArt';
 import type { Picture } from '@/reader/books';
 import type { Scene } from '@/reader/starring';
 import type { StickerLook } from '@/reader/stickerLayers';
@@ -15,6 +16,10 @@ export function coloringPage(_picture: Picture): Promise<string> {
 }
 
 export function pictureWithChild(_scene: Scene, _look: StickerLook): Promise<string> {
+  return Promise.reject(new Error('Pages to print are made in the browser for now'));
+}
+
+export function pictureOfLayers(_layers: readonly HeroLayer[]): Promise<string> {
   return Promise.reject(new Error('Pages to print are made in the browser for now'));
 }
 

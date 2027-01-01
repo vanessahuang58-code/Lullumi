@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dear Yutu, I miss you. My friend {name} is helping me write. Love, Dream.',
-  'The Moonmoths carry the letter up the moonbeam. They read it out loud on the way!',
+  'Dear Yutu, how is the moon? I miss you! My friend {name} is helping me write this letter. Love, your cousin, Dream.',
+  'The Moonmoths are three little moths who carry letters. They fly up a moonbeam to the moon. They read the letter out loud on the way!',
   'Dear Dream, I miss you more! I saw you wave. Love, Yutu.',
-  'Dear Yutu, remember when we hopped to touch the moon? You stayed!',
-  'Dear Dream, on the moon I can hop six times higher!',
-  'Dear Yutu, Grandma made dumplings. Your seat was empty. I was sad.',
-  'Dear Dream, when you miss me, look up. We see the same moon!',
-  'Dear Yutu, it worked! {name} drew you a picture.',
-  'Night by night, the moon gets thinner.',
-  'Dear Yutu, are you there? The moon is getting small.',
-  'Then one night, there is no moon at all. Dream is worried.',
-  '“The moon didn’t go away,” says {name}. “It’s just dark tonight.”',
-  'Then a thin silver smile comes back. The moths bring a big letter!',
-  'Dear Dream, I wrote every night! Here are all my letters. P.S. P.P.S. P.P.P.S. I miss you!',
-  'Dear Yutu, I read them all. We’re under the same moon.',
-  'Dream waves at the moon. Goodnight, Yutu. Goodnight, {name}.',
+  'Dear Yutu, remember when we were little? We hopped up high to touch the moon. One night you hopped so high that you stayed there! Love, Dream.',
+  'Dear Dream, yes! I remember! Things are lighter up here on the moon. I can hop six times higher! Love, Yutu.',
+  'Dear Yutu, Grandma made dumplings for the whole family. But your seat was empty, and I was sad. Love, Dream.',
+  'Dear Dream, I get sad too. When you miss me, look up at the moon. I will look at it too. Then we are both looking at the same thing! Love, Yutu.',
+  'Dear Yutu, I looked up at the moon, and it worked! I felt better. {name} drew you a picture. Love, Dream.',
+  'Every night, the moon looks thinner and thinner. And the Moonmoths have no letter for Dream.',
+  'Dear Yutu, are you there? The moon is getting so small. And you didn’t write back. Love, Dream.',
+  'Then one night, there is no moon in the sky at all. “Did Yutu go away too?” asks Dream. She is worried.',
+  '“The moon didn’t go away,” says {name}. “It’s still up there. It’s just dark, so we can’t see it. It will come back.”',
+  'They wait. Then one night, a thin bit of moon shines, like a silver smile. And the Moonmoths bring a big, fat letter!',
+  'Dear Dream, I wrote to you every night! The Moonmoths couldn’t come in the dark. So here are all my letters! I miss you! Love, Yutu.',
+  'Dear Yutu, I read them all! Now I know. When I can’t see the moon, it is still there, and so are you. Love, Dream.',
+  'Dream waves at the moon. Far away, a tiny white dot waves back. Goodnight, Yutu. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

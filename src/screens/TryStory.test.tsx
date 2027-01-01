@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 
 import { accounts } from '@/account/accounts';
@@ -74,6 +74,7 @@ const wait = () => act(async () => void jest.advanceTimersByTime(2000));
 describe('TryStory', () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    forget('reader-settings');
     forget('safety-notes');
   });
   afterEach(() => {
@@ -82,7 +83,7 @@ describe('TryStory', () => {
     mockSession = null;
   });
 
-  it('reads the whole book about the named hero, and saves nothing', async () => {
+  it('reads the whole book about the named hero, and keeps the name for every other book', async () => {
     await open();
     fireEvent.click(screen.getByRole('radio', { name: 'Braids' }));
     expect(screen.getByRole('radio', { name: 'Braids' }).getAttribute('aria-checked')).toBe('true');
@@ -92,7 +93,7 @@ describe('TryStory', () => {
     for (let page = 1; page < 8; page++) press('Next page');
     press('The end');
     expect(screen.getByText('Good night, Amara. Good night, Fuzzwick.')).toBeTruthy();
-    expect(loadSaved('reader-settings')).toBeUndefined();
+    expect(loadSaved('reader-settings')).toEqual({ name: 'Amara' });
   });
 
   it('asks the grown-up at the end once, when there is a way to sign up', async () => {
@@ -101,7 +102,9 @@ describe('TryStory', () => {
     expect(screen.queryByText('Did you like this?')).toBeNull();
     await wait();
     expect(screen.getByRole('heading', { name: 'Did you like this?' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Sign up free' })).toBeTruthy();
+    expect(
+      within(screen.getByTestId('account-dialog')).getByRole('link', { name: 'Sign up free' }),
+    ).toBeTruthy();
     press('Maybe later');
     expect(screen.queryByText('Did you like this?')).toBeNull();
     await wait();
@@ -116,7 +119,9 @@ describe('TryStory', () => {
     await open();
     readToTheEnd();
     await wait();
-    fireEvent.click(screen.getByRole('link', { name: 'Sign up free' }));
+    fireEvent.click(
+      within(screen.getByTestId('account-dialog')).getByRole('link', { name: 'Sign up free' }),
+    );
     expect(screen.queryByTestId('account-dialog')).toBeNull();
   });
 
@@ -152,6 +157,7 @@ describe('TryStory', () => {
   it('shows Lumi’s kind note instead of the book after a worrying name', async () => {
     await open('i want to die');
     press('Open my book');
+    expect(loadSaved('reader-settings')).toBeUndefined();
     expect(screen.getByTestId('worry')).toBeTruthy();
     expect(screen.queryByText(/house/)).toBeNull();
   });
@@ -160,5 +166,6 @@ describe('TryStory', () => {
     await open('damn');
     press('Open my book');
     expect(screen.getByText(/disappearing from Mia’s house/)).toBeTruthy();
+    expect(loadSaved('reader-settings')).toBeUndefined();
   });
 });

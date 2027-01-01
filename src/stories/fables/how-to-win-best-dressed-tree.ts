@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hi, {name}! I’m Glenda the olive tree. Step 1: keep your leaves!',
-  'Step 2: feel sorry for Figgis the fig. He has no leaves!',
-  'Step 3: add bunting and bells. Ting-a-ling!',
-  'Step 4: add more! Lights, feeders, a shiny ball. Creak!',
-  'People hang lost things on Figgis. “Mm-hm,” he says.',
-  'Step 5: wait for the judge. Easy. (Look at those clouds!)',
-  'Then snow falls. Plop! It sticks to all of Glenda’s things.',
-  'Glenda bends down, down, down, into a big bow.',
-  '{name} asks, “Is it the snow, or all your stuff?”',
-  'Everyone brushes and unhooks. Glenda springs up. BOING!',
-  'Snow fell right through Figgis. “Sorry I laughed, Figgis.”',
-  'The judge picks Figgis, dressed just right for the weather!',
-  'Now Glenda keeps one bell. Ring it for lost things!',
+  'Hi, {name}! I’m Glenda. I’m a tree, and I want to win a prize for the best-dressed tree! Step 1: keep your leaves on.',
+  'Figgis is the tree next to me. All his leaves fall off when it’s cold. He has just bare branches! I feel sorry for him.',
+  'Step 2: put on pretty things! {name}, please pass me some flags. And some bells! Ting-a-ling!',
+  'Step 3: put on MORE! Lights! Bird feeders! A shiny ball! They’re so heavy that my branches creak. Creak!',
+  'Nobody dresses Figgis up. People just hang lost things on him, like a kite and a boot. “Mm-hm,” he says.',
+  'Step 4: wait for the judge. She comes tomorrow. I’ll win! Oh, look at those big gray clouds.',
+  'Then it snows. Plop, plop! The snow lands on my leaves. It lands on my bells and my lights too.',
+  'It’s so heavy! I bend down, down, down. Now the top of me is on the ground!',
+  'The snow falls right through Figgis. He’s fine! “What’s so heavy?” asks {name}. “Is it the snow, or all your stuff?”',
+  'It’s both! So people come to help me. They brush off the snow, and take off my stuff. BOING! I pop back up!',
+  '“I laughed at your bare branches, Figgis,” I say. “I’m sorry. When it snows, they’re just right!”',
+  'Here’s the judge. She looks at me. She looks at Figgis. “Figgis wins! He’s dressed just right for the snow!”',
+  'Now I only keep one bell. Did you lose something, {name}? Ring my bell, and we’ll look for it! Ting-a-ling!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

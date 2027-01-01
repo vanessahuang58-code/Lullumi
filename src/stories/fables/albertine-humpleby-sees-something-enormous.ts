@@ -20,37 +20,37 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} walks on the beach with a camel and a jerboa.',
-  'Albertine writes postcards. Whelkins writes worries.',
-  'Something bobs far out at sea. What can it be?',
-  '“A palace ship!” says Albertine. “A sea serpent!” says Whelkins.',
-  'Bob, bob! It comes closer. What can it be?',
-  '“A fishing boat!” “A crab as big as a car!”',
-  'Bob, bob! It gets smaller and smaller. What can it be?',
-  'Bump! It is a little red bucket, with a sleepy starfish!',
-  '“Far away, it looked so big!” They all laugh.',
-  'They tuck the starfish into its rock pool.',
-  'Albertine writes a true postcard. Whelkins crosses out a worry.',
-  'A big round light rises. They wait. It’s the moon!',
-  'Bob, bob, sleepy sea. Back to the beach hut.',
-  'Goodnight, Albertine. Goodnight, Whelkins. Goodnight, {name}.',
+  'It’s evening at the beach. {name} is here with two friends. Albertine is a camel. Whelkins is a jerboa. That’s a tiny mouse with long legs.',
+  'They both like to write. Albertine writes happy cards to her friends. Whelkins writes a list of all the things that worry him.',
+  'Look! There’s something in the sea, far away. It goes bob, bob, up and down. It looks so big! What can it be?',
+  '“It’s a big ship for a king!” says Albertine. “It’s a sea monster with a hundred teeth!” says Whelkins.',
+  'Bob, bob! The waves push it closer. It doesn’t look so big now. What can it be?',
+  '“I think it’s a fishing boat,” says Albertine. “I think it’s a crab!” says Whelkins. “A crab as big as a car!”',
+  'Bob, bob! It comes closer and closer. And it looks smaller and smaller! It’s round, and it’s red. What can it be?',
+  'Bump! It stops at {name}’s feet. It’s just a little red bucket! And a starfish is asleep on top.',
+  'They all laugh. “It looked so big when it was far away!” says Albertine. “Maybe my worries are like that,” says Whelkins. “They look big. But they’re really small.”',
+  'The starfish lives in a little pool in the rocks. They find the pool and put the starfish back in bed.',
+  'Now Albertine writes a card. It says, “Today I met a bucket!” And Whelkins takes “sea monster” off his list.',
+  'Now there’s a big round light, far away. What can it be? This time, they aren’t scared. They wait and see. It’s the moon!',
+  'They all walk back to their little beach house. Bob, bob, goes the sleepy sea.',
+  'Goodnight, Albertine. Goodnight, Whelkins. Goodnight, starfish. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'At Shellcombe Strand, the sun went down. Along came {name}, a camel and a jerboa, walking on the sand.',
-  'Albertine wrote postcards early: “The sea is grand!” Whelkins wrote worries: crabs, and waves, and soggy socks.',
-  'Far out at sea, a shape came bobbing by. “Bob, bob, on the silver sea, what can it be? What can it be?”',
+  'At Shellcombe Strand, the sun went down. Along came {name} with Albertine the camel, and Whelkins, a tiny, hopping jerboa, walking on the sand.',
+  'Albertine liked to write cheerful postcards: “The sea is grand!” Whelkins liked to write lists of worries: crabs, and waves, and soggy socks.',
+  'Far out at sea, something big came bobbing by. “Bob, bob, on the silver sea, what can it be? What can it be?”',
   '“A palace ship!” cried Albertine. “With a band and a cake!” “A sea serpent!” squeaked Whelkins. “With a hundred teeth!”',
   'The waves rolled in. The shape came closer, smaller now. “Bob, bob, on the silver sea, what can it be?”',
   '“A fishing boat,” said Albertine, crossing out “palace.” “A crab,” gulped Whelkins, “as big as a car!”',
-  'Closer and smaller, round and red. “Bob, bob, on the silver sea, what can it be? What can it be?”',
+  'Closer it came, and smaller it grew, round and red. “Bob, bob, on the silver sea, what can it be? What can it be?”',
   'Bump! It nudged the toes of {name}. A little red bucket, with a starfish asleep on top!',
-  '“Far away, it looked so big!” laughed Albertine. “Things look bigger far away,” said Whelkins. “Even worries.”',
+  '“Far away, it looked so big!” laughed Albertine. “Not knowing made it look bigger,” said Whelkins. “Maybe my worries are like that. Smaller up close.”',
   'They found the starfish’s rock pool and tucked it in, by a seaweed door. It wiggled and yawned.',
-  'Albertine wrote a true postcard: “Today I met a bucket. It was the best.” Whelkins crossed out “serpent.”',
+  'Albertine wrote a true postcard: “Today I met a bucket. It was the best.” Whelkins took out his worry list and crossed out “sea serpent.”',
   'Then a round gold light rose far away. They waited and watched. Up it climbed. It was the moon.',
-  'Back to the beach hut they strolled, singing soft: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back to the beach hut they strolled, saying softly: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards. Goodnight, Whelkins, with your shorter list. Goodnight, starfish. Goodnight, {name}.',
 ];
 
@@ -68,7 +68,7 @@ const step4: PageTexts = [
   'They found the starfish’s rock pool, where the little limpets snore, and tucked it in gently, by a seaweed door. It wiggled, yawned, and dreamed until the dawn.',
   'Albertine wrote a brand-new postcard: “Dear Everyone, today I met a bucket. It was the best by far.” And Whelkins took his worry list and crossed out “serpent.”',
   'Then far away, a round light rose, all gold above the sea. “What can it be?” whispered Whelkins. This time, they waited. Up it climbed. It was the moon, saying goodnight.',
-  'Back they strolled with sandy toes to their striped beach hut by the dune, singing softly, under the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back they strolled with sandy toes to their striped beach hut by the dune, saying softly, under the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards in a stack. Goodnight, Whelkins, with your shorter list. Goodnight, little starfish. And goodnight, {name}, sleepy as can be.',
 ];
 
@@ -86,7 +86,7 @@ const step5: PageTexts = [
   'They found the starfish’s rock pool, where the little limpets snore, and tucked it in so gently, by a wavy seaweed door. It gave a sleepy wiggle, and a tiny starfish yawn.',
   'Albertine wrote a brand-new postcard: “Dear Everyone, today I met a bucket and a star. The bucket wasn’t grand at all. It was the best by far.” And Whelkins crossed out “serpent.”',
   'Then far away, a round light rose, all gold above the sea. “What can it be?” whispered Whelkins. This time, they waited. Up it climbed, so round and bright. It was the moon, saying goodnight.',
-  'Back they strolled with sandy toes to their striped beach hut by the dune, and softly sang beneath the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back they strolled with sandy toes to their striped beach hut by the dune, and softly said beneath the moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'Goodnight, Albertine, with your postcards in a stack. Goodnight, Whelkins, with your worry list, much shorter. Goodnight, little starfish, in your pool. And goodnight, {name}, sleepy as can be.',
 ];
 
@@ -104,7 +104,7 @@ const step6: PageTexts = [
   'They found the starfish’s rock pool, where the little limpets snore, and tucked it in so gently, by a wavy seaweed door. It gave a sleepy wiggle and a tiny yawn, and curled up to dream until the dawn.',
   'Albertine wrote a brand-new postcard: “Dear Everyone, today I met a bucket and a star. The bucket wasn’t grand at all. It was the best by far.” And Whelkins crossed out “serpent” from his list.',
   'Then far away, a round light rose, all gold above the sea. “A palace?” whispered Albertine. “A monster?” whispered Whelkins. “Wait and see,” said {name}. Up it climbed, so round and bright. It was the moon, come to say goodnight.',
-  'Back they strolled, with yawns and sandy toes, to their striped beach hut by the dune, and softly, softly sang their song beneath the big round moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
+  'Back they strolled, with yawns and sandy toes, to their striped beach hut by the dune, and softly, softly said their rhyme beneath the big round moon: “Bob, bob, on the silver sea, sleepy waves, goodnight to me.”',
   'So goodnight, Albertine, with your postcards in a stack. Goodnight, Whelkins, with a worry list that’s shorter coming back. Goodnight, little starfish. Goodnight, bucket, red and free. And goodnight, {name}, as sleepy as can be.',
 ];
 

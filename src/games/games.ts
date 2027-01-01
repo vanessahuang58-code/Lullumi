@@ -8,7 +8,14 @@ import nova from '@/assets/games/hosts/nova.webp';
 import type { Grade } from './content';
 
 export type GameId =
-  'picture-match' | 'word-catch' | 'sound-pop' | 'say-it' | 'sentence-builder' | 'meaning-match';
+  | 'picture-match'
+  | 'word-catch'
+  | 'sound-pop'
+  | 'sound-slide'
+  | 'star-trace'
+  | 'say-it'
+  | 'sentence-builder'
+  | 'meaning-match';
 
 /** The Lullumi friend who hosts a game: their picture, and what they ask before each answer. */
 export interface GameHost {
@@ -56,6 +63,28 @@ export const games: readonly GameInfo[] = [
     blurb: 'Hear a sound, pop its letter.',
     grades: [0, 1],
     host: { name: 'Lulu', picture: lulu, ask: 'Hear my sound, then pop its letter!' },
+    listens: false,
+  },
+  {
+    id: 'sound-slide',
+    title: 'Sound Slide',
+    icon: '🌈',
+    blurb: 'Slide across the sounds of a word, then find its picture.',
+    grades: [0, 1, 2],
+    host: {
+      name: 'Lumi',
+      picture: lumi,
+      ask: 'Slide across the sounds, then pick the picture they make!',
+    },
+    listens: false,
+  },
+  {
+    id: 'star-trace',
+    title: 'Star Trace',
+    icon: '✨',
+    blurb: 'Trace a letter from star to star and light it up.',
+    grades: [0, 1],
+    host: { name: 'Luna', picture: luna, ask: 'Trace from star to star to light up my letter!' },
     listens: false,
   },
   {

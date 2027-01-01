@@ -41,10 +41,22 @@ export const brand = {
   /** The front page's bands: a veil over the sky, evening violet, paper and morning blue. */
   bandSky: 'rgba(27, 23, 72, 0.72)',
   bandViolet: '#3b2a86',
+  bandVioletGlow: 'linear-gradient(180deg, #2a2070, #3b2a86 40%, #4a3298)',
   bandCream: '#fff4dc',
   bandDay: '#8fc7f7',
+  /** Quiets the sky behind a page with something to read or do. */
+  skyVeil: { light: 'rgba(108, 92, 231, 0.35)', dark: 'rgba(20, 18, 53, 0.55)' },
+  /** Pales the fairy tale behind words to read by day. */
+  dayVeil: 'rgba(251, 248, 255, 0.62)',
   /** The wide violet light round titles, buttons and the side menu. */
   violetGlow: 'rgba(108, 92, 231, 0.45)',
+  /** The dashboard's panes of dark glass, and the dark that lets its galaxy shine. */
+  nightGlass: 'linear-gradient(180deg, rgba(58, 44, 130, 0.92), rgba(30, 22, 84, 0.94))',
+  goldEdge: 'rgba(255, 214, 140, 0.75)',
+  /** The music button's dark glass. */
+  noteGlass: 'rgba(52, 42, 116, 0.86)',
+  /** Behind the row that stays at the top of a page. */
+  barGlass: 'rgba(27, 23, 72, 0.98)',
   /** The shade a glass pane casts on the sky. */
   nightShadow: 'rgba(27, 23, 72, 0.4)',
 } as const;
@@ -83,6 +95,56 @@ export const schemeSurfaces = {
   },
 } as const;
 
+/** The story maker's boxes and button by day: the lightest lavender, soft on the cream paper. */
+export const lavender = {
+  mist: '#f5f1ff',
+  /** The box that is picked. */
+  picked: '#e4dbff',
+  edge: '#d5caf5',
+} as const;
+
+/** The story maker's tabs, a color each: picked, resting, and the words on it once picked. */
+export const bookTab = {
+  story: { picked: '#6c5ce7', rest: 'rgba(108, 92, 231, 0.18)', words: '#ffffff' },
+  starter: { picked: '#f6b94a', rest: 'rgba(246, 185, 74, 0.16)', words: '#2b2350' },
+  true: { picked: '#0f7f86', rest: 'rgba(38, 178, 176, 0.18)', words: '#ffffff' },
+} as const;
+
+/** Stickers, stars and goals: gold for what is won, violet for what is picked. */
+export const reward = {
+  /** Cards and words that stand out from a softened painting, and the soft light round them. */
+  light: '#ffffff',
+  lightPanel: 'rgba(255, 255, 255, 0.94)',
+  cardGlow: '0 0 10px 2px rgba(255, 255, 255, 0.72), 0 0 28px 6px rgba(255, 255, 255, 0.44)',
+  pickedGlow: '0 0 12px 3px #ffffff, 0 0 36px 10px rgba(255, 255, 255, 0.66)',
+  meterTrack: 'rgba(255, 255, 255, 0.28)',
+  star: '#ffc23d',
+  wonPaper: '#fff3cf',
+  wonGlow: 'rgba(255, 224, 143, 0.8)',
+  picked: '#574bb8',
+  /** An empty place, waiting for a sticker or a step. */
+  slot: '#b9a5cf',
+  track: '#e3e2f6',
+  /** The edge round a white title on a painting. */
+  titleEdge: '#3b3a8d',
+  /** Behind the cheer for a star. */
+  cheer: 'rgba(42, 32, 104, 0.92)',
+  /** The golden light behind something just won. */
+  prizeLight:
+    'radial-gradient(circle at 50% 46%, #ffeeb0 0%, #f7c862 20%, rgba(224, 150, 58, 0.72) 44%, rgba(190, 116, 52, 0.32) 66%, rgba(160, 90, 60, 0) 88%)',
+  /** What shows before the softened painting loads. */
+  haze: '#b9a5d8',
+} as const;
+
+/** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
+export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
+  Pink: ['#ff8fb8', '#ff5d9e', '#ffc2da', '#ffffff', '#ffc93c'],
+  Blue: ['#67a9f0', '#3b82e0', '#b5dbff', '#ffffff', '#ffc93c'],
+  Purple: ['#a98ae8', '#7f57d6', '#d9c8ff', '#ffffff', '#ff8fb8'],
+  Gold: ['#ffc93c', '#f0a51f', '#ffe9a3', '#ffffff', '#ff9d5c'],
+  Rainbow: ['#ff8fb8', '#ffc93c', '#67a9f0', '#8fd8b8', '#a98ae8', '#ff9d5c'],
+};
+
 /** Day and Night mode's own colors: the claw machine, stickers, lights-off and the warm filter. */
 export const modeColors = {
   /** The claw machine's capsules, one per slot. */
@@ -91,8 +153,6 @@ export const modeColors = {
   clawRail: '#3b3480',
   /** The claw's string. */
   clawString: '#c9c0ea',
-  /** An empty place in the sticker book. */
-  stickerSlot: '#c9b48f',
   /** Lights-off listening: the darkest sky. */
   lightsOff: '#04051a',
   /** The sleepy moon in the dark. */
@@ -101,6 +161,8 @@ export const modeColors = {
   moonGlow: 'rgba(236, 179, 125, 0.25)',
   /** The extra-warm night light: multiplying by this peach cuts blue to about half. */
   warmFilter: '#ffc78a',
+  /** Multiplies a page painted for the day down to a bedtime blue. */
+  nightVeil: '#7d7cb0',
 } as const;
 
 /**
@@ -130,7 +192,7 @@ export const storybook = {
   /** The pager's small parchment buttons. */
   tab: '#F3E3C6',
   tabEdge: '#B89A6A',
-  /** The gold frame's line where the vines thin out, and its light. */
+  /** The gold frame's line where its corners fade out, and its light. */
   frameLine: 'rgba(255, 222, 150, 0.4)',
   frameGlow: 'rgba(255, 205, 120, 0.22)',
   /** The builder's panels: night glass over the galaxy, with gold for what is picked. */
@@ -147,6 +209,22 @@ export const storybook = {
   goldGlow: 'rgba(255, 205, 110, 0.6)',
 } as const;
 
+/** The games' line of icy blue and purple light around a card. */
+export const icyLine = {
+  borderColor: 'rgba(170, 190, 255, 0.85)',
+  boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
+} as const;
+
+/** The light on whatever the mouse is on: violet, which shows on paper and sky, and a dim amber at bedtime. */
+export const pointedGlow = {
+  day: { near: '#d8caff', far: 'rgba(136, 98, 255, 0.8)', wash: 'rgba(170, 145, 255, 0.2)' },
+  night: {
+    near: 'rgba(246, 209, 157, 0.6)',
+    far: 'rgba(236, 179, 125, 0.4)',
+    wash: 'rgba(246, 209, 157, 0.1)',
+  },
+} as const;
+
 /** Body text: Nunito, rounded and easy for early readers. */
 export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 /**
@@ -157,6 +235,9 @@ export const sans = 'Nunito, ui-rounded, system-ui, sans-serif';
 export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sans-serif';
 /** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
 export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
+
+/** An old scribe's pen, for writing on a scroll. */
+export const quill = 'Fondamento, "Macondo Swash Caps", ui-rounded, system-ui, serif';
 
 /** A word or letter a child is learning to read: plain shapes, never the display font's flourishes. */
 export const wordToRead = { fontFamily: sans, fontWeight: 700 } as const;
@@ -173,4 +254,12 @@ export const paper = {
   /** The dashed frame a child draws in. */
   frame: '#9a94b8',
   shadow: 'rgba(20, 16, 48, 0.25)',
+} as const;
+
+/** The confetti and the glowing cheers when a character is finished. */
+export const party = {
+  papers: [brand.honey, brand.peach, '#ff8fb8', '#8fd6ff', '#b7a4ff', '#9be8c4', '#fff6e3'],
+  pink: '#ffb0cf',
+  blue: '#a5e3ff',
+  mint: '#b5f0d3',
 } as const;

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Tihar in Nepal. Today is dog day!',
-  'Sujan makes a flower necklace for his dog, Kalu.',
-  '“Kalu! Here, Kalu!” But Kalu doesn’t come.',
-  'Every dog on the street wears flowers. No Kalu!',
-  'A neighbor puts flowers on Lumi. “Pretty dog!”',
-  'Then another, and another! Lumi doesn’t mind.',
-  'Bang! A firework far away. Still no Kalu.',
-  '{name} sees a shaky tail under the bed.',
-  'Kalu is scared! They sing softly to him.',
-  'At night, little lamps glow in every window.',
-  'Children come to the door, singing songs.',
-  'Lumi has more flowers than any dog in town!',
+  '{name} and Lumi visit Sujan in Nepal. There’s a festival here to thank the animals. And today is dog day!',
+  'Sujan made a necklace of flowers for his dog, Kalu. It’s to say, “Thank you for being my friend.”',
+  '“Kalu! Here, Kalu!” calls Sujan. But Kalu doesn’t come.',
+  'They look up and down the street. All the dogs are wearing flowers. But they can’t find Kalu!',
+  'A neighbor sees Lumi. “What a pretty dog!” she says. She puts flowers on Lumi! But Lumi is a fox!',
+  'Then a man gives Lumi more flowers, and some food too. Lumi doesn’t mind at all!',
+  'Bang! Someone sets off a firework. It’s so loud! “Where is Kalu?” asks Sujan. He is sad.',
+  '{name} looks under the bed. There’s a black tail! It shakes when the fireworks go bang.',
+  'It’s Kalu! He’s hiding because he’s scared of the loud bangs. They sing to him softly. Then they put his flowers on him.',
+  'At night, little lamps glow in all the windows.',
+  'Kids come to the door and sing songs. Sujan’s family gives them candy.',
+  'And Lumi has more flowers than any dog in town! Happy dog day, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

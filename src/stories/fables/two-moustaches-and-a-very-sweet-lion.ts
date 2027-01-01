@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Grandad play secret agents. Grandad wears two moustaches!',
-  'Next door lives a lion in slippers. His grass is SO tall.',
-  'The lion writes a list of jobs. Then he yawns.',
-  'A big bull trots by. “Come for dinner!” says the lion.',
-  '“That’s too nice,” says Grandad. “Let’s look for clues.”',
-  '{name} finds a harness. It is just the size of a bull!',
-  'The bull comes to dinner. “Pop your head in here!”',
-  'The bull looks around. A harness. A list. No pie!',
-  '“I’ll eat at home,” says the bull, and trots away.',
-  'The lion is sad. “Just ask for help!” says {name}.',
-  'The lion writes, “PLEASE HELP? Real pie!” The bull says yes.',
-  'Everybody works. Even the lion, in his slippers!',
-  'Then there is real pie. The bull dances a waltz!',
-  '“Look for clues, and just ask,” says {name}. Mission complete!',
+  '{name} and Grandad pretend to be spies. Grandad has a moustache. He puts a pretend one on top of it!',
+  'They look at the house next door. A lion lives there. His name is Augustus. His grass is so tall!',
+  'Augustus has a lot of work to do. So he writes it all down. Then he yawns. He doesn’t want to do it!',
+  'A big bull named Peregrino walks by. “Hello, my dear friend!” says Augustus. “Come and have dinner with me!”',
+  '“He’s never that nice,” says Grandad. “It’s a trick. Agents, let’s look for clues!”',
+  '{name} finds a harness. That’s what you put on a bull so he can pull things. Augustus wants him to WORK!',
+  'The bull comes to dinner. Augustus holds up the harness. “Put your head in here!” he says. It’s a trick!',
+  'The bull looks around. He sees the harness. He sees the list of jobs. But he doesn’t see any dinner!',
+  '“You don’t want to have dinner with me,” he says. “You want me to work!” So he goes home.',
+  'Augustus is sad. “I just needed some help,” he says. “Then why don’t you just ask?” says {name}.',
+  'So he writes to the bull. “Will you please help me? I’ll work too. And there’ll be real pie!” The bull says yes!',
+  'They all work. The bull pulls. Grandad cuts the grass. Even Augustus works!',
+  'Then they all eat pie. Augustus plays the piano, and the bull dances!',
+  '“If you need help, just ask,” says {name}. “You don’t need a trick.” Good job, spies!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

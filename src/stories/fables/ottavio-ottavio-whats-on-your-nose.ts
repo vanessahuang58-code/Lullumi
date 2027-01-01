@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ottavio the lion naps in his hammock. {name} sits in the shade.',
-  'Thisbe the mouse zips by on skates. “Shortcut!” Up, over, across!',
-  'Ottavio, Ottavio, what’s on your nose? “A MOUSE!” he roars.',
-  'Sandford the fox laughs. “Ha-honk! Scared of a tiny mouse?”',
-  '“Not scared,” says Ottavio. “Cross! She didn’t even ASK!”',
-  'Ottavio naps again. What’s on his nose? “A MOUSE! Again!”',
-  'Ottavio gives Thisbe a honey biscuit. “Take this, and go away.”',
-  'Sandford raises an eyebrow. “Hmm. A biscuit for being rude?”',
-  'Ottavio, Ottavio, what’s on your nose? “THREE MICE!”',
-  'Ottavio, Ottavio, what’s on your nose? “SEVEN MICE and a beetle!”',
-  '“You gave her a treat for it,” says Sandford. “So they came back!”',
-  '{name} asks Thisbe, “Did you know that’s a nose?” “A NOSE?”',
-  '{name} has an idea: a little path round the hammock.',
-  'Thisbe stops and knocks. “Please may we cross, Ottavio?”',
-  '“Since you asked,” says Ottavio, “you may. Biscuits for asking!”',
-  'Ottavio, Ottavio, what’s on your nose? “Just a sunbeam.” Snore.',
+  'Ottavio is a lion. He takes a nap in his hammock in the sun. He has a sign that says PLEASE KNOCK. {name} sits close by.',
+  'Here comes Thisbe. She’s a tiny mouse on skates. “This is the fast way!” She skates up his tail, over his tummy and across his nose!',
+  'Ottavio, Ottavio, what’s on your nose? “A MOUSE!” He jumps up, and he roars. But she’s gone!',
+  'Sandford the fox laughs at him. “Ha-honk! You’re so big, and you’re scared of a tiny mouse!”',
+  '“I’m not scared,” says Ottavio. “I’m mad! It’s MY nose. She didn’t ask if she could skate on it!”',
+  'He goes back to sleep. Ottavio, Ottavio, what’s on your nose? “A MOUSE! Again! And she still didn’t ask!”',
+  'Ottavio has an idea. He gives Thisbe a honey cookie. “Take this, and please go away.” “Ooh! Thank you!” she says.',
+  '“Hmm,” says Sandford. “She did something rude, and you gave her a cookie for it. What will she do next?”',
+  'Ottavio, Ottavio, what’s on your nose? “THREE MICE!” “This is the nose where you get cookies!” they say.',
+  'Ottavio, Ottavio, what’s on your nose? “SEVEN MICE and a bug!” Now they all want cookies!',
+  '“I told you,” says Sandford. “You gave her a cookie for being rude. So of course they came back!” Oh no!',
+  '{name} asks Thisbe, “Did you know that’s his nose?” “It’s a NOSE?” she says. “I thought it was a furry hill!”',
+  '{name} has an idea. “Let’s make a path that goes around him! And you get a cookie only if you ask nicely.”',
+  'Thisbe comes back. This time, she stops, and she knocks. “I’m sorry, Ottavio. May we please skate by?”',
+  '“You asked so nicely!” says Ottavio. “Yes, you may.” He gives her a cookie for that. {name} gets one too!',
+  'Ottavio, Ottavio, what’s on your nose? “Nothing! It’s just the sun.” Now he can sleep. Snore!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

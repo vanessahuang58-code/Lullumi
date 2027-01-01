@@ -63,15 +63,15 @@ export default {
     '4-5': {
       simple: [
         'Every night, the magic forest glows with pink flowers, sparkly mushrooms and tiny dancing stars. {name} loves to visit.',
-        "But tonight, the lights go out! Owl bumps into a branch, and the bunnies can't find their way home.",
-        "“Oh no,” hoots Wise Owl. “The Moon Crystal is missing! Without it, the forest can't glow.”",
-        "{name} spots a trail of silver dust on the ground. “Let's follow it and find the crystal!”",
-        'The trail leads through a maze of sleepy trees. They snore and yawn, so {name} tiptoes very quietly.',
+        "But tonight, all the lights go out! It is too dark to see. Owl bumps into a branch, and the bunnies can't find their way home.",
+        '“Oh no,” hoots Wise Owl. “The Moon Crystal is missing! It is a magic stone. Its light makes the whole forest glow.”',
+        "{name} sees a trail of silver dust on the ground. It came from the crystal! “Let's follow it and find out who took it!”",
+        "The trail goes in and out of some very sleepy trees. The trees snore and yawn. {name} tiptoes, so they won't wake up.",
         'At the end of the trail is a little cave. A soft light glows inside, and someone is sniffling.',
         "It's a baby dragon, hugging the Moon Crystal! “I took it to be my nightlight,” Dragon says.",
         "“I'm scared of the dark.” {name} shares a cozy blanket and points up. “The moon and stars are here with you.”",
-        'Dragon and {name} put the crystal back. Whoosh! The whole forest glows again, and the animals cheer.',
-        'Dragon gets a little glowing mushroom as a nightlight and falls asleep. {name} whispers, “Goodnight, forest.”',
+        'Now Dragon feels braver. Dragon and {name} put the crystal back. Whoosh! The whole forest glows again, and the animals cheer.',
+        'Owl gives Dragon a little glowing mushroom to keep. Now Dragon has a nightlight too, and falls asleep. {name} whispers, “Goodnight, forest.”',
       ],
       harder: [
         'Every night, the Glimmerwood glows. Pink flowers shine like lamps, mushrooms sparkle, and tiny stars dance between the leaves. {name} loves to visit in pajamas, with a favorite blanket.',

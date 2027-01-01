@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tilly is a brand-new tooth fairy, as small as a teaspoon. Tonight is her very first night!',
+  'Tilly is a tooth fairy. When a kid loses a tooth, she comes at night to get it. She’s as small as a spoon! And tonight is her very first night.',
   'Today {name}’s wobbly tooth came out. Pop! {name} puts it under the pillow.',
-  'Tilly flies over the rooftops. “Quiet as a moth,” she says. “Quick as a wink.”',
-  'She flies in the window and lands… SPLASH! In the goldfish bowl! The goldfish blinks.',
-  'Then she flies into the toy box. BOOM! goes the toy drum. Oops!',
-  'Nova the cat opens one eye. Tilly freezes. Nova yawns and goes back to sleep. Phew!',
-  'Tilly reaches the bed. But the pillow is too heavy to lift! “I’m the worst tooth fairy ever,” she sniffles.',
+  'Tilly flies over the houses. “I have to be quiet,” she says. “And nobody can see me!”',
+  'She flies in {name}’s window. SPLASH! She lands in the fish bowl! The fish blinks at her.',
+  'She climbs out and flies into the toy box. BOOM! She lands on a toy drum. Oops! That’s not quiet!',
+  'Nova the cat opens one eye. Tilly stands very, very still. Nova yawns and goes back to sleep. Phew!',
+  'Tilly gets to the bed. But the pillow is too heavy for a tiny fairy! She can’t lift it. “I’m a bad tooth fairy,” she says, and she cries.',
   '{name} is still awake. “Hello,” {name} whispers. “Can I help?”',
-  '“You’re awake!” gasps Tilly. “Tooth fairies are a secret!” “I won’t tell,” says {name}.',
+  '“You’re awake!” says Tilly. “But nobody should see me! I’m a secret!” “I won’t tell,” says {name}.',
   '{name} lifts the pillow. There is the tooth! “Your first tooth and my first tooth!” says Tilly.',
-  'Tilly leaves a shiny star coin and a sprinkle of fairy dust for good dreams.',
-  'In the morning there is a tiny note: “Thank you! Love, Tilly. P.S. Sorry about the fishbowl.”',
+  'Tilly takes the tooth. She leaves a shiny coin. And she sprinkles some fairy dust to give {name} good dreams.',
+  'In the morning, there’s a tiny note. “Thank you for your help! Love, Tilly. P.S. I’m sorry about the fish bowl.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

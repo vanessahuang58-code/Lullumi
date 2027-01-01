@@ -4,7 +4,7 @@ import choiceCloudThatFollowedLumi01 from '@/assets/choices/cloud-that-followed-
 import choiceCloudThatFollowedLumi10 from '@/assets/choices/cloud-that-followed-lumi/1-0.webp';
 import choiceCloudThatFollowedLumi11 from '@/assets/choices/cloud-that-followed-lumi/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceCloudThatFollowedLumi00, choiceCloudThatFollowedLumi01],
   [choiceCloudThatFollowedLumi10, choiceCloudThatFollowedLumi11],

@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { CompanionsBox } from '@/crew/CompanionsBox';
 import { FriendArt, HaloMat } from '@/crew/FriendArt';
 import {
   crewPlaces,
@@ -17,6 +18,7 @@ import {
   crewPictures,
 } from '@/crew/friends';
 import { SoundToggle } from '@/crew/SoundToggle';
+import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -36,7 +38,7 @@ const groups: readonly Group[] = ['all', ...places];
  */
 export function Crew() {
   return (
-    <SkyPage>
+    <SkyPage wide>
       <Screen.Screen options={{ title: 'Meet our companions' }} />
       <Stack gap="4">
         <Glass style={styles.bar}>
@@ -49,6 +51,8 @@ export function Crew() {
             <SoundToggle />
           </Inline>
         </Glass>
+
+        <CompanionsBox />
 
         <View style={styles.poster}>
           <GlowHeading level="1" size="xl" style={[styles.light, styles.center]}>
@@ -83,17 +87,18 @@ export function Crew() {
 
         <FriendPages />
 
-        <Inline justify="center">
-          <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
-            <Button tone="accent" size="md">
-              📖 Read how we all met
-            </Button>
-          </Link>
-        </Inline>
+        {stories.some((story) => story.id === crewStoryId) ? (
+          <Inline justify="center">
+            <Link href={{ pathname: '/read', params: { book: crewStoryId } }} asChild>
+              <Button tone="accent" size="md">
+                📖 Read how we all met
+              </Button>
+            </Link>
+          </Inline>
+        ) : null}
         <Glass>
           <Text role="caption" style={styles.center}>
-            Animal sounds from Wikimedia Commons: US Fish and Wildlife Service, US National Park
-            Service, Eosin-Y, Adam Cuerden, Hü, and Benchill and Shizhao (CC BY 3.0).
+            Eagle and owl sounds: US National Park Service, from Wikimedia Commons.
           </Text>
         </Glass>
       </Stack>
@@ -228,10 +233,12 @@ function FriendPages() {
         style={styles.grid}
         onLayout={(e) => setWide(e.nativeEvent.layout.width)}
         onTouchStart={(e) => {
-          touchX.current = e.nativeEvent.pageX;
+          touchX.current = e.nativeEvent.changedTouches[0]?.pageX;
         }}
         onTouchEnd={(e) => {
-          const dx = e.nativeEvent.pageX - (touchX.current ?? e.nativeEvent.pageX);
+          // On the web only the touches carry a place, not the event itself.
+          const x = e.nativeEvent.changedTouches[0]?.pageX ?? 0;
+          const dx = x - (touchX.current ?? x);
           if (Math.abs(dx) > 40) turnTo(page + (dx < 0 ? 1 : -1));
         }}
       >

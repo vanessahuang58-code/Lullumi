@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Long ago, winter had no lights. The dark went on and on.',
-  'The animals bumped and got lost in the dark.',
-  'A little fox named Lumi lived under a tree. Lumi ran fast!',
-  'At the edge of the woods lived {name}.',
-  'Lumi ran up the big hill. The snow was deep. Tumble!',
-  '{name} found Lumi in the snow, cold and wet.',
-  '“I can do it myself,” said Lumi. But Lumi was shivering.',
-  'Up the hill they went, side by side.',
-  'Lumi heard a wiggle in the snow. A lost little chick!',
-  'At the top, Lumi swished and swished. No sparks.',
-  '“Let’s run together!” said {name}. Swish! Swish!',
-  'Sparks flew up into the sky!',
-  'The sky filled with green and pink lights!',
-  'Now everyone could see. The chick found her mama.',
-  'One spark stayed in Lumi’s tail. It glowed!',
-  'When you see sky lights, a fox is running. Goodnight, {name}.',
+  'Long ago, there were no lights in the sky. In winter, it was dark all day and all night. And the dark went on and on.',
+  'The animals could not see. They bumped into each other. They got lost. And the dark went on and on.',
+  'A little fox named Lumi lived under a tree. Lumi ran very fast, and liked to do everything alone.',
+  'A child named {name} lived at the edge of the woods. {name} was tired of the dark too.',
+  '“I’ll fix the dark myself!” said Lumi, and ran up the big hill to the sky. But the snow was deep. Tumble! Lumi rolled back down.',
+  '{name} found Lumi in the snow, cold and wet. “Where are you going?” “To the top of the hill,” said Lumi, “where the sky is.”',
+  '“They say a fox’s tail can make sparks up there,” said Lumi. “Sparks could light the sky! I can do it myself.” But Lumi was shivering.',
+  '“It’s warmer with two,” said {name}. So up the hill they went, side by side.',
+  'Lumi stopped. Something was wiggling under the snow! Lumi dug it out. It was a little lost chick. They took the chick with them.',
+  'At the top, Lumi swished that tail across the snow, all alone. Swish! Swish! No sparks.',
+  '“Let’s run together!” said {name}. {name}’s boots kicked up the snow, and Lumi’s tail swished right through it. Swish! Swish!',
+  'It worked! Crackle! Bright sparks flew off the snow and up into the sky!',
+  'The sparks turned into lights, all across the sky. The lights were green and pink, and they danced!',
+  'Now it wasn’t dark, so everyone could see. The animals found their way home. The little chick found her mama.',
+  'One tiny spark stayed on the tip of Lumi’s tail. That is why Lumi’s tail glows!',
+  'So look for lights in the winter sky. Maybe a fox is running in the snow. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

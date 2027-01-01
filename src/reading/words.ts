@@ -139,9 +139,11 @@ export function isSightWord(word: string): boolean {
 const vowels = new Set(['a', 'e', 'i', 'o', 'u']);
 /** Vowel pairs that make one sound; any other pair splits, as in "li-on". */
 const vowelTeams = new Set('ai ay ea ee ei ey ie oa oe oi oo ou ow oy ue ui au aw ew'.split(' '));
-/** Consonant pairs that start a syllable together, as in "mon-ster". */
+/** Letter pairs that start a syllable together, as in "mon-ster", "re-quest" and "na-tion". */
 const blends = new Set(
-  'bl br ch cl cr dr fl fr gl gr ph pl pr sc sh sk sl sm sn sp st sw th tr tw wh wr'.split(' '),
+  'bl br ch ci cl cr dr fl fr gl gr ph pl pr qu sc sh si sk sl sm sn sp st sw th ti tr tw wh wr'.split(
+    ' ',
+  ),
 );
 /** Consonant pairs that end a syllable together, as in "pick-le". */
 const endPairs = new Set(['ck', 'ng']);
@@ -155,6 +157,9 @@ export function soundParts(word: string): readonly string[] {
   const letters = word.replace(/[^\p{L}]/gu, '');
   if (letters.length <= 3) return [word];
 
+  // The "e" of "some" stays silent in "some-one" and "some-thing".
+  if (/^some(?!r)\p{L}{2}/u.test(letters)) return ['some', ...soundParts(letters.slice(4))];
+
   // Common endings sound out on their own: "fall-ing", "twin-kle".
   if (letters.endsWith('ing') && letters.length > 5) {
     const stem = letters.slice(0, -3);
@@ -164,18 +169,29 @@ export function soundParts(word: string): readonly string[] {
     }
     return [...soundParts(stem), 'ing'];
   }
-  if (/[^aeiou]le$/.test(letters) && letters.length > 4) {
-    return [...soundParts(letters.slice(0, -3)), letters.slice(-3)];
+  // "ap-ple", and "ap-ples" and "gig-gled" too.
+  const [ending] = /[^aeiou]le$|[bcdfgkptz]le[sd]$/.exec(letters) ?? [];
+  if (ending !== undefined && letters.length > 4) {
+    return [...soundParts(letters.slice(0, -ending.length)), ending];
   }
 
   const isVowel = (at: number) => {
     const c = letters[at]!;
+    // "u" after "q" is part of its sound, and "i" of the one in "na-tion" and "spe-cial".
+    if (c === 'u' && letters[at - 1] === 'q' && /^[aeio](?!u)/.test(letters.slice(at + 1)))
+      return false;
+    if (c === 'i' && at > 1 && /^[cst]i(?:on|ous|al|an|ent)/.test(letters.slice(at - 1)))
+      return false;
     if (vowels.has(c)) return true;
     // "y" is a vowel after the first letter when no vowel sits beside it: "ti-ny", "fly".
     return c === 'y' && at > 0 && !vowels.has(letters[at - 1]!);
   };
-  // A silent "e" at the end, as in "smile", "smiles" or "smiled", is not its own sound.
-  const silentE = /[aeiouy][^aeiouy]e[sd]?$/.test(letters) ? letters.lastIndexOf('e') : -1;
+  // A silent "e" at the end, as in "smile", "dance", "smiles" or "jumped", is not its own sound.
+  // It is one in "want-ed" and "wish-es".
+  const silentE =
+    /[aeiouy][^aeiouy]+e[sd]?$/.test(letters) && !/(?:[td]ed|(?:[cgsxz]|[cs]h)es)$/.test(letters)
+      ? letters.lastIndexOf('e')
+      : -1;
 
   // Each run of vowel sounds, as [start, end).
   const groups: [number, number][] = [];
@@ -213,4 +229,12 @@ export function soundParts(word: string): readonly string[] {
   }
   parts.push(letters.slice(start));
   return parts.filter(Boolean);
+}
+
+/**
+ * What a part of a word is recorded under, as "win[dow]": the same letters can
+ * sound different in another word, as in "dow-ny".
+ */
+export function partInWord(parts: readonly string[], at: number): string {
+  return parts.map((part, i) => (i === at ? `[${part}]` : part)).join('');
 }

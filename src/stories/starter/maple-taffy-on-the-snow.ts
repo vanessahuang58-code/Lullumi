@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Quebec, in spring, families visit the sugar shack.',
-  'Sap drips from maple trees. It boils into syrup.',
-  'Hot syrup on snow makes sticky maple taffy!',
-  'But today is warm. All the snow has melted!',
-  'They try ice cubes and slush. Splash! It doesn’t work.',
-  'The syrup is ready, and everyone is waiting.',
-  '“No snow, no taffy,” says Félix sadly.',
-  '{name} sees snow on Lumi’s nose. Where did Lumi nap?',
-  'Behind the shack, in the shade, there’s still snow!',
-  'They pour syrup on the snow and roll it on sticks. Yum!',
-  'Everyone shares sticky, sweet maple taffy.',
-  'Lumi gets taffy stuck on every whisker!',
+  '{name} and Lumi are in Canada with Félix. It is spring, so they visit a little house in the woods. This is where people make maple syrup.',
+  'Sweet water called sap drips out of the maple trees. They boil the sap in a big pot until it turns into syrup.',
+  'Here is the best part! When you pour hot syrup on cold snow, it turns into sticky candy. It’s called maple taffy!',
+  'But today it is warm and sunny. All the snow in the yard has melted! How can they make taffy now?',
+  'They try ice cubes, but the syrup slides off. They try wet slush. Splash! That doesn’t work either.',
+  'Now the hot syrup is ready. Everyone has a stick and is waiting for taffy.',
+  '“We have no snow, so we can’t make taffy,” says Félix. He looks sad.',
+  'Then {name} sees Lumi, who just had a nap. There is snow on Lumi’s nose! Where did it come from?',
+  'They follow Lumi’s paw prints behind the house. The sun can’t get there, so there is still a big pile of clean snow!',
+  'They pour the hot syrup on the cold snow. It gets thick and sticky! They roll it up on sticks. Yum!',
+  'Everyone eats sweet, sticky taffy. Félix eats three!',
+  'Lumi eats some too. Oh no! The taffy is stuck on every whisker!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

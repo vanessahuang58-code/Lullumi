@@ -4,7 +4,7 @@ import choiceHouseThatWhispered01 from '@/assets/choices/house-that-whispered/0-
 import choiceHouseThatWhispered10 from '@/assets/choices/house-that-whispered/1-0.webp';
 import choiceHouseThatWhispered11 from '@/assets/choices/house-that-whispered/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceHouseThatWhispered00, choiceHouseThatWhispered01],
   [choiceHouseThatWhispered10, choiceHouseThatWhispered11],

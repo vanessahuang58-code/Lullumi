@@ -54,14 +54,14 @@ export default {
     },
     '4-5': {
       simple: [
-        "It's Lunar New Year! Red lanterns hang everywhere. {name} and Lucky, a little baby dragon, help a family fold dumplings.",
-        'But in the town square, the giant golden dragon for the parade is gone! Everyone looks around in surprise.',
-        '{name} and Lucky find shiny gold scales on the ground and follow them through the busy market.',
-        'A grandma sweeping her step tells them, “We sweep to make room for good luck.” She gives them tangerines.',
-        'Behind a blossom tree, the giant dragon is hiding, covering its ears. “The drums and fireworks are so loud!”',
-        'Lucky pats its big nose. {name} gives it fluffy red earmuffs. “The whole town is waiting to welcome you.”',
-        'The dragon walks back to the square. The drummers play softly, and everyone waves and cheers.',
-        'The golden dragon dances in the parade, with Lucky riding on its head! Happy Lunar New Year, {name}!',
+        "It's Lunar New Year, the start of a new year! Red lanterns hang everywhere. {name} and Lucky, a little baby dragon, help a family make dumplings.",
+        'Soon there will be a parade with a giant golden dragon. But the dragon is gone! Where did it go?',
+        '{name} and Lucky see shiny gold scales on the ground. They fell off the dragon! So they follow the scales through the busy market.',
+        'They meet a grandma who is sweeping. “I sweep out the old year to make room for good luck,” she says. She gives them oranges. “The dragon went that way!”',
+        "There is the giant dragon! It is hiding behind a tree with its paws on its ears. “The drums are so loud,” it says. “I'm scared.”",
+        "Lucky pats its big nose. {name} gives it fluffy red earmuffs, so the drums won't sound so loud. “Everyone is waiting for you!”",
+        'The dragon puts on the earmuffs and walks back to the square. The drummers play very softly. Everyone waves, and the dragon feels brave.',
+        'The golden dragon dances in the parade, and Lucky rides on its head! Happy Lunar New Year, {name}!',
       ],
       harder: [
         "It's Lunar New Year! Red lanterns hang over every street, and red paper decorations cover the doors. {name} and Lucky, a little jade-green baby dragon, help a family fold dumplings for the big dinner.",

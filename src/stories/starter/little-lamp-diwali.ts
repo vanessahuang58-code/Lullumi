@@ -55,13 +55,13 @@ export default {
     },
     '4-5': {
       simple: [
-        "It's almost Diwali, the festival of lights! {name} and Nani make a rangoli by the door with bright colored powder.",
-        'Everyone sets out little clay lamps called diyas. They all glow, except one little lamp named Deepa.',
-        'Deepa feels embarrassed and hides behind a flowerpot. {name} finds her and picks her up gently.',
+        "It's almost Diwali, the festival of lights! {name} is helping Nani, who is {name}'s grandma. They make a pattern by the door with bright colored powder. It is called a rangoli.",
+        "Everyone sets out little clay lamps called diyas. They all glow, except one little lamp named Deepa. She tries and tries, but she can't light up.",
+        "Deepa feels sad that she can't glow, so she hides behind a flowerpot. {name} finds her and picks her up gently.",
         'Then whoosh! A big gust of wind blows out every light in the village. Everything goes dark!',
-        'Nani pours a little oil into Deepa and straightens her wick. “Every lamp has a spark inside,” she says.',
-        '{name} cups both hands around Deepa to keep the wind away. Pop! A tiny golden flame appears!',
-        'Deepa shares her flame with the next lamp, and the next, and the next. Light spreads all over the village!',
+        'Nani pours a little oil into Deepa. She fixes the string that burns, called the wick. “Every lamp can shine,” she says. “Sometimes it needs a little help.”',
+        "Nani lights Deepa. {name} holds both hands around her, so the wind can't blow her out. Pop! A tiny golden flame appears!",
+        'Deepa leans over and lights the lamp next to her. That lamp lights the next one, and the next. Soon there is light all over the village!',
         'The village glows again. Families share sweets, and Deepa shines in the middle of the rangoli. Happy Diwali! Goodnight.',
       ],
       harder: [

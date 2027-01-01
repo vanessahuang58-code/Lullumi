@@ -18,4 +18,7 @@ src/storyMaker/ingredientsData.ts
 src/storyMaker/madePictures.ts
 src/storyMaker/givenNamesData.ts
 data/art-styles
+src/artStyles/catalog.json
+# The name listener, as its makers ship it.
+public/name-listener/*.js
 public/toy-cutter/

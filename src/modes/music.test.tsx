@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, cleanup, render } from '@testing-library/react';
 
-import { BackgroundMusic, useMusicFadeOut } from './music';
+import { BackgroundMusic, useMusicFadeOut, useMusicPaused } from './music';
 
 interface FakePlayer {
   volume: number;
@@ -41,9 +41,23 @@ function LightsOut() {
   return null;
 }
 
+function Microphone({ on }: { readonly on: boolean }) {
+  useMusicPaused(on);
+  return null;
+}
+
 const music = ({ on = true, lightsOut = false } = {}) => (
   <BackgroundMusic mode="day" on={on}>
     {lightsOut && <LightsOut />}
+  </BackgroundMusic>
+);
+const show = (hidden: boolean) => {
+  jest.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
+  document.dispatchEvent(new Event('visibilitychange'));
+};
+const withMic = (on: boolean) => (
+  <BackgroundMusic mode="day" on>
+    <Microphone on={on} />
   </BackgroundMusic>
 );
 const settle = () => act(() => jest.advanceTimersByTime(1500));
@@ -93,11 +107,30 @@ describe('background music', () => {
     expect(beat?.volume).toBe(1);
   });
 
+  it('stops while a microphone listens, and comes back after', () => {
+    const { rerender } = render(withMic(false));
+    settle();
+    const beat = mockPlayers[0];
+    rerender(withMic(true));
+    expect(beat?.playing).toBe(false);
+    rerender(withMic(false));
+    expect(beat?.playing).toBe(true);
+  });
+
+  it('stays quiet when a microphone stops in a hidden tab, until the tab is back', () => {
+    const { rerender } = render(withMic(false));
+    settle();
+    const beat = mockPlayers[0];
+    rerender(withMic(true));
+    show(true);
+    rerender(withMic(false));
+    expect(beat?.playing).toBe(false);
+    show(false);
+    expect(beat?.playing).toBe(true);
+    jest.restoreAllMocks();
+  });
+
   it('rests while the phone is locked or another app is open, and goes on after', () => {
-    const show = (hidden: boolean) => {
-      jest.spyOn(document, 'hidden', 'get').mockReturnValue(hidden);
-      document.dispatchEvent(new Event('visibilitychange'));
-    };
     render(music());
     settle();
     const [beat, tune] = mockPlayers;

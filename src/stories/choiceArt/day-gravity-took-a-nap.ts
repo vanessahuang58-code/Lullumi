@@ -4,7 +4,7 @@ import choiceDayGravityTookANap01 from '@/assets/choices/day-gravity-took-a-nap/
 import choiceDayGravityTookANap10 from '@/assets/choices/day-gravity-took-a-nap/1-0.webp';
 import choiceDayGravityTookANap11 from '@/assets/choices/day-gravity-took-a-nap/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceDayGravityTookANap00, choiceDayGravityTookANap01],
   [choiceDayGravityTookANap10, choiceDayGravityTookANap11],

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} finds a tiny tadpole in the pond. His name is Tadwick.',
-  'On Monday, Tadwick breathes like a fish. “Am I a fish?”',
-  'On Tuesday, two back legs grow! “Am I a kangaroo?”',
-  'On Wednesday, he swims up and gulps air. “Am I a balloon?”',
-  'On Thursday, two front legs pop out! “Am I a table?”',
-  'On Friday, his tail gets shorter. “Am I disappearing?!”',
-  '{name} says, “You’re not disappearing. You’re changing.”',
-  'On Saturday, his tail is just a tiny stub.',
-  'That night, Tadwick climbs onto a lily pad for the first time.',
-  'On Sunday, he looks in the water. He is a frog!',
-  'Tadwick does a giant jump. Boing! Plop!',
-  'Then he sings his very first song for {name}. Ribbit!',
+  '{name} looks in the pond and finds a tiny tadpole. He is just a dot with a tail! “I’m Tadwick,” he says. “I feel funny. I think I’m changing!”',
+  'On Monday, Tadwick breathes under the water, just like a fish. “Am I turning into a fish?” he asks. “No,” says {name}. “You’re not a fish.”',
+  'On Tuesday, he grows two back legs! “Am I turning into a kangaroo?” “No,” says {name}. “You’re not a kangaroo.”',
+  'On Wednesday, he swims up to the top and gulps some air. Now he can breathe air too! “Am I turning into a balloon?” “No!” says {name}.',
+  'On Thursday, two front legs pop out! Now he has four legs. “Am I turning into a table?” “No!” laughs {name}.',
+  'On Friday, his tail gets shorter and shorter. “Oh no!” says Tadwick. “Where is my tail going? Will all of me go away?”',
+  '“No,” says {name}. “You’re not going away. You’re growing up! Your body uses up your tail to help you grow.”',
+  'On Saturday, his tail is very, very small. Tadwick isn’t scared now.',
+  'That night, Tadwick climbs out of the water for the very first time. He sits on a lily pad and breathes the cool air.',
+  'On Sunday, Tadwick looks down at the water and sees himself. He has big eyes and long legs. He is green. “I’m a FROG!”',
+  'Frogs have strong back legs. So Tadwick does a giant jump! Boing! Plop!',
+  'Then he sings his very first song, just for {name}. Ribbit! “Will I change again?” he asks. “No,” says {name}. “Now you just get bigger!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,10 +41,10 @@ const step3: PageTexts = [
   'On Thursday, pop, pop! Two front legs push out. “Four legs!” cries Tadwick. “Am I turning into a table?”',
   'On Friday, his long tail starts to get shorter and shorter. “Oh no,” Tadwick whispers. “Am I disappearing?”',
   '“You’re not disappearing,” says {name} gently. “Your body is using up your tail, like a packed lunch. Every change is taking you somewhere good.”',
-  'On Saturday, Tadwick’s tail is just a tiny stub, and his mouth is growing wide. He feels brave now.',
+  'On Saturday, Tadwick’s tail is just a tiny stub, and his mouth is growing wide. He isn’t worried now. He feels brave.',
   'That night, Tadwick climbs out of the water onto a lily pad for the very first time and breathes the cool air.',
   'On Sunday morning, Tadwick peeks at his reflection. Big eyes. Long legs. Green and spotty. “I’m a FROG!”',
-  'Tadwick bends his long back legs and does a giant jump. Boing! Plop! Right back into the pond.',
+  'Frogs have strong back legs for jumping. Tadwick bends his and does a giant jump. Boing! Plop! Right back into the pond.',
   'Then he puffs up his throat and sings his very first song, just for {name}. Ribbit! Ribbit! “Will I change again?” “Nope,” says {name}. “Now you just grow.”',
 ];
 

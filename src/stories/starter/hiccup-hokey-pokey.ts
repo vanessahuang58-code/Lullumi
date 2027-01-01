@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Saturday dance class! Miss Odette the hippo shakes her tambourine.',
-  'Today’s dance: the hokey-pokey! In goes the paw, back goes the paw!',
-  'But Lumi has hiccups. HIC! Miss Odette gasps: “In MY class?” Can you say hic?',
-  'Lumi puts a paw in… HIC! Lumi’s tail flies out and boops Hamish!',
-  'Lumi puts a foot in… HIC! Lumi hops right into the drum. BONG!',
-  'Everyone has a cure! “Sip water!” “Hold your breath!” “Stand on one leg!”',
-  'Lumi tries them all at once. Sip, hold, stand… wobble, wobble…',
-  'Miss Odette tries a little “boo.” But it comes out BIG. BOO! Tumble!',
-  'Lumi lands upside down on the soft mat. {name} listens. No hic!',
-  '“Let’s dance upside down!” says {name}. Feet in, feet back, wiggle!',
-  'Lumi’s hiccups turn into hic-hee-hee! Then into giggles. Then… gone!',
-  'Hooray! But all that gasping gives Miss Odette the hiccups. HIC! Upside down!',
+  'It’s time for dance class! The teacher is Miss Odette. She’s a hippo with a pink tutu. “Are you ready, dancers?”',
+  'Today they will do the hokey-pokey! You put your paw in. You put your paw back. Then you wiggle it all around!',
+  'But Lumi has the hiccups! HIC! Miss Odette is so surprised. She takes a big gulp of air. “A hiccup? In MY class?”',
+  'Lumi puts a paw in. HIC! Lumi’s tail flies out and bumps Hamish the goose on the beak!',
+  'Lumi puts a foot in. HIC! It’s such a big hiccup that Lumi hops up and lands in the drum. BONG!',
+  'Everyone wants to help. “Drink some water!” says one. “Hold your breath!” says another. “Stand on one leg!”',
+  'So Lumi does them all at the same time! Lumi drinks water AND holds a breath AND stands on one leg! Wobble, wobble…',
+  '“Maybe we can scare the hiccups away,” says Miss Odette. She tries to say a little “boo.” But it’s so loud! BOO! Everyone falls down!',
+  'Lumi lands upside down on the soft mat. Now everything is quiet. {name} listens. No hic!',
+  '“Being upside down helps!” says {name}. “Let’s dance like this!” They all put their feet up. Feet in, feet out, wiggle, wiggle!',
+  'Lumi laughs. Hic-hee-hee! The hiccups turn into giggles. And then they’re gone!',
+  'Hooray! But Miss Odette took too many big gulps of air. Now SHE has the hiccups! HIC! Everybody, upside down!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

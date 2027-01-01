@@ -1,0 +1,238 @@
+import type { PageTexts, StarterStory } from './types';
+
+/** Ages 2-3 at the simplest level. */
+const step1: PageTexts = [
+  'Up, up, up! Hello, Otis!',
+  '“I see you, Bear!”',
+  '“You two had a FIGHT!”',
+  '“It’s a KITE!” Oh, Otis.',
+  '“She’s behind the barrel!”',
+  'Shh! Oh! Hello, Otis.',
+  'One, two, three... SIX?',
+  'Otis! Where’s your head?',
+  'Here it is! “Hello!” “Go BACK!”',
+  'No party. Poor Otis.',
+  '“Nobody tells me things.”',
+  'He looks far. Not DOWN!',
+  'Snip, fold. Shh! It’s a secret.',
+  '“I have a surprise!” “WHERE?”',
+  'Not here! Not there! Hmm!',
+  'Down, down, down. “Oh! You!”',
+  'A heart! “It’s for you.”',
+  'Up, up, up... OH!',
+  '“What is it?” “Mmm-mmm!”',
+  'Goodnight, Otis. Goodnight, {name}.',
+];
+
+/** Ages 2-3 harder and ages 4-5 simple. */
+const step2: PageTexts = [
+  'This is Otis. He’s a giraffe, and he lives next door to {name}. He’s very, very tall. He can see over every wall on Button Lane.',
+  '“I couldn’t help noticing!” says Otis. He says it all day long. “I couldn’t help noticing that you had honey for breakfast, Bear. And for lunch!” Bear hides the spoon.',
+  'Next, he looks in on the two hens. “Good morning!” says Otis. “I saw you fighting yesterday!” “We were NOT,” say the hens. “It was about a waffle,” says Otis. The hens go very red.',
+  'Then it’s Bear’s birthday. He has a big present. He shakes it. What could it be? “It’s a kite!” says Otis. “It’s a red one.” Bear hasn’t even opened it yet. “Oh,” says Bear.',
+  'He spoils hide-and-seek. “She’s behind the barrel!” He spoils jokes. “It’s the banana!” “That’s not your business, Otis,” says {name}. “My business is just grass,” says Otis. “Theirs is better.”',
+  '“Nobody ever surprises Otis,” says {name}. “Let’s do it!” So they make him a cake. They all hide behind the hedge. Shh! Then they look up. “Nice cake,” says Otis. “Is it for me?”',
+  'It’s very dark in here. “He’ll never find us now,” says Bear. {name} counts the noses. There should be five. One, two, three, four, five. Six. “Is this the surprise?” says Otis.',
+  '{name} has a plan. “We’ll do it on the NEXT page!” whispers {name}. “Otis can’t see the next page. Nobody can.” But look at that neck. It goes along, and along, and off the edge! “Otis! Where’s your HEAD?”',
+  'Here it is! It came in at the side. “Ooh, is this for me?” says Otis. “NO!” says everybody. “We’re not READY!” The cake has no icing. Bear is stuck on the ladder. “Go BACK a page!” says {name}.',
+  'So they put the balloons away. “I spoiled it,” says Otis. He puts his chin down on the wall. “What’s it like?” he asks. “Being surprised?” “It’s like a jump in your tummy,” says {name}. “But a nice one.”',
+  '“And nobody tells ME things,” says Otis. “They all shut the curtains.” “That’s because you tell everybody,” says {name}. Otis thinks. “Did Bear like the kite?” he asks. “He wanted to find out by himself,” says {name}.',
+  'Otis can see over walls. He can see the next page. But where does he NEVER look? {name} looks up, and sees Otis’s chin. He never looks under there! And {name} has an idea.',
+  'That night, {name} makes something. It’s very small. {name} draws on it, and folds it up. What is it? I can’t tell you! Otis might be listening. {name} shuts it in one hand.',
+  'In the morning, {name} stands right under Otis’s chin. “I have a surprise for you,” says {name}. “WHERE?” says Otis. He looks over all the walls. He looks in the shed. {name} stands very still.',
+  'Otis even looks on the next page! Off goes his head. Back it comes. “It’s only you, {name},” he says, “with your hand shut. There’s nothing there at all!” Now his neck is in a knot. “I can’t SEE it!” he says.',
+  'So Otis looks down. It takes a long time. Down, down, down. And there’s {name}, right under his chin! “I have something for you,” says {name}. The hand is still shut. “What is it?” says Otis. “I don’t KNOW what it is!”',
+  '{name} opens the hand. There’s a tiny card. Inside the card, there’s a little red heart. “It’s for you,” says {name}. “You always see everybody, Otis. I see YOU.” Otis doesn’t say anything at all.',
+  'Then his heart gets warm. It gets bigger and bigger. The feeling goes up. It has a very long way to go! Up, up, up his neck it goes, right to his ears. And then... “OH!” says Otis. “OH! OH! OH!”',
+  'After that, Otis minds his own business. The next week, there’s a new box for Bear. Otis knows what’s in it. He saw! “What is it?” asks Bear. Otis shuts his mouth tight. “Open it,” he says. “OH!” says Bear.',
+  'Now it’s night. The little card is tucked behind his ear. Over the wall, somebody’s whispering. “What is it?” asks {name}. “I’m not telling,” says Otis. “It’s for you.” “And what’s on the next page?” “I don’t know,” says Otis. “I didn’t look.”',
+];
+
+/** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
+const step3: PageTexts = [
+  'This is Otis. He’s a giraffe, and he lives on Button Lane, next door to {name}. He’s so tall that he can see over the fences, and over the hedges, and over every single wall. And Otis likes to look.',
+  '“I couldn’t help noticing,” says Otis, “that you’ve had honey for breakfast, Bear. And honey for lunch. And that’s not your spoon.” Bear puts the spoon behind his back. “I couldn’t help noticing” is what Otis says about everything. {name} thinks that he could help it a little bit.',
+  'Next, he puts his head over the hens’ wall. “Good morning, ladies!” says Otis. “I couldn’t help noticing that you were fighting yesterday.” “We were NOT fighting,” says one hen. “We were talking. Loudly.” “It was about who ate the last waffle,” says Otis. He looks at the other hen. “It was you.”',
+  'On Bear’s birthday, there’s a big present, with a bow. Bear shakes it. He sniffs it. “Whatever can it be?” says Bear. “It’s a kite,” says Otis. “A red one. I saw it being wrapped.” Bear’s paws stop on the bow. “Oh,” says Bear. “How nice.” But it’s a very small “nice.”',
+  'He spoils hide-and-seek. “She’s behind the barrel!” He spoils jokes, by saying the end first. “Otis,” says {name}, “you have to mind your own business.” “I’ve looked at my own business,” says Otis. “It’s mostly grass. Everybody else’s is much better.”',
+  '“I don’t think that anybody has ever surprised Otis,” says {name}. “Not even once.” So they make him a party. There’s a cake, and there are balloons, and they all crouch down behind the highest hedge on the street. “Shh,” says Bear. “Shh yourself,” say the hens. A shadow falls on the cake. “Ooh, pink,” says Otis. “Is it for me?”',
+  'It’s very dark in here, and it’s very squashed. “He’ll never find us,” whispers Bear. {name} counts everybody, to be sure. There ought to be five of them. One. Two. Three. Four. Five. Six. “This is cozy,” whispers Otis. “Who are we hiding from?”',
+  '“I know,” whispers {name}. “We’ll have the party on the NEXT page. Nobody can see the next page. Not till it’s turned.” It’s a very good plan. But a page is only so wide, and Otis’s neck is very, very long. It goes over Bear. It goes past the hens. It goes right off the edge. “Otis,” says {name}. “Where’s your head?”',
+  'Here it is. It’s come in at the side. The rest of Otis is still on the page before. “Ooh!” says his head. “Is this one for me, too?” Nobody’s ready! The cake has no icing on it, and Bear is all tangled up on the ladder. “You’re not supposed to be here YET!” says {name}. “Go back a page!”',
+  'So everybody packs up the party and goes home. Otis puts his chin down on the wall, next to {name}. “What’s it like?” he asks. “When you get a surprise?” {name} thinks about it. “It’s like a jump, but inside,” says {name}. “First you don’t know. Then you do, all at once, and it goes OH!” “I’ve never had an OH,” says Otis.',
+  'All along the street, the curtains are closing. “They always do that when I come by,” says Otis. “Nobody ever tells me things.” “It’s because you tell everybody else,” says {name}. {name} says it kindly, but it’s true. “Bear waited for a whole year, Otis. He wanted to have his own OH.” Otis’s ears go down. “And I had it for him,” he says.',
+  '{name} thinks. Otis can see over things, and he can see behind things, and he can even see the next page. So where does he never, ever look? {name} looks up at him. Otis is looking a long way off, like always. There’s only one thing that he can’t see. It’s whatever is right under his own chin.',
+  'That night, at the kitchen table, {name} makes something very small. There’s some paper in it, and some red crayon, and a lot of thinking. Then {name} folds it in half, and shuts it up tight in one hand. I’d love to tell you what it is. But you know who might be listening.',
+  'In the morning, {name} goes and stands right under Otis’s chin, with one hand shut. “Otis,” says {name}, “I have a surprise for you.” “WHERE?” says Otis. He looks over Bear’s wall. He looks over the hens’ wall. He looks down two chimneys, and he gets soot on his nose. {name} doesn’t move at all.',
+  'Then Otis has a look on the next page. Off goes his head, over the edge. Back it comes. “It’s only you,” he tells {name}, “with your hand shut. So it can’t be there.” He looks behind himself. He looks around a tree, twice. Now there’s a loop in his neck. “I can’t see it ANYWHERE!” says Otis.',
+  'So Otis looks down. He’s never done that before. It’s a long way. Down he comes, and down, and down, till he’s nose to nose with {name}. “I have something for you,” says {name}, and holds out one shut hand. Otis looks at it from the left. He looks at it from the right. “But I don’t know what it is,” he says. “I don’t know what it IS!” And his knees begin to shake.',
+  '{name}’s hand opens, one finger at a time. It’s a card. It’s about as big as a cookie, and it’s folded in half. {name} opens that, too. And inside it is a little red heart. “You’re always looking at everybody,” says {name}. “So I thought that somebody should look at you.” And for the first time ever, Otis has nothing to say.',
+  'It starts in his heart. His heart gets warm, and then it swells, and it swells. Then the feeling starts to climb. And in a giraffe, that’s a very long way. Everybody watches it go. Up it goes, past his bow tie, and up, and up, and up. It gets to his ears, and they turn pink. “OH!” says Otis.',
+  'After that, Otis minds his own business. He says good morning to the hens, and that’s all that he says. “Is he sick?” ask the hens. The next week, a parcel comes for Bear. Otis saw what went into it. He saw it from three sides. “What is it?” asks Bear. Otis’s cheeks puff out. His ears wiggle. “You’d better open it,” he says. And Bear does. “OH!” says Bear. And it’s a big one.',
+  'Now it’s night on Button Lane. Otis lies down on his own bit of grass, with the card tucked behind his ear. Over Bear’s wall, there’s a light on, and somebody’s whispering, and something smells of cake. “What is it?” asks {name}. “Can you see?” “Yes,” says Otis. “And I’m not telling. It’s for you.” Then he shuts his eyes. “What’s on the next page?” asks {name}. “I don’t know,” says Otis happily. “I didn’t look.”',
+];
+
+/** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
+const step4: PageTexts = [
+  'This is Otis. He’s a giraffe, and he lives on Button Lane, next door to {name}. He’s taller than the fences, and he’s taller than the hedges, and he can see over every single wall on the street. Walls are for keeping things private, which means that they’re nobody else’s business. But nobody has ever explained that to Otis.',
+  '“I couldn’t help noticing,” says Otis, “that you had honey for breakfast, Bear. And honey for lunch. And you told the doctor that you had soup.” Bear puts the spoon behind his back. “I couldn’t help noticing” is what Otis says about everything. {name} thinks that maybe he could help it, just a little bit.',
+  'Next, he puts his head over the hens’ wall. “Good morning, ladies!” says Otis. “I couldn’t help noticing that you two were fighting yesterday.” “We were NOT fighting,” says one of the hens. “We were talking. Loudly.” “It was all about who ate the last waffle,” Otis tells {name}. Then he turns to the other hen. “It was you. You had it behind the curtain.” {name} looks at the ground, very hard.',
+  'On Bear’s birthday, there’s a big present, with a big bow. Bear has waited for a whole year. He shakes it. He sniffs it. He holds it up to his ear. “Whatever can it be?” says Bear. “It’s a kite,” says Otis. “A red one, with a long tail. I saw it being wrapped.” Bear’s paws stop, right on the bow. “Oh,” says Bear. “How nice.” But it’s a very small sort of “nice,” and {name} hears it.',
+  'Nobody can play hide-and-seek. “Behind the barrel!” calls Otis. Nobody can tell a joke. “It was the banana!” calls Otis, before it’s even started. “You’re meant to mind your own business,” says {name}. That means looking after your own things, and leaving other people to look after theirs. “I’ve looked at my own business,” says Otis. “It’s mostly grass. Everybody else’s is much more interesting.”',
+  '“I don’t think that anybody has ever surprised Otis,” says {name}. “Not even once.” Everybody thinks about that. Then they make him a party. There’s a cake, and there are balloons, and they all crouch down behind the highest hedge on Button Lane. “Shh,” says Bear. “Shh yourself,” say the hens. Then a shadow falls across the cake. It has two little horns. “Ooh, pink,” says Otis. “Is it for me? What time should I be surprised?”',
+  'It’s very dark in here, and it’s a bit of a squash. “He’ll never find us now,” whispers Bear. “That’s my foot,” whisper the hens. {name} counts everybody, just to be sure. There are five of them, so there ought to be five noses. One. Two. Three. Four. Five. Six. “This is cozy,” whispers the sixth one. “Who are we hiding from?” “From YOU, Otis,” says {name}. “Oh,” says Otis. “Then I’ve found us.”',
+  '“I know,” whispers {name}. “We’ll have the party on the NEXT page. Nobody can look at the next page, till somebody turns this one.” It’s the best plan yet. You couldn’t do it. I couldn’t do it. But a page is only so wide, and Otis’s neck is so very long. There it goes, over Bear, and past the hens, and along, and along, and right off the edge. “Otis,” says {name}, slowly. “Where’s your head?”',
+  'Here it is. It’s come in at the side. The rest of Otis is still standing on the page before. “Ooh!” says his head. “Is this one for me, too? I couldn’t help noticing.” Nobody’s ready! The cake hasn’t got any icing, and Bear is up a ladder, tangled in paper chains. “You aren’t supposed to be here YET!” says {name}. “Go back a page!” “Sorry,” says the head. And very slowly, it slides back out.',
+  'So everybody packs up the party, and goes home. Bear eats the cake, so that it won’t be sad. Otis puts his chin down on the wall, next to {name}. “What’s it like?” he asks. “When you get a surprise?” {name} has to think. “It’s like a jump, but it’s on the inside,” says {name}. “First you don’t know. Then you do, all at once, and it goes OH!” Otis is quiet. “I don’t think I’ve ever had an OH,” he says.',
+  'All along the street, the curtains are closing. “They always do that when I come by,” says Otis. “I know everybody’s news. But nobody ever tells me any.” “That’s because you tell everybody else,” says {name}. {name} says it kindly, but it’s true. “Bear waited for a whole year, Otis. He wanted to have his own OH.” Otis’s ears go down, one at a time. “Oh, dear,” he says. “I used up Bear’s OH.”',
+  '{name} thinks very hard. Otis can see over things, and he can see behind things, and he can even see what’s on the next page. Is there anywhere at all that he never looks? {name} looks up at him. And there’s Otis, looking a long way off, the way that he always does. There’s only one place in the world that he can’t see. It’s right under his own chin. “Oh!” says {name}, very quietly.',
+  'That night, at the kitchen table, {name} makes something. It’s small, and it takes a long time. There’s some paper in it, and a bit of red crayon, and quite a lot of thinking. Then {name} folds it in half, and shuts it up tight in one hand. I’d love to tell you what it is. I really would. But you know who might be on this page, and I’m not taking any chances.',
+  'In the morning, {name} goes and stands right under Otis’s chin, with one hand shut tight. “Otis,” says {name}, “I have a surprise for you.” “WHERE?” says Otis. He looks over Bear’s wall. “It’s not here!” He looks over the hens’ wall. “It’s not here, and you two really should wash up.” He looks down two chimneys, and he gets soot on his nose. And all that time, {name} is standing there, in plain sight, not moving at all.',
+  'So Otis goes and has a look at the next page. Off goes his head, right over the edge. Back it comes. “It’s no good,” he tells {name}. “It’s only you on there, with your hand shut.” He looks behind himself. He looks around the tree, and then he looks around the lamppost. Now there’s a loop in his neck, and he has to stop. “I can’t see it ANYWHERE!” says Otis.',
+  'So Otis looks down. He’s never really done that before, and it’s a long way. Down he comes, past his own bow tie, and down, and down, till he’s nose to nose with {name}. “Have you been there the whole time?” he asks. “I have something for you,” says {name}, and holds out one shut hand. Otis looks at it from the left. He looks at it from the right. “I don’t know what it is,” he says. Then he says it again, and his voice goes all wobbly. “{name}! I don’t know what it IS!”',
+  '{name}’s hand opens, one finger at a time. It’s a card. It’s a very little one, no bigger than a cookie, and it’s folded in half. {name} opens that as well. And there, inside it, is a small red heart. “You’re always looking at everybody,” says {name}. “And I thought that somebody should look at you.” Otis opens his mouth. He shuts it again. He couldn’t help noticing something. But for once in his life, he can’t find any words for it.',
+  'It starts down in his heart. His heart gets warm, and it swells, and it swells, until there’s hardly any room left for the rest of him. Then the feeling starts to climb. In you or me, that takes about a second. But in a giraffe, it’s a very long way. Everybody on Button Lane watches it go. Up it goes, past his bow tie, and up, and up, and up. It gets to his ears, and they turn bright pink. “OH!” says Otis. “Oh, {name}. So THAT’S what it’s like.”',
+  'After that, Otis minds his own business. “Good morning, ladies,” he says to the hens, and that’s all he says. “Is he sick?” ask the hens. Then one day, a parcel comes for Bear. Otis saw it being wrapped. He saw it from three sides. “Whatever can it be?” says Bear. Otis’s cheeks puff out. His ears wiggle. {name} holds on to his knee, to help. “I couldn’t possibly say,” says Otis. So Bear has to open it. “OH!” says Bear. It’s the biggest OH that there’s ever been on Button Lane, and Otis got to watch it.',
+  'Now it’s night on Button Lane. Otis lies down on his own bit of grass, which turns out to be very comfortable. The little card is tucked behind his ear. Over Bear’s wall, there’s a light on. Somebody’s whispering, and somebody’s saying shh, and something smells a lot like cake. “What are they doing?” asks {name}. “Can you see?” “Yes,” says Otis. “And it’s a lovely one, and I’m not telling you a thing.” “What’s on the next page?” asks {name}, with a yawn. “I don’t know,” says Otis, and he shuts his eyes. “I didn’t look.”',
+];
+
+/** Ages 6-7 challenging and ages 8-9 harder. */
+const step5: PageTexts = [
+  'This is Otis. He’s a giraffe, and he lives on Button Lane, next door to {name}. He’s taller than the fences, and he’s taller than the hedges, and he can see over every single wall on the street. Birds have to go around him. Walls are for keeping things private, which means that they’re nobody else’s business. But nobody has ever explained that to Otis.',
+  '“I couldn’t help noticing,” says Otis, “that you had honey for breakfast, Bear. And honey for lunch. And you told the doctor that you had soup.” Bear puts the spoon behind his back. “I’m not being nosy,” says Otis. “I’m being tall.” “I couldn’t help noticing” is what Otis says about everything. {name} thinks that maybe he could help it, just a little bit.',
+  'Next, he puts his head over the hens’ wall. “Good morning, ladies!” says Otis. “I couldn’t help noticing that you two were fighting yesterday.” “We were NOT fighting,” says one of the hens. “We were talking. Loudly.” “It was all about who ate the last waffle,” Otis tells {name}. Then he turns to the other hen. “It was you. You had it behind the curtain.” And now they’re fighting again, so he stays to watch. {name} looks at the ground, very hard.',
+  'On Bear’s birthday, there’s a big present, with a big bow. Bear has waited for a whole year. He shakes it. He sniffs it. He holds it up to his ear. “Whatever can it be?” says Bear. “It’s a kite,” says Otis. “A red one, with a long tail. I saw it being wrapped.” Bear’s paws stop, right on the bow. “Oh,” says Bear. “How nice.” He opens it anyway, and it’s a kite. But it’s a very small sort of “nice,” and {name} hears it.',
+  'Nobody can play hide-and-seek. “Behind the barrel!” calls Otis. Nobody can tell a joke. “It was the banana!” calls Otis, before it’s even started. “You’re meant to mind your own business,” says {name}. That means looking after your own things, and leaving other people to look after theirs. “I’ve looked at my own business,” says Otis. “It’s mostly grass. There’s a bucket. Everybody else’s is much more interesting.”',
+  '“I don’t think that anybody has ever surprised Otis,” says {name}. “Not even once.” Everybody thinks about that. Then they make him a party. There’s a cake, and there are balloons, and they all crouch down behind the highest hedge on Button Lane. “Shh,” says Bear. “Shh yourself,” say the hens. Then a shadow falls across the cake. It has two little horns. “Ooh, pink,” says Otis. “Is it for me? I couldn’t help noticing. What time should I be surprised?”',
+  'It’s very dark in here, and it’s a bit of a squash. “He’ll never find us now,” whispers Bear. “That’s my foot,” whisper the hens. {name} counts everybody, just to be sure. There are five of them, so there ought to be five noses. One. Two. Three. Four. Five. {name} counts them all again. Six. “This is cozy,” whispers the sixth one. “Who are we hiding from?” “From YOU, Otis,” says {name}. “Oh,” says Otis. “Then I’ve found us.”',
+  '“I know,” whispers {name}. “We’ll have the party on the NEXT page. Nobody can look at the next page, till somebody turns this one.” It’s the best plan yet. You couldn’t do it. I couldn’t do it. But a page is only so wide, and Otis’s neck is so very long. There it goes, over Bear, and past the hens, and along, and along, and along, and right off the edge. “Otis,” says {name}, slowly. “Where’s your head?”',
+  'Here it is. It’s come in at the side. The rest of Otis is still standing on the page before. “Ooh!” says his head. “Is this one for me, too? I couldn’t help noticing.” Nobody’s ready! The cake hasn’t got any icing, and Bear is up a ladder, tangled in paper chains. The hens have only blown up half of a balloon. “You aren’t supposed to be here YET!” says {name}. “Go back a page!” “Sorry,” says the head. And very slowly, it slides back out.',
+  'So everybody packs up the party, and goes home. Bear eats the cake, so that it won’t be sad. Otis puts his chin down on the wall, next to {name}. “What’s it like?” he asks. “When you get a surprise?” {name} has to think. “It’s like a jump, but it’s on the inside,” says {name}. “First you don’t know. Then you do, all at once, and it goes OH!” Otis is quiet. “I always know,” he says. “I know on Tuesday what everyone’s getting on Friday.” “I don’t think I’ve ever had an OH,” he says.',
+  'All along the street, the curtains are closing. “They always do that when I come by,” says Otis. “I know everybody’s news. But nobody ever tells me any.” “That’s because you tell everybody else,” says {name}. {name} says it kindly, but it’s true. “Bear waited for a whole year, Otis. He wanted to have his own OH.” Otis’s ears go down, one at a time. “And the hens?” he asks. “They’d already made up,” says {name}. “Then you told everyone about the waffle.” “Oh, dear,” he says. “I used up Bear’s OH.”',
+  '{name} thinks very hard. Otis can see over things, and he can see behind things, and he can even see what’s on the next page. Is there anywhere at all that he never looks? {name} looks up at him. And there’s Otis, looking a long way off, the way that he always does. He’s watching somebody’s bath, three streets away. There’s only one place in the world that he can’t see. It’s right under his own chin. “Oh!” says {name}, very quietly.',
+  'That night, at the kitchen table, {name} makes something. It’s small, and it takes a long time. There’s some paper in it, and a bit of red crayon, and quite a lot of thinking. Then {name} folds it in half, and shuts it up tight in one hand. There’s no box, and there’s no bow, and there’s nothing at all to see. I’d love to tell you what it is. I really would. But you know who might be on this page, and I’m not taking any chances.',
+  'In the morning, {name} goes and stands right under Otis’s chin, with one hand shut tight. “Otis,” says {name}, “I have a surprise for you.” “WHERE?” says Otis. He looks over Bear’s wall. “It’s not here!” He looks over the hens’ wall. “It’s not here, and you two really should wash up.” He looks into the shed, and he looks in the bucket. He looks down two chimneys, and he gets soot on his nose. And all that time, {name} is standing there, in plain sight, not moving at all.',
+  'So Otis goes and has a look at the next page. Off goes his head, right over the edge. Back it comes. “It’s no good,” he tells {name}. “It’s only you on there, with your hand shut.” He tries the page after that. “You again,” he says, “and something red. I don’t know what that’s about.” He looks behind himself. He looks around the tree, and then he looks around the lamppost. Now there’s a loop in his neck, and he has to stop. “I can’t see it ANYWHERE!” says Otis.',
+  'So Otis looks down. He’s never really done that before, and it’s a long way. Down he comes, past his own bow tie, and down, and down, till he’s nose to nose with {name}. “Have you been there the whole time?” he asks. “I have something for you,” says {name}, and holds out one shut hand. Otis looks at it from the left. He looks at it from the right. You can’t see over a hand. “I don’t know what it is,” he says. Then he says it again, and his voice goes all wobbly. “{name}! I don’t know what it IS!”',
+  '{name}’s hand opens, one finger at a time. It’s a card. It’s a very little one, no bigger than a cookie, and it’s folded in half. {name} opens that as well. And there, inside it, is a small red heart. It’s a bit wobbly on one side. “You’re always looking at everybody,” says {name}. “And I thought that somebody should look at you.” Otis opens his mouth. He shuts it again. He couldn’t help noticing something. But for once in his life, he can’t find any words for it.',
+  'It starts down in his heart. His heart gets warm, and it swells, and it swells, until there’s hardly any room left for the rest of him. Then the feeling starts to climb. In you or me, that takes about a second. But in a giraffe, it’s a very long way. Everybody on Button Lane watches it go. Up it goes, past his bow tie, and up, and up, and around the loop, and up. It gets to his ears, and they turn bright pink. “OH!” says Otis. “Oh, {name}. So THAT’S what it’s like.”',
+  'After that, Otis minds his own business. “Good morning, ladies,” he says to the hens, and that’s all he says. They were fighting again, too. It was about jam. “Is he sick?” ask the hens. Then one day, a parcel comes for Bear. Otis saw it being wrapped. He saw it from three sides. “Whatever can it be?” says Bear. Otis’s cheeks puff out. His ears wiggle. {name} holds on to his knee, to help. “I couldn’t possibly say,” says Otis. So Bear has to open it. “OH!” says Bear. It’s the biggest OH that there’s ever been on Button Lane, and Otis got to watch it.',
+  'Now it’s night on Button Lane. Otis lies down on his own bit of grass, which turns out to be very comfortable. The little card is tucked behind his ear. Over Bear’s wall, there’s a light on. Somebody’s whispering, and somebody’s saying shh, and something smells a lot like cake. “What are they doing?” asks {name}. “Can you see?” “Yes,” says Otis. “And it’s a lovely one, and I’m not telling you a thing.” {name} leans on his neck, where it’s warm. “What’s on the next page?” asks {name}, with a yawn. “I don’t know,” says Otis, and he shuts his eyes. “I didn’t look.”',
+];
+
+/** Ages 8-9 at the most challenging level. */
+const step6: PageTexts = [
+  'This is Otis. He’s a giraffe, and he lives on Button Lane, next door to {name}. He’s taller than the fences, and he’s taller than the hedges, and he can see over every single wall on the street. Birds have to go around him. On cloudy days, somebody has to tell him what’s happening down below, though it’s usually the other way around. Walls are for keeping things private, which means that they’re nobody else’s business. But nobody has ever explained that to Otis.',
+  '“I couldn’t help noticing,” says Otis, “that you had honey for breakfast, Bear. And honey for lunch. And you told the doctor that you had soup.” Bear puts the spoon behind his back. “I’m not being nosy,” says Otis. “I’m being tall.” He knows who hasn’t made the bed, and he knows who’s wearing yesterday’s socks. “I couldn’t help noticing” is what Otis says about everything. {name} thinks that maybe he could help it, just a little bit.',
+  'Next, he puts his head over the hens’ wall. “Good morning, ladies!” says Otis. “I couldn’t help noticing that you two were fighting yesterday.” “We were NOT fighting,” says one of the hens. “We were talking. Loudly.” “It was all about who ate the last waffle,” Otis tells {name}. Then he turns to the other hen. “It was you. You had it behind the curtain.” And now they’re fighting again, so he stays to watch. “This one’s even better than yesterday’s,” he says. {name} looks at the ground, very hard.',
+  'On Bear’s birthday, there’s a big present, with a big bow. Bear has waited for a whole year. He shakes it. He sniffs it. He holds it up to his ear. “Whatever can it be?” says Bear. “It’s a kite,” says Otis. “A red one, with a long tail. I saw it being wrapped.” Bear’s paws stop, right on the bow. “Oh,” says Bear. “How nice.” He opens it anyway, and it’s a kite. It’s hard to look surprised on purpose. Bear tries, and he looks as if he has a toothache. But it’s a very small sort of “nice,” and {name} hears it.',
+  'Nobody can play hide-and-seek. “Behind the barrel!” calls Otis. Nobody can tell a joke. “It was the banana!” calls Otis, before it’s even started. “You’re meant to mind your own business,” says {name}. That means looking after your own things, and leaving other people to look after theirs. “I’ve looked at my own business,” says Otis. “It’s mostly grass. There’s a bucket. There used to be a beetle, but he moved away, and I know why. Everybody else’s is much more interesting.”',
+  '“I don’t think that anybody has ever surprised Otis,” says {name}. “Not even once.” Everybody thinks about that. Then they make him a party. There’s a cake, and there are balloons, and they all crouch down behind the highest hedge on Button Lane. “Shh,” says Bear. “Shh yourself,” say the hens. Then a shadow falls across the cake. It has two little horns. “Ooh, pink,” says Otis. “Is it for me? I couldn’t help noticing. You’re one candle short, by the way. What time should I be surprised?”',
+  'It’s very dark in here, and it’s a bit of a squash. “He’ll never find us now,” whispers Bear. “That’s my foot,” whisper the hens. {name} counts everybody, just to be sure. There are five of them, so there ought to be five noses. One. Two. Three. Four. Five. {name} counts them all again. Six. “This is cozy,” whispers the sixth one. It has very long eyelashes, and it smells of leaves. “Who are we hiding from?” “From YOU, Otis,” says {name}. “Oh,” says Otis. “Then I’ve found us.”',
+  '“I know,” whispers {name}. “We’ll have the party on the NEXT page. Nobody can look at the next page, till somebody turns this one.” It’s the best plan yet. You couldn’t do it. I couldn’t do it. But a page is only so wide, and Otis’s neck is so very long. There it goes, over Bear, and past the hens, and along, and along, and along, and right off the edge. The rest of Otis stands here, looking as if it’s got nothing to do with him. “Otis,” says {name}, slowly. “Where’s your head?”',
+  'Here it is. It’s come in at the side. The rest of Otis is still standing on the page before. “Ooh!” says his head. “Is this one for me, too? I couldn’t help noticing.” Nobody’s ready! The cake hasn’t got any icing, and Bear is up a ladder, tangled in paper chains. The hens have only blown up half of a balloon. “You aren’t supposed to be here YET!” says {name}. “Go back a page!” “Sorry,” says the head. “It’s very nice here, though. It’s roomier than mine.” And very slowly, it slides back out.',
+  'So everybody packs up the party, and goes home. Bear eats the cake, so that it won’t be sad. Otis puts his chin down on the wall, next to {name}. “What’s it like?” he asks. “When you get a surprise?” {name} has to think. “It’s like a jump, but it’s on the inside,” says {name}. “First you don’t know. Then you do, all at once, and it goes OH!” Otis is quiet. “I always know,” he says. “I know on Tuesday what everyone’s getting on Friday.” A leaf comes down, and he’d seen that coming, too. “I don’t think I’ve ever had an OH,” he says.',
+  'All along the street, the curtains are closing. “They always do that when I come by,” says Otis. “I know everybody’s news. But nobody ever tells me any.” “That’s because you tell everybody else,” says {name}. {name} says it kindly, but it’s true. “Bear waited for a whole year, Otis. He wanted to have his own OH.” Otis’s ears go down, one at a time. “And the hens?” he asks. “They’d already made up,” says {name}. “Then you told everyone about the waffle.” It’s a long way down for a thought to go, in a giraffe, but this one gets there. “Oh, dear,” he says. “I used up Bear’s OH.”',
+  '{name} thinks very hard. Otis can see over things, and he can see behind things, and he can even see what’s on the next page. Is there anywhere at all that he never looks? {name} looks up at him. And there’s Otis, looking a long way off, the way that he always does. He’s watching somebody’s bath, three streets away. He’s so busy with what’s far away that he’s never bothered with what’s close. There’s only one place in the world that he can’t see. It’s right under his own chin. “Oh!” says {name}, very quietly.',
+  'That night, at the kitchen table, {name} makes something. It’s small, and it takes a long time. There’s some paper in it, and a bit of red crayon, and quite a lot of thinking. Then {name} folds it in half, and shuts it up tight in one hand. There’s no box, and there’s no bow, and there’s nothing at all to see. I’d love to tell you what it is. I really would. I’ve been told not to say a word, and it’s making my ears hot. But you know who might be on this page, and I’m not taking any chances.',
+  'In the morning, {name} goes and stands right under Otis’s chin, with one hand shut tight. “Otis,” says {name}, “I have a surprise for you.” “WHERE?” says Otis. He looks over Bear’s wall. “It’s not here!” He looks over the hens’ wall. “It’s not here, and you two really should wash up.” He looks into the shed, and he looks in the bucket. He looks down two chimneys, and he gets soot on his nose. One by one, the curtains on Button Lane open, just a crack. And all that time, {name} is standing there, in plain sight, not moving at all.',
+  'So Otis goes and has a look at the next page. Off goes his head, right over the edge. Back it comes. “It’s no good,” he tells {name}. “It’s only you on there, with your hand shut.” He tries the page after that. “You again,” he says, “and something red. I don’t know what that’s about.” He looks behind himself. He looks around the tree, and then he looks around the lamppost. Bear has brought out a chair, and the hens have brought out some popcorn. Now there’s a loop in his neck, and he has to stop. “I can’t see it ANYWHERE!” says Otis.',
+  'So Otis looks down. He’s never really done that before, and it’s a long way. Down he comes, past his own bow tie, and down, and down, till he’s nose to nose with {name}. “Have you been there the whole time?” he asks. “I have something for you,” says {name}, and holds out one shut hand. Otis looks at it from the left. He looks at it from the right. You can’t see over a hand. It doesn’t have a top to look over, or a curtain, or a chimney. “I don’t know what it is,” he says. Then he says it again, and his voice goes all wobbly. “{name}! I don’t know what it IS!”',
+  '{name}’s hand opens, one finger at a time. It’s a card. It’s a very little one, no bigger than a cookie, and it’s folded in half. {name} opens that as well. And there, inside it, is a small red heart. It’s a bit wobbly on one side. “You’re always looking at everybody,” says {name}. “And I thought that somebody should look at you.” Otis opens his mouth. He shuts it again. The hens put down their popcorn. He couldn’t help noticing something. But for once in his life, he can’t find any words for it.',
+  'It starts down in his heart. His heart gets warm, and it swells, and it swells, until there’s hardly any room left for the rest of him. Then the feeling starts to climb. In you or me, that takes about a second. But in a giraffe, it’s a very long way. Everybody on Button Lane watches it go. Up it goes, past his bow tie, and up, and up, and around the loop, and up. “It’s nearly there,” whispers Bear, who’s crying a bit. It gets to his ears, and they turn bright pink. “OH!” says Otis. “Oh, {name}. So THAT’S what it’s like.”',
+  'After that, Otis minds his own business. “Good morning, ladies,” he says to the hens, and that’s all he says. They were fighting again, too. It was about jam. “Is he sick?” ask the hens. Then one day, a parcel comes for Bear. Otis saw it being wrapped. He saw it from three sides. “Whatever can it be?” says Bear. Otis’s cheeks puff out. His ears wiggle. {name} holds on to his knee, to help. A very small squeak gets out, but it isn’t a word. “I couldn’t possibly say,” says Otis. So Bear has to open it. “OH!” says Bear. It’s the biggest OH that there’s ever been on Button Lane, and Otis got to watch it.',
+  'Now it’s night on Button Lane. Otis lies down on his own bit of grass, which turns out to be very comfortable. The little card is tucked behind his ear. Over Bear’s wall, there’s a light on. Somebody’s whispering, and somebody’s saying shh, and something smells a lot like cake. “What are they doing?” asks {name}. “Can you see?” “Yes,” says Otis. “And it’s a lovely one, and I’m not telling you a thing.” {name} leans on his neck, where it’s warm. You can hear his heart from there. It’s a slow one, with a long way to go. “What’s on the next page?” asks {name}, with a yawn. “I don’t know,” says Otis, and he shuts his eyes. “I didn’t look.”',
+];
+
+export default {
+  id: 'giraffe-who-saw-it-coming',
+  title: 'The Giraffe Who Saw It Coming',
+  mood: 'daytime',
+  genre: 'feelings',
+  blurb:
+    'Otis the giraffe can see over every wall on Button Lane, so he knows what’s in all the presents, and he tells everybody. He can even stick his neck onto the next page to see what’s coming. Nobody has ever surprised him. Then {name} thinks of the one place where he never looks.',
+  lesson:
+    'Some news isn’t yours to tell. Keeping a happy secret gives somebody else a lovely surprise.',
+  artStyle:
+    'Funny, tender picture-book art in soft gouache and colored pencil on warm cream paper: Button Lane, a little street of crooked garden walls, clotheslines and small round-doored houses. Otis is an extremely tall giraffe with honey-gold patches, long eyelashes, a small green bow tie, and a neck that bends like a garden hose. A big, soft brown bear, two round, speckled hens in aprons, a small elephant with a wheelbarrow. Butter yellow, leaf green and brick pink by day, plum blue and lamplight gold in the evening. Lots of empty cream space, so that the neck can go right off the edge of one page and come in at the side of the next. No letters or words anywhere.',
+  scenes: [
+    'Button Lane in the morning, seen from the side: a row of crooked garden walls, and Otis the giraffe rising far above all of them, with his head beside a chimney; the child waving up at him from far below.',
+    'Otis’s head hanging down over a wall, looking in at a kitchen window with a delighted smile; inside, the big brown bear freezes with a spoon in a jar of honey; the child watches from the gate.',
+    'Two round, speckled hens in aprons at their front gate, both very red in the face, with their wings folded and looking in opposite directions; Otis’s long neck arches over their wall between them; the child holds an egg basket.',
+    'Bear at a birthday table in his garden in a party hat, holding a big wrapped present with the bow still on, his smile just falling; Otis’s cheerful face right beside his ear; the child behind the table with a hand over both eyes.',
+    'A garden hide-and-seek game: Otis’s neck curving high above it, pointing with his nose at a barrel with two tail feathers sticking out; a small elephant with its eyes covered, sighing; the child half hidden behind a flowerpot.',
+    'Behind a high hedge: the bear, the hens, the small elephant and the child crouching beside a pink cake and a bunch of balloons, fingers on lips; and directly above them, Otis’s huge, smiling face looking down.',
+    'A dark, cramped hiding place in deep blue shadow: a row of wide eyes, the child, the bear, the two hens and the elephant squashed together, and at the end of the row one extra pair of eyes with very long eyelashes.',
+    'Page-edge joke, part one: Otis’s body stands at the far left, and his neck stretches flat across the whole picture, over the bear and past the hens, and goes right off the right-hand edge of the page, so that his head can’t be seen at all; the child points at the edge in dismay.',
+    'Page-edge joke, part two: only Otis’s head and a bit of neck poke in from the left-hand edge of the page, beaming; the friends are caught halfway through getting ready: the bear on a ladder tangled in paper chains, the hens blowing up one balloon, the cake with no icing; the child with both hands up like a stop sign.',
+    'Late afternoon: a sad little scene of tidying up, the bear carrying a deflated balloon, the hens folding paper chains; Otis with his neck bent low and his chin resting on top of a wall; the child sitting on the wall beside his face.',
+    'Otis and the child side by side at the wall at dusk; behind them, all along the lane, the neighbors are quietly drawing their curtains; Otis looks at them with big, damp eyes.',
+    'Seen from right underneath: Otis towering up into the evening sky, with his chin far above, gazing at the horizon; the child directly below, looking up with a sudden, bright idea.',
+    'Night, a small lamp on a table: the child at the kitchen table bent over a tiny piece of folded paper with a red crayon, one arm curled around it to hide it; through the window, far off, the shape of a giraffe looking the other way.',
+    'Bright morning: the child standing calmly right between Otis’s front hooves, directly under his chin, one fist closed; far above, Otis’s head swings eagerly over three different walls; the neighbors peep out to watch.',
+    'Otis in a glorious muddle, his neck looped once around a tree and once around a lamppost, and going off the right-hand edge of the page and coming back in again higher up; the neighbors on the wall watching with popcorn; the child waiting patiently below.',
+    'Otis’s head arriving at last at the bottom of his own long neck, upside down and nose to nose with the child; the child holding out one closed hand; Otis’s eyes enormous with wonder.',
+    'Close-up of the child’s open palm: a tiny folded card, open like a door, with one small, slightly lopsided red crayon heart inside; Otis’s face very near, reflected light on his cheeks; everything around them soft and quiet.',
+    'A tall, tall page: a warm rosy-gold glow swelling in Otis’s chest and traveling all the way up his long neck to his ears, which have turned pink; the neighbors looking up and following it; the child hugging one of his legs.',
+    'The bear in his garden hugging a wrapped parcel and quivering with excitement; Otis beside him with his lips pressed tightly shut, cheeks puffed out from keeping the secret; the hens leaning on their wall, astonished; the child grinning.',
+    'Night on Button Lane, plum blue and lamplit: Otis curled down with his neck around his own small patch of grass, the tiny card tucked behind one ear, eyes closed; the child leaning on him in a blanket; over a wall behind them, a soft golden light and the shadows of the neighbors secretly icing a cake.',
+  ],
+  text: {
+    '2-3': { simple: step1, harder: step2, challenging: step3 },
+    '4-5': { simple: step2, harder: step3, challenging: step4 },
+    '6-7': { simple: step3, harder: step4, challenging: step5 },
+    '8-9': { simple: step4, harder: step5, challenging: step6 },
+  },
+  choices: [
+    {
+      afterPage: 6,
+      ask: 'They need a much better place to hide. Where should {name} take everybody: under a big tablecloth, or into the garden shed?',
+      options: [
+        {
+          icon: '🍽️',
+          label: 'Under a tablecloth',
+          line: '{name} gets everybody under a big tablecloth. Somebody’s tail is still sticking out.',
+        },
+        {
+          icon: '🛖',
+          label: 'Into the shed',
+          line: '{name} gets everybody into the garden shed. Somebody has to sit in a bucket.',
+        },
+      ],
+    },
+    {
+      afterPage: 11,
+      ask: '{name} needs to think of a really good surprise. What helps {name} think: lying down in the grass, or hanging upside down from the gate?',
+      options: [
+        {
+          icon: '🌱',
+          label: 'Lying in the grass',
+          line: '{name} lies down in the grass, and looks up. There’s a lot of giraffe up there.',
+        },
+        {
+          icon: '🙃',
+          label: 'Upside down on the gate',
+          line: '{name} hangs upside down from the gate. Now Otis goes down and down, like a well.',
+        },
+      ],
+    },
+    {
+      afterPage: 15,
+      ask: 'How should {name} get Otis to look down: with a very soft whisper, or with a gentle pat on his knee?',
+      options: [
+        {
+          icon: '🤫',
+          label: 'A soft whisper',
+          line: '“Otis,” whispers {name}, very softly. “Down here.”',
+        },
+        {
+          icon: '🦵',
+          label: 'A pat on the knee',
+          line: '{name} gives Otis’s knobbly knee a gentle pat. Pat, pat. “Down here.”',
+        },
+      ],
+    },
+  ],
+  voice: 'deadpan',
+  touches: ['talks-to-reader', 'big-little-moments'],
+} satisfies StarterStory;

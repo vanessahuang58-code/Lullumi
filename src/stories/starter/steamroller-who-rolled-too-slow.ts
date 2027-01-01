@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The road crew comes to Puddingstone Park. Vroom! Whirr! Rumble…',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up!”',
-  'Myrtle stops for every snail. Today it’s Gilbert. She waits.',
-  'Revvy dumps gravel fast. Spinner pours fast. Done already!',
-  '{name} tries the new path on a scooter. Bump! Wobble! Too bumpy!',
-  'Revvy zooms over it to flatten it. VROOM! Now it’s bumpier!',
-  'Then along comes Myrtle, very, very slowly. Rumble… rumble…',
-  'Back and forth. Rumble, rumble, smooth. Rumble, rumble, smooth.',
-  '{name} walks ahead and finds the last bumps. “Here! And here!”',
-  'Now the path is smooth as ice. Wheee! Not one bump!',
-  '“How do you do it, Myrtle?” “Rumble, rumble, smooth.”',
-  'The first one down the new path? Gilbert the snail! Hooray, {name}!',
+  'Three trucks come to make a path in the park. Revvy goes vroom! Spinner goes whirr! And Myrtle goes rumble…',
+  'Myrtle has a big, heavy roller on the front. She goes very slowly. She is always last. Honk, honk! “Hurry up, Myrtle!”',
+  'A snail is crossing the road. His name is Gilbert. Myrtle stops and waits, so he will be safe.',
+  'Revvy drops the rocks, very fast. Spinner pours on top, very fast. “We’re done!” they say.',
+  '{name} rides a scooter on the new path. Bump! Wobble! Oh no! It’s too bumpy!',
+  '“I’ll make it flat!” says Revvy. VROOM! He drives over it fast. Now it’s even more bumpy!',
+  'Then here comes Myrtle, very, very slowly. Rumble… rumble… Gilbert the snail rides on her roof!',
+  'Her heavy roller squishes the bumps down flat. Rumble, rumble, smooth. Rumble, rumble, smooth.',
+  '{name} walks in front and looks for bumps. “Here’s one! And here’s one more!” Rumble, rumble, smooth.',
+  'Now the path is as smooth as ice. Wheee! There’s not one bump!',
+  '“How did you do it, Myrtle?” ask the other trucks. “I go slowly,” says Myrtle. “Rumble, rumble, smooth.”',
+  'And who gets to go on the new path first? Gilbert the snail! It takes him all day!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -51,7 +51,7 @@ const step3: PageTexts = [
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
   'The road crew is building a path to the new playground in Puddingstone Park. Vroom! goes Revvy the dump truck. Whirr! goes Spinner the cement mixer. And way behind… rumble… goes Myrtle.',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just hums her little road song: “Rumble, rumble, smooth.” She has never hurried in her life.',
+  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just mumbles her little road rhyme: “Rumble, rumble, smooth.” She has never hurried in her life.',
   'And Myrtle stops for every snail. Every single one. Today there’s one right in the road. His name is Gilbert, and he’s going nowhere fast. Myrtle waits, and waits, and waits.',
   '“I can do forty miles an hour!” says Revvy, who tells everyone this. He dumps the gravel quick as a wink. Spinner pours the concrete, spin, spin, splat! “Done already!”',
   '{name} tries the new path on a little red scooter. Bump! Clatter! Wobble, wobble! “It’s too bumpy!” says {name}, hopping off just in time. “Little scooters will tip right over.”',
@@ -67,7 +67,7 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'The road crew is building a path to the new playground in Puddingstone Park. Vroom! goes Revvy the dump truck. Whirr! goes Spinner the cement mixer. And way, way behind them… rumble… goes Myrtle.',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just hums her little road song, the one she always hums: “Rumble, rumble, smooth.” She has never hurried in her whole life.',
+  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just mumbles her little road rhyme, the one she always mumbles: “Rumble, rumble, smooth.” She has never hurried in her whole life.',
   'And Myrtle stops for every snail. Every single one. Today there’s one right in the middle of the road. His name is Gilbert, and he is going nowhere fast. Myrtle waits, and waits, and waits.',
   '“I can do forty miles an hour!” says Revvy, who tells everyone this, every day. He dumps the gravel quick as a wink. Spinner pours the concrete, spin, spin, splat! “Done already! Easy-peasy!”',
   '{name} tries the new path on a little red scooter. Bump! Clatter! Wobble, wobble! “It’s much too bumpy!” says {name}, hopping off just in time. “The little scooters will tip right over.”',
@@ -83,7 +83,7 @@ const step5: PageTexts = [
 /** Ages 8-9 challenging. */
 const step6: PageTexts = [
   'The road crew is building a brand-new path to the brand-new playground in Puddingstone Park. Vroom! goes Revvy the dump truck. Whirr! goes Spinner the cement mixer. And way, way, way behind them… rumble… goes Myrtle.',
-  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just hums her little road song, the one she always hums: “Rumble, rumble, smooth.” Myrtle has never hurried in her whole long life, and she doesn’t plan to start.',
+  'Myrtle the steamroller is always last. Honk, honk! “Hurry up, Myrtle!” But Myrtle just mumbles her little road rhyme, the one she always mumbles: “Rumble, rumble, smooth.” Myrtle has never hurried in her whole long life, and she doesn’t plan to start.',
   'And Myrtle stops for every snail. Every single one. Today there’s one right in the middle of the road. His name is Gilbert, and he is going nowhere fast, but he is going there very bravely. Myrtle waits, and waits, and waits.',
   '“I can do forty miles an hour!” says Revvy, who tells everyone this, every single day, even the pigeons. He dumps the gravel quick as a wink. Spinner pours the concrete, spin, spin, splat! “Done already! Easy-peasy!”',
   '{name} tries out the new path on a little red scooter. Bump! Clatter! Wobble, wobble, wobble! “It’s much too bumpy!” says {name}, hopping off just in time. “The little scooters will tip right over.”',

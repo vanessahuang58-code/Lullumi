@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In the Netherlands, on King’s Day, everything turns orange!',
-  'Kids sell old toys on blankets in the street.',
-  'There’s a game: bite a cake on a string, with no hands!',
-  'Daan tries. Snap! The cake swings away.',
-  'He tries again. Bonk! The cake hits his nose!',
-  'Everyone tries, and everyone misses! Orange icing everywhere!',
-  '“I can’t do it,” says Daan.',
-  '{name} sees the cake swing back and forth, back and forth.',
-  'Daan waits for it to swing close… now! Chomp! He did it!',
+  '{name} and Lumi visit Daan in the Netherlands. It’s King’s Day, and everyone wears orange!',
+  'Kids sell their old toys on the street. Daan sells an old robot.',
+  'There’s a game, too. A cake hangs on a string. You have to take a bite, but you can’t use your hands!',
+  'Daan tries to bite it. Snap! The cake swings away.',
+  'He tries again. Bonk! The cake swings back and hits his nose!',
+  'Everyone tries it, and everyone misses! They all have orange icing on their noses!',
+  '“I can’t do it,” says Daan. “The cake won’t stay still.”',
+  '{name} watches the cake. It swings away, and then it always comes back. Back and forth, back and forth.',
+  '“Don’t go after it,” says {name}. “Wait for it to come to you.” Daan waits. The cake swings close… Chomp! He did it!',
   'Everyone cheers for Daan!',
   'They dance and eat orange cakes all day.',
-  'Lumi just sits with an open mouth. Chomp! First try!',
+  'Then Lumi tries. Lumi just sits still, mouth open. The cake swings right in. Chomp!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
