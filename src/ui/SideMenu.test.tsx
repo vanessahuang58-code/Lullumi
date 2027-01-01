@@ -43,12 +43,12 @@ describe('SideMenu', () => {
     }
   });
 
-  it('leads to the front page from the logo at its top, and shuts', () => {
+  it('leads to the front page from the name at its top, and shuts', () => {
     renderMenu();
     fireEvent.click(screen.getByRole('button', { name: 'Open the menu' }));
-    const logo = screen.getByRole('link', { name: 'Lullumi home' });
-    expect(logo.getAttribute('href')).toBe('/');
-    fireEvent.click(logo);
+    const name = screen.getByRole('link', { name: 'Lullumi home' });
+    expect(name.getAttribute('href')).toBe('/');
+    fireEvent.click(name);
     expect(isOpen()).toBe(false);
   });
 
