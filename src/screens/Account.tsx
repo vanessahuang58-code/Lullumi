@@ -53,9 +53,13 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  // Signed in: on to `next`, by way of the child's details and the grown-up PIN when this device
-  // has none. Back to the page that sent the parent here, if it is still behind this one.
-  const leave = () => router.dismissTo(afterSignIn(next) as never);
+  // Back to the page that sent the parent here, if it is still behind this one, by way of
+  // the child's details and the grown-up PIN when this device has none.
+  const leave = () => {
+    const then = afterSignIn(next);
+    if (then === next) router.dismissTo(next as never);
+    else router.replace(then as never);
+  };
 
   if (!accountsReady)
     return (
@@ -63,7 +67,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
         <Text role="body" tone="secondary" style={styles.center}>
           Grown-up accounts open very soon. Until then, everything works without one.
         </Text>
-        <Button tone="accent" size="lg" onPress={() => router.replace(next as never)}>
+        <Button tone="accent" size="lg" onPress={() => router.dismissTo(next as never)}>
           Keep going
         </Button>
       </Stack>

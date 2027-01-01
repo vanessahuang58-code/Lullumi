@@ -78,6 +78,7 @@ describe('GrownUps', () => {
   });
   afterEach(() => {
     jest.restoreAllMocks();
+    forgetPin();
   });
 
   it('opens only for the right PIN, on three sections that say what is set', async () => {

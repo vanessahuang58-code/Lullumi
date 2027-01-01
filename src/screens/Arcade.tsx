@@ -17,7 +17,7 @@ import { Choices } from '@/ui/Choices';
 import { SkyPage } from '@/ui/Page';
 import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
-import { asSentence, ReadToMe } from '@/ui/ReadToMe';
+import { ReadToMe } from '@/ui/ReadToMe';
 import { Glass } from '@/ui/Glass';
 import { Waiting } from '@/ui/Waiting';
 import { useHydrated } from '@/ui/useHydrated';

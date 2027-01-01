@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 
 import { topicIn } from '@/facts/topicIn';
 import type { Topic } from '@/facts/types';
-import { asSentence, ReadToMe } from '@/ui/ReadToMe';
+import { ReadToMe } from '@/ui/ReadToMe';
 
 import { getTopics } from './endpoints';
 import { MakeRow } from './StoryStart';
