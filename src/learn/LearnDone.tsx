@@ -43,10 +43,10 @@ export function LearnDone({
         <Stack gap="5" align="center">
           {earned ? (
             <Inline gap="3" align="center" justify="center" wrap="nowrap">
+              <ReadToMe size="small" text={words.earned[earned]} />
               <Text role="headingSm" style={styles.earned}>
                 {words.earned[earned]}
               </Text>
-              <ReadToMe size="small" text={words.earned[earned]} />
             </Inline>
           ) : null}
           {earned === undefined || earned === 'tryAloud' ? null : (

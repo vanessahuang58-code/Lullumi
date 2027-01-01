@@ -18,11 +18,11 @@ export function LumiHello({ hello, line }: { readonly hello: string; readonly li
         accessibilityLabel="Lumi the fox"
       />
       <View style={styles.bubble}>
+        <ReadToMe size="small" text={`${hello} ${line}`} label="Read this out loud" />
         <View style={styles.words}>
           <Text style={styles.name}>{hello}</Text>
           <Text style={styles.small}>{line}</Text>
         </View>
-        <ReadToMe size="small" text={`${hello} ${line}`} label="Read this out loud" />
       </View>
     </View>
   );

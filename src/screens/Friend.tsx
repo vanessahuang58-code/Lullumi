@@ -150,10 +150,10 @@ function Fact({ title, text }: { readonly title: string; readonly text: string }
 function Spoken({ text, title }: { readonly text: string; readonly title?: string }) {
   return (
     <Inline gap="3" align="center" wrap="nowrap">
+      <ReadToMe size="small" text={title === undefined ? text : `${title}. ${text}`} />
       <Text role="body" style={styles.words}>
         {text}
       </Text>
-      <ReadToMe size="small" text={title === undefined ? text : `${title}. ${text}`} />
     </Inline>
   );
 }

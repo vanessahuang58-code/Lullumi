@@ -198,10 +198,10 @@ function GirlOrBoy({
   return (
     <ScrollView contentContainerStyle={styles.who}>
       <View style={styles.whoAsk}>
+        <ReadToMe size="small" text="Who will you be?" />
         <Text role="heading" style={styles.whoTitle}>
           Who will you be?
         </Text>
-        <ReadToMe size="small" text="Who will you be?" />
       </View>
       <View style={styles.whoCards}>
         {kids.map((kid) => {

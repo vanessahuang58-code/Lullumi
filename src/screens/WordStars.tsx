@@ -49,10 +49,12 @@ function Words() {
           <Text role="headingXl" accessible={false}>
             ☆
           </Text>
-          <Text role="body" style={styles.center}>
-            {howStarsWork}
-          </Text>
-          <ReadToMe size="small" text={howStarsWork} />
+          <Inline gap="3" align="center" justify="center" wrap="nowrap">
+            <ReadToMe size="small" text={howStarsWork} />
+            <Text role="body" style={[styles.center, styles.shrink]}>
+              {howStarsWork}
+            </Text>
+          </Inline>
         </Stack>
       </Card>
     );
@@ -120,6 +122,7 @@ function WordStar({ saved }: { readonly saved: SavedWord }) {
 }
 
 const styles = StyleSheet.create({
+  shrink: { flexShrink: 1 },
   center: { textAlign: 'center' },
   star: { gap: 4, minWidth: 140 },
   starButton: { minHeight: 64 },
