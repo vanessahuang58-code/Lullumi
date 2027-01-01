@@ -54,8 +54,7 @@ need a check on a device.
   (`PROJECTS.md`, "Upstream fixes", says how to rebuild them). Use Silk components and the theme in
   `src/theme/`; never stock styling. Light (dawn meadow) and dark (moonlit sky) are each a place in
   the look described in `src/theme/palette.ts`.
-- **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body), Fredoka (display), and DynaPuff
-  and Grandstander (the Lumiverse) in
+- **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
   assets in `assets/brand/` only through that script.
 - **Favorite toy** (`src/toy/`): cut out of a photo on the family's device. `public/toy-cutter/` holds
