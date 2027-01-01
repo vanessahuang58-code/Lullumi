@@ -15,7 +15,7 @@ import { sky } from './sky';
 export const looks: Readonly<
   Record<BookLook, { readonly name: string; readonly about: string; readonly phone: string }>
 > = {
-  picture: { name: '1 page', about: 'One picture, with its words under it.', phone: '' },
+  picture: { name: '1 page', about: 'One page at a time, its picture and its words.', phone: '' },
   open: {
     name: '2 pages',
     about: 'Two pages side by side, each with its own picture.',
@@ -47,12 +47,12 @@ export function LookPreview({ look, name }: { readonly look: BookLook; readonly 
         <View style={[styles.book, look === 'picture' && styles.bookOfOne]}>
           {look === 'chapter' ? (
             <>
+              <View style={styles.leaf}>
+                <Image source={lookOne} style={styles.painting} />
+              </View>
               <View style={[styles.leaf, styles.allWords]}>
                 {words(first)}
                 {words(second)}
-              </View>
-              <View style={styles.leaf}>
-                <Image source={lookOne} style={styles.painting} />
               </View>
             </>
           ) : (

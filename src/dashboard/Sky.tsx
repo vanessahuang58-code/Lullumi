@@ -1,5 +1,5 @@
 import { useReducedMotion } from '@reactive/silk-native';
-import { StyleSheet, useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import dayWide from '@/assets/dashboard/day-sky.webp';
@@ -7,6 +7,7 @@ import dayTall from '@/assets/dashboard/day-sky-tall.webp';
 import wideSky from '@/assets/dashboard/map/sky.webp';
 import tallSky from '@/assets/dashboard/map/sky-tall.webp';
 import type { TimeOfDay } from '@/modes/time';
+import { brand } from '@/theme/palette';
 import { useHydrated } from '@/ui/useHydrated';
 import { Layer } from '@/ui/WorldWindow';
 
@@ -17,6 +18,19 @@ const skies = {
   night: { wide: wideSky, tall: tallSky },
   day: { wide: dayWide, tall: dayTall },
 } as const;
+
+/** The same sky holding still, and dimmer at night, behind a book to read. */
+export function SkyPicture({ at }: { readonly at: TimeOfDay }) {
+  const { width, height } = useWindowDimensions();
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Layer source={skies[at][height > width ? 'tall' : 'wide']} />
+      {at === 'night' ? (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: brand.skyVeil.dark }]} />
+      ) : null}
+    </View>
+  );
+}
 
 /** The galaxy, or by day the soft blue sky, behind the whole page, slowly floating by. */
 export function Sky({ at }: { readonly at: TimeOfDay }) {

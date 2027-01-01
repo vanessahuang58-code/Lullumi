@@ -1,4 +1,4 @@
-import { Pressable, usePagerIsActive, useReducedMotion } from '@reactive/silk-native';
+import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { useHeroLayers } from '@/heroes/HeroCast';
 import { HeroLayers } from '@/heroes/HeroLayers';
 import { Image } from '@/ui/Image';
@@ -13,6 +13,7 @@ import { HeroInPicture } from './HeroInPicture';
 import { MovingDetailsLayer } from './moving/MovingDetailsLayer';
 import { PictureCrop } from './moving/PictureCrop';
 import type { MovingDetails } from './moving/types';
+import { useStepIsInSight } from './shownStep';
 import { scenes } from './starring';
 
 /**
@@ -143,9 +144,9 @@ export function MovingPicture({
   /** Show a wide slice of the painting instead of all of it. */
   readonly wide?: boolean;
 }) {
-  // Pages out of sight in a pager stay still, so only the shown picture animates.
+  // Pages out of sight stay still, so only the shown picture animates.
   const reduced = useReducedMotion();
-  const shown = usePagerIsActive();
+  const shown = useStepIsInSight();
   const still = reduced || !shown;
   const pace = night ? 1.5 : 1;
   const clock = clockFaces.get(picture);

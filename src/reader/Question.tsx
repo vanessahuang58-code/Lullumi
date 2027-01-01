@@ -1,11 +1,4 @@
-import {
-  a11yState,
-  Pressable,
-  Stack,
-  Text,
-  usePagerIsActive,
-  useReducedMotion,
-} from '@reactive/silk-native';
+import { a11yState, Pressable, Stack, Text, useReducedMotion } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -21,6 +14,7 @@ import type { Book, Picture } from './books';
 import type { MovingDetails } from './moving/types';
 import { MovingPicture } from './MovingPicture';
 import { readerWords, type ReaderWords } from './readerWords';
+import { useStepIsShown } from './shownStep';
 
 /** One answer a child can tap: a big picture to pick by, and its words. */
 export interface Answer {
@@ -67,9 +61,9 @@ export function Question({
   readonly onStop: () => void;
 }) {
   const copy = readerWords[language];
-  const shown = usePagerIsActive();
+  const shown = useStepIsShown();
   const reader = useReadAloud(ask, answers, { language, shown, readAlong });
-  // Pages out of sight in a pager stay still, like their pictures.
+  // Pages out of sight stay still, like their pictures.
   const still = useReducedMotion() || !shown;
   const { height } = useWindowDimensions();
   return (
