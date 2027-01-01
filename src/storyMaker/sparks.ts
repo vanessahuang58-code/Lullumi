@@ -24,34 +24,24 @@ export interface Spark {
 /** All that a story from an idea is about: the spark it builds on too, if any. */
 export const toldIdea = (idea: string, spark?: Spark) => (spark ? `${spark.text} ${idea}` : idea);
 
-const friendKinds = [
-  'unicorn',
-  'dragon',
-  'penguin',
-  'hedgehog',
-  'sloth',
-  'llama',
-  'raccoon',
-  'flamingo',
-  'koala',
-  'giraffe',
-  'moose',
-  'goat',
-  'yeti',
-];
-const names = [
-  'Pip',
-  'Bo',
-  'Tilly',
-  'Mo',
-  'Ziggy',
-  'Pickle',
-  'Noodle',
-  'Biscuit',
-  'Dottie',
-  'Bean',
-  'Kiki',
-  'Momo',
+/**
+ * Who a spark can be about. Each kind keeps one name, so there are few enough
+ * sentences to record them all in the storyteller's voice.
+ */
+const friends = [
+  { kind: 'unicorn', name: 'Pip' },
+  { kind: 'dragon', name: 'Ziggy' },
+  { kind: 'penguin', name: 'Pickle' },
+  { kind: 'hedgehog', name: 'Biscuit' },
+  { kind: 'sloth', name: 'Mo' },
+  { kind: 'llama', name: 'Dottie' },
+  { kind: 'raccoon', name: 'Bo' },
+  { kind: 'flamingo', name: 'Kiki' },
+  { kind: 'koala', name: 'Bean' },
+  { kind: 'giraffe', name: 'Noodle' },
+  { kind: 'moose', name: 'Tilly' },
+  { kind: 'goat', name: 'Momo' },
+  { kind: 'yeti', name: 'Cocoa' },
 ];
 const foods = [
   'pancakes',
@@ -259,7 +249,7 @@ export const allSparks = Object.entries(sentences).flatMap(([kind, list]) =>
 );
 
 /** What sparks are cast from, for tests. */
-export const sparkWords = { friendKinds, names, foods, things, toys, instruments };
+export const sparkWords = { friends, foods, things, toys, instruments };
 
 type Slot = 'food' | 'thing' | 'toy' | 'instrument';
 const slotWords: Readonly<Record<Slot, readonly string[]>> = {
@@ -271,12 +261,6 @@ const slotWords: Readonly<Record<Slot, readonly string[]>> = {
 
 const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)]!;
 
-/** One of the items that isn't in `had`, or any when all are. */
-const pickNew = <T>(items: readonly T[], had: readonly (T | undefined)[]): T => {
-  const left = items.filter((item) => !had.includes(item));
-  return pick(left.length ? left : items);
-};
-
 /**
  * A new spark, of the `kind` when one is picked, on a plot not in `seen` while
  * any is left. Its friend is a new one too, so sparks side by side aren't
@@ -287,16 +271,9 @@ export function newSpark(kind: StoryKind | undefined, seen: readonly Spark[]): S
   const fresh = ofKind.filter((s) => !seen.some((had) => had.premise === s.premise));
   const others = ofKind.filter((s) => s.premise !== seen.at(-1)?.premise);
   const { words, kind: storyKind, premise } = pick(fresh.length ? fresh : others);
-  const friend = {
-    kind: pickNew(
-      friendKinds,
-      seen.map((s) => s.friend?.kind),
-    ),
-    name: pickNew(
-      names,
-      seen.map((s) => s.friend?.name),
-    ),
-  };
+  const met = seen.map((had) => had.friend?.kind);
+  const strangers = friends.filter(({ kind: animal }) => !met.includes(animal));
+  const friend = pick(strangers.length ? strangers : friends);
   const cast: { -readonly [slot in Slot]?: string } = {};
   const text = words
     .replaceAll('{friend}', `${withArticle(friend.kind)} named ${friend.name}`)

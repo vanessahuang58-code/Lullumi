@@ -5,6 +5,7 @@ import type { TimeOfDay } from '@/modes/time';
 
 import { fetchOnce } from './fetchOnce';
 import {
+  hintWithWord,
   lineFile,
   listedAs,
   nameFile,
@@ -100,7 +101,11 @@ export function prepareNarration(text: string, asWritten = false): Promise<void>
 
   const needed = slottedSentences(text, narration.name);
   if (asWritten) needed.push(...slottedSentences(text, ''));
-  const waiting = [...new Set(needed.flatMap(listedAs).map(lineFile))]
+  const listed = needed.flatMap((sentence) => [
+    ...listedAs(sentence),
+    ...(hintWithWord(sentence) ?? []),
+  ]);
+  const waiting = [...new Set(listed.map(lineFile))]
     .filter((file) => !fetched.has(file))
     .map((file) => fetchList(file, keepLines));
   if (!fetched.has(namesFile) && needed.some((sentence) => sentence.includes(nameSlot))) {
