@@ -9,15 +9,19 @@
 //         400 / 403 / 503                 a bad or foreign ask, or the painter is away
 //
 // Neither picture is kept or written to a log. The only things stored are counts of the day's
-// drawings: in all, and for each visitor under a hash of the day and their address. A grown-up
-// okays sending the toy each time (src/toy/AddToy.web.tsx).
+// drawings: in all, and for each visitor under a name made from the day, their address and a
+// secret. A grown-up okays sending the toy each time (src/toy/AddToy.web.tsx).
 //
 // It never costs money: a drawing with its two checks uses about 120 of the 10,000 free units
 // a day, and it counts among the paintings that "lullumi-painter" allows itself.
 //
 // A merge doesn't deploy this file. Deploy it with Cloudflare's API as a module Worker with
-// the bindings AI (Workers AI) and PICTURES (R2 bucket lullumi-pictures), on the routes
-// <host>/api/toy* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+// the bindings AI (Workers AI), PICTURES (R2 bucket lullumi-pictures) and VISITOR_KEY (a
+// secret of 32 random bytes as hex; a new one only starts the day's visitor counts over), on
+// the routes <host>/api/toy* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+//
+// A lifecycle rule on lullumi-pictures deletes what is under painter/visitors/ after 2 days.
+// The privacy policy promises that, so the visitors' counts stay in that folder.
 
 export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
@@ -39,9 +43,15 @@ childSafe is false only for violence, frightening or adult content.`;
 
 const answer = (reason, status, headers) => Response.json({ reason }, { status, headers });
 
-/** Names a visitor without their address. */
-async function keyOf(text) {
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+/**
+ * Names a visitor for one day without their address. The bucket is public, so the name takes a
+ * secret: without it, anyone who knew an address could open that family's count.
+ */
+async function visitorOf(secret, day, address) {
+  const utf8 = new TextEncoder();
+  const hmac = { name: 'HMAC', hash: 'SHA-256' };
+  const key = await crypto.subtle.importKey('raw', utf8.encode(secret), hmac, false, ['sign']);
+  const bytes = await crypto.subtle.sign('HMAC', key, utf8.encode(`${day} ${address}`));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
@@ -119,7 +129,10 @@ const toyPainter = {
     if (!isJpeg || toy.length > maxBytes) return answer('bad-ask', 400, headers);
 
     const day = new Date().toISOString().slice(0, 10);
-    const visitor = await keyOf(`${day} ${request.headers.get('CF-Connecting-IP') ?? ''}`);
+    // Without the secret, a count's name would give the visitor away, so nothing is counted.
+    if (!env.VISITOR_KEY) return answer('painter-unavailable', 503, headers);
+    const address = request.headers.get('CF-Connecting-IP') ?? '';
+    const visitor = await visitorOf(env.VISITOR_KEY, day, address);
     for (const [name, limit] of [
       [`painter/visitors/${day}/${visitor}-toys.json`, visitorToys],
       [`painter/days/${day}-toys.json`, dailyToys],
