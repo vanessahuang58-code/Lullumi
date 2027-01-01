@@ -53,6 +53,7 @@ import {
 } from '@/stories/starter/reading';
 import { buttonGlow } from '@/ui/buttonGlow';
 import { SparkButton, SparkLink } from '@/ui/SparkLink';
+import { tapSounds } from '@/ui/tapSounds';
 import { Choices } from '@/ui/Choices';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Page } from '@/ui/Page';
@@ -714,7 +715,7 @@ function BookFlow({
           </Pager.Page>
         ))}
       </Pager.Root>
-      <Inline justify="between" align="center" style={styles.bar}>
+      <Inline justify="between" align="center" style={styles.bar} {...tapSounds.quiet}>
         <Button
           variant="ghost"
           tone="neutral"
@@ -1016,7 +1017,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
-      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} night={night} />
     </Inline>
   );
   const reading = (
