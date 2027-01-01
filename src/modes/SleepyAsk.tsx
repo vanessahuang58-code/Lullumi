@@ -15,10 +15,12 @@ export function SleepyAsk({
   name,
   language,
   onSleepy,
+  onNotYet,
 }: {
   readonly name: string;
   readonly language: Language;
   readonly onSleepy: () => void;
+  readonly onNotYet: () => void;
 }) {
   const copy = readerWords[language];
   const [answer, setAnswer] = useState<'sleepy' | 'not yet' | undefined>(undefined);
@@ -66,6 +68,7 @@ export function SleepyAsk({
           onPress={() => {
             hush();
             setAnswer('not yet');
+            onNotYet();
           }}
         >
           {copy.notYet}
