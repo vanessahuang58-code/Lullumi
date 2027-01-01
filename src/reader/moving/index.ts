@@ -14,7 +14,12 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       () => import('./books/everyone-cries-when-olga-walks-in'),
     ],
     ['forest-that-forgot-to-glow', () => import('./books/forest-that-forgot-to-glow')],
+    ['godfrey-bushwell-might-need-that', () => import('./books/godfrey-bushwell-might-need-that')],
     ['halloween-costume-came-alive', () => import('./books/halloween-costume-came-alive')],
+    [
+      'how-to-get-seven-goats-out-of-a-cave',
+      () => import('./books/how-to-get-seven-goats-out-of-a-cave'),
+    ],
     ['library-of-lost-yawns', () => import('./books/library-of-lost-yawns')],
     ['little-lamp-diwali', () => import('./books/little-lamp-diwali')],
     ['lunar-new-year-dragon', () => import('./books/lunar-new-year-dragon')],
@@ -25,12 +30,22 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       () => import('./books/penguin-who-wanted-to-be-a-flamingo'),
     ],
     ['perfectly-normal-egg', () => import('./books/perfectly-normal-egg')],
+    ['prince-pemrose-is-perfectly-safe', () => import('./books/prince-pemrose-is-perfectly-safe')],
     ['race-that-ran-on-lunch', () => import('./books/race-that-ran-on-lunch')],
+    [
+      'rennick-tattersnoot-is-going-to-tell',
+      () => import('./books/rennick-tattersnoot-is-going-to-tell'),
+    ],
     [
       'robot-who-couldnt-follow-instructions',
       () => import('./books/robot-who-couldnt-follow-instructions'),
     ],
     ['secret-garden-kingdom', () => import('./books/secret-garden-kingdom')],
+    ['shark-ate-the-flute', () => import('./books/shark-ate-the-flute')],
     ['sock-monster-who-wanted-a-pair', () => import('./books/sock-monster-who-wanted-a-pair')],
+    [
+      'the-loveliest-baby-in-the-mango-wood',
+      () => import('./books/the-loveliest-baby-in-the-mango-wood'),
+    ],
     ['whale-with-the-hiccups', () => import('./books/whale-with-the-hiccups')],
   ]);
