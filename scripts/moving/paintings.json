@@ -82,6 +82,9 @@
     "9": "0444464d8d",
     "10": "68efbe0b8e"
   },
+  "godfrey-bushwell-might-need-that": {
+    "1": "3661502edf"
+  },
   "halloween-costume-came-alive": {
     "1": "dab92daeba",
     "3": "3e24778fc7",
@@ -112,6 +115,11 @@
     "18": "19b4539b55",
     "19": "13534cd700",
     "20": "312a9cea04"
+  },
+  "how-to-get-seven-goats-out-of-a-cave": {
+    "4": "b428ba98b9",
+    "14": "111bcbaa75",
+    "16": "382742db97"
   },
   "library-of-lost-yawns": {
     "1": "ffd663e016",
@@ -173,6 +181,9 @@
     "5": "5ffb1e0ac1",
     "6": "3d2383767b"
   },
+  "prince-pemrose-is-perfectly-safe": {
+    "3": "bee3950870"
+  },
   "race-that-ran-on-lunch": {
     "2": "f833a7c462",
     "10": "5edfc7afea",
@@ -201,6 +212,9 @@
     "25": "fc3893f0bc",
     "26": "dedac16a3a"
   },
+  "rennick-tattersnoot-is-going-to-tell": {
+    "6": "22826e8dea"
+  },
   "robot-who-couldnt-follow-instructions": {
     "1": "1490cc91f4",
     "2": "1190d4d4cb",
@@ -218,11 +232,34 @@
     "7": "e219d557b7",
     "8": "591137e0eb"
   },
+  "shark-ate-the-flute": {
+    "2": "763f3c5f26",
+    "5": "eb1056a4b9",
+    "6": "effc8e5f12",
+    "7": "0499b0a075",
+    "8": "73ee8554b4",
+    "9": "9eb28a8c4b",
+    "10": "649051b9d6",
+    "17": "af5ee4b29b",
+    "18": "f770a3fbe3",
+    "19": "5649b4c928",
+    "20": "f8c4abc272",
+    "21": "b230c3a9a5",
+    "22": "2ab0148d36"
+  },
   "sock-monster-who-wanted-a-pair": {
     "2": "766ae0d1f1",
     "3": "373edccd1f",
     "5": "c1aa13515a",
     "6": "7c10204289"
+  },
+  "the-loveliest-baby-in-the-mango-wood": {
+    "1": "fc9989fadc",
+    "4": "f4b6a79620",
+    "8": "2309044829",
+    "11": "343cd6ea30",
+    "14": "7de7160342",
+    "15": "217a2cada2"
   },
   "tin-soldier-and-the-paper-dancer": {
     "1": "054cfbf092",
