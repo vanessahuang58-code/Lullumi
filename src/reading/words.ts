@@ -235,8 +235,9 @@ export function soundParts(word: string): readonly string[] {
 
 /**
  * What a part of a word is recorded under, as "win[dow]": the same letters can
- * sound different in another word, as in "dow-ny".
+ * sound different in another word, as in "dow-ny". A word of one part is its own recording.
  */
 export function partInWord(parts: readonly string[], at: number): string {
+  if (parts.length === 1) return parts[0]!;
   return parts.map((part, i) => (i === at ? `[${part}]` : part)).join('');
 }

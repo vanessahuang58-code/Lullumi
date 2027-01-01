@@ -74,6 +74,7 @@ describe('partInWord', () => {
   it('keeps a part apart from the same letters in other words', () => {
     expect(partInWord(['down', 'town'], 0)).toBe('[down]town');
     expect(partInWord(['win', 'dow'], 1)).toBe('win[dow]');
+    expect(partInWord(['cat'], 0)).toBe('cat');
   });
 });
 

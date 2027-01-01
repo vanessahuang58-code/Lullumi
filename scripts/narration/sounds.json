@@ -1096,7 +1096,24 @@
     "zooo+m": "zˈuːm",
     "m-m-meet": "məmmˈiːt",
     "ow": "ˈaʊ",
-    "putter": "pˈʌɾɚ"
+    "putter": "pˈʌɾɚ",
+    "udon": "ˈuːdɑːn",
+    "moussaka": "muːsˈɑːkə",
+    "gnocchi": "nˈoʊki",
+    "churro": "tʃˈʊɹoʊ",
+    "gyros": "jˈiːɹoʊz",
+    "baklava": "bˈɑːkləvˌɑː",
+    "laksa": "lˈɑːksə",
+    "zoetrope": "zˈoʊitɹˌoʊp",
+    "diabolo": "diːˈæbəloʊ",
+    "sufganiyot": "sˌuːfɡɑːniˈoʊt",
+    "oliebollen": "ˈoʊlibˌɔːlən",
+    "pomegranate": "pˈɑːməɡɹˌænət",
+    "kimbap": "kˈɪmbɑːp",
+    "mobile": "mˈoʊbiːl",
+    "pan": "pˈæn",
+    "pain": "pˈeɪn",
+    "pad": "pˈæd"
   },
   "by_grammar": {
     "y": {
@@ -1341,7 +1358,10 @@
     "<Louis> (?:Braille|could(?! not sleep)|found|grew|learned|listened|showed|tried|worked|forgot|did it|thought too|was (?:just|so|ten|little|very|born|clever))": "lˈuːi",
     "ago, a boy named <Louis>[.]": "lˈuːi",
     "baby named <Louis>": "lˈuːi",
-    "<Louis>[’']s dots": "lˈuːi"
+    "<Louis>[’']s dots": "lˈuːi",
+    "<pan> dulce": "pˈɑːn",
+    "<pain> au": "pˈæn",
+    "<pad> thai": "pˈɑːd"
   },
   "names": {
     "IT": "ˈɪt",
