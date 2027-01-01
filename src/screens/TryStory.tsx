@@ -41,6 +41,7 @@ import { GlowHeading } from '@/ui/GlowHeading';
 import { BandPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { SparkButton } from '@/ui/SparkLink';
+import { tapSounds } from '@/ui/tapSounds';
 import { useHydrated } from '@/ui/useHydrated';
 
 /** Which part shows: making the hero, a page of the book, or its end. */
@@ -168,6 +169,7 @@ function Maker({
         </Text>
       </Stack>
       <TwoSides
+        {...tapSounds.pop}
         picture={
           <View style={styles.cover}>
             <TryCover hero={hero} />
