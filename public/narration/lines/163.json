@@ -1,5 +1,6 @@
 {
 "A kazoo!": ["bd79ed9fbf7a3ef1d8f16e8751833df6"],
+"A moose named Tilly said good morning, but it came out as “Quack!”": ["6eccc787d1e44a483b6c7ebf436b4358"],
 "A new postcard arrives, with a picture of Uncle Lysle building sandcastles.": ["971e513755db7316de82fddfdb35805e"],
 "A tall wolf with a checked napkin round his neck is passing by.": ["1dd8589d674c3c548c58564f16d7b53e"],
 "A whole day of fin brushing in a glass tank!”": ["76da78cb80cd7690bbcf0664cbf4a724"],
@@ -174,6 +175,7 @@
 "You think I am being ridiculous.": ["7750ba728338a3e92c997163351120f8"],
 "Zip zooms up very fast.": ["f2e84f36ec03c496aa1839efadff15ed"],
 "[ba]keries": ["7cf428e152203d5a2946526bd510ece2"],
+"[bi]ryani": ["1431122c3371aa0ae9bd93e84d596eee"],
 "[fi]fi": ["4c6b1cf8c569ab1d3580a93d030173be"],
 "[hand]warm": ["5bd891616fa841219b4534028480ec56"],
 "[hang]ing": ["66d51d498edbc14f5c3b58a8a8477e68"],
@@ -185,6 +187,7 @@
 "[val]leys": ["68042bb3772b3d4c2950ac344afce443"],
 "a[top]": ["77ab26ebf3f6152e596e0a5ecc63ab80"],
 "akwaa[ba]": ["986c1be651ad3916fcd230ca7cbb84b3"],
+"cassowa[ry]": ["c85b60b21518f11e898e4352e8da56dd"],
 "chores": ["b917192d37864c25243bbff62aaa2730"],
 "como": ["1ba601a2497ca74bab2aad1cbf86856f"],
 "doradas": ["3b010fedc3aee45db14b6c8abd4a71c5"],

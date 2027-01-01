@@ -1,5 +1,6 @@
 {
 "A donkey cart squeezes past.": ["ade6fb0da698452d5cd815206d32973d"],
+"A dragon named Ziggy is stuck in a muddy hole.": ["15395dcc9bb2b1c039b13d6297eba24d"],
 "A giant wobbly purple line zooms across the picture!": ["146260e2842e4ac4b94852ea53587cf9"],
 "A hedgehog is gathering leaves for a cozy winter bed.": ["edd9c15ba0d6b5652fe8cce2e76e9205"],
 "A left-out fairy’s cross wish puts a whole moon castle to sleep for a hundred years, until {name} and Lumi find her and think of the kindest way to wake everyone up.": ["25c876dd987420910594a1b866ce399e", 0.02, "{name}", 0.02, "9c7303f9b0afb3c17179c3e91b2e6ba0"],
@@ -35,6 +36,7 @@
 "For grown-ups: Sharing what you love can bring back a joy you forgot you had.": ["4c907d1573947deeb34f2948c0ef41d4"],
 "For grown-ups: The plain parts of you that work hard are worth more than the fancy parts you show off.": ["438e53a55b092a53108e775ecb4244fb"],
 "Frufroo wants… the cart?": ["4fbd168c6f70d1dcc63419759b7f95af"],
+"Gold bouncy clovers is in your closet now, where you make your character.": ["92484f8a272cc42d3e7e8af2bde8dc6e"],
 "Goodnight, growing body.": ["76ea9a6ffb425553d27546a7ed1ca6e8"],
 "Grandad sniffs.": ["5a729fe2033874ac59cae94530b78409"],
 "Grandma tells the story.": ["491dbbd22f2c2e1959568b74732736c7"],
@@ -212,6 +214,7 @@
 "quiz[zick]": ["428dc321b5b84db019a37961e122c8db"],
 "re[flects]": ["de63fbcd4e0b471b1d786adc1612e64f"],
 "ricochets": ["81996f7b2244009edbd5d47c38ad472f"],
+"sun[di]al": ["44f1477e42640d4e61470ae862099104"],
 "sut[ton]ton": ["ea157a70d25afc2f7a20445935686ed2"],
 "tapan": ["13036c6c4e8d97decba173ba33d2cf80"],
 "to[mos]": ["be6968daf496e926bf88fb448792a759"],
