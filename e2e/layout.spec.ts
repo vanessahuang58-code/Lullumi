@@ -149,6 +149,17 @@ for (const path of pages) {
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);
     if (needsLogin) expect(page.url(), 'sent to sign up instead').not.toContain('signup');
+    // The crew hop over the words beside them as they arrive, so measure once they have landed.
+    if (path === 'crew') {
+      await page.evaluate(() =>
+        Promise.allSettled(
+          document
+            .getAnimations()
+            .filter((each) => Number.isFinite(each.effect?.getComputedTiming().endTime))
+            .map((each) => each.finished),
+        ),
+      );
+    }
 
     // An image tinted by the browser holds its whole sheet once more in an iPhone's memory,
     // which crashed "Try your own story". `SheetPart` tints on a canvas instead.

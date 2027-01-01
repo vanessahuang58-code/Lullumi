@@ -234,6 +234,8 @@ function BookFlow({
   const [changes, setChanges] = useState<Partial<ReaderSettingsValues>>({});
   const hero = { ...settings, ...changes };
   const [place, setPlace] = useState<Place>({ at: startAt });
+  // Saving the hero turns `startAt` to the cover while the book is open.
+  const [heroFirst] = useState(startAt === 'hero');
   const [progress, setProgress] = useState<Progress>({ picks: [], keptGoing: false });
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
@@ -393,7 +395,7 @@ function BookFlow({
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
-        onBack={startAt === 'hero' ? () => setPlace({ at: 'hero' }) : undefined}
+        onBack={heroFirst ? () => setPlace({ at: 'hero' }) : undefined}
         onChangeHero={book.cast && (() => setPlace({ at: 'hero', fromCover: true }))}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}

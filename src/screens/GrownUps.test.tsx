@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { forget, loadSaved, save } from '@/storage/device';
 import { dayOf } from '@/family/days';
@@ -26,8 +26,13 @@ jest.mock('@/account/accounts', () => ({
   isTrying: () => mockTrying,
 }));
 
+let mockLeave: () => void;
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
+  useFocusEffect: (effect: () => () => void) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(() => {
+      mockLeave = effect();
+    }, [effect]),
   Stack: { Screen: () => null },
 }));
 
@@ -71,6 +76,16 @@ describe('GrownUps', () => {
     expect(screen.getByTestId('no-notes')).toBeTruthy();
     // Nobody here has agreed to anything yet, so there is nothing to ask again.
     expect(screen.queryByText('Our promise changed')).toBeNull();
+  });
+
+  it('asks again after another page was opened over it', async () => {
+    renderPage();
+    await screen.findByText('Grown-ups only: what is 12 × 3?');
+    answer('36');
+    expect(await screen.findByText('Safety notes ⓘ')).toBeTruthy();
+    act(() => mockLeave());
+    expect(screen.getByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
+    expect(screen.queryByText('Safety notes ⓘ')).toBeNull();
   });
 
   it('asks a grown-up who agreed to an older promise again, and keeps the new OK', async () => {
