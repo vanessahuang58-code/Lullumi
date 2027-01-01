@@ -18,11 +18,11 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mum is cleaning up very fast. She puts all of {name}’s toys in a big box. Mum doesn’t see that the box says ROCKET!',
+  'Mum is cleaning up very fast. She puts all of {name}’s toys in a big box. Mum doesn’t see that it’s a rocket box!',
   'Now it’s time for bed. “Where’s Snuggle Sloth?” asks {name}. That’s {name}’s best toy. “Uh-oh,” says Mum. “I put him in the box!”',
   'The box starts to shake. It really is a rocket! WHOOSH! It flies out the window with all the toys inside!',
-  'Tap, tap! Luna the star pup is at the window. “I saw it! It’s going to the moon!” “Then you need a rocket, too,” says Mum. “You can ride on a pillow!”',
-  '{name} and Luna sit on the pillow. “Three, two, one!” says Mum. And up goes the pillow, out into the sky!',
+  'Tap, tap! Luna the star pup is at the window. “I saw it! It’s going to the moon!” “Then you need a rocket, too,” says Mum. “This basket of pillows can be your rocket!”',
+  '{name} and Luna climb in. “Three, two, one!” says Mum. And up goes the pillow rocket, out into the sky!',
   '“Are we there yet?” asks {name}. “Almost,” says Luna. They fly past the stars. “Are we there now?” “Almost!”',
   'Bump! They’re on the moon. There’s the box! The toys are all bouncing around. But where’s Snuggle Sloth? He’s not here!',
   'Then {name} sees little footprints in the moon dust. “These are from Snuggle Sloth! Let’s see where he went.”',

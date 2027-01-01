@@ -24,7 +24,7 @@ const step2: PageTexts = [
   'Goodnight, Dustpan. Dustpan is a robot who cleans up. Oh no! His eyes open. He sees a mess!',
   'It’s a sock! It’s floating in the air. Dustpan flies up to get it. Bump! He hits all the buttons.',
   'Blink, blink, beep! Now all the lights are on. It’s too bright! Nobody can go to sleep.',
-  '{name} has the sock and puts it away in the drawer! Now Dustpan is happy. Goodnight, sock.',
+  '{name} has the sock and puts it away in the sock pocket by the door! Now Dustpan is happy. Goodnight, sock.',
   'Now they turn off the lights. Goodnight, red light. Goodnight, yellow light. Goodnight, blue light.',
   'A comet flies by, far away. It’s a ball of ice with a long, bright tail. Goodnight, comet.',
   '{name}’s bed is a sleeping bag on the wall! It zips up, so {name} won’t float away. Goodnight, Luna.',

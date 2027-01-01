@@ -25,7 +25,7 @@ const step2: PageTexts = [
   'Luna the wolf pup tries to push it away. She slips! Lumi the fox tries to blow it away. It just spins.',
   'Now everything is sticky. All the heroes are slipping and sliding. And the ice cream is almost here!',
   'Then {name} sees the ice cream truck. There’s a giant cone on top of it. “We can catch the ice cream in that!”',
-  'Luna is strong, so she holds up the giant cone. Dream the bunny jumps up high and pushes the ice cream over it.',
+  'Luna is strong, so she holds up the giant cone. Dream the bunny jumps up high and pushes the ice cream until it’s right above the cone.',
   'SPLOP! The giant ball of ice cream lands right in the cone. They caught it!',
   'The town is safe! Everyone cheers for the heroes. Even the chocolate ducks say, “Quack!”',
   'Then everyone gets a spoon, and they eat it all up. They eat too fast! “Brrr! My head is cold!”',

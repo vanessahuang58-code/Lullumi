@@ -39,7 +39,7 @@ const step2: PageTexts = [
   'Luna holds the tree so it doesn’t shake. Nova climbs up and pulls off the sign. Then Lumi jumps down to {name}. Lumi is safe!',
   'Now everyone helps to make the picnic. Luna counts the cups. Dream the bunny fixes the cake. It doesn’t take long at all!',
   'Then Lumi sees something. When friends help each other, the light in Lumi’s tail gets brighter and brighter!',
-  'They eat and laugh in the sun. Lumi is so happy. It’s more fun when everyone helps!',
+  'They eat and laugh in the sun. It’s more fun when everyone helps! Then Lumi lies down for a happy nap.',
   'Now Lumi asks for help all the time. “Can you help me eat this cupcake? Can you help me yawn?” {name} laughs.',
 ];
 

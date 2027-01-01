@@ -92,13 +92,13 @@ export default {
     '4-5': {
       simple: [
         'Toot-toot! A little train made of moonlight stops at {name}’s window. “Come on!” says Luna the star pup. “This train goes to Dreamland!”',
-        '{name}, Lumi and Dream get on the train. The seats are soft, and every seat has a blanket.',
+        '{name}, Lumi the fox and Dream the bunny get on the train. The seats are soft, and every seat has a blanket.',
         'The train stops. Three sleepy animals get on. They are a mouse, a sloth and an owl. They all yawn.',
         'The train goes over a bridge made of moonlight. It goes very slowly. The sea is down below. Shhh, it says.',
         'The train stops again. A hedgehog gets on with warm cocoa, and everyone has some. Mmm! It makes them sleepy.',
         'Now the train goes into a dark tunnel. Fireflies light it up. The wheels go slower and slower. Lumi’s eyes close.',
         '“This train takes everyone to their own dream,” says Luna. “It always knows where to stop.”',
-        'The mouse gets off at a hill made of cheese. Dream the bunny gets off at a cloud full of carrots.',
+        'The mouse gets off at a hill made of cheese. Dream gets off at a cloud full of carrots.',
         '“The next stop is {name}’s dream,” whispers Luna. The train stops, as soft as a feather.',
         '{name} gets off the train and into a warm bed. Toot! The little train goes away. Goodnight, {name}.',
       ],

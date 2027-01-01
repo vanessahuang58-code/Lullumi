@@ -36,7 +36,7 @@ const step2: PageTexts = [
   'The moths glow. Lulu the firefly saw them and came to glow, too. Then Hazel the owl heard Lulu’s little wings. Eleven friends!',
   'Then four quiet friends came, nice and slow. They were Mimi the turtle, Bramble the hedgehog, Gumdrop the koala and Mochi the panda. Fifteen friends!',
   'Then four loud friends came, very fast! They were Maple the red panda, Pip the penguin, Homer the otter and Merlin the eagle. Nineteen friends!',
-  'Rory the lion did a big, happy roar. Braille, Hypa and Nori heard it from the water and came up. BOOM! Here’s Tiny the dinosaur! Twenty-four friends!',
+  'Rory the lion did a big, happy roar. Three friends in the water heard it and popped up. They were Braille the axolotl, Hypa the dolphin and Nori the narwhal. BOOM! Here’s Tiny the dinosaur! Twenty-four friends!',
   'Then two more friends came. PLOMP! Sparky the dragon fell out of the clouds. And Opal the unicorn walked out of the moonlight.',
   '“How did we all get here?” asked Lumi. They thought and thought. Each friend came because of the one before. And it all started with one wish!',
   'Everyone looked at {name}. “You wished for friends,” said Luna. “So here we are!” Now the meadow is never dark or quiet.',

@@ -23,7 +23,7 @@ const step2: PageTexts = [
   'So {name} and Luna the star pup walk across the stars to get it. They walk very softly. Shh.',
   'Squeak! A little comet flies by. It’s so loud! Let’s whisper to it. “Shh, little comet.” Good! Now it’s quiet.',
   'Oh no! Some stardust is by Luna’s nose. It makes her want to sneeze! Don’t sneeze, Luna! You’ll wake the giant!',
-  'Hooo! The Moon Giant is snoring. When she snores, little clouds come out of her mouth! They wait for the clouds to go by.',
+  'Hooo! The Moon Giant is snoring. When she snores, little clouds come out of her mouth! Hold on to a star until they float by!',
   'There’s the slipper! The giant is hugging it like a teddy bear. She looks so cozy.',
   'How can {name} get it back? If {name} pulls on it, the giant will wake up. {name} has to be very, very gentle.',
   'The stardust floats up to Luna’s nose. Ah, ah, choo! It’s only a little sneeze. The giant doesn’t wake up! She just smiles and rolls over.',

@@ -20,7 +20,7 @@ const step1: PageTexts = [
 const step2: PageTexts = [
   'It’s almost time for bed. {name} has a cup of warm cocoa. The cup has a little moon on it.',
   'Five little marshmallows float in the cocoa like boats. The smallest one goes around and around. “One more time!” it says.',
-  'Here is Tugboat. It pushed the others around all night. Now it’s tired. It yawns and lies down. Goodnight, little marshmallow.',
+  'Here is Tugboat. It pushed the others around the cup all night. Now it’s tired. It yawns and lies down. Goodnight, little marshmallow.',
   'Here is Sailboat. It floats up and down, up and down. Then it stops. It lies down, too. Goodnight, little marshmallow.',
   'Here is Lookout. “I’m not sleepy!” it says. But the little waves rock it like a baby. Its eyes close. Goodnight, little marshmallow.',
   'Here is Diver. It goes under the cocoa one last time. Then it comes up and lies down. Goodnight, little marshmallow.',

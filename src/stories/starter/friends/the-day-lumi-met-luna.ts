@@ -39,7 +39,7 @@ const step2: PageTexts = [
   'They meet at the top! “Hello!” says Lumi. “Hello!” says Luna. Lumi’s tail glows. Luna’s star glows, too!',
   'They play and play with {name} until the sky gets dark. They have so much fun!',
   'Now it’s night, and Lumi is very sleepy. Lumi has to go to bed. “Do you have to go?” asks Luna. She’s sad.',
-  '“Did you know that the sun is a star?” says Luna. “So your light and my light are the same!” says Lumi.',
+  '“My light is like the stars,” says Luna. “My light is like the sun,” says Lumi. “But the sun is a star, too!” says Luna. “So we glow the same way!”',
   '“You can meet again tomorrow,” says {name}. “There’s a sunset every day!” “See you tomorrow!” they say. Goodnight, {name}.',
 ];
 

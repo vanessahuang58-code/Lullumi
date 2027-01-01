@@ -107,7 +107,7 @@ export default {
     '4-5': {
       simple: [
         'When you shout in the mountains, the sound comes back to you. That’s an echo! Luna the star pup howls, but today no echo comes back.',
-        '{name}, Lumi and Dream want to help her find it. They pull a sled up the mountain. “Hello!” shouts {name}. “Hello-ello!” say the mountains.',
+        '{name}, Lumi the fox and Dream the bunny want to help her find it. They pull a sled up the mountain. “Hello!” shouts {name}. “Hello-ello!” say the mountains.',
         'They ask Old Goat. “All the echoes live in Echo Canyon,” he says. “Go and look there!”',
         'The canyon has walls made of ice. Echoes bounce all around, like little bubbles of light! They say every sound you make.',
         'Luna howls. “Aroo!” But her echo isn’t here. They look and look for it. Luna is sad.',
