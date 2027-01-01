@@ -68,27 +68,28 @@ function Steps({ onDone, ...props }: PhotoMatchProps & { readonly onDone: () => 
   const [grownUp, setGrownUp] = useState(false);
   const [shot, setShot] = useState<Shot | 'failed' | undefined>(undefined);
 
-  /** The latest photo: one that is read after another was chosen is out of date. */
-  const latest = useRef(0);
+  /** Picks are numbered as they start; `shown` is the one on screen, and older ones are dropped. */
+  const started = useRef(0);
+  const shown = useRef(0);
 
   const { photo, reading } = typeof shot === 'object' ? shot : {};
 
   if (!grownUp) return <GrownUpQuestion about={aboutPhoto} onPass={() => setGrownUp(true)} />;
 
   async function get(from: () => Promise<string | undefined>) {
-    let turn: number | undefined;
+    const turn = ++started.current;
     try {
       const next = await from();
-      // Nothing new was chosen: the photo that is there stays, also while it is being read.
-      if (!next) return;
-      turn = ++latest.current;
+      // Called off: the photo that is there stays, also while it is being read.
+      if (!next || turn < shown.current) return;
+      shown.current = turn;
       setShot({ photo: next });
       const read = await readPhoto(next);
-      if (turn === latest.current) setShot({ photo: next, reading: read });
+      if (turn === shown.current) setShot({ photo: next, reading: read });
     } catch (error) {
       console.warn('Could not read a photo', error);
-      if (turn !== undefined && turn !== latest.current) return;
-      latest.current++;
+      if (turn < shown.current) return;
+      shown.current = turn;
       setShot('failed');
     }
   }

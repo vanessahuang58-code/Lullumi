@@ -1,5 +1,3 @@
-import { loadImage } from '@/ui/loadImage';
-
 import type { Pixels } from './pixels';
 import { type PhotoReading, readPixels } from './read';
 
@@ -9,7 +7,9 @@ export async function readPhoto(photo: string): Promise<PhotoReading> {
 }
 
 async function pixelsOf(photo: string): Promise<Pixels> {
-  const image = await loadImage(photo);
+  const image = new Image();
+  image.src = photo;
+  await image.decode();
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
