@@ -16,16 +16,19 @@ const patience = 60000;
  */
 export function Whole<Look>({
   look,
+  meanwhile,
   children,
 }: {
   /** What is drawn; plain data, so that two equal ones count as the same. */
   readonly look: Look;
+  /** What to show until the first look is drawn, when it is likely loaded already. */
+  readonly meanwhile?: Look | undefined;
   readonly children: (look: Look) => ReactNode;
 }) {
   const wanted = JSON.stringify(look);
   const [shown, setShown] = useState<{ readonly key: string; readonly look: Look }>();
-  const layers =
-    shown && shown.key !== wanted ? [shown, { key: wanted, look }] : [{ key: wanted, look }];
+  const before = shown ?? (meanwhile && { key: JSON.stringify(meanwhile), look: meanwhile });
+  const layers = [...(before && before.key !== wanted ? [before] : []), { key: wanted, look }];
   return layers.map((layer) => (
     <Layer key={layer.key} hidden={layer.key !== shown?.key} onDrawn={() => setShown(layer)}>
       {children(layer.look)}

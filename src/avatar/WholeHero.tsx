@@ -7,7 +7,7 @@ import { Hero, Sway } from './Hero';
 import type { LookValues } from './look';
 import type { PoseName } from './poses';
 
-/** The kid as picked, never half changed while a new look loads. */
+/** The kid as picked, never half changed while a new look loads, and standing until a pose has. */
 export function WholeHero({
   look,
   still,
@@ -21,8 +21,11 @@ export function WholeHero({
   return (
     <View style={{ width: w, height: h }}>
       <Sway still={still}>
-        <Whole look={look}>
-          {(shown) => <Hero look={shown} still={still} sways={false} {...(pose && { pose })} />}
+        <Whole<{ look: LookValues; pose?: PoseName }>
+          look={{ look, ...(pose && { pose }) }}
+          meanwhile={pose && { look }}
+        >
+          {(shown) => <Hero {...shown} still={still} sways={false} />}
         </Whole>
       </Sway>
     </View>
