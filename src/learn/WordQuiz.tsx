@@ -34,10 +34,12 @@ export function WordQuiz({
   book,
   words,
   onDone,
+  onLevels,
 }: {
   readonly book: string;
   readonly words: readonly string[];
   readonly onDone: () => void;
+  readonly onLevels: () => void;
 }) {
   const ctrl = useController();
   const { prizes } = useSuspense(getLearning);
@@ -47,7 +49,13 @@ export function WordQuiz({
   const { question } = round;
   if (question) {
     return (
-      <GameShell back="/learn" game={game} at={round.at} of={round.of} feedback={round.feedback}>
+      <GameShell
+        onBack={onLevels}
+        game={game}
+        at={round.at}
+        of={round.of}
+        feedback={round.feedback}
+      >
         <PickMeaning round={round} question={question} />
       </GameShell>
     );
@@ -55,7 +63,7 @@ export function WordQuiz({
   const won = wonRound(round.stars ?? 0, round.of);
   const ending = endings[!won ? 'close' : hasPrize ? 'won' : 'prize'];
   return (
-    <GameShell back="/learn" game={game} at={round.of} of={round.of}>
+    <GameShell onBack={onLevels} game={game} at={round.of} of={round.of}>
       <Stack gap="5" align="center">
         <Inline gap="3" align="center" justify="center" wrap="nowrap">
           <Heading level="2" size="md" style={styles.ending}>

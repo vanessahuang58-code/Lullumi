@@ -127,6 +127,7 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
           book={story.id}
           words={fresh.map(({ base }) => base!)}
           onDone={() => finish(place.level)}
+          onLevels={showLevels}
         />
       );
     case 'done':

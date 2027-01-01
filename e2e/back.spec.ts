@@ -92,3 +92,28 @@ for (const [shelf, cover] of [
     await at(page, `/${shelf}`);
   });
 }
+
+test('back steps through the screens of one page', async ({ page }) => {
+  // A book that stars the child: making the hero, then the cover.
+  await start(page, 'library');
+  await page.locator('a[href*="/read?book=forest-that-forgot-to-glow"]').first().click();
+  const maker = page.getByRole('heading', { name: 'Who’s the hero?' });
+  const change = page.getByRole('button', { name: 'Change my hero' });
+  await page.getByRole('button', { name: /how to read it/ }).click();
+  await change.click();
+  await expect(maker).toBeVisible();
+  await back(page);
+  await expect(change).toBeVisible();
+  await back(page);
+  await expect(maker).toBeVisible();
+  await back(page);
+  await at(page, '/library');
+
+  // A game with topics.
+  await start(page, 'play?game=picture-match');
+  const animals = page.getByRole('button', { name: 'Animals' });
+  await animals.click();
+  await expect(animals).toBeHidden();
+  await back(page);
+  await expect(animals).toBeVisible();
+});

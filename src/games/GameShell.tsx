@@ -24,6 +24,7 @@ export function GameShell({
   of,
   feedback,
   back = '/arcade',
+  onBack,
   children,
 }: {
   readonly game: Pick<GameInfo, 'title' | 'host'>;
@@ -35,6 +36,8 @@ export function GameShell({
   readonly feedback?: RoundFeedback | undefined;
   /** Where the arrow goes when the game was opened directly. */
   readonly back?: Href;
+  /** Goes to the screen before this one, when both are on the same page. */
+  readonly onBack?: () => void;
   readonly children: ReactNode;
 }) {
   // Whatever the child asked to hear stops once they leave the game.
@@ -43,7 +46,9 @@ export function GameShell({
   const says = done ? 'You did it! Look at all your stars!' : (feedback?.text ?? game.host.ask);
   return (
     <Stack gap="4">
-      <PageTitle back={back}>{game.title}</PageTitle>
+      <PageTitle back={back} onBack={onBack}>
+        {game.title}
+      </PageTitle>
       {of > 0 ? (
         <View
           style={styles.dots}

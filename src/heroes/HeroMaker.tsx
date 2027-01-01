@@ -30,6 +30,7 @@ export function HeroMaker({
   onName,
   onLook,
   onDone,
+  onBack,
 }: {
   readonly book: Book;
   readonly name: string;
@@ -39,6 +40,8 @@ export function HeroMaker({
   readonly onLook: (look: HeroLookValues) => void;
   /** With the name, checked for blocked words. */
   readonly onDone: (name: string) => void;
+  /** Back to the book's cover, when the hero is being changed from there. */
+  readonly onBack?: (() => void) | undefined;
 }) {
   const kindWords = useKindWords({ text: name, onText: onName, place: 'name', listen: true });
   const art = book.cast!;
@@ -49,7 +52,7 @@ export function HeroMaker({
           <Text role="label" tone="secondary">
             Step 1 of 2
           </Text>
-          <PageTitle back="/library" dim={night}>
+          <PageTitle back="/library" onBack={onBack} dim={night}>
             Who’s the hero?
           </PageTitle>
         </Stack>

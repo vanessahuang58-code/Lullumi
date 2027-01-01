@@ -12,6 +12,7 @@ import { GlowHeading } from './GlowHeading';
 export function PageTitle({
   children,
   back,
+  onBack,
   backLabel,
   dim = false,
   cute = false,
@@ -19,6 +20,8 @@ export function PageTitle({
   readonly children: string;
   /** Where the arrow goes when this page was opened directly: home, unless given. */
   readonly back?: Href | undefined;
+  /** Goes to the screen before this one, when both are on the same page. */
+  readonly onBack?: (() => void) | undefined;
   /** What screen readers say for the arrow. */
   readonly backLabel?: string | undefined;
   /** For bedtime books, where nothing glows brightly. */
@@ -30,6 +33,7 @@ export function PageTitle({
     <Inline gap="2" align="center" wrap="nowrap">
       <BackButton
         fallback={back}
+        onBack={onBack}
         label={backLabel}
         style={dim ? buttonGlow.dim : buttonGlow.bright}
       />

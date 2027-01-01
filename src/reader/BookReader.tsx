@@ -183,7 +183,8 @@ const inviteAfterMs = 2500;
  * getting the book ready to print.
  */
 type Place =
-  | { readonly at: 'hero' }
+  /** `fromCover` when it is being changed, so back leads to the cover. */
+  | { readonly at: 'hero'; readonly fromCover?: boolean }
   | { readonly at: 'cover' }
   | { readonly at: 'step'; readonly step: number }
   | { readonly at: 'saved' }
@@ -369,6 +370,7 @@ function BookFlow({
           void ctrl.fetch(saveHeroLook, look);
           setPlace({ at: 'cover' });
         }}
+        onBack={place.fromCover ? () => setPlace({ at: 'cover' }) : undefined}
       />
     );
   }
@@ -387,8 +389,8 @@ function BookFlow({
         known={settings.name !== ''}
         resumeAt={resumeAt}
         night={night}
-        afterHero={startAt === 'hero'}
-        onChangeHero={book.cast && (() => setPlace({ at: 'hero' }))}
+        onBack={startAt === 'hero' ? () => setPlace({ at: 'hero' }) : undefined}
+        onChangeHero={book.cast && (() => setPlace({ at: 'hero', fromCover: true }))}
         onOpen={(heroName) => open(heroName, 0, [])}
         onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
         onPrint={(heroName) => {
@@ -949,7 +951,7 @@ function Cover({
   known,
   resumeAt,
   night,
-  afterHero,
+  onBack,
   onChangeHero,
   onOpen,
   onResume,
@@ -964,9 +966,9 @@ function Cover({
   /** The step a bookmark saved, or 0 for none. */
   readonly resumeAt: number;
   readonly night: boolean;
-  /** Whether making the hero came first, as step 1 of 2. */
-  readonly afterHero: boolean;
-  /** Goes back to making the hero, the step before this one in a book that stars the child. */
+  /** Goes back to making the hero, when that came first, as step 1 of 2. */
+  readonly onBack: (() => void) | undefined;
+  /** Changes the hero, in a book that stars the child. */
   readonly onChangeHero?: (() => void) | undefined;
   /** With the hero's name, checked for blocked words. */
   readonly onOpen: (heroName: string) => void;
@@ -994,7 +996,7 @@ function Cover({
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back={wayBack.href} backLabel={copy.back} dim={night}>
+    <PageTitle back={wayBack.href} onBack={onBack} backLabel={copy.back} dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1074,7 +1076,7 @@ function Cover({
     return (
       <Page wide>
         <Stack gap="5">
-          {afterHero ? (
+          {onBack ? (
             <Text role="label" tone="secondary">
               Step 2 of 2
             </Text>

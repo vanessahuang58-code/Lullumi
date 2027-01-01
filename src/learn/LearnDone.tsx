@@ -33,7 +33,7 @@ export function LearnDone({
   const words = stickerWords.en;
   return (
     <Stack gap="4">
-      <PageTitle back="/learn">You did it!</PageTitle>
+      <PageTitle onBack={onLevels}>You did it!</PageTitle>
       <Host
         host={{ name: 'Lumi', picture: lumi, ask: '' }}
         says={`Hooray, ${name}! You finished the whole book!`}
