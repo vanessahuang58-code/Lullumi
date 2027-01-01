@@ -1,3 +1,4 @@
+import { HeartButton } from '@/stories/HeartButton';
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link, useIsFocused } from 'expo-router';
@@ -6,16 +7,18 @@ import { StyleSheet } from 'react-native';
 
 import { isTrying } from '@/account/accounts';
 import { useSignedIn } from '@/account/useSignedIn';
+import { getAvatarLook } from '@/avatar/look';
 import { HeroCast } from '@/heroes/HeroCast';
 import { HeroMaker } from '@/heroes/HeroMaker';
 import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
+import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
 import { useCalmMusic } from '@/modes/music';
-import { NightVeil } from '@/modes/NightVeil';
+import { BedtimeDim } from '@/modes/BedtimeDim';
 import {
   finishNightStory,
   getModeSettings,
@@ -31,10 +34,8 @@ import { asksIfSleepy, nightDepth, voiceAt } from '@/modes/windDown';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { canPrint } from '@/print/printBook';
 import { PrintSetup } from '@/print/PrintSetup';
-import { getAvatarLook } from '@/avatar/look';
 import { MysteryPrize } from '@/prizes/MysteryPrize';
 import { finishReading, getGoals } from '@/goals/goals';
-import { getPrizes, nextToOpen } from '@/prizes/prizes';
 import { StickerPage } from '@/stickers/StickerPage';
 import { playful } from '@/theme/palette';
 import { chooseFriend, earnedBy, getStickers, type Earned } from '@/stickers/stickers';
@@ -43,6 +44,7 @@ import type { Narration } from '@/reading/recordedVoice';
 import { hush, isSpeaking, narrateAs, say } from '@/reading/speech';
 import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
 import { countBookRead, countWordsMet } from '@/reading/vocab';
+import { markStoryRead } from '@/crew/storyGalaxy';
 import { canSave, getWordBank, meetSavedWords, toggleSavedWord } from '@/reading/wordBank';
 import { spokenWord } from '@/reading/words';
 import { NameBox } from '@/safety/NameBox';
@@ -70,6 +72,7 @@ import type { Book } from './books';
 import { wordGradeOf } from './autopilot';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
+import { useWayBack } from './useWayBack';
 import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
 import { Question } from './Question';
@@ -114,7 +117,10 @@ export function BookReader({ book }: { readonly book: Book }) {
   const [limited] = useState(() => timeOfDay(modes.choice, new Date(), modes) === 'night');
   /** The visitor's own child, in a book that stars them. */
   const kept = useSuspense(getHeroLook);
-  const [look, setLook] = useState<HeroLookValues>(kept);
+  const character = useSuspense(getAvatarLook);
+  const [look, setLook] = useState<HeroLookValues>(
+    character.made && !kept.picked ? lookOfCharacter(character) : kept,
+  );
   const { name } = useSuspense(getReaderSettings);
   return (
     <HeroCast book={book} look={look}>
@@ -125,8 +131,8 @@ export function BookReader({ book }: { readonly book: Book }) {
         modes={modes}
         look={look}
         onLook={setLook}
-        // A family that keeps its hero, name and all, goes straight to the cover.
-        startAt={book.cast && !(kept.kept && name !== '') ? 'hero' : 'cover'}
+        // A child whose name and look are saved, as a hero or a character, goes straight to the cover.
+        startAt={book.cast && !((kept.kept || character.made) && name !== '') ? 'hero' : 'cover'}
       />
     </HeroCast>
   );
@@ -215,6 +221,7 @@ function BookFlow({
   const { story } = book;
   const language = book.language ?? 'en';
   const copy = readerWords[language];
+  const wayBack = useWayBack(copy);
   const ctrl = useController();
   const settings = useSuspense(getReaderSettings);
   const bank = useSuspense(getWordBank);
@@ -224,9 +231,6 @@ function BookFlow({
   const tonight = useSuspense(getTonight, { night: nightKey });
   const { reads } = useSuspense(getStickers);
   const goals = useSuspense(getGoals);
-  const prizes = useSuspense(getPrizes);
-  const avatar = useSuspense(getAvatarLook);
-  const prizeWaits = nextToOpen(prizes, avatar) !== undefined;
   /**
    * What the cover changed and has not saved yet. Only this is saved, so a book
    * left open under the grown-ups page doesn't undo what was changed there.
@@ -334,6 +338,8 @@ function BookFlow({
     setEndedIn(wordGradeOf(hero));
     void ctrl.fetch(countBookRead);
     void ctrl.fetch(finishReading, reading);
+    // A companion story lights its star in the story galaxy on the companions page.
+    void ctrl.fetch(markStoryRead, { story: story.id });
     if (limited) void ctrl.fetch(finishNightStory, { night: nightKey });
   }
 
@@ -458,7 +464,7 @@ function BookFlow({
             <SparkButton soft onPress={() => setPlace({ at: 'cover' })}>
               {copy.readAgain}
             </SparkButton>
-            <SparkLink href="/library">{copy.shelf}</SparkLink>
+            <SparkLink href={wayBack.href}>{wayBack.button}</SparkLink>
           </Inline>
         }
       />
@@ -531,9 +537,8 @@ function BookFlow({
   }
 
   // What bedtime saves for the day, in one calm line.
-  const inTheMorning = prizeWaits
-    ? copy.prizeInTheMorning
-    : earned === 'tryAloud'
+  const inTheMorning =
+    earned === 'tryAloud'
       ? stickerWords[language].earned.tryAloud
       : stickerWords[language].inTheMorning;
 
@@ -655,18 +660,26 @@ function BookFlow({
               ) : null
             ) : null}
             {night ? (
-              // Bedtime ends calmly: the boxes wait on the home page for the day.
-              <Inline gap="3" align="center" justify="center" wrap="nowrap">
-                <Text role="body" style={[styles.center, styles.shrink]}>
-                  {inTheMorning}
-                </Text>
-                <ReadToMe
-                  size="small"
+              // Bedtime ends calmly: only a prize just won opens now, and stickers wait for the day.
+              <Suspense fallback={null}>
+                <MysteryPrize
+                  words={copy.prize}
                   language={language}
-                  text={inTheMorning}
-                  label={copy.readItToMe}
+                  otherwise={
+                    <Inline gap="3" align="center" justify="center" wrap="nowrap">
+                      <Text role="body" style={[styles.center, styles.shrink]}>
+                        {inTheMorning}
+                      </Text>
+                      <ReadToMe
+                        size="small"
+                        language={language}
+                        text={inTheMorning}
+                        label={copy.readItToMe}
+                      />
+                    </Inline>
+                  }
                 />
-              </Inline>
+              </Suspense>
             ) : (
               <>
                 {earned ? (
@@ -828,7 +841,7 @@ function BookFlow({
         onToggleSave={() => void ctrl.fetch(toggleSavedWord, help.word)}
         onClose={() => setHelp({ word: '', spoken: '' })}
       />
-      {lightsOffHere && !inTheDark ? <NightVeil depth={depth} /> : null}
+      {lightsOffHere && !inTheDark ? <BedtimeDim depth={depth} /> : null}
       <Narrator
         time={night ? 'night' : 'day'}
         name={name}
@@ -1019,6 +1032,7 @@ function Cover({
 }) {
   const { story } = book;
   const copy = readerWords[book.language ?? 'en'];
+  const wayBack = useWayBack(copy);
   const [changing, setChanging] = useState(!known);
   const ready = hero.name.trim().length > 0;
   const kindWords = useKindWords({
@@ -1036,7 +1050,7 @@ function Cover({
     if (!checked.worried && checked.text.trim()) open(checked.text);
   }
   const title = (
-    <PageTitle back="/library" backLabel={copy.backToShelf} replace dim={night}>
+    <PageTitle back={wayBack.href} backLabel={wayBack.label} replace dim={night}>
       {story.title}
     </PageTitle>
   );
@@ -1060,6 +1074,7 @@ function Cover({
         language={book.language}
         label={copy.readItToMe}
       />
+      <HeartButton story={story.id} label={copy.keepInMyLibrary} />
     </Inline>
   );
   const reading = (
@@ -1244,6 +1259,7 @@ function Ending({
   readonly children?: ReactNode;
 }) {
   const copy = readerWords[book.language ?? 'en'];
+  const wayBack = useWayBack(copy);
   return (
     <Card padding="5" radius="lg" style={styles.moment}>
       <Stack gap="5" align="center">
@@ -1270,9 +1286,9 @@ function Ending({
               {copy.readAgain}
             </Button>
           ) : null}
-          <Link href="/library" replace asChild>
+          <Link href={wayBack.href} replace asChild>
             <Button tone="accent" size="lg">
-              {copy.shelf}
+              {wayBack.button}
             </Button>
           </Link>
         </Inline>

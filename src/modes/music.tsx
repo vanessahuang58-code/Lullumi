@@ -169,21 +169,6 @@ function fade(player: PlayingTune, from: number, to: number, done?: () => void):
   return () => clearInterval(timer);
 }
 
-/** Stops the music while `paused`, so a microphone hears only the child. */
-export function useMusicPaused(paused: boolean): void {
-  const player = use(Playing);
-  useEffect(() => {
-    if (!player || !paused) return;
-    player.pause();
-    return () => {
-      const page = globalThis.document;
-      if (!page?.hidden) player.play();
-      // Listening ended in a hidden tab: stay quiet until the family is back.
-      else page.addEventListener('visibilitychange', () => player.play(), { once: true });
-    };
-  }, [player, paused]);
-}
-
 /**
  * How calm the night's story music is, from 0 (the lullaby) to 1 (the calmest
  * hush of the night's end). The book being read sets it.
@@ -372,6 +357,21 @@ function settle(lullaby: GainNode, drift: GainNode, level: number, seconds: numb
     now,
     ease,
   );
+}
+
+/** Stops the music while `paused`, so a microphone hears only the child. */
+export function useMusicPaused(paused: boolean): void {
+  const player = use(Playing);
+  useEffect(() => {
+    if (!player || !paused) return;
+    player.pause();
+    return () => {
+      const page = globalThis.document;
+      if (!page?.hidden) player.play();
+      // Listening ended in a hidden tab: stay quiet until the family is back.
+      else page.addEventListener('visibilitychange', () => player.play(), { once: true });
+    };
+  }, [player, paused]);
 }
 
 /** How long the music takes to fade away once the lights go off. */

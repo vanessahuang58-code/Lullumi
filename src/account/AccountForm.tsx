@@ -1,12 +1,12 @@
 import { useController } from '@data-client/react';
 import { Button, Checkbox, Inline, Input, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
 import { createElement, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import appleLogo from '@/assets/account/apple-logo.svg';
 import googleG from '@/assets/account/google-g.svg';
 import { ParentOk } from '@/family/PromiseList';
+import { Image } from '@/ui/Image';
 
 import { PasswordField } from './PasswordField';
 import {

@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { ChangePassword } from '@/account/ChangePassword';
 import { accountsReady, deleteAccount, getAccount, logOut, type Account } from '@/account/session';
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import { useSubmit } from '@/ui/useSubmit';
 
 import { Group, OpenRow, Row } from './controls';
@@ -14,7 +15,12 @@ export function YourAccount() {
   const account = useSuspense(getAccount);
   if (!accountsReady) return null;
   return (
-    <Group title="Account">{account.signedIn ? <SignedIn account={account} /> : <WaysIn />}</Group>
+    <>
+      <Group title="Account">
+        {account.signedIn ? <SignedIn account={account} /> : <WaysIn />}
+      </Group>
+      <PrivacyLink />
+    </>
   );
 }
 

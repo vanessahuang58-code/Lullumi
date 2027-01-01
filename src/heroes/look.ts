@@ -42,6 +42,8 @@ export class HeroLook extends Entity {
   readonly outfit: number = 0;
   /** Kept on this device, which a free account does; without one the look lasts until the page closes. */
   readonly kept: boolean = false;
+  /** Picked for the books. Until then a child with a character looks like it: see fromCharacter.ts. */
+  readonly picked: boolean = false;
 
   static override key = 'HeroLook';
 
@@ -57,6 +59,7 @@ export class HeroLook extends Entity {
       ...(typeof input.glasses === 'boolean' && { glasses: input.glasses }),
       ...(place(input.outfit, 2) && { outfit: input.outfit }),
       kept: input.kept === true,
+      picked: input.picked === true,
     };
   }
 }
@@ -66,12 +69,13 @@ export type HeroLookValues = Pick<HeroLook, 'hair' | 'hairColor' | 'skin' | 'gla
 const lookName = 'hero-look';
 
 /** The look picked since the page opened, so the next book starts with it. */
-let picked: Partial<HeroLookValues> = {};
+let picked: HeroLookValues | undefined;
 
 export const getHeroLook = new Endpoint(
   async () => {
     const saved = loadSaved<HeroLookValues>(lookName);
-    return { id: 'hero', ...saved, ...picked, kept: saved !== undefined };
+    const look = picked ?? saved;
+    return { id: 'hero', ...look, kept: saved !== undefined, picked: look !== undefined };
   },
   { schema: HeroLook, name: 'getHeroLook' },
 );
@@ -82,7 +86,7 @@ export const saveHeroLook = new Endpoint(
     picked = look;
     const kept = await isSignedIn();
     if (kept) save(lookName, look);
-    return { id: 'hero', ...look, kept };
+    return { id: 'hero', ...look, kept, picked: true };
   },
   { schema: HeroLook, name: 'saveHeroLook', sideEffect: true },
 );

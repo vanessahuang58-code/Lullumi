@@ -19,10 +19,14 @@ jest.mock('expo-asset', () => ({
   Asset: { fromModule: () => ({ uri: 'sound.mp3' }) },
 }));
 
-// The friends' own books, whether or not they are illustrated and on the shelf yet.
+// As if every friend's books had their pictures, and only Sparky's were still without them.
 jest.mock('@/stories/catalog', () => {
   const actual = jest.requireActual<typeof import('@/stories/catalog')>('@/stories/catalog');
-  return { ...actual, stories: actual.allStories };
+  const unpainted = ['sparkys-great-big-tale', 'finally-the-story-about-the-goat'];
+  return {
+    ...actual,
+    stories: actual.allStories.filter((story) => !unpainted.includes(story.id)),
+  };
 });
 
 const play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
@@ -89,8 +93,8 @@ describe('Friend', () => {
   });
 
   it('leaves the book shelf out while a friend has no painted book', () => {
-    show(<Friend />, { id: 'stretch' });
-    expect(screen.queryByText(/Stretch’s (story|stories|own book)/)).toBeNull();
+    show(<Friend />, { id: 'fizz' });
+    expect(screen.queryByText(/Sparky’s (story|stories|own book)/)).toBeNull();
   });
 
   it('offers the whole crew when nobody has that name', () => {

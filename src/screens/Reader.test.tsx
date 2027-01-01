@@ -4,6 +4,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import * as Speech from 'expo-speech';
 import { useEffect, useEffectEvent, type ComponentProps } from 'react';
 
+import { lookToSaved, startingLook } from '@/avatar/look';
+import { kidLayers } from '@/avatar/options';
 import dinosaur from '@/heroes/books/dinosaur-who-ate-the-homework.json';
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import type { PrintSteps } from '@/print/printedBook';
@@ -754,8 +756,8 @@ describe('Reader', () => {
     // The book counts as tonight's story, and the lights can come back on.
     fireEvent.click(screen.getByRole('button', { name: /Lights on/ }));
     expect(await screen.findByText('Goodnight, Arya.')).toBeTruthy();
-    // Nothing opens at bedtime: what was won waits for the day.
-    expect(screen.getByText(/in the morning/)).toBeTruthy();
+    // Only a prize opens at bedtime, as soon as it is won. Stickers wait for the day.
+    expect(await screen.findByText('Pick a box!')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /sticker page/ })).toBeNull();
   });
 
@@ -850,6 +852,16 @@ describe('Reader', () => {
       renderReader('dinosaur-who-ate-the-homework');
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
       expect(screen.queryByText('Step 2 of 2')).toBeNull();
+    });
+
+    it('stars the saved character without asking for the name or look again', async () => {
+      const { hair } = kidLayers.girl;
+      const look = { ...startingLook('girl'), hairStyle: hair.indexOf('Two braids') };
+      save('avatar', lookToSaved(look));
+      save('reader-settings', { name: 'Arya' });
+      renderReader('dinosaur-who-ate-the-homework');
+      fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+      expect(drawings('hair-braids-dark')).toBeGreaterThan(0);
     });
 
     it('asks who the hero is when a kept hero has no name', async () => {

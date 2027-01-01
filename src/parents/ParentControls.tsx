@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import childIcon from '@/assets/dashboard/child-night.svg';
 import games from '@/assets/dashboard/galaxies/games.webp';
 import make from '@/assets/dashboard/galaxies/make.webp';
-import night from '@/assets/dashboard/galaxies/night.webp';
+import night from '@/assets/dashboard/galaxies/library.webp';
 import moonIcon from '@/assets/dashboard/moon-night.svg';
 import shieldIcon from '@/assets/dashboard/shield-night.svg';
 import { PromiseUpdate } from '@/account/PromiseUpdate';

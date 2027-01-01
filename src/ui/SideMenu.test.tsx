@@ -1,5 +1,6 @@
+import { DataProvider } from '@data-client/react';
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { infoPages } from '@/info/pages';
 import { ThemeRoot } from '@/theme/ThemeRoot';
@@ -11,11 +12,20 @@ jest.mock('expo-router', () => ({
   usePathname: () => '/contact',
 }));
 
+let mockSession: { user: { email: string } } | null = null;
+jest.mock('@supabase/supabase-js', () => ({
+  createClient: () => ({
+    auth: { getSession: async () => ({ data: { session: mockSession } }) },
+  }),
+}));
+
 function renderMenu() {
   render(
-    <ThemeRoot>
-      <SideMenu />
-    </ThemeRoot>,
+    <DataProvider>
+      <ThemeRoot>
+        <SideMenu />
+      </ThemeRoot>
+    </DataProvider>,
   );
 }
 
@@ -31,6 +41,20 @@ describe('SideMenu', () => {
       const link = screen.getByRole('link', { name: new RegExp(title) });
       expect(link.getAttribute('href')).toMatch(new RegExp(`${href}$`));
     }
+  });
+
+  it('leads a signed-in family back to its dashboard, and offers it to nobody else', async () => {
+    renderMenu();
+    await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: 'Open the menu' }));
+    expect(screen.queryByRole('link', { name: /My dashboard/ })).toBeNull();
+    cleanup();
+    mockSession = { user: { email: 'parent@example.com' } };
+    renderMenu();
+    await act(async () => {});
+    fireEvent.click(screen.getByRole('button', { name: 'Open the menu' }));
+    expect(screen.getByRole('link', { name: /My dashboard/ })).toBeTruthy();
+    mockSession = null;
   });
 
   it('closes with ✕, Escape or a tap outside', () => {

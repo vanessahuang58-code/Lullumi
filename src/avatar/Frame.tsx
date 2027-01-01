@@ -16,8 +16,8 @@ export function frameFor(w: number, h: number) {
 }
 
 /**
- * Gold vines around the stage. They are thick in the corners and fade along
- * the edges to a thin line of light, so the frame grows out of the galaxy.
+ * A gold frame around the stage with a star in each corner. It fades along
+ * the edges to a thin line of light, so it grows out of the galaxy.
  */
 export function Frame({ w, h }: { readonly w: number; readonly h: number }) {
   const { corner, inset, radius } = frameFor(w, h);

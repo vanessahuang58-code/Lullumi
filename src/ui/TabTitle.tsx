@@ -9,7 +9,7 @@ const titles: Readonly<Record<string, string>> = {
   '/welcome': 'Welcome',
   '/avatar': 'My character',
   '/tour': 'Your library tour',
-  '/library': 'The library',
+  '/library': 'My Library',
   '/crew': 'Meet our companions',
   '/friend': 'Meet the crew',
   '/read': 'Read a story',

@@ -15,6 +15,7 @@ import { answerAsked, lowerFirst } from './answerAsked';
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
   readonly backToShelf: string;
+  readonly backToMap: string;
   readonly coverOf: (title: string) => string;
   /** Stands in for the child's name in the blurb before it is typed. */
   readonly yourChild: string;
@@ -26,6 +27,8 @@ export interface ReaderWords {
   readonly stretches: Readonly<Record<WordStretch, string>>;
   readonly keepReading: string;
   readonly startOver: string;
+  /** The heart that keeps a book in the child's own library. */
+  readonly keepInMyLibrary: string;
   readonly openTheBook: string;
   readonly pageOf: (page: number, pages: number) => string;
   readonly backAPage: string;
@@ -75,8 +78,6 @@ export interface ReaderWords {
   readonly bookStar: string;
   readonly claw: ClawWords;
   readonly prize: PrizeWords;
-  /** At bedtime, when a mystery prize was earned. */
-  readonly prizeInTheMorning: string;
   readonly tellAGrownUp: string;
   /** Said when a word that isn't for stories vanishes from the name box. */
   readonly tuckedAway: string;
@@ -84,6 +85,7 @@ export interface ReaderWords {
 
 const en: ReaderWords = {
   backToShelf: 'Back to the shelf',
+  backToMap: 'Back to the map',
   coverOf: (title) => `Cover of ${title}`,
   yourChild: 'your child',
   whoIsTheHero: 'Who is the hero?',
@@ -94,6 +96,7 @@ const en: ReaderWords = {
   stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
+  keepInMyLibrary: 'Keep it in My Library',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
   backAPage: 'Back a page',
@@ -141,14 +144,13 @@ const en: ReaderWords = {
     won: (friend) => `You got ${friend}!`,
   },
   prize: englishPrizeWords,
-  prizeInTheMorning:
-    '🎁 A mystery prize is waiting for you! It will be on the home page in the morning.',
   tuckedAway,
   tellAGrownUp,
 };
 
 const es: ReaderWords = {
   backToShelf: 'Volver al librero',
+  backToMap: 'Volver al mapa',
   coverOf: (title) => `Portada de ${title}`,
   yourChild: 'tu peque',
   whoIsTheHero: '¿Quién es el héroe o la heroína?',
@@ -167,6 +169,7 @@ const es: ReaderWords = {
   stretches: { easier: '🐢 Más fácil', right: '⭐ Justo a su nivel', harder: '🚀 Más difícil' },
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
+  keepInMyLibrary: 'Guardar en mi biblioteca',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
   backAPage: 'Página anterior',
@@ -237,8 +240,6 @@ const es: ReaderWords = {
     another: 'Abrir otra caja',
     readItToMe: 'Léemelo',
   },
-  prizeInTheMorning:
-    '🎁 ¡Te espera un premio sorpresa! Estará en la página de inicio por la mañana.',
   tuckedAway: 'Lumi guardó una palabra que no es para cuentos.',
   tellAGrownUp:
     'Eso suena muy importante. Si alguien te está haciendo daño, o te sientes triste o con miedo, por favor cuéntaselo a un adulto de confianza, como tu maestra o maestro, tu mamá, tu papá u otro adulto que te cuide. No vas a tener problemas por contarlo.',
@@ -246,6 +247,7 @@ const es: ReaderWords = {
 
 const zh: ReaderWords = {
   backToShelf: '回到书架',
+  backToMap: '回到地图',
   coverOf: (title) => `《${title}》的封面`,
   yourChild: '你的孩子',
   whoIsTheHero: '谁是故事的主角？',
@@ -264,6 +266,7 @@ const zh: ReaderWords = {
   stretches: { easier: '🐢 简单一点', right: '⭐ 刚刚好', harder: '🚀 难一点' },
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
+  keepInMyLibrary: '放进我的书架',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,
   backAPage: '上一页',
@@ -329,7 +332,6 @@ const zh: ReaderWords = {
     another: '再开一个盒子',
     readItToMe: '读给我听',
   },
-  prizeInTheMorning: '🎁 有一份神秘奖品在等你！明天早上在首页就能打开。',
   tuckedAway: 'Lumi把一个不适合故事的词收起来了。',
   tellAGrownUp:
     '这听起来很重要。如果有人伤害你，或者你觉得难过、害怕，请告诉一个你信任的大人，比如老师、爸爸妈妈，或者其他保护你的大人。你没有做错事。',

@@ -3,8 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { shopConfetti } from '@/theme/palette';
-import { Image } from '@/ui/Image';
 import { Twinkle } from '@/ui/Twinkle';
+import { WaitedImage } from '@/ui/WaitedImage';
 
 import type { Piece } from './pieces';
 
@@ -48,7 +48,7 @@ export function ShopPiece({
           foot && !still && [moving.spring, { transformOrigin: foot }],
         ]}
       >
-        <Image source={source} style={StyleSheet.absoluteFill} accessible={false} />
+        <WaitedImage source={source} style={StyleSheet.absoluteFill} accessible={false} />
       </Animated.View>
       <PieceLights name={name} box={[0, 0, w, h]} still={still} />
     </View>

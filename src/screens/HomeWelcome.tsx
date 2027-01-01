@@ -23,7 +23,7 @@ export function HomeWelcome() {
         <Step
           {...howItWorks.hero}
           picture={hero}
-          label="The character maker: a girl and her purple cat beside rows of looks, skin tones, hair, outfits and companions to pick."
+          label="The character maker: a smiling boy in a slate blue suit with his fox, in a gold star frame, beside rows of outfits to pick."
         >
           <Link href="/try" asChild>
             <Button variant="soft" tone="accent" size="md">
