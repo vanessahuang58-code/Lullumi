@@ -188,6 +188,8 @@ import girlRaiseGoldenBallGown from '@/assets/avatar/kids/girl/top-golden-ball-g
 import girlRaiseStarryBallGown from '@/assets/avatar/kids/girl/top-starry-ball-gown-raise.webp';
 import girlRaiseOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-raise.webp';
 import girlRaiseMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-raise.webp';
+import girlRaiseSpaceHoodie from '@/assets/avatar/kids/girl/top-space-hoodie-raise.webp';
+import boyRaiseSpaceHoodie from '@/assets/avatar/kids/boy/top-space-hoodie-raise.webp';
 import boyRaiseZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie-raise.webp';
 import boyRaiseZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-raise-pattern.webp';
 import boyRaiseStarJacket from '@/assets/avatar/kids/boy/top-star-jacket-raise.webp';
@@ -329,6 +331,7 @@ const raisedTops: typeof tops = {
     { sheet: girlRaiseStarryBallGown },
     { sheet: girlRaiseOceanGown },
     { sheet: girlRaiseMoonHero },
+    { sheet: girlRaiseSpaceHoodie },
   ],
   boy: [
     { sheet: boyRaiseZipHoodie, pattern: boyRaiseZipHoodiePattern },
@@ -356,6 +359,7 @@ const raisedTops: typeof tops = {
     { sheet: boyRaiseBasketballSet, pattern: boyRaiseBasketballSetPattern },
     { sheet: boyRaiseStarHero },
     { sheet: boyRaiseWizardStudent },
+    { sheet: boyRaiseSpaceHoodie },
   ],
 };
 
