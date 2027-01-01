@@ -41,6 +41,7 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       () => import('./books/robot-who-couldnt-follow-instructions'),
     ],
     ['secret-garden-kingdom', () => import('./books/secret-garden-kingdom')],
+    ['shark-ate-the-flute', () => import('./books/shark-ate-the-flute')],
     ['sock-monster-who-wanted-a-pair', () => import('./books/sock-monster-who-wanted-a-pair')],
     [
       'the-loveliest-baby-in-the-mango-wood',
