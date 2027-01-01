@@ -79,7 +79,7 @@ const pages: MovingPages = new Map([
     {
       cutOuts: {
         sheet: { picture: sheet17, size: [600, 80] },
-        vapor: [{ box: [740, 540, 160, 90], crop: [0, 0, 240, 80], flow: [80, 0] }],
+        vapor: [{ box: [775, 525, 160, 90], crop: [0, 0, 240, 80], flow: [80, 0] }],
       },
       shine: [
         [974, 364, 32, 32, 1],
