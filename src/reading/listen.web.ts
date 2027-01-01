@@ -5,6 +5,8 @@
  * reader falls back to a grown-up's "We read it!" tap.
  */
 
+import { soundsNow } from '@/ui/ownSound';
+
 import { deafListener, type Hearing, type Listener, type ListenHandlers } from './listenTypes';
 
 export type { Hearing, Listener, ListenHandlers } from './listenTypes';
@@ -66,6 +68,7 @@ export async function prepareHearing(): Promise<boolean> {
 export function listen({ onStart, onHeard, onEnd }: ListenHandlers): Listener {
   const Recognition = recognitionClass();
   if (!Recognition) return deafListener(onEnd);
+  soundsNow();
   const recognition = new Recognition();
   recognition.lang = 'en-US';
   recognition.processLocally = true;

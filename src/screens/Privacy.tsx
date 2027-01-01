@@ -1,7 +1,8 @@
-import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Link, Stack as Screen } from 'expo-router';
+import { Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Stack as Screen } from 'expo-router';
 
 import { policy, policyUpdated, privacyEmail } from '@/privacy/policy';
+import { BackButton } from '@/ui/BackButton';
 import { Page } from '@/ui/Page';
 import { withEmail } from '@/ui/withEmail';
 
@@ -12,11 +13,7 @@ export function Privacy() {
       <Screen.Screen options={{ title: 'Privacy policy' }} />
       <Stack gap="5">
         <Inline gap="2" align="center" wrap="nowrap">
-          <Link href="/" replace asChild>
-            <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-              ←
-            </Button>
-          </Link>
+          <BackButton />
           <Heading level="1" size="lg">
             Lullumi privacy policy
           </Heading>
