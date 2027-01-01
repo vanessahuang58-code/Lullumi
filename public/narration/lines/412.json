@@ -177,6 +177,7 @@
 "What should {name} share with her?": ["5225fb346b8fe858ac79c8fdfe94146b", 0.02, "{name}", 0.02, "a32219b37cb1e31a8c2105aef14f8f4e"],
 "Where should Niko sit on the train, {name}?": ["546ee64e0b67249ad1683978911fb45a", 0.15, "{name}."],
 "Which potato should {name} hold up to look at: a long, curly one, or a spotty one?": ["3f0f8fd14967785d2ec1fa80ebfee9f4", 0.02, "{name}", 0.02, "b7df85f502909738bbffbebc5e38138c"],
+"Who should be in it?": ["c0e284bdfcf020edfd002adf44e92dc4"],
 "Why would it stay with me?”": ["526160a9c964275cf8e5cdef9ae10706"],
 "Wizard Wobblebeard comes to the village fair.": ["f76659ba28ed545841454db1ae0acbec"],
 "You will have 42 stars left.": ["f1670419a88c53dd849f698c79d2a3c8"],
