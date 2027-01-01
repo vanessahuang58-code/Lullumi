@@ -32,7 +32,8 @@
         "Golden ball gown",
         "Starry ball gown",
         "Ocean gown",
-        "Moon hero"
+        "Moon hero",
+        "Space hoodie"
       ],
       "boy": [
         "Star jacket",
@@ -87,7 +88,8 @@
         [0.578, 0.404],
         [0.578, 0.404],
         [0.578, 0.481],
-        [0.578, 0.692]
+        [0.578, 0.692],
+        [0.556, 0.365]
       ],
       "boy": [
         [0.676, 0.429],
