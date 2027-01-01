@@ -97,7 +97,10 @@ function Setup() {
   const step = asked === 'pin' && !pinStep ? 'child' : asked;
   const [needsAccount] = useState(accountsReady && !account.signedIn);
   const grownUpSteps = allGrownUpSteps.filter(
-    (s) => (s !== 'account' || needsAccount) && (s !== 'pin' || pinStep),
+    (s) =>
+      (s !== 'account' || needsAccount) &&
+      // Counted until the grown-up signs in or skips it, so the step numbers don't jump.
+      (s !== 'pin' || pinStep || ['who', 'kid', 'promise', 'account'].includes(asked)),
   );
   const [family, setFamily] = useState<FamilyValues>({
     birthMonth: saved.birthMonth,

@@ -82,6 +82,12 @@ describe('grown-up PIN', () => {
     expect(mayPickPin(true, 'MOM@example.com')).toBe(true);
   });
 
+  it('keeps the account a PIN belongs to when it is changed with nobody signed in', () => {
+    setPin('2468', 'mom@example.com');
+    setPin('1357');
+    expect(pinOwner()).toBe('mom@example.com');
+  });
+
   it('ends a forgotten-PIN trip when the old PIN is typed after all', () => {
     setPin('2468');
     startPinReset();

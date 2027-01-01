@@ -1,14 +1,14 @@
 import { useController } from '@data-client/react';
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { accountsReady, logOut } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 import type { Language } from '@/language/language';
 
-import { checkPin, hasPin, pinOwner, setPin, startPinReset, waitLeft } from './pin';
+import { checkPin, hasPin, mayPickPin, pinOwner, setPin, startPinReset, waitLeft } from './pin';
 import { PinNote, PinPad } from './PinPad';
 import { PinLanguage, usePinWords, waitWords } from './pinWords';
 
@@ -200,14 +200,22 @@ function ForgotPin({ onBack }: { readonly onBack: () => void }) {
 export function MakePin({
   onDone,
   onBack,
+  replacing = false,
 }: {
   readonly onDone: () => void;
   readonly onBack?: () => void;
+  /** The old PIN was just typed, so it may be replaced. */
+  readonly replacing?: boolean;
 }) {
   const w = usePinWords();
   const account = useKnownAccount();
   const [first, setFirst] = useState<string>();
   const [note, setNote] = useState('');
+  const [, recheck] = useReducer((n: number) => n + 1, 0);
+  // A pad left open under another page, after a PIN was picked there, asks for that PIN instead.
+  const email = account?.signedIn ? account.email : undefined;
+  const allowed = () => replacing || mayPickPin(accountsReady, email);
+  if (!allowed()) return hasPin() ? <EnterPin onPass={onDone} /> : <SignInFirst />;
   return (
     <Stack gap="4" align="center">
       <Heading level="2" size="md" style={styles.center}>
@@ -220,6 +228,11 @@ export function MakePin({
         key={first === undefined ? 'first' : 'again'}
         label={first === undefined ? w.newPin : w.newPinAgain}
         onComplete={(pin) => {
+          if (!allowed()) {
+            // Draws again, as the pad for the PIN picked since.
+            recheck();
+            return;
+          }
           if (first === undefined) {
             setFirst(pin);
             setNote('');
@@ -230,7 +243,7 @@ export function MakePin({
             setNote(w.mismatch);
             return;
           }
-          setPin(pin, account?.signedIn ? account.email : undefined);
+          setPin(pin, email);
           onDone();
         }}
       />

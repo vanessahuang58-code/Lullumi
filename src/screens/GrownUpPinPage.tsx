@@ -1,6 +1,6 @@
 import { Stack, Text } from '@reactive/silk-native';
-import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Stack as Screen, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { nextPage } from '@/account/nextPage';
@@ -26,6 +26,8 @@ export function GrownUpPinPage() {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const [oldTyped, setOldTyped] = useState(false);
+  // Leaving the page locks it again, like the grown-ups area.
+  useFocusEffect(useCallback(() => () => setOldTyped(false), []));
 
   const done = () => router.replace(next as never);
   // Saved PINs and logins are read once the page runs.
@@ -43,7 +45,7 @@ export function GrownUpPinPage() {
         {!known ? (
           <Waiting text="One moment…" />
         ) : pickNew ? (
-          <MakePin onDone={done} />
+          <MakePin onDone={done} replacing={oldTyped} />
         ) : !hasPin() ? (
           // No PIN and nobody signed in: they sign in first.
           <GrownUpGate onPass={done} />

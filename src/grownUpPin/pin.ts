@@ -72,12 +72,14 @@ export const isPin = (pin: string) => new RegExp(`^[0-9]{${pinLength}}$`).test(p
 export function setPin(pin: string, owner?: string): void {
   if (!isPin(pin)) throw new Error('A PIN is four digits.');
   const salt = newSalt();
+  // Changed with nobody signed in, it stays with the account that made it.
+  const keptOwner = owner || savedPin()?.owner;
   save(pinName, {
     salt,
     hash: scramble(pin, salt),
     wrong: 0,
     waitUntil: 0,
-    ...(owner ? { owner: owner.toLowerCase() } : {}),
+    ...(keptOwner ? { owner: keptOwner.toLowerCase() } : {}),
   } satisfies SavedPin);
   forget(resetName);
 }

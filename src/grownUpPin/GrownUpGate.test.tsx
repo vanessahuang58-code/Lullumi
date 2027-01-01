@@ -78,7 +78,7 @@ describe('GrownUpGate', () => {
     render(
       <DataProvider>
         <ThemeRoot>
-          <MakePin onDone={jest.fn()} />
+          <MakePin onDone={jest.fn()} replacing />
         </ThemeRoot>
       </DataProvider>,
     );
@@ -86,6 +86,26 @@ describe('GrownUpGate', () => {
     typePin('1358');
     expect(screen.getByText('Those didn’t match. Let’s start again.')).toBeTruthy();
     expect(screen.getByText('Pick your grown-up PIN')).toBeTruthy();
+  });
+
+  it('never lets a pad left open replace a PIN picked since', async () => {
+    forgetPin();
+    const onDone = jest.fn();
+    const pad = () => (
+      <DataProvider>
+        <ThemeRoot>
+          <MakePin onDone={onDone} />
+        </ThemeRoot>
+      </DataProvider>
+    );
+    const { rerender } = render(pad());
+    // Nobody signed in: no pad to pick one on.
+    expect(await screen.findByRole('button', { name: 'Log in or sign up' })).toBeTruthy();
+    setPin('2468');
+    rerender(pad());
+    expect(screen.queryByText('Pick your grown-up PIN')).toBeNull();
+    typePin('2468');
+    expect(onDone).toHaveBeenCalled();
   });
 
   it('speaks the book’s language', () => {
