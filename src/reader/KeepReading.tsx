@@ -1,8 +1,9 @@
 import { Pressable, Stack, Text } from '@reactive/silk-native';
 import { Link } from 'expo-router';
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { readyForTap } from '@/reading/recordedVoice';
 import type { Mood } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { GlowHeading } from '@/ui/GlowHeading';
@@ -31,6 +32,7 @@ export function KeepReading({ mood }: { readonly mood?: Mood }) {
 
 function LeftOff({ mood }: { readonly mood: Mood | undefined }) {
   const [book] = useOpenBooks(mood);
+  useEffect(readyForTap, []);
   if (!book) return null;
   return (
     <Link href={book.href} asChild>

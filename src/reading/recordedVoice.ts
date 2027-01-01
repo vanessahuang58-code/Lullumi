@@ -87,6 +87,13 @@ const keepNames = (content: unknown) => {
 
 let listening = false;
 
+/** Readies the player for the first tap, so that a page opened by it can talk by itself. */
+export function readyForTap(): void {
+  if (!hasRecordings || listening) return;
+  document.addEventListener('click', unlock, { capture: true, once: true });
+  listening = true;
+}
+
 /**
  * Readies the player for the first tap, and fetches what tells how `text` was
  * recorded. Text `asWritten` still has `{name}` where the child's name goes, so
@@ -96,8 +103,7 @@ let listening = false;
  */
 export function prepareNarration(text: string, asWritten = false): Promise<void> | undefined {
   if (!hasRecordings || typeof fetch !== 'function') return undefined;
-  if (!listening) document.addEventListener('click', unlock, { capture: true, once: true });
-  listening = true;
+  readyForTap();
 
   const needed = slottedSentences(text, narration.name);
   if (asWritten) needed.push(...slottedSentences(text, ''));

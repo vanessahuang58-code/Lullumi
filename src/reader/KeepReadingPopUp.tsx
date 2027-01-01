@@ -12,7 +12,7 @@ import { moodAt, useClock } from '@/modes/useMode';
 import { brand, playful } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
-import { SparkLink } from '@/ui/SparkLink';
+import { SparkButton } from '@/ui/SparkLink';
 
 import { useOpenBooks } from './openBooks';
 import { takeOffer } from './openings';
@@ -69,6 +69,7 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
       >
         <Sky at={time} />
         <Animated.View style={[styles.middle, wide && styles.beside, !still && motion.popping]}>
+          {/* No onPress on these links: it would take the place of their own step to the page. */}
           <Link href={book.href} asChild>
             <Pressable
               accessibilityRole="link"
@@ -98,7 +99,9 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
               />
             </View>
             <View style={styles.button}>
-              <SparkLink href={book.href}>{copy.keepReading}</SparkLink>
+              <Link href={book.href} asChild>
+                <SparkButton>{copy.keepReading}</SparkButton>
+              </Link>
             </View>
           </View>
         </Animated.View>
