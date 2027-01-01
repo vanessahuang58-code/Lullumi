@@ -136,6 +136,18 @@ export const reward = {
   haze: '#b9a5d8',
 } as const;
 
+/** The book finder: Lumi's speech bubble, the shade under an answer's word, and its two drawn books. */
+export const finder = {
+  bubble: '#fffaf0',
+  shade: 'linear-gradient(transparent, rgba(28, 16, 84, 0.82) 60%)',
+  card: 'linear-gradient(180deg, #5b48c9, #33248f)',
+  short: '#ff9d5c',
+  long: '#46c7b8',
+  pages: '#fff6df',
+  pageLine: '#dccba0',
+  pickedGlow: '0 0 0 3px #ffb93d, 0 0 34px 10px rgba(255, 205, 90, 0.75)',
+} as const;
+
 /** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
 export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
   Pink: ['#ff8fb8', '#ff5d9e', '#ffc2da', '#ffffff', '#ffc93c'],
