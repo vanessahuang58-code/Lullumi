@@ -1,1 +1,11 @@
-{ "lines": [], "names": [] }
+{
+  "lines": [
+    "How should your book feel?",
+    "Silly, cozy, or exciting?",
+    "Who should be in it?",
+    "Animals, magic, robots, or food?",
+    "Do you want a short book, or a long one?",
+    "I found these for you!"
+  ],
+  "names": []
+}
