@@ -287,8 +287,7 @@ const styles = StyleSheet.create({
     boxShadow: '0 18px 50px rgba(8, 2, 50, 0.55), 0 0 60px rgba(255, 214, 150, 0.5)',
   },
   cover: { transformOrigin: '0% 50%' },
-  // Only for a cover whose back shows: with it, Safari draws the closed cover in the
-  // corner of a phone's screen until it turns.
+  // Only a cover whose back shows needs it.
   twoSided: { transformStyle: 'preserve-3d' } as object,
   turned: { transform: [{ perspective: 1600 }, { rotateY: '-180deg' }] },
   gone: { opacity: 0 },
