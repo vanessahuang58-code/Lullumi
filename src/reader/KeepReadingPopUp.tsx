@@ -1,7 +1,7 @@
 import { useSuspense } from '@data-client/react';
 import { Dialog, Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { Link } from 'expo-router';
-import { useEffect, useEffectEvent, useState } from 'react';
+import { Link, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
@@ -37,34 +37,40 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
   // Only a book that opens now: the others sleep, and so do all of them once the night's are over.
   const [last] = useOpenBooks(moodAt[time]);
   const book = time === 'night' && storiesAsleep(tonight, modes) ? undefined : last;
-  const [open, setOpen] = useState(() => !offered && book !== undefined);
+  /** From opening the app on the dashboard until the child closes the pop-up or goes elsewhere. */
+  const [offering, setOffering] = useState(!offered);
   useEffect(() => {
     offered = true;
   }, []);
-  const offerAgain = useEffectEvent(() => setOpen(book !== undefined));
-  useEffect(() => {
-    let leftAt: number | undefined;
-    const watching = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') leftAt ??= Date.now();
-      else {
-        if (leftAt !== undefined && Date.now() - leftAt >= awayMs) offerAgain();
-        leftAt = undefined;
-      }
-    });
-    return () => watching.remove();
-  }, []);
+  // The dashboard stays under every page opened from it, so it listens only while it shows.
+  useFocusEffect(
+    useCallback(() => {
+      let leftAt: number | undefined;
+      const watching = AppState.addEventListener('change', (state) => {
+        if (state !== 'active') leftAt ??= Date.now();
+        else {
+          if (leftAt !== undefined && Date.now() - leftAt >= awayMs) setOffering(true);
+          leftAt = undefined;
+        }
+      });
+      return () => {
+        watching.remove();
+        setOffering(false);
+      };
+    }, []),
+  );
   const { width, height } = useWindowDimensions();
   const still = useReducedMotion();
   if (!book) return null;
 
-  const close = () => setOpen(false);
+  const close = () => setOffering(false);
   const line = copy.waitsAt(book.title, book.page);
   // Side by side where the screen is wide, so it fits a phone on its side too.
   const wide = width > height;
-  const cover = wide ? Math.min(height * 0.5, 400) : Math.min(width * 0.62, height * 0.32, 340);
+  const cover = wide ? Math.min(height * 0.5, 400) : Math.min(width * 0.62, height * 0.28, 340);
   const words = time === 'night' ? styles.light : styles.dark;
   return (
-    <Dialog.Root open={open} onOpenChange={close}>
+    <Dialog.Root open={offering} onOpenChange={close}>
       <Dialog.Content
         testID="keep-reading"
         overlayStyle={styles.veil}
@@ -87,7 +93,7 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
             </Pressable>
           </Link>
           <View style={[styles.words, wide && styles.shrink]}>
-            <Dialog.Title size="xl" style={[styles.title, words]}>
+            <Dialog.Title size={width < 360 ? 'lg' : 'xl'} style={[styles.title, words]}>
               Keep reading?
             </Dialog.Title>
             <View style={styles.line}>

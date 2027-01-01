@@ -1,5 +1,6 @@
 import { useCache, useFetch } from '@data-client/react';
 import { useEffect, useEffectEvent, useState } from 'react';
+import { AppState } from 'react-native';
 
 import type { Mood } from '@/stories/catalog';
 import { useHydrated } from '@/ui/useHydrated';
@@ -9,7 +10,8 @@ import { getModeSettings, type ModeChoice, type ModeSettings } from './settings'
 import { timeOfDay, usualHours, type DayHours, type TimeOfDay } from './time';
 
 /**
- * Something read off the clock, read again every minute. It re-renders only
+ * Something read off the clock, read again every minute and when the app is back in front, as a
+ * phone stops its timers while it is away. It re-renders only
  * when what it reads changes, such as Auto turning to Night. It is also read
  * again at once when `by`, the settings it goes by, changes.
  */
@@ -25,9 +27,11 @@ export function useClock<T extends string>(read: (now: Date) => T, by = ''): T {
   useEffect(() => {
     const soon = setTimeout(reread, 0);
     const timer = setInterval(reread, 60_000);
+    const watching = AppState.addEventListener('change', reread);
     return () => {
       clearTimeout(soon);
       clearInterval(timer);
+      watching.remove();
     };
   }, [by]);
   return last.value;

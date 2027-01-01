@@ -21,11 +21,21 @@ jest.mock('@supabase/supabase-js', () => ({
 }));
 
 const mockPush = jest.fn();
+const mockLeaves = new Set<(() => void) | undefined>();
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
   Stack: { Screen: () => null },
   useRouter: () => ({ navigate: mockPush }),
-  useFocusEffect: () => {},
+  // A page leaves the front when another opens over it.
+  useFocusEffect: (effect: () => (() => void) | undefined) =>
+    jest.requireActual<typeof import('react')>('react').useEffect(() => {
+      const leave = effect();
+      mockLeaves.add(leave);
+      return () => {
+        mockLeaves.delete(leave);
+        leave?.();
+      };
+    }, [effect]),
   Redirect: ({ href }: { href: unknown }) => <output>{JSON.stringify(href)}</output>,
 }));
 
@@ -78,11 +88,20 @@ describe('Dashboard', () => {
     // Back after a while away.
     const now = jest.spyOn(Date, 'now');
     const away = jest.spyOn(document, 'visibilityState', 'get');
-    away.mockReturnValue('hidden');
-    act(() => void document.dispatchEvent(new Event('visibilitychange')));
-    now.mockReturnValue(Date.now() + 31 * 60_000);
-    away.mockReturnValue('visible');
-    act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    const goAway = () => {
+      away.mockReturnValue('hidden');
+      act(() => void document.dispatchEvent(new Event('visibilitychange')));
+      now.mockReturnValue(Date.now() + 31 * 60_000);
+      away.mockReturnValue('visible');
+      act(() => void document.dispatchEvent(new Event('visibilitychange')));
+    };
+    // Never over a page that was opened from it.
+    act(() => mockLeaves.forEach((leave) => leave?.()));
+    goAway();
+    expect(screen.queryByRole('link', { name: '🔖 Keep reading' })).toBeNull();
+    cleanup();
+    await open('dashboard');
+    goAway();
     expect(screen.getByRole('link', { name: '🔖 Keep reading' })).toBeTruthy();
     now.mockRestore();
     away.mockRestore();

@@ -578,6 +578,14 @@ describe('Reader', () => {
       expect(lastSaid()).toContain(text.replaceAll('{name}', 'Mia'));
   });
 
+  it('goes on with the first two pages when the one left is the second', async () => {
+    save('reader-settings', { name: 'Mia', grade: '3' });
+    save('bookmark:night-bakery', { id: 'night-bakery', page: 1, picks: [] });
+    renderReader('night-bakery');
+    fireEvent.click(await screen.findByRole('button', { name: /Keep reading/ }));
+    expect(await screen.findByLabelText('Next page')).toBeTruthy();
+  });
+
   describe('with books left partway', () => {
     const stars = { book: 'night-the-stars-fell-down', page: 1, optional: false };
     const poppy = { book: 'star-who-couldnt-fall-asleep', page: 3, optional: false };
@@ -621,13 +629,15 @@ describe('Reader', () => {
       expect(loadSaved('open-books')).toEqual([stars]);
     });
 
-    it('lets go of the old place when a book is started over', async () => {
+    it('keeps the old place of a book started over until a page is turned', async () => {
       save('open-books', [stars]);
       save(`bookmark:${stars.book}`, { id: stars.book, page: 3, picks: [] });
       save('reader-settings', { name: 'Arya' });
       renderReader(stars.book);
       fireEvent.click(await screen.findByRole('button', { name: /Start over/ }));
-      expect(loadSaved('open-books')).toEqual([]);
+      expect(loadSaved('open-books')).toEqual([stars]);
+      next();
+      expect(loadSaved('bookmark:night-the-stars-fell-down')).toMatchObject({ page: 1 });
     });
 
     it('still opens the books that are waiting', async () => {

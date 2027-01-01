@@ -281,17 +281,19 @@ function BookFlow({
   const savedAt = steps.findIndex(
     (step) => step.kind === 'page' && step.pages.includes(bookmark.page),
   );
-  const resumeAt = bookmark.page > 0 && savedAt > 0 ? savedAt : 0;
+  const resumeAt = bookmark.page > 0 && savedAt >= 0 ? savedAt : undefined;
   const progressAt = (step: number, picks: readonly number[]): Progress => ({
     picks: withStoryPicks(story, questions, picks),
     keptGoing: restAt >= 0 && step > restAt,
   });
   const [place, setPlace] = useState<Place>(() =>
-    resume && resumeAt > 0 && !asleep ? { at: 'step', step: resumeAt } : { at: startAt },
+    resume && resumeAt !== undefined && !asleep ? { at: 'step', step: resumeAt } : { at: startAt },
   );
   // Saving the hero turns `startAt` to the cover while the book is open.
   const [heroFirst] = useState(startAt === 'hero');
-  const [progress, setProgress] = useState<Progress>(() => progressAt(resumeAt, bookmark.picks));
+  const [progress, setProgress] = useState<Progress>(() =>
+    progressAt(resumeAt ?? 0, bookmark.picks),
+  );
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
@@ -369,9 +371,7 @@ function BookFlow({
     setPlace({ at: 'step', step: from });
     setResting(undefined);
     setRested(new Set());
-    // Starting over lets go of the old place.
-    if (from === 0 && bookmark.page > 0)
-      void ctrl.fetch(savePlace, { id: story.id, page: 0, picks: [], optional });
+    // Starting over keeps the old place until a page is turned, or it would be a way round the limit.
     keepPlace(from, start.picks);
   }
 
@@ -487,12 +487,12 @@ function BookFlow({
           void ctrl.fetch(saveReaderSettings, { nameSound });
         }}
         known={settings.name !== ''}
-        resumeAt={resumeAt}
+        started={resumeAt !== undefined}
         night={night}
         onBack={heroFirst ? () => setPlace({ at: 'hero' }) : undefined}
         onChangeHero={book.cast && (() => setPlace({ at: 'hero', fromCover: true }))}
         onOpen={(heroName) => open(heroName, 0, [])}
-        onResume={(heroName) => open(heroName, resumeAt, bookmark.picks)}
+        onResume={(heroName) => open(heroName, resumeAt ?? 0, bookmark.picks)}
         onPrint={(heroName) => {
           keepHero(heroName);
           setPlace({ at: 'print' });
@@ -1087,7 +1087,7 @@ function Cover({
   onHeroChange,
   onNameSound,
   known,
-  resumeAt,
+  started,
   night,
   onBack,
   onChangeHero,
@@ -1101,8 +1101,8 @@ function Cover({
   readonly onNameSound: (nameSound: NameSound | null) => void;
   /** Setup or an earlier book already saved the child's name, so the cover doesn't ask again. */
   readonly known: boolean;
-  /** The step a bookmark saved, or 0 for none. */
-  readonly resumeAt: number;
+  /** Whether there is a saved place to go on from. */
+  readonly started: boolean;
   readonly night: boolean;
   /** Goes back to making the hero, when that came first, as step 1 of 2. */
   readonly onBack: (() => void) | undefined;
@@ -1212,19 +1212,19 @@ function Cover({
   );
   const buttons = (
     <Inline gap="3" wrap="wrap">
-      {resumeAt > 0 ? (
+      {started ? (
         <Button tone="accent" size="lg" disabled={!ready} onPress={() => whenNamed(onResume)}>
           {copy.keepReading}
         </Button>
       ) : null}
       <Button
         tone="accent"
-        variant={resumeAt > 0 ? 'soft' : 'solid'}
+        variant={started ? 'soft' : 'solid'}
         size="lg"
         disabled={!ready}
         onPress={() => whenNamed(onOpen)}
       >
-        {resumeAt > 0 ? copy.startOver : copy.openTheBook}
+        {started ? copy.startOver : copy.openTheBook}
       </Button>
       <Button
         tone="accent"

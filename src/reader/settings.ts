@@ -289,14 +289,17 @@ export class OpenBooks extends Entity {
   static override key = 'OpenBooks';
 
   static override process(input: Partial<OpenBooks>): Partial<OpenBooks> {
-    const books = Array.isArray(input.books) ? (input.books as readonly Partial<OpenBook>[]) : [];
+    const books = Array.isArray(input.books)
+      ? (input.books as readonly (Partial<OpenBook> | null)[])
+      : [];
     return {
       id: 'open',
-      books: books.flatMap(({ book, page, optional }) =>
-        typeof book === 'string' && Number.isInteger(page) && page! > 0
+      books: books.flatMap((saved) => {
+        const { book, page, optional } = saved ?? {};
+        return typeof book === 'string' && Number.isInteger(page) && page! > 0
           ? [{ book, page: page!, optional: optional === true }]
-          : [],
-      ),
+          : [];
+      }),
     };
   }
 }
