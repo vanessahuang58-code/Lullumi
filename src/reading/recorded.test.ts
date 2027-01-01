@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from '@jest/globals';
 
 import {
+  hintWithWord,
   lineFile,
   listedAs,
   nightStep,
@@ -74,6 +75,32 @@ describe('a word said on its own', () => {
     expect(partsFor(none, 'Constructor', '')).toEqual([{ words: 'Constructor' }]);
   });
 
+  it('ends a word game’s hint with the recording of the word', () => {
+    const hints: Recorded = {
+      ...recorded,
+      lines: linesOf({ 'That one says:': ['h1'], jars: ['j1'], 'Listen again!': ['l1'] }),
+    };
+    const [part, ...more] = partsFor(hints, 'That one says “jars”. Listen again!', '');
+    expect(more).toEqual([]);
+    expect(part?.clips?.map(({ file, pause }) => [file, pause])).toEqual([
+      ['h1.mp3', 0],
+      ['j1.mp3', 0.2],
+      ['l1.mp3', 0.55],
+    ]);
+    // A word that is also the child's name is said, and fetched, as the name.
+    const names = { ...hints, names: ['Hope'], namesPerFile: 10 };
+    const [named] = partsFor(names, 'That one says “Hope”.', 'Hope');
+    expect(named?.clips?.map(({ key }) => key)).toEqual([
+      undefined,
+      expect.stringMatching(/^hope/),
+    ]);
+    expect(hintWithWord('That one says “jars”.')).toEqual(['That one says:', 'jars']);
+    expect(hintWithWord('Luna whispers “jars”.')).toBeUndefined();
+    expect(partsFor(hints, 'That one says “moon”.', '')).toEqual([
+      { words: 'That one says “moon”.' },
+    ]);
+  });
+
   it('looks in the files that hold it', () => {
     expect(listedAs('Jars')).toEqual(['Jars', 'jars']);
     expect(listedAs('Jars break.')).toEqual(['Jars break.']);
@@ -91,6 +118,15 @@ describe('lineFile', () => {
       expect(sentences.filter((sentence) => lineFile(sentence) !== `lines/${file}`)).toEqual([]);
     }
   });
+});
+
+it('tells the child from a friend with the same name in one sentence', () => {
+  const said = 'How should Luna wake {name}?';
+  const shared = { lines: new Map([[said, ['ask']]]), names: ['Luna'], namesPerFile: 1 };
+  expect(partsFor(shared, 'How should Luna wake Luna?', 'Luna')).toEqual([
+    { words: 'How should Luna wake Luna?', clips: [{ file: 'ask.mp3', pause: 0 }] },
+  ]);
+  expect(partsFor(shared, 'How should Luna wake Mia?', 'Mia')[0]?.clips).toHaveLength(1);
 });
 
 /** The recordings, for words that have them all, with no part left to the device. */

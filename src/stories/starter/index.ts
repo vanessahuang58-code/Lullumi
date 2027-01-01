@@ -119,6 +119,7 @@ import elephantWhoForgotToSaySorry from './elephant-who-forgot-to-say-sorry';
 import elephantWhoSneezedGlitter from './elephant-who-sneezed-glitter';
 import elsieAndTheFallingStars from './elsie-and-the-falling-stars';
 import empanadaWhoKeptASecret from './empanada-who-kept-a-secret';
+import everyoneCriesWhenOlgaWalksIn from './everyone-cries-when-olga-walks-in';
 import everythingAboutMoonMoles from './everything-about-moon-moles';
 import everythingTurnedOrange from './everything-turned-orange';
 import excavatorFieldTrip from './excavator-field-trip';
@@ -346,6 +347,7 @@ import pantsThatWouldntStopDancing from './pants-that-wouldnt-stop-dancing';
 import pebbleAndPineconeGoFishing from './pebble-and-pinecone-go-fishing';
 import pebbleCrabAndTheEchoShell from './pebble-crab-and-the-echo-shell';
 import penguinWhoWantedToBeAFlamingo from './penguin-who-wanted-to-be-a-flamingo';
+import perfectlyNormalEgg from './perfectly-normal-egg';
 import pillowFortThatFloatedAway from './pillow-fort-that-floated-away';
 import pinataThatWouldntOpen from './pinata-that-wouldnt-open';
 import pineappleWhoLearnedToSurf from './pineapple-who-learned-to-surf';
@@ -377,6 +379,7 @@ import puppyWhoCountedEverything from './puppy-who-counted-everything';
 import puzzlePieceWhoDidntFit from './puzzle-piece-who-didnt-fit';
 import quietFoxKnowsWhereTheAcornIs from './quiet-fox-knows-where-the-acorn-is';
 import raceCarThatLovedTheSlowLane from './race-car-that-loved-the-slow-lane';
+import raceThatRanOnLunch from './race-that-ran-on-lunch';
 import rainbowCalledInSick from './rainbow-called-in-sick';
 import rainbowMicrophone from './rainbow-microphone';
 import rainbowReefRescueCrew from './rainbow-reef-rescue-crew';
@@ -409,6 +412,7 @@ import secretTunnelUnderTheGarden from './secret-tunnel-under-the-garden';
 import seedWhoWasScaredToGrow from './seed-who-was-scared-to-grow';
 import seedsThatHitchhike from './seeds-that-hitchhike';
 import sevenDaysOfSnacksForASnail from './seven-days-of-snacks-for-a-snail';
+import sharkAteTheFlute from './shark-ate-the-flute';
 import sheepWhoWouldntBeCounted from './sheep-who-wouldnt-be-counted';
 import sheepWithASqueakyBeep from './sheep-with-a-squeaky-beep';
 import shoemakerAndTheStarElves from './shoemaker-and-the-star-elves';
@@ -867,11 +871,15 @@ export const starterStories: readonly StarterStory[] = [
   bossyBagel,
   sourLittleLemon,
   braveLittlePea,
+  perfectlyNormalEgg,
   iAmAboutToPop,
   bestByFriday,
   weAreNotBabies,
   greatToastini,
+  sharkAteTheFlute,
+  everyoneCriesWhenOlgaWalksIn,
   moreCakePleaseLoveYourTooth,
+  raceThatRanOnLunch,
   iDontLikeKids,
   dumplingWhoGotBored,
   muffinWhoBragged,
