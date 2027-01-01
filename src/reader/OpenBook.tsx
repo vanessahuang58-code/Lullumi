@@ -422,7 +422,10 @@ const styles = StyleSheet.create({
 
 const softly = cubicBezier(0.45, 0.05, 0.35, 1);
 
-/** Over to the left about the spine, from `from` points above the page to `to`. */
+/**
+ * Over to the left about the spine, from `from` points above the page to `to`.
+ * They stay well apart, so no browser mixes up which one is on top.
+ */
 const over = (from: number, to: number) =>
   css.keyframes({
     '0%': { transform: [...raise(from), { rotateY: '0deg' }] },
@@ -491,9 +494,9 @@ const motion = css.create({
       '100%': { opacity: 0 },
     }),
   },
-  coverOpening: { ...opens, animationName: over(5, 0.5) },
-  firstSheet: { ...opens, animationName: over(3, 2), animationDelay: `${firstSheetAt}s` },
-  secondSheet: { ...opens, animationName: over(1.5, 3.5), animationDelay: `${secondSheetAt}s` },
+  coverOpening: { ...opens, animationName: over(24, 1) },
+  firstSheet: { ...opens, animationName: over(16, 8), animationDelay: `${firstSheetAt}s` },
+  secondSheet: { ...opens, animationName: over(8, 16), animationDelay: `${secondSheetAt}s` },
   turning: { ...turns, animationName: turningFrom(2000) },
   // From further away, so a big page stays inside the window.
   turningInSpread: { ...turns, animationName: turningFrom(4000) },

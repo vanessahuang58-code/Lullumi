@@ -1,6 +1,6 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
@@ -186,7 +186,12 @@ function IntroBook({ star, onClose }: { readonly star: GalaxyStar; readonly onCl
               />
             )
           }
-          right={<BookIntro star={star} padding={spread ? 40 : 30} />}
+          right={
+            // While the child's name loads, only the paper under the cover waits.
+            <Suspense fallback={null}>
+              <BookIntro star={star} padding={spread ? 40 : 30} />
+            </Suspense>
+          }
           rightToItsEdge
           cover={
             <BookCover

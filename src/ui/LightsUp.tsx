@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
@@ -23,16 +23,14 @@ const lights = StyleSheet.create({
 /** A round-ended box that glows while the button in it is hovered, touched or focused. */
 export function LightsUp({
   light,
-  style,
   children,
 }: {
   readonly light: keyof typeof lights;
-  readonly style?: StyleProp<ViewStyle>;
   readonly children: ReactNode;
 }) {
   const { pointed, pointing } = usePointed();
   return (
-    <View {...ownGlow} {...pointing} style={[styles.box, pointed && lights[light], style]}>
+    <View {...ownGlow} {...pointing} style={[styles.box, pointed && lights[light]]}>
       {children}
     </View>
   );

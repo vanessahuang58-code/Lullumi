@@ -1,6 +1,6 @@
 import { DataProvider } from '@data-client/react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
 import { openPlaces } from '@/dashboard/places';
@@ -155,8 +155,11 @@ describe('Stories', () => {
     const next = screen.getByRole('link', {
       name: (name) => name.startsWith('Up next') && name.includes(second!.title),
     });
-    expect(next.getAttribute('href')).toContain(second!.story);
     expect(screen.getByText(`1 of ${galaxyStars.length}`)).toBeTruthy();
+    // Its planet opens over the map, as from a tap on the planet itself.
+    expect(screen.getAllByText(second!.title)).toHaveLength(1);
+    fireEvent.click(next);
+    await waitFor(() => expect(screen.getAllByText(second!.title)).toHaveLength(2));
   });
 });
 
