@@ -245,6 +245,7 @@
 "{name} looks under the bush.": ["{name}", 0.02, "2f5343501384b63f2c3eef95d5ba760b"],
 "{name} puts a blanket on him.": ["{name}", 0.04, "edafdf30ae0cd76c7f16da303a16d9fb"],
 "{name} signs {name} at the bottom and adds it to the chest.": ["{name}", 0.02, "ca3c600a2abf4951461f7d792074c05a", 0.02, "{name}", 0.02, "884a933b87e3cbb1c46f6fdd5b3215a9"],
+"{name}, I have a new plan…": ["{name}", 0.15, "deae324f7ae964bdadc1130d4b120cf2"],
 "{name}, Lumi the fox and Dream the bunny make heart cards at the kitchen table, with glitter, sparkly stickers and lacy paper, until their paws are all sticky.": ["{name}", 0.18, "cfe4ff9bf3cc22dd701c255b22bcfd33"],
 "“Am I turning into a fish?” he asks.": ["17510629997742bd1cea728be29a0af6"],
 "“But you’re not a raven.": ["252158f4149504f0d9bfac8e3f92c6e5"],
@@ -280,5 +281,6 @@
 "“We wanted pie.”": ["5e4aa4468a863a671d2dd15a652333b0"],
 "“Welcome, welcome to the Raindrop Kingdom!”": ["ff8c2d5fa66e5c53fd3a074729245855"],
 "“What a magnificent coat!” he says.": ["37a8a583908e4da7d0c97e54665e5b68"],
+"“You have to stay clean today!” says Lady Prim, her teacher.": ["dfa8ec50242bc61b1ad2cb3a62f0520a"],
 "": []
 }

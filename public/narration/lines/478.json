@@ -277,6 +277,7 @@
 "“Ready, Cornelius?” asks Dashkin.": ["a9867ab3df0d25e1b78c043077b2616f"],
 "“She can mend anything.”": ["a79a66d5ac751fb86c3e9d1ea26fa9d0"],
 "“Six days,” he counts, “for zero hairs!”": ["3a8bfceceba20b81a1f2be8f75eb9474"],
+"“Thank you, everyone!” says {name}.": ["107af733b4341e9c4538fe1d2a6e6a89", 0.02, "{name}."],
 "“That should be me,” Esmeralda whispers.": ["da2c2a7026c10611e41f7f5b5d056e2a"],
 "“Watch this!” cries Rocco, and he springs on the rail, with a wiggle, a wobble, a whirl of his tail.": ["1bfb09df53041b689a73bd3aa3a6b527"],
 "“Why does it glow?”": ["94c9e113377ee2c704a43fc759ac52d8"],

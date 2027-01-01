@@ -1,4 +1,5 @@
 {
+"4811": ["8e82573dd248a2260084b556fe8ccefa"],
 "A bit.": ["e9a87745f828fab186607abc3c5efe9e"],
 "A cat sits down on another cat.": ["9b249720a166ddeb9c01bc402df6880a"],
 "A gentle, funny bedtime story told by a very proud tree.": ["16f7ccabdd9cf2c2cb7d8459852ad59d"],
@@ -55,6 +56,7 @@
 "Huxley’s whole house is sooty and wide.": ["6ddadc79e126c3ad6b53148326580075"],
 "I announce.": ["a154e72babff19cb65ca4716b9e0d09e"],
 "I just sit here, and treats fall out of the sky.”": ["b407976dca0953f95e3cc9b9e42d3d73"],
+"I made a carrot cake.": ["2d0ffe663d821c0e73557838f502d23b"],
 "I start to grow!": ["ad482b564383141db506568971a26ad1"],
 "I wrote you a letter every single night anyway, so here they are, all at once!": ["51e7820560de7ddaa134ac3dad8b9ebf"],
 "In the mist, they find a baby goat, all alone and very thirsty.": ["6e5880f94431b3532e2102f05cf5ed06"],
@@ -242,6 +244,7 @@
 "{name} gives Private Spoon a warm bubble bath.": ["{name}", 0.02, "3df01a3f31b64b9a577cf8692e63d1ba"],
 "{name} has come to help look.": ["{name}", 0.02, "ab4888fa178ce3a2e31bdde4f81f8795"],
 "{name} is a witch!": ["{name}", 0.02, "0325a30731b028a272ac4ecf77d9714f"],
+"{name} is riding home on a soft cloud.": ["{name}", 0.02, "df68fbb0e204f72f03550e157dcbbb19"],
 "{name} piles on the marshmallows.": ["{name}", 0.02, "2e68cf205e5acc582c060135e00e83e1"],
 "{name} pops up, all covered in leaves.": ["{name}", 0.02, "fcca6f19bc33d38f0e68b1ec7450222f"],
 "{name} puts all three clues together.": ["{name}", 0.03, "16bd40907edac8f12377eb84c6bbd856"],

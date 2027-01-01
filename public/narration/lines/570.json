@@ -1,4 +1,5 @@
 {
+"A baby space whale is stuck in a net.": ["1e7c9860ba1ba6f70f6c1e931c750673"],
 "A big gust tips the boat.": ["d8523609b065abef9c2f16bda6c77372"],
 "A long crack zigzags across the glass, and the little flame inside shivers and nearly goes out.": ["da2145fdc48b10184b79d2950e943bdc"],
 "A rainbow comes out, right over the cove, bright and enormous.": ["470a7346004022b6f7a21c5c58c174c5"],
@@ -66,6 +67,7 @@
 "It goes exactly the way you think it goes.": ["76858e1e833404c197cfc6b1e7e611c0"],
 "It is shining.": ["1b8ea11565d6367718d477f2efef6339"],
 "It’s TINK.": ["82354de5ed4e6b33dbf0a2268e111b91"],
+"It’s a very hot day.": ["7721c9d4632fa5e9512466e25631cead"],
 "It’s hardly even a sound at all.": ["aa06ea06f171a25c19a3ea8197b272c9"],
 "It’s raining all day, and you can’t go to the park.": ["83575d4e22669df559e8c804fcf61c0a"],
 "It’s really her!”": ["5f1120bb09c362de07025e0c71839bc1"],
@@ -225,6 +227,7 @@
 "{name} sings very quietly, “Grown-ups come back.": ["{name}", 0.02, "d1b383ac25a327c4eb5ec5e60c3c9395"],
 "{name} throws a soft snowball.": ["{name}", 0.02, "64540ef169af3bd3f39b6d9bf6ec7771"],
 "{name} touches the green, but it isn’t wet.": ["{name}", 0.02, "131fd4e577dd6f24c4a2651bdc2febe0"],
+"“AROO-ROO-ROO!” say the mountains.": ["c816f8bee5080b05389307c44c39d341"],
 "“All written down.”": ["e5c516d40ec9dcd86ba771797de786c9"],
 "“And look!": ["a01601aa23288fb3927a01aa7ea26bc5"],
 "“Being scared doesn’t make you less brave,” says {name}.": ["c20f9a25263f688be1c657f23be3a287", 0.02, "{name}."],

@@ -1,5 +1,7 @@
 {
 "(Ozzie the dog hates fans.)": ["e212aa5c8a5a7b348bd40e7fbea52cd6"],
+"2600": ["98a1dbd94d1da80578e4163d245346cb"],
+"4013": ["f5352676bc2b493981c8eaa94da94660"],
 "A falling star.": ["130b01cc82e463ed35b6658c79d4616d"],
 "A list with his name on it.": ["ef465763f9218745bc0f13f25015688f"],
 "Aldous makes a new nest, way up high.": ["91b4202a78bf9d17e642112f481b6c34"],
@@ -76,6 +78,7 @@
 "Lulu glows brighter than she has ever glowed before, lighting a little golden path through the tangled roots.": ["4ed6568e1d4b226b8f9005e526f4679f"],
 "Lumi brings a basket of shiny blackberries from the hedge, and {name} carries a warm, golden pie, very carefully, all the way from the kitchen without dropping a crumb.": ["e9dd7a7f74a5ee7de8860f35edea937e", 0.02, "{name}", 0.02, "24de72e4e6b0acbfb6dbf8871cbe60c8"],
 "Lumi is hungry.": ["495c624afce350daa8314cdfe31caa84"],
+"Lumi the fox tries to blow it away.": ["b14eedd223e50e635f573326f3cebdfa"],
 "Luna holds the other end.": ["b13f86903fdf4519962e91ebfbfa4921"],
 "Luna the star pup takes {name} on a comet ride!": ["ec670cdd03ad5fa8c44df37699c83059", 0.02, "{name}", 0.02, "6fbea73b132c773028936dcdcc128f8e"],
 "MOON GAZETTE: Dear Muddled, A pal who is sweet, then rough, is harder to trust than a grump.": ["c5b1e9cb21c17506029bba1a64f11360"],

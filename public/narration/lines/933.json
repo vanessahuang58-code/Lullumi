@@ -301,6 +301,7 @@
 "“Somebody has to keep it warm, or it won’t hatch.”": ["c367dc688678ba6ba25320f39c0e2bce"],
 "“Someone carried the crystal this way,” {name} says.": ["a50b0021efb2", 0.02, "{name}", 0.02, "42592c1a181f"],
 "“Sorry,” says sheep number four, with an enormous yawn.": ["1d6dac1c67e0d60c988c1340601c265e"],
+"“The white moonflowers will open at midnight, at twelve o’clock.": ["42d547e24ddb79bda630ae52b1702d0c"],
 "“Then let’s not tell them,” says {name}.": ["6d21f305dfcfd2e6b341e543fbcdec69", 0.02, "{name}."],
 "“Tomorrow, please look down,” says {name}.": ["47e5711f19a8031a8fdaa22522fc3ae1", 0.02, "{name}."],
 "“We Grinwaters are very careful swimmers.”": ["04609162d02650dee423440205243a82"],

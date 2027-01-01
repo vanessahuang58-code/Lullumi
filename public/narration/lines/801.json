@@ -295,6 +295,7 @@
 "“This will be a new library!” says Marisol.": ["120ff280b234071736d6fe79475a764e"],
 "“Those,” says Thornton, “are better legs.”": ["34b67baa166fffda51281b245d948384"],
 "“What did I miss?”": ["2f90f708d1c8141e718d77cc3b64a9b6"],
+"“What if it has a swing?” says {name}.": ["686d9b2398d52b1e620b93d336f8dffa", 0.02, "{name}."],
 "“What was THAT?”": ["fdaaa84d2ecd1b06f2e44d84181b4c64"],
 "“Who’s got a better idea?”": ["528657b849c71ea0d165e4d9c8b6dcb7"],
 "“Wonderful!” says the snail.": ["f07c0e9a9958eca2e1d6c12e83ed8f50"],

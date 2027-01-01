@@ -227,6 +227,7 @@
 "{name} writes back: You look very white!": ["{name}", 0.02, "008966a9ccb2e861d904864713d1bf87"],
 "“Because he doesn’t care about my grass,” she says.": ["f7ac1694846fce991bdc048e9797a3ac"],
 "“But Sprig’s your pet, and pets need us even on park days.”": ["9e7e8afe386695957aa1a5ef53798878"],
+"“Do you like it when they pop your bubbles?” asks {name}.": ["892e31f523da614a4ad044ba0b30d2df", 0.02, "{name}."],
 "“Don’t be silly,” says Stretch.": ["f00d3a3bcc1a890d9bdeb38ec0a2af21"],
 "“Goodnight,” she says.": ["88aad00fd5306819fe0c14fa303b634b"],
 "“Have a little… hide…” he whispers.": ["76d2434c18b8e18d7b0beed364cb0166"],

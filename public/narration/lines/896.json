@@ -248,6 +248,7 @@
 "un-flop": ["46ca99cf26c3acfcbc13b78888f813aa"],
 "wade[worth]": ["e03b081378bb2f3ed9e3f796c98c4ee9"],
 "wheel-bar-oink": ["e487ecefc2c946fdffa0e536a43342f0"],
+"{name} is going to sing.": ["{name}", 0.02, "1b37210e809cbcb2e0c4941536c01074"],
 "{name} sits down in the dust next to Tobiah.": ["{name}", 0.02, "326cb64fb3ccae5a1b52d1306e80a88b"],
 "{name} watches closely and notices something important.": ["{name}", 0.02, "1e71fb904af036ad63d0f441a3830c04"],
 "{name}, Lumi the fox and Dream the bunny make heart cards at the kitchen table, with glitter, stickers and lace.": ["{name}", 0.15, "d9f20c14fb61f5578fb8f7e9b32dbe3e"],

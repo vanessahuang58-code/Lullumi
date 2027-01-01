@@ -1,4 +1,5 @@
 {
+"(peep… peep…) Someone is scared!": ["5d1363756a7c372a89945dd8dc3691c7"],
 "145 stars to go.": ["e0ab99773135a21b1908932583459bb6"],
 "1812": ["f2efff78b3dabdb442705e7af3db90de"],
 "A cricket chirps once, then stops.": ["e66a270ab8f7e2d5120e134346140303"],
@@ -213,6 +214,7 @@
 "teaco[sy]": ["e67b90b0093ea328af03f113fe1c32e1"],
 "thirty[two]": ["405fcfea388003c19b7324c465df3b13"],
 "ty[ran]nosaur": ["f93eb9ca235dfa9436aebf76a762d9ec"],
+"{name} and Luna are asleep, too.": ["{name}", 0.02, "1bdfd4041df27450083b65e7129be113"],
 "{name} brings Pumbleton some wood for his house.": ["{name}", 0.06, "28dcb3be24e18534e50c713b93408d5c"],
 "{name} does not bring buttons, or a hat, or a joke.": ["{name}", 0.02, "7aa4f44f80d4ba9c3398202dbe9bea63"],
 "{name} holds Goldilocks’s hand tight, and together they walk down the stairs.": ["{name}", 0.02, "604098c0c66366a70c124cff0e7c13dc"],

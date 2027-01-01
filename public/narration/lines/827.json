@@ -38,6 +38,7 @@
 "Clue number one: big round footprints in the mud by the river.": ["4289d231973cf616b2c2c907f98f2f3e"],
 "Corvina is all alone on the lamppost.": ["5b4000553ed266fddba2eff1b42500b3"],
 "Croonsby the robin is singing a song about himself right over me.": ["ebea53c96ad52c7dcc6e8c91c5b714cd"],
+"Dimple goes past a cat on a wall.": ["acc05724ba552c9c8addbb32a20461fd"],
 "Doctor Glubbs blows a bubble.": ["56edbf0af7d0f085912cbfeeed5b87c1"],
 "Don’t turn the page!": ["42d2f12520920f1b97225906e7878e08"],
 "Dorian makes a new label for the gate: FAMILY.": ["7ed4cb8758eb89749ade18b13c5bbf1b"],
@@ -184,6 +185,7 @@
 "What IS that?": ["04dd109bfff1cfc653650877c22e7132"],
 "What a wet snake!": ["4f0d468bc86067ac6a9084e87aa6076b"],
 "What can it be?”": ["1afff162123eec6b1647547ec0511b59"],
+"When she snores, little clouds come out of her mouth!": ["1841d28c8c16eb8fc99fa098adf7565e"],
 "When the boat goes up, say up.": ["fbf0400159a881181818af15aeda2484"],
 "When they wiggle, they just get more stuck.": ["c923776bd5a1eac5ab732744b7d43843"],
 "Where should {name} look next: on top of the stalls, or ask the sellers?": ["e779f2c351db5eacc0b4bfa334ca8502", 0.02, "{name}", 0.02, "f0ca7fba6596820bd3b6a5e1b30b55aa"],
@@ -294,6 +296,7 @@
 "“Why won’t anyone play with me?” she wonders, scuffing the dust with her foot.": ["3253cb2d837ba2fb7b71c38e107bdebf"],
 "“You did not say we.": ["5ff60bf10ca6059d369c74bd3d8c5106"],
 "“You hurt me!” says Florentine.": ["e3ddbe85abc72e88223745cde0c563d6"],
+"“You worked hard, and you won.": ["41fbc50519b5c87d9e5725821f468772"],
 "“…and we are the SAME!” says everyone else.": ["bc79bb3e753bab706e443b5b15817c2f"],
 "": []
 }

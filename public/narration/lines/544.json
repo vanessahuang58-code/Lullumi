@@ -36,6 +36,7 @@
 "Everybody clapped and clapped!": ["619400977b96aeeccd1abd1de361e57e"],
 "Far away, at the end of the lane, somebody small and green is waving, too.": ["1c2a922cffdec00d06be1d28c462a00b"],
 "First stop: the red flowers by the fence.": ["c6e16cc49d08de21d4fe129b43da8498"],
+"Five little marshmallows float in the cocoa like boats.": ["54b6ad20411e960ead0bebd3591ab01f"],
 "For grown-ups: When something goes haywire, check the simple things first, like a dial turned the wrong way.": ["cbc916f2051eabecce0f00d6b6b5a547"],
 "Forty-one.": ["54432f3a82c9bd624eef04a77617cdfe"],
 "Fourteen.”": ["aef18ad2fb7e0ce329eeb57f5b837ccf"],
@@ -63,6 +64,7 @@
 "If you leave it out for too long, it goes hard, like bread, and then it looks just like being cross.": ["7c4da54dff193b1a4f9b433ec789a127"],
 "In front of it is a paper dancer called Lisette.": ["b2aca03e99898962335e74bae1f910b1"],
 "In the big book, everything says RETURNED.": ["0c22a206ce0a667df9d0bfbe1c874923"],
+"It came to us!": ["c82e45944cec2e2ecab9bb70082a7481"],
 "It costs 120 stars.": ["b614724c7e2c284ee1495b9f0e6b09c3"],
 "It didn’t borrow those wings from anyone!”": ["9a690d452bbb30fc8ee6b2b923cc0366"],
 "It doesn’t swish.": ["8bbca5c42d53218f7235b74c6f6a166f"],
@@ -162,6 +164,7 @@
 "Then Millie leans over the cradle and sings her special squeaky song, the one she made up herself.": ["c3798b4a9946320f00af472dcadcab41"],
 "Then Wilbur pats Dad on the head.": ["ff1d4c204b1e35256e18d7319585a063"],
 "Then it rains, soft and slow.": ["58fb10d48eaf9f5f35a13dbcaf0366e9"],
+"Then {name} sees a tiny door in the clock.": ["cd9d997701ef142b07fdfdbe6e640ec4", 0.02, "{name}", 0.02, "5bd09589fdf9086e1c8025fbe8676f93"],
 "There are no other swallows here.": ["1561e2ad33fedb48c4d3f9478942c991"],
 "There is Pockle, fast asleep in the farmer’s hammock, swinging gently back and forth, right beside one big snoring pig.": ["894fdc354912cd0eb04a3fca50cf3735"],
 "There’s Fizzgig the fox!": ["e0605a0b0208982f2754dc041df65aef"],
@@ -284,5 +287,6 @@
 "“When that happens, saying sorry helps to fix things.": ["67014f2d2d844b3987d470abeec20fd8"],
 "“Who has gray?”": ["afdcae34ee17de146ca6a61eaff13860"],
 "“Worst day in the history of cats!”": ["1039c1181e8b1f820d4c49f08e6d41ae"],
+"“‘Every night?’ asked the other stars.": ["b28b3515824f1286847490e01c906ad4"],
 "": []
 }

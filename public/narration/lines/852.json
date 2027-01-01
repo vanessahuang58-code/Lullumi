@@ -1,5 +1,6 @@
 {
 "(NOT NICE.)": ["6c8e474a0c82969898abe289277e9781"],
+"210": ["b3b4b3653d5b4f38412d51b5ddcc4417"],
 "A gray blob sits on the sofa.": ["a5ffad0f6ee04e4ab79aa4cb5685a999"],
 "ALSO: COLD IS COMING EARLY.": ["b8fb13a97dc219edf7c8c24eb31111f5"],
 "Agree?": ["6f0520a328766359e0d928d656bdfbac"],
@@ -124,6 +125,7 @@
 "The glow goes out!": ["deabe2c7b6488939db8b740ddae98808"],
 "The gorilla shakes his big, shaggy head.": ["249ddc164a5b24af370d7d2f0e6920cf"],
 "The happy cake marches all the way back to the party, hops onto the table and takes a bow.": ["9db8cd66fd7e07f9332013dfcecf6b8d"],
+"The knights try to climb the tree.": ["08c41e67f5296721d662ae0fc0f9ddf4"],
 "The lion follows, holding something in his paw.": ["bde3ac5f5b2f6090609c776d2c6fb1cd"],
 "The medals go in a little pile.": ["0bae6d6a6b64e7a2beacf076da792af3"],
 "The next Saturday, {name} goes up to the ice cream truck.": ["0ac91692d7cd9f37cd9a2cc9bd1bc955", 0.15, "{name}", 0.02, "72679d8b6f147db3c3acdf3a54270935"],
@@ -243,6 +245,7 @@
 "“But we can eat it, if we have help!": ["c3068603e0b58bbf9ee22b2d744a43ce"],
 "“Can we count those?": ["a1543186e893431af8da61dcf36220f1"],
 "“Dear {name}, thank you for looking up.": ["44fbc8741d801b6cd7ab8490fbd19e02", 0.02, "{name}", 0.15, "3be86f3f4c324b857087029310617500"],
+"“Don’t push it,” says {name}.": ["9c608a191df0adc75f5f52de2461196a", 0.02, "{name}."],
 "“Freeze like a leaf, falling down, down, down.”": ["6b5531e7e54794ef233ec4ccb769258a"],
 "“GO AWAY!": ["c7b50f2be5118233803def965092e6d1"],
 "“Got you,” he says.": ["b8a92d1068300c7bc297a2f2aa075177"],

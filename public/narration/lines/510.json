@@ -219,6 +219,7 @@
 "worldfa[mous]": ["c3285ba447fb1525080e3b50c9fae399"],
 "zo[ril]la": ["22972f624a5c351d405ecbd32e1b3064"],
 "{name} draws everyone in a row, holding paws.": ["{name}", 0.02, "84aee6d347a8611c35ff4c1adf5a84c6"],
+"{name} holds up a light and tells him which way to go.": ["{name}", 0.02, "9543eb4935d3ea204c8e109d7a44e310"],
 "{name} is moving in, with boxes and a bike and, worst of all, a drum.": ["{name}", 0.02, "0bfecdbbb4750c52052099945fce93b7"],
 "{name} isn’t sure.": ["{name}", 0.02, "329102088f6403cd942cc7afa0110401"],
 "{name} looks at the magic paint box.": ["{name}", 0.02, "142625ccedbab29adcfd0f7e419e8019"],

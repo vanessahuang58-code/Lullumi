@@ -19,6 +19,7 @@
 "And then, right there, it appears: a soft, warm glow!": ["823e4b3ae68ec7debec382e4b7a10d17"],
 "And they run, out into the black wood.": ["b256bc284f989fea0f5b7001775fd311"],
 "And where did she get such beautiful golden feathers?": ["0365cd1c236d94114fd9527730fb5e56"],
+"Beaver’s stick is floating away, and she gets it for him.": ["3e4d71f46cf1c3b884fa9e5f0611e902"],
 "Below, Thistlebelle hums her soft, happy hum, slower and slower.": ["689945d3362d08a730e5d078d9c3cb30"],
 "Bo runs over and shakes {name}’s hand.": ["19c75d9d674b665ad85472e3b4d05e7a", 0.02, "{name}’s", 0.02, "44468c04a584df2dbaafa7c194ff257b"],
 "Bristle sits down in the middle of the mess.": ["a6fa8987a19e6fd7b27a698b5a493688"],
@@ -114,6 +115,7 @@
 "So I roar the biggest roar in the whole moonlit grove.": ["63b307cd8b901fbccb09dcf3f31a036e"],
 "So Millie gives back the rattle, says sorry, and tells Mum all about her big feelings.": ["235aa45db011bd4761123305989b368d"],
 "So Pretzel digs the whole sock mountain out from under his basket, plus Mrs. Puddifoot’s lucky bedsock.": ["eb0cd0439e655f92d952c110181deeae"],
+"So now the trains stop, and all the lights go out!": ["5c231db8865dbe11318de31451815aca"],
 "So {name} gets the stuffed animals to be the band.": ["92c2c324cbe9bacb01bec2ccd718c771", 0.02, "{name}", 0.02, "d68913812fc01b75cb9dbad84dc21c47"],
 "Something humming.": ["e88824db263b7a5634c6854040ef9840"],
 "Sooner or later they fall right off.": ["5765971e2c7ab3c24502f5bb12dc5994"],
@@ -268,7 +270,9 @@
 "“When I say Bon, you say jour!” calls {name}.": ["8780ef4bf8d0866d3dbaa43b2e64a158", 0.02, "{name}."],
 "“You only ever look through that glass!": ["f643fbb2a44bb9468e0c851112d8a15b"],
 "“You pushed it!”": ["68825cbb8242656b93195bb081d0925f"],
+"“You want ME to help?”": ["c3daaa799c904544b21c89e6ea04a8d2"],
 "“…Oh.": ["b53decc3a7f09ce2c8ade3a51041a34f"],
+"“…and pancakes!”": ["8f8d6c6cfd2f5d16ff635c027dab1b1a"],
 "“…eleven, twelve… thirteen?”": ["bf8ba94be1fee539d546a2894e81f2c6"],
 "": []
 }

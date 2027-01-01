@@ -244,6 +244,7 @@
 "un[kind]ly": ["da244b4389d7669ecc704346677b907a"],
 "wo": ["25dcbdba7b442b79711a720fb6fdebc2"],
 "zzz-rawr-zzz": ["866708af9994d8a0fbcc255ac945bb92"],
+"{name} climbs up fast and gets the kitten.": ["{name}", 0.02, "965ee8e184c8ddadf517cdfad61d3f52"],
 "{name} counts the lanterns softly as they start to glow.": ["{name}", 0.02, "05c461e5bcd07ec5a9fb2b37b898a0da"],
 "{name} fills up a glass of water, and somebody looks out of it.": ["{name}", 0.02, "7c7c5884e89e30cba961057666c6b30c"],
 "{name} gets tiny in the bath!": ["{name}", 0.02, "b6280d6a19f5d98827a9f84c100c37c5"],

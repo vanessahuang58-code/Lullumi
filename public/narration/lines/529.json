@@ -1,6 +1,7 @@
 {
 "A last note lands on the pillow.": ["dfea527cf8368c65f10a703fce981316"],
 "A round, prickly hedgehog upside down rocks exactly like a rocking chair.": ["220f1d5d7a99fcf84129a74f82f74147"],
+"All over town, the grumbles turn pink and float away!": ["8d1ede8de6b8bbbadd55a73fff964e76"],
 "And Dinga’s little bell gives one small, sad ding.": ["eda882048271dfbacdaf13d77e50e5f6"],
 "And Dolly leads.": ["00fa056306ff656d686cf5384ec18bd0"],
 "And Pom-Pom is getting sleepy.": ["e67520a096e36487d6fc57e7d03d8c8e"],
@@ -68,6 +69,7 @@
 "If she’s waiting for the neighbours, nothing will happen yet.”": ["69645041288cebf5eb70fa7067066b70"],
 "If you’ve got something soft of your own, you could give it a pat.": ["18d743577bc48ef321c190fefd378e08"],
 "It grew a bean sprout, green and curly as could be, and Ivo was the proudest ant you’ll ever see.": ["34c9770510bba36e18b83c2cfb176348"],
+"Its eyes close.": ["0fcdac7e3fdd39be55fd9a2d4c47e706"],
 "It’s been a loud day.": ["9473d0af3e7cfeeae7eba2c40150cf4b"],
 "It’s behind the big flowerpot, and it’s as tall as a house.": ["a0c2d6bcb44eaf1c098dc9d32fcb5afc"],
 "It’s still dark!": ["a68cc2f80cd550d50cebc96b09d5abeb"],
@@ -225,6 +227,7 @@
 "{name} climbs up first, bravely, with Lumi and Dream right behind.": ["{name}", 0.02, "1da41b8d14d970a828a8472ff25247da"],
 "{name} drinks the last drop of water.": ["{name}", 0.02, "edb809ebb86af27711c0f18308b349fb"],
 "{name} finds a mooncake in the lantern basket!": ["{name}", 0.02, "7a72e7c2d7298c78923bd43395f26027"],
+"{name} gets into a sleeping bag.": ["{name}", 0.02, "4b1270f0b17d9fbd3e00a827fc843081"],
 "{name} looked under the seaweed.": ["{name}", 0.02, "34c644d4fb19388c2f969c55c5d28d0b"],
 "{name} looks for a long, long time.": ["{name}", 0.02, "75083de4c3e821732faed93b3419fda8"],
 "{name} sets nine little clay lamps along the balcony rail.": ["{name}", 0.02, "4eddba5dc74cfaeec438fa0435533f3b"],

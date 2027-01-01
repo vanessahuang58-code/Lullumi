@@ -108,6 +108,7 @@
 "She is a capuchin monkey, the best quilter in Hammock Hollow, and she wears a silver thimble on every finger.": ["75610be7145a3aa8fb6eb5dccdd101df"],
 "She is filing her tusks with a nail file as big as a broom.": ["eff0afd8ed2a261eaa2e71a4bf312cd0"],
 "She takes a deep breath.": ["b078b94bb65a26cd012251ba00651944"],
+"She wants to go home, but she doesn’t want to say goodbye to {name}.": ["24c7da3482b1238069c5f2be355ae220", 0.02, "{name}."],
 "She woke up with every hair of her fur standing on end.": ["0abb2049c7ff3527c339a68a81be2c5b"],
 "She’s so far ahead!": ["c6893d44e04725ee6f717c889e2a30af"],
 "Skiffy copies everything everybody does!": ["4c0980ff5910b0fa3e7f8d81ef87cb22"],

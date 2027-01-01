@@ -21,6 +21,7 @@
 "Both sides heard the very same thing just before the splash: a huge, brassy TOOT, and then a voice saying something very rude about their sandcastle.": ["734ab2c89ab802127f2357f711d85bb7"],
 "But Tsetseg’s name means “flower” in Mongolian, and she loves flowers more than anything.": ["1a7a898a60e894de3f7046b5c1c846a7"],
 "But in the night, the rain begins to fall.": ["ed0d6519eef83128e015627bb7bda7ef"],
+"But when you can’t laugh, everything is funny!": ["49bbb7ebc7cae6e70865d100e89af9ee"],
 "But you know how it is.": ["23e05f0df9a076ffe2e1660bde675c38"],
 "Catch That Carrot Cake!.": ["7227b3b9e2d1d3e2b42ae3a6a9a9af05"],
 "Chilly!": ["330df885d5d69b733196a64690f89c16"],
@@ -289,5 +290,6 @@
 "“UP there!” says {name}.": ["cc8751ef42315e28518194e4ace23ef0", 0.02, "{name}."],
 "“When you dunk, she will just fly up and away.": ["386dcb214e1b4dab0b65b6f7bbb5a9e5"],
 "“You can ask for help,” says {name}.": ["ab8f50a7eccc4067b5fdf8bef26299e7", 0.02, "{name}."],
+"“You never bother your friends when you tell them you’re sad,” said Opal.": ["2f5daa19f3d2bccbe5d52713e3f6071d"],
 "": []
 }

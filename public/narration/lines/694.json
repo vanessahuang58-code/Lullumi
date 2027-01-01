@@ -135,6 +135,7 @@
 "The tracks lead to the cocoa kiosk.": ["e7c7fb37fd31d4986ce995d7f50dcac0"],
 "The wind whistles through.": ["388060d658af0421d6658e624a251979"],
 "Then Dottle.": ["583bbdd5093d277833e1f8ae5bba68ba"],
+"Then Lumi says in a very small voice, “{name}?": ["5558a6b86f6c2625c273d5c64c79e08a", 0.02, "{name}."],
 "Then a big hand reaches down, slowly and gently, the way you’d pick up a ladybug.": ["36bc278cf48df396af4833b64b0cfdb5"],
 "Then he crosses it out and writes a new one, in very neat handwriting, for {name}: “Go.": ["eb517a970ffd5e7ea729a5587f84f0fc", 0.02, "{name}", 0.02, "7fc966529afdf4de62b7ea02e88e0497"],
 "Then the music stops, and so does the hair.": ["6b5d4041b3e6ff1ba8fbe7974d02f665"],

@@ -1,4 +1,5 @@
 {
+"1200": ["3476b1ee3a7e73ea00c8d1fcc9b4c2da"],
 "A crow sits on her and refuses to move.": ["52e2eecb343843f551b0184d3e77c183"],
 "A graceful one, with very clean elbows.": ["e1875d1f405622660789c03bc3b628c4"],
 "A happy dance?": ["66a3e7ff4901be9e715bdca4e0a7a985"],
@@ -164,7 +165,9 @@
 "The trees are sleeping.": ["1bf71b3362e3"],
 "The whole room goes quiet.": ["94a4bada10b4055c6be470d02082fb17"],
 "The whole sky is full of swallows.": ["d45158d7af4ab9dd127275648c25ba7d"],
+"The window is open just a little bit.": ["3b33c055f61bcc2d4adb8c4950bb087a"],
 "The yellow ducks look grey.": ["86ce2cc2172c4455e8b5cbabdf88d4eb"],
+"Then Lumi jumps down to {name}.": ["cdba40886967cde04b61d9b1df3f6cd3", 0.02, "{name}."],
 "Then Pip comes to look, too.": ["012b291f8897eb246a3f9974d74f13ee"],
 "Then Zuri sees a giraffe nibbling the top of a tree.": ["78b864bf76bed971d2710b03e4709bc2"],
 "Then comes a Christmas Eve when Santa can’t land anywhere without being seen, and somebody has to show him how to ride.": ["c5752efb106c2f6151e828b39ca49434"],

@@ -1,6 +1,7 @@
 {
 "A big fish swims up.": ["700c493c298cc985e17f867ccbdd8cc4"],
 "A hawk’s in the sky.": ["866a8072e7ab3da6aca86bfe9173ec3b"],
+"A horn makes sounds louder!": ["34a37ae52cccd398f66994074f4dab2f"],
 "A palm tree bends down and drops sweet dates for everyone.": ["df882bf10c27fcdb47d807e248f0417a"],
 "A pudding-hat giant, sticky and cross, and in his beard, one top hat, as small as a pea.": ["1f88490e0022215e8c4d410d180b9522"],
 "A soft landing, right in {name}’s backyard.": ["ddf9bb9b26f696ffced1d84cc80c0a24", 0.02, "{name}’s", 0.02, "dee722a5fdf2586fa3d99685620257a4"],
@@ -132,6 +133,7 @@
 "She is so happy to see them that she has a tea party!": ["2be623917a895f3057d16190bad98974"],
 "She isn’t cross.": ["c40748433a4232300f55966801ff0848"],
 "She pointed to her head.": ["6ac53c7cacbd6e8cf387e2f51c3713f7"],
+"She puts the stars in a row to make stairs.": ["f70cc14acda2483348e4f33bae8e2b34"],
 "She runs right up to it.": ["2f964c091e502dd316d3edfd0060cbf2"],
 "She thought hiding the rattle would make her feel better.": ["6be50e9eb53dc11ea350606f6b8d2a23"],
 "Smidge flutters up, forgets which nose is hers, and taps {name}’s nose instead, very gently.": ["8fa86be6234a5f5ef029133b18871313", 0.02, "{name}’s", 0.02, "ba5188cd1a80dde961ad22cd663aa701"],

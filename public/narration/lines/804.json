@@ -41,6 +41,7 @@
 "Ding ding ding!": ["37fe2b0e326a2dac1200f6221b66fc28"],
 "Dinsdale blinks very slowly.": ["4a2d743de75834519f7c0db29f79a519"],
 "Do the Pancake!” shout the ducklings.": ["e25962e3b3d19a3e6f8e746ad9256c6a"],
+"Don’t sneeze, Luna!": ["ebe31607d54df4a060f7c402e83d0570"],
 "Dream waves up at the thin silver moon, and does one small, sleepy binky.": ["5a229201059a3ea5fd9e4008ad2d5c7a"],
 "Drum, drum, drum, goes the rain.": ["9a2fd9c64cb4dc3fb435cb6c061f3f23"],
 "Drums sound outside, and someone knocks at the door.": ["b229eca47c1d1992793f09b82c1aa4b7"],
@@ -270,6 +271,7 @@
 "“I can’t see a thing!": ["37d7c384267195bac806e4b5950736b5"],
 "“I didn’t do anything clever.": ["8e22f78f43d5b6c0f1f31db97f40c846"],
 "“I only came out for some candy.": ["b44c503d720173f45660617bfa5668e7"],
+"“I want to be small.”": ["3c084c4fb4eaf867bbc102660ff10e43"],
 "“It’s got everything in it.”": ["d81d724bcb9e830f2e01609c0c34d635"],
 "“It’s not us!": ["223c010ad59996d9aff28dfc48607203"],
 "“I’m making something!” he says.": ["918cf62b2c7f394f476caabd547b3671"],
@@ -295,6 +297,7 @@
 "“We’ll let you know,” says Lumi, to the wrong end of him.": ["70696e3bb3e938688d195538e3f8903a"],
 "“We’re playing hide-and-seek.": ["8d5e68eb13b3a9db5f9553f6788b8971"],
 "“When some clothes rub together, they stick,” says {name}.": ["bc3cc483c42679ac1a186869d8610ce1", 0.02, "{name}."],
+"“{name} is going to sleep.": ["{name}", 0.02, "0f6b44a3828151bf1c63b4f2956951e1"],
 "“{name}, can you help me?”": ["{name}", 0.15, "6665b0b65879444029cd2348144d1ce1"],
 "…Do I?": ["7b8a455ee4ea7301471f23d9d1ba8e5e"],
 "": []

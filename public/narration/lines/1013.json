@@ -1,6 +1,7 @@
 {
 "(PLEASE.": ["97e7dfadceb9bf4df851d5da10698e5d"],
 "12:21": ["072fb55e72200aa427b3fbd2be4b2240"],
+"A big cloud is asleep on the stairs.": ["77424ac57281ebde64ab2de98fef04a1"],
 "A big round bear marches down the path in a red sash covered in shiny badges.": ["57a64c74e985bf858e820d527e2ea4df"],
 "A cat trots by with a nose dusted orange with cinnamon, and leaves orange paw prints!": ["a7910564e8bff69dbbb9aa60cac091f9"],
 "A door on a cloud opens to a sky library, where books fly like birds.": ["faa35ba26c3b231580ef5c9fb9dc070d"],
@@ -159,6 +160,8 @@
 "Strawberries?": ["dcaa38881e1edca71ca79fd8ab6cea86"],
 "Superheroes need sleep too.": ["23bd63ce13282b845d2174226db162c3"],
 "Sweet dreams, {name}.”": ["c654f43207b24ab932a26630397622a4", 0.15, "{name}."],
+"That’s how she says goodnight.": ["886920030b5c0718ecdffad885e82482"],
+"That’s {name}’s best toy.": ["dadd22b20e87a4199aa49ad0567236a3", 0.02, "{name}’s", 0.02, "8e793e927ec45ec0464973f54e3de285"],
 "The Biggest Ladder Ever Built.": ["255bd098f051ab21b14855004b12c8de"],
 "The Case of the Missing Signpost.": ["e708666ee230b1c6b3896a2c34df5d90"],
 "The Case of the Missing Skates.": ["a15f58946632cf9ae018210163ac863f"],

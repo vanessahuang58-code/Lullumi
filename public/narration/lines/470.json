@@ -259,6 +259,7 @@
 "weaving": ["8db7cac2b59a3321215ce0cff4869c80"],
 "wheeeet": ["1b50ecccfaa847ea330359fc315d2fe0"],
 "wigsby’s": ["70bd63b0d94642b293a75322243f404f"],
+"{name} and Luna walk back home.": ["{name}", 0.02, "ccf15b7c79ae9b0ae36dd6e30caa3d99"],
 "{name} asks Oxbert, “Do you like being big?”": ["{name}", 0.02, "fbb60af0c0580640e9f02333fdfa85cc"],
 "{name} carries him back.": ["{name}", 0.02, "c91f4d909a528a9d5b2e69b13b4d26d7"],
 "{name} comes along.": ["{name}", 0.02, "be3649adfbfbe3b15628825c6809ca2d"],

@@ -287,6 +287,7 @@
 "“Swappity-swoppity, flippity-flop!” sings the Swapperoo, waving a ticket.": ["e5ff31fa25a60ee68d85187fa5021af8"],
 "“That dove gets every cherry first.": ["e637d17d2da538e9506e3d9b34c64a2e"],
 "“That is my rakhi!”": ["fb2448630befba933242a7115c1cacc0"],
+"“That looks very heavy,” says {name}.": ["1d6ad954c5dc0530c90b08bfdee3bfd7", 0.02, "{name}."],
 "“That’s me,” says Sparky.": ["c003dccd173a5c47a99326548835527a"],
 "“Thin, then round, then thin again.": ["336721910c9f619fdd7e43153756f1ee"],
 "“What happened next?”": ["cb837481a298b2a212f4c068b1554455"],

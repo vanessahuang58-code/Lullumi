@@ -61,6 +61,7 @@
 "Hop like bunnies?": ["6e5e0bad96c525241952dc9a9bfceb24"],
 "How should {name} count the parade: on fingers, or with toe-taps?": ["c81a95392df07ef0b8afea7e506c9785", 0.02, "{name}", 0.02, "f1d493616b0c0332a24bbd48ae1888ec"],
 "I belong to {name}!": ["eb38df306b06a795b4a5c343bc2b5685", 0.02, "{name}."],
+"I came all this way to eat cheese, and there isn’t any.": ["b8f675f84f75764783a8a47f680aa185"],
 "I don’t know what you call that.”": ["f61720f040fab397fd06e476b30a3449"],
 "I would stay yellow forever!": ["af21f932173fe153ad1b9a0771e8e270"],
 "If the magic isn’t undone by midnight, it will stay this way forever!": ["5777ca899098dedddfdadcee8cd3cb1d"],

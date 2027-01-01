@@ -66,6 +66,7 @@
 "I go so green I wobble right off in a huff, bumping a clam.": ["64a4f2afc16f0503f20bdebb2b99237f"],
 "I grabbed one, two, LOTS!” he squeaks.": ["f6fca3377475c9c641b18229e53c04a4"],
 "In the morning, a postcard comes.": ["b2dcb5215d5cee98809a2b2b8a5fe829"],
+"In the morning, everything is white.": ["dbdfe1557b2ac7d9fa4059ebc5ba00fa"],
 "It fills the road.": ["662057fcf78aad143296511fe7f42647"],
 "It is very, very full.": ["f3b2218d4ce9799423c2269bc986046e"],
 "It’s Pinchkin!": ["50cb55d8b8f85c6e50957fe1904dadb8"],
@@ -172,6 +173,7 @@
 "What if they laugh?”": ["f6a2980ee037dfe48a2252b2ea273ad3"],
 "What would you like?": ["47110ee8d0583875b6b9ba47e589dcb2"],
 "When a bridge, a goat and a very low bow end in a splash, {name} helps him remember the real last line of Granny’s song.": ["58077d1da5b36215c5b2e939a01c179c", 0.15, "{name}", 0.02, "ae74f469b9185bfefa3db3481d6b42d0"],
+"When it’s quiet, Mochi sees little things.": ["bc78118b07a9018be15ca6b8fcf40d27"],
 "Where did it go?": ["91703efa93c1de2b743ce551fff56f8f"],
 "Which way just leads to more tangles?": ["fe70530415b2cbfc07d8cea07eb8a08f"],
 "Why carry seeds?": ["2827ef57787ab3adea6fd52322eb792b"],
@@ -293,6 +295,7 @@
 "“What a charming guest!” she says.": ["44de4f19c65896d2ce49a9f6c9f15971"],
 "“When I’m SO happy I can’t help it: I jump and twist in the air.": ["f4dfd645146c"],
 "“Why not?” asks {name}.": ["ea05267fce2852051b955a50b6c7dbd1", 0.02, "{name}."],
+"“You can be scared and brave at the same time.": ["a03fef86b1d971bc05e982566d7b0307"],
 "“You keep our street tidy.”": ["f0abc40bbfc6350bd4e17fe0d80de67f"],
 "“You only had to ask,” says the thrush, and she flies to his window, free as the evening breeze, and sings.": ["cc07cd6d31f39cc2ee48a53f899b5a4d"],
 "": []

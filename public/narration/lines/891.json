@@ -1,4 +1,5 @@
 {
+"4011": ["8b9079c7a78a2039f065218cbf7b9e05"],
 "A blob of paint lands on Nibbleworth’s left horn.": ["a0de7946b7ca710c08c037f5856c610c"],
 "A comfy place to sleep.": ["b003381fddea"],
 "A counting song?": ["8fc3bc92297cee3234faa3bbd527e195"],
@@ -210,6 +211,7 @@
 "tu[ga]tugatangleo": ["00875ce99a3eed394e1929958958e2ce"],
 "vincenzo’s": ["f9b80fd2e3f56795b6042a49590cada5"],
 "washerup[per]": ["49156b395434d4c6f869de1a6fb20b2b"],
+"{name} and Luna the star pup count the moons as they go to sleep.": ["{name}", 0.02, "ccb1929081eaf66d9ffc6d741ee7d174"],
 "{name} calls it the Tiny Arm Shuffle, and it is surprisingly hard to do with big arms.": ["{name}", 0.02, "80ca7cf5623aef231420329d035d22cf"],
 "{name} draws Lumpkin a face: a big, kind, smiley face, with round eyes and one wonky tooth.": ["{name}", 0.02, "9b296ec33d31f81d7f90471b0e47e35e"],
 "{name} holds Boo-Boo’s little hand and whispers, “The dark is just the night wearing its pajamas.”": ["{name}", 0.02, "c22c201c6d95"],

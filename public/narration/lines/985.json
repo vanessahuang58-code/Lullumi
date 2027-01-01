@@ -281,6 +281,7 @@
 "“ENORMOUS.": ["14a96bb05c5103613e31d3bc664fd424"],
 "“Fifty years of catching,” she says, “and I only counted one drop.": ["bd07891de91b10ccf992ff645c657100"],
 "“Humming all winter long, through every storm, has made it tired and scratchy.": ["201aded294dc35b9177d748b76344a4a"],
+"“I know who walks that slowly!” says {name}.": ["eecc9c6e350b4a5e031c0daf50758a2f", 0.02, "{name}."],
 "“Is it this silver one?”": ["9e735c24e881b5a5a2a05d15f6965daf"],
 "“I’m lonely,” he says.": ["af317e562a8118183ed37d89422c5b5c"],
 "“I’m mad!": ["f1fa3e2d22a64d175db30d95315a3e22"],

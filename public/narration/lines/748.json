@@ -51,6 +51,7 @@
 "Gustavo has supper at midnight.": ["f49f10cda021030e925cd3e382c88bb8"],
 "He carries turnips.": ["91b7c7765feda8ca80ac4130b1c953d0"],
 "He flaps so hard he blows DJ Bonbon’s hat right off and into the punch bowl, where it floats like a little boat.": ["88a9aadd223029083740afbbd3834be2"],
+"He had a good long nap, so he’s not sleepy at all.": ["03d497b9bea6fd90acd644eef213b80f"],
 "He has one cushion, one blanket and one tidy jar of pickles, lined up in a row, and he likes everything exactly, precisely, perfectly just so.": ["a13ad2916a801882f1f655c7a5133184"],
 "He looks at the empty barn.": ["f5ccd483462e8dd9626a5e3056efb571"],
 "He opens his big, shiny tail.": ["f90c6b9d1961f60d7ea752e855dd0785"],
@@ -273,6 +274,7 @@
 "“Good luck,” says Mustard.": ["66438f04730435c6c1d31bbd0a46d612"],
 "“He’s falling in on purpose, to melt his load!”": ["002e17c437825cea95d571893532cd6c"],
 "“Hidden rainbows!”": ["b0630ed7e945dcff50be500ed8eb171a"],
+"“How did you stay awake?” asks Lumi.": ["fc67927ffc76f4b0d1a79c43082b1c8d"],
 "“Humming all winter long has made it tired and scratchy.": ["2613a034298834eeb85cdead7620e921"],
 "“I bake pies and plum tarts.”": ["635c5af7debc182b7d30f73febe89b04"],
 "“I can’t do it,” she puffs.": ["5af69d9a28b39a2d9adb1d5e2b07374c"],
@@ -297,6 +299,8 @@
 "“Work first, Mossop.”": ["f611655de288b3cb1e225a8973fa3682"],
 "“Yes,” says the owl.": ["3a01887ef8d65fb9389cabae6125c882"],
 "“You have to bend a little, like the reeds,” says {name}.": ["87381498120632185c5c467e0564af1d", 0.02, "{name}."],
+"“You light up the whole sky.": ["e669a0ef43007ca5a029a3354dbcaad8"],
+"“‘I’m not big,’ said the tiny star.": ["33983ab5f8acc64422682ffe80165f97"],
 "…Louder.": ["e637b449ec8344bf8a92798b08e1b2ca"],
 "": []
 }

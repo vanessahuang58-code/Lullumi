@@ -257,6 +257,7 @@
 "“And clouds!”": ["2c79a6f031bcb8061eb5d1b8ddfa5247"],
 "“Before you, actually.": ["f260d607cf749fd0c693014fd53aca25"],
 "“But I liked it.”": ["6b6f0217aea2657f82cd9efc7cd0e828"],
+"“Can I ask a what if, too?” says {name}.": ["d52e533deb122347007b8c0728eae5fd", 0.02, "{name}."],
 "“Case closed, Agent {name},” says Grandma, and scratches her head.": ["6d09cbbbb5df8f8ab897a90d28c6c040", 0.02, "{name}", 0.15, "35f4df78ddcd7568cee9e3abf9fd0249"],
 "“Dance like you!”": ["281c1fde090e23477c6cfe688f793e5a"],
 "“Do you know,” he says, “I couldn’t have done that by myself.”": ["baff43c7962421cfab17c6722d83d954"],

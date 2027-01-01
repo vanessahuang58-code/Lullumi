@@ -54,6 +54,7 @@
 "He’s so tired that he’s put a bun on his head, and he’s put his hat in the oven.": ["0d3fcab0946b043b79c40dbf8bdd521b"],
 "His nose is pink.": ["6d65ccb4175d3d22d398099ec9f7c63e"],
 "His trick: find the mark that shows up most.": ["e8baa89c81ec7c5b3a5318a871434c8a"],
+"His tummy makes a big, loud sound.": ["490f1b32aeabcb43a6b18bc2143c4b93"],
 "Home, sweet home!": ["8d1b8adf6b883efafa3b268babd6029a"],
 "Hop... still up!": ["be1ebe04c9f304084605e4a34f95479f"],
 "How should {name} help Tinker practice saying sorry: with a teddy bear, or in front of a mirror?": ["c3de1b8dfded97b564098b94284061ea", 0.02, "{name}", 0.02, "76027566db8600bace0bf65c0433af7c"],
@@ -97,6 +98,7 @@
 "Now it’s night.": ["fa94d5fbf00c00e90e0171efb85894ef"],
 "Now it’s time to play with the dreidel.": ["e8b0c7b46942b2b8ef253244b64f9e95"],
 "Now the owl cookie jar is calm and quiet again, sitting on the counter as if nothing ever happened.": ["f547b22521319564d553a27bcc11f26c"],
+"Now they can see it every night.": ["e8bc47844d2ea7b18dc2fed788be3563"],
 "Old Grandpa Plopworthy peeks up with a soggy list.": ["1318931186be9734aff80153394a6fa9"],
 "One egg.": ["e49a0b96400509c4de51f63c372af669"],
 "One little cone has come off her dress!": ["02b0342d714b2334708cd1f2a212a58c"],
@@ -289,5 +291,6 @@
 "“Where do my daughters go?”": ["475b01ddd0303954df3d0dea94f6cd2c"],
 "“Your Moon-Fair, a hundred years late!": ["0a3c351cd621c54f57d719883cca2ead"],
 "“You’re safe.”": ["79cb0647132a6cc237677db3b5e4f539"],
+"“‘Pick me,’ said the North Star.": ["29c09f7094766fa5bc3ee288dcaad035"],
 "": []
 }

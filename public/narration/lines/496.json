@@ -277,6 +277,7 @@
 "“Stand down, team.": ["28d9001684e113e304ad57c28b8d1967"],
 "“Thank you,” says {name}, very politely.": ["e4b55ed193a9279195d45f5357dfa4ef", 0.02, "{name}", 0.15, "e8443825a96f71f4fcff65486aeb3bb0"],
 "“Three cheers for Dunstan, who carried it!” calls {name}.": ["592508703fe5ff90790d572ef47e0dcf", 0.02, "{name}."],
+"“Too bumpy,” he says.": ["745bf5a6f236d7135fa2da0dfda03704"],
 "“WAIT!” cries Zipsy, pulling out a camera on a long stick.": ["92ae603d3846f0083a5e5a6f929601c6"],
 "“Well,” says Grandad, “when someone is suddenly extra sweet, look for clues.”": ["2d34b3ff81cbece4573d9afd6a90bd40"],
 "“We’ll help you!”": ["376d16cdc2d32e7a49c8c4b9fcaf4e3c"],

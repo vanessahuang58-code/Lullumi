@@ -243,6 +243,7 @@
 "“Eek!": ["88ae08488375"],
 "“He gives his friends away!”": ["b250655da04b6110001bc6761ea14a07"],
 "“Help me get legs, {name}!": ["61b714bdaac8c22c834b0fa84cfb9d2f", 0.15, "{name}."],
+"“Hurry up, Mochi!” they say.": ["03d8b3eaa3913bcd67981ecd61108bfc"],
 "“I had so much fluff.": ["b96ccd43411b0314e3d96895eb0f324c"],
 "“I made a sign.": ["a271aa9c926a333327e5005a43131006"],
 "“I sit on queens!": ["e4d25db3ccdd45484b70c68e1f3e2d31"],
@@ -264,6 +265,7 @@
 "“Step back!” shouts {name}.": ["bc69f507f4ddc791a278805597bc146a", 0.02, "{name}."],
 "“Swish your tail… no big… deal?” he mumbles, a bit less sure.": ["886a7a7c25539e232f63f2a07d9422d5"],
 "“That’s why I puffed up.”": ["3c48a7c83fa5f13d2f44b5d6ffd25c73"],
+"“Tiny,” says {name}, “I don’t think you’re small.”": ["6ccd3b5cba5817e3d63cebb25cce9db1", 0.02, "{name}", 0.24, "832e30a21b5ce7c3af39539d926e81bd"],
 "“Too fast!”": ["7160d655dfe32609a70405e4824cf202"],
 "“WE are!” sing the three hens in their little knitted leg-warmers.": ["ddff6a7594e6e9f51b8b2517fd2bdad5"],
 "“We are thirteen brothers,” says the smallest swan.": ["b443e424650ce4601f095921e284baa4"],
@@ -271,6 +273,7 @@
 "“We tell everybody everything,” says Dash.": ["c2947470f8d3dffed0d35edb7df93d05"],
 "“When I get scared, I curl into a tight prickly ball.": ["812c8b0d79d4"],
 "“You can see yourself in water, like in a mirror.”": ["a9a249e22d5a067ff2b826eb805186f5"],
+"“You heard the baby wren when we couldn’t.": ["3892e3fe321e52cafbee5598ce3d6084"],
 "“Your energy is low today,” said Opal.": ["5e7b5db565260705e6ca9b01860bc410"],
 "": []
 }

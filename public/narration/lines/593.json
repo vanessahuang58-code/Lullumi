@@ -143,6 +143,7 @@
 "Then the wind starts to blow.": ["688be8a0a61e5a3fb6309c5e13b3eb54"],
 "Then they sit together until it’s moved along.": ["6db1591e70f8501ae268e1800a562356"],
 "Then {name} notices the clock: half past eleven.": ["bd9693b1bfc43a76accb0738489b2e20", 0.02, "{name}", 0.02, "a89db827d22c3adb05ca4092b1b653f8"],
+"Then {name} tells Luna, “Wake up a little early.”": ["8830c487471cbf91fc3abdff91b27207", 0.02, "{name}", 0.02, "f202c5040d2cadc52761e8ea64bb3cc3"],
 "They build a rocket: a tray, a bowl and a spoon.": ["7cda394b777751ca7c09e0d93277a733"],
 "They hold the umbrella out the window, and the wind fills it.": ["1b1418e2d5aa8ed449d5fad273e90c8e"],
 "They just help!": ["9cb795084fd51871eb64106bbc7d3b51"],

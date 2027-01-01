@@ -178,6 +178,7 @@
 "What should {name} do about the little purple Fib: hide it under a tea cozy, or ask who it is?": ["cf1b5c118fae1e274049ca142ea36d78", 0.02, "{name}", 0.05, "8c2d0122c2757f71773f79e52f43c757"],
 "What should {name} whisper to Juniper before take-off: “Look at the stars,” or “I’m right here”?": ["a3ef2ed32194bc3a6b4caa63c221e82b", 0.02, "{name}", 0.02, "c6b485dbe8e302d8363d91854f1b5f74"],
 "When he gets up, the party boat is leaving!": ["e21047e1b54ad8597665588eb219c9ee"],
+"When one moth starts to say something, another moth ends it.": ["af2cfe4c91abd126fae53aa5e871e054"],
 "When they race for breakfast, she’s always the last one to reach the juicy bugs.": ["f8d6eb9253687ae6dc5ea2cd08f44331"],
 "Wobble, wobble, wobble, whoa!": ["99001742bfa9e44fafa3cfc871c3f27a"],
 "You can’t see me at all.": ["4013864f6425f0aabef73a9c4dfe6716"],

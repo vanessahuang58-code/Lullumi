@@ -143,6 +143,7 @@
 "T-t-t!": ["acf2e21a26784bc85cd49e883e3337e7"],
 "Test it, {name}!": ["8c1993d46aa5270cc68461b5ff7b28f1", 0.15, "{name}."],
 "That makes {name} think.": ["ec6adda733d8e7a0a33f7c31eb7cb486", 0.02, "{name}", 0.06, "0efcd5fe7d18ed415d775dc0c28e9e63"],
+"That night, {name} sends a letter to the other side of the world.": ["ce353c8ad175d54996a80dd8d5f85de0", 0.15, "{name}", 0.02, "246ec7b6c0fceb0aa827871762262ed4"],
 "That’s the whole brag.": ["008c6a105fe6422a5fe1e3ee0a150641"],
 "The Beast writes letters.": ["f7822dd2997e368db590208d93b86582"],
 "The Duchess is eating her lunch.": ["cca741174903e24bb5039510d1fdb2e2"],

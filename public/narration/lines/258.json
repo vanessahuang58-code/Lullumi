@@ -36,6 +36,7 @@
 "But the song comes out all wrong!": ["1236a40ad15bf78875f4f1ceab0ded4b"],
 "But the tip of Lumi’s tail stays blue.": ["f0c501c2bf8cb890e3a53ab321e0889d"],
 "Captain Hoot the teacher smiles a big, feathery smile.": ["664a00369582eda63dabafaa35917cc0"],
+"Cheddar squeaked so loud that he woke up Barnaby the bear.": ["b27aa47dd513fc7b2e23844d27cb25f0"],
 "Chick Number Six wanted to see the whole farm before bed.”": ["e2ceb652fd6e2850bc35b272ef047b75"],
 "Cloudy with a Chance of Scones with Jam.": ["e30c1bf662938d4cdbe631bd657d3622"],
 "Clue 3: the field itself is hard, weedy and grows absolutely nothing.": ["c90c2c931aa9391a40685781f94d096e"],
@@ -110,6 +111,8 @@
 "My best bit is stuck!”": ["9fbc1150018dc7b9b6a67d9decf3c53d"],
 "Napping.": ["b7f7d3d133d87039136091a1fd4845b2"],
 "Next morning, a new letter: “We have concerns.": ["efad6c8911d3ee6f0b19e974569b6712"],
+"Next, Lumi makes funny faces at the planet.": ["a5a6e020812c3597cc4e233e2e9aa10c"],
+"No fish for me.”": ["9cbe144ff3ff1818e4018536b0f57d18"],
 "No, there.": ["b1602b04a835d3a9a6db5df47ac30eff"],
 "Nobody wants to sit with me.": ["778a21b194ba669d5c90c3c269f43dd2"],
 "Nothing at all.": ["9f365122319d5e7a100ced1e4f4c2693"],
@@ -303,5 +306,6 @@
 "“We didn’t know how loud it was up here.”": ["ac466415faadf1a5e7677af02f859993"],
 "“With the same rules for all of us?”": ["60d643c8ccd2d2901789cc7f3a35541e"],
 "“Yes!” says Horace.": ["6918461343033df21229a26e9480a6b8"],
+"“You can meet again tomorrow,” says {name}.": ["16b96ba60d7e638c56e5b11c78acb9e9", 0.02, "{name}."],
 "": []
 }
