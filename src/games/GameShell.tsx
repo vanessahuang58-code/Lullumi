@@ -14,7 +14,7 @@ import { Host } from './Host';
 import type { RoundFeedback } from './useRound';
 
 /**
- * A game's frame: back to the arcade, its name, a star for each question in
+ * A game's frame: the way back, its name, a star for each question in
  * the round, and the Lullumi friend who hosts it, inside a glowing star line.
  * The host says what to do, then cheers or hints after each answer.
  */
@@ -24,7 +24,7 @@ export function GameShell({
   of,
   feedback,
   back = '/arcade',
-  backLabel = 'Back to the arcade',
+  onBack,
   children,
 }: {
   readonly game: Pick<GameInfo, 'title' | 'host'>;
@@ -34,8 +34,10 @@ export function GameShell({
   readonly of: number;
   /** The cheer or hint for the last answer, said by the host. */
   readonly feedback?: RoundFeedback | undefined;
+  /** Where the arrow goes when the game was opened directly. */
   readonly back?: Href;
-  readonly backLabel?: string;
+  /** Goes to the screen before this one, when both are on the same page. */
+  readonly onBack?: () => void;
   readonly children: ReactNode;
 }) {
   // Whatever the child asked to hear stops once they leave the game.
@@ -44,7 +46,7 @@ export function GameShell({
   const says = done ? 'You did it! Look at all your stars!' : (feedback?.text ?? game.host.ask);
   return (
     <Stack gap="4">
-      <PageTitle back={back} backLabel={backLabel}>
+      <PageTitle back={back} onBack={onBack}>
         {game.title}
       </PageTitle>
       {of > 0 ? (
@@ -92,7 +94,7 @@ export function RoundDone({
           <Button tone="accent" size="lg" onPress={onAgain}>
             Play again
           </Button>
-          <Link href="/arcade" asChild>
+          <Link href="/arcade" dismissTo asChild>
             <Button tone="accent" variant="soft" size="lg">
               Back to the arcade
             </Button>

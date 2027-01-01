@@ -9,6 +9,7 @@ import {
   ModeSettings,
   nightOf,
   saveModeSettings,
+  sleepTonight,
 } from './settings';
 import { clockHour, timeOfDay } from './time';
 
@@ -28,6 +29,17 @@ describe('timeOfDay', () => {
     expect(timeOfDay('auto', at(18), early)).toBe('night');
     expect(timeOfDay('auto', at(6), early)).toBe('night');
     expect(timeOfDay('auto', at(7), early)).toBe('day');
+  });
+
+  it('starts later on Friday and Saturday nights when a grown-up says so', () => {
+    const hours = { nightFrom: 18, dayFrom: 6, weekendNightFrom: 20 };
+    // December 18, 2026 is a Friday.
+    const nights = [17, 18, 19, 20].map((date) =>
+      timeOfDay('auto', new Date(2026, 11, date, 19), hours),
+    );
+    expect(nights).toEqual(['night', 'day', 'day', 'night']);
+    expect(timeOfDay('auto', new Date(2026, 11, 18, 20), hours)).toBe('night');
+    expect(timeOfDay('auto', new Date(2026, 11, 19, 2), hours)).toBe('night');
   });
 
   it('keeps what a grown-up picked', () => {
@@ -68,6 +80,17 @@ describe('tonight', () => {
     await finishNightStory.fetch({ night: '2026-12-16' });
     expect((await getTonight.fetch({ night: '2026-12-16' })).finished).toBe(1);
     expect((await getTonight.fetch({ night: '2026-12-17' })).finished).toBe(0);
+  });
+
+  it('keeps a sleepy child’s goodnight until the next night', async () => {
+    await finishNightStory.fetch({ night: '2026-12-20' });
+    await sleepTonight.fetch({ night: '2026-12-20' });
+    await finishNightStory.fetch({ night: '2026-12-20' });
+    expect(await getTonight.fetch({ night: '2026-12-20' })).toMatchObject({
+      finished: 2,
+      sleepy: true,
+    });
+    expect((await getTonight.fetch({ night: '2026-12-21' })).sleepy).toBe(false);
   });
 });
 

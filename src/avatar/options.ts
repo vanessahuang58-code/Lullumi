@@ -681,6 +681,8 @@ const freeAccessories = [
     only: 'boy',
     low: true,
   },
+  // The hand is painted; the toy in it is the child's own (src/toy/).
+  { name: 'Favorite toy', place: 'bag', sheet: 'hand', frame: 'toy' },
 ] as const satisfies readonly Omit<Accessory, 'of' | 'theme'>[];
 export type FreeAccessoryName = (typeof freeAccessories)[number]['name'];
 
@@ -758,6 +760,8 @@ export const accessories: readonly Accessory[] = [
     })),
   ),
 ];
+/** The child's own toy, among the accessories. */
+export const favoriteToy = accessories.findIndex((a) => a.frame === 'toy');
 
 /** Magic that runs through the hair, whatever its style and colour. */
 export type HairMagic = 'fire' | 'electric';

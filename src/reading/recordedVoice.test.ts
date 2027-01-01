@@ -130,6 +130,14 @@ describe('say with recordings', () => {
     expect(mockRecordingOf.mock.lastCall?.[2]).toBeLessThan(1);
   });
 
+  it('reads quieter, not slower, as the night settles', async () => {
+    narrateAs({ time: 'night', name: 'Emma', page: 0, pages: 20, loudness: 0.8 });
+    say('The end.');
+    await started('heart/b1.mp3');
+    expect(element?.playbackRate).toBe(1);
+    expect(mockRecordingOf.mock.lastCall?.[2]).toBeCloseTo(0.8);
+  });
+
   it('ends as cut when other words come first, and plays no more of it', async () => {
     const onDone = jest.fn();
     say('Hello, Emma.', { onDone });
