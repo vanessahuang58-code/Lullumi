@@ -12,6 +12,7 @@ import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ownGlow } from '@/ui/glowMarks';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { useEscape } from '@/ui/useEscape';
 
 import { afloat } from './afloat';
 import type { Scene } from './arch';
@@ -47,20 +48,23 @@ export function Tips({
   const screen = useWindowDimensions();
   const [index, setIndex] = useState(0);
   const { at, say } = tips[index]!;
-  /** Where the thing last measured is; `of` keeps it from standing in for the next. */
-  const [found, setFound] = useState<{ readonly of: MeasuredTarget; readonly box: Box }>();
+  const [found, setFound] = useState<Partial<Record<MeasuredTarget, Box>>>({});
+  // From the start, so the light is never without a place, and again once a tip gets there.
   useLayoutEffect(() => {
-    if (!isMeasured(at)) return;
-    measured[at].current?.measureInWindow((x, y, width, height) =>
-      setFound({ of: at, box: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 } }),
-    );
+    for (const of of ['goals', 'parents'] as const)
+      measured[of].current?.measureInWindow((x, y, width, height) =>
+        setFound((was) => ({
+          ...was,
+          [of]: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 },
+        })),
+      );
   }, [measured, at, screen.width, screen.height]);
   // A tip that is gone stops talking.
   useEffect(() => hush, [at]);
-  const seen = found?.of === at ? found.box : undefined;
+  useEscape(onDone);
   const meeting = at === 'companions';
   const box = isMeasured(at)
-    ? seen
+    ? found[at]
     : meeting
       ? undefined
       : onScreen(boxIn(scene, at, time), screen);
@@ -76,7 +80,7 @@ export function Tips({
       accessibilityViewIsModal
       testID="tips"
     >
-      {meeting && <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />}
+      {!box && <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />}
       {box && (
         <Animated.View
           testID="tip-light"
@@ -217,7 +221,7 @@ const styles = StyleSheet.create({
   say: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 600 },
   companions: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
   companion: { width: '50%', alignItems: 'center' },
-  portrait: { width: 100, height: 100 },
+  portrait: { width: 96, height: 96 },
   name: { ...letters, fontSize: 20, lineHeight: 26, fontWeight: 700 },
   role: { textAlign: 'center' },
   dots: { flex: 1, flexDirection: 'row', gap: 6 },
