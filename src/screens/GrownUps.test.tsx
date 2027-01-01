@@ -220,7 +220,7 @@ describe('GrownUps', () => {
   it('asks again after another page was opened over it', async () => {
     await openSection('Night settings');
     act(() => mockLeave());
-    expect(screen.getByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
+    expect(screen.getByText('Type your grown-up PIN')).toBeTruthy();
     expect(screen.queryByText('Falling asleep')).toBeNull();
   });
 
