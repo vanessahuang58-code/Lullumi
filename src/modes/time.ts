@@ -32,8 +32,8 @@ export function clockHour(time: number): string {
   return `${twelve}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''} ${hour < 12 ? 'am' : 'pm'}`;
 }
 
-const friday = 5;
-const saturday = 6;
+/** The days whose nights are weekend nights, as `getDay` counts them: Friday and Saturday. */
+export const weekendDays: readonly number[] = [5, 6];
 
 /** Day or Night right now: what the grown-up picked, or by the clock for Auto. */
 export function timeOfDay(
@@ -43,7 +43,7 @@ export function timeOfDay(
 ): TimeOfDay {
   if (choice !== 'auto') return choice;
   const time = now.getHours() + now.getMinutes() / 60;
-  const weekend = now.getDay() === friday || now.getDay() === saturday;
+  const weekend = weekendDays.includes(now.getDay());
   const evening = weekend ? (weekendNightFrom ?? nightFrom) : nightFrom;
   return time >= evening || time < dayFrom ? 'night' : 'day';
 }

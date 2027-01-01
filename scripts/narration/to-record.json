@@ -1,1 +1,11 @@
-{ "lines": [], "names": [] }
+{
+ "lines": [
+  "How was that book?",
+  "Too easy, Just right, Too hard?",
+  "Are you tired yet?",
+  "Are you tired yet, {name}?",
+  "Let’s continue tomorrow.",
+  "The stories will be here tomorrow night."
+ ],
+ "names": []
+}

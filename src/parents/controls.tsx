@@ -37,7 +37,7 @@ export function Pick<V extends string>({
             accessibilityLabel={option.label}
             {...a11yState({ checked: picked })}
             onPress={() => onChange(option.value)}
-            style={[styles.option, picked && styles.picked]}
+            style={[styles.option, options.length > 5 && styles.narrow, picked && styles.picked]}
           >
             <Text style={[styles.optionWords, picked && styles.pickedWords]}>{option.text}</Text>
           </Pressable>
@@ -177,10 +177,12 @@ export function OpenRow({
         onPress={() => setOpen(!open)}
         style={styles.opener}
       >
-        <View style={styles.words}>
-          <Label label={label} help={help} />
+        <View style={styles.nameAndValue}>
+          <View style={styles.name}>
+            <Label label={label} help={help} />
+          </View>
+          <Text style={styles.value}>{value}</Text>
         </View>
-        <Text style={styles.value}>{value}</Text>
         <Text aria-hidden style={[styles.value, open && styles.turned]}>
           ›
         </Text>
@@ -252,6 +254,15 @@ const styles = StyleSheet.create({
     minHeight: 64,
     paddingVertical: 12,
   },
+  // A long value goes under the name instead of squeezing it.
+  nameAndValue: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 10,
+  },
+  name: { flexGrow: 1, flexShrink: 1, flexBasis: 130 },
   inside: { gap: 14, paddingBottom: 18 },
   turned: { transform: [{ rotate: '90deg' }] },
   label: { fontSize: 18, lineHeight: 25, fontWeight: 600, color: brand.moonlight },
@@ -260,6 +271,7 @@ const styles = StyleSheet.create({
   pick: {
     flexDirection: 'row',
     alignSelf: 'flex-start',
+    flexWrap: 'wrap',
     maxWidth: '100%',
     padding: 4,
     borderRadius: 26,
@@ -275,6 +287,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 22,
   },
+  // All the school grades fit in one row on most phones.
+  narrow: { minWidth: 38, paddingHorizontal: 6 },
   picked: { backgroundColor: '#6f63cf' },
   optionWords: { fontSize: 15, lineHeight: 22, textAlign: 'center', color: sky.quiet },
   pickedWords: { color: '#ffffff', fontWeight: 700 },

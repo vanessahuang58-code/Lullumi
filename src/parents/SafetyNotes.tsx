@@ -57,7 +57,8 @@ export function SafetyNotes() {
       label="Safety notes"
       help="We tell you if something your child types worries us."
       value={quietOrNew(log)}
-      startOpen={unseen > 0}
+      // A worry keeps the help numbers in sight until the notes are cleared.
+      startOpen={unseen > 0 || anyWorry}
     >
       <Text role="body" tone="secondary">
         {aboutNotes}

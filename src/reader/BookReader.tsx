@@ -67,7 +67,7 @@ import { Page } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { tapSize } from '@/ui/tapSize';
-import { schoolGrades, wordStretches, type SchoolGrade } from '@/words/grades';
+import { schoolGrades, stretchedGrade, wordStretches, type SchoolGrade } from '@/words/grades';
 
 import { BookHero } from './BookHero';
 import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
@@ -188,6 +188,9 @@ const breathMs = 1000;
 
 /** How long the ending stands on its own before the grown-up is asked anything. */
 const inviteAfterMs = 2500;
+
+/** A grade or words picked on a book's cover take the place of the level Autopilot moved to. */
+const levelStartsOver = { wordLevel: null, feltInARow: 0 } as const;
 
 /** What was true as a reading reached its end, kept while the ending shows. */
 interface Ended {
@@ -997,7 +1000,7 @@ function StoriesAsleep({ name, count }: { readonly name: string; readonly count:
           <Inline gap="3" wrap="wrap" justify="center">
             <Link href="/grown-ups" asChild>
               <Button tone="neutral" variant="ghost" size="md">
-                ⚙️ Settings
+                ⚙️ Parent controls
               </Button>
             </Link>
             <Link href="/" asChild>
@@ -1060,11 +1063,18 @@ function Cover({
     listen: true,
   });
 
+  // Autopilot or a grown-up may have moved the words past easier and harder: then none is picked.
+  const wordsNow = wordStretches.find(
+    (words) =>
+      stretchAvailable(hero.grade, words) &&
+      stretchedGrade(hero.grade, words) === wordGradeOf(hero),
+  );
+
   const blurb = withName(story.blurb, hero.name.trim() || copy.yourChild);
 
   function setGrade(grade: SchoolGrade) {
     setAsked(undefined);
-    onHeroChange({ grade, words: stretchFor(grade, hero.words) });
+    onHeroChange({ grade, words: stretchFor(grade, hero.words), ...levelStartsOver });
   }
 
   /** A child can't move up to the spooky books alone. */
@@ -1128,8 +1138,8 @@ function Cover({
           text: copy.stretches[words],
           disabled: !stretchAvailable(hero.grade, words),
         }))}
-        value={hero.words}
-        onChange={(words) => onHeroChange({ words })}
+        value={wordsNow}
+        onChange={(words) => onHeroChange({ words, ...levelStartsOver })}
       />
     </>
   );

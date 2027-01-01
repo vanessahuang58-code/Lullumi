@@ -1,6 +1,6 @@
 import { DataProvider, useController } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import * as Speech from 'expo-speech';
 import { useEffect, useEffectEvent, type ComponentProps } from 'react';
 
@@ -760,6 +760,21 @@ describe('Reader', () => {
     next();
     expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
     expect(loadSaved<{ finished: number }>('tonight')?.finished).toBe(1);
+  });
+
+  it('shows on the cover where Autopilot moved the words, and starts over from a pick', async () => {
+    save('reader-settings', { name: 'Arya', grade: '2', words: 'right', wordLevel: '4' });
+    renderReader('collected-clouds');
+    const words = within(await screen.findByRole('radiogroup', { name: 'Words' }));
+    const picked = () =>
+      words.getAllByRole('radio').filter((each) => each.getAttribute('aria-checked') === 'true');
+    expect(picked()).toEqual([]);
+    fireEvent.click(words.getByRole('radio', { name: /Just right/ }));
+    expect(picked()).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: /Open the book/ }));
+    await waitFor(() =>
+      expect(loadSaved('reader-settings')).toMatchObject({ words: 'right', wordLevel: null }),
+    );
   });
 
   it('asks a sleepy child if it’s time to sleep, and puts the stories to sleep on yes', async () => {
