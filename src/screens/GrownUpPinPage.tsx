@@ -8,7 +8,7 @@ import { accountsReady } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { EnterPin, GrownUpGate, MakePin } from '@/grownUpPin/GrownUpGate';
-import { hasPin, mayPickPin, resettingPin } from '@/grownUpPin/pin';
+import { hasPin, mayPickPin, pinOwner, resettingPin } from '@/grownUpPin/pin';
 import { BackButton } from '@/ui/BackButton';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
@@ -34,8 +34,12 @@ export function GrownUpPinPage() {
   const known = hydrated && account !== undefined;
   const email = known && account.signedIn ? account.email : undefined;
   const pickNew = known && (mayPickPin(accountsReady, email) || oldTyped);
+  const owner = pinOwner();
+  const reset = known && hasPin() && resettingPin() && email !== undefined;
   // Signed in with some other account than the one that made the PIN.
-  const otherAccount = known && !pickNew && hasPin() && resettingPin() && email !== undefined;
+  const otherAccount = reset && !pickNew && owner !== undefined && owner !== email.toLowerCase();
+  // After Forgot, signed in from before with the right account: they show it's them first.
+  const showItsYou = reset && !pickNew && !otherAccount;
   return (
     <Page>
       <Screen.Screen options={{ title: 'Your grown-up PIN' }} />
@@ -44,7 +48,7 @@ export function GrownUpPinPage() {
         <PaintedFriend pet="fox" label="Lumi the fox" size={120} style={styles.middle} />
         {!known ? (
           <Waiting text="One moment…" />
-        ) : pickNew ? (
+        ) : pickNew || showItsYou ? (
           <MakePin onDone={done} replacing={oldTyped} />
         ) : !hasPin() ? (
           // No PIN and nobody signed in: they sign in first.

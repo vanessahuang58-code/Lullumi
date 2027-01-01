@@ -1,3 +1,4 @@
+import { signedInJustNow } from '@/account/freshSignIn';
 import { forget, loadSaved, save } from '@/storage/device';
 
 import { sha256, toHex } from './sha256';
@@ -89,12 +90,14 @@ export const pinOwner = () => savedPin()?.owner;
 
 /**
  * Whether whoever is here may pick a new PIN without typing the old one: with
- * accounts open (`accounts`), only a signed-in grown-up (`email`), and, when the
- * device has a PIN, only after "Forgot" and with the account that made it.
+ * accounts open (`accounts`), only a grown-up (`email`) who signed in or typed
+ * their password a moment ago, and, when the device has a PIN, only after
+ * "Forgot" and with the account that made it.
  */
 export function mayPickPin(accounts: boolean, email: string | undefined): boolean {
-  if (!hasPin()) return !accounts || email !== undefined;
-  if (!resettingPin() || (accounts && email === undefined)) return false;
+  if (accounts && !signedInJustNow(email)) return false;
+  if (!hasPin()) return true;
+  if (!resettingPin()) return false;
   const owner = pinOwner();
   return owner === undefined || owner === email?.toLowerCase();
 }
@@ -136,7 +139,7 @@ export const startPinReset = () => save(resetName, true);
 /** Whether a forgotten-PIN trip is waiting for its new PIN. */
 export const resettingPin = () => loadSaved<boolean>(resetName) === true;
 
-/** Removes the PIN and any trip, for tests. */
+/** Removes the PIN and any trip, when its account is deleted (and in tests). */
 export function forgetPin(): void {
   forget(pinName);
   forget(resetName);

@@ -87,9 +87,9 @@ function Setup() {
   // A PIN to pick: none on this device yet, or a signed-in parent who forgot theirs.
   const pickPin = mayPickPin(accountsReady, account.signedIn ? account.email : undefined);
   // A PIN needs a signed-in grown-up: one who skipped signing in picks it later.
-  const pinStep = pickPin || hasPin();
+  const pinStep = pickPin || hasPin() || account.signedIn;
   const [asked, setStep] = useState<Step>(
-    !backFromSignIn ? 'who' : !agreedToPromise(saved) ? 'promise' : pickPin ? 'pin' : 'child',
+    !backFromSignIn ? 'who' : !agreedToPromise(saved) ? 'promise' : pinStep ? 'pin' : 'child',
   );
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
@@ -163,7 +163,8 @@ function Setup() {
           />
         ) : null}
         {step === 'pin' ? (
-          pickPin ? (
+          // Signed in from before, with no PIN: MakePin has them show it's them first.
+          pickPin || !hasPin() ? (
             <MakePin onDone={() => setStep('child')} />
           ) : (
             // Setup again on a device that has a PIN: it opens with that PIN.

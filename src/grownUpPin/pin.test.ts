@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
+import { forgetSignIn, noteSignIn, signedInJustNow } from '@/account/freshSignIn';
 import { loadSaved } from '@/storage/device';
 
 import { pinWords, waitWords } from './pinWords';
@@ -17,7 +18,10 @@ import {
 } from './pin';
 
 describe('grown-up PIN', () => {
-  beforeEach(forgetPin);
+  beforeEach(() => {
+    forgetPin();
+    forgetSignIn();
+  });
 
   it('keeps only a scrambled copy, never the digits', () => {
     expect(hasPin()).toBe(false);
@@ -66,19 +70,36 @@ describe('grown-up PIN', () => {
     expect(checkPin('1357')).toEqual({ ok: true });
   });
 
-  it('lets only a signed-in grown-up pick the first PIN when accounts are open', () => {
+  it('lets only a grown-up who just signed in pick the first PIN when accounts are open', () => {
     expect(mayPickPin(true, undefined)).toBe(false);
+    // Signed in from before, on a phone a child may hold.
+    expect(mayPickPin(true, 'mom@example.com')).toBe(false);
+    noteSignIn('Mom@example.com');
     expect(mayPickPin(true, 'mom@example.com')).toBe(true);
+    expect(mayPickPin(true, 'dad@example.com')).toBe(false);
     expect(mayPickPin(false, undefined)).toBe(true);
+  });
+
+  it('counts a sign-in as fresh for 15 minutes only', () => {
+    noteSignIn('mom@example.com', 0);
+    expect(signedInJustNow('mom@example.com', 14 * 60_000)).toBe(true);
+    expect(signedInJustNow('mom@example.com', 15 * 60_000)).toBe(false);
+    forgetSignIn();
+    expect(signedInJustNow('mom@example.com', 0)).toBe(false);
   });
 
   it('lets only the account that made the PIN replace it, after Forgot', () => {
     setPin('2468', 'Mom@Example.com');
     expect(pinOwner()).toBe('mom@example.com');
+    noteSignIn('made-up@example.com');
+    noteSignIn('mom@example.com');
     expect(mayPickPin(true, 'mom@example.com')).toBe(false);
     startPinReset();
     expect(mayPickPin(true, undefined)).toBe(false);
     expect(mayPickPin(true, 'made-up@example.com')).toBe(false);
+    noteSignIn('made-up@example.com');
+    expect(mayPickPin(true, 'made-up@example.com')).toBe(false);
+    noteSignIn('mom@example.com');
     expect(mayPickPin(true, 'MOM@example.com')).toBe(true);
   });
 

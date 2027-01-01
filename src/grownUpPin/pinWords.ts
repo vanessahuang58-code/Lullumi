@@ -26,6 +26,13 @@ export interface PinWords {
   readonly mismatch: string;
   readonly deleteDigit: string;
   readonly typed: (count: number, of: number) => string;
+  readonly confirmTitle: string;
+  readonly confirmPassword: (email: string) => string;
+  readonly confirmGoogle: (email: string) => string;
+  readonly password: string;
+  readonly confirm: string;
+  readonly google: string;
+  readonly notPassword: string;
   readonly seconds: (n: number) => string;
   readonly minutes: (n: number) => string;
 }
@@ -59,6 +66,13 @@ export const pinWords: Readonly<Record<Language, PinWords>> = {
     mismatch: 'Those didn’t match. Let’s start again.',
     deleteDigit: 'Delete the last digit',
     typed: (count, of) => `${count} of ${of} digits typed`,
+    confirmTitle: 'First, show it’s you',
+    confirmPassword: (email) => `Type the password for ${email}, so only a grown-up picks the PIN.`,
+    confirmGoogle: (email) => `Sign in with Google as ${email}, so only a grown-up picks the PIN.`,
+    password: 'Your password',
+    confirm: 'That’s me',
+    google: 'Continue with Google',
+    notPassword: 'That didn’t work. Check the password and try again.',
     seconds: (n) => `${n} second${n === 1 ? '' : 's'}`,
     minutes: (n) => `${n} minute${n === 1 ? '' : 's'}`,
   },
@@ -91,6 +105,15 @@ export const pinWords: Readonly<Record<Language, PinWords>> = {
     mismatch: 'No coinciden. Empecemos de nuevo.',
     deleteDigit: 'Borrar el último número',
     typed: (count, of) => `${count} de ${of} números escritos`,
+    confirmTitle: 'Primero, demuestra que eres tú',
+    confirmPassword: (email) =>
+      `Escribe la contraseña de ${email}, para que solo un adulto elija el PIN.`,
+    confirmGoogle: (email) =>
+      `Entra con Google como ${email}, para que solo un adulto elija el PIN.`,
+    password: 'Tu contraseña',
+    confirm: 'Soy yo',
+    google: 'Continuar con Google',
+    notPassword: 'No funcionó. Revisa la contraseña y prueba otra vez.',
     seconds: (n) => `${n} segundo${n === 1 ? '' : 's'}`,
     minutes: (n) => `${n} minuto${n === 1 ? '' : 's'}`,
   },
@@ -119,6 +142,13 @@ export const pinWords: Readonly<Record<Language, PinWords>> = {
     mismatch: '两次不一样。我们重新开始吧。',
     deleteDigit: '删除最后一个数字',
     typed: (count, of) => `已输入 ${count}/${of} 个数字`,
+    confirmTitle: '先确认是你本人',
+    confirmPassword: (email) => `请输入 ${email} 的密码，这样只有家长能设置密码。`,
+    confirmGoogle: (email) => `请用 Google 以 ${email} 登录，这样只有家长能设置密码。`,
+    password: '你的密码',
+    confirm: '是我',
+    google: '使用 Google 继续',
+    notPassword: '没有成功。请检查密码后再试一次。',
     seconds: (n) => `${n} 秒`,
     minutes: (n) => `${n} 分钟`,
   },

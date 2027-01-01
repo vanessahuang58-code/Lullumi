@@ -4,11 +4,28 @@ import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useEffect, useReducer, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { accountsReady, logOut } from '@/account/session';
+import { PasswordField } from '@/account/PasswordField';
+import {
+  type Account,
+  accountsReady,
+  confirmPassword,
+  logOut,
+  startGoogle,
+} from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 import type { Language } from '@/language/language';
+import { useSubmit } from '@/ui/useSubmit';
 
-import { checkPin, hasPin, mayPickPin, pinOwner, setPin, startPinReset, waitLeft } from './pin';
+import {
+  checkPin,
+  hasPin,
+  mayPickPin,
+  pinOwner,
+  resettingPin,
+  setPin,
+  startPinReset,
+  waitLeft,
+} from './pin';
 import { PinNote, PinPad } from './PinPad';
 import { PinLanguage, usePinWords, waitWords } from './pinWords';
 
@@ -66,7 +83,7 @@ export function EnterPin({
     return () => clearTimeout(timer);
   }, [waitMs]);
 
-  if (forgot) return <ForgotPin onBack={() => setForgot(false)} />;
+  if (forgot) return <ForgotPin onBack={() => setForgot(false)} onPass={onPass} />;
 
   return (
     <Stack gap="4" align="center">
@@ -108,11 +125,10 @@ function useHere(): string {
   return withQuery(usePathname(), useGlobalSearchParams());
 }
 
-/** A device with no PIN yet: a signed-in grown-up picks one; anyone else signs in first. */
+/** A device with no PIN yet: a grown-up who just signed in picks one; anyone else proves it first. */
 function NoPinYet({ onDone }: { readonly onDone: () => void }) {
   const account = useKnownAccount();
-  if (account === undefined) return null;
-  return accountsReady && !account.signedIn ? <SignInFirst /> : <MakePin onDone={onDone} />;
+  return account === undefined ? null : <MakePin onDone={onDone} />;
 }
 
 /** A device with no PIN yet: the grown-up signs in, then picks one, so a child can't. */
@@ -140,10 +156,82 @@ function SignInFirst() {
 }
 
 /**
- * A grown-up who forgot their PIN logs in to their free grown-up account, or
- * makes one, then picks a new PIN. Their child's things stay on the device.
+ * A grown-up still signed in from before types their password (or signs in
+ * with Google again), without logging out, so a child on a phone left signed
+ * in can't pick the PIN.
  */
-function ForgotPin({ onBack }: { readonly onBack: () => void }) {
+function ShowItsYou({
+  account,
+  onDone,
+  beforeLeaving,
+}: {
+  readonly account: Account;
+  readonly onDone: () => void;
+  /** Runs before the trip to Google, which comes back to this page. */
+  readonly beforeLeaving?: () => void;
+}) {
+  const w = usePinWords();
+  const ctrl = useController();
+  const here = useHere();
+  const [password, setPassword] = useState('');
+  const [note, setNote] = useState('');
+  const [check, busy] = useSubmit(async () => {
+    setNote('');
+    try {
+      await ctrl.fetch(confirmPassword, { password });
+    } catch (error) {
+      setNote(w.notPassword);
+      throw error;
+    }
+    onDone();
+  });
+  const [toGoogle, leaving] = useSubmit(async () => {
+    beforeLeaving?.();
+    await startGoogle({ next: here });
+  });
+  return (
+    <Stack gap="4" align="center">
+      <Heading level="2" size="md" style={styles.center}>
+        {w.confirmTitle}
+      </Heading>
+      <Text role="body" tone="secondary" style={styles.center}>
+        {account.hasPassword ? w.confirmPassword(account.email) : w.confirmGoogle(account.email)}
+      </Text>
+      {account.hasPassword ? (
+        <Stack gap="3" style={styles.wide}>
+          <PasswordField
+            id="grown-up-password"
+            label={w.password}
+            value={password}
+            onChange={setPassword}
+            onSubmit={() => void check()}
+          />
+          <Button tone="accent" size="lg" disabled={busy || password === ''} onPress={check}>
+            {w.confirm}
+          </Button>
+        </Stack>
+      ) : (
+        <Button tone="accent" size="lg" disabled={leaving} onPress={toGoogle}>
+          {w.google}
+        </Button>
+      )}
+      {note ? <PinNote>{note}</PinNote> : null}
+    </Stack>
+  );
+}
+
+/**
+ * A grown-up who forgot their PIN shows it's them with the account that made
+ * it (their password, Google, or logging in), then picks a new PIN. Their
+ * child's things stay on the device.
+ */
+function ForgotPin({
+  onBack,
+  onPass,
+}: {
+  readonly onBack: () => void;
+  readonly onPass: () => void;
+}) {
   const account = useKnownAccount();
   const ctrl = useController();
   const router = useRouter();
@@ -151,28 +239,36 @@ function ForgotPin({ onBack }: { readonly onBack: () => void }) {
   const here = useHere();
   const owner = pinOwner();
   const [leaving, setLeaving] = useState(false);
+  const [shown, setShown] = useState(false);
 
   if (account === undefined) return null;
   const signedIn = accountsReady && account.signedIn;
+  const theirs = signedIn && (!owner || owner === account.email.toLowerCase());
+  if (shown) return <MakePin onDone={onPass} />;
   return (
     <Stack gap="4" align="center">
       <Heading level="2" size="md" style={styles.center}>
         {w.forgot}
       </Heading>
-      <Text role="body" tone="secondary" style={styles.center}>
-        {!accountsReady
-          ? w.forgotNoAccounts
-          : owner
-            ? w.forgotOwner
-            : signedIn
-              ? w.forgotSignedIn(account.email)
-              : w.forgotSignedOut}
-      </Text>
+      {theirs ? (
+        <ShowItsYou
+          account={account}
+          beforeLeaving={startPinReset}
+          onDone={() => {
+            startPinReset();
+            setShown(true);
+          }}
+        />
+      ) : (
+        <Text role="body" tone="secondary" style={styles.center}>
+          {!accountsReady ? w.forgotNoAccounts : owner ? w.forgotOwner : w.forgotSignedOut}
+        </Text>
+      )}
       <Inline gap="3" justify="center" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
           {w.back}
         </Button>
-        {accountsReady ? (
+        {accountsReady && !theirs ? (
           <Button
             tone="accent"
             size="lg"
@@ -181,6 +277,7 @@ function ForgotPin({ onBack }: { readonly onBack: () => void }) {
               setLeaving(true);
               startPinReset();
               if (!signedIn) return router.replace({ pathname: '/signup', params: { next: here } });
+              // Signed in with some other account: the one that made the PIN logs in instead.
               try {
                 await ctrl.fetch(logOut);
               } finally {
@@ -215,7 +312,14 @@ export function MakePin({
   // A pad left open under another page, after a PIN was picked there, asks for that PIN instead.
   const email = account?.signedIn ? account.email : undefined;
   const allowed = () => replacing || mayPickPin(accountsReady, email);
-  if (!allowed()) return hasPin() ? <EnterPin onPass={onDone} /> : <SignInFirst />;
+  if (!allowed()) {
+    const owner = pinOwner();
+    const theirs = !owner || owner === account?.email.toLowerCase();
+    // Signed in from before, with no PIN or after Forgot: they show it's them first.
+    if (accountsReady && account?.signedIn && theirs && (!hasPin() || resettingPin()))
+      return <ShowItsYou account={account} onDone={recheck} />;
+    return hasPin() ? <EnterPin onPass={onDone} /> : <SignInFirst />;
+  }
   return (
     <Stack gap="4" align="center">
       <Heading level="2" size="md" style={styles.center}>
@@ -271,6 +375,7 @@ export function withQuery(
 }
 
 const styles = StyleSheet.create({
+  wide: { alignSelf: 'stretch' },
   center: { textAlign: 'center' },
   middle: { alignSelf: 'center' },
 });
