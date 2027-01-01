@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is the story of the night Barnaby the bear stayed awake.',
-  'Barnaby naps everywhere: in the bath, on the swing, in his soup.',
-  'Tonight is First Snow Night. “This year I will see it!” says Barnaby.',
-  'He sits on a comfy hill. Zzz. Oh dear. Help, {name}!',
-  'Barnaby joins in. His eyes are wide open! Then… zzz.',
-  'Cheddar waves cheese under his nose. Barnaby eats it, still asleep.',
-  'Luna howls. The owls hoot. The frogs croak. Barnaby snores.',
-  'Lumi glows bright. Barnaby hugs Lumi’s tail like a blanket. Zzz.',
-  '“BARNABY!” “Mmf. Is it snowing?” “Not yet.” Zzz.',
-  'Everyone is so tired now. {name} yawns and cuddles up to Barnaby.',
-  'Then Barnaby wakes up, wide awake. Everyone else is asleep!',
-  'At midnight, one snowflake falls and lands on his nose.',
-  'More snow falls. Barnaby watches over his sleeping friends.',
-  'In the morning, Barnaby tells them all about the first snowflake.',
-  '“How did you stay awake?” “I slept first!” says Barnaby.',
-  'That’s the story of the night Barnaby stayed awake. Barnaby? Zzz. Goodnight, {name}.',
+  'This is a story about Barnaby the bear. It’s about the night he stayed awake. “I’m awake!” says Barnaby.',
+  'But Barnaby falls asleep all the time. He falls asleep in the bath. He falls asleep on the swing. He even falls asleep in his soup!',
+  'Tonight the first snow of the year will fall. Barnaby is always asleep when it comes. “This time, I will stay awake and see it!” he says.',
+  'He sits down on a soft hill to wait for the snow. Zzz. Oh no! He’s asleep already! Can you help, {name}?',
+  'Barnaby joins in. It works! His eyes are wide open. Then he says, “I’ll close my eyes for just one second.” Zzz.',
+  'Cheddar the mouse has an idea. He holds some cheese by Barnaby’s nose. Barnaby eats the cheese, but he doesn’t wake up!',
+  'Now Luna the wolf pup howls as loud as she can. Awooo! She wakes up the owls and the frogs. But Barnaby doesn’t wake up.',
+  'Lumi the fox has a tail that lights up. Lumi makes it very bright. But Barnaby hugs the warm tail like a blanket! Zzz.',
+  'Let’s all shout! “BARNABY!” He opens one eye. “Is it snowing?” “Not yet.” “Okay,” he says. Zzz.',
+  'Now it’s very late, and everyone is tired. {name} does a big yawn and lies down next to Barnaby. Barnaby is so warm!',
+  'Then Barnaby opens his eyes. He had a good long nap, so he’s not sleepy at all. But now all his friends are asleep!',
+  'It’s the middle of the night. One little snowflake comes down from the sky. It lands right on Barnaby’s nose!',
+  'Then more and more snow comes down. Barnaby stays awake all night. He brushes the snow off his friends while they sleep.',
+  'In the morning, everything is white. “Oh no! We missed it!” says Luna. “I saw it!” says Barnaby. He tells them all about it.',
+  '“How did you stay awake?” asks Lumi. “I had my nap first!” says Barnaby. Everyone laughs.',
+  'So that was the night Barnaby stayed awake. Isn’t that right, Barnaby? Barnaby? Zzz. Goodnight, Barnaby. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

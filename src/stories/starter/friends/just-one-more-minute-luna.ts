@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is the Firefly Fair. Luna the star pup loves it so much.',
-  '“Five more minutes, then bed,” says Dream. Luna’s tummy feels tight.',
-  'Five more minutes. Five rides on the moon swing. “Just one more!”',
-  'Four more minutes. Four lanterns float up. “Just one more!”',
-  'Three more minutes. Three silly songs. “Just one more!”',
-  'Two more minutes. Two big hugs. “Just one more!”',
-  'One more minute. “NO! I don’t want it to end!” cries Luna.',
-  'Mochi the panda says, “Smell the flower. Blow out the candle.”',
-  '“When fun things end, it feels like they’re gone,” says Luna.',
-  '“Let’s keep the fun in our pockets,” says {name}.',
-  'Everyone says their favorite part of the fair.',
-  'Luna’s favorite was everyone being together.',
-  'Luna joins the stars into a picture of the fair!',
-  '“Goodnight means see you tomorrow,” says Dream.',
-  'A little firefly is sad. Luna shows her the pocket trick.',
-  'Three stars, two yawns, one hug. Goodnight, {name}.',
+  'Tonight there’s a fair in the meadow. It has lanterns, music and a swing that hangs from the moon! Luna the star pup loves it so much.',
+  '“In five minutes, it’s time for bed,” says Dream the bunny. She rings a little bell. Ding! Luna feels sad. She doesn’t want to go.',
+  'They have five minutes left. Luna goes on the moon swing five times. “Just one more!” she says. Ding! goes the bell.',
+  'Now they have four minutes left. Four paper lanterns float up into the sky. “Just one more!” says Luna. Ding!',
+  'Now they have three minutes left. They sing three silly songs with Barnaby the bear. “Just one more!” says Luna. Ding!',
+  'Now they have two minutes left. Luna gives everyone two big hugs. “Just one more!” she says. Ding!',
+  'Now they have one minute left. The music stops. The lights go out. “NO!” cries Luna. “I don’t want it to end!”',
+  'Mochi the panda sits down next to her. “Breathe with me,” says Mochi. “Breathe in, like you’re smelling a flower. Breathe out, like you’re blowing out a candle.”',
+  'Now Luna can talk. “When something fun is over, I’m sad,” she says. “It feels like it’s gone.”',
+  '“It’s not gone if you remember it,” says {name}. “Think about the part you liked best. Then we’ll pretend to put it in our pockets!”',
+  'So everyone picks the part they liked best. Dream picks the lanterns. Barnaby picks the silly songs. They put them in their pockets.',
+  '“I liked it best when we were all together,” says Luna. She puts that in her pocket, too.',
+  'Then Luna makes a picture in the sky with the stars. It’s a picture of the fair! Now they can see it every night.',
+  '“When we say goodnight, it’s not the end,” says Dream. “It means we’ll see each other tomorrow.” Luna’s tail starts to wag.',
+  'Then a little firefly starts to cry. “I don’t want the fair to end!” “I know how you feel,” says Luna. “I can show you how to keep it in your pocket.”',
+  '“Three stars. Two yawns. One hug,” says Luna. She rings the bell very softly. Ding! Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

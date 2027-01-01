@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lumi is making a welcome picnic. “I can do it all by myself!”',
-  'Lumi carries everything at once. Everything is going perfectly.',
-  '{name} walks by. “Can I help?”',
-  '“No thanks!” says Lumi. The cake slides onto Lumi’s head.',
-  'The wind takes the blanket. Lumi is a blanket burrito!',
-  'The lemonade pours into Lumi’s boot. Squelch!',
-  'Nova offers to help. “Nope!” Lumi makes squashed sandwiches.',
-  'Luna offers to count cups. “I’ll count! One, two, eleven…”',
-  'Lumi climbs a tall tree to hang the WELCOME sign.',
-  'Whoosh! Lumi is stuck upside down in the sign!',
-  'Lumi says in a tiny voice, “{name}, can you help me?”',
-  'Everyone helps. Lumi is safe!',
-  'Now everyone helps with the picnic. It’s fast!',
-  'Lumi’s tail glows brighter and brighter.',
-  'Now everything really is perfect.',
-  '“Can you help me yawn?” asks Lumi. Everyone laughs.',
+  'This is Lumi the fox. Lumi is making a picnic for all the friends. “I can do it all by myself!” says Lumi.',
+  'Lumi picks up the basket, the blanket, the lemonade, the cake and the big sign. That’s a lot to carry! Wobble, wobble.',
+  '{name} walks by and sees Lumi. “That looks very heavy,” says {name}. “Can I help you?”',
+  '“No, thanks! I can do it all by myself!” says Lumi. But then the cake falls. Plop! It lands on Lumi’s head.',
+  'Lumi puts the blanket down on the grass. Whoosh! The wind blows it up, and it wraps all around Lumi!',
+  'Next, Lumi pours the lemonade. It doesn’t go in the cups. It goes in Lumi’s boot! Now Lumi’s foot is all wet.',
+  'Nova the cat comes over. “Can I help you?” “No!” says Lumi. Lumi makes the sandwiches too fast, and they all get squished.',
+  '“I can count the cups,” says Luna the wolf pup. “I’ll do it myself!” says Lumi. “One, two, eleven…” Oh no! That’s not right!',
+  'Now there’s just one more thing to do. Lumi climbs up a very tall tree to hang up the sign. It says WELCOME.',
+  'Whoosh! The wind blows the sign, and it wraps around Lumi. Now Lumi is stuck in the tree, upside down!',
+  'Everyone looks up at Lumi. Then Lumi says in a very small voice, “{name}? Can you help me?”',
+  'Luna holds the tree so it doesn’t shake. Nova climbs up and pulls off the sign. Then Lumi jumps down to {name}. Lumi is safe!',
+  'Now everyone helps to make the picnic. Luna counts the cups. Dream the bunny fixes the cake. It doesn’t take long at all!',
+  'Then Lumi sees something. When friends help each other, the light in Lumi’s tail gets brighter and brighter!',
+  'They eat and laugh in the sun. It’s more fun when everyone helps! Then Lumi lies down for a happy nap.',
+  'Now Lumi asks for help all the time. “Can you help me eat this cupcake? Can you help me yawn?” {name} laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

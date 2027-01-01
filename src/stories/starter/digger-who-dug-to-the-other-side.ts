@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Scoop the little yellow digger digs in the sandbox with {name} and Luna. Dig, dig!',
-  '“If you dig far enough,” says Luna, “you come out on the other side of the world!” “Let’s go!” says Scoop.',
-  'Down they dig, past roots and right through a worm wedding! “Excuse us! Congratulations!”',
-  'They wake a sleepy mole in pajamas. “Shh! Nap time!” Scoop digs very quietly.',
-  'CLUNK! Scoop bumps a water pipe. PSSSH! Everyone gets wet. Luna turns the wheel to stop it.',
-  'Deeper still, they find a giant dinosaur bone and a cave of glowing crystals. Wow!',
-  'It gets warm. Then hot! “The middle of the world is hot like an oven!” says Luna.',
-  'They must go back up. But the tunnel is so long! Scoop puffs. “I’m too tired to climb.”',
-  '{name} remembers the water pipe. “Luna! Turn the wheel all the way on!”',
-  'WHOOSH! Water fills the tunnel. Scoop’s big bucket floats like a boat, up, up, up!',
-  'POP! They splash out into the sandbox. Now it is a splash pond! Everyone cheers.',
-  '{name} mails a letter to the other side of the world. A letter comes back: “I tried digging too!”',
+  'Scoop is a little yellow digger. He loves to dig in the sandbox with {name} and Luna the wolf pup. Dig, dig, dig!',
+  '“The world is round like a ball,” says Luna. “If we dig all the way down, we’ll come out on the other side!” “Let’s go!” says Scoop.',
+  'Down they go, under the ground. Oops! They dig right into a party. Two worms are getting married! “Sorry! Have a nice day!”',
+  'Then they wake up a mole in his pajamas. “Shh! I’m taking a nap!” he says. So Scoop digs very quietly.',
+  'CLUNK! Scoop hits a water pipe. Water sprays all over them! Luna turns a little wheel on the pipe, and the water stops.',
+  'They dig down some more. They find a giant dinosaur bone! Then they find a cave full of shiny purple stones. Wow!',
+  'Now it gets warm. Then it gets hot! “The middle of the world is as hot as an oven,” says Luna. “We can’t go that way!”',
+  'So they have to go back up. But they’re so far down! “I’m too tired to climb all that way,” says Scoop.',
+  '{name} thinks about the water pipe. “Water can lift us up! Luna, turn the wheel so the water comes out!”',
+  'WHOOSH! Water fills up the tunnel. They sit in Scoop’s big bucket. It floats on the water like a boat. Up, up, up!',
+  'POP! They come out at the top, back in the sandbox. Now it’s full of water, and all the kids jump in. Splash!',
+  'That night, {name} sends a letter to the other side of the world. A letter comes back! “I tried to dig to you, too!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

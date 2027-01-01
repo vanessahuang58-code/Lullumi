@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and the friends float home on a soft cloud.',
-  'A tiny planet spins round and round. It is so tired!',
-  'Little Snoozles live there. Their beds spin too!',
-  'Luna holds the planet gently. Whirr! It slips away.',
-  'Lumi makes funny faces. The planet giggles and spins faster.',
-  'Nova sings a lullaby. The planet’s eyes close… then pop open.',
-  'Dream listens with her long ears. Hee-hee-hee. Something tickles!',
-  '{name} peeks underneath. A little golden star is stuck there!',
-  'The planet is too round and wobbly to reach under.',
-  '{name} reads from a magic book. The words lift the planet up.',
-  'Dream wiggles the little star free.',
-  '“Sorry,” says the little star. “I got stuck playing tag!”',
-  'The planet slows down. Spin… spin… stop.',
-  'The Snoozles pull up their blankets and fall asleep.',
-  'The little planet dreams. Goodnight, little planet.',
+  '{name} is riding home on a soft cloud. Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup are there, too.',
+  'They see a tiny planet. It’s spinning around and around, very fast. “I’m so tired,” it says. “But I can’t stop spinning!”',
+  'Little round people live there. They’re called Snoozles. Their beds are spinning, too! “Please help us,” they say. “We can’t sleep!”',
+  'Luna has big paws. She tries to hold the planet still. But it’s going too fast! Whirr! It slips out of her paws.',
+  'Next, Lumi makes funny faces at the planet. The planet laughs and laughs. But that makes it spin even faster!',
+  'Next, Nova sings a soft song. The planet’s eyes start to close. Then, pop! Its eyes are open again.',
+  'Dream has long ears, so she can hear very well. She listens to the planet. Hee-hee-hee! “It’s laughing!” she says. “Something is tickling it!”',
+  '{name} looks under the planet. There’s a little gold star stuck there! Its points are tickling the planet. That’s why it can’t stop spinning!',
+  'They have to get the star out. But the planet is too round and too wobbly. Nobody can reach under it.',
+  '{name} has a magic book. When {name} reads it out loud, the words come out and glow. They float under the planet and lift it up!',
+  'Now Dream can reach the star. She wiggles it, very gently. Wiggle, wiggle, pop! The star is free!',
+  '“I’m sorry,” says the little star. “I was playing tag, and I got stuck!” Then it flies back home to the sky.',
+  'Nothing is tickling the planet now. So it goes slower and slower. Spin, spin, stop.',
+  'The Snoozles’ beds stop spinning, too. The Snoozles get under their blankets. They yawn, and they all go to sleep.',
+  'The little planet closes its eyes. Now it can sleep, too. The friends wave, and the cloud takes them home. Goodnight, little planet.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

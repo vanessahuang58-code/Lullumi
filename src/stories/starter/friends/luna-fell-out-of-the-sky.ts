@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Far, far away, past the moon, there is a little star. Hush.',
-  'Luna the star pup lives there. She likes to peek down.',
-  'One night she leans too far. Down, down, down she falls.',
-  'Plop. She lands in soft silver grass. Everything is big.',
-  '{name} looks out the window and sees a little glow.',
-  '{name} tiptoes out. “Hello, little light,” says {name}. Luna is scared.',
-  '“I fell,” says Luna. “I want to go home.” “I’m not scared!” Flick, flick goes her star.',
-  '“My star is so far away, it looks tiny,” says Luna.',
-  '{name} brings a ladder. It is much too short.',
-  'Luna hums. The stars join up into a twinkly path!',
-  'The path goes all the way home. Luna steps on.',
-  'She looks back at {name}. Goodbye is so hard.',
-  'Her star twinkles, as if to say, “I’m always here.”',
-  'So Luna stays. She helps a lost moth find home.',
-  'Every night, Luna says, “Goodnight, star.”',
-  'Hush now. Goodnight, Luna. Goodnight, {name}.',
+  'Far, far away, up past the moon, there’s a little star. A pup made of light sleeps next to it. Her name is Luna.',
+  'Luna likes to look down from the sky. She sees a meadow. She sees a small window, and a child is inside.',
+  'One night, she leans over too far. Oh no! Luna falls out of the sky. She falls slowly, like snow.',
+  'Plop! Luna lands in the soft grass. Everything is so big here. And now the sky is so far away.',
+  '{name} looks out the window and sees a little light in the grass. It goes on and off, on and off. What is it?',
+  '{name} goes outside to see. “Hello, little light,” says {name}. It’s Luna! She’s very scared.',
+  '“I fell down,” says Luna. “I want to go home. But I’m not scared!” Her star blinks. It always blinks when she says something that isn’t true.',
+  '“See that little star? That’s my home,” says Luna. “It’s really very big. It just looks small because it’s so far away.”',
+  '{name} gets a ladder, so that Luna can climb up to the sky. But the ladder is too short.',
+  'Then Luna hums a song. The stars hear it, and they line up to make a path of light!',
+  'The path goes all the way up to her star. Now Luna can go home! She puts one paw on it. Then she looks back at {name}.',
+  'Luna starts to cry. She wants to go home, but she doesn’t want to say goodbye to {name}. “I’m fine,” says Luna. Blink, blink goes her star.',
+  'Then her big star shines down on her. It’s like it says, “I’m always here. You can look up and see me every night.”',
+  'So Luna stays here with {name} for now. That same night, Luna meets a lost moth. She makes a path of stars to help it get home.',
+  'Now every night, Luna looks up at the sky. “Goodnight, star,” she says. And her star blinks back at her.',
+  'Luna didn’t have to say goodbye. She just says goodnight. Goodnight, Luna. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

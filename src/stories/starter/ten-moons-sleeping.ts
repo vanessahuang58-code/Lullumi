@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Ten little moons bounce on a soft cloud bed. Boing, boing!',
-  'One rolls out, plop, into the sea. Nine little moons.',
-  'One yawns a big yawn and drifts off. Eight little moons.',
-  'One tucks in under a star. Seven little moons.',
-  'One curls up thin and naps. Six little moons. “Not sleepy!” says the littlest moon.',
-  'One floats behind a pillow cloud. Five little moons.',
-  'One rests on a snowy mountain. Four little moons.',
-  'One rocks to sleep in the pond. Three little moons.',
-  'One drifts down to a quiet farm. Two little moons. “One more bounce?” asks the littlest.',
-  'One settles on {name}’s window sill. One little moon.',
-  'The last little moon says, “Goodnight, {name}. Goodnight.”',
-  '{name} and Luna are fast asleep. Hush now.',
+  'Ten little moons are bouncing on a cloud. Boing, boing! It’s time for bed! {name} and Luna the star pup count the moons as they go to sleep.',
+  'The first moon rolls off the cloud. Plop! It lands in the sea. The water rocks it to sleep. Now there are nine little moons.',
+  'The next moon does a big yawn. It floats away like a balloon. Now there are eight little moons.',
+  'The next moon is very small. It gets under a star. The star is like a warm blanket. Now there are seven little moons.',
+  'The next moon curls up and takes a nap. Now there are six little moons. “I’m not sleepy!” says the littlest moon.',
+  'The next moon is shy. It hides behind a soft cloud and goes to sleep there. Now there are five little moons.',
+  'The next moon lies down on top of a mountain. There’s soft snow up there. Now there are four little moons.',
+  'The next moon lies down in a pond. The water is very still. Now there are three little moons.',
+  'The next moon goes to sleep over a farm. Now there are two little moons. “Can I bounce one more time?” asks the littlest moon. Boing!',
+  'The next moon comes down to {name}’s window. It goes to sleep right there. Now there’s just one little moon.',
+  'It’s the littlest moon! It’s not bouncing now. It yawns. “Goodnight, {name},” it whispers. “Goodnight, Luna.”',
+  'Now all ten little moons are asleep. {name} and Luna are asleep, too. Shh. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'Ten little moons on a cloud so deep. Bounce, little moons! Who will sleep? {name} and Luna start to count.',
   'The round, silver moon rolls out. Plop! It lands in the sea and rocks on the waves. Nine little moons.',
   'The peach moon gives a great big yawn and drifts away like a balloon. Eight little moons on a cloud so deep. “I’m not sleepy,” says the littlest moon.',
-  'The tiny moon tucks in under a star, like a blanket made of light. Seven little moons.',
+  'The tiny moon tucks in under a star, like a blanket made of light. Seven little moons. It’s warm under there.',
   'The thin moon curls up into a smile and naps on the edge of the sky. Six little moons. “Can I have a drink?” asks the littlest moon.',
   'The shy moon floats behind a fat pillow cloud. Peekaboo, goodnight. Five little moons on a cloud so deep.',
   'The snowy moon settles on a mountaintop, white on white. Four little moons. Quieter now. “Is it morning yet?” asks the littlest moon.',

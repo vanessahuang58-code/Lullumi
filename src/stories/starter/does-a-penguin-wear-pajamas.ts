@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bedtime. But {name} has a question. “Does a penguin wear pajamas?”',
-  'No! Penguins have thick, tight feathers. Pajamas built right in!',
-  'Penguins huddle close to keep warm. {name} and Luna huddle too.',
-  '“Where do fish sleep?” Most fish rest with their eyes open.',
-  '“Do giraffes lie down?” Not much. Giraffes often nap standing up.',
-  '“Do flamingos sleep on one leg?” Often, yes! {name} tries. Wobble!',
-  'Sea otters sometimes hold paws while they sleep, so they don’t drift.',
-  'Bats sleep upside down, hanging by their feet. Not for {name}!',
-  'Ducks can sleep with one eye open, watching. Luna tries. Yawn.',
-  'Koalas sleep most of the day, eighteen hours or more!',
-  'Penguins, fish, giraffes, otters, ducks, koalas. All sleepy now.',
-  'Last question: who’s ready for bed? {name} is. Goodnight.',
+  'It’s bedtime. {name} has pajamas on. But {name} has a question. “Does a penguin wear pajamas?”',
+  'No! A penguin has lots and lots of feathers. They keep the penguin warm, so it doesn’t need any pajamas.',
+  'When it’s very cold, penguins stand close together to get warm. {name} and Luna the star pup get close together, too.',
+  '“Where do fish sleep?” They sleep in the water. Most fish can’t close their eyes, so they sleep with their eyes open!',
+  '“Do giraffes lie down to sleep?” Not very much. They often take a little nap standing up!',
+  '“Do flamingos sleep on one leg?” Yes, a lot of the time! {name} stands on one leg, too. Whoa! Don’t fall!',
+  'Sea otters sleep on top of the water. Sometimes they hold paws, so the water can’t pull them away from each other.',
+  'Bats sleep upside down! They hold on with their feet. {name} tries to hang upside down, too. No, that’s not comfy!',
+  'Ducks can sleep with one eye open. The open eye looks out for danger. Luna tries it, but both her eyes close.',
+  '“Who sleeps the most?” Koalas sleep a lot! They sleep in a tree almost all day and all night.',
+  'Now all the animals are sleepy. The penguins, the fish, the giraffes and the ducks. Luna is asleep already!',
+  '{name} has one last question. “Who is ready for bed?” {name} is! Close your eyes. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

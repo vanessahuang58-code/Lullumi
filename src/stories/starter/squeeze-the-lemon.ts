@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and Luna the wolf pup build a tall, tall tower.',
-  'CRASH! It falls down. Luna feels mad, mad, MAD!',
-  '{name} sings, “Squeeze a lemon tight and count to four!”',
-  'Squeeze! One, two, three, four. The mad drips away.',
-  'Then Bosco the bear cub, humming with his eyes shut, takes Luna’s turn!',
-  'Luna wants to roar. {name} sings the lemon song again.',
-  '“Bosco, it was my turn,” says Luna. Bosco opens his eyes. “Oops! Sorry!”',
-  'Plop! Luna’s lemon lolly falls in the sand. Mad again!',
-  'But this time, Luna sings the lemon song all alone!',
-  '{name} shares half a lolly. Luna feels better.',
-  'By the gate grows a lemon tree. A real lemon!',
-  '{name} and Luna squeeze it into lemonade. “Ahhh,” says Luna.',
+  '{name} and Luna the wolf pup are at the park. They’re making a tall tower out of blocks. Luna puts a big red block on top.',
+  'CRASH! The tower falls down! Luna’s ears get hot. She feels mad, mad, MAD!',
+  '{name} knows a song that helps. “When you feel so mad you want to roar, squeeze a lemon tight and count to four!”',
+  'Luna makes believe she has a lemon. She squeezes her paws tight. One, two, three, four. Then she lets go. Now she’s not so mad! They build a new tower.',
+  'Next, Luna waits for her turn on the swing. But Bosco the bear cub gets on first! He’s humming with his eyes shut, so he doesn’t see her.',
+  'Luna is mad again. She wants to roar! So {name} starts to sing, and Luna sings, too. She squeezes her paws. One, two, three, four.',
+  'Now Luna can use her words. “Bosco, it was my turn.” Bosco opens his eyes. “I’m sorry! I didn’t see you. You can go first.”',
+  'Then it’s snack time. Luna has a lemon ice pop. Plop! It falls in the sand. Now Luna is so, so mad!',
+  '{name} is going to sing. But Luna sings all by herself! She squeezes her paws and counts to four.',
+  'Luna isn’t mad now, but she’s still a little sad. So {name} gives her half of another ice pop. That helps!',
+  'On the way home, they see a lemon tree. There’s a real lemon on the grass!',
+  'At home, they squeeze the real lemon and make lemonade. Yum! “Next time you feel mad,” says Luna, “I’ll sing the song for you.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'In the sandpit at Thimble Park, {name} and Luna the wolf pup build a block tower. Up, up, up it goes. Luna always puts the big red block on top.',
   'The red block wobbles… CRASH! Luna’s ears go hot. Her tail goes stiff. She feels mad, mad, MAD!',
   '{name} sings a little song: “When you feel so mad you want to roar, squeeze a lemon tight and count to four!”',
-  'Luna squeezes a pretend lemon in her paws. One, two, three, four. She lets go, and the mad drips away.',
+  'Luna squeezes a pretend lemon in her paws. One, two, three, four. She lets go, and the mad drips away. Squeezing and counting give a big, hot mad somewhere to go.',
   'Then it’s time for the Big Red Swing. Luna waits and waits. But Bosco the bear cub, humming with his eyes shut, jumps on first!',
   'Luna’s tail goes stiff again. She wants to roar. {name} starts the song, and Luna joins in. Squeeze! One, two, three, four.',
   'Now Luna can find her words. “Bosco, it was my turn.” “Oops!” says Bosco. “I hum with my eyes shut. Sorry! You go first.”',

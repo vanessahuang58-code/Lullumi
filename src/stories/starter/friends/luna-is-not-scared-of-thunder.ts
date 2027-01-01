@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'My name is Luna. I am a wolf. I am NOT scared of thunder.',
-  'It is a sleepover in my den. I count everyone: one, two, three, four.',
-  'Rumble, rumble. I am not scared. My tail is just cold.',
-  'Flash! I am not hiding. I am checking the blankets.',
-  'I am under the bed. I am checking for… dust.',
-  'Bramble the hedgehog curls into a ball. “Don’t worry,” I say. “I’m brave.”',
-  'BOOM! I jump so high, I land on Lumi.',
-  'Okay. Maybe I am a little bit scared.',
-  '{name} holds my paw. “Brave is being scared together,” says {name}.',
-  '“Count from the flash to the boom,” says {name}. I am great at counting!',
-  'Flash. One, two, three… BOOM. Next time: one, two, three, four, five… boom.',
-  'The numbers are getting bigger. The storm is going away!',
-  'I lift my nose and howl. Owoooo! That means, “I’m here!”',
-  'Far away, my family howls back. “We’re here too!”',
-  'The rain stops. The stars come out.',
-  'I count my friends again. All here. Goodnight, {name}.',
+  'My name is Luna. I’m a wolf pup. I’m very brave. And I am NOT scared of thunder!',
+  'My friends are sleeping over at my den tonight. I count them. Lumi is one. Bramble is two. {name} is three. And I’m four!',
+  'Rumble, rumble! That’s thunder. I’m not scared. I put my tail between my legs because it’s cold. That’s all!',
+  'Flash! That’s lightning. I go behind the curtain. I’m not hiding! I just want to look at the curtain.',
+  'Now I’m under the bed. I’m not hiding! I’m looking for dust. There’s a lot of it, so I’ll stay here.',
+  'Bramble the hedgehog is scared, so she rolls up in a ball. “Don’t be scared,” I say from under the bed. “I’m very brave!”',
+  'BOOM! That was so loud! I jump up as high as I can, and I land on top of Lumi. “Oof!” says Lumi.',
+  'Everyone looks at me. I take a big breath. “Okay,” I say. “Maybe I am a little bit scared of thunder.”',
+  '{name} holds my paw. “That’s okay,” says {name}. “You can be scared and brave at the same time. We’ll be brave together. Counting helps!”',
+  '“When you see the flash, start to count,” says {name}. “Stop when you hear the boom.” I can do that! I’m great at counting!',
+  'Flash! One, two, three… BOOM! Then it comes again. Flash! One, two, three, four, five, six… boom.',
+  '“I counted more this time!” I say. “That means the storm is going away,” says {name}. “The more you count, the farther away it is!”',
+  'Now I feel brave. I put my nose up and howl. Owoooo! When a wolf does that, it means “I’m here! Where are you?”',
+  'Then I hear a howl from far away. Owoooo! It’s my family! “We’re here!” they say. I’m not alone.',
+  'The rain stops. I can’t hear the thunder anymore. The clouds go away, and now I can see the stars.',
+  'I count my friends one more time. One, two, three, four. We’re all here. I was scared, and I was brave. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

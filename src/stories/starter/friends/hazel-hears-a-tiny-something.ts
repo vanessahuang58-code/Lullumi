@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hazel the owl hears everything: the (tick) of a beetle, the (hush) of a leaf.',
-  'Hazel likes quiet. She talks in a whisper.',
-  'Tonight’s Moonlight Party is LOUD. BOOM! AWOOO! {name} is there too!',
-  'It’s too much for Hazel. She puts on her fluffy earmuffs.',
-  '“Hazel is boring,” says Cheddar. That isn’t kind. Or true.',
-  'Under all the BOOMs, Hazel hears something tiny: (peep).',
-  '“Everyone, please be quiet!” whispers Hazel. Nobody hears.',
-  'Hazel waves her wings. {name} sees her pointing at her ears.',
-  '“Let’s play STATUES!” shouts {name}. Everybody freezes.',
-  'Silence. (peep… peep…) “Under the big fern!” whispers Hazel.',
-  'Hazel flies down without a sound. A baby wren fell from her nest!',
-  '“My nest is too high,” peeps the wren. Hazel knows the tree.',
-  'Up, up, up, quiet as moonlight. The baby wren is home.',
-  '“Sorry I said you were boring,” says Cheddar. “You have super ears!”',
-  'Now it’s a Whisper Party. Hazel takes off her earmuffs.',
-  'Far away, a tiny wren goes (peep). That means goodnight, {name}.',
+  'Hazel is an owl. She can hear everything! She can hear a bug walk. She can hear a leaf fall down.',
+  'Hazel’s ears are so good that loud sounds hurt them. So she likes it when it’s quiet. She always whispers.',
+  'But tonight there’s a big party, and it’s LOUD! BOOM, BOOM go the drums. AWOOO sings Luna the wolf pup. {name} is there, too.',
+  'It’s too loud for Hazel. She puts on her earmuffs to keep the sound out. Then she sits up in a tree, all alone.',
+  '“Hazel is no fun,” says Cheddar the mouse. That’s not nice, and it’s not true. And Hazel heard him!',
+  'Then Hazel hears another sound. It’s very, very small. (peep) The party is so loud that nobody else can hear it.',
+  '(peep… peep…) Someone is scared! “Please be quiet!” says Hazel. But she only whispers, so nobody hears her.',
+  'So Hazel waves her wings up and down. {name} looks up and sees Hazel. Hazel is pointing at her ears. What does she want?',
+  '{name} thinks, “Hazel wants us to be quiet!” So {name} shouts, “Let’s play a game! When the drums stop, nobody can move or talk!”',
+  'The drums stop. Now it’s very quiet. Hazel listens. (peep… peep…) “It’s coming from under that big plant!” she whispers.',
+  'Hazel flies down to look. It’s a baby wren! A wren is a very small bird. She fell out of her nest.',
+  '“My nest is up there,” says the baby wren. “I can’t fly yet.” “I know that tree,” says Hazel. “I can take you home.”',
+  'Hazel flies up, up, up to the top of the tree. She puts the baby wren back in the nest. Now the baby is safe with her mom.',
+  '“I’m sorry I said you were no fun,” says Cheddar. “You heard the baby wren when we couldn’t. Your ears are super!”',
+  'Now they have a quiet party. They whisper their songs and dance on their toes. Hazel takes off her earmuffs. She loves it!',
+  'Far away in her nest, the baby bird goes (peep). That’s how she says goodnight. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

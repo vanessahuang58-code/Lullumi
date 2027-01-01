@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bramble the hedgehog always has a question. It starts with “What if…?”',
-  'Her backpack has a rope, an umbrella, bandages and a spare sock. Just in case.',
-  '“Ready, {name}?” asks Lumi. “What if it rains?” asks Bramble. “Then we splash!”',
-  '“What if we get lost?” “Then I’ll howl, and you’ll find me,” says Luna.',
-  '“What if there’s a bear?” “There is,” says Barnaby. “It’s me. Hello.”',
-  '“What if the Big Oak is gone?” Bramble curls into a ball. And rolls!',
-  'Down the hill, right through a blackberry bush. Now her spines are full of berries!',
-  'Bramble shares the blackberries. Hedgehogs have thousands of spines. That’s lots of berries!',
-  'At the stream, the stones are slippery. “What if someone falls in?”',
-  'Out comes the rope! Everyone holds on and crosses safely.',
-  '{name} asks a what-if too. “What if… it’s wonderful?” Bramble blinks.',
-  '“What if the Big Oak is still there?” says Bramble. “What if there’s a swing?”',
-  'There it is: the Big Oak! And there IS a swing!',
-  'It rains a little. Bramble’s umbrella covers everyone. Then they splash!',
-  'On the way home, Bramble asks, “What if we do this again tomorrow?”',
-  '“What if we do?” says {name}. See you tomorrow, {name}!',
+  'This is Bramble the hedgehog. She worries a lot. She always asks, “What if?” What if this? What if that?',
+  'Today the friends are going for a walk to a big tree. Bramble has a rope, an umbrella and a sock in her bag. “What if we need them?”',
+  '“Are you ready, {name}?” asks Lumi the fox. “What if it rains?” asks Bramble. “Then we’ll splash in the puddles!” says Lumi.',
+  'Off they go. “What if we get lost?” asks Bramble. “Then I’ll howl,” says Luna the wolf pup. “You’ll hear me, and you’ll find me.”',
+  '“What if there’s a bear?” asks Bramble. “There is a bear,” says Barnaby. “It’s me! Hello!” Bramble laughs a little.',
+  'Now they’re on top of a hill. “What if the big tree is gone?” Bramble is so worried that she rolls up in a ball. Then the ball starts to roll!',
+  'She rolls down the hill and right into a berry bush. She has pointy spines all over her back. Now there are berries stuck on them!',
+  'Everyone runs down to her. “Are you okay?” “Yes! Look, I have snacks!” says Bramble. They all eat the berries off her back.',
+  'Then they have to cross some water. They walk on the stones, but the stones are wet. “What if someone falls in?” asks Bramble.',
+  'Bramble has a rope in her bag! They all hold on to it, and nobody falls in. “I’m glad you asked what if,” says Dream the bunny.',
+  '“Can I ask a what if, too?” says {name}. “What if it’s wonderful?” Bramble stops. She never thought of that!',
+  'So Bramble tries it. “What if the big tree is still there?” she says. “What if it has a swing?” says {name}.',
+  'And there it is! The big tree is still there. And look! It does have a swing!',
+  'They have a picnic under the tree. Then it starts to rain! Everyone gets under Bramble’s umbrella. Then they splash in the puddles.',
+  'Now it’s time to go home. Bramble still asks what if. But now she says, “What if we do this again tomorrow?”',
+  '“What if we do?” says {name}. Now that’s a happy what if! See you tomorrow, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
