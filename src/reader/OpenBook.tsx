@@ -18,7 +18,7 @@ const coverPastPage = 24;
 const coverBelowPage = 22;
 const coverAbovePage = 10;
 /** Room an open book needs beyond its page's right edge, and its foot. */
-export const bookEdge = { side: coverPastPage + 4, foot: coverBelowPage + 14 } as const;
+export const bookEdge = { side: coverPastPage + 4, foot: coverBelowPage + 34 } as const;
 /** The sheets drawn under the page on top, on both sides together. */
 const sheets = 16;
 const fewestSheets = 3;
@@ -126,7 +126,7 @@ export function OpenBook({
           style={[
             styles.leaf,
             turning && styles.solid,
-            turning && motion.turning,
+            turning && (spread ? motion.turningInSpread : motion.turning),
             turning?.to === 'right' && styles.reversed,
           ]}
         >
@@ -215,8 +215,9 @@ function Sheets({
         {
           // One box with many hard shadows: lighter for a phone than a box for each sheet.
           boxShadow: Array.from({ length: count }, (_, i) => {
-            const out = i + 1;
-            return `${side * out * 1.2}px ${out * 1.05}px 0 ${i % 2 ? light : line}`;
+            const [color, out, down] = [i % 2 ? light : line, side * (i + 1) * 1.2, (i + 1) * 1.05];
+            // The second one reaches back to the spine.
+            return `${out}px ${down}px 0 ${color}, 0 ${down}px 0 ${color}`;
           }).join(', '),
         },
       ]}
@@ -254,7 +255,7 @@ const clothOf = ({ cloth: [light, cloth, shade] }: BookTone) => ({
 
 /** The board's thick edge, seen from a little above, and the shade the book casts. */
 const thickness = ({ edge }: BookTone) => ({
-  boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 ${edge}, 0 4px 0 ${edge}, 0 6px 0 ${edge}, 0 8px 0 ${edge}, 0 24px 44px 4px rgba(10, 2, 51, 0.5)`,
+  boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 ${edge}, 0 4px 0 ${edge}, 0 6px 0 ${edge}, 0 8px 0 ${edge}, 0 14px 20px rgba(10, 2, 51, 0.45)`,
 });
 
 /** The closed book's back, seen from the side until the cover is well open. */
@@ -450,6 +451,18 @@ const opens = {
   animationFillMode: 'both',
 } as const;
 
+const turningFrom = (perspective: number) =>
+  css.keyframes({
+    '0%': { transform: [{ perspective }, { rotateY: '0deg' }] },
+    '100%': { transform: [{ perspective }, { rotateY: '-180deg' }] },
+  });
+
+const turns = {
+  animationDuration: `${turnMs}ms`,
+  animationTimingFunction: softly,
+  animationFillMode: 'both',
+} as const;
+
 const motion = css.create({
   settling: { ...opens, animationName: lyingDown('0%') },
   // Closed, it is only the right half, so it starts in the middle.
@@ -473,13 +486,7 @@ const motion = css.create({
   coverOpening: { ...opens, animationName: over(5, 0.5) },
   firstSheet: { ...opens, animationName: over(3, 2), animationDelay: `${openAt + 0.4}s` },
   secondSheet: { ...opens, animationName: over(1.5, 3.5), animationDelay: `${openAt + 0.72}s` },
-  turning: {
-    animationName: css.keyframes({
-      '0%': { transform: [{ perspective: 2000 }, { rotateY: '0deg' }] },
-      '100%': { transform: [{ perspective: 2000 }, { rotateY: '-180deg' }] },
-    }),
-    animationDuration: `${turnMs}ms`,
-    animationTimingFunction: softly,
-    animationFillMode: 'both',
-  },
+  turning: { ...turns, animationName: turningFrom(2000) },
+  // From further away, so a big page stays inside the window.
+  turningInSpread: { ...turns, animationName: turningFrom(4000) },
 });

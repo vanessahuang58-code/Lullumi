@@ -8,6 +8,9 @@ import { StepStanding } from './shownStep';
 /** A finger that goes this far sideways, and mostly sideways, turns the page. */
 const swipeFrom = 48;
 
+/** How many steps before and after the one showing wait out of sight. */
+const ready = 2;
+
 /** A step on its way: the page between it and the step at `other` is turning over. */
 export interface Turn {
   readonly other: number;
@@ -19,7 +22,8 @@ export interface Turn {
  * A book's steps, one showing at a time, which a sideways swipe turns too.
  * While a page turns, both steps show, the earlier one on top with its page
  * going over. Silk's `Pager` slides its pages past instead, so it isn't used here.
- * The others stay ready out of sight, so their pictures are there at once.
+ * The nearest others wait out of sight, so their pictures are there at once; the
+ * rest aren't drawn, which keeps a long book light on a phone.
  */
 export function PageTurner({
   current,
@@ -52,14 +56,16 @@ export function PageTurner({
   }, [from, current]);
 
   const touch = useRef<{ x: number; y: number }>(undefined);
-  const start = ({ nativeEvent: { pageX, pageY, touches } }: GestureResponderEvent) => {
+  const start = ({ nativeEvent: { touches, changedTouches } }: GestureResponderEvent) => {
+    const [finger] = changedTouches;
     // Two fingers zoom.
-    touch.current = touches.length > 1 ? undefined : { x: pageX, y: pageY };
+    touch.current = finger && touches.length < 2 ? { x: finger.pageX, y: finger.pageY } : undefined;
   };
-  const end = ({ nativeEvent: { pageX, pageY } }: GestureResponderEvent) => {
-    if (!touch.current) return;
-    const across = pageX - touch.current.x;
-    const down = pageY - touch.current.y;
+  const end = ({ nativeEvent: { changedTouches } }: GestureResponderEvent) => {
+    const [finger] = changedTouches;
+    if (!touch.current || !finger) return;
+    const across = finger.pageX - touch.current.x;
+    const down = finger.pageY - touch.current.y;
     touch.current = undefined;
     if (Math.abs(across) < swipeFrom || Math.abs(across) < 2 * Math.abs(down)) return;
     const to = current + (across < 0 ? 1 : -1);
@@ -78,6 +84,7 @@ export function PageTurner({
     >
       {Array.from({ length: count }, (_, at) => {
         const shown = at === current;
+        if (Math.abs(at - current) > ready && at !== from) return null;
         return (
           <View
             key={at}
