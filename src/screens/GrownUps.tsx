@@ -10,8 +10,8 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Link, Stack as Screen, type Href } from 'expo-router';
-import { Suspense, useEffect, useState } from 'react';
+import { Link, Stack as Screen, useFocusEffect, type Href } from 'expo-router';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { ChangePassword } from '@/account/ChangePassword';
@@ -74,6 +74,8 @@ const confirmMs = 4000;
 export function GrownUps() {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
+  // Another page leaves this one waiting underneath, and a child's back arrow leads here again.
+  useFocusEffect(useCallback(() => () => setOpen(false), []));
   return (
     <SkyPage>
       <Screen.Screen options={{ title: 'Settings' }} />
