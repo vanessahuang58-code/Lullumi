@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lantern Meadow was dark and empty. {name} made a wish: “I wish for friends.”',
-  'The wish landed on a fox. Lumi’s tail glowed and lit a lantern. One!',
-  'The glow made Luna lean down from the sky, and tumble! Two!',
-  'Luna’s starlight made a path, and Dream hopped along it. Three!',
-  'Dream spilled cheese crumbs. Sniff, sniff! Here came Cheddar. Four!',
-  'Cheddar’s squeak woke Barnaby. His yawn made Luna howl. Five!',
-  'The howl brought Nova down from the rooftops. Six!',
-  'Nova’s tail tickled the moonflowers. Out flew Dot, Dash and Dusk. Nine!',
-  'Their glow called Lulu. Hazel heard the fireflies and came. Eleven!',
-  'Then came Mimi, Bramble, Gumdrop and Mochi, slowly and quietly. Fifteen!',
-  'Then Maple, Pip, Homer and Merlin, quickly and loudly. Nineteen!',
-  'Rory’s roar called Braille, Hypa and Nori. BOOM! That was Tiny. Twenty-four!',
-  'Then two rare visitors: Sparky the dragon, PLOMP, and Opal the unicorn.',
-  '“How did we all get here?” They traced it back, to the very first wish.',
-  'Everyone turned to {name}. “You wished for friends,” said Luna. “Here we are.”',
-  'Now they sleep under the lanterns, one big pile of friends. Goodnight, {name}.',
+  'A long time ago, nobody lived in Lantern Meadow. It was dark and quiet. Then {name} came and made a wish. “I wish for friends.”',
+  'The wish floated through the air. It landed on Lumi the fox! Lumi’s tail started to glow, and it lit up a lantern. One friend!',
+  'Luna the star pup saw the light from up in the sky. She leaned over to look, and she fell down! Two friends!',
+  'Luna’s star made a path of light on the ground. Dream the bunny saw the path and hopped along it. Three friends!',
+  'Dream was so happy that she jumped. Cheese fell out of her pocket! Cheddar the mouse smelled it and came to eat. Four friends!',
+  'Cheddar squeaked so loud that he woke up Barnaby the bear. Barnaby’s big yawn made Luna howl. Awooo! Five friends!',
+  'Nova the cat was up on a roof. She heard the howl and came down to see who was so loud. Six friends!',
+  'Nova’s tail brushed some flowers. Three moths were asleep in them! Out flew Dot, Dash and Dusk. Nine friends!',
+  'The moths glow. Lulu the firefly saw them and came to glow, too. Then Hazel the owl heard Lulu’s little wings. Eleven friends!',
+  'Then four quiet friends came, nice and slow. They were Mimi the turtle, Bramble the hedgehog, Gumdrop the koala and Mochi the panda. Fifteen friends!',
+  'Then four loud friends came, very fast! They were Maple the red panda, Pip the penguin, Homer the otter and Merlin the eagle. Nineteen friends!',
+  'Rory the lion did a big, happy roar. Braille, Hypa and Nori heard it from the water and came up. BOOM! Here’s Tiny the dinosaur! Twenty-four friends!',
+  'Then two more friends came. PLOMP! Sparky the dragon fell out of the clouds. And Opal the unicorn walked out of the moonlight.',
+  '“How did we all get here?” asked Lumi. They thought and thought. Each friend came because of the one before. And it all started with one wish!',
+  'Everyone looked at {name}. “You wished for friends,” said Luna. “So here we are!” Now the meadow is never dark or quiet.',
+  'Every night, all the friends sleep close together under the lanterns. Goodnight, friends. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

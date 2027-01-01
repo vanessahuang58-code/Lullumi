@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Gumdrop: “Hello. I’m Gumdrop. I will not eat that.” Lumi: “Eat what?” Gumdrop: “Anything.”',
-  'Lumi: “It’s the party! Everyone brings food!” Gumdrop: “I brought leaves.”',
-  '{name}: “Hi, Gumdrop! What’s in your bowl?” Gumdrop: “Leaves. Want one?”',
-  'Dream: “Try my carrot cake!” Gumdrop: “No, thank you.”',
-  'Cheddar: “Cheese? Moon cheese?” Gumdrop: “No, thank you.”',
-  'Homer: “Fish soup!” Gumdrop: “Absolutely not.”',
-  'Barnaby: “Honey?” Gumdrop: “No.” Barnaby: “More for me.”',
-  'Dream: “Why won’t you try anything?” Gumdrop: “I’m not being rude…”',
-  '{name}: “Gumdrop, why only leaves?”',
-  'Gumdrop: “Koalas eat eucalyptus leaves. Other food hurts my tummy.” All: “Oh.”',
-  'Dream: “Sorry I kept asking.” Gumdrop: “That’s okay. I only eat leaves from MY tree.”',
-  '{name}: “Let’s all eat our favorites, together!” Lumi: “A favorites feast!”',
-  'Luna: “I brought new eucalyptus leaves!” Gumdrop: “From another tree?”',
-  'Gumdrop: “One tiny bite.” Munch, munch. All: “Well?”',
-  'Gumdrop: “It’s… fine.” All: “HOORAY!” Gumdrop: “Please stop cheering.”',
-  '{name}: “Same time tomorrow?” Gumdrop: “Yes. I’ll bring leaves.” All: “Of course.”',
+  'Gumdrop: “Hello. I’m Gumdrop. I’m a koala. I will not eat that.” Lumi: “Eat what?” Gumdrop: “Anything you have.”',
+  'Lumi: “But it’s a party! Everyone brought food to share!” Gumdrop: “I brought my own food. I brought leaves.”',
+  '{name}: “Hi, Gumdrop! What’s in your bowl?” Gumdrop: “Leaves. They’re very good. Do you want one?”',
+  'Dream: “Hi, Gumdrop! I made a carrot cake. Do you want some?” Gumdrop: “No, thank you.”',
+  'Cheddar: “Do you want some cheese? This one looks like the moon!” Gumdrop: “It’s very nice. But no, thank you.”',
+  'Homer: “Do you want some fish soup? It has a fish in it!” Gumdrop: “No! No fish for me.”',
+  'Barnaby: “Do you want some honey?” Gumdrop: “No, thank you.” Barnaby: “Okay. Then I can eat it all!”',
+  'Dream: “We all want to share with you. Why won’t you try anything?” Gumdrop: “I’m not trying to be mean…”',
+  '{name}: “We’re not mad, Gumdrop. We just want to know. Why do you only eat leaves?”',
+  'Gumdrop: “I’m a koala. Koalas eat leaves. If I eat other food, my tummy hurts.” Everyone: “Oh! Now we know!”',
+  'Dream: “I’m sorry I kept asking you.” Gumdrop: “That’s okay. And I only like the leaves from MY tree.”',
+  '{name}: “I know! We can all eat together. Everyone can eat the food they like best!” Gumdrop: “I like that idea!”',
+  'Luna: “Gumdrop, I found some new leaves for you!” Gumdrop: “Did they come from my tree?” Luna: “No. Do you want to try one?”',
+  'Gumdrop: “Okay. I’ll take one very small bite.” Munch, munch, munch. Everyone: “Well? Do you like it?”',
+  'Gumdrop: “It’s… okay.” Everyone: “HOORAY! You tried something new!” Gumdrop: “Please stop cheering. It was just a leaf.”',
+  '{name}: “Let’s have a party again tomorrow! What will you bring?” Gumdrop: “Leaves.” Everyone: “We knew you would say that!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

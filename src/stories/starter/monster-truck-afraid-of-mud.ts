@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mudbuster is the biggest monster truck in town. {name} and Luna help keep him shiny.',
-  'A poster says: THE GREAT MUDDY RACE! Mudbuster gulps. “Mud? I have never touched mud!”',
-  'On race day, Mudbuster wears rain boots on all four wheels. He holds an umbrella, too.',
-  'Ready, set, go! The other trucks splash through the mud. Mudbuster tiptoes around it.',
-  'He hops over a puddle. Boing! He lands in a haystack. Hay everywhere!',
-  'He drives backward around the puddles and ends up at the snack tent. Oops!',
-  'Near the finish is the biggest, gloopiest mud puddle. A little lamb is stuck in it! “Baa!”',
-  'Mudbuster’s wheels shake. The mud is so gloopy. But the lamb is so small.',
-  '{name} points to a sign: BUBBLE BATH FOR EVERY TRUCK! “The mud washes off!”',
-  'SPLOOSH! Mudbuster drives right in. The lamb hops on his bumper. Got you!',
-  'They cross the finish line, muddy all over. “Hey,” says Mudbuster. “Mud is FUN!”',
-  'Then comes the bubble bath. Now Mudbuster splashes in every puddle he can find!',
+  'Mudbuster is a monster truck. He’s the biggest truck in town, and he’s very shiny. {name} and Luna the wolf pup help him stay clean.',
+  'One day, they see a sign. It says: THE GREAT MUDDY RACE! Mudbuster is scared. “I don’t like mud! What if it’s sticky?”',
+  'On the day of the race, Mudbuster has a plan to stay clean. He puts boots on all four wheels. He has an umbrella, too!',
+  'Ready, set, go! The other trucks drive right through the mud. Splash! But Mudbuster goes around it, very slowly.',
+  'He sees a big puddle. He tries to jump over it. BOING! He lands in a pile of hay! Now there’s hay all over him.',
+  'Then he tries to drive backward, so he can see the mud behind him. Oops! He goes the wrong way and drives into the snack tent!',
+  'Now he’s almost at the end of the race. But there’s a very big mud puddle, and a little lamb is stuck in it! “Baa! Help!”',
+  'Mudbuster looks at the mud. His wheels shake. He’s so scared! But the little lamb is scared, too.',
+  '{name} sees a sign. It says: BUBBLE BATH FOR EVERY TRUCK! “Look, Mudbuster! If you get muddy, you can wash it off!”',
+  'So Mudbuster drives right into the mud. SPLOOSH! Now there’s mud all over him. The lamb climbs up on him. She’s safe!',
+  'They get to the end of the race. They’re so muddy! “Hey!” says Mudbuster. “Mud isn’t scary. Mud is FUN!”',
+  'Then he has his bubble bath, and he’s clean again. But now he loves mud! He splashes in every puddle he sees.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

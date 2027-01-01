@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hello! Tonight I’m not a book. I’m a TV show! Tap your nose!',
-  'Da-da-DAAA! Welcome to The {name} Show, with Luna the star pup!',
-  'Episode one: The Jungle Chase! Run! Swing on a vine! Got the slipper!',
-  'That was GOOD. Please, just one more episode? Say yes!',
-  'Episode two: The Slow Boat. {name} and Luna drift… and drift…',
-  'Ooh, drifty. One more? Whisper “one more.” Not sleepy. Yaaawn.',
-  'Episode three: Luna yawns. The end. That was the whole episode.',
-  'I am NOT sleepy. Show me your biggest yawn. Oh. Me too.',
-  'Okay. One last episode. The best one. Rub your eyes to dim the lights.',
-  'The final episode: “{name} Goes to Sleep.” Snuggle in.',
-  'Nothing happens. That’s the best part. Breathe in… and out…',
-  'No more episodes. Not even one. Click. Goodnight, {name}.',
+  'Hello! Tonight I’m not a book. I’m a TV show! Do you want to turn me on? Then tap your nose!',
+  'Da-da-DAAA! It’s The {name} Show! Here’s {name}! And here’s Luna the star pup. She runs around and around when she’s happy.',
+  'Here’s the first show! Run through the jungle! Swing on a vine! Jump over the river! Hooray, we got the slipper back! The end!',
+  'Wow, that was so good! Can we watch just one more? Please? Say yes! Did you say yes? I think you did!',
+  'Here’s the next show. {name} and Luna are in a boat. It goes very, very slowly down the river. A frog waves to them.',
+  'That was nice and slow. Can we watch one more? Whisper “one more.” I’m not sleepy. Yawn! No, not at all.',
+  'Here’s the next show. Luna opens her mouth. Yaaawn. She closes it. The end! That was the whole show.',
+  'That was very short! I’m still not sleepy. Are you? Show me your biggest yawn. Oh! Now I’m yawning, too.',
+  'Okay. We can watch one more, and then it’s time for bed. Rub your eyes, and the lights will go down.',
+  'This is the last show. It’s called “{name} Goes to Sleep.” {name} gets into bed. Luna lies down by {name}’s feet.',
+  'And now nothing happens. It’s so nice and quiet. Breathe in. Breathe out. Breathe in. Breathe out.',
+  'The end. There are no more shows tonight. Now I’m going to turn off. Click! Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

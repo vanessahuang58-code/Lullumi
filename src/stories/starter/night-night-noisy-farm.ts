@@ -18,24 +18,24 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The sun slides down behind the big red barn.',
-  'Sleepy Cow, what do you hear? Hen, counting chicks. CLUCK!',
-  'Sleepy Hen, what do you hear? Pig. OINK! (Hop, hop.)',
-  'Sleepy Pig, what do you hear? Sheep. BAA! (Hop, hop.)',
-  'Sleepy Sheep, what do you hear? Goose. Honk. (Hop, hop.)',
-  'Sleepy Goose, what do you hear? Horse. Neigh. (Hop.)',
-  'Sleepy Horse, what do you hear? Cat. Purr. (Hop.)',
-  'Sleepy Cat, what do you hear? Mouse. Squeak. (Hop.)',
-  'Sleepy Mouse, what do you hear? Owl. Hoo. (Hop.)',
-  'Wide-awake Owl, what do you hear? {name}. And a peep.',
-  '{name} whispers, “Goodnight, farm. Goodnight, little chick.”',
-  'Hen counts six chicks. The farm is still. {name} sleeps.',
+  'The sun goes down behind the big red barn. {name} looks out the window and listens to the farm.',
+  'Sleepy Cow, what do you hear? “I hear Hen. She’s counting her chicks. CLUCK! But one chick is missing!”',
+  'Sleepy Hen, what do you hear? “I hear Pig. She’s making her bed. OINK!” Look! A little chick hops by. Hop, hop!',
+  'Sleepy Pig, what do you hear? “I hear Sheep. They’re lying down all together. BAA!” There goes the little chick! Hop, hop!',
+  'Sleepy Sheep, what do you hear? “I hear Goose. She’s putting her head under her wing. Honk.” Hop, hop!',
+  'Sleepy Goose, what do you hear? “I hear Horse. He’s moving his tail. Swish, swish. Neigh.” Hop, hop!',
+  'Sleepy Horse, what do you hear? “I hear Cat. She’s lying down on the tractor. Purr.” Hop, hop!',
+  'Sleepy Cat, what do you hear? “I hear Mouse. She’s using a sock for a blanket. Squeak.” Hop, hop!',
+  'Sleepy Mouse, what do you hear? “I hear Owl. He’s way up high in the barn. Hoo.” Hop, hop, up the ladder!',
+  'Owl, what do you hear? “I hear {name} saying goodnight. And I hear a peep! The lost little chick is up here with me!”',
+  '“Goodnight, Cow. Goodnight, everyone,” whispers {name}. “Goodnight, little chick. Now it’s time to go home.”',
+  'Owl takes the little chick home to Hen. She counts all six of her chicks! Now she can sleep. And {name} sleeps, too.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'The sun slides down behind the big red barn on Hollyhock Farm. {name} leans out of the window to listen.',
-  '“Sleepy Cow, sleepy Cow, what do you hear?” “I hear Hen, counting her chicks. One, two, three, four, five… CLUCK?”',
+  '“Sleepy Cow, sleepy Cow, what do you hear?” “I hear Hen, counting her chicks. One, two, three, four, five… CLUCK?” One chick is missing!',
   '“Sleepy Hen, sleepy Hen, what do you hear?” “I hear Pig, fluffing her straw. OINK!” (A little chick hops past.)',
   '“Sleepy Pig, sleepy Pig, what do you hear?” “I hear Sheep, snuggling into one woolly heap. BAA!” (Hop, hop.)',
   '“Sleepy Sheep, sleepy Sheep, what do you hear?” “I hear Goose, tucking her head under her wing. Honk… honk.”',
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   '“Sleepy Horse, sleepy Horse, what do you hear?” “I hear Cat, curling up on the warm tractor seat. Purrr…”',
   '“Sleepy Cat, sleepy Cat, what do you hear?” “I hear Mouse, pulling a lost sock over her toes. Squeak.”',
   '“Sleepy Mouse, sleepy Mouse, what do you hear?” “I hear Owl, up in the hayloft. Hoo.” (Hop, hop, up the ladder.)',
-  '“Wide-awake Owl, what do you hear?” “I hear {name}, saying goodnight. And a peep. Chick Number Six is here with me.”',
+  '“Wide-awake Owl, what do you hear?” “I hear {name}, saying goodnight. And a peep. Chick Number Six is here with me.” So that’s where the little chick was hopping to!',
   '{name} whispers to the whole farm, “Goodnight, Cow. Goodnight, everyone. Goodnight, Number Six. Time to go home.”',
   'Owl carries Six back to the washtub. Hen counts: “…five, SIX.” At last she sleeps. So does {name}. Shhh.',
 ];

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A tiny kitten is on {name}’s doorstep, chasing a moth.',
-  'The town is asleep. We can’t be loud, we’ll tiptoe through.',
-  'At the bakery, the bread dough goes puff, puff. Shh.',
-  'Over the old bridge: creak, creak. Tiptoe, tiptoe.',
-  'In the square, the fountain goes drip, drop. Shh.',
-  'A big dog sleeps by a gate. Snore, snore. Shh.',
-  'The town clock goes tick, tock. It’s always late.',
-  'Which way? The kitten’s tag says, “Button Hill.” Up!',
-  'At the top is a blue door and an open window.',
-  'The kitten curls up in her basket. Fast asleep.',
-  '{name} and Luna tiptoe home: tick, snore, drip, creak, puff.',
-  '{name} curls up in bed, just like the kitten. Goodnight.',
+  'It’s late at night. {name} finds a tiny kitten by the door. She has a tag on her neck. It says: MUFFET. BLUE DOOR. BUTTON HILL.',
+  '“She’s lost!” {name} tells Luna the star pup. “Let’s take her home.” But everyone in town is asleep. We can’t be loud, we’ll tiptoe through.',
+  'They walk by the bakery. The bread dough goes puff, puff. We can’t be loud, we’ll tiptoe through.',
+  'They walk over an old bridge. It’s made of wood. It goes creak, creak. We can’t be loud, we’ll tiptoe through.',
+  'They walk by a fountain. The water goes drip, drop. Muffet wants to play with it, but {name} holds on to her. Shh!',
+  'They walk by a big dog. He’s asleep next to a gate. Snore, snore. Don’t wake him up! We can’t be loud, we’ll tiptoe through.',
+  'They walk by the town clock. It goes tick, tock. It’s always a little late, but nobody minds.',
+  'Which way do they go now? {name} looks at the kitten’s tag. It says Button Hill. So they go up, up, up the hill.',
+  'At the top of the hill, there’s a blue door! This is Muffet’s house. The window is open just a little bit.',
+  'Muffet climbs in the window and gets into her bed. She’s home! She’s so tired that she goes right to sleep.',
+  '{name} and Luna walk back home. Tick, tock. Snore, snore. Drip, drop. Creak, creak. Puff, puff. Shh!',
+  'Now {name} gets into bed, too. It’s warm and cozy, just like Muffet’s bed. Goodnight, Muffet. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -38,7 +38,7 @@ const step3: PageTexts = [
   '“We must take her home,” whispered {name}. Luna nodded. But the whole town was asleep. We can’t be loud, we’ll tiptoe through.',
   'Here is the bakery, where the night baker kneads the bread. The dough goes puff, puff. Puff, puff. We can’t be loud, we’ll tiptoe through.',
   'Here is the old bridge over the canal. Its boards go creak, creak. Creak, creak. Tiptoe on the edges. We can’t be loud, we’ll tiptoe through.',
-  'Here is the fountain in the square. Drip, drop. Drip, drop. Muffet tries to catch the drips. {name} holds her close.',
+  'Here is the fountain in the square. Drip, drop. Drip, drop. Muffet tries to catch the drips. {name} holds her close. Kittens love to chase anything that moves.',
   'Here is a big dog, asleep by a gate. Snore, snore. Snore, snore. We can’t be loud, we’ll tiptoe through.',
   'Here is the town clock. Tick, tock. Tick, tock. It is always four minutes late, and nobody minds.',
   'Which way now? All the lanes look the same. Then {name} remembered the tag: Button Hill. Up, up, softly up.',

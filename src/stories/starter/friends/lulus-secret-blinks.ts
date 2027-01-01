@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lulu is a firefly, as small as a grain of rice. Her tail glows.',
-  'Lulu’s voice is tiny. Nobody hears it. But everyone sees her light.',
-  'Every kind of firefly has its own blink. Lulu wants one just for {name}.',
-  'Two blinks mean I’m here. Three blinks mean come and see! One long glow means goodnight.',
-  'Lulu blinks: blink, blink. What does it mean? Yes! I’m here!',
-  'Then Lulu gets hiccups. Hic-blink! Hic-blink! Hic-blink! {name} comes running.',
-  'Hic-blink, blink, blink! Luna runs over. Dream hops over. “Just hiccups!”',
-  'Lulu feels silly. Her light goes dim. “Maybe I won’t blink at all.”',
-  'Then Lulu sees Dusk the moonmoth, lost in the dark mangrove roots.',
-  'Lulu can’t shout. So she blinks: blink, blink, blink. Come and see!',
-  'Is it hiccups again? {name} listens. No hic! “It’s a real one!”',
-  'Everyone follows Lulu’s light through the dark roots.',
-  'Lulu glows brighter than ever. Dusk follows the light out, safe!',
-  '“You found me with your light!” says Dusk. Lulu glows warm.',
-  'Now hic-blink, blink, blink means: Lulu has the hiccups. Everyone giggles.',
-  'Lulu glows one long, slow glow. What does it mean? Goodnight, {name}.',
+  'This is Lulu. She’s a firefly. That’s a very small bug with a light in its tail!',
+  'Lulu’s voice is so small that nobody can hear her talk. But everyone can see her light!',
+  'Fireflies blink their lights on and off to say hello. Lulu wants to blink in a secret way that only {name} knows.',
+  'Here are the other secret blinks. Two blinks mean “I’m here.” Three blinks mean “Come and see!” One long glow means “Goodnight.”',
+  'Now you try it! Lulu goes blink, blink. That’s two blinks. What does it mean? Yes! It means “I’m here!”',
+  'Then Lulu gets the hiccups. Every time she hiccups, her light blinks! Hic! Hic! Hic! That’s three blinks. So {name} runs over. “What is it?”',
+  '“It’s nothing,” says Lulu. “I have the hiccups.” Hic! Hic! Hic! Now Luna and Dream come, too. They all laugh.',
+  'But Lulu doesn’t laugh. She feels silly. “I won’t blink anymore,” she says. And she turns off her light.',
+  'Then Lulu sees Dusk the moth, lost in the dark! There are tree roots all around. Dusk can’t find the way out.',
+  'Lulu wants to get help, but she can’t shout. So she blinks her light. Blink, blink, blink! What does it mean? Yes! “Come and see!”',
+  'Does Lulu have the hiccups again? {name} listens. There’s no “hic!” “She’s really calling us!” says {name}.',
+  'Lulu blinks her light to show them where to go. Everyone follows her into the dark.',
+  'Lulu makes her light as bright as she can. Now Dusk can see the way out! Dusk flies to the light and is safe!',
+  '“I was lost, and your light helped me!” says Dusk. Now Lulu is so happy that she glows and glows.',
+  'Now they have one more secret blink. Hic, hic, hic means “I have the hiccups!” Everyone laughs, and this time Lulu laughs, too.',
+  'Now it’s late. Lulu does one long, slow glow. What does it mean? Yes! It means “Goodnight.” Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

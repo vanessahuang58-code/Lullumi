@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At bedtime, the little lighthouse night-light writes a letter. Luna carries it up.',
-  '“Dear Moon, I am very small. Am I doing a good job?”',
-  'The Moon writes back: “Here is my first tip. Be soft.”',
-  'So the night-light glows soft, like honey. {name} yawns.',
-  '“What next?” it asks. The Moon writes: “Be steady. Never hurry.”',
-  '“Should I blink?” “No. You only have one sailor. Don’t blink.”',
-  '“But you light the whole sky.” Its worried glow flickers.',
-  '{name} sees the flicker and sends a little note of love.',
-  'The Moon writes: “You light the most important thing. {name}.”',
-  'It lights a slipper, a bear’s ear, a curtain, breathing slow.',
-  'One big light, one small light, shining steady together.',
-  '“Goodnight, {name}. Love, the Moon and Night-Light.”',
+  '{name} has a little night-light. Tonight it writes a letter to the Moon. Luna the star pup will take it up to the sky.',
+  'The letter says, “Dear Moon, I’m a very small light. Am I doing a good job? Love, Night-Light.”',
+  'The Moon writes a letter back. “Dear Night-Light, I can help you. First, be soft. Don’t be too bright.”',
+  'So the night-light makes its light soft and warm. {name} starts to feel sleepy. Yawn!',
+  '“I was soft! What do I do next?” asks the night-light. The Moon writes, “Stay on all night. Don’t hurry.”',
+  '“Should I blink on and off?” “No,” writes the Moon. “{name} is going to sleep. Just glow.”',
+  'But the little light is worried. “You light up the whole sky. I just light up one small room.” Its light starts to shake.',
+  'Now the night-light knows that {name} loves it. It isn’t worried anymore. Its light is warm and still again.',
+  'Then the Moon writes one more letter. “I light up the sky. But you light up {name}. That’s the best job of all!”',
+  'The night-light looks at all the things it lights up. A slipper. A bear’s soft ear. A glass of water.',
+  'Outside, the big Moon glows. Inside, the little night-light glows. They’re both doing a good job.',
+  'There’s one more letter on the pillow. “Goodnight, {name}. Love, the Moon and Night-Light.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

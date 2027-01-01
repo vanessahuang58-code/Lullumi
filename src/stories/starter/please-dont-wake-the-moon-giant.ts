@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Shh. Can you whisper? Up in the sky, the Moon Giant is napping.',
-  '{name}’s slipper flew out the window. It’s up there, with her.',
-  'Across the stars go {name} and Luna. Softly, softly.',
-  'Squeak! A little comet zooms past. Whisper, “Shh, little comet.”',
-  'Stardust tickles Luna’s nose. Luna sneezes when she’s excited. Uh-oh.',
-  'Hooo… The giant snores little round clouds. Hold on to a star!',
-  'There’s the slipper, hugged under her chin like a teddy.',
-  'How can {name} get it without waking her? Very gently.',
-  'Ah… ah… tchoo! Luna’s tiny sneeze. The giant smiles and turns over.',
-  'The slipper tumbles down… plop… into {name}’s hands.',
-  'Slide down a moonbeam, all the way home to bed. Shh.',
-  'Goodnight, Moon Giant. Goodnight, Luna. Goodnight, {name}.',
+  'Shh! Can you whisper? The Moon Giant is asleep up in the sky. She’s very, very big. We don’t want to wake her up.',
+  '{name} kicked off a slipper at bedtime. Oops! It went out the window and way up into the sky. Now the Moon Giant has it!',
+  'So {name} and Luna the star pup walk across the stars to get it. They walk very softly. Shh.',
+  'Squeak! A little comet flies by. It’s so loud! Let’s whisper to it. “Shh, little comet.” Good! Now it’s quiet.',
+  'Oh no! Some stardust is by Luna’s nose. It makes her want to sneeze! Don’t sneeze, Luna! You’ll wake the giant!',
+  'Hooo! The Moon Giant is snoring. When she snores, little clouds come out of her mouth! They wait for the clouds to go by.',
+  'There’s the slipper! The giant is hugging it like a teddy bear. She looks so cozy.',
+  'How can {name} get it back? If {name} pulls on it, the giant will wake up. {name} has to be very, very gentle.',
+  'The stardust floats up to Luna’s nose. Ah, ah, choo! It’s only a little sneeze. The giant doesn’t wake up! She just smiles and rolls over.',
+  'When she rolls over, she lets go of the slipper! Down, down it comes. Plop! {name} catches it.',
+  'Now it’s time to go home. They slide down on the light from the moon. They go in the window and into bed.',
+  'The Moon Giant is still asleep. Now it’s time for you to sleep, too. Goodnight, Moon Giant. Goodnight, Luna. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,10 +39,10 @@ const step3: PageTexts = [
   'So across the stars go {name} and Luna the star pup. Softly, softly. Walk your fingers with them, very gently.',
   'Squeak! A little comet zooms by, squeaking like a new shoe. Whisper to it: “Shh, little comet.” It slows down and wags.',
   'Oh no. Stardust is floating near Luna’s nose. Luna always sneezes when she’s excited. Hold it, Luna. Hold it.',
-  'Hooo… The Moon Giant snores, and out come little round clouds, like O’s. Hold on to a star until they drift by.',
+  'Hooo… The Moon Giant snores, and out come little round clouds, like O’s. Hold on to a star until they drift by. A snore that big makes its own weather.',
   'And there is the slipper, tucked under her chin. The Moon Giant is hugging it like a teddy. She looks so cozy.',
   'How can {name} get it back without waking her? Not a pull. Not a tug. Something gentle. Something very, very gentle.',
-  'The stardust floats up… right to Luna’s nose. Ah… ah… tchoo! The tiniest sneeze. The giant smiles in her sleep and turns over.',
+  'The stardust floats up… right to Luna’s nose. Ah… ah… tchoo! The tiniest sneeze. The giant smiles in her sleep and turns over. And when she turns over, her arms let go.',
   'And the slipper tumbles down, slowly, slowly, past a star, past a comet… plop. Right into {name}’s hands.',
   'Now home. Slide down a moonbeam, quiet as a feather, all the way back through the window and into bed.',
   'Slipper on the floor. Luna curled up. Moon Giant still dreaming. Goodnight, Moon Giant. Goodnight, Luna. Goodnight, {name}.',

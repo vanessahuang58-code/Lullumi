@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the Snug, a little spaceship. Goodnight, round window.',
-  'Goodnight, little green planet, turning slowly outside.',
-  'Goodnight, toothbrush. Goodnight, wobbly water bubble.',
-  'Goodnight, Dustpan the robot. But Dustpan’s eyes pop open.',
-  'A sock is floating by! Dustpan zooms after it. Bump!',
-  'Blink, blink! Every button wakes up. Nobody can sleep!',
-  '{name} folds the sock and tucks it in. Goodnight, sock.',
-  'Goodnight, buttons: red, then yellow, then blue.',
-  'Goodnight, comet, far away, with your long bright tail.',
-  '{name} zips into a sleeping bag on the wall. Goodnight, Luna.',
-  'The lights go low. The ship hums. Goodnight, stars.',
-  'Everything is just so. Goodnight, {name}. Goodnight.',
+  'This is the Snug. It’s a little spaceship, up above the clouds. {name} and Luna live in it. Goodnight, window.',
+  'Look out the window! There’s a little green planet. It turns around slowly. Goodnight, planet.',
+  'Goodnight, toothbrush. Goodnight, water. In space, water floats in the air like a ball!',
+  'Goodnight, Dustpan. Dustpan is a robot who cleans up. Oh no! His eyes open. He sees a mess!',
+  'It’s a sock! It’s floating in the air. Dustpan flies up to get it. Bump! He hits all the buttons.',
+  'Blink, blink, beep! Now all the lights are on. It’s too bright! Nobody can go to sleep.',
+  '{name} has the sock! {name} puts it away in the drawer. Now Dustpan is happy. Goodnight, sock.',
+  'Now they turn off the lights. Goodnight, red light. Goodnight, yellow light. Goodnight, blue light.',
+  'A comet flies by, far away. It’s a ball of ice with a long, bright tail. Goodnight, comet.',
+  '{name}’s bed is on the wall! It zips up, so {name} won’t float away. Goodnight, Luna.',
+  'Now it’s dark. The spaceship makes a soft sound. Hmmm. Goodnight, stars.',
+  'The room is clean, and the sock is put away. Goodnight, {name}. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Princess Hazel loves climbing trees and jumping in puddles in her muddy boots. {name} and Luna are her adventure friends.',
-  'Tonight is the Royal Ball. “No mud today!” says Lady Prim. Hazel sighs a big sigh.',
-  'At the pond, Hazel holds a frog. CROAK! The royal peacock jumps and drops a spoon he stole. {name} giggles.',
-  'Lady Prim scrubs Hazel clean. She puts on a puffy dress and shoes that pinch. Ouch!',
-  'At the ball, Hazel takes tiny steps and tiny sips. Then she trips on her dress. Oops!',
-  'The royal peacock struts in. He grabs the Queen’s sparkly crown and flies to the top of the tallest tree!',
-  'The knights try to climb, but their armor goes CLANK. “My crown!” cries the Queen.',
-  'Hazel kicks off the pinchy shoes, pulls on her boots and climbs up, up, up!',
-  'The peacock hops higher. {name} remembers the pond. “Hazel! Croak like a frog!”',
-  '“CROOOAK!” The peacock jumps and drops the crown. Hazel catches it!',
-  'Hazel gives the Queen her crown. Everyone cheers. “A princess can be all kinds of things,” says Lady Prim.',
-  'Now Hazel has golden rain boots, and every ball has a new dance: the Puddle Jump!',
+  'Princess Hazel likes to climb trees and jump in puddles. She always wears her muddy boots. {name} and Luna the wolf pup play with her every day.',
+  'Tonight there’s a big party at the castle. It’s called a ball. “You have to stay clean today!” says Lady Prim, her teacher. Hazel is sad. She loves mud!',
+  'Hazel finds a frog by the pond. CROAK! The Queen’s peacock jumps and drops a spoon. He took it from the kitchen! “He likes to take shiny things,” says {name}. “But he’s scared of frogs!”',
+  'Oh no! Hazel is all muddy. Lady Prim gives her a bath. Then Hazel puts on a big dress and little glass shoes. The shoes are too small. Ouch!',
+  'At the ball, Hazel tries to walk like a princess. She takes very small steps. But her dress is too long, and she trips on it. Oops!',
+  'Then the peacock comes in. He sees the Queen’s shiny crown, and he takes it! He flies up to the top of a very tall tree.',
+  '“My crown!” says the Queen. The knights try to climb the tree. But their metal clothes are too heavy. Clank, clank! They slide back down.',
+  '“I can climb trees!” says Hazel. She takes off the glass shoes and puts on her muddy boots. Up, up, up she goes!',
+  'But the peacock hops up higher. Hazel can’t reach him! Then {name} remembers what he’s scared of. “Hazel! Make a sound like a frog!”',
+  '“CROAK!” says Hazel. The peacock thinks there’s a frog in the tree! He jumps, and he drops the crown. Hazel catches it!',
+  'Hazel gives the crown back to the Queen. Everyone cheers! “A princess can climb trees, too,” says Lady Prim, and she smiles.',
+  'The Queen gives Hazel new gold rain boots. And now there’s a new dance at every ball. Everyone jumps in puddles! Splash!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   'At the pond, Hazel scoops up a frog. CROAK! The royal peacock nearby jumps so high that he drops the silver spoon he stole from the kitchen. {name} giggles. “That peacock is scared of croaks!”',
   'Then Lady Prim finds them, muddy from head to toe. Scrub, scrub, scrub! Hazel is squeezed into a puffy pink gown and tiny glass shoes that pinch her toes.',
   'At the ball, Hazel tries to be dainty. Tiny steps. Tiny sips. Tiny bows. Then she trips on her long gown and lands in a curtsy. Oops!',
-  'Then the royal peacock struts into the ballroom. He spots the Queen’s sparkly crown, snatches it, and flies out to the top of the tallest tree in the garden!',
+  'Then the royal peacock struts into the ballroom. He spots the Queen’s sparkly crown, snatches it, and flies out to the top of the tallest tree in the garden! That peacock can never resist anything shiny.',
   'The knights try to climb the tree, but their armor goes CLANK, CLANK, and they slide back down. “My crown!” cries the Queen.',
   'Hazel kicks off the pinchy glass shoes, pulls on her muddy boots and climbs up the tree, branch by branch, as quick as a squirrel.',
   'But the peacock hops higher and higher. Then {name} remembers the pond. “Hazel! Croak like a frog!”',

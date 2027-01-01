@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On the sunny side of the hill, Lumi the fox wakes up with the sun.',
-  'On the starry side of the hill, Luna the star pup wakes up with the moon.',
-  'Lumi wants to meet the star pup. But Luna sleeps all day.',
-  'Luna wants to meet the glowing fox. But Lumi sleeps all night.',
-  'Lumi leaves a note: “Hello from the day!” Luna writes: “Hello from the night!”',
-  '{name} lives at the very top of the hill and finds the notes.',
-  '“I know when you can meet!” says {name}. “At sunset!”',
-  '{name} tells Lumi, “Stay up late!” and Luna, “Wake up early!”',
-  'On the sunny side, Lumi yawns and yawns, but stays awake.',
-  'On the starry side, Luna blinks and stretches, and wakes up.',
-  'The sky turns pink. Up the hill they climb, from both sides!',
-  'They meet at the top. “Hello!” “Hello!” They both glow.',
-  'They play until the sky is purple.',
-  'Lumi yawns. Luna is sad. “Do you have to go?”',
-  '“The sun is a star too!” says Luna. “Same light!”',
-  '“See you tomorrow!” they say. Goodnight, {name}.',
+  'Lumi the fox lives on one side of the hill. Lumi wakes up when the sun comes up. “Let’s go!” says Lumi.',
+  'Luna the star pup lives on the other side of the hill. She wakes up at night, when the moon comes up.',
+  'Lumi wants to meet Luna. But Luna only comes out at night, and Lumi is asleep then.',
+  'Luna wants to meet the fox with a tail that glows. But Lumi only comes out in the day, and Luna is asleep then.',
+  'So Lumi leaves a note for Luna. It says, “Hello from the day!” At night, Luna finds it and writes back. “Hello from the night!”',
+  '{name} lives at the top of the hill, right in the middle. One morning, {name} finds the notes. “They want to meet!”',
+  '{name} thinks. When can they both be awake? “I know! At sunset! That’s when the day stops and the night starts.”',
+  'So {name} tells Lumi, “Stay up a little late tonight.” Then {name} tells Luna, “Wake up a little early.”',
+  'The sun goes down. Lumi is so sleepy! Lumi hops and spins to stay awake. “Is it sunset yet?”',
+  'On the other side of the hill, it’s still light out. Luna is so sleepy, too! But she gets up and stretches her paws.',
+  'Now the sky is pink. It’s sunset! Lumi runs up one side of the hill. Luna runs up the other side.',
+  'They meet at the top! “Hello!” says Lumi. “Hello!” says Luna. Lumi’s tail glows. Luna’s star glows, too!',
+  'They play and play with {name} until the sky gets dark. They have so much fun!',
+  'Now it’s night, and Lumi is very sleepy. Lumi has to go to bed. “Do you have to go?” asks Luna. She’s sad.',
+  '“Did you know that the sun is a star?” says Luna. “So your light and my light are the same!” says Lumi.',
+  '“You can meet again tomorrow,” says {name}. “There’s a sunset every day!” “See you tomorrow!” they say. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

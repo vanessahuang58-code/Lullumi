@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Tiny the dinosaur. As you can see, Tiny is very, very tiny.',
-  'Tiny eats ferns. Just a few. About a thousand a day.',
-  'Tiny tiptoes in to play with Lumi, Luna and {name}. BOOM. BOOM. “Sorry.”',
-  '“Hide-and-seek!” says Lumi. Tiny hides behind a bush. “Found you.”',
-  'Tiny hides behind a tree. He is above it and around it. “Found you.”',
-  'Tiny’s head droops. “I’m too big for everything,” he says.',
-  '{name} looks up. Up. Up. “Tiny, I don’t think you’re tiny.”',
-  'Okay, okay. It’s true. Tiny is not tiny. Tiny is ENORMOUS.',
-  'Tonight the Great Lantern goes on top of the tallest tree. Nobody can reach!',
-  'Everyone looks at Tiny. Tiny looks behind him. “Me?”',
-  'Up goes Tiny’s long neck. He hangs the lantern on top. It glows!',
-  '“Hooray for Tiny!” Then Lumi asks, “Can we climb you?”',
-  '{name}, Lumi and Luna climb up Tiny and slide down his neck. Wheee!',
-  'From Tiny’s head, they can see the whole meadow and the stars.',
-  '“Maybe being big is okay,” says Tiny. “Big is great!” says Luna.',
-  'Tiny is not tiny. Tiny is just the right size. See you tomorrow, {name}!',
+  'This is Tiny. He’s a dinosaur. He’s very, very small. Don’t look at the picture! I told you, he’s small.',
+  'Tiny likes to eat leaves. He only eats a few. Well, he eats about a thousand every day!',
+  'Today Tiny comes to play with Lumi, Luna and {name}. He tries to walk quietly. BOOM! BOOM! “Sorry,” says Tiny. “That was my feet.”',
+  'They play hide-and-seek. Tiny hides behind a little bush. But the bush only hides his foot! “I see you,” says Luna.',
+  'Then Tiny hides behind a tree. But they can see his head on top, and they can see his tail, too. “I see you,” says Lumi.',
+  'Tiny is sad. He puts his head down, down, down. “I’m too big for everything,” he says. “I want to be small.”',
+  '{name} looks up at Tiny. Up, up, up! “Tiny,” says {name}, “I don’t think you’re small.”',
+  'Okay, okay. I have to tell you the truth. Tiny is not small. Tiny is very, very BIG. I just wanted to be nice.',
+  'Tonight they want to put a big lantern on top of the tallest tree. But it’s so high up that nobody can reach!',
+  'Everyone looks at Tiny. Tiny looks behind him. Nobody is there. “Me?” he asks. “You want ME to help?”',
+  'Tiny has a very long neck. Up, up, up it goes, right to the top of the tree! He hangs the lantern there, and it glows.',
+  '“Hooray for Tiny!” everyone cheers. Then Lumi has an idea. “Tiny, can we climb on you?”',
+  'So {name}, Lumi and Luna climb all the way up to Tiny’s head. Then they slide down his long neck. Wheee!',
+  'When they sit on Tiny’s head, they’re so high up! They can see all the lanterns. They can see the stars.',
+  '“Maybe it’s okay to be big,” says Tiny. “It’s great to be big!” says Luna. “Let’s slide again!” says Lumi.',
+  'So Tiny is not tiny. He’s just the right size to be Tiny. See you tomorrow, {name}! BOOM! BOOM!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

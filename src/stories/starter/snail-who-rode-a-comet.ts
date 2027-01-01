@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Shelby the snail stops to look at everything. “Ooh, look!”',
-  'A fast comet zooms down low. “Hurry, hurry! No time!”',
-  '{name}, Luna and Shelby climb on. Up into the sky!',
-  'Shelby slides round a planet’s rings. “Wait! Look! Wheee!”',
-  'On a quiet moon, the only sound is Shelby’s lettuce. Crunch.',
-  'Shelby crawls slowly along the comet, leaving a silver trail.',
-  'The comet zooms too fast. Fwump! Stuck in a pink cloud!',
-  'Pink everywhere. Which way is out? Nobody knows.',
-  'Then {name} sees it: Shelby’s silver trail, shining!',
-  'Slowly, slowly, they follow the trail all the way out.',
-  'The comet sets them down gently in the garden.',
-  'Small and slow can go far, {name}. Very far.',
+  'Shelby is a snail. She’s very slow, because she stops to look at everything. “Ooh, look!” she says.',
+  'One day, a comet flies over the garden. A comet is a ball of ice with a long, bright tail. “Hurry!” he says. “I go fast! I never stop!”',
+  '“Can we ride on you?” asks {name}. “Yes, but hurry!” says the comet. So {name}, Luna the star pup and Shelby all climb on. Up they go!',
+  'They fly by a planet with rings around it. “Wait! Look!” says Shelby. She slides all the way around on a ring. Wheee!',
+  'Then they stop at a very quiet moon. Luna barks, but it comes out very soft. All they can hear is Shelby eating her lettuce. Crunch!',
+  'Shelby goes for a slow walk on the comet. She looks at all the ice. Snails leave a shiny line behind them, so now there’s a shiny line!',
+  '“Look how fast I can go!” says the comet. He goes faster and faster. Oh no! He flies right into a big pink cloud, and he gets stuck!',
+  'The cloud is so thick! Everything is pink. Which way is out? Nobody knows, not even the comet.',
+  'Then {name} sees something shiny. “It’s Shelby’s line! She made it all the way here. It will show us the way back!”',
+  'Shelby goes first, and they follow the shiny line. They go very slowly so they don’t lose it. And it works! They’re out!',
+  'The comet takes them home. This time he goes slowly. “I like going slow,” he says. “I can see things!”',
+  'So it’s okay to be small, {name}. It’s okay to be slow. Small, slow Shelby went all the way to the stars!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,11 +39,11 @@ const step3: PageTexts = [
   '{name}, Luna and Shelby climbed aboard. Small as a raindrop, slow as a sigh, Shelby the snail went sailing the sky!',
   'They zoomed past a planet with rings like a hat. “Wait! Look!” said Shelby, and she slid all the way round. Wheee!',
   'They came to a moon made of hush. Luna’s bark came out as “mm.” The loudest sound was Shelby crunching her lettuce.',
-  'While Skedaddle raced on, Shelby went for a slow crawl from nose to tail, looking at every icy speck. Behind her: a silver trail.',
-  '“Watch THIS!” said Skedaddle, going faster and faster, and then, fwump! The comet zoomed into a big pink cloud and got stuck.',
+  'While Skedaddle raced on, Shelby went for a slow crawl from nose to tail, looking at every icy speck. Behind her: a silver trail. That’s what snails leave behind, wherever they go.',
+  '“Watch THIS!” said Skedaddle, going faster and faster, and then, fwump! The comet zoomed into a big pink cloud and got stuck. The pink was as thick and sticky as jam.',
   'Pink to the left, pink to the right, pink up and down. “Which way is out?” whimpered Luna. Even Skedaddle went quiet.',
   'Then {name} saw a thin silver line, gleaming in the pink. “Shelby, your trail! It goes all the way back the way we came!”',
-  'So they followed it, slowly, slowly, with Shelby in front. Fast was no good here. Slow was the only way. And out they popped!',
+  'So they followed it, slowly, slowly, with Shelby in front. Fast was no good here. Slow was the only way to see every bend in the trail. And out they popped!',
   'Skedaddle carried them home, gently, slowly, for the very first time. “Slow is quite nice,” said the comet. “You can see things.”',
   'So if you feel small, {name}, or a little bit slow, remember the snail who went where the comets go.',
 ];

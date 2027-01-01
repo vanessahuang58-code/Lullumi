@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is the garden where Dream the bunny lives.',
-  'This is the cake that Dream baked, in the garden.',
-  'This is the lantern that glows on the cake that Dream baked.',
-  'This is the music Homer played, that shook the lantern on the cake.',
-  'This is {name}, who hung the streamers for the party!',
-  'The party is for Pip, a new penguin in the meadow.',
-  'But Pip stands at the gate. She doesn’t come in.',
-  'Dream hops over. “Hello, Pip!” Pip looks at her feet.',
-  'Dream is so happy she jumps and twists in the air. A binky!',
-  'Pip giggles. “What was that?” “A happy jump!” says Dream.',
-  'Pip slides down the hill on her tummy. That’s a penguin happy!',
-  'Everyone tries. Lumi’s binky lands right in the cake!',
-  'Then Dream does the biggest binky ever.',
-  'This is Pip, who came to the party and slid down the hill!',
-  'Dream gives Pip a lantern with her name on it.',
-  'It’s the happiest party ever. Happy party, {name}!',
+  'This is the garden where Dream the bunny lives. Dream loves to have parties here.',
+  'This is the cake with carrots on top. Dream baked it for the party in the garden.',
+  'This is the lantern. It’s a light made of paper. It glows next to the cake that Dream baked.',
+  'This is the music. Homer the otter plays it on a shell. It’s so loud that it shakes the lantern!',
+  'And this is {name}, who hung the streamers and danced to the music that shook the lantern!',
+  'The party is for Pip. She’s a little penguin. She just moved here, and she doesn’t have any friends yet.',
+  'Look, there’s Pip at the gate! She sees the cake. She sees all the friends. But she doesn’t come in.',
+  'Dream hops over to her. “Hello, Pip! Come in!” Pip looks down. “I don’t know anybody here,” she says.',
+  'Dream is so happy to meet Pip that she jumps up and spins in the air! When a bunny does that, it’s called a binky.',
+  'Pip laughs. “When penguins are happy, we don’t jump,” she says. “We slide on our tummies!”',
+  'Then Pip lies down and slides all the way down the hill. Whoosh! Now everyone wants to try it!',
+  'Then they all try to do a binky, too. Lumi the fox jumps up, spins and lands in the cake! Splat! Everyone laughs.',
+  'Now Dream does her biggest binky ever. She goes so high that she waves to the moon!',
+  'This is Pip, who came to the party and slid down the hill. Now she’s not shy at all!',
+  'Dream gives every friend a lantern with a name on it. Tonight there’s a new one. It says PIP!',
+  'It was the happiest party ever. And now Pip has lots of friends. Happy party, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

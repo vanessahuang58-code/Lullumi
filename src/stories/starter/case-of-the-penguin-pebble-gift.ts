@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Case file: at Pebble Point, pebbles keep vanishing from the penguin nests!',
-  'Detectives {name} and Luna arrive. Luna tells jokes when she’s nervous.',
-  'Clue one: flipper prints, going from nest to nest to nest.',
-  'Clue two: Auntie Gwendolyn has a lumpy pebble that isn’t hers!',
-  'Osgood the penguin waddles by with a pebble. “A thief!” everyone gasps.',
-  'Luna makes a nervous joke. Nobody laughs. Osgood looks so sad.',
-  'Clue three: Osgood picks up a pebble. “Too lumpy.” He puts it somewhere else.',
-  '{name} sits down beside Osgood and asks, “What are you looking for?”',
-  '“The perfect pebble for Marisol. Her nest washed away in a puddle.”',
-  '{name} has an idea: “Everybody can give Marisol one pebble!”',
-  'Pebble by pebble, Marisol gets a brand-new nest. Party time!',
-  'Case closed. Luna says, “That’s a rock-solid friendship!” Everyone groans.',
+  'This is a mystery! Penguins make their nests out of little stones called pebbles. But every day, some of the pebbles are gone!',
+  '{name} and Luna the wolf pup come to find out why. Luna tells jokes when she’s nervous. “I’m a very cool detective!” she says.',
+  'Here is the first clue. There are footprints in the snow. They go from nest to nest to nest!',
+  'Here is the next clue. Auntie Gwendolyn has a bumpy pebble in her nest. It’s not hers! Who put it there?',
+  'Then Osgood the penguin walks by. He has a pebble in his beak! “He’s taking our pebbles!” everyone says.',
+  'Luna tells a joke about rocks because she’s nervous. Nobody laughs. Osgood looks down at his feet. He’s sad.',
+  'Here is the last clue. Osgood picks up a pebble and looks at it. “Too bumpy,” he says. He puts it in a different nest.',
+  '{name} sits down in the snow next to Osgood. “What are you looking for?” asks {name}.',
+  '“I want the best pebble for my friend Marisol,” says Osgood. “Water washed her nest away.” So that’s why he took them!',
+  '{name} has an idea. “One pebble can’t make a nest. But what if everyone gives Marisol one pebble?”',
+  'So every penguin gives her a pebble. Soon there are lots and lots. Now Marisol has a new nest! They have a party.',
+  'The mystery is over! “You are friends who rock!” says Luna. It’s a silly joke. This time, everyone laughs.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

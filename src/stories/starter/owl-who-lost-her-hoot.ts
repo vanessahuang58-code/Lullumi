@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Old owl Orla wakes up and opens her beak. No hoot!',
-  '{name} and Luna will help find it. A mystery!',
-  'The crickets chirp. Is that Orla’s hoot? No. Not you!',
-  'The moths flutter. “We heard a hoot go round and round.”',
-  'On the path: a soft grey feather. An owl was here!',
-  'The river whispers, “Shhh.” Is that her hoot? Not you!',
-  'A reed goes “hoooo.” Luna says, “Found it!” Just wind.',
-  '{name} thinks hard. Something hollow, near the birches.',
-  'The old log! {name} listens. Hoo… hoo… inside!',
-  'Orla sang to her babies here. She left her hoot behind!',
-  'Orla takes a breath. “Hoo-hoo!” Her hoot is back!',
-  'Orla hoots a soft song for {name}. Goodnight.',
+  'Orla is an old owl. She wakes up and opens her beak to say “Hoo!” But no sound comes out! Her hoot is gone!',
+  '“I had my hoot when the sun went down,” says Orla in a tiny voice. “Now I can’t find it!” {name} and Luna the star pup will help her look.',
+  'They hear the crickets. Chirp, chirp! Is that Orla’s hoot? No! That’s not it.',
+  'Some moths fly by. “We heard a hoot tonight!” they say. “It went around and around, like it was inside something.”',
+  '{name} finds a soft grey feather on the path. It’s Orla’s feather! That means Orla came this way tonight.',
+  'They come to the river. “Shhh,” goes the water. Is that Orla’s hoot? No! That’s not it.',
+  '“Hoooo!” “I found it!” says Luna. But it’s just the wind. It’s blowing into a tall plant that’s empty inside, and that makes a sound.',
+  '{name} thinks. The moths said that the hoot went around inside something. What is big and empty inside? And where is it?',
+  'It’s the old log! There’s a big hole inside it. {name} and Luna listen. Hoo, hoo! The hoot is in there!',
+  '“Now I remember!” says Orla. “I used to sing to my babies in this log. I came back tonight to sing again, and I left my hoot here!”',
+  'Orla puts her head in the log and takes a big breath. In goes the hoot! “HOO-HOO!” Her hoot is back!',
+  'Then Orla sings a soft song for {name}. Hoo, hoo. {name} lies down and looks at the stars. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,9 +41,9 @@ const step3: PageTexts = [
   'On the mossy path, {name} found a soft grey feather. Its edges were fuzzy, so owls fly without a sound. Orla came this way!',
   'The river whispered, “Shhh, shhh.” Is that Orla’s hoot? “Hoo… hoo? No, no. That’s not you!”',
   'By the water, a reed went “hoooo!” “I found it!” cried Luna. But it was only the wind, blowing across the hollow reed.',
-  '{name} thought hard. A hoot at sunset. Round and round, like in something hollow. Near the birches. What could it be?',
+  '{name} thought hard. A hoot at sunset. Round and round, like in something hollow. Near the birches. What could it be? A sound can go round and round inside something hollow, because it bounces off the walls.',
   'The old fallen log under the birches! {name} and Luna knelt down and listened. Hoo… hoo… It was echoing inside!',
-  '“Oh!” said Orla. “I sang my owlets to sleep in this log, long ago. I came back at sunset to remember… and forgot my hoot!”',
+  '“Oh!” said Orla. “I sang my owlets to sleep in this log, long ago. I came back at sunset to remember… and forgot my hoot!” That’s the hoot the moths heard.',
   'Orla leaned in and breathed in slowly. The hoot came home. “HOO-HOO!” Case closed!',
   'Then Orla hooted a soft song, softer and softer, and {name} curled up under the stars. Hoo. Goodnight.',
 ];

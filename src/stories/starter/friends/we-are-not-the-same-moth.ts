@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“We are Dot…” “…Dash…” “…and Dusk!” “We are the Moonmoths!”',
-  'Everyone calls them “the Moonmoths.” Nobody knows which is which.',
-  'They finish each other’s sentences. “We love…” “…the moon!” “…and pancakes?”',
-  'Luna gives them a message for Barnaby the bear. It’s important!',
-  'They fly off. But each one remembers only a little bit.',
-  'They tell Barnaby: “The moon is falling! Bring a bunny in a pot!”',
-  'Sleepy Barnaby carries Dream the bunny in a honey pot. Oh dear.',
-  '{name} sees them. “What is going on?”',
-  '“Let’s hear each of you, one at a time,” says {name}.',
-  'Dash loves numbers. “Luna said twelve. Midnight!”',
-  'Dusk loves colors. “She said white flowers. Moonflowers!”',
-  'Dot loves sounds. “She said it like a song: party! Bring honey!”',
-  '“The moonflowers open at midnight. Bring honey for the party!”',
-  'At midnight, the white moonflowers open. Dash counts twelve chimes.',
-  'Dot hums. Dash counts. Dusk names every color. Each one is different.',
-  '“We are not the same…” “…but we are…” “…a team!” Goodnight, {name}.',
+  '“We are Dot…” “…and Dash…” “…and Dusk!” “We are three moths. People say we are all the same. But we’re not!”',
+  'The three moths look just like each other. So nobody knows who is who. “Hello, Dash!” says Lumi. “I’m Dot,” says Dot.',
+  'When one moth starts to say something, another moth ends it. “We love…” “…the moon!” “…and pancakes!”',
+  'Luna the wolf pup asks them to tell Barnaby the bear something. “The moonflowers will open at midnight. Bring honey for the party!”',
+  'Off they fly to find Barnaby. But it’s a lot to remember! Each moth only remembers a little bit, and they get it all mixed up.',
+  '“The moon will fall down!” they tell Barnaby. “At midnight! Bring a bunny in a pot!” That’s not what Luna said!',
+  'But Barnaby doesn’t know that. So he puts Dream the bunny in his honey pot and takes her with him. “Um, why am I in here?” asks Dream.',
+  '{name} sees a bear with a bunny in a pot. And three moths are all talking at the same time! “Wait!” says {name}. “What’s going on?”',
+  '“You all talk at once, so we can’t hear you,” says {name}. “Let’s hear one moth at a time.”',
+  'Dash goes first. “I love numbers,” says Dash. “So I remember the time! Luna said twelve. That’s midnight!”',
+  'Dusk goes next. “I love colors,” says Dusk. “So I remember the flowers! Luna said the white ones. Those are the moonflowers!”',
+  'Dot goes last. “I love sounds,” says Dot. “So I remember the word! It sounds like bunny. But she said HONEY! Honey for the party!”',
+  'They put it all together. “The moonflowers open at midnight. Bring honey for the party!” “Oh! Honey, not a bunny,” says Barnaby. Dream hops out of the pot.',
+  'At midnight, all the white moonflowers open up. They glow in the dark. Everyone sits on the grass and eats honey.',
+  'Now everyone knows who is who. Dot loves sounds, so Dot hums. Dash loves numbers, so Dash counts. And Dusk names all the colors.',
+  '“We are not the same…” “…but we are…” “…a team!” Goodnight, Dot, Dash and Dusk. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

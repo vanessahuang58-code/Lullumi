@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Luna is the smallest pup in her wolf family in the Howling Peaks.',
-  'Her brothers howl, “OWOOOO!” Luna’s howl is a squeak: “Owip!”',
-  '{name} is camping by the mountain and meets little Luna.',
-  'The wolf pack goes up the mountain to see the first snow.',
-  'Whoosh! The snow blows so hard nobody can see. Where is everyone?',
-  'Luna howls, “Owip!” The wind blows it away.',
-  '“Let’s howl together!” says {name}. “Owip-ooo!” A bit bigger.',
-  '{name} rolls bark into a horn. Luna howls in it: “OWOOOO! I’m here!”',
-  'Far away: “OWOOOO! We’re here!” It’s Mama!',
-  'Then her brother answers. Luna counts: one, two!',
-  'Three, four, five… but Grandpa doesn’t answer.',
-  'Luna howls again. A tiny howl answers. Follow it!',
-  'Grandpa is stuck in the snow! Everyone digs him out.',
-  '“Who found me?” asks Grandpa. “The smallest howl!”',
-  'Now Luna always counts everyone. It’s her job.',
-  '“I’m here! Where are you?” “We’re here!” All here, {name}!',
+  'Luna is a little wolf pup. She lives up in the mountains with her family. She’s the smallest one of all.',
+  'Wolves howl when they want to talk to each other. Her brothers are loud. “OWOOOO!” But Luna is not. She goes “Owip!”',
+  '{name} is camping by the mountain. {name} hears a little “Owip!” Out comes Luna! “I’m trying to howl,” she says.',
+  'Today all the wolves walk up the mountain to see the first snow. {name} and Luna walk at the back.',
+  'Whoosh! The wind blows the snow all around. Now everything is white! Luna can’t see her mom. She can’t see her brothers. Where did they go?',
+  'Luna howls so that her family will find her. “Owip!” But the wind is too loud. “Nobody can hear me,” she says. “I’m too small.”',
+  '“Let’s howl together!” says {name}. “Two of us are louder than one.” “Owip-ooo!” It’s louder, but it’s still not loud enough.',
+  '{name} finds some bark from a tree and rolls it up to make a horn. A horn makes sounds louder! Luna howls into it. “OWOOOO! I’m here! Where are you?”',
+  'They listen. Then they hear a howl from far away. “OWOOOO! We’re here!” It’s Mama!',
+  'Then they hear another howl. “We’re here!” It’s her big brother! Luna counts the howls. “One! Two!”',
+  'More wolves howl back. Luna counts three, four, five, six. But she doesn’t hear Grandpa. Where is he?',
+  'Luna howls into the horn again. She listens very hard. Then she hears a small, tired “Owoo.” It’s Grandpa! He’s stuck in the deep snow. Everyone runs to dig him out!',
+  'They dug and dug, and now Grandpa is out of the snow. He’s safe and warm! All the wolves are happy.',
+  '“Who found me?” asks Grandpa. “Luna did!” says Mama. “The smallest wolf of all found you!”',
+  'Now Luna counts everyone in her family when they go for a walk. That way, nobody gets lost.',
+  'And if she can’t see them, Luna howls, “I’m here! Where are you?” “We’re here!” they howl back. Everyone is here, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

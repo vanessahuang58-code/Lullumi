@@ -26,22 +26,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It was a grey, drippy day. {name} climbed up to the treehouse. Nobody was talking.',
-  '“Are you okay?” asked {name}. “I’m fine,” said everyone. But nobody was fine.',
-  'Drip went the rain. Drop went the rain. The quiet felt big and heavy.',
-  'Then, tinkle, tinkle! A rainbow slipped through the clouds. The rain turned to glitter!',
-  'Clip, clop! Down the rainbow came a white unicorn. “Oh my gosh,” said Dream. “It’s Opal!”',
-  '“Your energy is low today,” said Opal. “But we are all going to be okay.”',
-  'Opal did not hurry. His horn glowed softly. “Who would like to share first?”',
-  '“My kite broke,” said Lumi. “I didn’t want to bother anyone.” And the light grew bigger.',
-  '“Me too,” said Dream. “I miss my family.” And the light grew bigger.',
-  'Nova needed quiet. Luna missed a friend. Cheddar couldn’t see the moon. “My cheese!”',
-  '{name} shared a hard thing too. Everyone had been sad, side by side, all alone.',
-  '“You are never a bother,” said Opal. Now the whole treehouse shimmered.',
-  'So they helped. They mended the kite. They built a pillow fort and a quiet corner.',
-  'Everyone giggled. The glow rose up and poked a hole in the clouds. Sunshine!',
-  '“As long as you have each other,” said Opal, “you are in a good place.”',
-  'Opal trotted up the rainbow. {name} and the friends flew the kite. Together.',
+  'It was a grey, rainy day. {name} climbed up to the treehouse. All the friends were there, but nobody was talking. Everyone looked sad.',
+  '“Are you okay?” asked {name}. “I’m fine,” said Lumi the fox. “I’m fine,” said Dream the bunny. But they weren’t fine. They just didn’t want to say it.',
+  'Drip, drop went the rain. It was so quiet in the treehouse. Nobody knew what to say.',
+  'Then they heard a sound like little bells. Tinkle, tinkle! A rainbow came out of the clouds. It came all the way down to the treehouse!',
+  'Clip, clop! A white unicorn walked down the rainbow. Flowers opened wherever he stepped. “Oh my gosh,” said Dream. “It’s Opal!”',
+  '“Hello, friends,” said Opal. “I could feel that you were sad, so I came to see you. We’re all going to be okay.”',
+  'Opal stayed with them. A soft light came from his horn. “When you keep sad feelings inside, they get heavy,” he said. “Who wants to tell us first?”',
+  '“My kite broke,” said Lumi. “I didn’t tell you because I didn’t want to bother anyone.” Opal listened, and his light got bigger.',
+  '“I’m sad, too,” said Dream. “I miss my family.” Opal listened to her, and his light got even bigger.',
+  '“The picnic was too loud for me,” said Nova the cat. “My friend moved away,” said Luna the star pup. “I can’t see the moon today,” said Cheddar the mouse. “It looks like cheese!”',
+  'Then {name} told them about something sad, too. They had all been sad on the same day! But nobody knew, because nobody said it.',
+  '“You never bother your friends when you tell them you’re sad,” said Opal. “They want to know.” Now his light filled the whole treehouse!',
+  'So the friends helped each other. They fixed Lumi’s kite. They made a quiet place for Nova. They helped Dream send a letter to her family.',
+  'Now everyone was happy, and they started to laugh. The light went up, up, up. It made a hole in the clouds, and the sun came out!',
+  '“Sad days will come,” said Opal. “But you have each other. When you help each other, you’ll be okay.”',
+  'Then Opal went back up the rainbow. {name} and the friends flew the kite, and they all held the string together.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
