@@ -75,7 +75,7 @@ const step4: PageTexts = [
   'On Saturday, Hopwell sits on a mushroom and counts. Day is no good: the owl sleeps. Night is no good: everyone else sleeps. The drum gives a sad little bonk.',
   'At sunset, {name} spots something. The rabbits are yawning and getting sleepy. Dame Hootalia is stretching and waking up. “Hopwell! It’s the in-between time! Everyone is half awake!”',
   'Dame Hootalia flutters down and clears her throat. “I fibbed sweetly to send you away. That wasn’t kind. I’m sorry.” Hopwell says sorry for the loud. Then she hands him soft knitted quiet mittens.',
-  'On Sunday at sunset, Hopwell plays one soft song in his mittens. One, two, three, four. Pmm, tsss, la-la. The day folk yawn, and the night folk stretch their wings.',
+  'On Sunday at sunset, Hopwell plays one soft song in his mittens. One, two, three, four. Pmm, tsss, pmm-pmm. The day folk yawn, and the night folk stretch their wings.',
   'And here is the surprise: it’s a lullaby AND a good-morning song! The rabbits snuggle down. The ducks tuck in. Dame Hootalia and Dorcas fly out into the stars.',
   '{name} counts the week with Hopwell: Monday one song, Tuesday two, Wednesday three, and Sunday one soft one. One, two, three… And {name} is asleep before four.',
 ];
@@ -95,7 +95,7 @@ const step5: PageTexts = [
   'On Saturday, Hopwell sits on a mushroom and counts on his feet. Day is no good: the owl is sleeping. Night is no good: everybody else is sleeping. The drum on his back gives a sad little bonk.',
   'At sunset, {name} spots something. The rabbits are yawning and rubbing their eyes. Up in the elm, Dame Hootalia is stretching and waking up. “Hopwell! It’s the in-between time! Everybody is half awake at once!”',
   'Dame Hootalia flutters down and clears her throat. “I fibbed sweetly to send you far away. That wasn’t kind. I’m sorry.” Hopwell says sorry for all the loud. Then she hands him a gift: soft knitted quiet mittens.',
-  'On Sunday at sunset, Hopwell pulls on the mittens and plays one soft song. One, two, three, four. Pmm, tsss, la-la-la. The day folk yawn big yawns, and the night folk stretch their wings.',
+  'On Sunday at sunset, Hopwell pulls on the mittens and plays one soft song. One, two, three, four. Pmm, tsss, pmm-pmm. The day folk yawn big yawns, and the night folk stretch their wings.',
   'And here is the big surprise: it’s a lullaby AND a good-morning song, both at once! The rabbits snuggle down. The ducks tuck their heads in. Dame Hootalia and Dorcas fly out into the stars, humming.',
   '{name} counts the whole week with Hopwell: Monday one song, Tuesday two, Wednesday three, and Sunday one soft one. Then Hopwell starts the softest song of all. One, two, three… And {name} is asleep before four.',
 ];
@@ -115,7 +115,7 @@ const step6: PageTexts = [
   'On Saturday, Hopwell sits on a spotted mushroom and counts on his feet. Daytime is no good: the owl is sleeping. Nighttime is no good: everybody else is sleeping. There is nowhere left to play. The drum on his back gives a sad little bonk.',
   'At sunset, {name} spots something important. Down below, the rabbits are yawning and rubbing their eyes. Up in the elm, Dame Hootalia is stretching and fluffing up, wide awake. “Hopwell! It’s the in-between time! Everybody is half asleep and half awake at once!”',
   'Dame Hootalia flutters down and clears her throat. “I fibbed sweetly to send you far away. That wasn’t kind, and I’m sorry.” Hopwell says sorry for all the loud. Then she hands him a gift she knitted from her old nightcap: soft, stripy quiet mittens.',
-  'On Sunday at sunset, Hopwell pulls on the quiet mittens and plays one soft song. One, two, three, four. Pmm, tsss, la-la-la. Down in the burrows, the day folk yawn enormous yawns, and up in the branches, the night folk stretch their wings.',
+  'On Sunday at sunset, Hopwell pulls on the quiet mittens and plays one soft song. One, two, three, four. Pmm, tsss, pmm-pmm. Down in the burrows, the day folk yawn enormous yawns, and up in the branches, the night folk stretch their wings.',
   'And here is the big surprise nobody counted on: it’s a lullaby AND a good-morning song, both at once! The rabbits snuggle down. The ducks tuck their heads under their wings. Dame Hootalia and Dorcas fly out into the first stars, humming along.',
   '{name} counts the whole week with Hopwell: Monday one song, Tuesday two, Wednesday three, Friday far too loud, and Sunday one soft one. Then Hopwell begins the softest song of all, just for {name}. One, two, three… And {name} is fast asleep before four.',
 ];

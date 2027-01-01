@@ -18,7 +18,21 @@ async function leafBoxes(page: Page) {
       w: number;
       h: number;
       clipped: boolean;
+      /** The first word that breaks onto a second line in the middle, if any. */
+      broken?: string;
     }[] = [];
+    const brokenWord = (el: Element) => {
+      for (const node of Array.from(el.childNodes)) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        for (const word of node.textContent!.matchAll(/[\p{L}\p{N}'’]+/gu)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const [first, ...rest] = Array.from(range.getClientRects());
+          if (first && rest.some((line) => line.top > first.top + 4)) return word[0];
+        }
+      }
+    };
     for (const el of Array.from(document.body.querySelectorAll<HTMLElement>('*'))) {
       const style = getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
@@ -26,10 +40,10 @@ async function leafBoxes(page: Page) {
       if (el.closest('[data-testid="sr-only"]')) continue;
       // A picture made of layered parts (a hero in a painting) is one picture: only its frame counts.
       if (el.parentElement?.closest('[role="img"]')) continue;
-      // See-through lights and vines over what's near them, and the day behind it, by design.
+      // See-through lights and vines over what's near them, the day behind it, and planets round a galaxy, by design.
       if (
         el.closest(
-          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"]',
+          '[data-testid="star-frame"], [data-testid="twinkle"], [data-testid="vine-column"], [data-testid="daylight"], [data-testid="lumiverse"], [data-testid="sky-life"], [data-testid="goal-light"]',
         )
       )
         continue;
@@ -65,6 +79,7 @@ async function leafBoxes(page: Page) {
         y: top + window.scrollY,
         w: right - left,
         h: bottom - top,
+        broken: brokenWord(el),
         // Text overflowing a box that hides its overflow is cut off.
         clipped:
           isText &&
@@ -96,7 +111,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
-const accountOnly = ['avatar'];
+const accountOnly = ['avatar', 'dashboard', 'stories'];
 
 /** A login the account service accepts from storage without asking the network. */
 function madeUpLogin() {
@@ -104,8 +119,8 @@ function madeUpLogin() {
     id: 'layout-check',
     email: 'grown-up@example.com',
     aud: 'authenticated',
-    // Without the parent's OK these pages send them to finish signing up.
-    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z' },
+    // Without the grown-up's OK, every account page sends them to sign-up instead.
+    user_metadata: { consentedAt: '2026-12-19T20:00:00.000Z', consentVersion: promiseVersion },
   };
   return JSON.stringify({
     access_token: 'layout-check',
@@ -129,6 +144,7 @@ for (const path of pages) {
       ] as const);
     }
     await page.goto(`./${path}`);
+    if (needsLogin) await expect(page).toHaveURL(new RegExp(path.split('?')[0]!));
     await page.evaluate(() => document.fonts.ready);
     // Pages that need the address or saved data show "waiting" until they've read them.
     await expect(page.getByTestId('waiting')).toHaveCount(0);
@@ -148,6 +164,7 @@ for (const path of pages) {
       expect(b.x, `"${b.text || b.tag}" starts off screen`).toBeGreaterThanOrEqual(0);
       expect(b.x + b.w, `"${b.text || b.tag}" ends off screen`).toBeLessThanOrEqual(width + 0.5);
       expect(b.clipped, `"${b.text || b.tag}" is clipped`).toBe(false);
+      expect.soft(b.broken, `"${b.text}" breaks a word`).toBeUndefined();
     }
     // No two leaves overlap, unless one contains the other (nested text).
     for (const [i, a] of boxes.entries()) {

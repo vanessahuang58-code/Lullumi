@@ -1,15 +1,18 @@
 import { a11yState, Button, Pressable, Stack, Surface, useMotion } from '@reactive/silk-native';
 import { Link, usePathname } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, View, type PointerEvent } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View, type PointerEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { useSignedIn } from '@/account/useSignedIn';
+import { dashboard } from '@/dashboard/places';
 import { infoPages } from '@/info/pages';
 import { brand } from '@/theme/palette';
 
 import { buttonGlow } from './buttonGlow';
 import { LightsUp } from './LightsUp';
 import { tapSize } from './tapSize';
+import { useEscape } from './useEscape';
 import { fluid } from './wide';
 
 const panelWidth = 264;
@@ -25,18 +28,14 @@ const isMouse = (event: PointerEvent) => event.nativeEvent.pointerType === 'mous
 export function SideMenu() {
   const [open, setOpen] = useState(false);
   const here = usePathname();
+  const signedIn = useSignedIn();
+  const pages = signedIn
+    ? [{ href: dashboard, icon: '🪐', title: 'My dashboard' } as const, ...infoPages]
+    : infoPages;
   const { durationMs, easing } = useMotion('smooth');
   const close = () => setOpen(false);
 
-  // Escape closes it for keyboards; only the web has a document to listen on.
-  useEffect(() => {
-    if (!open || Platform.OS !== 'web') return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
+  useEscape(close, open);
 
   return (
     <View style={[StyleSheet.absoluteFill, styles.layer]} pointerEvents="box-none">
@@ -100,7 +99,7 @@ export function SideMenu() {
                   ✕
                 </Button>
               </View>
-              {infoPages.map(({ href, icon, title }) => (
+              {pages.map(({ href, icon, title }) => (
                 <MenuLine
                   key={href}
                   href={href}
@@ -127,7 +126,7 @@ function MenuLine({
   onPress,
   children,
 }: {
-  readonly href: (typeof infoPages)[number]['href'];
+  readonly href: (typeof infoPages)[number]['href'] | typeof dashboard;
   readonly here: boolean;
   /** Whether keyboards can get to it. */
   readonly reachable: boolean;

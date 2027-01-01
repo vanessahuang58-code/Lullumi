@@ -39,12 +39,9 @@ export function OptionGrid({
   const gap = 10;
   return (
     <View style={styles.row}>
-      <Arrow
-        label={`Previous ${title.toLowerCase()}`}
-        onPress={() => turn(-1)}
-        off={pages < 2}
-        back
-      />
+      {pages > 1 ? (
+        <Arrow label={`Previous ${title.toLowerCase()}`} onPress={() => turn(-1)} back />
+      ) : null}
       <View
         style={[styles.grid, { gap, width: columns * cell.w + (columns - 1) * gap }]}
         accessibilityRole="radiogroup"
@@ -81,7 +78,7 @@ export function OptionGrid({
           );
         })}
       </View>
-      <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => turn(1)} off={pages < 2} />
+      {pages > 1 ? <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => turn(1)} /> : null}
     </View>
   );
 }
@@ -89,12 +86,10 @@ export function OptionGrid({
 function Arrow({
   label,
   onPress,
-  off,
   back = false,
 }: {
   readonly label: string;
   readonly onPress: () => void;
-  readonly off: boolean;
   readonly back?: boolean;
 }) {
   return (
@@ -102,9 +97,7 @@ function Arrow({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      disabled={off}
-      {...a11yState({ disabled: off })}
-      style={[styles.arrow, off && styles.arrowOff]}
+      style={styles.arrow}
     >
       <View style={[styles.chevron, back ? styles.chevronBack : styles.chevronNext]} />
     </Pressable>
@@ -113,7 +106,8 @@ function Arrow({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  /** On a small phone fewer fit side by side, so the rest go on the next row. */
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', flexShrink: 1 },
   cell: {
     borderRadius: 14,
     borderWidth: 2,
@@ -167,7 +161,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  arrowOff: { opacity: 0.35 },
   chevron: {
     width: 15,
     height: 15,

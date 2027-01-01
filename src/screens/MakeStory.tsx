@@ -1,29 +1,41 @@
 import { ErrorBoundary, useSuspense } from '@data-client/react';
 import { Button, Stack } from '@reactive/silk-native';
-import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense, useEffect } from 'react';
+import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
+import { Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { StyleSheet } from 'react-native';
 
+import { PromiseUpdateLink } from '@/account/PromiseUpdate';
+import { artStyles } from '@/artStyles/catalog';
+import { recommend } from '@/artStyles/recommend';
+import { StylePicker } from '@/artStyles/StylePicker';
 import { BookReader } from '@/reader/BookReader';
 import type { Book } from '@/reader/books';
+import { BookTabs, type BookTab } from '@/storyMaker/BookTabs';
 import { getMadeStory, getStoryMakerReady } from '@/storyMaker/endpoints';
+import { kindHint } from '@/storyMaker/kindHints';
+import { useLivePictures } from '@/storyMaker/livePictures';
 import { pictureOf } from '@/storyMaker/pictures';
-import { IdeaBox, KindPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
-import { useStoryStarter } from '@/storyMaker/useStoryStarter';
+import { toldIdea } from '@/storyMaker/sparks';
+import { IdeaBox, KindPicker, LengthPicker, MakeRow, StoryStopCard } from '@/storyMaker/StoryStart';
+import { TrueBookPicker } from '@/storyMaker/TrueBookPicker';
+import { useStoryStarter, type StoryStarter } from '@/storyMaker/useStoryStarter';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { Glass } from '@/ui/Glass';
 import { Notice } from '@/ui/Notice';
 import { SkyPage } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
+import { fluid } from '@/ui/wide';
 
 const gettingReady = 'Getting the story mixer ready…';
 
 /**
  * The Story mixer: the family types an idea and picks a kind of story, and a
- * new book is made for them. `?story=` opens a book made earlier.
+ * new book is made for them; or, with `?type=true`, picks a topic for a true
+ * book. `?story=` opens a book made earlier.
  */
 export function MakeStory() {
-  const params = useLocalSearchParams<{ story?: string }>();
+  const params = useLocalSearchParams<{ story?: string; type?: string }>();
   const hydrated = useHydrated();
   // The address and saved stories are only known once the page is running.
   if (!hydrated) return <Waiting text={gettingReady} />;
@@ -38,22 +50,18 @@ export function MakeStory() {
   }
   return (
     <Suspense fallback={<Waiting text={gettingReady} />}>
-      <IdeaForm />
+      <MakeForm isTrue={params.type === 'true'} />
     </Suspense>
   );
 }
 
 function MadeReader({ id }: { readonly id: string }) {
   const made = useSuspense(getMadeStory, { id });
-  const picture = pictureOf(made);
-  const book: Book = {
-    story: made.story,
-    // Until made stories are painted, every page shows the child and Lumi in
-    // the story's kind of place, which drifts and twinkles like the shelf's
-    // unpainted books.
-    pictures: made.story.scenes.map(() => picture),
-    hero: 'painted',
-  };
+  // Each page shows the child and Lumi in the story's kind of place, which
+  // drifts and twinkles like the shelf's unpainted books, until the picture
+  // maker has painted it.
+  const pictures = useLivePictures(made, pictureOf(made));
+  const book: Book = { story: made.story, pictures, hero: 'painted' };
   return (
     <>
       <Screen.Screen options={{ title: made.story.title }} />
@@ -84,10 +92,13 @@ function StoryGone({ error }: { readonly error: Error & { readonly status?: numb
   );
 }
 
-function IdeaForm() {
+function MakeForm({ isTrue }: { readonly isTrue: boolean }) {
+  const router = useRouter();
   const starter = useStoryStarter();
-  // Load the word list while the child types, not after they tap Make.
-  useEffect(getStoryMakerReady, []);
+  // Load the word list while the child types, not after they tap Make. True books don't use it.
+  useEffect(() => {
+    if (!isTrue) getStoryMakerReady();
+  }, [isTrue]);
 
   if (starter.stop) {
     return (
@@ -98,22 +109,77 @@ function IdeaForm() {
     );
   }
 
+  function go(tab: BookTab) {
+    router.setParams({ type: tab === 'true' ? tab : undefined });
+    if (tab === 'starter') starter.openSpark();
+    else starter.closeSpark();
+  }
+
   return (
     <SkyPage wide>
       <Screen.Screen options={{ title: 'Make a story' }} />
       <Glass>
-        <Stack gap="5">
-          <GlowHeading level="1" size="lg">
-            ✨ Make a new story
+        <Stack gap="7">
+          <GlowHeading level="1" size="lg" style={styles.title}>
+            {isTrue ? '🔎 Make a true book' : '✨ Make a new story'}
           </GlowHeading>
 
-          <IdeaBox spoken starter={starter} />
+          <BookTabs value={isTrue ? 'true' : starter.spark ? 'starter' : 'story'} onChange={go} />
 
-          <KindPicker spoken starter={starter} />
-
-          <MakeRow starter={starter} />
+          {isTrue ? (
+            <>
+              <IdeaBox
+                spoken
+                tabbed
+                starter={starter}
+                ask="What do you wonder about?"
+                example="Sharks, the Moon, honey bees…"
+              />
+              <Suspense fallback={<Waiting text="Finding the facts…" />}>
+                <TrueBookPicker starter={starter} />
+              </Suspense>
+            </>
+          ) : (
+            <>
+              <IdeaBox spoken tabbed starter={starter} />
+              {/* A story starter already has its kind. */}
+              {starter.spark ? null : <KindPicker spoken starter={starter} />}
+              <LengthPicker spoken starter={starter} />
+              <LookAndMake starter={starter} />
+              <PromiseUpdateLink />
+            </>
+          )}
         </Stack>
       </Glass>
     </SkyPage>
   );
 }
+
+/** The looks that fit the idea, to pick one for the pictures, then the button that makes the story. */
+function LookAndMake({ starter }: { readonly starter: StoryStarter }) {
+  const { spark } = starter;
+  const idea = toldIdea(starter.idea, spark);
+  const kind = spark?.kind ?? starter.kind;
+  const [picked, setPicked] = useState<number | undefined>(undefined);
+  // Worked out again as the child types (without holding up typing).
+  const lookFor = useDeferredValue(idea);
+  const looks = useMemo(
+    () => recommend(lookFor, artStyles, { bedtime: (kind ?? kindHint(lookFor)) === 'bedtime' }),
+    [lookFor, kind],
+  );
+  // A pick that no longer suits the story (a day style once it is a bedtime story) is dropped.
+  const pickedStyle = [...looks.top, ...looks.more].some((r) => r.style.number === picked)
+    ? picked
+    : undefined;
+  return (
+    <>
+      <StylePicker top={looks.top} more={looks.more} picked={pickedStyle} onPick={setPicked} />
+      <MakeRow starter={starter} make={() => starter.make(pickedStyle)} />
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  // One line, even on a phone.
+  title: { fontSize: fluid(24, 7.4, 44), lineHeight: fluid(36, 9.6, 58) },
+});

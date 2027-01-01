@@ -1,16 +1,32 @@
-import { Endpoint } from '@data-client/endpoint';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import type { TimeOfDay } from '@/modes/time';
 
-import { clipsFor, nightStep, type Clip, type NarrationManifest } from './recorded';
-import { recordingOf } from './stitch';
+import { fetchOnce } from './fetchOnce';
+import {
+  lineFile,
+  listedAs,
+  nameFile,
+  nameSlot,
+  nameSlug,
+  nameSlots,
+  nightStep,
+  partsFor,
+  slottedSentences,
+  type Clip,
+  type Part,
+  type Pieces,
+  type RecordedNames,
+} from './recorded';
+import { namesIn, recordingOf } from './stitch';
 
 /** Who is being read to and how: the time of day, the child's name and the page. */
 export interface Narration {
   readonly time: TimeOfDay;
   readonly name: string;
+  /** The recorded name to say for it, where a grown-up picked how it sounds. */
+  readonly nameSound?: string;
   /** The page showing and how many there are, so night's voice settles as the book goes on. */
   readonly page: number;
   readonly pages: number;
@@ -18,69 +34,103 @@ export interface Narration {
   readonly loudness?: number;
 }
 
-let narration: Narration = { time: 'day', name: '', page: 0, pages: 1 };
+/** By day, with no name. */
+const plain: Narration = { time: 'day', name: '', page: 0, pages: 1 };
 
-/** Tells the storyteller the time of day, the child's name and the page; the reader calls it. */
-export function narrateAs(next: Narration): void {
+let narration = plain;
+
+/** Tells the storyteller the time of day, the child's name and the page, or goes back to plain. */
+export function narrateAs(next = plain): void {
   narration = next;
 }
 
 /** Only the website serves the recordings; the iPhone app and the export use the device's voice. */
 const hasRecordings = Platform.OS === 'web' && typeof document !== 'undefined';
 
-/** The list of recordings and the folder they are served from. */
-interface Recordings {
-  readonly folder: string;
-  readonly manifest: NarrationManifest;
-}
-
-/** The list of recordings; a slow one is given up on, so the device can read. */
-export const getRecordings = new Endpoint(
-  async (): Promise<Recordings> => {
-    const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
-    const response = await fetch(`${folder}manifest.json`, {
-      signal: AbortSignal.timeout?.(5_000),
-    });
-    if (!response.ok) throw new Error('No recordings on this site');
-    return { folder, manifest: (await response.json()) as NarrationManifest };
-  },
-  { name: 'getRecordings', dataExpiryLength: Infinity },
-);
-
-let recordings: Recordings | undefined;
-let loading: Promise<void> | undefined;
+const folder = `${Constants.expoConfig?.experiments?.baseUrl ?? ''}/narration/`;
 
 /**
- * Gets the list of recordings through `load` and readies the player for the
- * first tap. A book opened after a failure tries again.
+ * What is known to be recorded, from the files fetched so far. It lives here, not
+ * in the store, because `say` runs outside React and needs it at once, in a tap.
  */
-export function prepareNarration(load: () => Promise<Recordings>): void {
-  if (
-    !hasRecordings ||
-    typeof fetch !== 'function' ||
-    recordings !== undefined ||
-    loading !== undefined
-  )
-    return;
-  loading = load()
-    .then((found) => {
-      recordings = found;
-    })
-    .catch(() => undefined)
-    .finally(() => {
-      loading = undefined;
-    });
-  document.addEventListener('click', unlock, { capture: true, once: true });
+const lines = new Map<string, Pieces>();
+/** The list of names, small beside the recordings of them. */
+const namesFile = 'names.json';
+let names: RecordedNames = { names: [], namesPerFile: 1 };
+
+/** How long a list, or then a page's recordings, may take to load before the device reads. */
+export const loadMs = 15_000;
+
+/** The files that arrived. */
+const fetched = new Set<string>();
+
+/** Fetches a file unless it is here already, and hands it to `keep`. A failure leaves it for later. */
+async function fetchList(file: string, keep: (content: unknown) => void): Promise<void> {
+  try {
+    keep(await fetchOnce(folder + file, loadMs));
+    fetched.add(file);
+  } catch {
+    // The device reads these words, and the next page or tap tries again.
+  }
 }
 
-/** While the list of recordings is still on its way, the promise of it; else undefined. */
-export function recordingsPending(): Promise<void> | undefined {
-  return loading;
+const keepLines = (content: unknown) => {
+  for (const [sentence, pieces] of Object.entries(content as Readonly<Record<string, Pieces>>)) {
+    lines.set(sentence, pieces);
+  }
+};
+
+const keepNames = (content: unknown) => {
+  names = content as RecordedNames;
+};
+
+let listening = false;
+
+/**
+ * Readies the player for the first tap, and fetches what tells how `text` was
+ * recorded. Text `asWritten` still has `{name}` where the child's name goes, so
+ * a sentence with the same name as a word of the story can be fetched without
+ * telling the site that it is the child's. Returns the promise of what is still
+ * on its way, or undefined if there is nothing to wait for.
+ */
+export function prepareNarration(text: string, asWritten = false): Promise<void> | undefined {
+  if (!hasRecordings || typeof fetch !== 'function') return undefined;
+  if (!listening) document.addEventListener('click', unlock, { capture: true, once: true });
+  listening = true;
+
+  const needed = slottedSentences(text, narration.name);
+  if (asWritten) needed.push(...slottedSentences(text, ''));
+  const waiting = [...new Set(needed.flatMap(listedAs).map(lineFile))]
+    .filter((file) => !fetched.has(file))
+    .map((file) => fetchList(file, keepLines));
+  if (!fetched.has(namesFile) && needed.some((sentence) => sentence.includes(nameSlot))) {
+    waiting.push(fetchList(namesFile, keepNames));
+  }
+  return waiting.length === 0 ? undefined : Promise.all(waiting).then(() => undefined);
 }
 
-/** The recordings that say `text`, if all of it was recorded. */
-export function recordingsFor(text: string): readonly Clip[] | undefined {
-  return recordings && clipsFor(recordings.manifest, text, narration.name);
+/** Fetches the recordings of the child's name, by far the biggest files, before a page needs them. */
+export async function prepareName(): Promise<void> {
+  if (!hasRecordings || typeof fetch !== 'function') return;
+  if (!fetched.has(namesFile)) await fetchList(namesFile, keepNames);
+  const name = narration.nameSound ?? narration.name;
+  // One at a time, so the most common one is there first.
+  for (const slot of nameSlots) {
+    const file = nameFile(names, name, slot);
+    if (file !== undefined) await namesIn(`${folder}heart/${file}`).catch(() => undefined);
+  }
+}
+
+/** What says `text`, in order: recordings where there are any, else words for the device. */
+export function partsOf(text: string): readonly Part[] {
+  return partsFor({ lines, ...names }, text, narration.name, narration.nameSound);
+}
+
+/** Says a recorded name on its own, plainly, or runs `onError` if there is no recording of it. */
+export function sayName(name: string, onError: () => void): void {
+  const file = nameFile(names, name, `${nameSlot}.`);
+  if (file === undefined) onError();
+  else playClips([{ file, key: `${nameSlug(name)}-end`, pause: 0 }], { onError });
 }
 
 /**
@@ -110,9 +160,6 @@ export function clipsPlaying(): boolean {
   return stopCurrent !== undefined;
 }
 
-/** How long the recordings may take to load before the device reads instead. */
-const loadMs = 8_000;
-
 /**
  * Plays clips as one recording, settling down at night. `onDone`
  * runs at the end; `onError` if they can't load or play. Neither runs if
@@ -124,21 +171,23 @@ export function playClips(
     onDone,
     onError,
     onTalking,
+    speed = 1,
   }: {
     readonly onDone?: () => void;
     readonly onError?: () => void;
     readonly onTalking?: () => void;
+    /** Below 1 to play slower than recorded. */
+    readonly speed?: number;
   },
 ): void {
   stopClips();
-  if (!recordings) return onError?.();
   const { time, page, pages, loudness = 1 } = narration;
   const step = time === 'night' ? nightStep(page, pages) : { rate: 1, volume: 1 };
   const { rate } = step;
   const volume = step.volume * loudness;
   const player = audio();
   const loading = new AbortController();
-  const slow = setTimeout(() => loading.abort(), loadMs);
+  const slow = setTimeout(() => finish(onError), loadMs);
   let url: string | undefined;
 
   const stop = () => {
@@ -159,15 +208,15 @@ export function playClips(
   };
   stopCurrent = stop;
 
-  recordingOf(clips, `${recordings.folder}heart/`, volume, loading.signal)
+  recordingOf(clips, `${folder}heart/`, volume, loading.signal)
     .then((recording) => {
       if (stopCurrent !== stop) return;
       clearTimeout(slow);
       url = URL.createObjectURL(recording);
       player.src = url;
       // Setting a source resets the rate to the default one.
-      player.defaultPlaybackRate = rate;
-      player.playbackRate = rate;
+      player.defaultPlaybackRate = rate * speed;
+      player.playbackRate = rate * speed;
       player.onended = () => finish(onDone);
       player.onerror = () => finish(onError);
       player.ontimeupdate = () => onTalking?.();

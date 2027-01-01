@@ -1,6 +1,7 @@
 import { Pressable, useReducedMotion } from '@reactive/silk-native';
 import { Image } from '@/ui/Image';
-import { useState } from 'react';
+import { Whole } from '@/ui/Whole';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
@@ -8,7 +9,6 @@ import { glow, pedestal, pedestalPlace } from './art';
 import { camera, partsInRoom, standing, type Focus, type KidPart } from './camera';
 import { Companion, type Trick } from './Companion';
 import { Frame, frameFor } from './Frame';
-import { Hero } from './Hero';
 import type { LookValues } from './look';
 import {
   accessories,
@@ -19,7 +19,10 @@ import {
   kidNames,
   type Accessory,
 } from './options';
+import { petOf } from './PetLayers';
+import { pieceFor } from './pieces';
 import { Sparkles } from './Sparkles';
+import { WholeHero } from './WholeHero';
 import { Zoom } from './zoom';
 
 /** Where the companion sits on the stage (its feet), and how much bigger it shows on its own. */
@@ -40,6 +43,27 @@ const hop = () =>
     '100%': { transform: [{ translateY: 0 }, { scaleX: 1 }, { scaleY: 1 }] },
   });
 const hops = [hop(), hop()] as const;
+
+/** The big moment: the kid springs up from the stone. */
+const springUp = css.keyframes({
+  '0%': { opacity: 0, transform: [{ translateY: 60 }, { scale: 0.4 }] },
+  '45%': { opacity: 1, transform: [{ translateY: -46 }, { scale: 1.03 }] },
+  '75%': {
+    transform: [{ translateY: 0 }, { scaleX: 1.04 }, { scaleY: 0.95 }],
+  },
+  '100%': { opacity: 1, transform: [{ translateY: 0 }, { scale: 1 }] },
+});
+/** Then a hop of joy every few seconds. */
+const joy = css.keyframes({
+  '0%': { transform: [{ translateY: 0 }, { scaleX: 1 }, { scaleY: 1 }] },
+  '4%': { transform: [{ translateY: 0 }, { scaleX: 1.03 }, { scaleY: 0.95 }] },
+  '10%': { transform: [{ translateY: -30 }, { scaleX: 0.985 }, { scaleY: 1.02 }] },
+  '16%': { transform: [{ translateY: 0 }, { scaleX: 1.03 }, { scaleY: 0.96 }] },
+  '20%': { transform: [{ translateY: 0 }, { scaleX: 1 }, { scaleY: 1 }] },
+  '100%': { transform: [{ translateY: 0 }, { scaleX: 1 }, { scaleY: 1 }] },
+});
+/** Room over a cheering kid for the words. */
+const cheerRoom = 70;
 
 const partLabels: Readonly<Record<KidPart, string>> = {
   hair: 'Change hair',
@@ -67,7 +91,8 @@ export interface Cheer {
  * trick. The camera glides to `focus`, and each new `cheer` makes the kid hop
  * with a sparkle where the pick changed them. Tapping part of the kid calls
  * `onPart`. With `friendOnly`, the companion stands alone in the middle,
- * bigger, while the child dresses it up.
+ * bigger, while the child dresses it up. When `cheering`, there is no frame:
+ * the kid springs up with an arm in the air, and the friend does its tricks.
  */
 export function Stage({
   look,
@@ -77,6 +102,7 @@ export function Stage({
   focus = 'body',
   cheer,
   onPart,
+  cheering = false,
 }: {
   readonly look: LookValues;
   readonly w: number;
@@ -85,10 +111,12 @@ export function Stage({
   readonly focus?: Focus;
   readonly cheer?: Cheer;
   readonly onPart?: (part: KidPart) => void;
+  readonly cheering?: boolean;
 }) {
   const still = useReducedMotion();
   const [trick, setTrick] = useState<{ kind: Trick; count: number } | null>(null);
-  const { inset, radius } = frameFor(w, h);
+  // With no frame, a margin keeps the friend's tail on a phone's screen.
+  const { inset, radius } = cheering ? { inset: 18, radius: 0 } : frameFor(w, h);
   const room = { w: w - inset * 2, h: h - inset * 2 };
   const place = standing(look.kid, look.height);
   const companion = companions[look.companion];
@@ -104,19 +132,26 @@ export function Stage({
   // Hair that stands higher than the painting's frame needs room, as a tall hat or flames do.
   const layers = kidLayers[look.kid];
   const magic = hairMagic(look.accessories);
-  const hairTop = -(magic ? layers[magic] : layers.heads)[look.hairStyle]![1];
+  const hairTop = -(magic ? layers[magic.kind] : layers.heads)[look.hairStyle]![1];
+  const headroom =
+    friendOnly || focus === 'shoes'
+      ? 0
+      : worn.some((a) => a.tall)
+        ? Math.max(
+            60,
+            ...worn.flatMap(({ frame, back = frame, parts = [] }) =>
+              [frame, back, ...parts].map((name) => 10 - (pieceFor(name, look.kid)?.box[1] ?? 0)),
+            ),
+          )
+        : focus === 'body'
+          ? Math.max(0, hairTop)
+          : 0;
   const view = camera(
     look.kid,
     look.height,
     friendOnly ? 'body' : focus,
     room,
-    friendOnly || focus === 'shoes'
-      ? 0
-      : worn.some((a) => a.tall)
-        ? 60
-        : focus === 'body'
-          ? Math.max(0, hairTop)
-          : 0,
+    cheering ? headroom + cheerRoom : headroom,
   );
   const behind = !friendOnly && worn.some((a) => a.low);
   // The boy's case is as big as his friend, so he steps aside to show both.
@@ -143,6 +178,13 @@ export function Stage({
     const kind: Trick = r < 0.45 ? 'jump' : r < 0.85 ? 'ruffle' : 'swirl';
     setTrick((t) => ({ kind, count: (t?.count ?? 0) + 1 }));
   }
+
+  useEffect(() => {
+    if (!cheering || still) return;
+    // A few tricks, then calm. `play` only sets state, so any render's will do.
+    const tricks = [0.9, 4.5, 8.1, 11.7, 15.3].map((s) => setTimeout(play, s * 1000));
+    return () => tricks.forEach(clearTimeout);
+  }, [cheering, still]);
 
   // The boy stands wider, so his friend is smaller and further left, clear of his shoe.
   // A carried bag hangs where the friend sits, so they sit a step back.
@@ -175,7 +217,9 @@ export function Stage({
       ]}
     >
       <Zoom value={view.scale * (friendOnly ? friendZoom : 1)}>
-        <Companion look={look} still={still} trick={trick} />
+        <Whole look={petOf(look)}>
+          {(shown) => <Companion look={shown} still={still} trick={trick} />}
+        </Whole>
       </Zoom>
     </View>
   );
@@ -184,7 +228,7 @@ export function Stage({
     <View style={{ width: w, height: h }}>
       {/* The framed scene is one picture: its painted parts aren't separate things to read. */}
       <View accessibilityRole="image" accessibilityLabel={label} style={StyleSheet.absoluteFill}>
-        <View style={[styles.scene, { inset, borderRadius: radius }]}>
+        <View style={[styles.scene, { inset, borderRadius: radius }, cheering && styles.open]}>
           <Animated.View
             style={{
               position: 'absolute',
@@ -218,6 +262,7 @@ export function Stage({
                 <Animated.View
                   style={[
                     { transformOrigin: '50% 100%' },
+                    cheering && !still && springing,
                     !still &&
                       cheer && {
                         animationName: hops[cheer.count % 2],
@@ -226,9 +271,13 @@ export function Stage({
                       },
                   ]}
                 >
-                  <Zoom value={view.scale * place.scale}>
-                    <Hero look={look} still={still} />
-                  </Zoom>
+                  <Animated.View
+                    style={[{ transformOrigin: '50% 100%' }, cheering && !still && rejoicing]}
+                  >
+                    <Zoom value={view.scale * place.scale}>
+                      <WholeHero look={look} still={still} />
+                    </Zoom>
+                  </Animated.View>
                 </Animated.View>
               </Animated.View>
             )}
@@ -243,7 +292,7 @@ export function Stage({
             />
           ) : null}
         </View>
-        <Frame w={w} h={h} />
+        {cheering ? null : <Frame w={w} h={h} />}
       </View>
       {/* What can be tapped lies over the picture. */}
       <View pointerEvents="box-none" style={{ position: 'absolute', inset }}>
@@ -272,9 +321,25 @@ export function Stage({
   );
 }
 
+const springing = {
+  animationName: springUp,
+  animationDuration: '0.8s',
+  animationTimingFunction: 'ease-out',
+  animationFillMode: 'both',
+} as const;
+
+const rejoicing = {
+  animationName: joy,
+  animationDuration: '4.2s',
+  animationDelay: '1.6s',
+  animationIterationCount: 4,
+  animationTimingFunction: 'ease-in-out',
+} as const;
+
 const [px, py, pw, ph] = pedestalPlace;
 const styles = StyleSheet.create({
   scene: { position: 'absolute', overflow: 'hidden' },
+  open: { overflow: 'visible' },
   glow: { position: 'absolute', left: -190, top: -90, width: 810, height: 810 },
   pedestal: { position: 'absolute', left: px, top: py, width: pw, height: ph },
   friend: { position: 'absolute', left: 0, top: 0, width: 420, height: 660 },

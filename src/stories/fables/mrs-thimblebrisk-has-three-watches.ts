@@ -62,7 +62,7 @@ const step3: PageTexts = [
   '{name} looks at the three watches. They’re all wrong! Without Alonso, Mrs Thimblebrisk can’t tell when it’s morning.',
   'Alonso sails home, wearing a shell necklace. “Did you miss me?” he asks. “YES!” shout the dormice.',
   'The dormice say sorry and tell the truth. Mrs Thimblebrisk blinks. “You were tired? Just tell me! We’ll nap after lunch.”',
-  'At dawn, Alonso sings: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles and claps.',
+  'At dawn, Alonso crows: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles and claps.',
   'After lunch, everyone naps: in a jar, a bowl, a mitt. Alonso hums softly. “Encore?” “Tomorrow,” whispers {name}.',
 ];
 
@@ -70,7 +70,7 @@ const step3: PageTexts = [
 const step4: PageTexts = [
   '{name} is helping for the summer at Mrs Thimblebrisk’s Jam Kitchen on Marmalade Steps, under the big pink Pudding Moon. Mrs Thimblebrisk is a busy hedgehog, and she HATES being late.',
   'Her three helpers are sleepy dormice, and they nap in funny places: Snoozanna in a jam jar, Dozimir in the sugar bowl, Tiny Buttonpip in an oven mitt. “Who’s sleepy?” “WE are!”',
-  'Every dawn, Alonso Brassbellow the rooster hops on the gate and sings with all the moves: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Then he bows and asks, “Encore?”',
+  'Every dawn, Alonso Brassbellow the rooster hops on the gate and crows, with all the moves: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Then he bows and asks, “Encore?”',
   'Mrs Thimblebrisk leaps out of bed. She wears three watches, called Tick, Tock and Ticklet, and they never agree. So she trusts Alonso. CLANG goes her pan. “Up! Jam to make!”',
   'Stir the jam, stir the jam, round and round! Pop on the lids and clap, clap, clap! All day they work, and all day the dormice yawn enormous yawns.',
   'One evening, the dormice whisper behind the jam pot. “If Alonso went on holiday, nobody would wake us!” They make a pretend prize ticket. {name} frowns, not sure at all.',
@@ -84,7 +84,7 @@ const step4: PageTexts = [
   '{name} looks closely at Tick, Tock and Ticklet. Every watch is wrong! Without Alonso, poor Mrs Thimblebrisk can’t tell when morning comes, so she worries about being late all night long.',
   'Two days later, Alonso sails home with a shell necklace and sandy toes. “Did you miss me?” he asks. “YES!” shout the dormice, and they hug his knobbly knees.',
   'The dormice say sorry to Alonso, and then they tell Mrs Thimblebrisk the truth. She blinks. “You were too tired? Then just TELL me! We’ll all have a nap after lunch.”',
-  'Next dawn, Alonso sings louder than ever: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles, stomps and claps. And the jam is perfect.',
+  'Next dawn, Alonso crows louder than ever: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles, stomps and claps. And the jam is perfect.',
   'After lunch, the whole kitchen naps: Snoozanna in the jar, Dozimir in the bowl, Buttonpip in the mitt. Alonso sings his softest song ever. “Encore?” “Tomorrow,” whispers {name}.',
 ];
 
@@ -92,7 +92,7 @@ const step4: PageTexts = [
 const step5: PageTexts = [
   '{name} is helping for the summer at Mrs Thimblebrisk’s Jam Kitchen on Marmalade Steps, under the big pink Pudding Moon. Mrs Thimblebrisk is a bustling hedgehog with an apron full of spoons, and she HATES being late.',
   'Her three helpers are sleepy dormice, and they nap in very funny places: Snoozanna in an empty jam jar, Dozimir in the sugar bowl, and Tiny Buttonpip in an oven mitt. “Who’s sleepy?” “WE are!”',
-  'Every dawn, Alonso Brassbellow the rooster hops onto the garden gate in his striped waistcoat and sings with all the moves: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Then he bows low. “Encore?”',
+  'Every dawn, Alonso Brassbellow the rooster hops onto the garden gate in his striped waistcoat and crows, with all the moves: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Then he bows low. “Encore?”',
   'Mrs Thimblebrisk leaps out of bed. She wears three watches, called Tick, Tock and Ticklet, and they never, ever agree. So she trusts Alonso instead. CLANG goes her big pan. “Up! Jam to make!”',
   'Stir the jam, stir the jam, round and round and round! Pop on the lids and clap, clap, clap! All day they work, and all day long the dormice yawn enormous, wobbly yawns.',
   'One evening, the dormice whisper behind the jam pot. “If Alonso went away on holiday, nobody would wake us up!” They paint a pretend prize ticket with a glittery border. {name} frowns, not sure at all.',
@@ -106,7 +106,7 @@ const step5: PageTexts = [
   '{name} looks very closely at Tick, Tock and Ticklet. Every single watch is wrong! Without Alonso, poor Mrs Thimblebrisk can’t tell when morning comes, so she worries about being late all night long.',
   'Two days later, Alonso sails home with a shell necklace, a sunny glow and sandy toes. “Did you miss me?” he asks. “YES!” shout the dormice, and they all hug his knobbly knees at once.',
   'The dormice say sorry to Alonso, and then they tell Mrs Thimblebrisk the whole truth. She blinks three times. “You were too tired? Then just TELL me! We’ll all have a nap after lunch.”',
-  'Next dawn, Alonso sings louder than ever: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles, stomps and claps, even Mrs Thimblebrisk. And the jam is absolutely perfect.',
+  'Next dawn, Alonso crows louder than ever: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles, stomps and claps, even Mrs Thimblebrisk. And the jam is absolutely perfect.',
   'After lunch, the whole kitchen naps: Snoozanna in the jar, Dozimir in the bowl, Buttonpip in the mitt. Alonso sings his very softest song, then peeks round the door. “Encore?” “Tomorrow,” whispers {name}.',
 ];
 
@@ -114,7 +114,7 @@ const step5: PageTexts = [
 const step6: PageTexts = [
   '{name} is helping for the summer at Mrs Thimblebrisk’s Jam Kitchen on Marmalade Steps, right under the big pink Pudding Moon. Mrs Thimblebrisk is a bustling hedgehog with an apron full of spoons, and there is nothing in the world she hates more than being late.',
   'Her three helpers are sleepy dormice, and they nap in very peculiar places: Snoozanna in an empty jam jar, Dozimir in the sugar bowl, and Tiny Buttonpip inside an oven mitt, with only his tail poking out. “Who’s sleepy?” “WE are!”',
-  'Every dawn, Alonso Brassbellow the rooster hops onto the garden gate in his striped waistcoat and sings with all the moves: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Then he bows so low his comb touches the ground. “Encore?”',
+  'Every dawn, Alonso Brassbellow the rooster hops onto the garden gate in his striped waistcoat and crows, with all the moves: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Then he bows so low his comb touches the ground. “Encore?”',
   'Mrs Thimblebrisk leaps out of bed. She wears three watches on one arm, called Tick, Tock and Ticklet, and they never, ever agree with each other. So she trusts Alonso instead. CLANG goes her big pan. “Up! Jam to make!”',
   'Stir the jam, stir the jam, round and round and round! Pop on the lids and clap, clap, clap! All day they work, gooseberry and plum and moonberry, and all day long the dormice yawn enormous, wobbly yawns.',
   'One evening, the dormice whisper behind the jam pot. “If Alonso went away on holiday, nobody would wake us up so early!” They paint a pretend prize ticket with a glittery border and a very official stamp. {name} frowns, not sure at all.',
@@ -128,7 +128,7 @@ const step6: PageTexts = [
   '{name} looks very closely at Tick, Tock and Ticklet, and spots the problem. Every single watch is wrong! Without Alonso, poor Mrs Thimblebrisk has no idea when morning really comes, so she worries about being late all night long.',
   'Two days later, Alonso sails home with a shell necklace, a sunny glow and sand between his toes. “Did you miss me?” he asks. “YES!” shout the dormice, and all three of them hug his knobbly knees at once.',
   'The dormice say sorry to Alonso for the pretend ticket, and then they tell Mrs Thimblebrisk the whole truth. She blinks three times. “You were too tired? Then why didn’t you just TELL me? From now on, we’ll all have a nap after lunch.”',
-  'Next dawn, Alonso sings louder and prouder than ever: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles, stomps and claps, even Mrs Thimblebrisk, who wiggles surprisingly well. And the jam is absolutely perfect.',
+  'Next dawn, Alonso crows louder and prouder than ever: “Cock-a-doodle-DOO! Stretch up high and wiggle too!” Everyone stretches, wiggles, stomps and claps, even Mrs Thimblebrisk, who wiggles surprisingly well. And the jam is absolutely perfect.',
   'After lunch, the whole kitchen naps: Snoozanna in the jar, Dozimir in the bowl, Buttonpip in the mitt, and Mrs Thimblebrisk in her rocking chair. Alonso sings his very softest song, then peeks round the door. “Encore?” “Tomorrow,” whispers {name}.',
 ];
 
@@ -200,8 +200,8 @@ export default {
         },
         {
           icon: '🎶',
-          label: 'Sing across the sea',
-          line: '{name} and the dormice sing the wake-up song so loudly that it rolls across the Moon Sea.',
+          label: 'Call across the sea',
+          line: '{name} and the dormice call the wake-up rhyme so loudly that it rolls across the Moon Sea.',
         },
       ],
     },

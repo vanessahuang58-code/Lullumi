@@ -5,11 +5,15 @@ import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { companionRibbon, glow, kidSize, paper, petTabSheet, sky } from '@/avatar/art';
+import { companionRibbon, glow, kidSize, paper, petTabSheet, sky, standsRight } from '@/avatar/art';
 import type { Focus, KidPart } from '@/avatar/camera';
+import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { Choices } from '@/avatar/Choices';
-import { Hero, KidWindow, type Parts } from '@/avatar/Hero';
+import { Halo } from '@/avatar/Halo';
+import { KidWindow } from '@/avatar/Hero';
+import { WholeHero } from '@/avatar/WholeHero';
 import {
+  bareLegged,
   friendOf,
   getAvatarLook,
   saveAvatarLook,
@@ -22,9 +26,7 @@ import {
   type LookValues,
 } from '@/avatar/look';
 import {
-  type Accessory,
   accessories,
-  accessoriesFor,
   clothColors,
   companionLabel,
   companions,
@@ -55,8 +57,8 @@ import { FoldingChoices } from '@/avatar/FoldingChoices';
 import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
 import { type Cheer, Stage } from '@/avatar/Stage';
+import { Tada } from '@/avatar/Tada';
 import {
-  accessoryOption,
   colorOption,
   cutPetOption,
   drawnPetOption,
@@ -67,7 +69,14 @@ import {
   wordOption,
 } from '@/avatar/swatches';
 import { Zoom } from '@/avatar/zoom';
+import tada from '@/assets/sounds/tada.mp3';
+import { useSoundsOff } from '@/crew/sounds';
+import { playClip } from '@/games/sounds';
+import { dashboard } from '@/dashboard/places';
 import { MusicButton, MusicCorner } from '@/modes/MusicButton';
+import { useTimeOfDay } from '@/modes/useMode';
+import { ownAccessories, ownHairColors, ownOutfits, ownShoes } from '@/prizes/prizes';
+import { useOwn } from '@/shop/useOwn';
 import { storybook } from '@/theme/palette';
 import { Loaded } from '@/ui/Loaded';
 import { ReadToMe } from '@/ui/ReadToMe';
@@ -115,7 +124,7 @@ const pageOf = (tab: KidTab): 0 | 1 => ((pageTabs[0] as readonly KidTab[]).inclu
  * galaxy fills it, the kid stands in a gold frame, and the choices sit on
  * glass beside or below. Tap part of the kid or a tab and the camera glides
  * there; every pick changes the kid at once with a little hop, and is saved.
- * The last page's button opens the home page.
+ * The last page's button celebrates the finished character, then opens the home page.
  */
 export function AvatarBuilder() {
   return (
@@ -145,15 +154,20 @@ function Avatar() {
     const [other] = Object.values(looks);
     return looks[k] ?? (other ? startAs(k, other) : startingLook(k));
   };
+  // Whoever came to change a character they already had can leave from any page.
+  const [canClose] = useState(saved.made);
   const pick = (picked: Kid) => {
     setKid(picked);
     void ctrl.fetch(saveAvatarLook, lookOf(picked));
   };
-  if (!kid) return <GirlOrBoy lookOf={lookOf} onPick={pick} />;
+  if (!kid) {
+    return <GirlOrBoy lookOf={lookOf} onPick={pick} canClose={canClose} />;
+  }
   return (
     <Builder
       key={kid}
       start={lookOf(kid)}
+      canClose={canClose}
       onKid={(look) => {
         setLooks((all) => ({ ...all, [kid]: look }));
         setKid(null);
@@ -166,8 +180,10 @@ function Avatar() {
 function GirlOrBoy({
   lookOf,
   onPick,
+  canClose,
 }: {
   readonly lookOf: (kid: Kid) => LookValues;
+  readonly canClose: boolean;
   readonly onPick: (kid: Kid) => void;
 }) {
   const { width, height } = useWindowDimensions();
@@ -203,10 +219,17 @@ function GirlOrBoy({
                 accessibilityLabel={`A ${kidNames[kid].toLowerCase()} to make your own`}
                 style={{ height: kidHeight, justifyContent: 'flex-end' }}
               >
-                <View style={{ width: size.w * scale, height: size.h * scale }}>
+                <View
+                  style={{
+                    left: -standsRight[kid] * scale,
+                    width: size.w * scale,
+                    height: size.h * scale,
+                  }}
+                >
+                  <Halo kid={kid} scale={scale} />
                   <View style={{ transformOrigin: 'top left', transform: [{ scale }] }}>
                     <Zoom value={scale}>
-                      <Hero look={lookOf(kid)} still />
+                      <WholeHero look={lookOf(kid)} still />
                     </Zoom>
                   </View>
                 </View>
@@ -218,28 +241,35 @@ function GirlOrBoy({
           );
         })}
       </View>
-      <MusicCorner />
+      <MusicCorner>{canClose ? <CloseButton /> : null}</MusicCorner>
     </ScrollView>
   );
 }
 
 function Builder({
   start,
+  canClose,
   onKid,
 }: {
   readonly start: LookValues;
+  /** Shows the X that saves the character and leaves. */
+  readonly canClose: boolean;
   /** Goes back to girl or boy, handing over the look so far. */
   readonly onKid: (look: LookValues) => void;
 }) {
   const ctrl = useController();
   const router = useRouter();
-  const first = useLocalSearchParams<{ first?: string }>().first === '1';
+  const asked = useLocalSearchParams<{ tada?: string; friend?: string }>();
+  /** The finished character is taking a bow. */
+  const done = asked.tada === '1';
+  const music = useTimeOfDay().settings?.music ?? true;
+  const soundsOff = useSoundsOff();
   const [look, setLook] = useState<LookValues>(start);
   const [before, setBefore] = useState<readonly LookValues[]>([]);
   const [cheer, setCheer] = useState<Cheer>();
   /** The last pick couldn't be saved. */
   const [unsaved, setUnsaved] = useState(false);
-  const [page, setPage] = useState<PageNumber>(0);
+  const [page, setPage] = useState<PageNumber>(asked.friend === '1' ? lastPage : 0);
   const [tab, setTab] = useState<KidTab>('Hair');
   /** A height is picked with a close-up tab open, but shows on the whole kid. */
   const [whole, setWhole] = useState(false);
@@ -281,11 +311,23 @@ function Builder({
 
   const [save, saving, failed] = useSubmit(async () => {
     await ctrl.fetch(saveAvatarLook, look);
-    // On the first visit, the library tour comes next.
-    router.replace(first ? '/tour' : '/');
+    if (music && !soundsOff) playClip(tada);
+    router.setParams({ tada: '1' });
   });
 
   const onFriend = page === lastPage;
+  const shortTitle = width < (canClose ? 470 : 420);
+  // The X takes the title's room on a small phone.
+  const tightTitle = canClose && width < (onFriend ? 420 : 390);
+  const title = onFriend
+    ? tightTitle
+      ? 'Friend'
+      : 'Your Companion'
+    : tightTitle
+      ? 'Avatar'
+      : shortTitle
+        ? 'Your Avatar'
+        : 'Create Your Avatar';
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const top = () => scroller.current?.scrollTo({ y: 0, animated: false });
   const openTab = (next: KidTab) => {
@@ -327,8 +369,12 @@ function Builder({
         <View style={styles.back} />
       </RoundButton>
       <View style={styles.titles}>
-        <Text role="heading" style={styles.title} numberOfLines={1}>
-          {onFriend ? 'Your Companion' : width < 420 ? 'Your Avatar' : 'Create Your Avatar'}
+        <Text
+          role="heading"
+          style={[styles.title, tightTitle && styles.tightTitle]}
+          numberOfLines={1}
+        >
+          {title}
         </Text>
         <View
           style={styles.steps}
@@ -337,7 +383,10 @@ function Builder({
           accessibilityLabel={`Page ${page + 1} of ${lastPage + 1}`}
         >
           {Array.from({ length: lastPage + 1 }, (_, i) => (
-            <View key={i} style={[styles.step, i <= page && styles.stepOn]} />
+            <View
+              key={i}
+              style={[styles.step, tightTitle && styles.tightStep, i <= page && styles.stepOn]}
+            />
           ))}
         </View>
       </View>
@@ -368,6 +417,7 @@ function Builder({
           </Text>
         </RoundButton>
         <MusicButton />
+        {canClose ? <CloseButton look={look} /> : null}
       </View>
     </View>
   );
@@ -439,6 +489,21 @@ function Builder({
     </View>
   );
 
+  if (done) {
+    return (
+      <Tada
+        look={look}
+        onBack={() => router.setParams({ tada: undefined })}
+        next={
+          <MainButton
+            label="Let’s Go!"
+            // Straight to their own planet, to stand on it (Vanessa, 12-29).
+            onPress={() => router.replace(dashboard)}
+          />
+        }
+      />
+    );
+  }
   if (wide) {
     const w = Math.min(width, 1320);
     const panelWidth = Math.min(560, w * 0.46);
@@ -486,42 +551,6 @@ const barHeight = 56;
 const dot = { w: 44, h: 44 };
 const tile = { w: 104, h: 98 };
 
-/** The close-ups shown on choices and tabs, as [x, y, width] on each kid. */
-const closeUp = {
-  hair: { girl: [2, -66, 346], boy: [-8, -58, 344] },
-  magic: { girl: [-14, -110, 372], boy: [-22, -88, 372] },
-  back: { girl: [70, 190, 240], boy: [58, 238, 236] },
-  set: { girl: [60, 184, 312], boy: [-14, 236, 396] },
-  top: { girl: [94, 184, 222], boy: [36, 236, 290] },
-  bottom: { girl: [96, 248, 230], boy: [48, 362, 290] },
-  shoes: { girl: [116, 440, 220], boy: [52, 560, 310] },
-  shoeTile: { girl: [116, 396, 214], boy: [52, 486, 310] },
-  freckles: { girl: [176, 98, 108], boy: [122, 150, 132] },
-  eyes: { girl: [150, 88, 146], boy: [116, 140, 146] },
-  face: { girl: [92, 46, 214], boy: [58, 92, 224] },
-  smile: { girl: [172, 116, 112], boy: [138, 172, 122] },
-} as const satisfies Record<string, Readonly<Record<Kid, readonly [number, number, number]>>>;
-
-/** A choice shown on the child's own character. */
-function kidOption(
-  label: string,
-  look: LookValues,
-  parts: Parts,
-  view: readonly [number, number, number],
-): Option {
-  return {
-    label,
-    render: (size) => <KidWindow look={look} parts={parts} view={view} size={size} />,
-  };
-}
-
-/** The look with bare legs, so no hem hides the tops of boots. */
-function bareLegged(look: LookValues): LookValues {
-  const { outfits, bottoms } = kidLayers[look.kid];
-  const outfit = outfits.findIndex((o) => bottoms.some((b) => b.bare && b.name === o.bottom));
-  return { ...look, outfit, pants: bottoms.findIndex((b) => b.name === outfits[outfit]?.bottom) };
-}
-
 /** The choices of one tab, each shown on the child's own character where it can be. */
 function KidChoices({
   tab,
@@ -541,6 +570,7 @@ function KidChoices({
   const [cloth, setCloth] = useState<'top' | 'bottom'>('top');
   const kid = look.kid;
   const layers = kidLayers[kid];
+  const own = useOwn();
   const pick =
     <K extends keyof LookValues>(part: KidPart, key: K) =>
     (value: LookValues[K]) => {
@@ -575,7 +605,8 @@ function KidChoices({
     />
   );
   switch (tab) {
-    case 'Hair':
+    case 'Hair': {
+      const colors = ownHairColors(own);
       return (
         <>
           <Choices
@@ -591,15 +622,17 @@ function KidChoices({
           <Choices
             strip={strip}
             title="Hair Color"
-            options={hairColors.map(([name, color]) =>
-              colorOption(name, name === neonHair.name ? neonHair.swatch : color),
-            )}
-            picked={look.hairColor}
-            onPick={pick('hair', 'hairColor')}
+            options={colors.map((i) => {
+              const [name, color] = hairColors[i]!;
+              return colorOption(name, neonHair[name]?.swatch ?? color);
+            })}
+            picked={colors.indexOf(look.hairColor)}
+            onPick={(i) => pick('hair', 'hairColor')(colors[i]!)}
             size={dot}
           />
         </>
       );
+    }
     case 'Skin':
       return (
         <>
@@ -666,17 +699,16 @@ function KidChoices({
         />
       );
     case 'Outfit': {
-      // One won or bought stays among the choices while it is on.
-      const all = layers.outfits.flatMap(({ from }, i) => (from && i !== look.outfit ? [] : [i]));
+      const all = ownOutfits(kid, own, look.outfit);
       const sets = all.filter((i) => layers.outfits[i]!.set);
       const tops = all.filter((i) => !layers.outfits[i]!.set);
       const loose = looseBottoms(kid);
       const isSet = sets.includes(look.outfit);
       /** Under a set, a bottom is shown and picked with the first top. */
       const withTop = isSet ? wearOutfit(look, tops[0]!) : look;
-      const outfits = (title: string, own: readonly number[], view: 'set' | 'top') => ({
+      const outfits = (title: string, shown: readonly number[], view: 'set' | 'top') => ({
         title,
-        options: own.map((outfit) =>
+        options: shown.map((outfit) =>
           kidOption(
             layers.outfits[outfit]!.name,
             wearOutfit(look, outfit),
@@ -684,9 +716,9 @@ function KidChoices({
             closeUp[view][kid],
           ),
         ),
-        picked: own.indexOf(look.outfit),
+        picked: shown.indexOf(look.outfit),
         onPick: (i: number) => {
-          if (own[i] !== look.outfit) onChange('outfit', wearOutfit(look, own[i]!));
+          if (shown[i] !== look.outfit) onChange('outfit', wearOutfit(look, shown[i]!));
         },
         shape: 1.25,
       });
@@ -771,49 +803,50 @@ function KidChoices({
             {`The ${outfit.name.toLowerCase()} set comes with its own shoes.`}
           </Text>
         );
+      const shown = ownShoes(kid, own, look.shoeStyle);
+      const { name: shoes, sold } = layers.shoeStyles[look.shoeStyle]!;
       return (
         <>
           <Choices
             strip={strip}
             title="Shoe Style"
-            options={layers.shoeStyles.map(({ name }, shoeStyle) =>
-              kidOption(name, { ...bareLegged(look), shoeStyle }, 'clothes', closeUp.shoeTile[kid]),
+            options={shown.map((shoeStyle) =>
+              kidOption(
+                layers.shoeStyles[shoeStyle]!.name,
+                { ...bareLegged(look), shoeStyle },
+                'clothes',
+                closeUp.shoeTile[kid],
+              ),
             )}
-            picked={look.shoeStyle}
-            onPick={pick('shoes', 'shoeStyle')}
+            picked={shown.indexOf(look.shoeStyle)}
+            onPick={(i) => pick('shoes', 'shoeStyle')(shown[i]!)}
             size={tile}
           />
-          {colorRow('Shoe Color', 'shoes', 'shoes', 'shoeColor')}
-          {patternRow('Shoe Pattern', 'shoes', 'shoes', look.shoeColor)}
+          {sold ? (
+            <Text role="body" style={styles.ownColors}>
+              {`The ${shoes[0]!.toLowerCase()}${shoes.slice(1)} keep their own colors.`}
+            </Text>
+          ) : (
+            <>
+              {colorRow('Shoe Color', 'shoes', 'shoes', 'shoeColor')}
+              {patternRow('Shoe Pattern', 'shoes', 'shoes', look.shoeColor)}
+            </>
+          )}
         </>
       );
     }
     case 'Magic': {
-      const all: readonly Accessory[] = accessories;
-      const own = accessoriesFor(kid);
+      const shown = ownAccessories(kid, own);
       return (
         <Choices
           strip={false}
           title="Add a Little Magic"
-          options={[noneOption('None')].concat(
-            own.map((a) => {
-              const accessory = all[a]!;
-              const { name, place, sheet, back, vapor } = accessory;
-              const wearing = { ...look, accessories: [a] };
-              // A glow shows best around the kid's own head.
-              if (sheet === 'hair' || vapor)
-                return kidOption(name, wearing, 'all', closeUp.magic[kid]);
-              // Worn on the back, so only the kid shows what it is.
-              if (place === 'bag' && back)
-                return kidOption(name, wearing, 'all', closeUp.back[kid]);
-              return accessoryOption(accessory, kid, skinTones[look.skin]![1]);
-            }),
-          )}
+          options={[noneOption('None')].concat(shown.map((a) => accessoryChoice(look, a)))}
           picked={-1}
-          isOn={(i) => (i ? look.accessories.includes(own[i - 1]!) : !look.accessories.length)}
+          isOn={(i) => (i ? look.accessories.includes(shown[i - 1]!) : !look.accessories.length)}
           says={
             look.accessories.length
-              ? look.accessories.map((a) => all[a]!.name).join(', ')
+              ? look.accessories.map((a) => accessories[a]!.name).join(', ')
               : 'Tap to wear or take off'
           }
           onPick={(i) => {
@@ -821,9 +854,9 @@ function KidChoices({
               if (look.accessories.length) onChange('hair', { ...look, accessories: [] });
               return;
             }
-            const a = own[i - 1]!;
-            const { place } = all[a]!;
-            onChange(place === 'neck' || place === 'bag' ? 'outfit' : 'hair', {
+            const a = shown[i - 1]!;
+            const { place } = accessories[a]!;
+            onChange(place === 'neck' || place === 'back' || place === 'bag' ? 'outfit' : 'hair', {
               ...look,
               accessories: toggleAccessory(look.accessories, a),
             });
@@ -993,7 +1026,7 @@ function Friend({ look, set }: { readonly look: LookValues; readonly set: Setter
       </View>
     );
   return (
-    <View>
+    <View style={styles.friendCard}>
       <View style={styles.tabs} accessibilityRole="tablist">
         {friendTabs.map(([name, icon]) => (
           <Tab key={name} label={name} on={tab === name} onPress={() => setTab(name)}>
@@ -1070,6 +1103,30 @@ function RoundButton({
   );
 }
 
+/** Leaves the builder for the page the child came from, once `look` is saved. */
+function CloseButton({ look }: { readonly look?: LookValues }) {
+  const ctrl = useController();
+  const router = useRouter();
+  const [close, closing, failed] = useSubmit(async () => {
+    if (look) await ctrl.fetch(saveAvatarLook, look);
+    if (router.canGoBack()) router.back();
+    else router.replace(dashboard);
+  });
+  return (
+    <View>
+      <RoundButton label="Save and close" onPress={close} disabled={closing}>
+        <View style={[styles.cross, { transform: [{ rotate: '45deg' }] }]} />
+        <View style={[styles.cross, { transform: [{ rotate: '-45deg' }] }]} />
+      </RoundButton>
+      {failed ? (
+        <Text role="bodySm" accessibilityLiveRegion="polite" style={styles.closeFailed}>
+          {saveFailedMessage}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
 function MainButton({
   label,
   onPress,
@@ -1115,9 +1172,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     boxShadow: `0 0 22px ${storybook.frameGlow}`,
   },
-  whoGlow: { position: 'absolute', inset: 0 },
+  // Rounded itself: an iPhone lets its corners past the card's.
+  whoGlow: { position: 'absolute', inset: 0, borderRadius: 28 },
   whoName: { color: storybook.onGlass, fontSize: 28, lineHeight: 36 },
   bar: {
+    zIndex: 1,
     height: barHeight,
     flexDirection: 'row',
     alignItems: 'center',
@@ -1126,8 +1185,10 @@ const styles = StyleSheet.create({
   },
   titles: { alignItems: 'center', gap: 4, flexShrink: 1 },
   title: { color: storybook.onGlass, fontSize: 21, lineHeight: 26, textAlign: 'center' },
+  tightTitle: { fontSize: 18 },
   steps: { flexDirection: 'row', gap: 6 },
   step: { width: 22, height: 4, borderRadius: 2, backgroundColor: storybook.glassEdge },
+  tightStep: { width: 14 },
   stepOn: { backgroundColor: storybook.gold },
   tools: { flexDirection: 'row', gap: 6 },
   tool: { color: storybook.onGlass, fontSize: 20, lineHeight: 26 },
@@ -1151,6 +1212,24 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     borderColor: storybook.onGlass,
     transform: [{ rotate: '45deg' }],
+  },
+  cross: {
+    position: 'absolute',
+    width: 20,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: storybook.onGlass,
+  },
+  closeFailed: {
+    position: 'absolute',
+    top: 50,
+    right: 0,
+    width: 200,
+    padding: 10,
+    borderRadius: 14,
+    textAlign: 'center',
+    color: storybook.onGlass,
+    backgroundColor: storybook.sky,
   },
   stage: { alignItems: 'center' },
   beside: { flex: 1, flexDirection: 'row', gap: 16, paddingHorizontal: 16 },
@@ -1233,6 +1312,8 @@ const styles = StyleSheet.create({
   savedNote: { color: storybook.onGlassQuiet, textAlign: 'center' },
   failedOnSky: { color: storybook.buttonText, textAlign: 'center' },
   friendPanel: { width: '100%', maxWidth: 560, alignItems: 'center', gap: 16 },
+  // Never wider than a small phone, whatever the tabs' words ask for.
+  friendCard: { maxWidth: '100%' },
   tabs: { flexDirection: 'row', gap: 6, paddingHorizontal: 10, marginBottom: -4 },
   tab: {
     flex: 1,

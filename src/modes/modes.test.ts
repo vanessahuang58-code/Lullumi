@@ -2,26 +2,33 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import { save } from '@/storage/device';
 
-import { finishNightStory, getTonight, ModeSettings, nightOf, sleepTonight } from './settings';
-import { clockHour, timeOfDay } from './time';
 import {
-  clawPrizes,
-  finishDayStory,
-  getTreasure,
-  grabPrize,
-  readingStickers,
-  readPageAloud,
-  Treasure,
-} from './treasure';
+  finishNightStory,
+  getModeSettings,
+  getTonight,
+  ModeSettings,
+  nightOf,
+  saveModeSettings,
+  sleepTonight,
+} from './settings';
+import { clockHour, timeOfDay } from './time';
 
 describe('timeOfDay', () => {
   const at = (hour: number) => new Date(2026, 11, 16, hour, 30);
 
-  it('follows the clock on Auto: Night from 7 pm until 6 am', () => {
-    expect(timeOfDay('auto', at(18))).toBe('day');
-    expect(timeOfDay('auto', at(19))).toBe('night');
+  it('follows the clock on Auto: Night from 6 pm until 6 am', () => {
+    expect(timeOfDay('auto', at(17))).toBe('day');
+    expect(timeOfDay('auto', at(18))).toBe('night');
     expect(timeOfDay('auto', at(2))).toBe('night');
     expect(timeOfDay('auto', at(6))).toBe('day');
+  });
+
+  it('goes by the hours a grown-up set', () => {
+    const early = { nightFrom: 18.5, dayFrom: 7 };
+    expect(timeOfDay('auto', at(17), early)).toBe('day');
+    expect(timeOfDay('auto', at(18), early)).toBe('night');
+    expect(timeOfDay('auto', at(6), early)).toBe('night');
+    expect(timeOfDay('auto', at(7), early)).toBe('day');
   });
 
   it('keeps what a grown-up picked', () => {
@@ -43,33 +50,19 @@ describe('nightOf', () => {
 
 describe('clockHour', () => {
   it('says hours the way people do', () => {
-    expect([0, 6, 12, 19].map(clockHour)).toEqual(['12 am', '6 am', '12 pm', '7 pm']);
+    expect([0, 6, 12, 19, 19.5].map(clockHour)).toEqual([
+      '12 am',
+      '6 am',
+      '12 pm',
+      '7 pm',
+      '7:30 pm',
+    ]);
   });
 });
 
-describe('treasure', () => {
+describe('tonight', () => {
   beforeEach(() => {
-    save('treasure', {});
     save('tonight', {});
-  });
-
-  it('gives a star for every page read aloud and a reading sticker every third', async () => {
-    for (let page = 0; page < 6; page++) await readPageAloud.fetch();
-    const treasure = await getTreasure.fetch();
-    expect(treasure.stars).toBe(6);
-    expect(treasure.stickers).toEqual([`read:${readingStickers[0]}`, `read:${readingStickers[1]}`]);
-  });
-
-  it('sticks a finished story in once, and keeps every prize', async () => {
-    await finishDayStory.fetch({ story: 'collected-clouds' });
-    await finishDayStory.fetch({ story: 'collected-clouds' });
-    await grabPrize.fetch({ prize: 'prize:🪐' });
-    await grabPrize.fetch({ prize: 'prize:🪐' });
-    expect((await getTreasure.fetch()).stickers).toEqual([
-      'story:collected-clouds',
-      'prize:🪐',
-      'prize:🪐',
-    ]);
   });
 
   it('starts each night with no stories finished', async () => {
@@ -90,6 +83,39 @@ describe('treasure', () => {
   });
 });
 
+describe('when Night starts', () => {
+  const bornYearsAgo = (years: number) => {
+    const now = new Date();
+    save('family', { birthMonth: now.getMonth() + 1, birthYear: now.getFullYear() - years });
+  };
+  beforeEach(() => {
+    save('family', {});
+    save('mode-settings', {});
+  });
+
+  it.each([
+    [3, 17],
+    [4, 17],
+    [5, 18],
+    [8, 18],
+  ])('for a child of %i it is %i o’clock', async (age, nightFrom) => {
+    bornYearsAgo(age);
+    expect(await getModeSettings.fetch()).toMatchObject({ nightFrom, dayFrom: 6 });
+  });
+
+  it('is 6 pm while no birthday is known', async () => {
+    expect(await getModeSettings.fetch()).toMatchObject({ nightFrom: 18 });
+  });
+
+  it('stays where a grown-up put it, and other settings leave it on the child’s age', async () => {
+    bornYearsAgo(4);
+    expect(await saveModeSettings.fetch({ music: false })).toMatchObject({ nightFrom: 17 });
+    await saveModeSettings.fetch({ nightFrom: 19.5 });
+    bornYearsAgo(5);
+    expect(await getModeSettings.fetch()).toMatchObject({ nightFrom: 19.5, music: false });
+  });
+});
+
 describe('ModeSettings', () => {
   it('keeps known values and drops the rest', () => {
     expect(
@@ -100,27 +126,5 @@ describe('ModeSettings', () => {
         warmLight: true,
       }),
     ).toEqual({ id: 'modes', choice: 'night', warmLight: true });
-  });
-});
-
-describe('Treasure', () => {
-  it('reads nothing it does not understand as earned', () => {
-    expect(Treasure.process({ stickers: ['story:a', 'bogus'] as never, stars: -2 })).toEqual({
-      id: 'treasure',
-      stickers: [],
-      stars: 0,
-      pagesRead: 0,
-    });
-  });
-});
-
-describe('clawPrizes', () => {
-  it('fills the claw machine with prizes, and sometimes one rare sticker', () => {
-    for (const roll of [0, 0.2, 0.5, 0.99]) {
-      const prizes = clawPrizes(5, () => roll);
-      expect(prizes).toHaveLength(5);
-      for (const prize of prizes) expect(prize).toMatch(/^(prize|rare):./u);
-      expect(prizes.filter((p) => p.startsWith('rare:')).length).toBe(roll < 0.3 ? 1 : 0);
-    }
   });
 });

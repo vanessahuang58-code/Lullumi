@@ -7,7 +7,7 @@ const step1: PageTexts = [
   'So I rolled. Plop!',
   'No cars. Just water.',
   'Hhhhh! Zoom!',
-  'La la LAAA!',
+  'Row, row, whee!',
   'Music in the square.',
   'Round glass! Like me!',
   'Slow… quiet…',

@@ -19,7 +19,7 @@ const step1: PageTexts = [
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
   'In a shop in Paris, all in a row, sit cookies called macarons, set out for show. Mimi is plain and as white as the snow.',
-  'Kids pick the pink ones. They pick green and gold. Nobody picks Mimi. So she sings, “Pink or green or blue or gold, which color will I be, I’m told?”',
+  'Kids pick the pink ones. They pick green and gold. Nobody picks Mimi. So she says, “Pink or green or blue or gold, which color will I be, I’m told?”',
   'She wants some color, so out she rolls! The chef runs after her. So does a bird. And {name} and Lumi run too!',
   'She rolls to a shop where the flowers are sweet. A pink petal sticks to her! Now she has pink from her top to her feet!',
   'She rolls through some flowers, all purple, just so. They leave her a stripe! It’s purple! On we go!',

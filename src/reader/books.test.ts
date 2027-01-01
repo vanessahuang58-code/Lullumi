@@ -15,6 +15,7 @@ import { stickerParts } from './stickers';
 
 jest.mock('@/stories/library');
 jest.mock('./moving');
+jest.mock('@/heroes/books');
 jest.mock('@/stories/choiceArt');
 const { mockLoad } = jest.requireMock<{ mockLoad: { fails: number } }>('@/stories/library');
 const { mockMoving } = jest.requireMock<{ mockMoving: { fails: number } }>('./moving');
@@ -63,7 +64,7 @@ describe('loadBook', () => {
       expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
       expect(Math.max(x + w, y + h)).toBeLessThanOrEqual(pageSide);
     }
-    expect(scenes.has(book!.hero !== 'painted' && book!.hero ? book!.hero.face[0] : 0)).toBe(true);
+    expect(scenes.has(typeof book!.hero === 'object' ? book!.hero.face[0] : 0)).toBe(true);
   });
 
   it('draws every hairstyle of the builder in the starring style', () => {
@@ -78,6 +79,12 @@ describe('loadBook', () => {
   it('loads each answer picture with its book', async () => {
     const book = await loadBook('whale-with-the-hiccups');
     expect(book?.answers).toHaveLength(book?.story.choices?.length ?? -1);
+  });
+
+  it('shows no other child on the answers of a book that stars the visitor', async () => {
+    const book = await loadBook('sock-monster-who-wanted-a-pair');
+    expect(book?.story.choices).toBeDefined();
+    expect(book?.answers).toBeUndefined();
   });
 
   it('still opens a book whose answer pictures could not download', async () => {

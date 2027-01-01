@@ -1,5 +1,5 @@
-import { Heading, Inline, Stack, useReducedMotion } from '@reactive/silk-native';
-import type { Href } from 'expo-router';
+import { Heading, Inline, Pressable, Stack, useReducedMotion } from '@reactive/silk-native';
+import { Link, type Href } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   ScrollView,
@@ -9,7 +9,9 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { brand } from '@/theme/palette';
 import { ArrowButton } from '@/ui/ArrowButton';
+import { Image } from '@/ui/Image';
 
 import type { Story } from './catalog';
 import { StoryCard } from './StoryCard';
@@ -31,6 +33,12 @@ const layouts = [
   { from: 0, least: 120, gap: 16 },
 ] as const;
 
+/** How a row of only covers fits: this many at any width, with this space between two. */
+const covers = { fit: 5, gap: 14 };
+
+/** Space inside the scrolling row's edges, so the glow of a book pointed at isn't cut off. Less than any gap. */
+const glowRoom = 12;
+
 /** A book from this width has room for bigger words. */
 const bigFrom = 215;
 
@@ -43,6 +51,7 @@ export function ShelfRow({
   title,
   beside,
   books,
+  coversOnly = false,
 }: {
   readonly name: string;
   /** Shown in place of the plain name. */
@@ -50,6 +59,8 @@ export function ShelfRow({
   /** A control to go with the arrows. */
   readonly beside?: ReactNode;
   readonly books: readonly ShelfBook[];
+  /** Just the pictures, five in view, where the row is a glimpse and not the page's main thing. */
+  readonly coversOnly?: boolean;
 }) {
   const still = useReducedMotion();
   const scroller = useRef<ScrollViewInstance>(null);
@@ -57,8 +68,11 @@ export function ShelfRow({
   const [room, setRoom] = useState(0);
   const [offset, setOffset] = useState(0);
 
-  const { least, gap } = layouts.find(({ from }) => room >= from) ?? layouts[3];
-  const fit = Math.max(1, Math.floor((room + gap) / (least + gap)));
+  const layout = layouts.find(({ from }) => room >= from) ?? layouts[3];
+  const { gap } = coversOnly ? covers : layout;
+  const fit = coversOnly
+    ? covers.fit
+    : Math.max(1, Math.floor((room + gap) / (layout.least + gap)));
   const bookWidth = room > 0 ? (room + gap) / fit - gap : 150;
   const last = books.length * (bookWidth + gap) - gap - room;
   const turn = (by: 1 | -1) =>
@@ -105,17 +119,35 @@ export function ShelfRow({
         style={snap.row}
         contentContainerStyle={[styles.row, { gap }]}
         accessibilityLabel={`${name}, ${storyCount(books.length)}`}
-        onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
+        onLayout={(event) => setRoom(event.nativeEvent.layout.width - 2 * glowRoom)}
         onScroll={(event) => setOffset(event.nativeEvent.contentOffset.x)}
         scrollEventThrottle={100}
       >
         {books.map(({ story, href }) => (
           <View key={story.id} style={[snap.book, { width: bookWidth }]}>
-            <StoryCard story={story} href={href} big={bookWidth >= bigFrom} />
+            {coversOnly ? (
+              <Cover story={story} href={href} />
+            ) : (
+              <StoryCard story={story} href={href} big={bookWidth >= bigFrom} />
+            )}
           </View>
         ))}
       </ScrollView>
     </Stack>
+  );
+}
+
+function Cover({ story, href }: ShelfBook) {
+  return (
+    <Link href={href ?? { pathname: '/read', params: { book: story.id } }} asChild>
+      <Pressable
+        style={styles.cover}
+        accessibilityRole="link"
+        accessibilityLabel={`Open ${story.title}`}
+      >
+        <Image source={story.cover} style={styles.picture} accessible={false} alt="" />
+      </Pressable>
+    </Link>
   );
 }
 
@@ -126,12 +158,19 @@ export function storyCount(count: number): string {
 
 /** A swipe ends with a book at the row's start, so whole ones are in view. */
 const snap = StyleSheet.create({
-  row: { scrollSnapType: 'x mandatory' } as ViewStyle,
+  row: {
+    scrollSnapType: 'x mandatory',
+    scrollPaddingInline: glowRoom,
+    margin: -glowRoom,
+  } as ViewStyle,
   book: { scrollSnapAlign: 'start' } as ViewStyle,
 });
 
 const styles = StyleSheet.create({
   name: { flexShrink: 1 },
   controls: { marginLeft: 'auto' },
-  row: { paddingBottom: 4 },
+  row: { padding: glowRoom },
+  // The edge is inside, so the row ends where its covers do.
+  cover: { borderRadius: 14, borderWidth: 1.5, borderColor: brand.glassEdge, overflow: 'hidden' },
+  picture: { width: '100%', aspectRatio: 3 / 4 },
 });

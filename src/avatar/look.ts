@@ -12,7 +12,9 @@ import {
   eyeColors,
   faceShapes,
   freckles,
+  freeHairColors,
   freeOutfits,
+  freeShoes,
   hairColors,
   heights,
   kidLayers,
@@ -28,6 +30,7 @@ import {
   skinTones,
   smiles,
   type Kid,
+  type Place,
 } from './options';
 
 /** Every pick in the character builder, as an index into its list of options. */
@@ -271,12 +274,12 @@ export function surprise(
   const any = (count: number) => Math.floor(random() * count);
   /** Another choice than the one picked now. */
   const other = (count: number, now: number) => (now + 1 + any(count - 1)) % count;
-  const layers = kidLayers[look.kid];
+  const { hair } = kidLayers[look.kid];
   if (page === 'features')
     return {
       ...look,
-      hairStyle: other(layers.hair.length, look.hairStyle),
-      hairColor: other(hairColors.length, look.hairColor),
+      hairStyle: other(hair.length, look.hairStyle),
+      hairColor: other(freeHairColors, look.hairColor),
       eye: other(eyeColors.length, look.eye),
     };
   // Mostly plain cloth, so a pattern is a treat.
@@ -284,11 +287,12 @@ export function surprise(
   const free = freeOutfits(look.kid);
   const outfit = free[other(free.length, free.indexOf(look.outfit))]!;
   const loose = looseBottoms(look.kid);
+  const shoes = freeShoes(look.kid);
   return {
     ...look,
     outfit,
     pants: random() < 0.6 ? matchFor(look.kid, outfit) : loose[any(loose.length)]!,
-    shoeStyle: any(layers.shoeStyles.length),
+    shoeStyle: shoes[any(shoes.length)]!,
     topColor: any(clothColors.length),
     top: pattern(clothPatterns.length),
     bottomColor: any(clothColors.length),
@@ -298,11 +302,28 @@ export function surprise(
   };
 }
 
+/** The look with bare legs, so no hem hides the tops of boots. */
+export function bareLegged(look: LookValues): LookValues {
+  const { outfits, bottoms } = kidLayers[look.kid];
+  const outfit = outfits.findIndex((o) => bottoms.some((b) => b.bare && b.name === o.bottom));
+  return { ...look, outfit, pants: bottoms.findIndex((b) => b.name === outfits[outfit]?.bottom) };
+}
+
+/** Every place an accessory takes. */
+const placesOf = (a: number): readonly Place[] => {
+  const { place, onBack } = accessories[a]!;
+  return onBack ? [place, 'back'] : [place];
+};
+
 /** Keeps the last accessory picked in each place. */
 export function wearOnePerPlace(worn: readonly number[]): number[] {
-  const byPlace = new Map<string, number>();
-  for (const a of worn) byPlace.set(accessories[a]!.place, a);
-  return [...byPlace.values()];
+  return worn.reduce<number[]>(
+    (kept, a) => [
+      ...kept.filter((k) => !placesOf(k).some((place) => placesOf(a).includes(place))),
+      a,
+    ],
+    [],
+  );
 }
 
 /** Puts an accessory on, swapping out the one in its place, or takes it off if worn. */
@@ -466,6 +487,11 @@ const oldShoes: Readonly<Record<Kid, Readonly<Record<string, string>>>> = {
 const oldAccessories: Readonly<Record<string, string>> = { 'Pink flowers': 'Hibiscus' };
 /** Eye colours no longer offered, and the nearest one that is. */
 const oldEyes: Readonly<Record<string, string>> = { Emerald: 'Dark green' };
+/** Face shapes no longer offered, and the one that takes their place. */
+const oldFaces: Readonly<Record<string, string>> = {
+  'Wide cheeks': 'Round cheeks',
+  Angular: 'Slim',
+};
 /** Cloth patterns no longer offered, and the nearest one that is. */
 const oldPatterns: Readonly<Record<string, string>> = {
   Pinstripes: 'Stripes',
@@ -474,6 +500,10 @@ const oldPatterns: Readonly<Record<string, string>> = {
   Gingham: 'Plaid',
   Clouds: 'Moons',
 };
+
+const renamedChoices: Partial<
+  Record<(typeof choiceKeys)[number], Readonly<Record<string, string>>>
+> = { top: oldPatterns, bottom: oldPatterns, eye: oldEyes, faceShape: oldFaces };
 
 /**
  * Brings a look saved before outfits (it has none) up to date. The girl's star
@@ -505,7 +535,7 @@ export function lookFromSaved(stored: SavedLook | null | undefined): Partial<Loo
   if (typeof saved.kid === 'string') look.kid = saved.kid;
   for (const key of choiceKeys) {
     const name = saved[key];
-    const renamed = key === 'top' || key === 'bottom' ? oldPatterns : key === 'eye' ? oldEyes : {};
+    const renamed = renamedChoices[key] ?? {};
     const i = typeof name === 'string' ? choiceNames[key].indexOf(renamed[name] ?? name) : -1;
     if (i >= 0) look[key] = i;
   }

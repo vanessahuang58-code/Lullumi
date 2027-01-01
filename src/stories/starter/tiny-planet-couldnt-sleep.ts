@@ -64,7 +64,7 @@ const step4: PageTexts = [
   'On the planet live tiny round creatures called Snoozles, in little nightcaps. Snoozles love to sleep more than anything. But tonight their pillows slide, their blankets twirl, and their beds go spin, spin, spin.',
   '“We’ll help,” says {name}. First, Luna holds the little planet very gently in her big, strong paws. But whirr! It spins right out of them, like a top.',
   'Next, Lumi makes the funniest faces to take the planet’s mind off spinning: a crossed-eyes face, a puffed-cheeks face, a wiggly-nose face. The planet giggles… and spins even faster!',
-  'Then Nova sits very still and sings the softest lullaby. “Hush now, little planet, slow and round…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
+  'Then Nova sits very still and whispers the softest lullaby. “Hush now, little planet, slow and round…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
   'Everyone sighs. But Dream isn’t sighing. She points her long ears at the planet and listens very carefully. Under the whirring, there is a tiny sound: hee-hee-hee. “Something,” says Dream, “is tickling it.”',
   '{name} lies down at the very edge of the cloud and peeks underneath. There, stuck under the planet, is a little golden star, its five points tickling, tickling, tickling. No wonder it can’t stop!',
   'But the planet is very round and very wobbly, and the little star is stuck tight. Every time someone reaches for it, the planet wobbles away.',
@@ -79,11 +79,11 @@ const step4: PageTexts = [
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
   'One soft, quiet night, {name}, Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup are floating home on a fluffy lilac cloud, after a long day of adventures. Lumi yawns a big yawn. Dream’s ears droop.',
-  'Then Luna points. Far away, a tiny planet with a lilac ring is spinning round and round and round, so fast it makes them dizzy just watching. “I’m sooo tired,” it whispers. “But I just can’t stop spinning.”',
+  'Then Luna points. Far away, a tiny planet with a golden ring is spinning round and round and round, so fast it makes them dizzy just watching. “I’m sooo tired,” it whispers. “But I just can’t stop spinning.”',
   'On the planet live tiny round creatures called Snoozles, in little striped nightcaps. Snoozles love to sleep more than anything in the world. But tonight their pillows slide, their blankets twirl, and their beds go spin, spin, spin.',
   '“We’ll help,” says {name}. First, Luna holds the little planet very gently in her big, strong paws, to slow it down. But whirr! It spins right out of them, like a spinning top.',
   'Next, Lumi makes the funniest faces to take the planet’s mind off spinning: a crossed-eyes face, a puffed-cheeks face, a wiggly-nose face. The planet giggles and giggles… and spins even faster!',
-  'Then Nova sits very still on the cloud and sings the softest lullaby: “Hush now, little planet, slow and round, the stars are sleeping all around…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
+  'Then Nova sits very still on the cloud and whispers the softest lullaby: “Hush now, little planet, slow and round, the stars are sleeping all around…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
   'Everyone sighs. But Dream isn’t sighing. She points her long ears at the planet and listens, very, very carefully. Under the whirring, there is a tiny sound: hee-hee-hee. “Shh,” says Dream. “Something is tickling it.”',
   '{name} lies down at the very edge of the cloud and peeks underneath. There, stuck under the planet, is a little golden star, its five points tickling, tickling, tickling. No wonder the planet can’t stop spinning!',
   'But the planet is very round and very wobbly, and the little star is stuck tight. Every time someone reaches for it, the planet giggles and wobbles away.',
@@ -98,11 +98,11 @@ const step5: PageTexts = [
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
   'One soft, quiet night, {name}, Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup are floating home on a fluffy lilac cloud, after a long day of adventures. Lumi yawns an enormous yawn. Dream’s ears droop sleepily over her eyes.',
-  'Then Luna points. Far away, a tiny planet with a lilac ring is spinning round and round and round, so fast it makes them dizzy just watching. They float closer. “I’m sooo tired,” it whispers. “But I just can’t stop spinning.”',
+  'Then Luna points. Far away, a tiny planet with a golden ring is spinning round and round and round, so fast it makes them dizzy just watching. They float closer. “I’m sooo tired,” it whispers. “But I just can’t stop spinning.”',
   'On the planet live tiny round creatures called Snoozles, in little striped nightcaps. Snoozles love to sleep more than anything in the whole world. But tonight their pillows slide, their blankets twirl, and their beds go spin, spin, spin across the floor.',
   '“We’ll help,” says {name}. First, Luna holds the little planet very gently in her big, strong paws, to try to slow it down. But whirr! It spins right out of them, like a spinning top that refuses to stop.',
   'Next, Lumi makes the funniest faces to take the planet’s mind off spinning: a crossed-eyes face, a puffed-cheeks face, a wiggly-nose face and a face nobody can describe. The planet giggles and giggles… and spins even faster!',
-  'Then Nova sits very still on the cloud, tucks her tail around her paws and sings the softest lullaby: “Hush now, little planet, slow and round, the stars are sleeping all around…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
+  'Then Nova sits very still on the cloud, tucks her tail around her paws and whispers the softest lullaby: “Hush now, little planet, slow and round, the stars are sleeping all around…” The planet’s eyes droop, and droop… and then POP! They are wide open again.',
   'Everyone sighs. But Dream isn’t sighing. She points her long ears at the planet and listens, very, very carefully, the way only a bunny can. Under the whirring, there is a tiny sound: hee-hee-hee. “Shh,” says Dream. “Something is tickling it.”',
   '{name} lies down flat at the very edge of the cloud and peeks underneath. There, stuck under the planet, is a little golden star, its five points tickling, tickling, tickling. No wonder the poor planet can’t stop spinning!',
   'But the planet is very round and very wobbly, and the little star is stuck tight. Every time someone reaches for it, the planet giggles helplessly and wobbles away, out of reach.',
@@ -124,7 +124,7 @@ export default {
   lesson:
     'Listening carefully and being patient and gentle can fix big problems, and everyone needs rest.',
   artStyle:
-    'Soft, dreamy bedtime picture-book art in watercolour washes with coloured-pencil scribble texture (feel reference: story-art-references/tiny-planet-couldnt-sleep.png): lots of pale paper and soft blurry edges, a tiny coral-and-turquoise planet with a lilac ring and a sleepy face, swirly pencil motion lines, tiny round fuzzy Snoozles in striped nightcaps, a fluffy lilac cloud, a little golden star with a giggly face, glowing words drifting like silver ribbons from a magic book. Coral orange, turquoise, lilac and violet. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny, Nova a fluffy grey cat, Luna a small grey wolf pup with a glowing gold star on her head, all with sleepy curved-line eyes. Calm, slow and cozy.',
+    'Soft, dreamy bedtime picture-book art in watercolour washes with coloured-pencil scribble texture (feel reference: story-art-references/tiny-planet-couldnt-sleep.png): lots of pale paper and soft blurry edges, a tiny coral-and-turquoise planet with a golden ring and a sleepy face, swirly pencil motion lines, tiny round fuzzy Snoozles in striped nightcaps, a fluffy lilac cloud, a little golden star with a giggly face, glowing words drifting like silver ribbons from a magic book. Coral orange, turquoise, lilac and violet. Lumi is a small orange fox with a softly glowing tail, Dream a white bunny, Nova a fluffy grey cat, Luna a small grey wolf pup with a glowing gold star on her head, all with sleepy curved-line eyes. Calm, slow and cozy.',
   scenes: [
     'The child and the four friends, Lumi the orange fox, Dream the white bunny, Nova the grey cat and Luna the grey wolf pup, floating on a fluffy lilac cloud in a pale starry sky.',
     'A tiny ringed planet spinning fast with swirly motion lines and a tired face.',

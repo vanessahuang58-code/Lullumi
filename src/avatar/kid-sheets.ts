@@ -297,21 +297,13 @@ import boyNeonLongLocs from '@/assets/avatar/kids/boy/neon-long-locs.webp';
 import boyNeonLongLocsHat from '@/assets/avatar/kids/boy/neon-long-locs-hat.webp';
 import boyNeonBuzzCut from '@/assets/avatar/kids/boy/neon-buzz-cut.webp';
 import boyNeonBuzzCutHat from '@/assets/avatar/kids/boy/neon-buzz-cut-hat.webp';
-import girlFaceWideCheeks from '@/assets/avatar/kids/girl/face-wide-cheeks.webp';
 import girlFaceSlim from '@/assets/avatar/kids/girl/face-slim.webp';
-import girlFaceAngular from '@/assets/avatar/kids/girl/face-angular.webp';
 import girlFaceRoundCheeks from '@/assets/avatar/kids/girl/face-round-cheeks.webp';
-import girlJawWideCheeks from '@/assets/avatar/kids/girl/jaw-wide-cheeks.webp';
 import girlJawSlim from '@/assets/avatar/kids/girl/jaw-slim.webp';
-import girlJawAngular from '@/assets/avatar/kids/girl/jaw-angular.webp';
 import girlJawRoundCheeks from '@/assets/avatar/kids/girl/jaw-round-cheeks.webp';
-import boyFaceWideCheeks from '@/assets/avatar/kids/boy/face-wide-cheeks.webp';
 import boyFaceSlim from '@/assets/avatar/kids/boy/face-slim.webp';
-import boyFaceAngular from '@/assets/avatar/kids/boy/face-angular.webp';
 import boyFaceRoundCheeks from '@/assets/avatar/kids/boy/face-round-cheeks.webp';
-import boyJawWideCheeks from '@/assets/avatar/kids/boy/jaw-wide-cheeks.webp';
 import boyJawSlim from '@/assets/avatar/kids/boy/jaw-slim.webp';
-import boyJawAngular from '@/assets/avatar/kids/boy/jaw-angular.webp';
 import boyJawRoundCheeks from '@/assets/avatar/kids/boy/jaw-round-cheeks.webp';
 import girlJaw from '@/assets/avatar/kids/girl/jaw.webp';
 import boyJaw from '@/assets/avatar/kids/boy/jaw.webp';
@@ -535,9 +527,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   girl: {
     faces: [
       { face: girlFace, jaw: girlJaw },
-      { face: girlFaceWideCheeks, jaw: girlJawWideCheeks },
       { face: girlFaceSlim, jaw: girlJawSlim },
-      { face: girlFaceAngular, jaw: girlJawAngular },
       { face: girlFaceRoundCheeks, jaw: girlJawRoundCheeks },
     ],
     legs: girlLegs,
@@ -758,9 +748,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
   boy: {
     faces: [
       { face: boyFace, jaw: boyJaw },
-      { face: boyFaceWideCheeks, jaw: boyJawWideCheeks },
       { face: boyFaceSlim, jaw: boyJawSlim },
-      { face: boyFaceAngular, jaw: boyJawAngular },
       { face: boyFaceRoundCheeks, jaw: boyJawRoundCheeks },
     ],
     legs: boyLegs,

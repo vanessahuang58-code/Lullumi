@@ -130,12 +130,12 @@ export default {
   choices: [
     {
       afterPage: 2,
-      ask: 'What should {name} bring to Willow’s practice: a cheer song, or a basket of crunchy carrots?',
+      ask: 'What should {name} bring to Willow’s practice: a cheer, or a basket of crunchy carrots?',
       options: [
         {
           icon: '📣',
-          label: 'Cheer song',
-          line: '{name} makes up a cheer song: “Go, Willow, go!” Practice starts tomorrow morning!',
+          label: 'A cheer',
+          line: '{name} makes up a cheer: “Go, Willow, go!” Practice starts tomorrow morning!',
         },
         {
           icon: '🥕',
