@@ -1,6 +1,6 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, SilkProvider, Text } from '@reactive/silk-native';
-import { Stack as Screen, useRouter } from 'expo-router';
+import { Stack as Screen } from 'expo-router';
 import { Suspense, useEffect, useEffectEvent, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -16,6 +16,7 @@ import { getModeSettings } from '@/modes/settings';
 import { useModeOf } from '@/modes/useMode';
 import { getStickers } from '@/stickers/stickers';
 import { stories, type Mood, type Story } from '@/stories/catalog';
+import { useLocked } from '@/stories/useLocked';
 import { brand, finder, playful, schemeSurfaces } from '@/theme/palette';
 import { themes } from '@/theme/themes';
 import { ArrowButton } from '@/ui/ArrowButton';
@@ -23,6 +24,7 @@ import { Image } from '@/ui/Image';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { SparkButton } from '@/ui/SparkLink';
 import { StarIcon } from '@/ui/StarIcon';
+import { useGoBack } from '@/ui/useGoBack';
 import { useHydrated } from '@/ui/useHydrated';
 import { Waiting } from '@/ui/Waiting';
 import { fluid } from '@/ui/wide';
@@ -50,6 +52,7 @@ const showPicked = 550;
 
 function Finder() {
   const { reads } = useSuspense(getStickers);
+  const locked = useLocked();
   const mood = useBooksAwake();
   // At bedtime every book is a cozy one, so there's nothing to ask about its feeling.
   const asked = mood === 'bedtime' ? questions.filter(({ asks }) => asks !== 'feel') : questions;
@@ -61,7 +64,10 @@ function Finder() {
 
   const goTo = (next: number, wanted: Wish) => {
     // Found once, so the three books stay put while the child looks at them.
-    if (next >= asked.length) setFound(findBooks(stories, wanted, { reads, mood }));
+    if (next >= asked.length) {
+      const open = stories.filter(({ id }) => !locked(id));
+      setFound(findBooks(open, wanted, { reads, mood }));
+    }
     setPicked(undefined);
     setStep(next);
   };
@@ -136,8 +142,7 @@ function TopRow({
   readonly of: number;
   readonly onBack: (() => void) | undefined;
 }) {
-  const router = useRouter();
-  const leave = () => (router.canGoBack() ? router.back() : router.replace(dashboard));
+  const leave = useGoBack(dashboard);
   return (
     <View style={styles.top}>
       <View style={styles.stars}>

@@ -16,6 +16,9 @@ jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
 }));
 
+let mockLocked = (_book: string) => false;
+jest.mock('@/stories/useLocked', () => ({ useLocked: () => mockLocked }));
+
 let mockSignedIn = false;
 jest.mock('@/account/session', () => {
   const real = jest.requireActual<typeof import('@/account/session')>('@/account/session');
@@ -56,6 +59,7 @@ describe('FindBook', () => {
     jest.useFakeTimers();
     save('mode-settings', { choice: 'day' });
     mockSignedIn = false;
+    mockLocked = () => false;
     mockRouter.replace.mockClear();
   });
   afterEach(() => {
@@ -107,6 +111,16 @@ describe('FindBook', () => {
       .filter((story) => moodsOf(story).includes('bedtime'))
       .map(({ title, pages }) => `Open ${title}, ${pages} pages`);
     for (const name of found()) expect(awake).toContain(name);
+  });
+
+  it('leaves out the books this child finds locked', async () => {
+    const open = stories.slice(0, 3);
+    mockLocked = (book) => !open.some(({ id }) => id === book);
+    await openFinder();
+    fireEvent.click(screen.getByRole('button', { name: /Surprise me/ }));
+    expect(found().sort()).toEqual(
+      open.map(({ title, pages }) => `Open ${title}, ${pages} pages`).sort(),
+    );
   });
 
   it('closes to the dashboard when it was the first page opened', async () => {
