@@ -17,8 +17,13 @@
 // agreed; see src/storyMaker/paintedChild.ts), and the book's style. None of it is kept here.
 //
 // A merge doesn't deploy this file. Deploy it with Cloudflare's API as a module Worker with
-// the bindings AI (Workers AI) and PICTURES (R2 bucket lullumi-pictures), on the routes
-// <host>/api/paint* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+// the bindings AI (Workers AI), PICTURES (R2 bucket lullumi-pictures) and VISITOR_KEY (a
+// secret of 32 random bytes as hex; a new one only starts the day's visitor counts over), on
+// the routes <host>/api/paint* for lullumi.app, test.lullumi.app and preview.lullumi.app.
+//
+// Set up in Cloudflare beside it: a lifecycle rule on lullumi-pictures deletes what is under
+// painter/visitors/ after 2 days. The privacy policy (src/privacy/policy.ts) promises that, so
+// change the two together.
 
 export const painter = '@cf/black-forest-labs/flux-2-klein-4b';
 export const checker = '@cf/google/gemma-4-26b-a4b-it';
@@ -49,9 +54,20 @@ const answer = (body, status, origin) =>
     headers: origin ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {},
   });
 
-/** A fingerprint: names a picture by what it shows, or a visitor without their address. */
+/** A fingerprint: names a picture by what it shows. */
 async function keyOf(text) {
   return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+}
+
+/**
+ * Names a visitor for one day without their address. The bucket is public, so the name takes a
+ * secret: without it, anyone who knew an address could open that family's count.
+ */
+async function visitorOf(secret, day, address) {
+  const utf8 = new TextEncoder();
+  const hmac = { name: 'HMAC', hash: 'SHA-256' };
+  const key = await crypto.subtle.importKey('raw', utf8.encode(secret), hmac, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, utf8.encode(`${day} ${address}`)));
 }
 
 /** The words the painter gets: what happens first, then the look, as FLUX reads best. */
@@ -198,7 +214,10 @@ const painterWorker = {
     if (await env.PICTURES.head(failed)) return answer({ reason: 'check-failed' }, 422, allowed);
 
     const day = new Date().toISOString().slice(0, 10);
-    const visitor = await keyOf(`${day} ${request.headers.get('CF-Connecting-IP') ?? ''}`);
+    // Without the secret, a count's name would give the visitor away, so nothing is counted.
+    if (!env.VISITOR_KEY) return answer({ reason: 'painter-unavailable' }, 503, allowed);
+    const address = request.headers.get('CF-Connecting-IP') ?? '';
+    const visitor = await visitorOf(env.VISITOR_KEY, day, address);
     // The library's and the stories' counts are kept apart, so neither can use up the other's.
     const counts =
       lane === 'library'

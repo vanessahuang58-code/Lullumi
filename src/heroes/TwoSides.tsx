@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { brand } from '@/theme/palette';
 
@@ -7,12 +7,13 @@ import { brand } from '@/theme/palette';
 export function TwoSides({
   picture,
   children,
-}: {
+  ...props
+}: Omit<ViewProps, 'style'> & {
   readonly picture: ReactNode;
   readonly children: ReactNode;
 }) {
   return (
-    <View style={styles.sides}>
+    <View {...props} style={styles.sides}>
       <View style={styles.pictureSide}>
         <View style={styles.picture}>{picture}</View>
       </View>

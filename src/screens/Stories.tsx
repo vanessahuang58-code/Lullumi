@@ -116,7 +116,7 @@ function Progress() {
 /** Back to the child's planet. */
 function HomeButton() {
   return (
-    <Link href={dashboard} asChild>
+    <Link href={dashboard} dismissTo asChild>
       <Pressable accessibilityRole="link" accessibilityLabel="My dashboard" style={styles.home}>
         <Text style={styles.homeMark} accessible={false}>
           ‹

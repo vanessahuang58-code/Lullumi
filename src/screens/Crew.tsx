@@ -20,6 +20,7 @@ import {
 import { SoundToggle } from '@/crew/SoundToggle';
 import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
+import { BackButton } from '@/ui/BackButton';
 import { Glass } from '@/ui/Glass';
 import { GlowHeading } from '@/ui/GlowHeading';
 import { SkyPage } from '@/ui/Page';
@@ -43,11 +44,7 @@ export function Crew() {
       <Stack gap="4">
         <Glass style={styles.bar}>
           <Inline justify="between" align="center">
-            <Link href="/" asChild>
-              <Button variant="ghost" tone="neutral" size="lg" accessibilityLabel="Back home">
-                ←
-              </Button>
-            </Link>
+            <BackButton />
             <SoundToggle />
           </Inline>
         </Glass>

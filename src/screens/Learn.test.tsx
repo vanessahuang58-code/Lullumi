@@ -1,9 +1,10 @@
 import { DataProvider } from '@data-client/react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import type { SayOptions } from '@/reading/speech';
 import { loadSaved, save } from '@/storage/device';
+import { spookyBooks } from '@/stories/spooky';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { Learn } from './Learn';
@@ -68,6 +69,38 @@ describe('Learn', () => {
     await press(/^Start$/);
     expect(screen.getAllByRole('button', { name: /^Level \d/ })).toHaveLength(4);
     expect(loadSaved<{ name: string }>('reader-settings')?.name).toBe('Mia');
+  });
+
+  it('keeps a spooky book locked until 3rd grade', async () => {
+    const shelf = spookyBooks as Set<string>;
+    shelf.add('forest-that-forgot-to-glow');
+    try {
+      save('reader-settings', { name: 'Mia', grade: '2' });
+      await open('forest-that-forgot-to-glow');
+      expect(screen.getByText(/a bit spooky/)).toBeTruthy();
+      expect(screen.queryByText(/Level 1/)).toBeNull();
+      cleanup();
+      save('reader-settings', { name: 'Mia', grade: '3' });
+      await open('forest-that-forgot-to-glow');
+      expect(screen.getByText(/Level 1/)).toBeTruthy();
+    } finally {
+      shelf.delete('forest-that-forgot-to-glow');
+    }
+  });
+
+  it('reads in the words Autopilot moved the child to', async () => {
+    const firstPage = async (settings: object) => {
+      cleanup();
+      localStorage.clear();
+      save('reader-settings', { name: 'Mia', grade: '5', ...settings });
+      await open('forest-that-forgot-to-glow');
+      await press(/^Level 4/);
+      return document.body.textContent;
+    };
+    const usual = await firstPage({});
+    const eased = await firstPage({ wordLevel: 'pre' });
+    expect(eased).not.toBe(usual);
+    expect(eased).toBe(await firstPage({ grade: 'pre' }));
   });
 
   it('keeps the place in a level for another day', async () => {

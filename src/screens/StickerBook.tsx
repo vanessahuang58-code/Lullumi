@@ -19,7 +19,7 @@ export function StickerBook() {
           <StickerPage
             footer={
               <Inline gap="3" justify="center" wrap="wrap">
-                <SparkLink soft href="/">
+                <SparkLink soft dismissTo href="/">
                   🏠 Home
                 </SparkLink>
                 <SparkLink soft href="/goals">

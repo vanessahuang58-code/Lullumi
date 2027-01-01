@@ -97,7 +97,7 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
         </Text>
         {next && go && (
           <>
-            <GoalCard now={next} on onPick={() => router.push(go)} />
+            <GoalCard now={next} on onPick={() => router.navigate(go)} />
             <View style={styles.row}>
               <SparkLink href={go}>{goalInfo[next.goal].go}</SparkLink>
             </View>
