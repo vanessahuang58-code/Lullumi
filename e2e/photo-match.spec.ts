@@ -38,6 +38,11 @@ test('a photo of a page in one of our looks finds that look', async ({ page }, i
   const card = page.getByTestId('style-231').first();
   await expect(card).toHaveAttribute('aria-checked', 'true');
   await expect(card).toBeInViewport({ ratio: 0.5 });
+  // It stays there when they tap another one, so nothing moves under their finger.
+  const row = page.getByTestId('style-picks').getByRole('radio');
+  await row.nth(1).click();
+  await expect(card).toHaveAttribute('aria-checked', 'false');
+  await expect(row.first()).toHaveAttribute('data-testid', 'style-231');
 });
 
 test('a photo that can’t be opened takes the last answer away', async ({ page }) => {

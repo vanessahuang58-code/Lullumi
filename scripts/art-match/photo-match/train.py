@@ -1,10 +1,10 @@
 """Teaches the app to read an art style from a photo (src/artStyles/photo/).
 
 It writes two files in src/artStyles/photo/. network.json is a small picture network (the first
-five stages of EfficientNet-Lite0, Apache 2.0 (EFFICIENTNET-LITE-LICENSE), from timm's GitHub releases); it stays the same from
-run to run. library.json has a table that turns what the network sees into a "look", and the look of
-every style sample and painted book. The app reads a photo
-with it on the family's own device.
+five stages of EfficientNet-Lite0 from timm's GitHub releases, Apache 2.0: see
+EFFICIENTNET-LITE-LICENSE); it stays the same from run to run. library.json has a table that turns
+what the network sees into a "look", and the look of every style sample and painted book. The app
+reads a photo with it on the family's own device.
 
 Pages of one book share a look, so the table learns from them what a style is and which parts of
 a picture are only its story. Run it again after adding style samples or painted books:

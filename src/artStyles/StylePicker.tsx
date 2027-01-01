@@ -51,16 +51,16 @@ const aboutLooks =
 export function StylePicker({ top, more, picked, onPick }: Props) {
   const [showMore, setShowMore] = useState(false);
   const [search, setSearch] = useState('');
-  // The style picked from a photo, which then leads the row: it can be any of them, and the
-  // family should see that their tap picked it.
+  // The style last picked from a photo leads the row from then on: it can be any of them, and
+  // the family should see that their tap picked it.
   const [matched, setMatched] = useState<Look | undefined>(undefined);
   const rowView = useRef<ComponentRef<typeof ScrollView>>(null);
   // A pick from "See more" stays in sight in the row, so it is never chosen but hidden.
-  const pickedMore = more.find((r) => r.style.number === picked);
-  const all = pickedMore ? [...top, pickedMore] : top;
-  const leads = ({ style }: Ranked<ArtStyle>) => style.number === picked && picked === matched;
+  const leads = ({ style }: Ranked<ArtStyle>) => style.number === matched;
+  const kept = more.filter((r) => r.style.number === picked || leads(r));
+  const all = [...top, ...kept];
   const row = [...all.filter(leads), ...all.filter((r) => !leads(r))];
-  const rest = pickedMore ? more.filter((r) => r !== pickedMore) : more;
+  const rest = more.filter((r) => !kept.includes(r));
   const words = spelling(search.trim());
   const found = words
     ? [...top, ...more].filter(({ style }) =>
