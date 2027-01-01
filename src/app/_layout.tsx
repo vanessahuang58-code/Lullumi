@@ -3,8 +3,8 @@ import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { CountVisits } from '@/account/CountVisits';
 import { ModeRoot } from '@/modes/ModeRoot';
+import { NoticeOpen } from '@/streak/NoticeOpen';
 import { ClickStars } from '@/ui/ClickStars';
 import { HoldOpens } from '@/ui/HoldOpens';
 import { Sky } from '@/ui/Sky';
@@ -23,7 +23,7 @@ export default function RootLayout() {
       <GestureHandlerRootView style={styles.root}>
         <ModeRoot>
           <TabTitle />
-          <CountVisits />
+          <NoticeOpen />
           <Sky />
           <ThemeProvider value={seeThrough}>
             {/* A slide would show both see-through screens side by side. */}

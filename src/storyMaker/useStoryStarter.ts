@@ -5,19 +5,20 @@ import { useCallback, useRef, useState } from 'react';
 import { isTrying } from '@/account/accounts';
 import { agreedToToday } from '@/account/promiseOk';
 import { getAccount } from '@/account/session';
-import { daysVisited, getVisits } from '@/account/visits';
 import { useToday } from '@/family/days';
 import { getFamilyProfile } from '@/family/profile';
+import { useTimeOfDay } from '@/modes/useMode';
 import { bookLengthOf, getReaderSettings, saveReaderSettings } from '@/reader/settings';
 import { useKindWords } from '@/safety/useKindWords';
+import { getStreak } from '@/streak/streak';
 import { stretchedGrade } from '@/words/grades';
 
 import { getDailyLimit, perDayWithin, storiesLeft, whyNoStory } from './dailyLimit';
 import { makeStory, makeTrueBook, type TrueBookInput } from './endpoints';
+import { surpriseKind } from './kindHints';
 import { planInWords, storyPlan } from './plan';
 import { newSpark, moreSparks, type Spark } from './sparks';
-import { extraStories, mostExtra, starsInWords, withExtra } from './stars';
-import type { BookLength, StoryKind } from './types';
+import type { BookLength, KindChoice, StoryKind } from './types';
 import { useSpokenIdea } from './useSpokenIdea';
 
 /** Why no story can be started right now. */
@@ -39,10 +40,11 @@ export function useStoryStarter() {
   const family = useSuspense(getFamilyProfile);
   const trying = isTrying(account.signedIn);
   const plan = storyPlan(account, on);
-  const days = daysVisited(useSuspense(getVisits), on);
-  const most = withExtra(plan.most, days);
+  const { extra } = useSuspense(getStreak);
+  const most = plan.most + (extra ? 1 : 0);
   const [idea, setIdea] = useState('');
-  const [kind, setKind] = useState<StoryKind | undefined>(undefined);
+  const [kindChoice, setKindChoice] = useState<KindChoice | undefined>(undefined);
+  const kind = kindChoice === 'surprise' ? undefined : kindChoice;
   // The sparks seen since the last story, newest last, to compare; closing them keeps them.
   const [sparks, setSparks] = useState<readonly Spark[]>([]);
   const [pickedSpark, setPickedSpark] = useState<Spark | undefined>(undefined);
@@ -50,6 +52,11 @@ export function useStoryStarter() {
   const spark = sparkOpen ? pickedSpark : undefined;
   const sparksLeft = moreSparks - Math.max(0, sparks.length - 1);
   const kindWords = useKindWords({ text: idea, onText: setIdea, place: 'idea', listen: true });
+  const { mode: time } = useTimeOfDay();
+  // Set while the family is asked whether an empty box should bring a surprise story.
+  const [surprise, setSurprise] = useState<
+    { readonly pictureStyle?: number; readonly kind?: StoryKind } | undefined
+  >();
   const spoken = useSpokenIdea({ idea, onSaid: kindWords.said });
   // "opened": the new story is showing; back here, the form is ready for another.
   const [status, setStatus] = useState<'ready' | 'making' | 'opened' | 'failed'>('ready');
@@ -98,6 +105,7 @@ export function useStoryStarter() {
         ...(storyKind && { kind: storyKind }),
         ...(from && { spark: from }),
         ...(pictureStyle !== undefined && { pictureStyle }),
+        time,
         mood: storyKind === 'bedtime' ? 'bedtime' : 'daytime',
         length: bookLengthOf(settings),
         // Words the child is reading now: the parent's easier or harder setting counts.
@@ -121,11 +129,6 @@ export function useStoryStarter() {
   }
 
   const left = storiesLeft(limit, { on, most });
-  // Not while stars are off, when a grown-up's pick leaves no room for the extra story, or once it is made.
-  const showStars =
-    !trying &&
-    perDayWithin(limit, plan.most + mostExtra) > plan.most &&
-    !(extraStories(days) && left === 0);
 
   let stop: StoryStop | undefined;
   if (making) stop = undefined;
@@ -139,8 +142,10 @@ export function useStoryStarter() {
     spoken,
     /** Whether Lumi has tucked away a word that isn't for stories. */
     tuckedAway: kindWords.tuckedAway,
+    /** The kind of story, once it is known: a surprise isn't until the story is made. */
     kind,
-    pickKind: setKind,
+    kindChoice,
+    pickKind: setKindChoice,
     length: bookLengthOf(settings),
     /** Kept for the next books too. */
     pickLength: (bookLength: BookLength) => void ctrl.fetch(saveReaderSettings, { bookLength }),
@@ -172,22 +177,34 @@ export function useStoryStarter() {
       plan.welcomeThrough && perDayWithin(limit, plan.most) === plan.most
         ? planInWords(plan)
         : undefined,
-    stars: showStars ? starsInWords(days) : undefined,
+    /** Whether one of them is the extra a full sky of stars brought. */
+    extra: extra && !trying && perDayWithin(limit, most) > plan.most && left > 0,
     /** Whether the next story is the family's free one, before signing up. */
     free: trying,
     /** Whether made stories get painted: a grown-up agreed to today's promise (`mayPaint`). */
     paints: agreedToToday(family, account),
     /** Set when a story can't be started now; `StoryStopCard` says why. */
     stop,
-    /** Checks the idea and makes a story from it, unless it worried Lumi. */
+    /** Checks the idea and makes a story from it, unless it worried Lumi; asks first when there is none. */
     make: (pictureStyle?: number) => {
       const checked = kindWords.finish();
-      if (!checked.worried)
-        void makeFrom(checked.text, spark?.kind ?? kind, { pictureStyle, from: spark });
+      if (checked.worried) return;
+      const asked = kindChoice === 'surprise' ? surpriseKind(checked.text) : kind;
+      const wanted = { pictureStyle, kind: spark?.kind ?? asked };
+      if (!spark && checked.text.trim() === '') setSurprise(wanted);
+      else void makeFrom(checked.text, wanted.kind, { pictureStyle, from: spark });
+    },
+    /** Set while asking whether a story from no idea is fine. */
+    surprise: surprise && {
+      yes: () => {
+        setSurprise(undefined);
+        void makeFrom('', surprise.kind, surprise);
+      },
+      no: () => setSurprise(undefined),
     },
     /** Checks what the child typed and makes a true book, unless it worried Lumi. */
-    makeTrue: (book: TrueBookInput) => {
-      if (!kindWords.finish().worried) void open(() => ctrl.fetch(makeTrueBook, book));
+    makeTrue: (book: Omit<TrueBookInput, 'time'>) => {
+      if (!kindWords.finish().worried) void open(() => ctrl.fetch(makeTrueBook, { ...book, time }));
     },
     /** After a worry: a calm bedtime story from no idea, so nothing the child typed is in it. */
     makeCozy: () => {

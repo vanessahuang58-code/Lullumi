@@ -12,6 +12,7 @@ import { PickButton } from '@/ui/PickButton';
 import { Livens } from '@/ui/Livens';
 import { PageTitle } from '@/ui/PageTitle';
 import { ReadToMe } from '@/ui/ReadToMe';
+import { StarLit } from '@/streak/StarLit';
 import { SparkLink } from '@/ui/SparkLink';
 
 import type { LearnLevel, LevelId } from './levels';
@@ -19,6 +20,7 @@ import type { LearnLevel, LevelId } from './levels';
 /** The end of a level: a cheer, the stickers it earned, and what to try next. */
 export function LearnDone({
   earned,
+  stars,
   name,
   next,
   onLevel,
@@ -26,6 +28,8 @@ export function LearnDone({
 }: {
   /** Nothing for one more level of the same book, unless it was read out loud. */
   readonly earned: Earned | undefined;
+  /** Stars that shine, when this book lit one. */
+  readonly stars: number | undefined;
   readonly name: string;
   /** The level to try after this one; none after the last. */
   readonly next: LearnLevel | undefined;
@@ -51,6 +55,7 @@ export function LearnDone({
               <ReadToMe size="small" text={words.earned[earned]} />
             </Inline>
           ) : null}
+          <StarLit stars={stars} language="en" />
           {earned === undefined || earned === 'tryAloud' ? null : (
             <Inline justify="center">
               <SparkLink href="/stickers">{words.open}</SparkLink>

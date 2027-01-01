@@ -19,9 +19,10 @@ export const voicePromise = {
 } as const;
 
 /**
- * What Lullumi says about painting made stories, for the privacy promise and
- * beside every button that makes one. Check it when what the app sends changes
- * (`sceneForPainter` in src/storyMaker/livePictures.ts).
+ * What Lullumi says about painting made stories: in the privacy promise, and in
+ * the note beside each button that makes one, where stories are painted. Check
+ * it when what the app sends changes (`sceneForPainter` in
+ * src/storyMaker/livePictures.ts).
  */
 export const paintingPromise = {
   short: 'An AI picture service paints the stories your family makes.',

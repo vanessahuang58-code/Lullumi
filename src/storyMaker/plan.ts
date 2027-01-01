@@ -21,7 +21,7 @@ const welcomeBegins = '2026-12-31';
 
 /** What a family's plan makes on one day. */
 export interface StoryPlan {
-  /** New stories, before an extra one that visits bring. */
+  /** New stories, before the extra one a full sky of reading stars brings. */
   readonly most: number;
   /** The last day a new account makes more, such as "January 3", while that lasts. */
   readonly welcomeThrough?: string;

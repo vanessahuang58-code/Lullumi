@@ -23,8 +23,8 @@ export const booksPerPrize = 10;
 /** Boxes to choose from. Every one holds a prize. */
 export const boxCount = 3;
 
-/** Why a mystery prize was given: a book's theme, enough books of any kind, or a goal reached. */
-export type Reason = PrizeTheme | 'books' | 'goal';
+/** Why a mystery prize was given: a book's theme, enough books of any kind, a goal reached, or a sky of reading stars. */
+export type Reason = PrizeTheme | 'books' | 'goal' | 'streak';
 
 /** Something for the child's character, won or from the shop (only there are shoes), by name. */
 export interface Prize {
@@ -73,7 +73,7 @@ export class Prizes extends Entity {
       books: Number.isInteger(input.books) && input.books! > 0 ? input.books! : 0,
       themes: list(input.themes).filter(isTheme),
       waiting: list(input.waiting).filter(
-        (r): r is Reason => r === 'books' || r === 'goal' || isTheme(r),
+        (r): r is Reason => r === 'books' || r === 'goal' || r === 'streak' || isTheme(r),
       ),
       won: list(input.won).filter((key): key is string => typeof key === 'string'),
     };

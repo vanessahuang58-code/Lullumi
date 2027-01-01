@@ -1,4 +1,5 @@
-import type { StoryKind } from './types';
+import { newSeed, seededRandom } from './random';
+import { storyKinds, type StoryKind } from './types';
 
 /** Words that point to a kind of story. */
 const kindWords: Readonly<Record<StoryKind, readonly string[]>> = {
@@ -97,4 +98,14 @@ export function kindHint(idea: string): StoryKind | undefined {
     words.add(word.replace(/s$/, ''));
   }
   return kindFrom(words);
+}
+
+/**
+ * The kind Lumi picks for "Surprise me". A bedtime idea stays a bedtime story, and no other
+ * idea turns into one, so the pictures' look the child picked always suits the story.
+ */
+export function surpriseKind(idea: string): StoryKind {
+  if (kindHint(idea) === 'bedtime') return 'bedtime';
+  const byDay = storyKinds.filter((kind) => kind !== 'bedtime');
+  return seededRandom(newSeed()).pick(byDay);
 }

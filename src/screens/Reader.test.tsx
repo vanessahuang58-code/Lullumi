@@ -7,6 +7,7 @@ import { useEffect, useEffectEvent, type ComponentProps } from 'react';
 import { lookToSaved, startingLook } from '@/avatar/look';
 import { kidLayers } from '@/avatar/options';
 import dinosaur from '@/heroes/books/dinosaur-who-ate-the-homework.json';
+import { dayOf } from '@/family/days';
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
@@ -44,6 +45,7 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/stories/library');
+jest.mock('@/streak/streakOn', () => ({ streakOn: true }));
 jest.mock('@/reader/moving');
 jest.mock('@/heroes/books');
 
@@ -252,7 +254,7 @@ describe('Reader', () => {
     mockRests = false;
     localStorage.clear();
     // This visit's saves outlive the browser's storage, so start each test afresh.
-    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight'])
+    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight', 'streak'])
       save(name, {});
     setMode({ choice: 'day' });
     mockSession = null;
@@ -805,6 +807,14 @@ describe('Reader', () => {
     fireEvent.click(screen.getByRole('button', { name: /Go to my sticker page/ }));
     expect(await screen.findByText('My stickers')).toBeTruthy();
     expect(await screen.findByText(/Drag it anywhere you like/)).toBeTruthy();
+  }, 15_000);
+
+  it('lights a signed-in child’s star', async () => {
+    mockSession = { user: { email: 'parent@example.com' } };
+    save('streak', { day: dayOf(new Date(Date.now() - 86_400_000)), lit: 2 });
+    renderReader('collected-clouds');
+    await readThrough();
+    expect((await screen.findByTestId('star-lit')).textContent).toMatch(/3 of 5.*present waits/);
   }, 15_000);
 
   describe('in a book that stars the child', () => {

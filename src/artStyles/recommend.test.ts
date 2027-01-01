@@ -36,4 +36,28 @@ describe('recommend', () => {
     expect(artStyles.some((s) => s.profile.off)).toBe(false);
     expect(artStyles.map((s) => s.number)).not.toContain(75);
   });
+
+  it.each([
+    ['a mermaid under the sea', 'ocean'],
+    ['a robot in space', 'space'],
+    ['a snowman at christmas', 'holiday'],
+    ['a princess in a castle', 'castle'],
+  ])('shows what %s is about', (idea, topic) => {
+    const { top } = recommend(idea, artStyles);
+    const suiting = top.filter((r) => r.style.profile.topics.includes(topic));
+    expect(suiting.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('brings other looks each time, that still fit', () => {
+    const seen: (typeof artStyles)[] = [];
+    for (let time = 0; time < 4; time++) {
+      const { top } = recommend('a dragon who bakes cookies', artStyles, { seen });
+      expect(top).toHaveLength(recommendedCount);
+      expect(top.every((r) => r.score >= minimumFit)).toBe(true);
+      seen.unshift(top.map((r) => r.style));
+    }
+    const [now = [], before = []] = seen;
+    expect(now.filter((s) => before.includes(s))).toEqual([]);
+    expect(new Set(seen.flat()).size).toBeGreaterThan(3 * recommendedCount);
+  });
 });

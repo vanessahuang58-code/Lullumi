@@ -56,6 +56,9 @@ export function spoken(text: string): string {
     .trim();
 }
 
+/** The words with a full stop unless they end a sentence already, so the voice pauses after them. */
+export const asSentence = (words: string) => (/[.!?]$/.test(words) ? words : `${words}.`);
+
 const styles = StyleSheet.create({
   smallIcon: { fontSize: 26, lineHeight: 32 },
   tinyIcon: { fontSize: 20, lineHeight: 26 },

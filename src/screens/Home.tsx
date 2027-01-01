@@ -13,6 +13,7 @@ import { useModeChoice } from '@/modes/useModeChoice';
 import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
 import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
 import { ShelfRow } from '@/stories/ShelfRow';
+import { StreakShelf } from '@/streak/StreakShelf';
 import { Band } from '@/ui/Band';
 import { BouncyHeading } from '@/ui/BouncyHeading';
 import { glow, GlowHeading } from '@/ui/GlowHeading';
@@ -74,6 +75,7 @@ function FrontPage() {
       <Band ground="violet">
         <View style={styles.stories}>
           <TimeOfDay />
+          <StreakShelf />
           <HomeStarter />
         </View>
       </Band>

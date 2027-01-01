@@ -3,7 +3,7 @@ import { Link, Stack as Screen, useLocalSearchParams, useRouter } from 'expo-rou
 import { Suspense } from 'react';
 
 import { clockHour, usualHours, type TimeOfDay } from '@/modes/time';
-import { useModeOf, useTimeOfDay } from '@/modes/useMode';
+import { moodAt, useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { useSignedIn } from '@/account/useSignedIn';
 import {
   isMood,
@@ -27,9 +27,6 @@ import { useHydrated } from '@/ui/useHydrated';
 import { useWide } from '@/ui/wide';
 
 type Shelf = Mood | 'all';
-
-/** The books that are awake at each time of day. */
-const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
 
 const timesOfDay = ['day', 'night'] as const;
 const names: Readonly<Record<TimeOfDay, string>> = { day: '☀️ Daytime', night: '🌙 Nighttime' };

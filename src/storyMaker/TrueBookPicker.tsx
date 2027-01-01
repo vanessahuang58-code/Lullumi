@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 
 import { topicIn } from '@/facts/topicIn';
 import type { Topic } from '@/facts/types';
-import { ReadToMe } from '@/ui/ReadToMe';
+import { asSentence, ReadToMe } from '@/ui/ReadToMe';
 
 import { getTopics } from './endpoints';
 import { MakeRow } from './StoryStart';
@@ -92,7 +92,7 @@ function SpokenLabel({
     <Inline gap="3" align="center" wrap="nowrap">
       <ReadToMe
         size="small"
-        text={`${text} ${options.join('. ')}`}
+        text={[text, ...options.map(asSentence)].join(' ')}
         label={`Read it to me: ${text}`}
       />
       <Text role="label" style={styles.shrink}>
