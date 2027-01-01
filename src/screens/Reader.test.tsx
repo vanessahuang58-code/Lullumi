@@ -857,6 +857,8 @@ describe('Reader', () => {
       await makeHero();
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
       await waitFor(() => expect(loadSaved('hero-look')).toMatchObject({ hair: 'braids' }));
+      // Until the book is opened again, back still leads to the hero they just made.
+      expect(screen.getByText('Step 2 of 2')).toBeTruthy();
       cleanup();
       renderReader('dinosaur-who-ate-the-homework');
       expect(await screen.findByText(/Starring Arya/)).toBeTruthy();
