@@ -1,7 +1,15 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, Text as Words, useWindowDimensions, View } from 'react-native';
+import {
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text as Words,
+  useWindowDimensions,
+  View,
+  type TextStyle,
+} from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
 import { crewPictures } from '@/crew/friends';
@@ -133,9 +141,17 @@ const styles = StyleSheet.create({
   lowTitle: { fontSize: 24, lineHeight: 30 },
   lowIntro: { fontSize: 17, lineHeight: 24 },
   // Gold close to the letters, then a wide violet: white light wouldn't show on paper.
-  light: {
-    textShadow: '0 0 5px #ffd75e, 0 0 14px #ffc24a, 0 0 26px #c58bff, 0 0 40px #b07aff',
-  } as object,
+  light: Platform.select<TextStyle & { textShadow?: string }>({
+    web: {
+      textShadow: '0 0 5px #ffd75e, 0 0 14px #ffc24a, 0 0 26px #c58bff, 0 0 40px #b07aff',
+    },
+    // Phones draw one shadow.
+    default: {
+      textShadowColor: '#ffc24a',
+      textShadowOffset: { width: 0, height: 0 },
+      textShadowRadius: 14,
+    },
+  }),
   intro: {
     fontFamily: lumiverse.words,
     fontWeight: 500,

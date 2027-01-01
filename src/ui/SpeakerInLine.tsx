@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
     alignItems: 'center',
     justifyContent: 'center',
+    // Only the web can set it level with the words; phones stand it on their line.
     verticalAlign: 'middle',
   } as object,
   icon: { fontSize: 22, lineHeight: 28 },

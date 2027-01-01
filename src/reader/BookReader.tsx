@@ -609,7 +609,8 @@ function BookFlow({
     })
     .join('\n');
 
-  // In front of each page's first sentence, where websites put it (Vanessa, 1-1).
+  // In front of the first sentence on screen, where websites put it (Vanessa, 1-1). It reads
+  // both pages of an open book.
   const hear = (
     <SpeakerInLine
       on={along}
@@ -842,6 +843,18 @@ function BookFlow({
         >
           ✕
         </Button>
+        {/* While a book reads itself, the words and their speaker can be below the screen. */}
+        {along && currentText !== undefined ? (
+          <Button
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            accessibilityLabel={copy.stopReading}
+            onPress={() => setReadingAlong(false)}
+          >
+            ⏹️
+          </Button>
+        ) : null}
         <Button
           variant={hearing || dayResting ? 'outline' : 'soft'}
           tone="accent"
