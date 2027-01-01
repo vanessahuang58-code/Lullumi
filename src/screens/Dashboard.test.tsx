@@ -22,6 +22,12 @@ jest.mock('@supabase/supabase-js', () => ({
   }),
 }));
 
+const mockHush = jest.fn();
+jest.mock('@/reading/speech', () => ({
+  ...jest.requireActual<object>('@/reading/speech'),
+  hush: () => mockHush(),
+}));
+
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -148,8 +154,10 @@ describe('Dashboard', () => {
     forget(tipsSeen);
     mockSession = { user: parent };
     await open('dashboard');
+    mockHush.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Close the tips' }));
     await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
+    expect(mockHush).toHaveBeenCalled();
     expect(loadSaved(tipsSeen)).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: /Show the tips/ }));

@@ -68,14 +68,25 @@ const edge = 6;
 export const arrow = { width: 64, height: 66, point: { x: 14, y: 58 } } as const;
 /** The space between the arrow's point and what it points at. */
 const gap = 10;
+/** The close button sticks out this far over the words. */
+const closeUp = 22;
+/** How tall the words are at most, with their dots: three lines, or two when they are wide. */
+const wordsHeight = { usual: 150, wide: 124 } as const;
 
 /** Where a tip's words and its arrow go, for something at `box` on a screen this big. */
 export function layTip(box: Box, screen: { readonly width: number; readonly height: number }) {
+  const { point } = arrow;
   const middle = box.x + box.width / 2;
   const below = box.y + box.height;
   /** The words go where there is more room. */
   const above = box.y > screen.height - below;
-  const width = Math.min(320, screen.width - 32);
+  /** From the edge of the box to the far edge of the screen, without the arrow. */
+  const room = (above ? box.y : screen.height - below) - gap - point.y - closeUp;
+  // A low, wide screen has no room for three lines over the child, so they get wider there.
+  const wide = room < wordsHeight.usual && screen.width >= 600;
+  const width = wide ? 420 : Math.min(320, screen.width - 32);
+  // What still doesn't fit moves the words and the arrow a little onto the box.
+  const onto = Math.max(wordsHeight[wide ? 'wide' : 'usual'] - room, 0);
   // Leaning towards the middle of the screen, so the arrow bends on its way there.
   const wanted = middle + (screen.width / 2 - middle) * 0.5 - width / 2;
   // The arrow's tail is 40 to the side of `middle`: at least 32 in from their left, and 60 from
@@ -84,21 +95,20 @@ export function layTip(box: Box, screen: { readonly width: number; readonly heig
   const left = Math.min(Math.max(near, 16), screen.width - 16 - width);
   /** Whether the arrow comes from the right of what it points at. */
   const fromRight = left + width / 2 >= middle;
-  const { point } = arrow;
   return {
     above,
     fromRight,
     arrow: {
       left: middle - (fromRight ? point.x : arrow.width - point.x),
-      top: above ? box.y - gap - point.y : below + gap - (arrow.height - point.y),
+      top: above ? box.y - gap - point.y + onto : below + gap - (arrow.height - point.y) - onto,
     },
     words: {
       width,
       left,
       // From the edge nearest the arrow, because how tall the words are isn't known.
       ...(above
-        ? { bottom: screen.height - box.y + gap + point.y, top: undefined }
-        : { top: below + gap + point.y, bottom: undefined }),
+        ? { bottom: screen.height - box.y + gap + point.y - onto, top: undefined }
+        : { top: below + gap + point.y - onto, bottom: undefined }),
     },
   };
 }

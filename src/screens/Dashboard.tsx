@@ -27,8 +27,10 @@ import { useWide } from '@/ui/wide';
 
 const floating = Object.values(openPlaces);
 
-/** The least height everything has room in. A phone on its side has less, so the tips wait there. */
+/** The least height everything has room in. */
 const leastHeight = 560;
+/** The least the tips fit: a small iPhone in Safari. A phone on its side has less, so they wait. */
+const leastForTips = 540;
 
 /**
  * Where a family lands once logged in (Vanessa, 12-28): the child and their
@@ -58,7 +60,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   // Shown by themselves on the first visit, and again when asked for in Settings.
   const { seen } = useSuspense(getTipsSeen);
   const [askedTips, setAskedTips] = useState(false);
-  const fitsTips = height >= leastHeight;
+  const fitsTips = height >= leastForTips;
   const goals = useRef<ComponentRef<typeof View>>(null);
   const parents = useRef<ComponentRef<typeof View>>(null);
   const goalBox = (

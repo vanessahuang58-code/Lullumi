@@ -1,5 +1,5 @@
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
-import { useLayoutEffect, useState, type ComponentRef, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useState, type ComponentRef, type RefObject } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
@@ -7,6 +7,7 @@ import arrowPicture from '@/assets/dashboard/tip-arrow.svg';
 import { crewPictures, findFriend, mainIds } from '@/crew/friends';
 import { mainRoles } from '@/crew/roles';
 import type { TimeOfDay } from '@/modes/time';
+import { hush } from '@/reading/speech';
 import { brand, playful, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { ownGlow } from '@/ui/glowMarks';
@@ -54,6 +55,8 @@ export function Tips({
       setFound({ of: at, box: { x: x - 6, y: y - 6, width: width + 12, height: height + 12 } }),
     );
   }, [measured, at, screen.width, screen.height]);
+  // A tip that is gone stops talking.
+  useEffect(() => hush, [at]);
   const seen = found?.of === at ? found.box : undefined;
   const meeting = at === 'companions';
   const box = isMeasured(at)
@@ -65,7 +68,14 @@ export function Tips({
   const next = () => (last ? onDone() : setIndex(index + 1));
   const lay = box && layTip(box, screen);
   return (
-    <View style={styles.over} accessibilityViewIsModal testID="tips">
+    <View
+      style={styles.over}
+      role="dialog"
+      aria-modal
+      aria-label="Tips"
+      accessibilityViewIsModal
+      testID="tips"
+    >
       {meeting && <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.dim]} />}
       {box && (
         <Animated.View
