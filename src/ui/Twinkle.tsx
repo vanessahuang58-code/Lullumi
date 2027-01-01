@@ -50,9 +50,11 @@ export function Twinkle({
 
 /** A few stars, placed as percentages of their parent's width and height, each fading at its own time. */
 export function Stars({
+  light = 'star',
   places,
   still,
 }: {
+  readonly light?: keyof typeof lights;
   readonly places: readonly {
     readonly left: number;
     readonly top: number;
@@ -63,7 +65,7 @@ export function Stars({
   return places.map(({ left, top, size }, i) => (
     <Twinkle
       key={i}
-      light="star"
+      light={light}
       size={size}
       seconds={3 + i * 0.4}
       wait={i * 2.3}

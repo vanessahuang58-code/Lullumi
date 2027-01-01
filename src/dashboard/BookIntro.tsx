@@ -22,7 +22,7 @@ import { blurbFor } from '@/stories/starter/reading';
 import { brand, lumiverse } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { SpeakerInLine } from '@/ui/SpeakerInLine';
-import { Twinkle } from '@/ui/Twinkle';
+import { Stars } from '@/ui/Twinkle';
 
 import { afloat } from './afloat';
 
@@ -71,17 +71,7 @@ export function BookIntro({
           <Text role="heading" style={title}>
             {star.title}
           </Text>
-          {sparkles.map(({ left, top, size }, i) => (
-            <Twinkle
-              key={i}
-              light="gold"
-              size={size}
-              seconds={2.4 + i * 0.4}
-              wait={i * 1.7}
-              still={still}
-              style={{ left: `${left}%`, top: `${top}%` }}
-            />
-          ))}
+          <Stars light="gold" places={sparkles} still={still} />
         </View>
         <Text style={[styles.intro, low && styles.lowIntro]}>
           <SpeakerInLine label="Read it to me" onPress={() => say(`${star.title}. ${intro}`)} />
