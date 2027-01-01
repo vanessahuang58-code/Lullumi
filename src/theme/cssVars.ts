@@ -41,12 +41,14 @@ function walk(
  * One theme for both schemes on the web: each color that differs between
  * `light` and `dark` becomes a CSS variable, and `css` sets those variables
  * from `prefers-color-scheme`. The pre-rendered page then follows the
- * reader's scheme without reading it during render.
+ * reader's scheme without reading it during render. While the page's root has
+ * `darkClass`, it is dark whatever the reader's scheme.
  */
 export function cssVariableTheme(
   light: Theme,
   dark: Theme,
   prefix: string,
+  darkClass: string,
 ): { readonly theme: Theme; readonly css: string } {
   const out = { light: [] as string[], dark: [] as string[] };
   const palette = walk(
@@ -65,7 +67,8 @@ export function cssVariableTheme(
   ) as unknown as Theme['semantic']['color'];
   const css =
     `:root{color-scheme:light dark;${out.light.join('')}}` +
-    `@media (prefers-color-scheme: dark){:root{${out.dark.join('')}}}`;
+    `@media (prefers-color-scheme: dark){:root{${out.dark.join('')}}}` +
+    `:root.${darkClass}{${out.dark.join('')}}`;
   return {
     theme: { ...light, palette, semantic: { ...light.semantic, color } },
     css,

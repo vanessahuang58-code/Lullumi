@@ -18,7 +18,7 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Princess Hazel loves climbing trees and jumping in puddles in her muddy boots. {name} and Storm are her adventure friends.',
+  'Princess Hazel loves climbing trees and jumping in puddles in her muddy boots. {name} and Luna are her adventure friends.',
   'Tonight is the Royal Ball. “No mud today!” says Lady Prim. Hazel sighs a big sigh.',
   'At the pond, Hazel holds a frog. CROAK! The royal peacock jumps and drops a spoon he stole. {name} giggles.',
   'Lady Prim scrubs Hazel clean. She puts on a puffy dress and shoes that pinch. Ouch!',
@@ -34,7 +34,7 @@ const step2: PageTexts = [
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Princess Hazel doesn’t like frilly dresses. She likes climbing trees, catching frogs and jumping in puddles in her muddy boots. {name} and Storm the wolf are her adventure friends.',
+  'Princess Hazel doesn’t like frilly dresses. She likes climbing trees, catching frogs and jumping in puddles in her muddy boots. {name} and Luna the wolf pup are her adventure friends.',
   'But tonight is the Royal Ball. “No mud today, Princess!” says Lady Prim, who teaches manners. Hazel sighs the biggest sigh in the whole castle.',
   'At the pond, Hazel scoops up a frog. CROAK! The royal peacock nearby jumps so high that he drops the silver spoon he stole from the kitchen. {name} giggles. “That peacock is scared of croaks!”',
   'Then Lady Prim finds them, muddy from head to toe. Scrub, scrub, scrub! Hazel is squeezed into a puffy pink gown and tiny glass shoes that pinch her toes.',
@@ -50,7 +50,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Princess Hazel doesn’t like frilly dresses or sitting still. She likes climbing trees, catching frogs and jumping in the biggest puddles in her muddy boots. {name} and Storm the wolf are her adventure friends.',
+  'Princess Hazel doesn’t like frilly dresses or sitting still. She likes climbing trees, catching frogs and jumping in the biggest puddles in her muddy boots. {name} and Luna the wolf pup are her adventure friends.',
   'But tonight is the Royal Ball. “No mud today, Princess!” says Lady Prim, who teaches manners and always carries a hankie. Hazel sighs the biggest sigh in the whole castle.',
   'Down at the pond, Hazel scoops up a fat green frog. CROAK! The royal peacock nearby jumps so high that he drops the silver spoon he stole from the kitchen. {name} giggles. “That peacock is scared of croaks!”',
   'Then Lady Prim finds them, muddy from head to toe. Scrub, scrub, scrub! Hazel is squeezed into a puffy pink gown with seven bows and tiny glass shoes that pinch her toes.',
@@ -66,7 +66,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Princess Hazel doesn’t like frilly dresses or sitting still. She likes climbing trees, catching frogs and jumping in the biggest puddles she can find in her muddy boots. {name} and Storm the wolf are her adventure friends.',
+  'Princess Hazel doesn’t like frilly dresses or sitting still. She likes climbing trees, catching frogs and jumping in the biggest puddles she can find in her muddy boots. {name} and Luna the wolf pup are her adventure friends.',
   'But tonight is the Royal Ball. “No mud today, Princess!” says Lady Prim, who teaches manners and always carries a lacy hankie. Hazel sighs the biggest sigh in the whole castle.',
   'Down at the pond, Hazel scoops up a fat green frog. CROAK! The royal peacock nearby jumps so high that he drops the silver spoon he stole from the kitchen. {name} giggles. “That peacock is scared of croaks!”',
   'Then Lady Prim finds them, muddy from head to toe. Scrub, scrub, scrub! Hazel is squeezed into a puffy pink gown with seven bows and tiny glass shoes that pinch her toes terribly.',
@@ -82,7 +82,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Princess Hazel doesn’t like frilly dresses or sitting still. She likes climbing trees, catching frogs and jumping in the biggest puddles she can find in her muddy boots. {name} and Storm the wolf are her adventure friends, and they always have leaves in their hair.',
+  'Princess Hazel doesn’t like frilly dresses or sitting still. She likes climbing trees, catching frogs and jumping in the biggest puddles she can find in her muddy boots. {name} and Luna the wolf pup are her adventure friends, and they always have leaves in their hair.',
   'But tonight is the Royal Ball. “No mud today, Princess!” says Lady Prim, who teaches manners and always carries a lacy hankie. “Not one speck!” Hazel sighs the biggest sigh in the whole castle.',
   'Down at the pond, Hazel scoops up a fat green frog. CROAK! The royal peacock nearby jumps so high that he drops the silver spoon he stole from the kitchen. {name} giggles. “That peacock is scared of croaks!”',
   'Then Lady Prim finds them, muddy from head to toe. Scrub, scrub, scrub! Hazel is squeezed into a puffy pink gown with seven bows and tiny glass shoes that pinch her toes terribly.',
@@ -106,9 +106,9 @@ export default {
   lesson:
     'Be yourself; there are all kinds of ways to be a princess, and the things that make you different can help everyone.',
   artStyle:
-    'Dreamy, sparkly picture-book art in glowing watercolor and gouache with a soft galaxy shimmer: a pastel castle with a lily pond and a tall garden tree, a spirited princess with leaves in her hair and big muddy boots, a puffy pink gown with seven bows and pinchy glass shoes, a fussy etiquette teacher with a lacy hankie, a proud royal peacock with fanned tail feathers, a sparkly queen’s crown, knights in clanky armor, a glittering ballroom, funny and joyful. Storm is a silver-grey wolf with kind eyes.',
+    'Dreamy, sparkly picture-book art in glowing watercolor and gouache with a soft galaxy shimmer: a pastel castle with a lily pond and a tall garden tree, a spirited princess with leaves in her hair and big muddy boots, a puffy pink gown with seven bows and pinchy glass shoes, a fussy etiquette teacher with a lacy hankie, a proud royal peacock with fanned tail feathers, a sparkly queen’s crown, knights in clanky armor, a glittering ballroom, funny and joyful. Luna is a small grey wolf pup with a glowing gold star on her head and kind eyes.',
   scenes: [
-    'Princess Hazel jumping in a puddle in muddy boots with the child and Storm.',
+    'Princess Hazel jumping in a puddle in muddy boots with the child and Luna.',
     'Lady Prim wagging a finger: “No mud today!” Hazel sighing.',
     'Hazel holding a frog; the peacock leaping and dropping a silver spoon; the child giggling.',
     'Lady Prim scrubbing; Hazel squeezed into a puffy gown and glass shoes.',

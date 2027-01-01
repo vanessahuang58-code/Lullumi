@@ -46,6 +46,7 @@
               "./public/fonts/Nunito_600SemiBold.ttf",
               "./public/fonts/Nunito_700Bold.ttf",
               "./public/fonts/Nunito_800ExtraBold.ttf",
+              "./public/fonts/MacondoSwashCaps_400Regular.ttf",
               "./public/fonts/Fredoka_500Medium.ttf",
               "./public/fonts/Fredoka_600SemiBold.ttf",
               "./public/fonts/Fredoka_700Bold.ttf"
@@ -75,6 +76,15 @@
                   {
                     "path": "./public/fonts/Nunito_800ExtraBold.ttf",
                     "weight": 800
+                  }
+                ]
+              },
+              {
+                "fontFamily": "Macondo Swash Caps",
+                "fontDefinitions": [
+                  {
+                    "path": "./public/fonts/MacondoSwashCaps_400Regular.ttf",
+                    "weight": 400
                   }
                 ]
               },

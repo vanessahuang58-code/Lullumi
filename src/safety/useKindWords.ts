@@ -126,6 +126,8 @@ export function useKindWords({
   return {
     /** For the box's `onChangeText`. */
     change: (next: string) => void apply(next, false),
+    /** The box now holds `next`, all of it finished words, as when the child said them aloud. */
+    said: (next: string) => void apply(next, true),
     /** Whether Lumi has tucked away a word since the box was last empty. */
     tuckedAway,
     worry,

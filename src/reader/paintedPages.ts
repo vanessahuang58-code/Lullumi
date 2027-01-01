@@ -1,15 +1,12 @@
 import prints from './paintedPages.json';
-
-// A local check can take the pictures from scripts/serve.mjs instead (AGENTS.md, "Checks").
-const host = process.env.EXPO_PUBLIC_PICTURES_URL ?? 'https://pictures.lullumi.app';
+import { picturesHost } from './picturesHost';
 
 /**
- * Where a painted page is stored. The website's own files don't include the
- * pictures; publishing sends them there under the same name (storedName in
+ * Where a painted page is stored: publishing sends it there under the same name (storedName in
  * scripts/painted-pages.mjs).
  */
 function pageUrl(id: string, page: number, print: string): string {
-  return `${host}/books/${id}/page-${String(page).padStart(2, '0')}.${print}.webp`;
+  return `${picturesHost}/books/${id}/page-${String(page).padStart(2, '0')}.${print}.webp`;
 }
 
 /** Each painted book's pictures in page order, by story id; the first is its cover. */
