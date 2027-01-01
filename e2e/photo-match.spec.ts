@@ -48,6 +48,19 @@ test('a photo that can’t be opened takes the last answer away', async ({ page 
   await expect(dialog.getByTestId('photo-answer')).toBeHidden();
 });
 
+test('choosing again and changing your mind keeps the photo being read', async ({ page }) => {
+  const dialog = await matchPhoto(page, 'assets/style-samples/231.webp');
+  const choose = async () => {
+    const chooser = page.waitForEvent('filechooser');
+    await dialog.getByRole('button', { name: /Choose a photo/ }).click();
+    return chooser;
+  };
+  await (await choose()).setFiles('assets/style-samples/001.webp');
+  await expect(dialog.getByTestId('photo-answer')).toBeHidden();
+  await (await choose()).element().dispatchEvent('cancel');
+  await expect(dialog.getByTestId('photo-answer')).toBeVisible({ timeout: 20_000 });
+});
+
 test('a photo unlike all our looks becomes a new look', async ({ page }, info) => {
   // Soft stripes of color: nothing in the library is painted like this.
   await page.goto('./make');

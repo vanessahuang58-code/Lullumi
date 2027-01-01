@@ -76,16 +76,20 @@ function Steps({ onDone, ...props }: PhotoMatchProps & { readonly onDone: () => 
   if (!grownUp) return <GrownUpQuestion about={aboutPhoto} onPass={() => setGrownUp(true)} />;
 
   async function get(from: () => Promise<string | undefined>) {
-    const turn = ++latest.current;
+    let turn: number | undefined;
     try {
       const next = await from();
-      if (!next || turn !== latest.current) return;
+      // Nothing new was chosen: the photo that is there stays, also while it is being read.
+      if (!next) return;
+      turn = ++latest.current;
       setShot({ photo: next });
       const read = await readPhoto(next);
       if (turn === latest.current) setShot({ photo: next, reading: read });
     } catch (error) {
       console.warn('Could not read a photo', error);
-      if (turn === latest.current) setShot('failed');
+      if (turn !== undefined && turn !== latest.current) return;
+      latest.current++;
+      setShot('failed');
     }
   }
 
@@ -147,7 +151,7 @@ function Found({ photo, reading, styles: allowed, onPick, onDone }: FoundProps) 
     .filter((id) => paintedPages.has(id))
     .flatMap((id) => stories.find((s) => s.id === id) ?? [])
     .slice(0, shownBooks);
-  const [making, setMaking] = useState(close.length === 0);
+  const [asked, setAsked] = useState(false);
 
   return (
     <Stack gap="4">
@@ -209,7 +213,7 @@ function Found({ photo, reading, styles: allowed, onPick, onDone }: FoundProps) 
           ))}
         </Stack>
       ) : null}
-      {making ? (
+      {asked || !close.length ? (
         <MakeLook
           reading={reading}
           onUse={(look) => {
@@ -218,7 +222,7 @@ function Found({ photo, reading, styles: allowed, onPick, onDone }: FoundProps) 
           }}
         />
       ) : (
-        <Button variant="ghost" tone="accent" onPress={() => setMaking(true)}>
+        <Button variant="ghost" tone="accent" onPress={() => setAsked(true)}>
           Not quite it? Make a new look
         </Button>
       )}

@@ -52,7 +52,7 @@ describe('see', () => {
 
   it('filters with zeros around the picture, caps, adds the kept input and sums up', async () => {
     const mix = step({ size: 1, each: false }, [1, 1, 1], [0]);
-    // Adds up each pixel and its neighbors: 4 for every corner of a 2 x 2 picture of ones.
+    // Twice each pixel and its neighbors, which are 4 for every corner of a 2 x 2 picture.
     const around = step({ keep: true, cap: true }, Array(9).fill(2) as number[], [0]);
     const same = step({ size: 1, add: true, read: true }, [1], [0]);
     const ones = new Float32Array(12).map((_, i) => (i < 4 ? 1 : 0));
