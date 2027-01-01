@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hector the lion is old now. The young animals blow raspberries. Pffft!',
-  'Hector has an idea. He hangs a sign: POORLY LION. BRING SOUP.',
-  'Here is the goat with the soup. In she goes. She does not come out.',
-  'Here is the hedgehog with a hot water bottle, and the goat with the soup.',
-  'Here is the donkey with grapes, the hedgehog and the goat. In, in, in!',
-  'Here are the twins with kazoos, the donkey, the hedgehog and the goat!',
-  'Here is the pig with a pillow. In she goes. Nobody comes out!',
-  '{name} and Binny the meerkat bring a card. {name} sees the footprints.',
-  '“Footprints going in,” counts Binny. “None coming out!” They stay outside.',
-  '{name} peeks in. “Just one more thing,” says Hector, to everybody.',
-  'The cave is too full! Creak… CRASH! Everyone tumbles out!',
-  'Hector bounces up. “You’re not poorly!” “No,” says Hector. “Just old and lonely.”',
-  '“Sorry we teased you,” says the donkey. “Being old is not a joke.”',
-  '“Check the clues before you go in,” says {name}. Binny nods.',
-  'New sign: VISITING DAY. Everyone comes in, and everyone goes home!',
-  'Then Hector sneezes. ACHOO! {name} checks the footprints. In… and out. Soup time!',
+  'Hector is a lion. He used to be big and strong, but now he’s old. The young animals tease him. Pffft! Hector is sad.',
+  'Hector has an idea. He puts up a sign. It says SICK LION. COME AND SEE ME. BRING SOUP. But he isn’t really sick!',
+  'Here’s the goat with some soup. She goes into the lion’s cave. She doesn’t come out!',
+  'Here’s the hedgehog with a hot water bottle. He goes in after the goat. He doesn’t come out!',
+  'Here’s the donkey with some grapes. He goes in after the hedgehog and the goat. He doesn’t come out!',
+  'Here are the twins with their kazoos. They go in after the donkey, the hedgehog and the goat. They don’t come out!',
+  'Here’s the pig with a pillow. She goes in after the twins, the donkey, the hedgehog and the goat. Nobody comes out!',
+  'Now {name} and Binny the meerkat come with a get-well card. But {name} stops. There are lots of footprints in the mud. Look at them!',
+  '“All the footprints go in,” says Binny. “None of them come out!” That’s strange! So they don’t go in.',
+  '{name} peeks into the cave. Everyone is safe! But they’re so busy. “Do just one more thing for me,” Hector tells them. “Then one more.”',
+  'There are too many animals in the cave! Creak… CRASH! They all fall out and roll down the hill in a big heap!',
+  'Hector jumps right up. “You’re not sick!” they say. “No,” says Hector. “I’m just old. And I’m lonely.”',
+  '“We’re sorry we teased you,” says the donkey. “It’s okay to be old. We were mean.”',
+  '“We looked at the footprints before we went in,” says {name}. “It’s good to stop and look first,” says Binny.',
+  'Now there’s a new sign. It says COME AND VISIT ON TUESDAYS. They all go in to play. And they all come out to go home!',
+  'One day, Hector sneezes. ACHOO! Is it a trick? {name} looks at the footprints. They go in, and they come out. So he’s really sick! Let’s bring soup!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

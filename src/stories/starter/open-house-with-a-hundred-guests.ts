@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Hari Raya, Eid in Malaysia!',
-  'Aisyah hugs Nenek. “Please forgive me!”',
-  'Open house! Everyone is welcome to eat!',
-  'Neighbors come. Then cousins come!',
-  'Then more friends, and more!',
-  'The football team comes too!',
-  'Oh no! The rice parcels are all gone!',
-  '{name} smells smoke from the yard.',
-  'Nenek’s bamboo rice! Enough for everyone!',
-  '“Selamat Hari Raya!” Happy Eid!',
-  'Little lamps glow in the evening.',
-  'Lumi grabs one more rice parcel. It’s empty!',
+  '{name} and Lumi are in Malaysia with Aisyah. Today is a happy holiday called Hari Raya, or Eid. They are at her grandma’s house. She calls her Nenek.',
+  'Aisyah hugs Nenek. “I’m sorry for any time I wasn’t kind,” she says. On this day, everyone says sorry and starts fresh.',
+  'Today is “open house”! That means anyone can come in and eat. There is a big pile of rice, wrapped up in little leaf boxes.',
+  'First the neighbors come to eat. Then the cousins come. The pile of rice gets smaller.',
+  'Then more friends come, and more, and more!',
+  'Then a whole football team comes, and they are very hungry! The pile gets very small.',
+  'Oh no! All the rice boxes are gone. And more people are coming! What will they eat?',
+  '{name} sees smoke behind the house. It smells yummy! What is it?',
+  'It’s Nenek’s other rice! She was cooking it over a fire all morning, inside sticks of bamboo. Then she forgot about it! Now there is food for everyone.',
+  'They open the hot bamboo and share the rice. “Selamat Hari Raya!” they say. That means “Happy Eid!”',
+  'When it gets dark, they light little lamps by the path. They glow all evening.',
+  'Lumi sees one more rice box by the door. Yum! Lumi grabs it. But it’s empty! It was just there to look pretty!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -2,7 +2,11 @@
 // this repository publishes. Runs in GitHub Actions only, in a job with
 // `id-token: write`: GitHub gives the run a short-lived pass, which the
 // publisher checks, so there is no key to keep.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+
+import { bundles } from './site-files.js';
 
 const publisher = 'https://publish.lullumi.app';
 
@@ -59,6 +63,21 @@ export async function listAll(path) {
     cursor = part.cursor;
   } while (cursor);
   return all;
+}
+
+/** The files under a folder, as `{ name, body }`, named from there. */
+export function filesIn(folder) {
+  return readdirSync(folder, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
+    .map((entry) => {
+      const file = join(entry.parentPath, entry.name);
+      return { name: relative(folder, file), body: readFileSync(file) };
+    });
+}
+
+/** Sends files (`{ name, body }`) many at a time, because each request counts toward a daily limit. */
+export async function sendFiles(path, files, maxFiles) {
+  await sendAll(bundles(files, maxFiles), (body) => call(path, { method: 'PUT', body }));
 }
 
 /** Runs `send` for every item, a few at a time. */

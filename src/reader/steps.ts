@@ -1,11 +1,11 @@
 import type { StarterStory } from '@/stories/starter';
 
 /**
- * One screen of a book after its cover: a page, a question for the child, the
+ * One screen of a book after its cover: a page (or two read together), a question for the child, the
  * rest-or-continue moment of a book read at night, or the ending.
  */
 export type Step =
-  | { readonly kind: 'page'; readonly page: number }
+  | { readonly kind: 'page'; readonly pages: readonly number[] }
   | { readonly kind: 'choice'; readonly choice: number }
   | { readonly kind: 'rest' }
   | { readonly kind: 'end' };
@@ -22,14 +22,24 @@ interface StepOptions {
   readonly rest: boolean;
   /** How many of the book's questions the child answers; the story picks the rest. */
   readonly questions: number;
+  /** Show two pages at once, wherever no question or rest comes between them. */
+  readonly inPairs?: boolean;
 }
 
 /** Every step of the book, in reading order. Pages count from 0. */
-export function bookSteps(story: StarterStory, { rest, questions }: StepOptions): readonly Step[] {
+export function bookSteps(
+  story: StarterStory,
+  { rest, questions, inPairs = false }: StepOptions,
+): readonly Step[] {
   const steps: Step[] = [];
   const pageCount = story.scenes.length;
   for (let page = 0; page < pageCount; page++) {
-    steps.push({ kind: 'page', page });
+    const before = steps.at(-1);
+    if (inPairs && before?.kind === 'page' && before.pages.length === 1) {
+      steps[steps.length - 1] = { kind: 'page', pages: [...before.pages, page] };
+    } else {
+      steps.push({ kind: 'page', pages: [page] });
+    }
     const read = page + 1;
     const choice = story.choices?.findIndex((c) => c.afterPage === read) ?? -1;
     if (choice >= 0 && choice < questions) steps.push({ kind: 'choice', choice });
@@ -39,6 +49,13 @@ export function bookSteps(story: StarterStory, { rest, questions }: StepOptions)
   }
   steps.push({ kind: 'end' });
   return steps;
+}
+
+/** How many of the book's pages come before a step. */
+export function pagesBefore(steps: readonly Step[], at: number): number {
+  return steps
+    .slice(0, at)
+    .reduce((count, step) => count + (step.kind === 'page' ? step.pages.length : 0), 0);
 }
 
 /** How far into a book a child has got: answers so far, and past the rest moment or not. */

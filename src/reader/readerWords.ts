@@ -1,6 +1,6 @@
 import type { Language } from '@/language/language';
 import type { ClawWords } from '@/modes/ClawMachine';
-import { englishTip, type StickersTipWords } from '@/modes/Stickers';
+import { englishPrizeWords, type PrizeWords } from '@/prizes/MysteryPrize';
 import { tellAGrownUp, tuckedAway } from '@/safety/KindNotes';
 import { farewell } from '@/stories/starter/reading';
 import {
@@ -10,9 +10,12 @@ import {
   type WordStretch,
 } from '@/words/grades';
 
+import { answerAsked, lowerFirst } from './answerAsked';
+
 /** Everything the book reader says around a story's own words, in one language. */
 export interface ReaderWords {
   readonly backToShelf: string;
+  readonly backToMap: string;
   readonly coverOf: (title: string) => string;
   /** Stands in for the child's name in the blurb before it is typed. */
   readonly yourChild: string;
@@ -24,15 +27,17 @@ export interface ReaderWords {
   readonly stretches: Readonly<Record<WordStretch, string>>;
   readonly keepReading: string;
   readonly startOver: string;
+  /** The heart that keeps a book in the child's own library. */
+  readonly keepInMyLibrary: string;
   readonly openTheBook: string;
   readonly pageOf: (page: number, pages: number) => string;
   readonly backAPage: string;
   readonly closeTheBook: string;
   readonly nextPage: string;
+  /** By day, while the page rests a moment before the next one opens. */
+  readonly nextSoon: string;
   /** The next-page button while the narrator still reads. */
   readonly listenFirst: string;
-  /** The next-page button while the page waits for the child to read it. */
-  readonly readAloudFirst: string;
   readonly readThisPage: string;
   /** Says who the hero is and the grade the words fit, once both are set. */
   readonly starring: (name: string, grade: SchoolGrade) => string;
@@ -59,24 +64,21 @@ export interface ReaderWords {
   readonly forGrownUps: (lesson: string) => string;
   readonly readAgain: string;
   readonly shelf: string;
-  readonly newSticker: string;
-  readonly stickerBook: string;
-  readonly stickersTip: StickersTipWords;
+  /** Opens the book in learning mode, to read it out loud. */
+  readonly learnIt: string;
+  readonly goalStar: string;
+  /** For a star that comes in place of a present, once every present is won. */
+  readonly bookStar: string;
   readonly claw: ClawWords;
+  readonly prize: PrizeWords;
   readonly tellAGrownUp: string;
   /** Said when a word that isn't for stories vanishes from the name box. */
   readonly tuckedAway: string;
 }
 
-/** "A raincoat" as said after "or": "a raincoat". */
-const lowerFirst = (text: string) =>
-  text.replace(/^[A-ZÁÉÍÓÚÑ](?=[a-záéíóúñ ])/, (first) => first.toLowerCase());
-
-/** An answer read as a question, unless it already ends in its own ! or ?. */
-const asked = (text: string) => (/[!?.…]$/.test(text) ? text : `${text}?`);
-
 const en: ReaderWords = {
   backToShelf: 'Back to the shelf',
+  backToMap: 'Back to the map',
   coverOf: (title) => `Cover of ${title}`,
   yourChild: 'your child',
   whoIsTheHero: 'Who is the hero?',
@@ -87,13 +89,14 @@ const en: ReaderWords = {
   stretches: wordStretchLabels,
   keepReading: '🔖 Keep reading',
   startOver: '↺ Start over',
+  keepInMyLibrary: 'Keep it in My Library',
   openTheBook: '📖 Open the book',
   pageOf: (page, pages) => `Page ${page} of ${pages}`,
   backAPage: 'Back a page',
   closeTheBook: 'Close the book',
   nextPage: 'Next page',
+  nextSoon: 'Next page, in a moment',
   listenFirst: 'Listen to this page: the next one opens after it',
-  readAloudFirst: 'Read this page aloud to open the next one',
   readThisPage: 'Read this page to me',
   starring: (name, grade) => {
     const label = schoolGradeLabels[grade];
@@ -104,7 +107,7 @@ const en: ReaderWords = {
   storySoFar: 'The story so far',
   readItToMe: 'Read it to me',
   stopReading: 'Stop reading',
-  answerAsked: (label, index) => asked(index === 0 ? label : `Or ${lowerFirst(label)}`),
+  answerAsked,
   journey: (name) => `What a journey, ${name}! Keep going, or save your place and say goodnight?`,
   keepGoing: '📖 Keep going',
   saveMyPlace: '🔖 Save my place',
@@ -120,21 +123,22 @@ const en: ReaderWords = {
   forGrownUps: (lesson) => `For grown-ups: ${lesson}`,
   readAgain: '↺ Read again',
   shelf: '📚 Back to the shelf',
-  newSticker: '⭐ New sticker!',
-  stickerBook: '📒 My sticker book',
-  stickersTip: englishTip,
+  learnIt: '🎤 Read it out loud',
+  goalStar: '⭐ You reached a goal, so you won a star!',
+  bookStar: '⭐ You have every present, so you won a star!',
   claw: {
-    pickACapsule: '🕹️ Galaxy claw machine: pick a capsule!',
+    pickACapsule: '🕹️ Pick a capsule to see who is on your new sticker!',
     capsule: (number) => `Capsule ${number}`,
-    won: (sticker) => `You got a sticker ${sticker}!`,
-    wonRare: (sticker) => `Wow, a rare sticker ${sticker}!`,
+    won: (friend) => `You got ${friend}!`,
   },
+  prize: englishPrizeWords,
   tuckedAway,
   tellAGrownUp,
 };
 
 const es: ReaderWords = {
   backToShelf: 'Volver al librero',
+  backToMap: 'Volver al mapa',
   coverOf: (title) => `Portada de ${title}`,
   yourChild: 'tu peque',
   whoIsTheHero: '¿Quién es el héroe o la heroína?',
@@ -153,13 +157,14 @@ const es: ReaderWords = {
   stretches: { easier: '🐢 Más fácil', right: '⭐ Justo a su nivel', harder: '🚀 Más difícil' },
   keepReading: '🔖 Seguir leyendo',
   startOver: '↺ Empezar de nuevo',
+  keepInMyLibrary: 'Guardar en mi biblioteca',
   openTheBook: '📖 Abrir el libro',
   pageOf: (page, pages) => `Página ${page} de ${pages}`,
   backAPage: 'Página anterior',
   closeTheBook: 'Cerrar el libro',
   nextPage: 'Página siguiente',
+  nextSoon: 'Página siguiente, en un momento',
   listenFirst: 'Escucha esta página: la siguiente se abre después',
-  readAloudFirst: 'Lee esta página en voz alta para abrir la siguiente',
   readThisPage: 'Léeme esta página',
   starring: (name, grade) =>
     `⭐ Protagonista: ${name} · ${es.grades[grade]}${/^\d/.test(grade) ? ' grado' : ''}`,
@@ -191,18 +196,32 @@ const es: ReaderWords = {
   forGrownUps: (lesson) => `Para los adultos: ${lesson}`,
   readAgain: '↺ Leer otra vez',
   shelf: '📚 Volver al librero',
-  newSticker: '⭐ ¡Calcomanía nueva!',
-  stickerBook: '📒 Mi álbum de calcomanías',
-  stickersTip: {
-    label: 'Sobre las calcomanías',
-    about:
-      'Termina un libro para ganar una calcomanía. Leer en voz alta gana calcomanías brillantes y estrellas mágicas.',
-  },
+  learnIt: '🎤 Leerlo en voz alta',
+  goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
+  bookStar: '⭐ ¡Ya tienes todos los regalos, así que ganaste una estrella!',
   claw: {
-    pickACapsule: '🕹️ La garra de la galaxia: ¡elige una cápsula!',
+    pickACapsule: '🕹️ ¡Elige una cápsula para ver quién sale en tu calcomanía!',
     capsule: (number) => `Cápsula ${number}`,
-    won: (sticker) => `¡Ganaste una calcomanía ${sticker}!`,
-    wonRare: (sticker) => `¡Guau, una calcomanía rara ${sticker}!`,
+    won: (friend) => `¡Te tocó ${friend}!`,
+  },
+  prize: {
+    youGotOne: '¡Ganaste un premio sorpresa para tu avatar!',
+    goal: '¡Cumpliste una meta!',
+    themes: {
+      halloween: 'Leíste un cuento de sustos, así que este premio es de Halloween.',
+      sea: 'Leíste un cuento del mar, así que este premio es del océano.',
+      space: 'Leíste un cuento del espacio, así que este premio es espacial.',
+      royal: 'Leíste un cuento de la realeza, así que este premio es real.',
+      winter: 'Leíste un cuento de nieve, así que este premio es de invierno.',
+    },
+    pickABox: '¡Elige una caja!',
+    box: (number) => `Caja sorpresa ${number}`,
+    won: () => '¡Mira lo que ganaste!',
+    wear: 'Ponérmelo ahora',
+    wearing: '¡Ya lo llevas puesto!',
+    makeCharacter: 'Crear mi personaje',
+    another: 'Abrir otra caja',
+    readItToMe: 'Léemelo',
   },
   tuckedAway: 'Lumi guardó una palabra que no es para cuentos.',
   tellAGrownUp:
@@ -211,6 +230,7 @@ const es: ReaderWords = {
 
 const zh: ReaderWords = {
   backToShelf: '回到书架',
+  backToMap: '回到地图',
   coverOf: (title) => `《${title}》的封面`,
   yourChild: '你的孩子',
   whoIsTheHero: '谁是故事的主角？',
@@ -229,13 +249,14 @@ const zh: ReaderWords = {
   stretches: { easier: '🐢 简单一点', right: '⭐ 刚刚好', harder: '🚀 难一点' },
   keepReading: '🔖 接着读',
   startOver: '↺ 从头开始',
+  keepInMyLibrary: '放进我的书架',
   openTheBook: '📖 打开书',
   pageOf: (page, pages) => `第${page}页，共${pages}页`,
   backAPage: '上一页',
   closeTheBook: '合上书',
   nextPage: '下一页',
+  nextSoon: '下一页，马上就好',
   listenFirst: '先听完这一页，下一页就会打开',
-  readAloudFirst: '大声读完这一页，下一页就会打开',
   readThisPage: '给我读这一页',
   starring: (name, grade) => `⭐ 主角：${name} · ${zh.grades[grade]}`,
   change: '修改',
@@ -262,17 +283,32 @@ const zh: ReaderWords = {
   forGrownUps: (lesson) => `给大人的话：${lesson}`,
   readAgain: '↺ 再读一遍',
   shelf: '📚 回到书架',
-  newSticker: '⭐ 新贴纸！',
-  stickerBook: '📒 我的贴纸本',
-  stickersTip: {
-    label: '贴纸怎么来',
-    about: '读完一本书就能得到一张贴纸。大声朗读还能得到闪亮的贴纸和魔法星星。',
-  },
+  learnIt: '🎤 大声读一读',
+  goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
+  bookStar: '⭐ 你已经有了所有的礼物，所以得到一颗星星！',
   claw: {
-    pickACapsule: '🕹️ 银河抓娃娃机：选一个扭蛋吧！',
+    pickACapsule: '🕹️ 选一个扭蛋，看看新贴纸上是谁！',
     capsule: (number) => `扭蛋${number}`,
-    won: (sticker) => `你得到了一张贴纸${sticker}！`,
-    wonRare: (sticker) => `哇，一张稀有贴纸${sticker}！`,
+    won: (friend) => `你得到了${friend}！`,
+  },
+  prize: {
+    youGotOne: '你的小人得到了一份神秘奖品！',
+    goal: '你完成了一个目标！',
+    themes: {
+      halloween: '你读了一本万圣节风格的书，所以这是一份万圣节奖品。',
+      sea: '你读了一个大海的故事，所以这是一份海洋奖品。',
+      space: '你读了一个太空的故事，所以这是一份太空奖品。',
+      royal: '你读了一个王室的故事，所以这是一份王室奖品。',
+      winter: '你读了一个冰雪的故事，所以这是一份冬天的奖品。',
+    },
+    pickABox: '选一个盒子吧！',
+    box: (number) => `神秘盒子${number}`,
+    won: () => '看看你得到了什么！',
+    wear: '现在就戴上',
+    wearing: '已经戴上啦！',
+    makeCharacter: '制作我的小人',
+    another: '再开一个盒子',
+    readItToMe: '读给我听',
   },
   tuckedAway: 'Lumi把一个不适合故事的词收起来了。',
   tellAGrownUp:

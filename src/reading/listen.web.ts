@@ -63,7 +63,7 @@ export async function prepareHearing(): Promise<boolean> {
  * Starts listening; the browser asks for the microphone the first time.
  * `onEnd` always comes later, never during this call.
  */
-export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
+export function listen({ onStart, onHeard, onEnd }: ListenHandlers): Listener {
   const Recognition = recognitionClass();
   if (!Recognition) return deafListener(onEnd);
   const recognition = new Recognition();
@@ -72,6 +72,7 @@ export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
   recognition.continuous = true;
   recognition.interimResults = true;
   let failed = false;
+  recognition.onstart = () => onStart?.();
   recognition.onresult = (event) => {
     let transcript = '';
     for (let i = 0; i < event.results.length; i++) {
@@ -92,6 +93,7 @@ export function listen({ onHeard, onEnd }: ListenHandlers): Listener {
   return {
     stop: () => recognition.stop(),
     cancel: () => {
+      recognition.onstart = null;
       recognition.onresult = null;
       recognition.onerror = null;
       recognition.onend = null;
@@ -106,6 +108,7 @@ interface Recognition {
   processLocally: boolean;
   continuous: boolean;
   interimResults: boolean;
+  onstart: (() => void) | null;
   onresult:
     ((event: { readonly results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
   onerror: ((event: { readonly error: string }) => void) | null;

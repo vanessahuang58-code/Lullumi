@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'On top of Hoot Hill, {name} pats a tiny snowball.',
-  'Oops! It slips away. Roll, roll, down the hill!',
-  'It rolls over a blue mitten. Now it’s a mittened snowball!',
-  'It rolls over a red hat. A mittened, hatted snowball!',
-  'It scoops up a sled. A mittened, hatted, sledding snowball!',
-  'It bumps a snowman. Now the snowball is a snowman-ish snowball!',
-  'Rosco the dog jumps on top. Woof! A doggy snowball!',
-  'It grabs the bunting. Flappy flags! Still rolling down Kettle Street!',
-  'Everyone runs after it. “Stop, snowball! That’s my hat!”',
-  'BUMP! It stops in the town square. It’s HUGE!',
-  '{name} sees a carrot poking out. “It has a nose!”',
-  'A giant snow friend! Everyone gets their things back. Rosco stays.',
+  '{name} is on top of a snowy hill. {name} makes a tiny snowball. Pat, pat, pat.',
+  'Oops! The snowball falls. Roll, roll, roll, down the hill! It picks up more snow, so it gets bigger!',
+  'It rolls over a blue mitten. The mitten sticks to the snow! Now it’s a mittened snowball!',
+  'It rolls over a red hat. The hat sticks too! Now it’s a mittened, hatted snowball!',
+  'It picks up a sled! Now it’s a mittened, hatted, sledding snowball!',
+  'Bump! It rolls into a snowman and picks him up too! His carrot nose sticks out of the snow!',
+  'Rosco the dog jumps on top for a ride. Woof! Now it’s a doggy snowball!',
+  'It rolls right into town. It picks up a string of little flags. Flap, flap!',
+  'Everyone runs after it. “Stop, snowball! That’s my hat! That’s my sled! That’s my dog!”',
+  'BUMP! It stops in the middle of town. Now it’s HUGE!',
+  '“What a mess!” everyone says. But {name} sees the carrot. “It’s not a mess. Look! It has a nose!”',
+  'They all make it into a giant snow friend! Everyone gets their things back. But Rosco wants to stay on top. Woof!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

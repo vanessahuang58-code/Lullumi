@@ -9,8 +9,11 @@ import friends from '@/assets/brand/home/welcome/friends.webp';
 import hero from '@/assets/brand/home/welcome/hero.webp';
 import readingInTheLeaves from '@/assets/brand/home/welcome/reading-in-the-leaves.webp';
 import { firstQuestions, howItWorks, promises } from '@/info/content';
+import { FounderStory } from '@/info/FounderStory';
+import { stories } from '@/stories/catalog';
 import { brand } from '@/theme/palette';
 import { Band } from '@/ui/Band';
+import { fluid } from '@/ui/wide';
 
 /** What a family new to Lullumi wants to know, below the stories on the home page. */
 export function HomeWelcome() {
@@ -20,7 +23,7 @@ export function HomeWelcome() {
         <Step
           {...howItWorks.hero}
           picture={hero}
-          label="The character maker: a girl and her purple cat beside rows of looks, skin tones, hair, outfits and companions to pick."
+          label="The character maker: a smiling boy in a slate blue suit with his fox, in a gold star frame, beside rows of outfits to pick."
         >
           <Link href="/try" asChild>
             <Button variant="soft" tone="accent" size="md">
@@ -29,7 +32,8 @@ export function HomeWelcome() {
           </Link>
         </Step>
         <Step
-          {...howItWorks.book}
+          title={howItWorks.book.title}
+          text={howItWorks.book.text(stories.length)}
           picture={readingInTheLeaves}
           label="A bunny, Lumi the fox, Luna the wolf pup and a purple cat laugh over a glowing book among big sunny leaves."
         />
@@ -75,6 +79,10 @@ export function HomeWelcome() {
             </View>
           ))}
         </View>
+      </Section>
+
+      <Section ground="cream" title="Our story">
+        <FounderStory />
       </Section>
 
       <Section ground="violet" title="Parents ask">
@@ -181,10 +189,10 @@ function Question({
 function Point({ title, text }: { readonly title: string; readonly text: string }) {
   return (
     <Stack gap="1">
-      <Heading level="3" size="sm">
+      <Heading level="3" size="sm" style={styles.pointTitle}>
         {title}
       </Heading>
-      <Text role="body" tone="secondary">
+      <Text role="body" tone="secondary" style={styles.pointText}>
         {text}
       </Text>
     </Stack>
@@ -200,10 +208,12 @@ const styles = StyleSheet.create({
     flexGrow: 3,
     flexShrink: 1,
     flexBasis: 280,
-    maxWidth: 640,
+    maxWidth: fluid(640, 46, 820),
     aspectRatio: 1.5,
     borderRadius: 24,
   },
+  pointTitle: { fontSize: fluid(18, 1.5, 28), lineHeight: fluid(24, 2, 36) },
+  pointText: { fontSize: fluid(16, 1.1, 21), lineHeight: fluid(24, 1.65, 31) },
   stepMore: { marginTop: 12 },
   stepWords: { flexGrow: 1, flexShrink: 1, flexBasis: 240 },
   friends: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 28 },
@@ -212,5 +222,10 @@ const styles = StyleSheet.create({
   promise: { flexGrow: 1, flexShrink: 1, flexBasis: 360 },
   question: { borderBottomWidth: 1, borderColor: brand.violetGlow, paddingBottom: 12 },
   ask: { flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 12 },
-  askWords: { flexGrow: 1, flexShrink: 1, fontSize: 18, lineHeight: 26 },
+  askWords: {
+    flexGrow: 1,
+    flexShrink: 1,
+    fontSize: fluid(18, 1.2, 22),
+    lineHeight: fluid(26, 1.7, 32),
+  },
 });

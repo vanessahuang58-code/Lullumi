@@ -4,7 +4,7 @@
  * kids' shows, as techniques only: no names, characters, plots or sentences.
  */
 
-/** The ways a story can be told. One per book, so books sound different. */
+/** The ways a story can be told. One per book, so books sound different; only `lumiverse` is shared. */
 export const voices = {
   'pals-dialogue': 'Two pals talking: nearly all dialogue between opposite friends, comic timing.',
   'argues-with-reader':
@@ -32,6 +32,8 @@ export const voices = {
   'feelings-song': 'A little rhyme for handling a feeling, repeated each time it returns.',
   'vehicle-friends': 'Friendly vehicles with beeps and honks who help and get helped back.',
   'sleepy-machines': 'Busy things finish work and tuck in one by one, ending in sleep.',
+  lumiverse:
+    'A warm storyteller with a wink opens on a strange true fact, keeps the magic to clear rules, and a new star blinks on at the end.',
 } as const;
 
 export type Voice = keyof typeof voices;

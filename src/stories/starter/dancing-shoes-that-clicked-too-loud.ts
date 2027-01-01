@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Ireland, it’s Saint Patrick’s Day. There’s a dance in the hall!',
-  'Irish dancers kick and leap, with straight arms and quick feet.',
-  'Niamh will dance a light, quiet, leaping dance.',
-  'But her shoes go CLICK, CLACK! So loud!',
-  'The fiddler plays a different tune. Everyone gets mixed up!',
+  '{name} and Lumi are in Ireland. It’s a holiday called Saint Patrick’s Day. There’s music and dancing!',
+  'The dancers keep their arms down and still. But their feet kick and hop so fast!',
+  'Now it’s the turn of a girl named Niamh. She will do a soft, light dance, like a bird hopping on the grass.',
+  'She starts to dance. CLICK, CLACK! Her shoes are so loud!',
+  'The music man gets mixed up. He plays a different song! All the dancers bump into each other!',
   'The music stops. Everyone looks at Niamh’s feet.',
-  '“My dance is spoiled,” says Niamh.',
-  '{name} sees soft laces peeking out of her bag.',
-  'Soft shoes! Niamh swaps them and leaps lightly.',
-  'Everyone claps. What a lovely dance!',
-  'Later, she puts the loud shoes back on for the clicking dance!',
-  'Lumi tries to click too. Tap, tap, go little claws!',
+  '“I spoiled my dance,” says Niamh. She is sad.',
+  '{name} looks at Niamh’s bag. There are soft black laces sticking out. There are more shoes in there!',
+  'Niamh has two kinds of shoes, loud ones and soft ones. She put on the loud ones by mistake! Now she puts on the soft ones.',
+  'This time, she dances as softly as a bird. Everyone claps!',
+  'Later, there’s a loud dance. Now she can wear her loud shoes and click all she wants!',
+  'Lumi dances too. Tap, tap, tap, go Lumi’s little claws!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -37,7 +37,7 @@ const step3: PageTexts = [
   'In Ireland, it’s Saint Patrick’s Day! The village hall is full of music, with fiddles, flutes and a little round drum.',
   'Irish dancers keep their arms straight by their sides while their feet kick, skip and leap, fast as can be.',
   'Niamh is dancing a reel, a light, springy dance. It should be quiet, like a bird hopping on grass.',
-  'But when Niamh starts, her shoes go CLICK, CLACK, CLICK! They’re so loud the windows rattle!',
+  'But when Niamh starts, her shoes go CLICK, CLACK, CLICK! They’re so loud that the windows rattle! Lumi’s ears go flat.',
   'The fiddler thinks it’s a different dance and changes the tune. The other dancers get all mixed up and bump into each other!',
   'The music stops. Everyone looks down at Niamh’s feet.',
   '“My dance is spoiled,” says Niamh, her cheeks pink.',

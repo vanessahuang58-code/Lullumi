@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'You came to help tonight, {name}. Grizel the walrus makes copper pots.',
-  'Here is Mossop the dog. He loves to flop. He flops all day.',
-  'CLANG goes the hammer. BONG goes the gong. Mossop snores on.',
-  'Then Grizel opens the supper bag. Crinkle! Mossop’s eyes pop open.',
-  '“A clang can’t wake you, but a crinkle can,” Grizel sighs.',
-  'Knock, knock! The little Moon wants a silver nightgown. Mossop snores.',
-  'A week later, the Moon is round. The gown is too tight!',
-  'Next week she is thin again. The gown slides off. Sniff.',
-  '{name} has an idea. “A gown of rings that can grow!”',
-  'So many rings! {name} crinkles the bag. Mossop wakes. “Sit there, please.”',
-  'Mossop sits on the bellows. PHOO! The fire roars. Clink, clink!',
-  'Add rings, take rings. The gown fits every single night!',
-  'Crinkle! Mossop gets the first bun. He helped, after all.',
-  'Up floats the Moon. Mossop flops. Sleep tight, {name}.',
+  '{name}, you came to help tonight! Grizel is a walrus. She makes pots out of metal. She hits it with a hammer. CLANG!',
+  'Here’s her dog, Mossop. He’s big and heavy. He loves to flop down and sleep all day!',
+  'CLANG goes the hammer. BONG goes the bell. It’s so loud! But Mossop doesn’t wake up. He just snores.',
+  'Then Grizel opens the paper bag with their supper in it. Crinkle! It’s so quiet. But Mossop wakes up! “Buns?”',
+  '“You don’t wake up for a CLANG,” says Grizel. “But you wake up for a crinkle! Buns are for dogs who help.”',
+  'Knock, knock! It’s the Moon! She’s very thin tonight, and she’s cold. “Can you make me a silver nightgown?” she asks.',
+  'So Grizel makes a thin one. But the Moon grows! A week later, she’s big and round. Pop! Now it’s too tight.',
+  'So Grizel makes a big one. But the next week, the Moon is thin again! The nightgown falls right off.',
+  '“The Moon keeps changing,” says {name}. “So her nightgown has to change too. Make it out of little rings!”',
+  'That’s a lot of rings! They’ll need a very hot fire. {name} crinkles the bag, and Mossop wakes up. “Mossop, sit here, please.”',
+  'Mossop sits on a big bag full of air. It blows on the fire. PHOO! Now it’s hot, so they can make rings. Clink!',
+  'When the Moon is big, they put more rings on. When she’s thin, they take some off. It fits!',
+  'Crinkle! Mossop is awake already. He gets the first bun, because he helped! He gives half of it to {name}.',
+  'The Moon goes back up in her new nightgown. Mossop flops down. Goodnight, Mossop. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

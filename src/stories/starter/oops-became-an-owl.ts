@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Today is Nova’s birthday. {name} is making her a card.',
-  'The table wobbles. Oh! The ink tips. A big blue blot. Oops!',
-  'Oh no. “It’s ruined,” {name} whispers. Eyes go wet.',
-  'But look closer. Do you see? The blot looks like a wing.',
-  '{name} picks up the pen. A little beak. Two round eyes.',
-  'The owl blinks. Blink, blink. Then it flaps right off the page!',
-  'It lands by a sticky juice ring. Look! The ring is a moon.',
-  'The little folded paper from under the table becomes a boat!',
-  'The old squiggle on the wall grows leaves and flowers!',
-  'Every oops in the room turns into something wonderful.',
-  'The owl flies home to the card and tucks in its wings.',
-  '“Oh!” purrs Nova. “An owl! It’s the best card ever, {name}.”',
+  'Today is Nova the cat’s birthday. {name} is making her a card with blue ink.',
+  'Oh! The table wobbles, and the ink tips over. Now there’s a big blue spot on the card. Oops!',
+  '“It’s ruined,” whispers {name}. {name} starts to cry.',
+  'But wait. Look at the spot. Do you see it? It looks just like a wing!',
+  '{name} picks up the pen. {name} draws a little beak and two round eyes. Now the spot is an owl!',
+  'Then the owl blinks. Blink, blink. It’s alive! It flies right off the page!',
+  'The owl can turn an oops into something good! It lands by a ring of spilled juice. Now the ring is a glowing moon!',
+  'It lands by a bit of old paper. The paper folds up and turns into a little boat!',
+  'It lands by some crayon that {name} drew on the wall long ago. Now it grows leaves and flowers!',
+  'Every oops in the room turns into something wonderful!',
+  'Then the owl flies back to the card. It tucks in its wings, and it’s a picture again.',
+  '{name} gives Nova the card. “Oh! An owl!” says Nova. “This is the best card ever!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

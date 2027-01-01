@@ -13,6 +13,7 @@ import {
 
 jest.mock('@/stories/library');
 jest.mock('@/reader/moving');
+jest.mock('@/heroes/books');
 
 let clouds: Book;
 let stars: Book;

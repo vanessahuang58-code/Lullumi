@@ -4,7 +4,7 @@ import choiceBirthdayBalloonThatGrew01 from '@/assets/choices/birthday-balloon-t
 import choiceBirthdayBalloonThatGrew10 from '@/assets/choices/birthday-balloon-that-grew/1-0.webp';
 import choiceBirthdayBalloonThatGrew11 from '@/assets/choices/birthday-balloon-that-grew/1-1.webp';
 
-/** A drawing of each answer, one pair per choice moment, in the order of its `choices`. */
+/** A painting of each answer, one pair per choice moment, in the order of its `choices`. */
 export default [
   [choiceBirthdayBalloonThatGrew00, choiceBirthdayBalloonThatGrew01],
   [choiceBirthdayBalloonThatGrew10, choiceBirthdayBalloonThatGrew11],

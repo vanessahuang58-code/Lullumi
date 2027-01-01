@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} builds a pillow fort. It’s Hotel Fluffington, the fanciest hotel!',
-  'Grandpa rings the bike bell on the desk. Bring-bring! “One room, please.”',
-  '“Certainly, sir!” says {name}, and bows. The key is a clothes peg.',
-  'Bring-bring! “Excuse me,” says Grandpa. “This pillow is TOO fluffy!”',
-  '“Just right,” says Grandpa. “Hmm. But where is the pool?”',
-  '“Every fancy hotel has a pool,” says Grandpa. Bring-bring! Bring-bring!',
-  '{name} fills the bathtub. Grandpa dips his toes in. Ahhh. A tiny yawn.',
-  'Bring-bring! “Excuse me. Is there breakfast in bed? In the afternoon?”',
-  '{name} brings toast with honey on a tray. Grandpa munches.',
-  'Bring-bring! “It’s too quiet. Fancy hotels have music!”',
-  'The stuffy band plays! Grandpa draws five wobbly stars. “Best hotel!”',
-  'Then Grandpa falls asleep in the lobby. Shh. {name} tucks him in.',
+  '{name} makes a fort with sheets and pillows. “It’s a fancy hotel!” says {name}. “It’s called Hotel Fluffington.”',
+  'Here comes Grandpa! He wants to stay at the hotel. There’s a bike bell on the desk, so he rings it. Bring-bring! “One room, please.”',
+  '“Yes, sir!” says {name}. “Here is the key to your room.” The key is just a clothespin!',
+  'Grandpa lies down in his room. Bring-bring! “Excuse me! This pillow is TOO fluffy! My head is sinking!”',
+  '“Now it’s just right,” says Grandpa. “But where is the pool?”',
+  '“Every fancy hotel has a pool,” says Grandpa. Bring-bring! “I want to swim!” Hmm. Where can {name} find a pool?',
+  'The bathtub! {name} fills it with warm water. Grandpa puts his feet in. Ahhh. Then he gives a tiny yawn.',
+  'Grandpa goes back to his room. Bring-bring! “May I have breakfast in bed? I know it’s the afternoon!”',
+  '{name} brings him toast with honey. Grandpa eats it all up. Then he yawns a bigger yawn.',
+  'Bring-bring! “It’s too quiet here,” says Grandpa. “Fancy hotels have music!” So {name} gets the stuffed animals to be the band.',
+  'The band plays a soft song. Grandpa draws five stars on a paper. “This is the best hotel ever!”',
+  'Then Grandpa falls asleep. He’s snoring! {name} puts a blanket on him. Shh. Good hotels let people sleep.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

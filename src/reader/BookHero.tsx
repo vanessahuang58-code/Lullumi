@@ -1,4 +1,5 @@
 import { MyHero } from '@/avatar/MyHero';
+import { MyCastHero } from '@/heroes/HeroCast';
 
 import type { Book } from './books';
 import { HeroCloseUp } from './HeroInPicture';
@@ -20,5 +21,6 @@ export function BookHero({
 }) {
   if (hero === undefined) return otherwise;
   if (hero === 'painted') return <MyHero show={show} size={size} otherwise={otherwise} />;
+  if (hero === 'cast') return <MyCastHero show={show} size={size} />;
   return <HeroCloseUp view={hero[show]} size={size} round={show === 'face'} />;
 }

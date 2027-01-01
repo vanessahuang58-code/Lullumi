@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} meets Sami the sloth. Sami is slow.',
-  'Everyone says, “Hurry, Sami!”',
-  'Sami tries roller skates. Wobble!',
-  'Crash! Sami knocks down the lanterns.',
-  'Everyone rushes and rushes.',
-  'Then they are so tired, they fall asleep!',
-  'Slow Sami sees the moonflower bud move.',
-  '{name} helps wake everyone, quietly.',
-  'The moonflower opens. It is beautiful!',
-  'Now the bunny tries to go slow. Snore!',
+  '{name}, Lumi and Dream go to the forest. They meet Sami the sloth. Sami does everything very slowly.',
+  'Tonight a special flower will open. Everyone is getting ready. “Hurry up, Sami!” they say.',
+  'Sami wants to be fast. So Sami puts on roller skates. Wobble, wobble, whoosh!',
+  'CRASH! Sami rolls into the lanterns and knocks them down. Then Sami lands in a holly bush! “Sorry,” says Sami, very slowly.',
+  'Now everyone rushes to fix the lanterns. They run and run!',
+  'They rush so much that they get very tired. They all fall asleep! Snore! But Sami doesn’t.',
+  'Sami is awake and looks slowly around. The flower starts to move!',
+  '“Shh, it only opens when it’s quiet,” says Sami. {name} helps wake everyone up, very softly.',
+  'Slowly, slowly, the flower opens. It glows like the moon! And Sami was the one who saw it start.',
+  'Now everyone wants to be slow like Sami. Dream hops so slowly that she falls asleep!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -33,7 +33,7 @@ const step3: PageTexts = [
   '{name}, Lumi the fox and Dream the bunny visit the forest, where Sami the sloth lives. Sami does everything very slowly.',
   'Tonight is the Moonflower Night. Everyone is busy getting ready. “Hurry up, Sami!” they shout.',
   'Sami wants to help. So Sami puts on roller skates to go faster. Wobble, wobble, whoosh!',
-  'CRASH! Sami rolls into the lantern stand. Lanterns bounce everywhere. “Sorry,” says Sami, very slowly.',
+  'CRASH! Sami rolls into the lantern stand. Lanterns bounce everywhere. “Sorry,” says Sami, very slowly, upside down in a holly bush.',
   'Everyone rushes even faster. Squirrels zoom, rabbits race and birds flap about, fixing everything.',
   'By midnight, they have rushed so much that they all fall fast asleep. Snore! Everyone except Sami.',
   'Sami is wide awake, watching slowly. Sami notices the moonflower bud is starting to wiggle.',

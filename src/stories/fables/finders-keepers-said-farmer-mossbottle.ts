@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Farmer Mossbottle keeps everything. Then a big lion walks in.',
-  '“Finders keepers!” CLANG! The gate shuts. {name} frowns.',
-  'RUMBLE! Is it thunder? No! It’s the LION’S tummy!',
-  'Peeble the bird only sings at night now. Pecksie sighs.',
-  'CRUNCH! Is it the goat? No! It’s the LION, eating pie!',
-  'SPLOOSH! Is it the ducks? No! It’s the LION, in the pond!',
-  'ROAR! Is it the cow? No! It’s the LION, singing!',
-  'Now the farmer reads stories and counts lion toes. Yawn!',
-  '{name} sees the lion looking at the hills. Home!',
-  'The farmer opens the gate, and the little cage too.',
-  'The lion stomps home. “Good pie,” he grumbles.',
-  'Is it the lion? No! It’s Peeble, singing goodnight, {name}.',
+  '{name} is on a farm. Farmer Mossbottle keeps everything he finds. Then a very big lion walks in!',
+  '“Finders keepers!” says the farmer. That means, “I found it, so it’s mine!” CLANG! He shuts the gate. The lion doesn’t want to stay.',
+  'It’s the middle of the night. RUMBLE! Who’s that? Is it thunder? No! It’s the LION’S tummy! He’s hungry.',
+  'The farmer has a little bird in a cage too. Her name is Peeble. She used to sing outside in the sun. Now she just sings at night.',
+  'CRUNCH! Who’s that? Is it the goat? No! It’s the LION! He’s eating the farmer’s big pie!',
+  'SPLOOSH! Who’s that? Is it the ducks? No! It’s the LION! He’s taking a bath in the pond!',
+  'ROAR! Who’s that? Is it the cow? No! It’s the LION! He’s singing, and it’s so loud that nobody can sleep!',
+  'Now the farmer has to read to the lion all night. “I wanted to keep a lion,” he says. “But now the lion is keeping ME up!”',
+  '{name} sees the lion look at the far hills. That’s his home! Peeble looks up at the sky. “They want to go home,” says {name}.',
+  '“I’m sorry,” says the farmer. He opens the big gate for the lion. He opens the little cage for Peeble too.',
+  'The lion walks home. “That was good pie,” he says. He’s happy now.',
+  'Who’s that? Is it the lion? No! It’s Peeble, singing in her own tree. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

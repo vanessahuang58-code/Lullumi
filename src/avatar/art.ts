@@ -2,30 +2,39 @@
 import barnabyOutfit1 from '@/assets/avatar/pets/outfits/barnaby-1.png';
 import barnabyOutfit2 from '@/assets/avatar/pets/outfits/barnaby-2.png';
 import barnabyOutfit3 from '@/assets/avatar/pets/outfits/barnaby-3.png';
+import barnabyOutfit4 from '@/assets/avatar/pets/outfits/barnaby-4.png';
 import brambleOutfit1 from '@/assets/avatar/pets/outfits/bramble-1.png';
 import brambleOutfit2 from '@/assets/avatar/pets/outfits/bramble-2.png';
 import brambleOutfit3 from '@/assets/avatar/pets/outfits/bramble-3.png';
+import brambleOutfit4 from '@/assets/avatar/pets/outfits/bramble-4.png';
 import cheddarOutfit1 from '@/assets/avatar/pets/outfits/cheddar-1.png';
 import cheddarOutfit2 from '@/assets/avatar/pets/outfits/cheddar-2.png';
 import cheddarOutfit3 from '@/assets/avatar/pets/outfits/cheddar-3.png';
+import cheddarOutfit4 from '@/assets/avatar/pets/outfits/cheddar-4.png';
 import dreamOutfit1 from '@/assets/avatar/pets/outfits/dream-1.png';
 import dreamOutfit2 from '@/assets/avatar/pets/outfits/dream-2.png';
 import dreamOutfit3 from '@/assets/avatar/pets/outfits/dream-3.png';
+import dreamOutfit4 from '@/assets/avatar/pets/outfits/dream-4.png';
 import luluOutfit1 from '@/assets/avatar/pets/outfits/lulu-1.png';
 import luluOutfit2 from '@/assets/avatar/pets/outfits/lulu-2.png';
 import luluOutfit3 from '@/assets/avatar/pets/outfits/lulu-3.png';
+import luluOutfit4 from '@/assets/avatar/pets/outfits/lulu-4.png';
 import lumiOutfit1 from '@/assets/avatar/pets/outfits/lumi-1.png';
 import lumiOutfit2 from '@/assets/avatar/pets/outfits/lumi-2.png';
 import lumiOutfit3 from '@/assets/avatar/pets/outfits/lumi-3.png';
+import lumiOutfit4 from '@/assets/avatar/pets/outfits/lumi-4.png';
 import lunaOutfit1 from '@/assets/avatar/pets/outfits/luna-1.png';
 import lunaOutfit2 from '@/assets/avatar/pets/outfits/luna-2.png';
 import lunaOutfit3 from '@/assets/avatar/pets/outfits/luna-3.png';
+import lunaOutfit4 from '@/assets/avatar/pets/outfits/luna-4.png';
 import mochiOutfit1 from '@/assets/avatar/pets/outfits/mochi-1.png';
 import mochiOutfit2 from '@/assets/avatar/pets/outfits/mochi-2.png';
 import mochiOutfit3 from '@/assets/avatar/pets/outfits/mochi-3.png';
+import mochiOutfit4 from '@/assets/avatar/pets/outfits/mochi-4.png';
 import novaOutfit1 from '@/assets/avatar/pets/outfits/nova-1.png';
 import novaOutfit2 from '@/assets/avatar/pets/outfits/nova-2.png';
 import novaOutfit3 from '@/assets/avatar/pets/outfits/nova-3.png';
+import novaOutfit4 from '@/assets/avatar/pets/outfits/nova-4.png';
 import patternSheet from '@/assets/avatar/garments/patterns.png';
 import drawnPetSheet from '@/assets/avatar/extras/pets.png';
 import smileSheet from '@/assets/avatar/extras/smiles.png';
@@ -38,6 +47,7 @@ import catHead from '@/assets/avatar/pets/cat-head.png';
 import foxBody from '@/assets/avatar/pets/fox-body.png';
 import foxHead from '@/assets/avatar/pets/fox-head.png';
 import mothBody from '@/assets/avatar/pets/moth-body.png';
+import mothLids from '@/assets/avatar/pets/moth-lids.png';
 import mothWingA from '@/assets/avatar/pets/moth-wing-a.png';
 import mothWingB from '@/assets/avatar/pets/moth-wing-b.png';
 import pupBody from '@/assets/avatar/pets/pup-body.png';
@@ -48,38 +58,47 @@ import lumiLayers0 from '@/assets/avatar/pets/layers/lumi-0.webp';
 import lumiLayers1 from '@/assets/avatar/pets/layers/lumi-1.webp';
 import lumiLayers2 from '@/assets/avatar/pets/layers/lumi-2.webp';
 import lumiLayers3 from '@/assets/avatar/pets/layers/lumi-3.webp';
+import lumiLayers4 from '@/assets/avatar/pets/layers/lumi-4.webp';
 import lunaLayers0 from '@/assets/avatar/pets/layers/luna-0.webp';
 import lunaLayers1 from '@/assets/avatar/pets/layers/luna-1.webp';
 import lunaLayers2 from '@/assets/avatar/pets/layers/luna-2.webp';
 import lunaLayers3 from '@/assets/avatar/pets/layers/luna-3.webp';
+import lunaLayers4 from '@/assets/avatar/pets/layers/luna-4.webp';
 import luluLayers0 from '@/assets/avatar/pets/layers/lulu-0.webp';
 import luluLayers1 from '@/assets/avatar/pets/layers/lulu-1.webp';
 import luluLayers2 from '@/assets/avatar/pets/layers/lulu-2.webp';
 import luluLayers3 from '@/assets/avatar/pets/layers/lulu-3.webp';
+import luluLayers4 from '@/assets/avatar/pets/layers/lulu-4.webp';
 import dreamLayers0 from '@/assets/avatar/pets/layers/dream-0.webp';
 import dreamLayers1 from '@/assets/avatar/pets/layers/dream-1.webp';
 import dreamLayers2 from '@/assets/avatar/pets/layers/dream-2.webp';
 import dreamLayers3 from '@/assets/avatar/pets/layers/dream-3.webp';
+import dreamLayers4 from '@/assets/avatar/pets/layers/dream-4.webp';
 import novaLayers0 from '@/assets/avatar/pets/layers/nova-0.webp';
 import novaLayers1 from '@/assets/avatar/pets/layers/nova-1.webp';
 import novaLayers2 from '@/assets/avatar/pets/layers/nova-2.webp';
 import novaLayers3 from '@/assets/avatar/pets/layers/nova-3.webp';
+import novaLayers4 from '@/assets/avatar/pets/layers/nova-4.webp';
 import barnabyLayers0 from '@/assets/avatar/pets/layers/barnaby-0.webp';
 import barnabyLayers1 from '@/assets/avatar/pets/layers/barnaby-1.webp';
 import barnabyLayers2 from '@/assets/avatar/pets/layers/barnaby-2.webp';
 import barnabyLayers3 from '@/assets/avatar/pets/layers/barnaby-3.webp';
+import barnabyLayers4 from '@/assets/avatar/pets/layers/barnaby-4.webp';
 import cheddarLayers0 from '@/assets/avatar/pets/layers/cheddar-0.webp';
 import cheddarLayers1 from '@/assets/avatar/pets/layers/cheddar-1.webp';
 import cheddarLayers2 from '@/assets/avatar/pets/layers/cheddar-2.webp';
 import cheddarLayers3 from '@/assets/avatar/pets/layers/cheddar-3.webp';
+import cheddarLayers4 from '@/assets/avatar/pets/layers/cheddar-4.webp';
 import mochiLayers0 from '@/assets/avatar/pets/layers/mochi-0.webp';
 import mochiLayers1 from '@/assets/avatar/pets/layers/mochi-1.webp';
 import mochiLayers2 from '@/assets/avatar/pets/layers/mochi-2.webp';
 import mochiLayers3 from '@/assets/avatar/pets/layers/mochi-3.webp';
+import mochiLayers4 from '@/assets/avatar/pets/layers/mochi-4.webp';
 import brambleLayers0 from '@/assets/avatar/pets/layers/bramble-0.webp';
 import brambleLayers1 from '@/assets/avatar/pets/layers/bramble-1.webp';
 import brambleLayers2 from '@/assets/avatar/pets/layers/bramble-2.webp';
 import brambleLayers3 from '@/assets/avatar/pets/layers/bramble-3.webp';
+import brambleLayers4 from '@/assets/avatar/pets/layers/bramble-4.webp';
 import lumiCut from '@/assets/avatar/pets/cut/lumi.png';
 import lunaCut from '@/assets/avatar/pets/cut/luna.png';
 import luluCut from '@/assets/avatar/pets/cut/lulu.png';
@@ -93,6 +112,8 @@ import petTabSheet from '@/assets/avatar/pets/things/tabs.png';
 import companionRibbonImage from '@/assets/avatar/ribbon-companion.png';
 import frameCorner from '@/assets/avatar/frame-corner.png';
 import glow from '@/assets/avatar/glow.png';
+import boyHalo from '@/assets/avatar/halos/boy.webp';
+import girlHalo from '@/assets/avatar/halos/girl.webp';
 import pedestal from '@/assets/avatar/pedestal.png';
 import sky from '@/assets/avatar/sky.webp';
 
@@ -144,6 +165,17 @@ export const kidSize: Readonly<Record<Kid, { readonly w: number; readonly h: num
   girl: { w: 332, h: 562 },
   boy: { w: 356, h: 718 },
 };
+
+/** Soft light in the shape of each kid as they first come, blurred beforehand to be light on a phone. */
+export const halos: Readonly<Record<Kid, number>> = { girl: girlHalo, boy: boyHalo };
+/** How far a halo reaches past the kid's drawing on every side, for the drawing's height. */
+export const haloReach = 0.1;
+
+/**
+ * How far right of their drawing's middle a kid seems to stand, hair and shoes
+ * counted. Taken off where a kid stands alone in a card.
+ */
+export const standsRight: Readonly<Record<Kid, number>> = { girl: 33, boy: 10 };
 
 /** Freckle dots, as [x, y, radius]. */
 export const freckleDots: Readonly<Record<Kid, readonly (readonly [number, number, number])[]>> = {
@@ -252,7 +284,14 @@ export const paintedPets: Readonly<Record<Exclude<PaintedPetName, 'moth'>, Paint
   bunny: { body: bunnyBody, head: bunnyHead, w: 222, h: 295, nod: '49.5% 59.3%', height: 214 },
   wolf: { body: wolfBody, head: wolfHead, w: 187, h: 269, nod: '53.5% 57.6%', height: 196 },
 };
-export const moth = { body: mothBody, wings: [mothWingA, mothWingB], w: 323, h: 214 } as const;
+export const moth = {
+  body: mothBody,
+  /** Shut eyes, laid over the body for a blink. */
+  lids: mothLids,
+  wings: [mothWingA, mothWingB],
+  w: 528,
+  h: 350,
+} as const;
 /** Friends painted in the final style, each one cut-out on a 360 × 360 frame, feet at the bottom middle. */
 export const cutPets = {
   lumi: lumiCut,
@@ -271,15 +310,15 @@ export const cutPetSize = 360;
  * as `cutPets`; `petOutfits` names them in this order.
  */
 export const outfitArt: Readonly<Record<string, readonly number[]>> = {
-  lumi: [lumiOutfit1, lumiOutfit2, lumiOutfit3],
-  luna: [lunaOutfit1, lunaOutfit2, lunaOutfit3],
-  lulu: [luluOutfit1, luluOutfit2, luluOutfit3],
-  dream: [dreamOutfit1, dreamOutfit2, dreamOutfit3],
-  nova: [novaOutfit1, novaOutfit2, novaOutfit3],
-  barnaby: [barnabyOutfit1, barnabyOutfit2, barnabyOutfit3],
-  cheddar: [cheddarOutfit1, cheddarOutfit2, cheddarOutfit3],
-  mochi: [mochiOutfit1, mochiOutfit2, mochiOutfit3],
-  bramble: [brambleOutfit1, brambleOutfit2, brambleOutfit3],
+  lumi: [lumiOutfit1, lumiOutfit2, lumiOutfit3, lumiOutfit4],
+  luna: [lunaOutfit1, lunaOutfit2, lunaOutfit3, lunaOutfit4],
+  lulu: [luluOutfit1, luluOutfit2, luluOutfit3, luluOutfit4],
+  dream: [dreamOutfit1, dreamOutfit2, dreamOutfit3, dreamOutfit4],
+  nova: [novaOutfit1, novaOutfit2, novaOutfit3, novaOutfit4],
+  barnaby: [barnabyOutfit1, barnabyOutfit2, barnabyOutfit3, barnabyOutfit4],
+  cheddar: [cheddarOutfit1, cheddarOutfit2, cheddarOutfit3, cheddarOutfit4],
+  mochi: [mochiOutfit1, mochiOutfit2, mochiOutfit3, mochiOutfit4],
+  bramble: [brambleOutfit1, brambleOutfit2, brambleOutfit3, brambleOutfit4],
 };
 /** The drawn pets sheet: 280 × 300 frames. */
 export const drawnPetFrames = { w: 280, h: 300, count: 4 } as const;
@@ -290,15 +329,15 @@ export const patternTiles = { size: 64, count: 16 } as const;
  * painted for the friend as it is and then for each of its outfits.
  */
 export const petLayerSheets: Readonly<Record<string, readonly number[]>> = {
-  lumi: [lumiLayers0, lumiLayers1, lumiLayers2, lumiLayers3],
-  luna: [lunaLayers0, lunaLayers1, lunaLayers2, lunaLayers3],
-  lulu: [luluLayers0, luluLayers1, luluLayers2, luluLayers3],
-  dream: [dreamLayers0, dreamLayers1, dreamLayers2, dreamLayers3],
-  nova: [novaLayers0, novaLayers1, novaLayers2, novaLayers3],
-  barnaby: [barnabyLayers0, barnabyLayers1, barnabyLayers2, barnabyLayers3],
-  cheddar: [cheddarLayers0, cheddarLayers1, cheddarLayers2, cheddarLayers3],
-  mochi: [mochiLayers0, mochiLayers1, mochiLayers2, mochiLayers3],
-  bramble: [brambleLayers0, brambleLayers1, brambleLayers2, brambleLayers3],
+  lumi: [lumiLayers0, lumiLayers1, lumiLayers2, lumiLayers3, lumiLayers4],
+  luna: [lunaLayers0, lunaLayers1, lunaLayers2, lunaLayers3, lunaLayers4],
+  lulu: [luluLayers0, luluLayers1, luluLayers2, luluLayers3, luluLayers4],
+  dream: [dreamLayers0, dreamLayers1, dreamLayers2, dreamLayers3, dreamLayers4],
+  nova: [novaLayers0, novaLayers1, novaLayers2, novaLayers3, novaLayers4],
+  barnaby: [barnabyLayers0, barnabyLayers1, barnabyLayers2, barnabyLayers3, barnabyLayers4],
+  cheddar: [cheddarLayers0, cheddarLayers1, cheddarLayers2, cheddarLayers3, cheddarLayers4],
+  mochi: [mochiLayers0, mochiLayers1, mochiLayers2, mochiLayers3, mochiLayers4],
+  bramble: [brambleLayers0, brambleLayers1, brambleLayers2, brambleLayers3, brambleLayers4],
 };
 
 /** The dress-up page's tab icons: 100 × 100 each, head, body, colour, style. */

@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is Sterling. His gloves are very clean. Hi, {name}.',
-  'This is Bovinda the ox. Bovinda is not in a hurry.',
-  'This is a puddle. It is a very big puddle.',
-  'The cart is stuck. Sterling does not push.',
-  'Sterling washes his gloves. Then he washes a cream bun.',
-  '“ROAD KEEPER! HELP!” shouts Sterling. Very loudly.',
-  'The Road Keeper is coming. {name} waits.',
-  'The Road Keeper is still coming. Bovinda eats a hedge.',
-  'The Road Keeper is a very big snail. “Have you pushed?”',
-  '“Have you pushed?” she asks again. Sterling looks at his gloves.',
-  '{name} goes first. The cart wobbles. A little bit.',
-  'Sterling takes off his gloves. He folds them. Slowly.',
-  'Everyone pushes. Even the snail. SHLOOP! The cart is out.',
-  'Sterling is muddy. All of him. “Hm,” he says.',
-  'Ninety-nine cream buns. Sterling has new gloves. They are brown.',
+  'This is Sterling. He’s a raccoon. His gloves are very white, and he keeps them clean. {name} is helping him today.',
+  'This is Bovinda the ox. She pulls a cart with one hundred cream buns in it. She’s very slow.',
+  'There’s a puddle in the road. It’s very big, and it’s full of mud.',
+  'Now the cart is stuck in it. Someone has to push! Sterling looks at his gloves. He doesn’t push.',
+  'He washes his gloves. They were clean already. Then he washes a cream bun. That didn’t go well.',
+  'The Road Keeper lives up on the hill. She helps with roads. “HELP!” yells Sterling.',
+  'The Road Keeper is coming. But it takes a long time. {name} waits. Sterling waits too.',
+  'She’s still coming. Sterling makes a sign that says HELP. It’s a very nice sign. But he still doesn’t push.',
+  'Here she is! She’s a snail, a very big one. That’s why she’s so slow! “Did you push?” she asks.',
+  '“I was busy,” says Sterling. “But did you push?” she asks again. Sterling looks at his gloves.',
+  '{name} doesn’t wait. {name} goes into the mud to help. The cart moves! Just a little bit.',
+  'Sterling looks at {name}. So he takes off his white gloves. Slowly.',
+  'Now they all push. Bovinda pulls. The big snail helps too! SHLOOP! The cart is out!',
+  'Sterling has mud all over him. He’s never been so dirty! “Hm,” he says. He doesn’t mind it.',
+  'They still have ninety-nine buns. And Sterling has new gloves. They’re brown, so the mud won’t show!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

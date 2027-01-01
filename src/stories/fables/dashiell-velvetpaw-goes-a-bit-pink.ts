@@ -18,26 +18,26 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dashiell the fox is very calm. “Easy breezy, no big deal,” Dashiell sings to {name}.',
-  'Hepzibah the goat loves signs. Her best thing is her white cotton field.',
-  'A sign says DO PICK. So Dashiell picks strawberries. “Easy breezy!”',
-  '“THIEF!” shouts Hepzibah. She will not listen. Dashiell sings, “No big deal.”',
-  'To get even, she clips a leaky tin of pink paint to his tail.',
-  'Drip, drip, drip. Dashiell strolls through the cotton field. “Easy breezy.”',
-  'Oh no! Hepzibah’s white cotton field is now PINK! The fair is tomorrow!',
-  '{name} looks in the grass and finds a word: NOT. It fell off the sign!',
-  '“The sign said DO NOT PICK,” says Hepzibah. “I should have asked.”',
-  'At the fair, Hepzibah does not win the blue ribbon. She wins a pink one.',
-  'Hepzibah makes a new sign: IF CROSS, ASK FIRST. Dashiell says sorry too.',
-  '“Easy breezy, no big deal,” they sing. {name} sings along!',
+  '{name} meets Dashiell the fox. He never gets mad about anything. He just says, “Easy breezy, no big deal!”',
+  'Hepzibah is a grumpy goat with a farm. She puts up lots of signs. She loves her big field of white cotton.',
+  'There’s a sign by her strawberries. It says DO PICK. So Dashiell picks some and eats them. Yum! “Easy breezy!”',
+  '“THIEF!” shouts Hepzibah. She’s so mad! Dashiell tries to tell her about the sign. But she won’t listen.',
+  'Hepzibah wants to get him back. So she hangs a can of pink paint on his tail. It drips!',
+  'Drip, drip, drip! Dashiell walks home through the cotton field. Pink paint drips all over. “Easy breezy!”',
+  'Oh no! Now all of Hepzibah’s white cotton is PINK! And the fair is tomorrow! She wanted to win a prize for it.',
+  '{name} looks in the grass by the sign. There’s a word! It says NOT. It fell off the sign!',
+  'The sign used to say DO NOT PICK! “So Dashiell didn’t know,” says Hepzibah. “I didn’t ask him. I just got mad. And now my cotton is pink.”',
+  'At the fair, Hepzibah doesn’t win for the best white cotton. But she wins a new prize, for the PINKEST field ever!',
+  '“I’m sorry,” says Hepzibah. “I’m sorry I ate your strawberries,” says Dashiell. She makes a new sign. It says IF YOU’RE MAD, ASK FIRST.',
+  '“Easy breezy, no big deal!” they say together. {name} joins in!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
-  'Dashiell Velvetpaw is the calmest fox on Turnip Lane. Whatever happens, he sings, “Easy breezy, no big deal.” {name} likes Dashiell already.',
+  'Dashiell Velvetpaw is the calmest fox on Turnip Lane. Whatever happens, he says, “Easy breezy, no big deal.” {name} likes Dashiell already.',
   'Farmer Hepzibah Clodwhistle is a grumpy goat who loves signs. Her best thing is her snow-white moon-cotton field.',
   'Her strawberry sign says DO NOT PICK. But a bee licks the jam glue, and NOT falls off. DO PICK! So Dashiell picks.',
-  '“THIEF!” shouts Hepzibah. Dashiell tries to explain, but she will not listen. He just sings, “Easy breezy, no big deal.”',
+  '“THIEF!” shouts Hepzibah. Dashiell tries to explain, but she will not listen. He just says, “Easy breezy, no big deal.”',
   'Hepzibah wants to get even. She clips a leaky tin of bright pink paint to his tail. “Now EVERYONE will know!”',
   'Drip, drip, drip. Dashiell takes the shortcut home, right through the cotton field. “Pink is a good look. Easy breezy.”',
   'Hepzibah looks at her cotton field and gasps. It is PINK. Every bit of it. And the Moon Fair is tomorrow!',
@@ -45,15 +45,15 @@ const step3: PageTexts = [
   '“The sign said DO PICK,” Hepzibah whispers. “I got even, and it came right back at me. I should have asked.”',
   'At the Moon Fair, Hepzibah does not win the blue ribbon. But the judge gives her a ribbon for Pinkest Field Ever.',
   'Dashiell says sorry for eating forty-one strawberries. Hepzibah makes a new sign, with real glue: IF CROSS, ASK FIRST.',
-  '“Easy breezy, no big deal,” sing Dashiell and Hepzibah, side by side. {name} sings the loudest of all.',
+  '“Easy breezy, no big deal,” say Dashiell and Hepzibah, side by side. {name} says it the loudest of all.',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'Dashiell Velvetpaw is a lanky fox with heart-shaped sunglasses and a tiny ukulele, and he is the calmest fox on Turnip Lane. Whatever happens, he strums and sings, “Easy breezy, no big deal.” {name} likes Dashiell already.',
+  'Dashiell Velvetpaw is a lanky fox with heart-shaped sunglasses and a tiny ukulele, and he is the calmest fox on Turnip Lane. Whatever happens, he strums and says, “Easy breezy, no big deal.” {name} likes Dashiell already.',
   'Farmer Hepzibah Clodwhistle is a grumpy goat in a straw hat who LOVES signs. KEEP OFF. NO HUMMING. THIS IS A SIGN. Her pride and joy is her snow-white moon-cotton field.',
   'Her strawberry patch has a sign: DO NOT PICK. But she glued the NOT on with jam. A bee licks the jam, and NOT drops into the grass. DO PICK! “Don’t mind if I do,” says Dashiell.',
-  '“THIEF!” shouts Hepzibah, stamping her hooves. Dashiell tries to explain about the sign, but she is far too cross to listen. He just strums and sings, “Easy breezy, no big deal.”',
+  '“THIEF!” shouts Hepzibah, stamping her hooves. Dashiell tries to explain about the sign, but she is far too cross to listen. He just strums and says, “Easy breezy, no big deal.”',
   'Hepzibah wants to get even. So she clips a leaky tin of bright pink paint onto the end of his tail. “There! Now EVERYONE will know you are the strawberry thief!”',
   'Drip, drip, drip. Dashiell does not run. He never runs. He takes the shortcut home, slowly, right through the middle of the cotton field. “Pink is a good look,” he says. “Easy breezy.”',
   'Hepzibah looks over at her prize cotton field and gasps. It is PINK. Every fluffy bit of it, pink as a flamingo. And the Moon Fair is tomorrow!',
@@ -61,15 +61,15 @@ const step4: PageTexts = [
   '“The sign said DO PICK,” Hepzibah whispers. Her ears droop. “I tried to get even, and it came right back at me. If I had just asked, my cotton would still be white.”',
   'At the Moon Fair, Hepzibah does not win the blue ribbon for Whitest Cotton. But the judge laughs so hard that she gives her a special ribbon: Pinkest Field Ever.',
   'Dashiell says sorry for eating forty-one strawberries. Hepzibah says sorry for the paint. Then she makes a brand-new sign, with real glue this time: IF CROSS, ASK FIRST.',
-  '“Easy breezy, no big deal,” sing Dashiell and Hepzibah, side by side on the fence. It is the first time Hepzibah has ever sung. {name} sings the loudest of all.',
+  '“Easy breezy, no big deal,” say Dashiell and Hepzibah, side by side on the fence. It is the first time Hepzibah has ever joined in. {name} says it the loudest of all.',
 ];
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'Dashiell Velvetpaw is a lanky fox with heart-shaped sunglasses and a tiny ukulele, and he is the calmest fox on Turnip Lane. Whatever happens, he just strums and sings, “Easy breezy, no big deal.” {name} likes Dashiell already.',
+  'Dashiell Velvetpaw is a lanky fox with heart-shaped sunglasses and a tiny ukulele, and he is the calmest fox on Turnip Lane. Whatever happens, he just strums and says, “Easy breezy, no big deal.” {name} likes Dashiell already.',
   'Farmer Hepzibah Clodwhistle is a grumpy goat in a straw hat who LOVES signs. KEEP OFF. NO HUMMING. THIS IS A SIGN. Her pride and joy is her snow-white moon-cotton field, ready for the Moon Fair.',
   'Her strawberry patch has a sign: DO NOT PICK. But she glued the NOT on with strawberry jam. A bee licks the jam, and NOT drops into the grass. DO PICK! “Well, don’t mind if I do,” says Dashiell.',
-  '“THIEF!” shouts Hepzibah, stamping her hooves so hard her hat bounces. Dashiell tries to explain about the sign, but she is far too cross to listen. He just strums and sings, “Easy breezy, no big deal.”',
+  '“THIEF!” shouts Hepzibah, stamping her hooves so hard her hat bounces. Dashiell tries to explain about the sign, but she is far too cross to listen. He just strums and says, “Easy breezy, no big deal.”',
   'Hepzibah wants to get even, right now. So she clips a leaky tin of bright pink paint onto the end of his fluffy tail. “There! Now EVERYONE will know you are the strawberry thief!”',
   'Drip, drip, drip. Dashiell does not run. He never runs. He takes the shortcut home, slowly, swishing right through the middle of the cotton field. “Pink is a good look on me,” he says. “Easy breezy.”',
   'Hepzibah looks over at her prize cotton field and gasps. It is PINK. Every single fluffy bit of it, as pink as a flamingo in a bubblegum bath. And the Moon Fair is tomorrow morning!',
@@ -77,15 +77,15 @@ const step5: PageTexts = [
   '“The sign said DO PICK,” Hepzibah whispers. Her ears droop low. “I tried to get even, and it came right back at me. If I had just asked first, my cotton would still be white.”',
   'At the Moon Fair, Hepzibah does not win the blue ribbon for Whitest Cotton. But the judge, an old llama, laughs so hard that she gives Hepzibah a special ribbon: Pinkest Field Ever.',
   'Dashiell says sorry for eating forty-one strawberries without asking. Hepzibah says sorry for the paint. Then she makes a brand-new sign, with real glue this time: IF CROSS, ASK FIRST.',
-  '“Easy breezy, no big deal,” sing Dashiell and Hepzibah, side by side on the fence, swinging their legs. It is the very first time Hepzibah has ever sung. {name} sings the loudest of all.',
+  '“Easy breezy, no big deal,” say Dashiell and Hepzibah, side by side on the fence, swinging their legs. It is the very first time Hepzibah has ever joined in. {name} says it the loudest of all.',
 ];
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'Dashiell Velvetpaw is a lanky fox with heart-shaped sunglasses and a tiny ukulele, and he is the calmest fox on Turnip Lane, a dusty road on a planet with two lazy suns. Whatever happens, he just strums and sings, “Easy breezy, no big deal.” {name} likes Dashiell already.',
+  'Dashiell Velvetpaw is a lanky fox with heart-shaped sunglasses and a tiny ukulele, and he is the calmest fox on Turnip Lane, a dusty road on a planet with two lazy suns. Whatever happens, he just strums and says, “Easy breezy, no big deal.” {name} likes Dashiell already.',
   'Farmer Hepzibah Clodwhistle is a grumpy goat in a straw hat with a sunflower on it, and she LOVES signs. KEEP OFF. NO HUMMING. THIS IS A SIGN. Her pride and joy is her snow-white moon-cotton field, ready for tomorrow’s Moon Fair.',
   'Her strawberry patch has a sign: DO NOT PICK. But she glued the NOT on with strawberry jam, because she ran out of glue. A bee licks the jam, and NOT drops into the grass. DO PICK! “Well, don’t mind if I do,” says Dashiell.',
-  '“THIEF!” shouts Hepzibah, stamping her hooves so hard her sunflower hat bounces. Dashiell tries to explain about the sign, very politely, but she is far too cross to listen. He just strums and sings, “Easy breezy, no big deal.”',
+  '“THIEF!” shouts Hepzibah, stamping her hooves so hard her sunflower hat bounces. Dashiell tries to explain about the sign, very politely, but she is far too cross to listen. He just strums and says, “Easy breezy, no big deal.”',
   'Hepzibah wants to get even, right now, this minute. So she clips a leaky tin of bright pink paint onto the end of his fluffy tail. “There! Now EVERYONE on Turnip Lane will know you are the strawberry thief!”',
   'Drip, drip, drip. Dashiell does not run. He never runs. He takes the shortcut home, slowly, swishing his tail right through the middle of the cotton field, row after row. “Pink is a really good look on me,” he says. “Easy breezy.”',
   'Hepzibah looks over at her prize cotton field and gasps so loudly that a crow falls off the scarecrow. It is PINK. Every single fluffy bit of it, as pink as a flamingo in a bubblegum bath. And the Moon Fair is tomorrow morning!',
@@ -93,7 +93,7 @@ const step6: PageTexts = [
   '“The sign said DO PICK,” Hepzibah whispers. Her ears droop all the way down. “I tried to get even, and it came right back around at me, like a boomerang. If I had just asked first, my cotton would still be white.”',
   'At the Moon Fair, Hepzibah does not win the blue ribbon for Whitest Cotton. But the judge, a very old llama with a monocle, laughs so hard that she gives Hepzibah a special ribbon anyway: Pinkest Field Ever.',
   'Dashiell says sorry for eating forty-one strawberries without asking, even with the sign. Hepzibah says sorry for the paint. Then she makes a brand-new sign, with real glue this time: IF CROSS, ASK FIRST.',
-  '“Easy breezy, no big deal,” sing Dashiell and Hepzibah, side by side on the fence, swinging their legs in the evening sun. It is the very first time Hepzibah has ever sung out loud. {name} sings the loudest of all.',
+  '“Easy breezy, no big deal,” say Dashiell and Hepzibah, side by side on the fence, swinging their legs in the evening sun. It is the very first time Hepzibah has ever joined in out loud. {name} says it the loudest of all.',
 ];
 
 export default {

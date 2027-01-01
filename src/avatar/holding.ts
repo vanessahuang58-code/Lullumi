@@ -145,10 +145,96 @@ import boyStrapBasketballSet from '@/assets/avatar/kids/boy/strap-basketball-set
 import boyStrapStarHero from '@/assets/avatar/kids/boy/strap-star-hero.webp';
 import boyStrapWizardStudent from '@/assets/avatar/kids/boy/strap-wizard-student.webp';
 import boyStrapSpaceHoodie from '@/assets/avatar/kids/boy/strap-space-hoodie.webp';
+import girlRaiseStarBlouse from '@/assets/avatar/kids/girl/top-star-blouse-raise.webp';
+import girlRaiseStarBlousePattern from '@/assets/avatar/kids/girl/top-star-blouse-raise-pattern.webp';
+import girlRaiseMoonHoodie from '@/assets/avatar/kids/girl/top-moon-hoodie-raise.webp';
+import girlRaiseMoonHoodiePattern from '@/assets/avatar/kids/girl/top-moon-hoodie-raise-pattern.webp';
+import girlRaiseCableKnitSweater from '@/assets/avatar/kids/girl/top-cable-knit-sweater-raise.webp';
+import girlRaiseCableKnitSweaterPattern from '@/assets/avatar/kids/girl/top-cable-knit-sweater-raise-pattern.webp';
+import girlRaiseFlutterTop from '@/assets/avatar/kids/girl/top-flutter-top-raise.webp';
+import girlRaiseFlutterTopPattern from '@/assets/avatar/kids/girl/top-flutter-top-raise-pattern.webp';
+import girlRaiseStarTee from '@/assets/avatar/kids/girl/top-star-tee-raise.webp';
+import girlRaiseStarTeePattern from '@/assets/avatar/kids/girl/top-star-tee-raise-pattern.webp';
+import girlRaiseSoftLongSleeve from '@/assets/avatar/kids/girl/top-soft-long-sleeve-raise.webp';
+import girlRaiseSoftLongSleevePattern from '@/assets/avatar/kids/girl/top-soft-long-sleeve-raise-pattern.webp';
+import girlRaiseStarSweater from '@/assets/avatar/kids/girl/top-star-sweater-raise.webp';
+import girlRaiseStarSweaterPattern from '@/assets/avatar/kids/girl/top-star-sweater-raise-pattern.webp';
+import girlRaiseChunkyCardigan from '@/assets/avatar/kids/girl/top-chunky-cardigan-raise.webp';
+import girlRaiseChunkyCardiganPattern from '@/assets/avatar/kids/girl/top-chunky-cardigan-raise-pattern.webp';
+import girlRaiseBomberJacket from '@/assets/avatar/kids/girl/top-bomber-jacket-raise.webp';
+import girlRaiseBomberJacketPattern from '@/assets/avatar/kids/girl/top-bomber-jacket-raise-pattern.webp';
+import girlRaiseZipHoodie from '@/assets/avatar/kids/girl/top-zip-hoodie-raise.webp';
+import girlRaiseZipHoodiePattern from '@/assets/avatar/kids/girl/top-zip-hoodie-raise-pattern.webp';
+import girlRaiseDenimJacket from '@/assets/avatar/kids/girl/top-denim-jacket-raise.webp';
+import girlRaiseDenimJacketPattern from '@/assets/avatar/kids/girl/top-denim-jacket-raise-pattern.webp';
+import girlRaiseLeatherJacket from '@/assets/avatar/kids/girl/top-leather-jacket-raise.webp';
+import girlRaiseLeatherJacketPattern from '@/assets/avatar/kids/girl/top-leather-jacket-raise-pattern.webp';
+import girlRaiseStarDress from '@/assets/avatar/kids/girl/top-star-dress-raise.webp';
+import girlRaiseStarDressPattern from '@/assets/avatar/kids/girl/top-star-dress-raise-pattern.webp';
+import girlRaiseRuffleDress from '@/assets/avatar/kids/girl/top-ruffle-dress-raise.webp';
+import girlRaiseRuffleDressPattern from '@/assets/avatar/kids/girl/top-ruffle-dress-raise-pattern.webp';
+import girlRaiseCollarDress from '@/assets/avatar/kids/girl/top-collar-dress-raise.webp';
+import girlRaiseCollarDressPattern from '@/assets/avatar/kids/girl/top-collar-dress-raise-pattern.webp';
+import girlRaisePinafore from '@/assets/avatar/kids/girl/top-pinafore-raise.webp';
+import girlRaisePinaforePattern from '@/assets/avatar/kids/girl/top-pinafore-raise-pattern.webp';
+import girlRaiseOveralls from '@/assets/avatar/kids/girl/top-overalls-raise.webp';
+import girlRaiseOverallsPattern from '@/assets/avatar/kids/girl/top-overalls-raise-pattern.webp';
+import girlRaiseLongOveralls from '@/assets/avatar/kids/girl/top-long-overalls-raise.webp';
+import girlRaiseLongOverallsPattern from '@/assets/avatar/kids/girl/top-long-overalls-raise-pattern.webp';
+import girlRaiseKarateUniform from '@/assets/avatar/kids/girl/top-karate-uniform-raise.webp';
+import girlRaisePirateOutfit from '@/assets/avatar/kids/girl/top-pirate-outfit-raise.webp';
+import girlRaisePinkPrincessGown from '@/assets/avatar/kids/girl/top-pink-princess-gown-raise.webp';
+import girlRaiseGoldenBallGown from '@/assets/avatar/kids/girl/top-golden-ball-gown-raise.webp';
+import girlRaiseStarryBallGown from '@/assets/avatar/kids/girl/top-starry-ball-gown-raise.webp';
+import girlRaiseOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-raise.webp';
+import girlRaiseMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-raise.webp';
+import boyRaiseZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie-raise.webp';
+import boyRaiseZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-raise-pattern.webp';
+import boyRaiseStarJacket from '@/assets/avatar/kids/boy/top-star-jacket-raise.webp';
+import boyRaiseStarJacketPattern from '@/assets/avatar/kids/boy/top-star-jacket-raise-pattern.webp';
+import boyRaisePoloShirt from '@/assets/avatar/kids/boy/top-polo-shirt-raise.webp';
+import boyRaisePoloShirtPattern from '@/assets/avatar/kids/boy/top-polo-shirt-raise-pattern.webp';
+import boyRaiseFleeceDenimJacket from '@/assets/avatar/kids/boy/top-fleece-denim-jacket-raise.webp';
+import boyRaiseFleeceDenimJacketPattern from '@/assets/avatar/kids/boy/top-fleece-denim-jacket-raise-pattern.webp';
+import boyRaiseVarsityJacket from '@/assets/avatar/kids/boy/top-varsity-jacket-raise.webp';
+import boyRaiseVarsityJacketPattern from '@/assets/avatar/kids/boy/top-varsity-jacket-raise-pattern.webp';
+import boyRaiseFlannelShirt from '@/assets/avatar/kids/boy/top-flannel-shirt-raise.webp';
+import boyRaiseFlannelShirtPattern from '@/assets/avatar/kids/boy/top-flannel-shirt-raise-pattern.webp';
+import boyRaiseStarSweatshirt from '@/assets/avatar/kids/boy/top-star-sweatshirt-raise.webp';
+import boyRaiseStarSweatshirtPattern from '@/assets/avatar/kids/boy/top-star-sweatshirt-raise-pattern.webp';
+import boyRaiseSportyTee from '@/assets/avatar/kids/boy/top-sporty-tee-raise.webp';
+import boyRaiseSportyTeePattern from '@/assets/avatar/kids/boy/top-sporty-tee-raise-pattern.webp';
+import boyRaiseQuarterZipSweater from '@/assets/avatar/kids/boy/top-quarter-zip-sweater-raise.webp';
+import boyRaiseQuarterZipSweaterPattern from '@/assets/avatar/kids/boy/top-quarter-zip-sweater-raise-pattern.webp';
+import boyRaiseSuitJacket from '@/assets/avatar/kids/boy/top-suit-jacket-raise.webp';
+import boyRaiseSuitJacketPattern from '@/assets/avatar/kids/boy/top-suit-jacket-raise-pattern.webp';
+import boyRaiseLeatherJacket from '@/assets/avatar/kids/boy/top-leather-jacket-raise.webp';
+import boyRaiseLeatherJacketPattern from '@/assets/avatar/kids/boy/top-leather-jacket-raise-pattern.webp';
+import boyRaiseTropicalShirt from '@/assets/avatar/kids/boy/top-tropical-shirt-raise.webp';
+import boyRaiseStripedPolo from '@/assets/avatar/kids/boy/top-striped-polo-raise.webp';
+import boyRaiseStripedPoloPattern from '@/assets/avatar/kids/boy/top-striped-polo-raise-pattern.webp';
+import boyRaiseSlateSuitJacket from '@/assets/avatar/kids/boy/top-slate-suit-jacket-raise.webp';
+import boyRaiseSlateSuitJacketPattern from '@/assets/avatar/kids/boy/top-slate-suit-jacket-raise-pattern.webp';
+import boyRaiseCableSweater from '@/assets/avatar/kids/boy/top-cable-sweater-raise.webp';
+import boyRaiseCableSweaterPattern from '@/assets/avatar/kids/boy/top-cable-sweater-raise-pattern.webp';
+import boyRaiseTurtleneck from '@/assets/avatar/kids/boy/top-turtleneck-raise.webp';
+import boyRaiseTurtleneckPattern from '@/assets/avatar/kids/boy/top-turtleneck-raise-pattern.webp';
+import boyRaiseWolfPoloLook from '@/assets/avatar/kids/boy/top-wolf-polo-look-raise.webp';
+import boyRaiseKarateUniform from '@/assets/avatar/kids/boy/top-karate-uniform-raise.webp';
+import boyRaisePirateOutfit from '@/assets/avatar/kids/boy/top-pirate-outfit-raise.webp';
+import boyRaiseWindbreaker from '@/assets/avatar/kids/boy/top-windbreaker-raise.webp';
+import boyRaisePufferVest from '@/assets/avatar/kids/boy/top-puffer-vest-raise.webp';
+import boyRaiseOrangeTracksuit from '@/assets/avatar/kids/boy/top-orange-tracksuit-raise.webp';
+import boyRaiseBasketballSet from '@/assets/avatar/kids/boy/top-basketball-set-raise.webp';
+import boyRaiseBasketballSetPattern from '@/assets/avatar/kids/boy/top-basketball-set-raise-pattern.webp';
+import boyRaiseStarHero from '@/assets/avatar/kids/boy/top-star-hero-raise.webp';
+import boyRaiseWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-raise.webp';
 
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
-import { type Box, type Kid, kidLayers } from './options';
+import { type Box, type Kid, kidLayers, paintedOutfit } from './options';
+import { prizeArt } from './prizeArt';
+import { shopWorn } from './shopWorn';
 
 /**
  * Every top again without its open hand, and hands out of their pockets, in the
@@ -212,6 +298,64 @@ const tops: Readonly<
     { sheet: boyHoldStarHero, pattern: boyHoldStarHeroPattern },
     { sheet: boyHoldWizardStudent, pattern: boyHoldWizardStudentPattern },
     { sheet: boyHoldSpaceHoodie, pattern: boyHoldSpaceHoodiePattern },
+  ],
+};
+
+/** Every top again with the near arm up, holding a boombox on the shoulder, in the outfits' order. */
+const raisedTops: typeof tops = {
+  girl: [
+    { sheet: girlRaiseStarBlouse, pattern: girlRaiseStarBlousePattern },
+    { sheet: girlRaiseMoonHoodie, pattern: girlRaiseMoonHoodiePattern },
+    { sheet: girlRaiseCableKnitSweater, pattern: girlRaiseCableKnitSweaterPattern },
+    { sheet: girlRaiseFlutterTop, pattern: girlRaiseFlutterTopPattern },
+    { sheet: girlRaiseStarTee, pattern: girlRaiseStarTeePattern },
+    { sheet: girlRaiseSoftLongSleeve, pattern: girlRaiseSoftLongSleevePattern },
+    { sheet: girlRaiseStarSweater, pattern: girlRaiseStarSweaterPattern },
+    { sheet: girlRaiseChunkyCardigan, pattern: girlRaiseChunkyCardiganPattern },
+    { sheet: girlRaiseBomberJacket, pattern: girlRaiseBomberJacketPattern },
+    { sheet: girlRaiseZipHoodie, pattern: girlRaiseZipHoodiePattern },
+    { sheet: girlRaiseDenimJacket, pattern: girlRaiseDenimJacketPattern },
+    { sheet: girlRaiseLeatherJacket, pattern: girlRaiseLeatherJacketPattern },
+    { sheet: girlRaiseStarDress, pattern: girlRaiseStarDressPattern },
+    { sheet: girlRaiseRuffleDress, pattern: girlRaiseRuffleDressPattern },
+    { sheet: girlRaiseCollarDress, pattern: girlRaiseCollarDressPattern },
+    { sheet: girlRaisePinafore, pattern: girlRaisePinaforePattern },
+    { sheet: girlRaiseOveralls, pattern: girlRaiseOverallsPattern },
+    { sheet: girlRaiseLongOveralls, pattern: girlRaiseLongOverallsPattern },
+    { sheet: girlRaiseKarateUniform },
+    { sheet: girlRaisePirateOutfit },
+    { sheet: girlRaisePinkPrincessGown },
+    { sheet: girlRaiseGoldenBallGown },
+    { sheet: girlRaiseStarryBallGown },
+    { sheet: girlRaiseOceanGown },
+    { sheet: girlRaiseMoonHero },
+  ],
+  boy: [
+    { sheet: boyRaiseZipHoodie, pattern: boyRaiseZipHoodiePattern },
+    { sheet: boyRaiseStarJacket, pattern: boyRaiseStarJacketPattern },
+    { sheet: boyRaisePoloShirt, pattern: boyRaisePoloShirtPattern },
+    { sheet: boyRaiseFleeceDenimJacket, pattern: boyRaiseFleeceDenimJacketPattern },
+    { sheet: boyRaiseVarsityJacket, pattern: boyRaiseVarsityJacketPattern },
+    { sheet: boyRaiseFlannelShirt, pattern: boyRaiseFlannelShirtPattern },
+    { sheet: boyRaiseStarSweatshirt, pattern: boyRaiseStarSweatshirtPattern },
+    { sheet: boyRaiseSportyTee, pattern: boyRaiseSportyTeePattern },
+    { sheet: boyRaiseQuarterZipSweater, pattern: boyRaiseQuarterZipSweaterPattern },
+    { sheet: boyRaiseSuitJacket, pattern: boyRaiseSuitJacketPattern },
+    { sheet: boyRaiseLeatherJacket, pattern: boyRaiseLeatherJacketPattern },
+    { sheet: boyRaiseTropicalShirt },
+    { sheet: boyRaiseStripedPolo, pattern: boyRaiseStripedPoloPattern },
+    { sheet: boyRaiseSlateSuitJacket, pattern: boyRaiseSlateSuitJacketPattern },
+    { sheet: boyRaiseCableSweater, pattern: boyRaiseCableSweaterPattern },
+    { sheet: boyRaiseTurtleneck, pattern: boyRaiseTurtleneckPattern },
+    { sheet: boyRaiseWolfPoloLook },
+    { sheet: boyRaiseKarateUniform },
+    { sheet: boyRaisePirateOutfit },
+    { sheet: boyRaiseWindbreaker },
+    { sheet: boyRaisePufferVest },
+    { sheet: boyRaiseOrangeTracksuit },
+    { sheet: boyRaiseBasketballSet, pattern: boyRaiseBasketballSetPattern },
+    { sheet: boyRaiseStarHero },
+    { sheet: boyRaiseWizardStudent },
   ],
 };
 
@@ -300,26 +444,30 @@ const straps: Readonly<Record<Kid, readonly number[]>> = {
 
 const boxes = holdingJson as unknown as {
   readonly tops: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
+  readonly raised: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
   readonly held: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
   readonly straps: Readonly<Record<Kid, Readonly<Record<string, Box>>>>;
 };
 
-/** The top to draw on a kid whose hand holds something. */
-export function topHolding(kid: Kid, outfit: number) {
-  const { name, box } = kidLayers[kid].outfits[outfit]!;
-  const { sheet, pattern = kidSheets[kid].tops[outfit]!.pattern } = tops[kid][outfit]!;
-  return { sheet, pattern, box: boxes.tops[kid][name] ?? box };
+/** The top to draw on a kid whose hand holds something: at the side, or `raised` to the shoulder. */
+export function topHolding(kid: Kid, outfit: number, raised = false) {
+  const art = paintedOutfit(kid, outfit);
+  const { name, box } = kidLayers[kid].outfits[art]!;
+  const drawn = (raised ? raisedTops : tops)[kid][art]!;
+  const { sheet, pattern = kidSheets[kid].tops[art]!.pattern } = drawn;
+  return { sheet, pattern, box: boxes[raised ? 'raised' : 'tops'][kid][name] ?? box };
 }
 
 /** The strap across an outfit's top. */
 export function strapOver(kid: Kid, outfit: number) {
-  const { name } = kidLayers[kid].outfits[outfit]!;
-  return { source: straps[kid][outfit]!, box: boxes.straps[kid][name]! };
+  const art = paintedOutfit(kid, outfit);
+  const { name } = kidLayers[kid].outfits[art]!;
+  return { source: straps[kid][art]!, box: boxes.straps[kid][name]! };
 }
 
-/** A held thing's sheet, and where it sits on the kid. */
-export function heldThing(kid: Kid, name: string) {
-  const source = held[kid][name];
-  const box = boxes.held[kid][name];
+/** A held thing's sheet, and where it sits on the kid. Another colour of it ("boba:Taro") sits the same way. */
+export function heldThing(kid: Kid, frame: string) {
+  const source = held[kid][frame] ?? prizeArt[frame]?.[kid] ?? shopWorn[frame]?.[kid];
+  const box = boxes.held[kid][frame.split(':')[0]!];
   return source && box ? { source, box } : undefined;
 }

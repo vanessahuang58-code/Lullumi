@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}’s music box has a tiny dancer.',
-  'But tonight there is no music.',
-  '{name} hums the tune, very softly. Hmm, hmm.',
-  'The dancer steps out. “My key is lost!”',
-  'Luna the star pup sniffs and glows.',
+  '{name} has a music box. When it opens, music plays and a tiny dancer spins.',
+  'But tonight there is no music. The dancer doesn’t move.',
+  '{name} hums the song to her, very softly. Hmm, hmm.',
+  'The dancer opens her eyes and steps out of the box! “I lost my little key,” she says. “The music can’t play without it.”',
+  'Luna the star pup wakes up. She glows, and she starts to sniff.',
   'They look in the toy box. No key.',
   'They look in the slippers. No key.',
-  'A little moth sleeps by the window. No key.',
-  'Luna finds it under the bed!',
-  'The dancer hugs her key. It’s so big!',
-  '{name} winds the key. Click, click.',
-  'The tune plays. The dancer twirls.',
-  '{name} sways slowly with the dancer.',
-  'Luna yawns. The dancer yawns. {name} yawns, too.',
-  'The dancer steps back in the box.',
-  'The tune plays softly. Goodnight, {name}.',
+  'They look by the window. A little moth is asleep there. No key. Shh.',
+  'Luna looks under the bed. There it is! A tiny gold key!',
+  'The dancer hugs her key. It’s as big as she is!',
+  '{name} puts the key in the music box and turns it. Click, click.',
+  'Now the music plays. The dancer spins round and round.',
+  'She holds {name}’s finger. They dance slowly together.',
+  'Luna yawns. The dancer yawns. Then {name} yawns too. Yaaawn.',
+  'The music slows down. The dancer steps back into her box.',
+  '{name} gets into bed. The music plays softly. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

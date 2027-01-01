@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Dear Crow, my feathers are blue and glossy. Yours are just black! Love, Seraphine.”',
-  '“DEAR SWALLOW. BLACK IS A GOOD COLOUR. GRIMSHAW.”',
-  '“Dear Crow, look at my tail! P.S. Glossy. P.P.S. So glossy.”',
-  '“YOUR FEATHERS ARE FOR SUMMER. MINE ARE FOR WINTER. COLD COMING. FLY SOON.”',
-  '“Dear Crow, I skipped the shouty weather bit. One more twirl!”',
-  '{name} helps Grimshaw write small and kind: “please go soon.”',
-  '“Dear Crow, too late! Sleet! My tail is soggy. Brr!”',
-  '“A plain brown hen kept me warm. Plain is cosy!”',
-  '“Dear Crow, I made it to the sun. I miss your letters.”',
-  '“SNOW. I AM WARM. I watch {name}’s window every night.”',
-  '“Dear Crow, your feathers are braver than mine. Sorry.”',
-  '“dear seraphine. yours are very nice. in spring. come back.”',
-  '“Dear Crow, I’m home! You stayed all winter. Best friend!”',
-  'One last note: “Goodnight, {name}. Love, both of us.”',
+  '{name} finds a letter from a swallow. “Dear Crow, My feathers are blue and shiny. Yours are just black! Love, Seraphine.”',
+  'The crow writes back in big letters. “DEAR SWALLOW, BLACK IS A GOOD COLOUR. FROM GRIMSHAW.”',
+  '“Dear Crow, You should see my pretty tail! And I’m so shiny! Did I tell you I’m shiny? Love, Seraphine.”',
+  '“DEAR SWALLOW, YOUR FEATHERS ARE FOR SUMMER. MINE ARE FOR WINTER. COLD IS COMING. FLY AWAY SOON!”',
+  '“Dear Crow, I didn’t read the part about the weather. It was boring. I’ll stay and play a little more!”',
+  'Oh no! She has to go now, or she’ll get cold! {name} helps Grimshaw write a kind, soft letter. “Please go soon.”',
+  '“Dear Crow, I waited too long! It’s so cold, and my tail is all wet. Brr! You were right.”',
+  '“A plain brown hen let me sleep next to her. Her plain feathers are so warm!”',
+  '“Dear Crow, I got to the sunny place! It’s nice here. But I miss your letters.”',
+  '“IT’S SNOWING HERE. BUT I’M WARM. My black feathers work very well. I look in {name}’s window every night.”',
+  '“Dear Crow, I’m sorry I was mean about your feathers. They keep you warm all winter. They’re great feathers!”',
+  '“Dear Seraphine, Your feathers are nice too. Please come back in the spring. I miss you.”',
+  '“Dear Crow, I’m home! You wrote to me all winter. You’re my best friend!”',
+  'There’s one last letter on the window. “Goodnight, {name}! Love, both of us.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -41,7 +41,7 @@ const keptPerKind = 100;
  */
 const keptUnseenWorries = 500;
 /** The longest `said` kept, as long as the longest idea the story maker takes. */
-const longestSaid = 200;
+export const longestSaid = 300;
 
 /** The safety notes on this device, and when a grown-up last looked at them. */
 export class SafetyLog extends Entity {

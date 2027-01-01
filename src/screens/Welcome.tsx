@@ -10,7 +10,7 @@ import {
   Text,
   Tooltip,
 } from '@reactive/silk-native';
-import { Stack as Screen, useRouter } from 'expo-router';
+import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -28,11 +28,15 @@ import {
   goalList,
   goals,
   months,
+  saveConsent,
   saveFamilyProfile,
   withConsent,
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { getModeSettings } from '@/modes/settings';
+import { NameSoundBox } from '@/nameSound/NameSoundBox';
+import { PrivacyLink } from '@/privacy/PrivacyLink';
 import {
   getReaderSettings,
   nameMaxLength,
@@ -75,8 +79,13 @@ function Setup() {
   const saved = useSuspense(getFamilyProfile);
   const ctrl = useController();
   const router = useRouter();
-  const [step, setStep] = useState<Step>('who');
   const account = useSuspense(getAccount);
+  // Back from signing in with Google, setup goes on where the grown-up left it.
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const backFromSignIn = from === 'account' && account.signedIn;
+  const [step, setStep] = useState<Step>(
+    !backFromSignIn ? 'who' : agreedToPromise(saved) ? 'child' : 'promise',
+  );
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
   const [needsAccount] = useState(accountsReady && !account.signedIn);
@@ -94,6 +103,7 @@ function Setup() {
   const reader = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
+    nameSound: reader.nameSound,
     grade: reader.grade,
     words: reader.words,
   });
@@ -104,12 +114,15 @@ function Setup() {
       ctrl.fetch(saveFamilyProfile, family),
       ctrl.fetch(saveReaderSettings, { ...child, name }),
     ]);
+    // Night starts by the child's age until the grown-up picks an hour.
+    await ctrl.fetch(getModeSettings);
     setStep('handover');
   });
 
   const at = grownUpSteps.indexOf(step);
   return (
-    <Page>
+    // Each step opens at its top, however far down the last one was read.
+    <Page key={step}>
       <Stack gap="5">
         {at >= 0 ? (
           <Text role="caption" tone="secondary" style={styles.center}>
@@ -128,7 +141,9 @@ function Setup() {
             agreed={agreedToPromise(family)}
             onBack={() => setStep('check')}
             onAgree={() => {
-              setFamily(withConsent(family, new Date()));
+              const agreed = withConsent(family, new Date());
+              setFamily(agreed);
+              void ctrl.fetch(saveConsent, agreed);
               setStep(needsAccount ? 'account' : 'child');
             }}
           />
@@ -166,7 +181,7 @@ function Setup() {
             canMakeCharacter={canMakeCharacter}
             onGo={() =>
               canMakeCharacter
-                ? router.replace({ pathname: '/avatar', params: { first: '1' } })
+                ? router.replace('/avatar')
                 : router.replace(startWithoutAccount as never)
             }
           />
@@ -359,7 +374,13 @@ function GrownUpAccount({
             : 'Use the email and password you signed up with.'}
         </Text>
       </Stack>
-      <AccountForm key={mode} mode={mode} consentedAt={consentedAt} onDone={onDone} />
+      <AccountForm
+        key={mode}
+        mode={mode}
+        consentedAt={consentedAt}
+        next="/welcome?from=account"
+        onDone={onDone}
+      />
       <Inline gap="3" justify="between" align="center" wrap="wrap">
         <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
           Back
@@ -432,6 +453,12 @@ function AboutChild({
           autoComplete="off"
           maxLength={nameMaxLength}
         />
+        <NameSoundBox
+          name={child.name}
+          value={child.nameSound}
+          onChange={(nameSound) => onChild({ ...child, nameSound })}
+          grownUpHere
+        />
       </Stack>
       <Stack gap="2">
         <Tooltip.Root>
@@ -440,7 +467,8 @@ function AboutChild({
           </Tooltip.Trigger>
           <Tooltip.Content>
             <Text role="bodySm">
-              Just the month and year, so stories fit their age. We never ask for the day.
+              Just the month and year, so stories and bedtime fit their age. We never ask for the
+              day.
             </Text>
           </Tooltip.Content>
         </Tooltip.Root>
@@ -481,6 +509,7 @@ function AboutChild({
           />
         </Stack>
       ) : null}
+      <PrivacyLink />
       <Inline justify="end">
         <Button tone="accent" size="lg" disabled={!ready} onPress={onNext}>
           Next

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'A wizard comes to the village fair.',
-  'Achoo! The wizard’s hat hops away!',
-  'The hat turns apples into bouncy balls.',
-  'A cow turns pink with spots.',
-  'A dog floats up like a balloon!',
-  'The bread turns into waddling ducks.',
-  'The hat zooms up the clock tower!',
-  '{name} sees a star on Dream’s foot.',
-  'The hat lost its star. Poor hat.',
-  '{name} sticks the star back on.',
-  'Whoosh! Everything goes back to normal.',
-  'But the fountain still sprays lemonade!',
+  'A wizard comes to the fair to do magic tricks. {name}, Lumi and Dream watch him.',
+  'ACHOO! The wizard sneezes. His magic hat flies off his head and hops away!',
+  'The hat does magic on everything it bumps. Boing! Now the apples are bouncy balls!',
+  'Boing! It bumps a cow. Now the cow is pink with spots!',
+  'Boing! It bumps a dog. Now the dog floats like a balloon!',
+  'Boing! It bumps some bread. Now the bread is ducks! Quack!',
+  'The hat zooms up to the top of the clock tower!',
+  '{name} looks at the hat. It has a hole like a star. And there’s a star stuck on Dream’s foot!',
+  '“The hat lost its star when the wizard sneezed,” says {name}. “It’s looking for it!”',
+  '{name} holds up the star, and the hat comes down. {name} puts the star back on.',
+  'Whoosh! Now the ducks are bread again. The cow is brown again.',
+  'But lemonade still comes out of the fountain. Yum!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -41,7 +41,7 @@ const step3: PageTexts = [
   'Boing! It bumps a dog. The dog floats up like a balloon, wagging its tail.',
   'Boing! It bumps the bakery. The loaves of bread turn into ducks and waddle off. Quack!',
   'Then the hat zooms right up the clock tower. The clock hands spin round and round!',
-  '{name} notices something. The hat has a star-shaped hole. And there’s a star on Dream’s foot!',
+  '{name} notices something. The hat has a star-shaped hole. And there’s a gold star stuck to Dream’s foot!',
   '“The hat isn’t naughty,” says {name}. “It lost its star in the sneeze. It’s looking for it!”',
   '{name} holds up the star. The hat floats down, and {name} sticks the star back on.',
   'The hat spins, and whoosh! The ducks become bread. The cow turns brown. The dog lands.',

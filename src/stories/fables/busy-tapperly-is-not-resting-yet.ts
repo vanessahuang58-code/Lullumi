@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tapperly the woodpecker taps all day. Resting yet? Not yet!',
-  'Professor Tusksworth the walrus plays hopscotch with {name} and the Fuzzlings.',
-  'He loosens his fiddle bow. “Why? Guess by morning!”',
-  '“So it isn’t bored?” “No!” Resting yet? Not yet!',
-  'Tired Tapperly pecks wonky. Tip! A hole in his lunchbox!',
-  '“To make it shorter?” “No!” Puff! Bun dough floats out.',
-  '{name} sees droopy eyes and a belt buckled much too tight.',
-  'Tapperly snaps, “Shoo!” at the Fuzzlings. Resting yet? “Not… yet…”',
-  'He twists the bow tight, tighter, tighter… PING! It snaps!',
-  '“A bow kept tight all the time breaks,” says the Professor.',
-  '“Tapperly is like the bow!” says {name}. “Am NOT!” YAWN.',
-  '{name} opens the belt. Inside is a tiny pillow from Granny!',
-  'The Professor plays a slow, soft song. The Fuzzlings curl up.',
-  'Sleepy Tapperly, are you resting yet? “Yes… resting… yet.”',
-  'Tip… zzz. Goodnight, Tapperly. Goodnight, {name}. Goodnight, little moon.',
+  'Tapperly is a woodpecker. He works all day long. Tap, tap, tap! Are you resting yet, Tapperly? “Not yet!”',
+  'The Professor is a very smart walrus. But today he’s playing! He plays hopscotch with {name} and three little Fuzzlings.',
+  'Then he plays his fiddle with a bow. When he’s done, he makes the bow loose. “Why do I do that? Tell me by the morning!”',
+  '“Is it so the bow won’t be bored?” asks Tapperly. “No!” says the Professor. Are you resting yet, Tapperly? “Not yet!”',
+  'Tapperly is so tired that he can’t tap the right way. Oops! He taps a hole in his own lunchbox!',
+  '“Is it so the bow will be small?” “No!” Oops! He taps the baker’s roof, and makes a hole. Dough comes out!',
+  'Oh dear. Tapperly’s eyes are almost shut. His belt is much too tight. He needs a rest!',
+  'The Fuzzlings want to play. “Go away! I’m busy!” says Tapperly. Then he feels bad. Are you resting yet? “Not… yet…”',
+  'Tapperly takes the fiddle. He makes the strings tight, and then tighter, and then… PING! A string breaks!',
+  '“That’s the answer!” says the Professor. “If something is tight all the time, it breaks. So I let my bow rest.”',
+  '“You’re just like the bow!” says {name}. “You never rest!” “I am NOT!” says Tapperly. Then he yawns a very big yawn.',
+  '{name} helps him take off the tight belt. There’s a tiny pillow in it! It’s from his granny. He never, ever used it.',
+  'The Professor plays a slow, soft song. Tapperly tells the Fuzzlings that he’s sorry. They all snuggle up together.',
+  'Are you resting yet, Tapperly? “Yes,” he says. “Now I’m resting.”',
+  'Tap… zzz. Goodnight, Tapperly. Goodnight, {name}. Goodnight, little moon.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

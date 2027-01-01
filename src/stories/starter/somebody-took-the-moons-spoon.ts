@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Every night, the Moon stirs the sky with her silver spoon.',
-  'Tonight, the Moon looks. The spoon is not there.',
-  '“Owl, have you seen my spoon?” “No. I have not.”',
-  '“Fox, have you seen my spoon?” “No. I have not.”',
-  '“Raccoon, have you seen my spoon?” “No. I have not.”',
-  'The Moon floats on. The stars bump into each other.',
-  'The Moon sits down by {name}’s window. “Somebody took my spoon.”',
-  '{name} thinks. A spoon needs hands. Who has hands?',
-  '“Raccoon,” says {name}. They go back. There is the spoon.',
-  '“I wanted to stir my cocoa,” says Raccoon. “Sorry.”',
-  'So they stir the cocoa together. Then they stir the sky.',
-  'The stars settle. The spoon rests. Goodnight, everyone.',
+  'The Moon has a long silver spoon. Every night, she stirs the sky with it, like soup. That makes the stars go to their places.',
+  'Tonight, the Moon looks for her spoon. It is not there!',
+  '“Owl, have you seen my spoon?” asks the Moon. “No. I have not,” says Owl.',
+  '“Fox, have you seen my spoon?” “No. I have not,” says Fox. “But I heard it go clink.”',
+  '“Raccoon, have you seen my spoon?” “No. I have not,” says Raccoon. But Raccoon is hiding something behind his back. Hmm!',
+  'The Moon goes on looking. Nobody has stirred the sky, so the stars are all mixed up. They bump into each other. “Ow!”',
+  'The Moon sits down by {name}’s window. She is sad. “Somebody took my spoon,” she says.',
+  '{name} thinks. You need hands to hold a spoon. Owl has wings. Fox has paws for running. Who has little hands?',
+  '“Raccoon has hands!” says {name}. So they go back to see Raccoon. And there is the spoon!',
+  '“I’m sorry I took it,” says Raccoon. “I was cold, and I wanted to stir my hot cocoa. I should have asked you.”',
+  'The Moon isn’t mad. They all stir the cocoa together and have some. Then the Moon stirs the sky, round and round.',
+  'The stars go back to their places. The Moon puts her spoon away. Goodnight, Moon. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -1,6 +1,7 @@
 import { use, useEffect, useRef } from 'react';
 import { PixelRatio } from 'react-native';
 
+import { Drawing } from '@/ui/drawing';
 import { loadImage } from '@/ui/loadImage';
 
 import type { SheetPartProps } from './SheetPart';
@@ -21,42 +22,58 @@ export function SheetPart({
 }: SheetPartProps) {
   const zoom = use(Zoom);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const begin = use(Drawing);
 
   useEffect(() => {
     let live = true;
-    loadImage(source).then(
-      (image) => {
-        const part = canvas.current;
-        if (!live || !part) return;
-        // As sharp as the screen shows it, or as the painting is.
-        const sharp = zoom * PixelRatio.get();
-        const across = Math.min(sharp, image.naturalWidth / sheetWidth);
-        const down = Math.min(sharp, image.naturalHeight / sheetHeight);
-        // Setting a canvas's size also clears it.
-        part.width = Math.max(1, Math.round(width * across));
-        part.height = Math.max(1, Math.round(height * down));
-        const context = part.getContext('2d');
-        if (!context) return;
-        context.imageSmoothingQuality = 'high';
-        context.drawImage(
-          image,
-          -left * across,
-          -top * down,
-          sheetWidth * across,
-          sheetHeight * down,
-        );
-        if (tint === undefined) return;
-        context.globalCompositeOperation = 'source-in';
-        context.fillStyle = tint;
-        context.fillRect(0, 0, part.width, part.height);
-      },
-      // A drawing that can't load leaves its place empty, as an image would.
-      () => {},
-    );
-    return () => {
+    const done = begin?.();
+    const finish = (drawn: boolean) => {
+      if (live) done?.(drawn);
       live = false;
     };
-  }, [source, sheetWidth, sheetHeight, left, top, width, height, tint, zoom]);
+    const draw = (image: HTMLImageElement) => {
+      const part = canvas.current;
+      if (!part) return;
+      // As sharp as the screen shows it, or as the painting is.
+      const sharp = zoom * PixelRatio.get();
+      const across = Math.min(sharp, image.naturalWidth / sheetWidth);
+      const down = Math.min(sharp, image.naturalHeight / sheetHeight);
+      // Setting a canvas's size also clears it.
+      part.width = Math.max(1, Math.round(width * across));
+      part.height = Math.max(1, Math.round(height * down));
+      const context = part.getContext('2d');
+      if (!context) return;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(
+        image,
+        -left * across,
+        -top * down,
+        sheetWidth * across,
+        sheetHeight * down,
+      );
+      if (tint === undefined) return;
+      context.globalCompositeOperation = 'source-in';
+      context.fillStyle = tint;
+      context.fillRect(0, 0, part.width, part.height);
+    };
+    loadImage(source).then(
+      (image) => {
+        if (live) draw(image);
+        finish(true);
+      },
+      // A drawing that can't load leaves its place empty, as an image would.
+      () => finish(true),
+    );
+    return () => finish(false);
+  }, [begin, source, sheetWidth, sheetHeight, left, top, width, height, tint, zoom]);
+
+  // Safari keeps the memory of a canvas that is gone until it is made empty.
+  useEffect(() => {
+    const part = canvas.current;
+    return () => {
+      if (part) part.width = part.height = 0;
+    };
+  }, []);
 
   return (
     <canvas

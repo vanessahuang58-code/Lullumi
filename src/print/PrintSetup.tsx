@@ -5,6 +5,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getAvatarLook } from '@/avatar/look';
+import { useHeroLayers } from '@/heroes/HeroCast';
 import type { Book, Picture } from '@/reader/books';
 import { scenes } from '@/reader/starring';
 import { savedStickerLook } from '@/reader/stickerLayers';
@@ -86,6 +87,7 @@ export function PrintSetup({
 }) {
   const ctrl = useController();
   const look = savedStickerLook(useSuspense(getAvatarLook));
+  const layersOf = useHeroLayers();
   const [options, setOptions] = useState<PrintOptions>(defaultPrintOptions);
   const [status, setStatus] = useState<'ready' | 'preparing' | 'failed'>('ready');
   /** Coloring pages drawn so far for this print. */
@@ -112,7 +114,12 @@ export function PrintSetup({
     const coloring = options.pictures === 'coloring';
     // Pictures the preview already drew or traced come from the cache.
     const finished = async (picture: Picture) => {
-      const page = await ctrl.fetchIfStale(getPrintedPicture, { picture, look, coloring });
+      const page = await ctrl.fetchIfStale(getPrintedPicture, {
+        picture,
+        look,
+        layers: layersOf(picture),
+        coloring,
+      });
       setDrawn((count) => count + 1);
       return page;
     };
@@ -204,7 +211,7 @@ function SheetPreview({
 }: {
   readonly pages: readonly PrintedPage[];
   readonly layout: SheetLayout;
-} & Omit<PictureToPrint, 'picture'>) {
+} & Omit<PictureToPrint, 'picture' | 'layers'>) {
   const { aspect, folds } = sheetLayouts[layout];
   return (
     <View
@@ -230,11 +237,14 @@ function PreviewPage({
   ...style
 }: {
   readonly page: PrintedPage;
-} & Omit<PictureToPrint, 'picture'>) {
+} & Omit<PictureToPrint, 'picture' | 'layers'>) {
   const picture = pagePicture(page);
+  const layersOf = useHeroLayers();
   return (
     <>
-      {picture === undefined ? null : <PreviewPicture picture={picture} {...style} />}
+      {picture === undefined ? null : (
+        <PreviewPicture picture={picture} layers={layersOf(picture)} {...style} />
+      )}
       {page.kind === 'cover' ? (
         <Text role="label" style={styles.ink}>
           {page.title}
@@ -258,9 +268,9 @@ function PreviewPage({
 
 /** A picture on the preview sheet, as it will print. */
 function PreviewPicture(printed: PictureToPrint) {
-  const { picture, coloring } = printed;
+  const { picture, layers, coloring } = printed;
   // A painting that is ready as it is.
-  if (!coloring && !scenes.has(picture)) return <SheetPicture source={picture} />;
+  if (!coloring && !layers && !scenes.has(picture)) return <SheetPicture source={picture} />;
   // Drawing or tracing takes a moment; a blank space stands in, and stays if tracing fails.
   const blank = <View style={styles.picture} />;
   return (

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Listen, {name}. Rain on the roof. Pitter, patter.',
-  'When you wake up tomorrow, the sun will stretch. But not yet.',
-  'The birds will tune up. Nova will chatter back. But not yet.',
-  'Tonight’s rain will be puddles, round as mirrors, for your boots.',
-  'A snail will take a slow, slow walk up the wet wall.',
-  'Your shoes will wait by the door, side by side.',
-  'Your friend at school will save you a seat.',
-  'There will be something new to learn. Maybe a new word.',
-  'There will be warm toast. Nova will ask for the crust.',
-  'All of it will wait for you. Every bit of it.',
-  'Even Nova the cat stops waiting and curls up. Shh.',
-  'So close your eyes, {name}. Tomorrow is coming. Goodnight.',
+  'Listen, {name}. Can you hear the rain on the roof? Pitter, patter. It’s time to sleep. Tomorrow is coming.',
+  'When you wake up tomorrow, the sun will come up. It will shine into your room. But not yet.',
+  'The birds will start to sing. Nova the cat will sit at the window and talk to them. But not yet.',
+  'Tonight’s rain will make puddles outside. They will be waiting for your boots. Splash! But not yet.',
+  'A snail will go for a walk up the garden wall. It will go very, very slowly.',
+  'Your shoes will be by the door, side by side. They will be ready to go with you. But not yet.',
+  'You will go to school. Your friend will save you a seat and wave to you.',
+  'You will learn something new tomorrow. Maybe it will be a new word. Maybe it will be a new song.',
+  'There will be warm toast with butter for breakfast. Nova will want a bite too!',
+  'The sun, the birds, the puddles and the toast will all wait for you. You won’t miss any of it.',
+  'Now even Nova is sleepy. She curls up in a soft, round ball. Shh.',
+  'So close your eyes, {name}. When you open them, it will be tomorrow. Goodnight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

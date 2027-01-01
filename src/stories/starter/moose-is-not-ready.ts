@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Big Jump Day! “I’m READY!” says Burr. “I am not ready,” says Moose.',
-  '“My antlers need polishing.” Polish, polish. Myrtle the turtle puts on sunglasses.',
-  'Ploop! Burr bobs up like a cork. “I float! I always float!”',
-  '“Your turn, Moose!” “The water looks too wet.” “Water is always wet!”',
-  '“My knees are wobbly,” says Moose, and polishes the jumping rock.',
-  '“I will never be ready,” says Moose. He sits down. “Oh,” says Burr.',
-  '“You don’t have to be ready for all of it,” says {name}. “Just one small step.”',
-  'Next, both knees. “Cold!” says Moose. “But okay.” Big breath.',
-  '“Let’s count,” says {name}. “One… two…” “Is it three yet?”',
-  'THREE! SPLASH! The sun hits Moose’s shiny antlers. A rainbow!',
-  '“The biggest splash ever!” says Myrtle. Burr is very wet.',
-  '“Next year,” says Moose, “I’ll be not ready again. And I’ll jump.”',
+  'Today everyone will jump in the pond! “I’m READY!” says Burr the porcupine. “I am not ready,” says Moose.',
+  '“I have to clean my antlers first,” says Moose. Rub, rub! Now they are so shiny that Myrtle the turtle puts on sunglasses.',
+  'Burr jumps. Ploop! It’s a tiny splash. Burr pops right back up. “I float!”',
+  '“Your turn, Moose!” “But the water looks too wet,” says Moose. “Water is always wet!” says Burr.',
+  '“And my knees are wobbly,” says Moose. Moose is scared to jump. So he cleans the rock, too.',
+  '“I will never be ready,” says Moose. He sits down. He is sad. Burr sits down next to him.',
+  '“You don’t have to do it all at once,” says {name}. “Just take one small step.”',
+  'Then Moose puts his knees in. “It’s cold!” he says. “But it’s okay.” He takes a big breath.',
+  '“Let’s count to three, and then jump,” says {name}. “One… two…” “Is it three yet?” asks Moose.',
+  'THREE! Moose jumps! SPLASH! The sun shines on the water and on his shiny antlers. It makes a rainbow!',
+  '“That was the biggest splash ever!” says Myrtle. Now Burr is very, very wet.',
+  '“Next year, I won’t be ready again,” says Moose. “And I’ll jump anyway!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

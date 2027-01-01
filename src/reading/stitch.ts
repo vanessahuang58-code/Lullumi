@@ -1,3 +1,4 @@
+import { fetchOnce } from './fetchOnce';
 import type { Clip } from './recorded';
 
 /** Joins recordings into one, so nothing has to load, and leave a gap, between them. */
@@ -8,35 +9,36 @@ const sampleRate = 24_000;
 /** Quieter than this counts as silence (about -42 dB). */
 const silent = 0.008;
 
-/** What stays of the silence on each side of a join inside a sentence. */
+/** What stays of the silence at each end of a clip, so no soft first or last sound is lost. */
 const breath = Math.round(0.02 * sampleRate);
 
-/** A clip's sound, and whether it runs on from the one before, mid-sentence. */
+/** A clip's sound, and the seconds of silence before it. */
 export interface Piece {
   readonly samples: Float32Array;
-  readonly joined: boolean;
+  readonly pause: number;
 }
 
 /**
- * One sound of all the pieces. Around a join (the child's name, which was
- * recorded on its own) the silence is cut, so the sentence flows through it.
+ * One sound of all the pieces. The silence around each is cut, as mp3s add
+ * some of their own, so only the pause it asks for comes before it.
  */
 export function stitch(pieces: readonly Piece[]): Float32Array {
-  const parts = pieces.map(({ samples, joined }, at) => {
+  const parts = pieces.map(({ samples, pause }) => {
     const first = samples.findIndex((sample) => Math.abs(sample) > silent);
-    // Only a pause, such as the one a full stop after the name was recorded as.
-    if (first === -1) return samples;
     const last = samples.findLastIndex((sample) => Math.abs(sample) > silent);
-    return samples.subarray(
-      joined ? Math.max(0, first - breath) : 0,
-      pieces[at + 1]?.joined ? last + 1 + breath : undefined,
-    );
+    return {
+      words:
+        first === -1 ? samples : samples.subarray(Math.max(0, first - breath), last + 1 + breath),
+      before: Math.round(pause * sampleRate),
+    };
   });
-  const whole = new Float32Array(parts.reduce((length, part) => length + part.length, 0));
+  const whole = new Float32Array(
+    parts.reduce((length, { words, before }) => length + before + words.length, 0),
+  );
   let at = 0;
-  for (const part of parts) {
-    whole.set(part, at);
-    at += part.length;
+  for (const { words, before } of parts) {
+    whole.set(words, at + before);
+    at += before + words.length;
   }
   return whole;
 }
@@ -79,12 +81,19 @@ export async function recordingOf(
   const decoder = new OfflineAudioContext(1, 1, sampleRate);
   const pieces = await Promise.all(
     clips.map(async (clip) => {
-      const { joined } = clip;
       const sound = await decoder.decodeAudioData(await bytesOf(clip, folder, signal));
-      return { samples: sound.getChannelData(0), joined };
+      return { samples: sound.getChannelData(0), pause: clip.pause };
     }),
   );
   return wav(stitch(pieces), volume);
+}
+
+/** How long a file of names may take: longer than a page waits, so a later page can say the name. */
+const namesMs = 60_000;
+
+/** The names' recordings in a shared file, each an mp3 in base64. */
+export async function namesIn(url: string): Promise<Readonly<Record<string, string>>> {
+  return (await fetchOnce(url, namesMs)) as Readonly<Record<string, string>>;
 }
 
 /** A clip's mp3: a file of its own, or one of the names in a shared file (see `Clip.key`). */
@@ -93,10 +102,12 @@ async function bytesOf(
   folder: string,
   signal: AbortSignal,
 ): Promise<ArrayBuffer> {
-  const response = await fetch(`${folder}${file}`, { signal });
-  if (!response.ok) throw new Error(`No recording ${file}`);
-  if (key === undefined) return response.arrayBuffer();
-  const mp3 = ((await response.json()) as Readonly<Record<string, string>>)[key];
+  if (key === undefined) {
+    const response = await fetch(file.startsWith('https:') ? file : folder + file, { signal });
+    if (!response.ok) throw new Error(`No recording ${file}`);
+    return response.arrayBuffer();
+  }
+  const mp3 = (await namesIn(`${folder}${file}`))[key];
   // Not the name itself, which could end up in an error report.
   if (mp3 === undefined) throw new Error(`A name is missing from ${file}`);
   return Uint8Array.from(atob(mp3), (byte) => byte.charCodeAt(0)).buffer;

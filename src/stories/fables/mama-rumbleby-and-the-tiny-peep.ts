@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mama Rumbleby is a very big rhino. “I’m not scared!”',
-  'Night one. Wobbin counts stars. One, two… PEEP! Mama runs!',
-  'Night two. Wobbin counts: “You’re big. You’re strong. You’re tough!”',
-  '“Quite right,” says Mama. PEEP! She hides behind a tree.',
-  'Night three. Five good reasons. PEEP! She hides again.',
-  '“Talking doesn’t make her brave,” sighs Wobbin. {name} has an idea.',
-  'Night four. They hold Mama’s big foot. One step!',
-  'Night five. PEEP! Mama wobbles, but takes three steps.',
-  'Night six. Seven steps, right up to the tall reed.',
-  'Night seven. Mama peeks behind the reed and sees…',
-  'A tiny frog! And he is scared of Mama!',
-  'Mama whispers, “Hello, little one. I’m scared too.”',
-  'Peet sings softly. Wobbin counts peeps instead of stars.',
-  'Mama yawns. Wobbin snuggles. Goodnight, Peet. Goodnight, {name}.',
+  'Mama Rumbleby is a rhino. She’s so big! She lives by a river. “I’m not scared of anything!” she says.',
+  'Night one. Her baby is Wobbin. He counts the stars. One, two… PEEP! What’s that? Mama runs away!',
+  'Night two. “Don’t be scared, Mama,” says Wobbin. “You’re so big! You have a horn, and you’re strong!”',
+  '“That’s right,” says Mama. PEEP! She hides behind a tree. But she’s too big to hide!',
+  'Night three. Wobbin tells her again how strong she is. Mama nods. PEEP! She hides again.',
+  '“Telling her doesn’t help,” says Wobbin. {name} listens. The peep is coming from the tall grass. Let’s go and see!',
+  'Night four. {name} and Wobbin hold Mama’s foot. They take one step. PEEP! This time, she doesn’t run!',
+  'Night five. They take three steps. PEEP! Mama shakes a little. But she keeps going!',
+  'Night six. They take seven steps. Now they’re right next to the tall grass. Mama’s knees go knock, knock!',
+  'Night seven. Mama takes a big breath. She looks behind the grass, and she sees…',
+  'A tiny frog! His name is Peet. He’s shaking. “Please don’t step on me!” he says. He’s scared of HER!',
+  'Mama gets down very low. “I was scared of you,” she whispers. “And you were scared of me!”',
+  'Now Peet sings softly. Peep, peep. It’s a nice sound! Wobbin counts the peeps to fall asleep.',
+  'Mama lies down. She’s not scared now. Peet sits on her horn. Goodnight, Peet. Goodnight, Wobbin. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
