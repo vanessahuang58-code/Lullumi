@@ -35,7 +35,10 @@ export function FinishFirst({
   const alone = books.length === 1;
   const title = alone ? copy.finishFirst : copy.finishOneFirst;
   const line = alone && only ? copy.waitsAt(only.title, only.page) : copy.whichOne;
-  const titles = alone ? [] : books.map((book) => `${book.title}.`);
+  const aloud =
+    alone && only
+      ? copy.waitsAloud(only.title)
+      : [line, ...books.map((book) => `${book.title}.`)].join(' ');
   return (
     <SkyPage>
       <Glass>
@@ -51,7 +54,7 @@ export function FinishFirst({
             <ReadToMe
               size="small"
               language={language}
-              text={[title, line, ...titles].join(' ')}
+              text={`${title} ${aloud}`}
               label={copy.readItToMe}
             />
           </Inline>

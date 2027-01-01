@@ -35,6 +35,8 @@ export interface ReaderWords {
   readonly finishOneFirst: string;
   readonly whichOne: string;
   readonly waitsAt: (title: string, page: number) => string;
+  /** `waitsAt` read aloud, without the page, so the storyteller has each sentence recorded. */
+  readonly waitsAloud: (title: string) => string;
   readonly letThemSwap: string;
   /** For the grown-up: which of the books waiting to leave unfinished. */
   readonly whichToSwap: string;
@@ -114,6 +116,7 @@ const en: ReaderWords = {
   finishOneFirst: 'Let’s finish one first!',
   whichOne: 'Which story shall we go back to?',
   waitsAt: (title, page) => `${title} saved your spot on page ${page}. What happens next?`,
+  waitsAloud: (title) => `${title}. What happens next?`,
   letThemSwap: 'Not the right book? A grown-up can swap it',
   whichToSwap: 'Which book should go back on the shelf?',
   keepInMyLibrary: 'Keep it in My Library',
@@ -195,6 +198,7 @@ const es: ReaderWords = {
   finishOneFirst: '¡Primero terminemos uno!',
   whichOne: '¿A qué cuento volvemos?',
   waitsAt: (title, page) => `${title} te guardó el lugar en la página ${page}. ¿Qué pasará ahora?`,
+  waitsAloud: (title) => `${title}. ¿Qué pasará ahora?`,
   letThemSwap: '¿No es el libro ideal? Un adulto puede cambiarlo',
   whichToSwap: '¿Qué libro vuelve al estante?',
   keepInMyLibrary: 'Guardar en mi biblioteca',
@@ -305,6 +309,7 @@ const zh: ReaderWords = {
   finishOneFirst: '我们先读完一本吧！',
   whichOne: '想接着读哪一个故事呢？',
   waitsAt: (title, page) => `《${title}》帮你留好了位置，在第${page}页。接下来会发生什么呢？`,
+  waitsAloud: (title) => `《${title}》。接下来会发生什么呢？`,
   letThemSwap: '这本不合适？请大人帮你换一本',
   whichToSwap: '把哪一本放回书架？',
   keepInMyLibrary: '放进我的书架',

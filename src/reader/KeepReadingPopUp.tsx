@@ -97,7 +97,7 @@ export function KeepReadingPopUp({ time }: { readonly time: TimeOfDay }) {
               <Text role="body" style={[styles.center, styles.shrink, styles.sentence, words]}>
                 {line}
               </Text>
-              <ReadToMe size="small" text={`Keep reading? ${line}`} label={copy.readItToMe} />
+              <ReadToMe size="small" text={`Keep reading? ${copy.waitsAloud(book.title)}`} label={copy.readItToMe} />
             </View>
             <View style={styles.button}>
               <SparkLink href={book.href} onPress={close}>
