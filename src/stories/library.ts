@@ -4647,7 +4647,7 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'cowpoke-and-runaway-triceratops',
-    title: 'Cowpoke {name} and the Runaway Triceratops',
+    title: 'The Cowpoke and the Runaway Triceratops',
     mood: 'daytime',
     genre: 'adventure',
     blurb:

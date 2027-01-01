@@ -35,7 +35,7 @@ const step1: PageTexts = [
 ];
 
 const step2: PageTexts = [
-  'At the bottom of the garden, behind the roses, there’s a bridge. It’s a very small one, made of stone. There’s no water under it. There’s only grass. Next to it, {name}, Lumi and Dream find a well that’s no bigger than a bucket.',
+  'At the bottom of the garden, behind the roses, there’s a bridge. It’s a very small one, made of stone. There’s no water under it. There’s only grass. “That’s silly,” says Lumi. Next to it, {name}, Lumi and Dream find a well that’s no bigger than a bucket.',
   'A frog’s standing next to it, in a striped vest. “I’m Pondly,” he says. “This is a wishing well. You drop in a pebble, and make a wish. Tiny ones only.” “Why only tiny ones?” asks Lumi. “That’s the rule,” says Pondly, and he looks at his feet.',
   '“I wish for a castle!” says Lumi. “With a slide!” Pondly jumps right on top of the well, and his hat falls off. “NO!” he says. Then he says, “No, thank you,” because he’s a polite frog. “It has to be TINY.”',
   'So Dream goes first. She’s a bunny who loses things. “I wish that I could find my button,” she says. Plink! There it is, by her foot! It’s shiny and blue. High up in a tree, a magpie’s looking around in her nest. She looks a bit grumpy.',
@@ -64,7 +64,7 @@ const step2: PageTexts = [
   'The next day, nobody comes. The day after that, nobody comes. On the third morning, there’s mist on the water. Something’s coming up the stream. It’s a very old frog, on a lily leaf. She’s got a soggy letter in her hand. “You took your time,” says Dilly.',
   'Then she gives him such a hug that a button pops off his vest. {name} can’t stop laughing. And behind Dilly there are more frogs, and more. There are little ones, who’ve never seen a bridge. They jump off it. Then they jump off it again. Splash!',
   'There’s a new sign on the well now. It’s got two hands on it, and a pebble. It means, “Ask first. Then give it back.” “And what about you, Pondly?” asks {name}. “You’ve helped everybody else. Don’t you have a wish?” Pondly turns quite pink, for a frog. “I’ve got a tiny one,” he says.',
-  '“I’d like a friend to come and see me every day.” {name} doesn’t put the pebble in the well. {name} holds on to it. “You don’t need a wish for that,” says {name}. “You only need to ask.” And every afternoon, over the bridge comes {name}.',
+  '“I’d like a friend to come and see me every day,” says Pondly. {name} doesn’t put the pebble in the well. {name} holds on to it. “You don’t need a wish for that,” says {name}. “You only need to ask.” And every afternoon, over the bridge comes {name}.',
 ];
 
 const step3: PageTexts = [
@@ -219,7 +219,7 @@ export default {
     '{name} crouched looking from magpie to hedge to ladybug, thinking lines; Pondly tidying pebbles too busily.',
     '{name} wishing for a marble; it plinks up at the feet; on the path a surprised snail with an empty round spot in the dust.',
     'Pondly sitting down slowly, vest drooping; Lumi and Dream guiltily holding button and sandwich.',
-    'Everybody returning things: Dream handing the magpie an acorn cup trade, Lumi passing the knife over the hedge with a triangle.',
+    'Everybody returning things: Dream trading the magpie a bottle cap for the button, Lumi passing the knife over the hedge with a triangle.',
     'A baby bird on the ground beneath a tall apple tree, nest out of reach; the mother frantic; a kite flying above the next garden.',
     '{name} holding a pebble, looking carefully at the kite in its breeze, asking permission from the kite’s child over the wall.',
     'Warm swirl of breeze lifting the fluffy bird through apple leaves into the nest; kite lying still on the grass.',

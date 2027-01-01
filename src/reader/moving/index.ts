@@ -7,6 +7,7 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['birthday-cake-that-ran-away', () => import('./books/birthday-cake-that-ran-away')],
     ['christmas-star', () => import('./books/christmas-star')],
     ['collected-clouds', () => import('./books/collected-clouds')],
+    ['cowpoke-and-runaway-triceratops', () => import('./books/cowpoke-and-runaway-triceratops')],
     ['dinosaur-who-ate-the-homework', () => import('./books/dinosaur-who-ate-the-homework')],
     ['easter-egg-mystery', () => import('./books/easter-egg-mystery')],
     [
@@ -16,6 +17,7 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
     ['forest-that-forgot-to-glow', () => import('./books/forest-that-forgot-to-glow')],
     ['godfrey-bushwell-might-need-that', () => import('./books/godfrey-bushwell-might-need-that')],
     ['halloween-costume-came-alive', () => import('./books/halloween-costume-came-alive')],
+    ['how-to-catch-a-snow-sprite', () => import('./books/how-to-catch-a-snow-sprite')],
     [
       'how-to-get-seven-goats-out-of-a-cave',
       () => import('./books/how-to-get-seven-goats-out-of-a-cave'),
@@ -46,5 +48,6 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       'the-loveliest-baby-in-the-mango-wood',
       () => import('./books/the-loveliest-baby-in-the-mango-wood'),
     ],
+    ['well-of-tiny-wishes', () => import('./books/well-of-tiny-wishes')],
     ['whale-with-the-hiccups', () => import('./books/whale-with-the-hiccups')],
   ]);

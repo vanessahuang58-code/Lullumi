@@ -206,7 +206,7 @@ const step6: PageTexts = [
 
 export default {
   id: 'cowpoke-and-runaway-triceratops',
-  title: 'Cowpoke {name} and the Runaway Triceratops',
+  title: 'The Cowpoke and the Runaway Triceratops',
   mood: 'daytime',
   genre: 'adventure',
   voice: 'rescue-mission',
@@ -274,7 +274,7 @@ export default {
     },
     {
       afterPage: 16,
-      ask: 'Trix is shaking all over. What should {name} do: scratch her frill, or give her a hug?',
+      ask: 'What should {name} do for Trix now: scratch her frill, or give her a hug?',
       options: [
         {
           icon: '💛',
