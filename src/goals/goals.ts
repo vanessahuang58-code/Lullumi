@@ -53,6 +53,12 @@ export interface GoalNews {
   readonly gave: 'star' | 'present';
 }
 
+/** A goal reached, at the count it asked for. */
+export interface GoalReached extends GoalNews {
+  readonly goal: GoalId;
+  readonly of: number;
+}
+
 /** The child's goals. Nothing runs out: a goal that isn't finished waits, and none is ever lost. */
 export class Goals extends Entity {
   readonly id = 'goals';
@@ -69,6 +75,8 @@ export class Goals extends Entity {
   readonly animalBooks: readonly string[] = [];
   /** The goal the child picked. */
   readonly picked: GoalId | undefined = undefined;
+  /** Goals reached that the child has not seen checked off yet, oldest first. */
+  readonly toCheer: readonly GoalReached[] = [];
   /** What the last look gave, for a cheer. Not saved. */
   readonly news: readonly GoalNews[] = [];
 
@@ -97,6 +105,14 @@ export class Goals extends Entity {
       shelves: names(input.shelves),
       animalBooks: names(input.animalBooks),
       picked: known.includes(input.picked!) ? input.picked : undefined,
+      toCheer: Array.isArray(input.toCheer)
+        ? input.toCheer.filter(
+            (won) =>
+              known.includes(won?.goal) &&
+              count(won.of) > 0 &&
+              (won.gave === 'star' || won.gave === 'present'),
+          )
+        : [],
       news: Array.isArray(input.news) ? input.news : [],
     };
   }
@@ -104,7 +120,7 @@ export class Goals extends Entity {
 
 export type GoalValues = Pick<
   Goals,
-  'small' | 'big' | 'given' | 'stars' | 'words' | 'shelves' | 'animalBooks' | 'picked'
+  'small' | 'big' | 'given' | 'stars' | 'words' | 'shelves' | 'animalBooks' | 'picked' | 'toCheer'
 >;
 
 /** The Monday a moment's week began, as a name for the week. */
@@ -191,6 +207,7 @@ export function settle(
     now = step({ ...now, words: [...now.words, ...fresh] }, 'words', fresh.length, week);
   }
   const news: GoalNews[] = [];
+  const reached: GoalReached[] = [];
   for (const goal of smallGoalList) {
     if ((now.small[goal]?.at ?? 0) < smallGoals[goal]) continue;
     now = {
@@ -199,6 +216,7 @@ export function settle(
       small: { ...now.small, [goal]: { at: 0, doneIn: week } },
     };
     news.push({ goal, gave: 'star' });
+    reached.push({ goal, gave: 'star', of: smallGoals[goal] });
   }
   const empty = Math.max(0, waiting - left);
   if (empty > 0) {
@@ -207,8 +225,8 @@ export function settle(
   }
   let presents = 0;
   for (const goal of bigGoalList) {
-    const reached = bigGoals[goal].filter((n) => (now.big[goal] ?? 0) >= n).length;
-    for (let given = now.given[goal] ?? 0; given < reached; given++) {
+    const steps = bigGoals[goal].filter((n) => (now.big[goal] ?? 0) >= n);
+    for (let given = now.given[goal] ?? 0; given < steps.length; given++) {
       const present = waiting + presents < left;
       if (present) presents++;
       now = {
@@ -216,10 +234,12 @@ export function settle(
         stars: now.stars + (present ? 0 : 1),
         given: { ...now.given, [goal]: given + 1 },
       };
-      news.push({ goal, gave: present ? 'present' : 'star' });
+      const gave = present ? 'present' : 'star';
+      news.push({ goal, gave });
+      reached.push({ goal, gave, of: steps[given]! });
     }
   }
-  return { goals: now, presents, news };
+  return { goals: { ...now, toCheer: [...now.toCheer, ...reached] }, presents, news };
 }
 
 /** Animals children meet in our books, as whole words. */
@@ -303,6 +323,15 @@ export const getGoals = new Endpoint(async () => ({ id: 'goals', ...savedGoals()
 export const pickGoal = new Endpoint(
   async (picked: GoalId) => saveGoals({ ...savedGoals(), picked }),
   { schema: Goals, name: 'pickGoal', sideEffect: true },
+);
+
+/** Takes the oldest goal reached off the list, once the child saw it checked off. */
+export const cheerNext = new Endpoint(
+  async () => {
+    const goals = savedGoals();
+    return saveGoals({ ...goals, toCheer: goals.toCheer.slice(1) });
+  },
+  { schema: Goals, name: 'cheerNext', sideEffect: true },
 );
 
 /** Every star so far: one for each full sticker page, and those from goals. */

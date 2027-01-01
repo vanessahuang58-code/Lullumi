@@ -1,15 +1,16 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Pressable, Text, useReducedMotion } from '@reactive/silk-native';
 import { useRouter, type Href } from 'expo-router';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import paper from '@/assets/dashboard/scroll/paper.webp';
 import roller from '@/assets/dashboard/scroll/roller.webp';
 import { useSoundsOff } from '@/crew/sounds';
-import { goalInfo, goalNow, goalTabs, type GoalNow } from '@/goals/goalInfo';
-import { getGoals, pickGoal, weekOf, type GoalId } from '@/goals/goals';
+import { GoalDone } from '@/goals/GoalDone';
+import { goalInfo, goalRows, type GoalNow } from '@/goals/goalInfo';
+import { cheerNext, getGoals, pickGoal, weekOf } from '@/goals/goals';
 import { goalSound, goalWords, winWords } from '@/goals/goalVoice';
 import { useClock } from '@/modes/useMode';
 import { hush, say } from '@/reading/speech';
@@ -27,14 +28,8 @@ import { goalPictures } from './goalPictures';
  * top one by itself, and each has a small button to hear it (Vanessa, 12-29).
  * Tapping one goes to do it.
  */
-export function GoalScroll({
-  next,
-  onClose,
-}: {
-  /** The goal the child is going for; none once they reached them all. */
-  readonly next: GoalId | undefined;
-  readonly onClose: () => void;
-}) {
+export function GoalScroll({ onClose }: { readonly onClose: () => void }) {
+  const ctrl = useController();
   const still = useReducedMotion();
   const window = useWindowDimensions();
   /** How many of the scroll's three pictures are here; its words wait for them. */
@@ -47,10 +42,13 @@ export function GoalScroll({
   }, []);
   const goals = useSuspense(getGoals);
   const week = useClock(weekOf);
-  const tab = goalTabs.find(({ goals: ids }) => next && ids.includes(next)) ?? goalTabs.at(-1)!;
-  const list = tab.goals.map((goal) => goalNow(goals, goal, week));
-  // The one on top as the scroll opens, past any that are done.
-  const [top] = useState(() => list.find(({ done }) => !done));
+  const { won, rows } = goalRows(goals, week);
+  /** Holds the paper's length while a goal goes and the next ones move up. */
+  const [tall, setTall] = useState(0);
+  // The one on top as the scroll opens, or once the goals just reached are checked off.
+  const [top, setTop] = useState<GoalNow>();
+  const first = won ? undefined : rows.find(({ done }) => !done);
+  if (!top && first) setTop(first);
   const soundsOff = useSoundsOff();
   useEffect(() => {
     if (top === undefined || soundsOff) return;
@@ -91,7 +89,16 @@ export function GoalScroll({
               contentFit="fill"
               style={StyleSheet.absoluteFill}
             />
-            <View style={{ paddingVertical: rod * 0.5, paddingHorizontal: width * 0.035 }}>
+            <View
+              onLayout={({ nativeEvent: { layout } }) =>
+                setTall((before) => Math.max(before, layout.height))
+              }
+              style={{
+                minHeight: tall,
+                paddingVertical: rod * 0.5,
+                paddingHorizontal: width * 0.035,
+              }}
+            >
               <Text
                 accessibilityRole="header"
                 aria-level={1}
@@ -99,11 +106,21 @@ export function GoalScroll({
               >
                 My Goals
               </Text>
-              {list.map((now, i) => (
-                <Fragment key={now.goal}>
+              {won && (
+                <GoalDone
+                  key={`${won.goal} ${goals.toCheer.length}`}
+                  ready={ready}
+                  onGone={() => void ctrl.fetch(cheerNext)}
+                >
+                  <GoalRow now={won} size={width} won />
+                  <Line />
+                </GoalDone>
+              )}
+              {rows.map((now, i) => (
+                <Animated.View key={now.goal} style={!still && motion.arriving}>
                   {i > 0 && <Line />}
                   <GoalRow now={now} size={width} />
-                </Fragment>
+                </Animated.View>
               ))}
             </View>
           </Animated.View>
@@ -126,12 +143,21 @@ export function GoalScroll({
   );
 }
 
-function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }) {
+function GoalRow({
+  now,
+  size,
+  won = false,
+}: {
+  readonly now: GoalNow;
+  readonly size: number;
+  /** Just reached: it says what it gave, and has no sound button on its way out. */
+  readonly won?: boolean;
+}) {
   const ctrl = useController();
   const router = useRouter();
   const { goal, title, at, of, done, gives } = now;
   const picture = size * 0.165;
-  const win = winWords(now);
+  const win = won ? `You won a ${gives}!` : winWords(now);
   const go = () => {
     hush();
     void ctrl.fetch(pickGoal, goal);
@@ -165,11 +191,7 @@ function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }
                 {title}
               </Text>
               <View style={styles.win}>
-                {done || gives === 'star' ? (
-                  <StarIcon size={22} />
-                ) : (
-                  <Text style={styles.gift}>🎁</Text>
-                )}
+                {gives === 'star' ? <StarIcon size={22} /> : <Text style={styles.gift}>🎁</Text>}
                 <Text style={[styles.ink, styles.small, { fontSize: Math.max(16, size * 0.032) }]}>
                   {of > 1 && !done ? `${win}: ${at}\u00a0of\u00a0${of}` : win}
                 </Text>
@@ -178,14 +200,16 @@ function GoalRow({ now, size }: { readonly now: GoalNow; readonly size: number }
           </Pressable>
         </Livens>
       </View>
-      <View>
-        <ReadToMe
-          size="tiny"
-          text={goalWords(now)}
-          sound={goalSound(now)}
-          label={`Read this goal out loud: ${title}`}
-        />
-      </View>
+      {!won && (
+        <View>
+          <ReadToMe
+            size="tiny"
+            text={goalWords(now)}
+            sound={goalSound(now)}
+            label={`Read this goal out loud: ${title}`}
+          />
+        </View>
+      )}
     </View>
   );
 }
@@ -257,6 +281,13 @@ const styles = StyleSheet.create({
 });
 
 const motion = css.create({
+  arriving: {
+    animationName: css.keyframes({
+      '0%': { opacity: 0, transform: [{ translateY: 40 }] },
+      '100%': { opacity: 1, transform: [{ translateY: 0 }] },
+    }),
+    animationDuration: '0.7s',
+  },
   dropping: {
     animationName: css.keyframes({
       '0%': { opacity: 0, transform: [{ translateY: -60 }, { scale: 0.8 }] },

@@ -1,5 +1,6 @@
 import { useController, useSuspense } from '@data-client/react';
 import { Text, useReducedMotion } from '@reactive/silk-native';
+import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -15,7 +16,7 @@ import { dashboard, openPlaces, placeWidth } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
 import { Tips } from '@/dashboard/Tips';
 import { getTipsSeen, markTipsSeen } from '@/dashboard/tipsSeen';
-import { checkGoals } from '@/goals/goals';
+import { checkGoals, getGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
@@ -66,6 +67,17 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
       <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />
     </View>
   );
+  const { toCheer } = useSuspense(getGoals);
+  const front = useIsFocused();
+  // The scroll opens by itself to check off a goal just reached (Vanessa, 12-29).
+  const cheers = front && toCheer.length > 0;
+  const [cheered, setCheered] = useState(false);
+  if (cheers !== cheered) {
+    setCheered(cheers);
+    if (cheers) setGoalOpen(true);
+  }
+  // Behind another page nothing stays open, or a goal could be checked off unseen.
+  if (!front && goalOpen) setGoalOpen(false);
   const scene = useMemo(() => sceneFor(width, Math.max(height, leastHeight)), [width, height]);
   return (
     <View style={styles.page}>
@@ -108,7 +120,8 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
           <QuickSettings time={time} onTips={fitsTips ? () => setAskedTips(true) : undefined} />
         </View>
       </ScrollView>
-      {(askedTips || !seen) && fitsTips && (
+      {/* A first goal reached is cheered before the tour. */}
+      {(askedTips || !seen) && fitsTips && !goalOpen && (
         <Tips
           scene={scene}
           time={time}

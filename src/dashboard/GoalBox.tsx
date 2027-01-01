@@ -7,7 +7,7 @@ import Animated, { css, cubicBezier } from 'react-native-reanimated';
 
 import rays from '@/assets/dashboard/rays.webp';
 import { GoalCard } from '@/goals/GoalCard';
-import { goalInfo, goalNow, goalTabs, nextGoal } from '@/goals/goalInfo';
+import { goalInfo, goalsNow, nextGoal } from '@/goals/goalInfo';
 import { getGoals, weekOf } from '@/goals/goals';
 import { useClock } from '@/modes/useMode';
 import { brand, playful, quill, reward } from '@/theme/palette';
@@ -24,10 +24,7 @@ import { GoalScroll } from './GoalScroll';
 function useMyGoal() {
   const goals = useSuspense(getGoals);
   const week = useClock(weekOf);
-  return nextGoal(
-    goalTabs.flatMap((tab) => tab.goals.map((goal) => goalNow(goals, goal, week))),
-    goals.picked,
-  );
+  return nextGoal(goalsNow(goals, week), goals.picked);
 }
 
 /**
@@ -80,9 +77,12 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const router = useRouter();
   const next = useMyGoal();
   const go = next && (goalInfo[next.goal].href as Href);
+  const { toCheer } = useSuspense(getGoals);
+  // A goal just reached is checked off on the scroll, before anything else.
   const [all, setAll] = useState(false);
+  if (!all && toCheer.length > 0) setAll(true);
   useEscape(onClose);
-  if (all) return <GoalScroll next={next?.goal} onClose={onClose} />;
+  if (all) return <GoalScroll onClose={onClose} />;
   return (
     <View style={styles.over} accessibilityViewIsModal>
       <Animated.View pointerEvents="none" style={[styles.burst, !still && motion.bursting]}>

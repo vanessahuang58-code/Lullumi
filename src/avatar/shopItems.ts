@@ -343,7 +343,7 @@ export const shopDesigns: readonly ShopDesign[] = [
     frame: 'wings',
     place: 'back',
     behind: true,
-    price: 60,
+    price: 40,
     colors: ['Dream purple', 'Dragon green', 'Ember red', 'Moonlight blue', 'Night black'],
   },
   {
