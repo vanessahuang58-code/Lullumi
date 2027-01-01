@@ -159,7 +159,7 @@ export default {
   choices: [
     {
       afterPage: 3,
-      ask: '{name}, which way should Tuck roll: past the tall pine trees or over the bumpy snow?',
+      ask: '{name}, which way should Tuck roll: over the bumpy snow or past the tall pine trees?',
       options: [
         {
           icon: '❄️',
