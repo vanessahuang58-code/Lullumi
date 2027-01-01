@@ -86,7 +86,7 @@ export function QuickSettings({
                 onTips?.();
               }}
             >
-              💡 Show the tips
+              {onTips ? '💡 Show the tips' : '💡 Tips need a taller screen'}
             </Button>
           </View>
         </SilkProvider>

@@ -24,6 +24,12 @@ jest.mock('@supabase/supabase-js', () => ({
   }),
 }));
 
+const mockHush = jest.fn();
+jest.mock('@/reading/speech', () => ({
+  ...jest.requireActual<object>('@/reading/speech'),
+  hush: () => mockHush(),
+}));
+
 const mockPush = jest.fn();
 /** Stands in for the voice: what it says, and how it stops. */
 const mockSay = jest.fn();
@@ -168,12 +174,16 @@ describe('Dashboard', () => {
     forget(tipsSeen);
     mockSession = { user: parent };
     await open('dashboard');
+    mockHush.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Close the tips' }));
     await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
+    expect(mockHush).toHaveBeenCalled();
     expect(loadSaved(tipsSeen)).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: /Show the tips/ }));
     expect(screen.getByText(tips[0]!.say)).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByTestId('tips')).toBeNull());
   });
 
   it('unrolls by itself to check off a goal just reached, then reads the next one', async () => {

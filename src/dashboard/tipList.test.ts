@@ -14,7 +14,12 @@ import {
 
 const screens = [
   { width: 320, height: 568 },
+  { width: 375, height: 548 },
   { width: 390, height: 844 },
+  { width: 600, height: 560 },
+  { width: 768, height: 560 },
+  { width: 900, height: 620 },
+  { width: 1024, height: 560 },
   { width: 768, height: 1024 },
   { width: 1024, height: 768 },
   { width: 1440, height: 900 },
@@ -26,8 +31,8 @@ function corner(at: MeasuredTarget, { width, height }: (typeof screens)[number])
   return { x, y: height - 66, width: 110, height: 48 };
 }
 
-/** The most lines of words a tip can need, with its dots. */
-const tallest = 150;
+/** The most lines of words a tip can need, with its dots and the close button over it. */
+const tallest = (width: number) => (width > 320 ? 124 : 150) + 20;
 
 const cases = screens.flatMap((screen) =>
   (['night', 'day'] as const).map((time) => ({ ...screen, time })),
@@ -48,7 +53,7 @@ describe('layTip', () => {
       expect(drawn.left).toBeGreaterThanOrEqual(0);
       expect(drawn.left + arrow.width).toBeLessThanOrEqual(screen.width);
       const room = words.bottom ?? words.top;
-      expect(room + tallest).toBeLessThanOrEqual(screen.height);
+      expect(room + tallest(words.width)).toBeLessThanOrEqual(screen.height);
     }
   });
 });

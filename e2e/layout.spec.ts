@@ -158,7 +158,26 @@ const tipTargets = [
   'Parent controls',
 ];
 
+/** Besides the phones and the tablet: a small iPhone in Safari, and low, wide windows. */
+const lowScreens = [
+  { width: 375, height: 548 },
+  { width: 768, height: 560 },
+  { width: 1024, height: 560 },
+];
+
 test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
+  await walkThroughTips(page);
+});
+
+for (const size of lowScreens) {
+  test(`the tips fit a ${size.width} by ${size.height} screen`, async ({ page }, { project }) => {
+    test.skip(project.name !== 'phone', 'The size is its own, so one device is enough.');
+    await page.setViewportSize(size);
+    await walkThroughTips(page);
+  });
+}
+
+async function walkThroughTips(page: Page) {
   if (accountsReady) await logIn(page);
   await page.goto('./dashboard');
   const { width, height } = page.viewportSize()!;
@@ -192,7 +211,7 @@ test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
     await next();
   }
   await expect(shown).toBeHidden();
-});
+}
 
 for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
