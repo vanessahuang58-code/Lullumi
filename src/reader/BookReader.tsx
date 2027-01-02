@@ -1,7 +1,7 @@
 import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { HeartButton } from '@/stories/HeartButton';
 import { useController, useSuspense } from '@data-client/react';
-import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
+import { Button, Card, Heading, Inline, Stack, Surface, Text } from '@reactive/silk-native';
 import { Link, useIsFocused } from 'expo-router';
 import { Suspense, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
@@ -15,6 +15,7 @@ import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
 import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
+import { SkyPicture } from '@/dashboard/Sky';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
@@ -74,14 +75,16 @@ import { tapSize } from '@/ui/tapSize';
 import { schoolGrades, stretchedGrade, wordStretches, type SchoolGrade } from '@/words/grades';
 
 import { BookHero } from './BookHero';
-import { BookPages, fitsInPairs, type WordsOnPage } from './BookPages';
+import { BookCover } from './BookCover';
+import { BookPages, fitsInPairs, type PageShown, type WordsOnPage } from './BookPages';
 import type { Book } from './books';
+import { toneOf } from './bookTones';
 import { wordGradeOf } from './autopilot';
 import { HowItFelt } from './HowItFelt';
 import { readerWords } from './readerWords';
 import { useFromMap, useWayBack } from './useWayBack';
-import { keepUnscrolled } from './keepUnscrolled';
 import { MovingPicture } from './MovingPicture';
+import { PageTurner, type Turn } from './PageTurner';
 import { Question } from './Question';
 import {
   bookLookOf,
@@ -262,6 +265,8 @@ function BookFlow({
   const hero = { ...settings, ...changes };
   // Saving the hero turns `startAt` to the cover while the book is open.
   const [heroFirst] = useState(startAt === 'hero');
+  /** The step the closed book opens on, until it is turned. */
+  const [opensAt, setOpensAt] = useState<number>();
   /** The word whose card is open: its plain form, and as printed for the voice. */
   const [help, setHelp] = useState({ word: '', spoken: '' });
   /** A grown-up turned the lights back on after lights-off listening. */
@@ -349,6 +354,7 @@ function BookFlow({
     setMetSteps(new Set());
     setHeardSteps(new Set());
     setReadingAlong(false);
+    setOpensAt(from);
     setPlace({ at: 'step', step: from });
     setResting(undefined);
     setRested(new Set());
@@ -356,6 +362,7 @@ function BookFlow({
 
   /** Shows a step; reaching the end finishes the book. */
   function goTo(step: number) {
+    setOpensAt(undefined);
     setPlace({ at: 'step', step });
     setResting(undefined);
     if (steps[step]?.kind === 'end') finishBook();
@@ -652,22 +659,36 @@ function BookFlow({
     />
   );
 
-  function renderStep(step: Step, at: number) {
+  const pagesOf = (step: Step | undefined): readonly PageShown[] =>
+    step?.kind === 'page'
+      ? step.pages.map((page) => ({
+          picture: book.pictures[page]!,
+          details: book.moving?.get(page + 1),
+          label: copy.pageOf(page + 1, pages.length),
+          ...wordsOn(page),
+        }))
+      : [];
+
+  const tone = toneOf(story.id);
+  function renderStep(step: Step, at: number, turn: Turn | undefined) {
     switch (step.kind) {
       case 'page': {
         return (
           <BookPages
-            pages={step.pages.map((page) => ({
-              picture: book.pictures[page]!,
-              details: book.moving?.get(page + 1),
-              label: copy.pageOf(page + 1, pages.length),
-              ...wordsOn(page),
-            }))}
+            tone={tone}
+            pages={pagesOf(step)}
+            turning={turn && { other: pagesOf(shown[turn.other]), to: turn.to }}
             look={bookLook}
             night={night}
             onWord={openWord}
             markNewWords={english}
             saved={savedWords}
+            read={step.pages[0]! / pages.length}
+            cover={
+              at === opensAt ? (
+                <BookCover picture={book.pictures[0]!} title={story.title} tone={tone} />
+              ) : undefined
+            }
             hear={hear}
           />
         );
@@ -826,23 +847,19 @@ function BookFlow({
 
   return (
     <Surface elevation="flat" radius="none" style={styles.fill}>
-      <Pager.Root
-        ref={keepUnscrolled}
-        value={String(current)}
-        onValueChange={(value) => turnTo(Number(value))}
-        style={styles.fill}
+      <SkyPicture at={night ? 'night' : 'day'} />
+      <PageTurner
+        current={current}
+        count={shown.length}
+        hasPage={(at) => shown[at]?.kind === 'page'}
+        onTurn={turnTo}
       >
-        {shown.map((step, at) => (
-          <Pager.Page key={at} value={String(at)} style={styles.fill}>
-            <Page
-              pictureFirst={step.kind === 'page'}
-              wide={step.kind === 'page' && bookLook !== 'picture' && 'open'}
-            >
-              {renderStep(step, at)}
-            </Page>
-          </Pager.Page>
-        ))}
-      </Pager.Root>
+        {(at, turn) => {
+          const step = shown[at]!;
+          const content = renderStep(step, at, turn);
+          return step.kind === 'page' ? content : <Page>{content}</Page>;
+        }}
+      </PageTurner>
       <Inline justify="between" align="center" style={styles.bar} {...tapSounds.quiet}>
         <Button
           variant="ghost"

@@ -12,7 +12,10 @@ import { Astronaut, astronautHand } from '@/avatar/Astronaut';
 import { getAvatarLook } from '@/avatar/look';
 import { crewPictures } from '@/crew/friends';
 import type { GalaxyStar } from '@/crew/storyGalaxy';
-import { brand, lumiverse, reward } from '@/theme/palette';
+import { BookCover } from '@/reader/BookCover';
+import { toneOf } from '@/reader/bookTones';
+import { OpenBook, useSpread } from '@/reader/OpenBook';
+import { brand, lumiverse } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 
 import { afloat } from './afloat';
@@ -60,7 +63,7 @@ export function OrbTouch({
     return (
       <View style={styles.page}>
         {sky}
-        <OpenBook star={star} onClose={onClose} />
+        <IntroBook star={star} onClose={onClose} />
         {!still && <Animated.View pointerEvents="none" style={[styles.light, motion.clearing]} />}
       </View>
     );
@@ -160,72 +163,49 @@ export function OrbTouch({
 }
 
 /** The book, its cover swinging open on what the story is about. */
-function OpenBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
-  const still = useReducedMotion();
+function IntroBook({ star, onClose }: { readonly star: GalaxyStar; readonly onClose: () => void }) {
   const { width, height } = useWindowDimensions();
-  const tall = height > width;
-  const page = tall
-    ? { width: Math.min(width - 48, 420), height: Math.min(height * 0.66, 560) }
-    : { width: Math.min(width * 0.36, height * 0.62), height: Math.min(height * 0.72, 640) };
+  const spread = useSpread(false);
+  const tone = toneOf(star.story);
+  const page = spread
+    ? { width: Math.min(width * 0.72, height * 1.3), height: Math.min(height * 0.74, 640) }
+    : { width: Math.min(width - 60, 430), height: Math.min(height * 0.74, 640) };
   return (
     <View style={styles.reading}>
-      <Animated.View
-        style={[
-          { width: page.width, height: page.height },
-          !tall && { left: page.width / 2 },
-          !still && !tall && motion.settling,
-        ]}
-      >
-        <View style={[styles.paper, StyleSheet.absoluteFill]}>
-          {/* While the child's name loads, only the paper under the cover waits. */}
-          <Suspense fallback={null}>
-            <BookIntro star={star} padding={28} />
-          </Suspense>
-        </View>
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            StyleSheet.absoluteFill,
-            styles.cover,
-            !tall && styles.twoSided,
-            still ? (tall ? styles.gone : styles.turned) : tall ? motion.lifting : motion.opening,
-          ]}
-        >
-          <Face picture={star.cover} title={star.title} />
-          {!tall && (
-            <View style={[StyleSheet.absoluteFill, styles.back]}>
-              <Face picture={star.cover} />
-            </View>
-          )}
-        </Animated.View>
-      </Animated.View>
+      <View style={page}>
+        <OpenBook
+          tone={tone}
+          spread={spread}
+          left={
+            spread && (
+              <Image
+                source={star.cover}
+                contentFit="cover"
+                accessible={false}
+                style={styles.painting}
+              />
+            )
+          }
+          right={
+            // While the child's name loads, only the paper under the cover waits.
+            <Suspense fallback={null}>
+              <BookIntro star={star} padding={spread ? 40 : 30} />
+            </Suspense>
+          }
+          rightToItsEdge
+          cover={
+            <BookCover
+              tone={tone}
+              picture={star.cover}
+              title={star.title}
+              lettering={lumiverse.title}
+            />
+          }
+        />
+      </View>
       <Pressable accessibilityRole="button" onPress={onClose} style={styles.close}>
         <Text style={styles.closeWords}>‹ Back to the planets</Text>
       </Pressable>
-    </View>
-  );
-}
-
-function Face({
-  picture,
-  title,
-}: {
-  readonly picture: GalaxyStar['cover'];
-  readonly title?: string;
-}) {
-  return (
-    <View style={[styles.face, title === undefined && styles.inside]}>
-      <Image
-        source={picture}
-        contentFit="cover"
-        accessible={false}
-        style={StyleSheet.absoluteFill}
-      />
-      {title !== undefined && (
-        <View style={styles.coverPlate}>
-          <Text style={styles.coverTitle}>{title}</Text>
-        </View>
-      )}
     </View>
   );
 }
@@ -280,45 +260,8 @@ const styles = StyleSheet.create({
       'radial-gradient(closest-side, #ffffff 0, #fff6dc 35%, rgba(255, 214, 150, 0.7) 62%, transparent)',
   },
   light: { ...StyleSheet.absoluteFill, backgroundColor: '#fffaf0', opacity: 0 },
-  reading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22 },
-  paper: {
-    borderRadius: 18,
-    backgroundImage: 'linear-gradient(90deg, #ecd9b4 0, #fff6e2 9%, #fff9ec)',
-    boxShadow: '0 18px 50px rgba(8, 2, 50, 0.55), 0 0 60px rgba(255, 214, 150, 0.5)',
-  },
-  cover: { transformOrigin: '0% 50%' },
-  // Only a cover whose back shows needs it.
-  twoSided: { transformStyle: 'preserve-3d' } as object,
-  turned: { transform: [{ perspective: 1600 }, { rotateY: '-180deg' }] },
-  gone: { opacity: 0 },
-  face: {
-    ...StyleSheet.absoluteFill,
-    overflow: 'hidden',
-    borderRadius: 18,
-    borderWidth: 5,
-    borderColor: reward.star,
-    backfaceVisibility: 'hidden',
-    backgroundColor: '#24126e',
-  },
-  inside: { borderColor: '#fff6e2', borderWidth: 12 },
-  back: { transform: [{ rotateY: '180deg' }], backfaceVisibility: 'hidden' },
-  coverPlate: {
-    position: 'absolute',
-    left: 16,
-    right: 16,
-    bottom: 18,
-    padding: 12,
-    borderRadius: 18,
-    backgroundColor: 'rgba(30, 16, 92, 0.86)',
-  },
-  coverTitle: {
-    fontFamily: lumiverse.title,
-    fontWeight: 600,
-    fontSize: 24,
-    lineHeight: 30,
-    textAlign: 'center',
-    color: '#ffffff',
-  },
+  reading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 34 },
+  painting: { width: '100%', aspectRatio: 1, borderRadius: 14 },
   close: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 18 },
   closeWords: { fontFamily: lumiverse.words, fontSize: 18, color: brand.moonlight },
 });
@@ -411,39 +354,6 @@ const motion = css.create({
   clearing: {
     animationName: css.keyframes({ '0%': { opacity: 1 }, '100%': { opacity: 0 } }),
     animationDuration: '1.1s',
-    animationTimingFunction: softly,
-    animationFillMode: 'both',
-  },
-  opening: {
-    animationName: css.keyframes({
-      '0%': { transform: [{ perspective: 1600 }, { rotateY: '0deg' }] },
-      '100%': { transform: [{ perspective: 1600 }, { rotateY: '-180deg' }] },
-    }),
-    animationDuration: '1.9s',
-    animationDelay: '0.9s',
-    animationTimingFunction: softly,
-    animationFillMode: 'both',
-  },
-  // A tall window has no room for a second page, so the cover swings away.
-  lifting: {
-    animationName: css.keyframes({
-      '0%': { opacity: 1, transform: [{ perspective: 1600 }, { rotateY: '0deg' }] },
-      '70%': { opacity: 1, transform: [{ perspective: 1600 }, { rotateY: '-80deg' }] },
-      '100%': { opacity: 0, transform: [{ perspective: 1600 }, { rotateY: '-100deg' }] },
-    }),
-    animationDuration: '1.7s',
-    animationDelay: '0.9s',
-    animationTimingFunction: softly,
-    animationFillMode: 'both',
-  },
-  // The closed book is in the middle; opening, it moves over for its second page.
-  settling: {
-    animationName: css.keyframes({
-      '0%': { transform: [{ translateX: '-50%' }] },
-      '100%': { transform: [{ translateX: '0%' }] },
-    }),
-    animationDuration: '1.9s',
-    animationDelay: '0.9s',
     animationTimingFunction: softly,
     animationFillMode: 'both',
   },

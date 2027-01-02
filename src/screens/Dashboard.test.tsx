@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { setSoundsOff } from '@/crew/sounds';
 import { galaxyStars, markStoryRead } from '@/crew/storyGalaxy';
-import { openPlaces, places } from '@/dashboard/places';
+import { openPlaces } from '@/dashboard/places';
 import { tips } from '@/dashboard/tipList';
 import { tipsSeen } from '@/dashboard/tipsSeen';
 import { checkGoals } from '@/goals/goals';

@@ -13,23 +13,16 @@ import { fluid } from './wide';
 /** A scrolling screen on the theme's surface, its content in one centered column. */
 export function Page({
   children,
-  pictureFirst = false,
   wide = false,
 }: {
   readonly children: ReactNode;
-  /** Opens with a picture, which may run under the music button. */
-  readonly pictureFirst?: boolean;
-  /**
-   * Uses more of a big screen, for a picture beside its choices; an 'open' book
-   * takes all it can, in the middle of the screen.
-   */
-  readonly wide?: boolean | 'open';
+  /** Uses more of a big screen, for a picture beside its choices. */
+  readonly wide?: boolean;
 }) {
-  const open = wide === 'open';
   return (
     <Surface elevation="flat" radius="none" style={styles.page}>
-      <ScrollView contentContainerStyle={open && styles.middle}>
-        <Column underCorner={pictureFirst} style={open ? styles.open : wide && styles.beside}>
+      <ScrollView>
+        <Column belowCorner style={wide && styles.beside}>
           {children}
         </Column>
         <MusicCorner />
@@ -92,17 +85,17 @@ export function BandPage({ children }: { readonly children: ReactNode }) {
 
 function Column({
   children,
-  underCorner = false,
+  belowCorner = false,
   underBar = false,
   style,
 }: {
   readonly children: ReactNode;
-  readonly underCorner?: boolean;
+  readonly belowCorner?: boolean;
   readonly underBar?: boolean;
   readonly style?: StyleProp<ViewStyle>;
 }) {
   return (
-    <View style={[styles.margins, !underCorner && styles.belowCorner, underBar && styles.belowBar]}>
+    <View style={[styles.margins, belowCorner && styles.belowCorner, underBar && styles.belowBar]}>
       <View style={[styles.column, style]}>{children}</View>
     </View>
   );
@@ -112,7 +105,6 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   // As tall as the window even with little in it, so its last band can reach the bottom.
   whole: { flexGrow: 1 },
-  middle: { flexGrow: 1, justifyContent: 'center' },
   margins: { alignItems: 'center', padding: 16, paddingBottom: 40 },
   // Clears the music button.
   belowCorner: { paddingTop: 60 },
@@ -120,6 +112,5 @@ const styles = StyleSheet.create({
   column: { width: '100%', maxWidth: 760 },
   roomy: { maxWidth: fluid(760, 50, 940) },
   beside: { maxWidth: 1080 },
-  open: { maxWidth: 1560 },
   wide: { maxWidth: fluid(760, 88, 1560) },
 });
