@@ -118,6 +118,7 @@
 "Ozwin stares at his paw for a long time.": ["78cc7e634edd28474df45eb18f3ccfdf"],
 "Party at six!”": ["a7bed4e8e4ec4fa19b42cdec82daf1e2"],
 "Please join our side and help us chase them off by teatime!": ["99ca81c2553aeaeed7505c5e8c77250c"],
+"Put it down, {name}.": ["bb532f2acee7084564ac723800ade599", 0.15, "{name}."],
 "QUESTION TWO: Why does a bulldozer have tracks, not wheels?": ["b7d82b4eb9f8efe0bef128b41c535ff3"],
 "Querk holds one up, and the antenna slowly, slowly curls into a question mark.": ["48663f9c0a38b417fd417edb546f5b62"],
 "Rules.": ["17b9b840c74fdb9074067dcfada4ed24"],

@@ -185,6 +185,7 @@
 "Then somebody else laughs.": ["f766033fcfac5e952cfb71621ad28a21"],
 "Then the friends climb up and out of the quilt, one after another.": ["6ca4db7ae877a8b7365a0bbbade60365"],
 "Then they find the biscuits in pocket sixty-two.": ["522b70b538784c3ef327e299812af190"],
+"They all listen.": ["02f1b97ac6c1b4b71209c6068d2fa22c"],
 "They climb up the slippery soap.": ["5f11c23b11312c78aade301ec75bc995"],
 "They eat latkes and watch the candles glow.": ["491a213580d6a60813c619e5d36c94f0"],
 "They have a sparkly rainbow party!": ["bf217e29f4fefde8f6a5ddd2d9b09125"],
@@ -307,6 +308,7 @@
 "“What are you looking for?” asked {name}.": ["9ef5029084cf0f4730619d9393eb0a73", 0.02, "{name}."],
 "“Whoever finds the bean has to buy next year’s cake!”": ["b8293f2c38286b21d422483a42a6e8cb"],
 "“You can say no.”": ["a3fadcd6b737d9067c04ff790b24169a"],
+"“You can’t borrow a friend.": ["2a439a4b042b46491ca602d6b682d14f"],
 "“You’re the front of something!”": ["40878fc4ad854b1054875d3f5d420d9d"],
 "": []
 }

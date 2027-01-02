@@ -250,6 +250,7 @@
 "{name} does a little happy dance, and the crowd claps along.": ["{name}", 0.02, "d0edf61a9c759db913b1089a0037a711"],
 "{name} finds a round shiny thing.": ["{name}", 0.02, "c10c164875d8f6a142117a7f772d1065"],
 "{name} has brought a dreidel from home.": ["{name}", 0.02, "3694e3b9b3d4f6bd6cb0ae4bf8c6e02e"],
+"{name} stands as still as a tree.": ["{name}", 0.02, "a72ef78244dbcb33a7fb53eada33c4d7"],
 "{name} turns around and spots it at once.": ["{name}", 0.02, "ecc256d0d10c8fb4865e0a64bbbee98c"],
 "{name} whispers, “How would you feel if a friend forgot about you?”": ["{name}", 0.02, "415cd49b2b038e5fd89cc941280e3ac6"],
 "“Are those hats or houses?”": ["de770459dcb2f14ee65bc3bb426ef98c"],

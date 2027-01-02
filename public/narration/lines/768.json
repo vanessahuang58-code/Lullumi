@@ -252,6 +252,7 @@
 "{name} sits down in the grass and thinks very hard.": ["{name}", 0.02, "e54c1c37fdee2ea3fd929515bb9da9f6"],
 "{name} spots a warm, glowing door in the ground that smells of soup.": ["{name}", 0.02, "8d0ba50b7889dcd0f79556505167bd3d"],
 "{name} stands as still as a coat on a hook.": ["{name}", 0.02, "54ff1411fd85740b389af729eed2432a"],
+"{name} thinks about it for quite a while.": ["{name}", 0.04, "adf449634f0c06f959e424d09df463e4"],
 "{name} twists an acorn knob.": ["{name}", 0.03, "f5ab23f484bc9458ff096da1a43b6d51"],
 "{name}, Lumi and Dream go for a long walk to Echo Canyon.": ["{name}", 0.15, "331d8bdcfb1a85972af487a68ef66f91"],
 "{name}, this is a disaster.": ["{name}", 0.15, "c42563cef1496aa82f2866a2f8726f76"],

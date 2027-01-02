@@ -82,6 +82,7 @@
 "Letters!": ["44d36c368b73103a78949f0372144146"],
 "Look at all the potatoes!": ["debc27c4679dae48de17278783a4a02d"],
 "Love, Duncombe, Gusset and Braxton.”": ["52c41903a96e3fc35dc4d366cc4de8b9"],
+"Luckily, I’ve got a spare.": ["c0e8e6746f0f0fbfcd64b306d4d7ae74"],
 "Ludmila has the Star Courier, a little wooden runner with winged boots and a star-shaped letter, found long ago in her attic.": ["cac25ca64a89fcc33ba7212073951ca8"],
 "Lumi picks up the phone, and listens.": ["546cd1a8e9bb86ce03d974b49f7a511d"],
 "Luna, turn the wheel so the water comes out!”": ["b2fd060ae1597574997d115b2835d5a0"],
@@ -284,6 +285,7 @@
 "“I know.": ["c209f9316bec1dc561262022083e2200"],
 "“It looks a bit like… a whale!”": ["2af0ea621cd860405702b783ac4e3bf3"],
 "“I’m a FROG!”": ["86886d4199ac2a4a7516cfa355ccf61c"],
+"“Ma’am,” she says.": ["dad573269af3435820d2413e9e2824e4"],
 "“My treasure is this pretty pink light!” says Apricotta.": ["e8f27f20d9d8403ef8016183e497883c"],
 "“NO SHELLS!”": ["087949d7c5945ef1092e4b413a07fb51"],
 "“No smalls past this gate!”": ["b7b0d1dde5aea4640979683cbd37fe93"],
@@ -301,6 +303,7 @@
 "“Why would I?” says the flamingo.": ["e25e39f0dc5ca2457037c46251181932"],
 "“Yo ho ho!” shouts {name}, and the toy whale squirts a fountain to celebrate.": ["d8bca58b3cbb672382cca324241aa8e5", 0.02, "{name}", 0.15, "618a0e199f4f8de08546617f6b3a75dd"],
 "“You don’t have to play tricks,” says {name}.": ["8650e30ca84858102cfdc4c1377a6ee8", 0.02, "{name}."],
+"“You said ‘no ponds’,” says {name}.": ["9a377905fe2f0edcfd043be02dd73d89", 0.02, "{name}."],
 "“—EW YEAR!” shouts the mayor, and then he has to lie down.": ["a0df712df0c836f383393ed84d6c2ae4"],
 "": []
 }

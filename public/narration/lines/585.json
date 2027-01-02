@@ -295,6 +295,7 @@
 "“Ding, dang, dong” is part of a song that everyone in France knows!": ["68280e07dc86f5ee21f1adfd944b109a"],
 "“Doodle!": ["4709013694296ea6e1b04757f9930fdc"],
 "“Easy.": ["2c370d08bac8639b13b7110c3ecb75cf"],
+"“Excuse me, Expert,” says {name} to the book.": ["32ea0b3c59962c1d9263db6ca42970d5", 0.02, "{name}", 0.02, "bf7810f8391d90fd3ce6e458fc5d3552"],
 "“Hedgehogs wake up when the sun goes to…”": ["e32d6cf087af7d462f05ac5f53436a47"],
 "“Hello, whale!” they shout, and the whale waves a flipper.": ["7f642846561b979c12b5a62f2bb48812"],
 "“I am not a rope,” sniffs Cyril.": ["2be9fe6b0d3fc867052db58fbacef65d"],

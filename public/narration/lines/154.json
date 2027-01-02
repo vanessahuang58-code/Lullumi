@@ -267,6 +267,7 @@
 "“They’ve got a bakery.": ["6f99787ac1c830c55ab581f414c90200"],
 "“Tomorrow I’ll build it!": ["35d5278898ff0ab928199f1ea73e8fc4"],
 "“We must reach it before sunrise, or all is lost!”": ["5b8f313431a1"],
+"“We’ve been SHOUTING,” says {name}.": ["31bf694aa627e6ab12a50316bd911724", 0.02, "{name}."],
 "“You want to sing with us!”": ["a11129bf41520113cabbc9edcc908718"],
 "": []
 }

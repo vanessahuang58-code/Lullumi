@@ -236,6 +236,7 @@
 "{name} goes red, all the way up.": ["{name}", 0.02, "87572a5cae3780185584cc3aa405e345"],
 "{name} hears “hic!” under the stove.": ["{name}", 0.02, "574c15027497ba0a5b89b2601ddbf957"],
 "{name} looks at the net.": ["{name}", 0.02, "b2112693dca944b472006e1c441a8e13"],
+"{name} sits down, and looks at the whole heap.": ["{name}", 0.02, "b460219d7d26f903fe5e614b7143023e"],
 "{name} spots them.": ["{name}", 0.02, "dbb4ed476dca1496bebfbe9ebd7fce46"],
 "{name} walks with Orson the big bull.": ["{name}", 0.02, "f20c64f1252202ef80c6ca7cd9ce6777"],
 "{name}, this is Bartrum Hushmane, a big golden lion with a big golden mane.": ["{name}", 0.15, "babd5d16b0bd428fa2d389b7cfce1ef7"],

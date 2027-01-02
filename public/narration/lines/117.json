@@ -73,6 +73,7 @@
 "It feels cool and smooth in Lumi’s paws, like a round, polished pebble made entirely of music.": ["ba54f4cbc0f0"],
 "It gets soft, and it sinks.": ["3ece0eecc62b4c338818f976d765739d"],
 "It just wanted something to climb,” says {name}.": ["222b25a43230b003199470d287b7369d", 0.02, "{name}."],
+"It pops up at {name}’s feet.": ["2ed4cef622af721362c414805340f67e", 0.02, "{name}’s", 0.02, "e12879c8fa97d842ed63cd8d9ca7b698"],
 "Item 3: say thank you to {name}.": ["1f2a84117d26a2376669fdc113cb0726", 0.02, "{name}."],
 "It’s an elevator shaped like a sleepy cat, with wire whiskers and a fluffy tail, and it purrs.": ["299979ee711f41d478e4b2be7ad9c6e0"],
 "It’s called evaporation.": ["d24e57b7e3d3a377b7e6665785a090e5"],
