@@ -40,6 +40,7 @@
 "But it goes SQUEAK!": ["100185aebb5e9424c7a9ce948ed32da6"],
 "By teatime, the tail has wrapped itself around the whole house, like a giant purple ribbon on a birthday present.": ["b34ac040b724bca9e8c5f4eabbac1772"],
 "Case closed, very softly.": ["7c82c1e709b8b547cead4977394bf0e1"],
+"Chapter One: The Lamp in the Water.": ["35a8f0f334ae1e61aa98de300231b4f5"],
 "Clue 3: the field is hard and weedy.": ["eaec9208f6c08111c65f2689a63b5de7"],
 "Colors burst back into the room.": ["ff3074141fda2a34ea967feb575e6913"],
 "Come with me, {name}, to Glimmerfoam Bay, where the soft sand meets the silver sea, and a tall striped lighthouse blinks hello, hello, hello, all night long under two shy little moons and a sky full of freckly stars.": ["07898ce8d9ccc239cf6259f091048117", 0.15, "{name}", 0.15, "d34c676347eb54f75647cdbdc15ed1b7"],
@@ -155,6 +156,7 @@
 "Standing up meant “Come and chat!”": ["4b67b3d75e580982f470e80e886b4ddf"],
 "Tear it into pieces?": ["ccf3dcbcf2db1d9489d4516ea79c21bd"],
 "That night, the roar curls up inside Rory and goes to sleep.": ["a8a218432ac242c85b2acb8e92232fe3"],
+"That’s when the sound begins, or perhaps it has been there all along, under the wind and the ducks and the talking.": ["b244d5597da659b300aba93fa5359417"],
 "The Biggest Alarm Clock Ever Built.": ["51fe9573f6add2a79f3e6f63368ec99a"],
 "The Day It Rained Juice.": ["515db7a6317c9789a6622052599f55d1"],
 "The Enormous Book with a Bookmark.": ["e456443cdae85684b6d2f3910723649e"],
@@ -188,6 +190,7 @@
 "They sit on top of the hill to watch the stars.": ["b4b8b1c1c91c7e3e830af8a6f1b994f3"],
 "They spin the weathervane on the bakery roof round and round like a top.": ["45a4d9d70a0b73e15dae6ae7c148440b"],
 "They test it, crash it, fix it and test it again.": ["41f268d61b975744321cc8a87eac66ec"],
+"This is somebody with an eraser, starting at one end.": ["78fb738e078bed102a609972efde6ed5"],
 "Tiny stomps in.": ["d6ee1c803d74aebf8ffa6b541109fa04"],
 "Tonight I’m not a book.": ["38844135d4b0b5987cbf2012e2a10a78"],
 "Too hard.": ["c5e3f8d4512a325aa65982801ce226ff"],
@@ -291,6 +294,7 @@
 "“Righto!” says Nana.": ["3528b17089bee893f8ae859060d1179d"],
 "“Scared?": ["458856aa14a247aa53543f72be7f7552"],
 "“Sleep next door.”": ["d085ec4a34b05431acea952fc875f084"],
+"“So light!": ["6812dbbb0559bc2610fbc352eb781003"],
 "“Ten more minutes,” says Mum, “then bed.": ["b2929cf35db776ca54d6e9c95ef7c2fc"],
 "“This step was NOT in the guide,” he grumbles.": ["71cc2b766519beb9067af8012dc3bd1b"],
 "“Two,” says Moose, very quietly.": ["0fb3dab50e82f1995efc2c62e8b31589"],
@@ -298,5 +302,6 @@
 "“When I was a very little mole, they sang every single morning,” says Grandpa Fern.": ["3b21ddefa84f709d75c9639ee444b8d0"],
 "“Where did you hide it, Grandpa?” they beg.": ["ce00492a0340fe656f21acbfc0f6d3d3"],
 "“Whose is it?”": ["184e2d6158e4e46d80f1ede5406640ae"],
+"“Why did you run?”": ["3b05d7504aad1209c5e0eb40ac9281f1"],
 "": []
 }

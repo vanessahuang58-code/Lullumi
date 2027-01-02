@@ -72,6 +72,7 @@
 "It was just there to look pretty!": ["38278f6436761e3338e8c32cd2236e8e"],
 "It’s New York!": ["e6a1c3eebe676d2988da913ee961558f"],
 "It’s all true.”": ["77e068a7a5fb744b8a09a6791aaae61a"],
+"It’s strange how loud an empty hook can be.": ["d00bcc6a4104d0dbab9a1f40d8d55d85"],
 "Kids are scared of monsters.": ["2487bc5892b692217969692ca4c4647f"],
 "Little by little, the whole sky turns plain and gray, and people below look up and wonder why.": ["1ea9ef7a9f4a894bf9a9a321d1eaea28"],
 "Ludovica reads her notes again: careless, messy, not looking.": ["e051e0916cdd43bae5bc61cb850915fe"],
@@ -237,7 +238,9 @@
 "“But you are the very best dolphin.": ["8947b8923c7bca0486b866dcda32c766"],
 "“Dear Hartley, I can’t find you, and I can’t find Sweetpaw.": ["50d1a8987d5182d82e22b386d742e229"],
 "“Drop in a pebble.": ["16e77dac28eb18e197dbde6488e8446e"],
+"“He’s a machine that cleans the floor.": ["cdb6366f92cbf8d5cacf51f1b4ef43eb"],
 "“Higher!” says Ms. Nibbs.": ["630be1b5807981a3d09ebfc5c36b029f"],
+"“Hit it.”": ["faf98695634fe20d4d964c7b92f10bae"],
 "“Hmph,” says the eagle.": ["30c31a6791c4a5453f6cfde811962ad4"],
 "“Hmph,” says the tree, smiling a little.": ["ce6f317562e84266f91269e39cd3e79f"],
 "“I know when you can meet!” says {name}.": ["a27140d70918585bc63437394cef89be", 0.02, "{name}."],
@@ -252,6 +255,7 @@
 "“Look, Tib,” says {name} gently.": ["fcc634752b960dc2622e88c741b75f82", 0.02, "{name}", 0.02, "449e3f3d9775e116cfc2ed9c86cf7de3"],
 "“Monday?": ["77a43430e13c23dcba092e3315aaf3f9"],
 "“My prickles are itchy, and this moss is terribly lumpy!”": ["a029c9f30e58b5d65a7a2da2a10cde2c"],
+"“My question is, what is the sea like?”": ["21306a6bca15e13c5d0f563f0f4d1419"],
 "“No, thank you!” says Nana kindly.": ["0bb89d49ecf66684e2629a7d80fbe763"],
 "“Not for weeks.": ["966277442f50c72ee5428449810a09a9"],
 "“Now breathe out slowly.": ["cc1178cd1aec6e7c3ed44068a658bc16"],
@@ -271,5 +275,6 @@
 "“Which side?” says the mayor.": ["50511c16134b6afd249718659f0ef751"],
 "“Who’s hungry?” sings Hedda, as loud as she likes.": ["e786771f1500034d0169a5c5949e6539"],
 "“Yes, yes, I promise!” says Marigold quickly.": ["128c437e9af46cf8201445030896e833"],
+"“You’ve helped everybody else.": ["fb44aa553810cb194b6cd5801af57a58"],
 "": []
 }

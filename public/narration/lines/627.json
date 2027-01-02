@@ -259,6 +259,7 @@
 "{name} and Luna drift down a quiet river.": ["{name}", 0.02, "77a0b465b0ce767baba5da201747364f"],
 "{name} hangs up a new sign: SHH.": ["{name}", 0.02, "0bc3f8171ee3260bc456db9e8ef78015"],
 "{name} helps hide the pages.": ["{name}", 0.02, "4d16fc508cf06b8576287e50c053be4b"],
+"{name} kneels, and looks into the water.": ["{name}", 0.02, "55734be71384ccfe3b10b0e096324601"],
 "{name} looks under the chairs, in the baskets, behind the soap boxes, even inside the lost-and-found bin, which has one mitten and a trumpet in it.": ["{name}", 0.02, "c4e0edc45b8bada74aab28b2977cb036"],
 "{name} looks up at Hushford.": ["{name}", 0.02, "a83d59a139cc289785c6bd97f5009bea"],
 "{name} looks where the light was, and there’s only fence.": ["{name}", 0.02, "eb967c1858274c41f7666cb258382eb9"],
@@ -292,5 +293,6 @@
 "“What are they doing?” asks {name}.": ["f0a6c2df4b57db42659b32e404809ed2", 0.02, "{name}."],
 "“Worst day in the whole history of cats!”": ["de433f57e9c18224d3c7ea0aacd10733"],
 "“You.”": ["2d899c72d9c57f62397fcddc7ca38644"],
+"“‘One look from the Red Eye,’” reads Voola, “‘and every car sits down like a good dog.’” The people in the cars wave.": ["156acc15cd71025fc316c27d10a52bae"],
 "": []
 }

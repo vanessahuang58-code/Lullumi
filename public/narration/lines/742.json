@@ -102,6 +102,7 @@
 "Now that’s true.": ["25457fd2256af9d62f902bddfd23e620"],
 "Oh, Sofía.": ["c5a49200504cb369efe37fd804de21ed"],
 "On the beach, {name} finds a giant flowery teacup with a lid and a propeller.": ["948ca9a540a9671fe1c560cd5642a84b", 0.15, "{name}", 0.02, "dc115bd442af6c92d82eedb4742cc7b0"],
+"On the floor are silver footprints.": ["db87f1842434c7f06db587278b425af6"],
 "One big book could take a writer months, so books cost a great deal and most people never owned one.": ["9b09f3e49b31c2bf5ee70b0806a235a2"],
 "One last cast.": ["fe0e1eb2f3fdfa2839e41df366a118c9"],
 "One list, two lists, three, four.": ["e880890408a9aa70ff3b948e60f156fd"],
@@ -289,6 +290,7 @@
 "“Mountain, mountain, what will you make?”": ["0607e36ec16ee0c98907a413e4319fb1"],
 "“Not hungry?": ["2d50d31a1e330aaae5e557df76481b79"],
 "“Now we breathe,” says Lumi.": ["4a35b8ab20ad648f77109bf8f57cb511"],
+"“Ooo!” says the baby, bobbing at the end of the string, and stretching out both arms.": ["e25aa80d77da747cff94a71e5189da49"],
 "“Please help, Mr. Breezeby,” he mumbles.": ["2e86fbcbc190f4a7784738547a3d8307"],
 "“Put all the lanterns in the window, up high.": ["6f58ca806f77f19bb2da7f27a49aba0b"],
 "“Taxi!” calls Grandma, waving her enormous handbag.": ["41f9b140df5eb44791c1ebb83dc8ab1d"],
@@ -305,6 +307,7 @@
 "“Wow!” says Swoopsy.": ["66132d5fc84aeea2519fb616836dcfe3"],
 "“Yes,” says Magnus, from under the bed.": ["5f7a3ebf4ed61990113f24cf4be6dba4"],
 "“You can dream and count too, {name},” whispers Lulu, glowing her warmest glow.": ["75473167eb4a04951c4353ef5e35831b", 0.15, "{name}", 0.35, "879b98f3fcd326827edab89865f92ab2"],
+"“You can’t have my name.": ["c334ac3539e396ce9198808bc8e11d6c"],
 "“Your light led me home!”": ["3faff8aa4465b0ce7720f21e4fa35efe"],
 "“…nine, ten, eleven.”": ["09f78493f6267f4f9f36ce54efc22a2d"],
 "": []

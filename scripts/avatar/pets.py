@@ -113,6 +113,7 @@ FRIENDS = {
     ),
     'mouse': dict(
         cut='cheddar',
+        far_lashes=[(-56, 8.5), (-32, 8)],
         eye=[(142, 135), (138, 118), (145, 98), (166, 86), (186, 92), (204, 128), (192, 135), (166, 135)],
         irises=[(180, 113, 20, 21.5), (258.5, 100, 12, 18.5)],
         lids=[(171, 112.5, 36, 28.5, 0), (257.5, 97.5, 23, 16, 62)],
@@ -250,34 +251,61 @@ def eyes(im, irises, M, color, lens):
     return out.clip(0, 1)
 
 
-def lashes(friend, M):
+def nudge(base, im, M, lid):
+    """How far an outfit picture's eye is from where M says it is: each was painted anew."""
+    x, y, rx, ry = (float(v) for v in lid[:4])
+    w, far = (round(1.15 * v) for v in (max(rx, ry), 10))
+    u, v = np.round(np.float32([x, y]) @ M[:, :2].T + M[:, 2]).astype(int)
+    flat = lambda a: (light(a) * a[..., 3]).astype(np.float32)
+    cut = flat(cv2.warpAffine(base, M, (SIZE, SIZE)))[v - w:v + w, u - w:u + w]
+    fit = cv2.matchTemplate(flat(im)[v - w - far:v + w + far, u - w - far:u + w + far], cut, cv2.TM_CCOEFF_NORMED)
+    j, i = np.unravel_index(fit.argmax(), fit.shape)
+    return M + np.float32([[0, 0, i - far], [0, 0, j - far]])
+
+
+def lashes(friend, base, near, far):
+    """Soft lashes that grow out of the eye's own dark line: it thickens towards the
+    outer corner, where three curl up and back. The far eye gets two small ones."""
     out = np.zeros((SIZE * BIG, SIZE * BIG), np.uint8)
-    at = lambda p: M[:, :2] @ np.float32(p) + M[:, 2]
+    dark = cv2.GaussianBlur(light(base) + (1 - base[..., 3]), (0, 0), .5)
+    way = lambda deg: np.array([np.cos(np.deg2rad(deg)), np.sin(np.deg2rad(deg))])
 
-    def flick(root, angle, length, width):
-        a = np.deg2rad(angle)
-        d = np.array([np.cos(a), np.sin(a)])
-        up = np.array([0, -1])
-        t = np.linspace(0, 1, 24)[:, None]
-        c = np.array(root) + d * length * t + up * length * .38 * t ** 2
-        c = np.array([at(p) for p in c])
+    def ink(centre, size, deg, turn=0):
+        """Where the eye's dark line is, seen from its middle."""
+        d, across = way(deg), way(deg - turn)
+        edge = 1 / np.hypot(across[0] / size[0], across[1] / size[1])
+        r = np.arange(edge * .8, edge * 1.3, .25)
+        p = np.array(centre) + d * r[:, None]
+        v = cv2.remap(dark, p[:, :1].astype(np.float32), p[:, 1:].astype(np.float32), cv2.INTER_LINEAR)[:, 0]
+        return p[np.argmin(v + .004 * np.abs(r - edge))]
+
+    def taper(c, w, M=near):
+        """A stroke along the points c, as wide as w says at each."""
+        c = c @ M[:, :2].T + M[:, 2]
         g = np.gradient(c, axis=0)
-        n = np.stack([-g[:, 1], g[:, 0]], 1) / np.hypot(*g.T)[:, None]
-        w = width / 2 * (1 - t) ** .7
-        cv2.fillPoly(out, [np.round(np.vstack([c + n * w, (c - n * w)[::-1]]) * BIG).astype(np.int32)], 255, cv2.LINE_AA)
+        n = np.stack([-g[:, 1], g[:, 0]], 1) / np.hypot(*g.T)[:, None] * np.reshape(w, (-1, 1)) / 2
+        cv2.fillPoly(out, [np.round(np.vstack([c + n, (c - n)[::-1]]) * BIG).astype(np.int32)], 255, cv2.LINE_AA)
 
-    lid = np.float32(friend['eye'][:4])
-    step = np.r_[0, np.cumsum(np.hypot(*np.diff(lid, axis=0).T))]
-    on = lambda f: [np.interp(f * step[-1], step, lid[:, i]) for i in (0, 1)]
-    inward = lambda p, q: [p[0] + q[0], p[1] + q[1]]
-    for f, angle, length in ((.05, 188, 15), (.36, 208, 15), (.66, 228, 13)):
-        flick(inward(on(f), (2.5, 2)), angle, length, 5.5)
-    x, y, rx, ry = friend['irises'][1]
-    for deg, angle, length in ((-72, -52, 8), (-38, -28, 8)):
-        a = np.deg2rad(deg)
-        flick((x + rx * 1.02 * np.cos(a), y + ry * 1.02 * np.sin(a)), angle, length, 3.6)
+    def curl(root, deg, bend, length, width, M=near):
+        """One lash: it leaves the lid along deg and curls by bend on its way to the tip."""
+        t = np.linspace(0, 1, 30)
+        turn = np.deg2rad(deg + bend * t)
+        c = root + np.cumsum(np.stack([np.cos(turn), np.sin(turn)], 1), 0) * length / 30
+        taper(c, width * (1 - t) ** .8 + .5 * (1 - t), M)
+
+    x, y, rx, ry, turn = friend['lids'][0]
+    arc = np.linspace(192, 300, 40)
+    lid = np.array([ink((x, y), (rx, ry), d) for d in arc])
+    lid = np.stack([np.polyval(np.polyfit(arc - 245, lid[:, i], 4), arc - 245) for i in (0, 1)], 1)
+    taper(lid, 4.2 * np.sin(np.pi * np.linspace(.12, 1, 40)) ** .8 + .4)
+    for deg, lean, length in friend.get('lashes', ((202, -18, 11), (221, -12, 12.5), (241, -6, 11))):
+        root = np.array([np.interp(deg, arc, lid[:, i]) for i in (0, 1)])
+        curl(root, deg + lean, 48, length, 4.4)
+    x, y, rx, ry, turn = friend['lids'][1]
+    for deg, length in friend.get('far_lashes', ((-76, 9), (-46, 8.5))):
+        curl(ink((x, y), (rx, ry), deg, turn), deg + 22, -60, length, 3.6, far)
     m = cv2.resize(out, (SIZE, SIZE), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-    return np.dstack([np.broadcast_to(np.array([.15, .07, .2], np.float32), (SIZE, SIZE, 3)), m])
+    return np.dstack([np.broadcast_to(np.array([.13, .07, .09], np.float32), (SIZE, SIZE, 3)), m])
 
 
 def closed(im, lids, ink):
@@ -335,7 +363,7 @@ def layers(friend, variant):
     ink_free = np.clip((light(im) - .16) / .08, 0, 1)
     fur = body * ink_free * (1 - eye) * (1 - draw([patch(*far)], M))
     frames = [eyes(im, friend['irises'], M, color, np.maximum(cv2.erode(eye, np.ones((3, 3), np.uint8)), draw([patch(*far)], M))) for _, color in EYES]
-    frames.append(lashes(friend, M))
+    frames.append(lashes(friend, base, *(nudge(base, im, M, lid) if variant else M for lid in friend['lids'])))
     frames += [recolor(im, draw(shapes, M) * fur, color) for color, shapes in friend['marks'].values()]
     frames.append(cv2.warpAffine(closed(base, friend['lids'], rgb(friend.get('shut_line', '#3E2020'))), M, (SIZE, SIZE)))
     return np.vstack(frames).clip(0, 1), n

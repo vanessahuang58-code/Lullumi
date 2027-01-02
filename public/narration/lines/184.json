@@ -77,6 +77,7 @@
 "In the morning: one more golden egg, warm as toast and shiny as a spoon.": ["f2aae3fe9a61c7c3e6c6be4577a3d999"],
 "It is enormous.": ["3f25e373f0373dadcdfd130abacf41c2"],
 "It is only about as long as a pencil!": ["958ae40fdfa5f021290c049f92b71391"],
+"It isn’t like meeting a twin.": ["5eebb353a944bd9620cb513252a36b89"],
 "It lands in the pond!": ["1fbaea187f76236bb2c7c3c3e5a4fcc1"],
 "It’s Ramadan in Cairo, in Egypt, and the whole city glows at night.": ["93dde343ef73c21b6b4aee64c36b4af0"],
 "It’s a dreadful thing to be late for somebody who’s waiting.": ["9f8e0c5811c446109f89eba9a961eb9c"],
@@ -174,6 +175,7 @@
 "There’s mud all over that beautiful gold paint.": ["f12eee3c524a551931b0f381857d03ab"],
 "There’s only one place in the world that he can’t see.": ["5e2b28339948d663e068872bd1ffe04d"],
 "They change to show feelings, and to warm up or cool down.": ["08d9847cd1bc9e17465ad41dce899f85"],
+"They climb up to the little bedroom under the roof.": ["6a0ff1bbe06ff68c94c012748f216053"],
 "They march on up the big hill.": ["f84ec277d8c0f42903077bb2b12b0ffa"],
 "They set the long table, add the thirteenth plate, and {name} says, “Come and sit with us, Thistle.”": ["d4f633635f68aabea7eb28e53c8577c7", 0.02, "{name}", 0.02, "d15a787de02bf790ed9277e02ca09473"],
 "Tito has rhythm!": ["640481edf5d00ea439a3ff242870dcff"],
@@ -300,6 +302,7 @@
 "“We’re coming!”": ["ecc5bdd78da16c92b145034767c745c0"],
 "“Wheep!”": ["4762119df5bb89b7be2972c3b7b2edb7"],
 "“When the itch comes, let’s sing it away.": ["1326f993a071a6c31222148a71b5fca3"],
+"“You asked about that bridge,” says Pondly.": ["dbe8b89b16129936ce3fbfd633014246"],
 "“You don’t have to do everything,” says {name} kindly.": ["a918354bdc6113c0dfc1429f88e49d73", 0.02, "{name}", 0.02, "3e90b1b54f2cd9900e0a43d868547a9a"],
 "“You just hang there.": ["275ad38061b6c4f02c22ed20795893e0"],
 "": []

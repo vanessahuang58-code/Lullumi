@@ -21,6 +21,8 @@ import { Library } from './Library';
 
 // The whole screen can take over a second to show again on a busy machine.
 configure({ asyncUtilTimeout: 4_000 });
+// Drawing all of its thousand books can take over 5 seconds there.
+jest.setTimeout(20_000);
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();
@@ -67,7 +69,6 @@ describe('Library', () => {
     mockSetParams.mockClear();
   });
   afterEach(() => {
-    (spookyBooks as Set<string>).delete(stories[0]!.id);
     forget('reader-settings');
   });
 
@@ -100,19 +101,20 @@ describe('Library', () => {
   });
 
   it.each([
-    ['2', 1],
-    ['3', 0],
+    ['2', true],
+    ['3', false],
   ])(
-    'covers a spooky book with a lock for grade %s: %s',
-    async (grade, locks) => {
-      (spookyBooks as Set<string>).add(stories[0]!.id);
+    'covers every spooky book with a lock for grade %s: %s',
+    async (grade, locked) => {
+      const spooky = stories.filter((s) => spookyBooks.has(s.id)).length;
+      expect(spooky).toBeGreaterThan(0);
       save('reader-settings', { name: 'Mia', grade });
       renderLibrary();
-      // The whole library draws first.
-      await waitFor(() => expect(screen.queryAllByTestId('locked')).toHaveLength(locks), {
-        timeout: 15_000,
-      });
-      expect(screen.getAllByText('👻 Spooky')).toHaveLength(1);
+      await waitFor(
+        () => expect(screen.queryAllByTestId('locked')).toHaveLength(locked ? spooky : 0),
+        { timeout: 15_000 },
+      );
+      expect(screen.getAllByText('👻 Spooky')).toHaveLength(spooky);
     },
     20_000,
   );

@@ -191,7 +191,6 @@ import girlRaiseStarryBallGown from '@/assets/avatar/kids/girl/top-starry-ball-g
 import girlRaiseOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-raise.webp';
 import girlRaiseMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-raise.webp';
 import girlRaiseSpaceHoodie from '@/assets/avatar/kids/girl/top-space-hoodie-raise.webp';
-import boyRaiseSpaceHoodie from '@/assets/avatar/kids/boy/top-space-hoodie-raise.webp';
 import boyRaiseZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie-raise.webp';
 import boyRaiseZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-raise-pattern.webp';
 import boyRaiseStarJacket from '@/assets/avatar/kids/boy/top-star-jacket-raise.webp';
@@ -233,6 +232,7 @@ import boyRaiseBasketballSet from '@/assets/avatar/kids/boy/top-basketball-set-r
 import boyRaiseBasketballSetPattern from '@/assets/avatar/kids/boy/top-basketball-set-raise-pattern.webp';
 import boyRaiseStarHero from '@/assets/avatar/kids/boy/top-star-hero-raise.webp';
 import boyRaiseWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-raise.webp';
+import boyRaiseSpaceHoodie from '@/assets/avatar/kids/boy/top-space-hoodie-raise.webp';
 
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';

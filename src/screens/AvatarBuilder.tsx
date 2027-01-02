@@ -969,7 +969,7 @@ function Magic({
             : 'Open a kind and tap to wear'
         }
         onPick={(i) => tiles[i]!.pick()}
-        size={{ w: 104, h: 82 }}
+        size={{ w: 104, h: 76 }}
       />
       <FoldingChoices first={Math.max(0, first)} sets={sets} />
     </>
