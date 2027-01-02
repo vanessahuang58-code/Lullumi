@@ -10,7 +10,6 @@ import {
   accountsReady,
   confirmPassword,
   googleReady,
-  logOut,
   remembersLogin,
   startGoogle,
 } from '@/account/session';
@@ -193,18 +192,17 @@ function ShowItsYou({
     }
     onDone();
   });
-  const [logInAgain, switching] = useSubmit(async () => {
+  // The login page, with this login kept until a new one works.
+  const logInAgain = () => {
     beforeLeaving?.();
-    try {
-      await ctrl.fetch(logOut);
-    } finally {
-      router.replace({ pathname: '/login', params: { next: here } });
-    }
-  });
+    router.push({ pathname: '/login', params: { next: here, again: '1' } });
+  };
   const [toGoogle, leaving] = useSubmit(async () => {
     beforeLeaving?.();
     // The same Remember me the grown-up picked when they logged in.
-    await startGoogle({ next: here, rememberMe: remembersLogin() });
+    // Setup picks up where it was once back (`from=account`).
+    const back = here.startsWith('/welcome') ? '/welcome?from=account' : here;
+    await startGoogle({ next: back, rememberMe: remembersLogin() });
   });
   return (
     <Stack gap="4" align="center">
@@ -240,8 +238,8 @@ function ShowItsYou({
             {w.google}
           </Button>
         ) : null}
-        {/* Forgot the password too: they log in another way, or make a new password by email. */}
-        <Button variant="ghost" tone="neutral" size="lg" disabled={switching} onPress={logInAgain}>
+        {/* Forgot the password too: the login page has the other ways in. */}
+        <Button variant="ghost" tone="neutral" size="lg" onPress={logInAgain}>
           {w.logInAgain}
         </Button>
       </Inline>
@@ -263,7 +261,6 @@ function ForgotPin({
   readonly onPass: () => void;
 }) {
   const account = useKnownAccount();
-  const ctrl = useController();
   const router = useRouter();
   const w = usePinWords();
   const here = useHere();
@@ -307,12 +304,9 @@ function ForgotPin({
               setLeaving(true);
               startPinReset();
               if (!signedIn) return router.replace({ pathname: '/signup', params: { next: here } });
-              // Signed in with some other account: the one that made the PIN logs in instead.
-              try {
-                await ctrl.fetch(logOut);
-              } finally {
-                router.replace({ pathname: '/login', params: { next: here } });
-              }
+              // Signed in with some other account: the one that made the PIN logs in in its place,
+              // and this login stays until then.
+              router.push({ pathname: '/login', params: { next: here, again: '1' } });
             }}
           >
             {signedIn ? w.logInAgain : w.logInOrSignUp}

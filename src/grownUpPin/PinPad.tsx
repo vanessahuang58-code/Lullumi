@@ -40,7 +40,8 @@ export function PinPad({
 
   // Number keys and Backspace on a computer's keyboard.
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    // A held key repeats: only real presses count.
+    if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
     // Typing in a box elsewhere on the page isn't for the PIN.
     const target = event.target as { tagName?: string; isContentEditable?: boolean } | null;
     if (target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? ''))

@@ -50,7 +50,8 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
 
 function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const router = useRouter();
-  const params = useLocalSearchParams<{ next?: string }>();
+  // `again`: a grown-up signed in already logs in once more (for the grown-up PIN).
+  const params = useLocalSearchParams<{ next?: string; again?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
   // Back to the page that sent the parent here, if it is still behind this one, by way of
@@ -76,7 +77,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   if (account.signedIn && !account.consented)
     return <ConsentStep onDone={leave} onDeleted={() => router.replace('/')} />;
 
-  if (account.signedIn)
+  if (account.signedIn && params.again !== '1')
     return (
       <Stack gap="4" align="center">
         <Text role="body" style={styles.center}>
