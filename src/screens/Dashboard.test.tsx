@@ -72,6 +72,7 @@ describe('Dashboard', () => {
   afterEach(() => {
     mockSession = null;
     act(() => setSoundsOff(false));
+    forget('reader-settings');
   });
 
   it('leads a signed-in family to everything', async () => {
@@ -99,7 +100,6 @@ describe('Dashboard', () => {
       await act(async () => {});
       expect(color()).toBe(next);
     }
-    forget('reader-settings');
   });
 
   it('shows the stickers won, and leads to the sticker page', async () => {

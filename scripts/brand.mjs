@@ -42,10 +42,11 @@ function svg({ crop = [0, 0, sourceSize], radius = 0 } = {}) {
 }
 
 // Full-bleed icon: iOS rounds the corners itself.
-const whole = [63, 40, 1130];
-const icon = svg({ crop: whole });
+// Crops of the source picture: left, top and side in its pixels. This one leaves out its blank margin.
+const tile = [63, 40, 1130];
+const icon = svg({ crop: tile });
 // The logo on a rounded tile, for the app and the splash screen.
-const logo = svg({ crop: whole, radius: 0.225 });
+const logo = svg({ crop: tile, radius: 0.225 });
 // The browser tab is tiny, so the favicon zooms in on the face and the book.
 const favicon = svg({ crop: [215, 262, 826], radius: 0.225 });
 

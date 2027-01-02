@@ -9,7 +9,7 @@ import { buttonGlow } from './buttonGlow';
 
 /**
  * A speaker button that reads `text` aloud, for children who can't read it
- * yet. The voice starts only from a tap on it.
+ * yet. It speaks only when tapped.
  */
 export function ReadToMe({
   text,

@@ -1,6 +1,5 @@
 import { Endpoint, Entity } from '@data-client/endpoint';
 
-import { isNameColor, type NameColor } from '@/dashboard/nameColors';
 import type { Feel } from '@/reading/vocab';
 import { echoWaits, type EchoWait } from '@/reading/echo';
 import { gradeForVersion, stretchAvailable } from '@/stories/starter/reading';
@@ -15,6 +14,7 @@ import { loadSaved, save } from '@/storage/device';
 import { bookLengths, type BookLength } from '@/storyMaker/types';
 import { schoolGrades, wordStretches, type SchoolGrade, type WordStretch } from '@/words/grades';
 
+import { isNameColor, type NameColor } from './nameColor';
 import { grow } from './autopilot';
 
 const defaultGrade: SchoolGrade = 'K';

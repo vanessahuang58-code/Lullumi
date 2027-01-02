@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 24,
     borderWidth: 2,
-    borderColor: '#fff3cf',
+    borderColor: reward.wonPaper,
     backgroundImage: reward.gold,
     boxShadow: `0 0 18px 5px ${reward.wonGlow}`,
   },

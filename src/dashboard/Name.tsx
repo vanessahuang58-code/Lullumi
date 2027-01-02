@@ -4,14 +4,15 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
 import type { TimeOfDay } from '@/modes/time';
+import { nextNameColor } from '@/reader/nameColor';
 import { getReaderSettings, saveReaderSettings } from '@/reader/settings';
-import { playful } from '@/theme/palette';
+import { nameColors, playful } from '@/theme/palette';
 import { Livens } from '@/ui/Livens';
 import { Puffy } from '@/ui/Puffy';
+import { tapSize } from '@/ui/tapSize';
 import { useWide } from '@/ui/wide';
 
 import { clay, lettering } from './FloatingPlace';
-import { nameColors, nextNameColor } from './nameColors';
 
 /**
  * Whose planet it is: the child's first name, or until setup has one the email
@@ -36,7 +37,7 @@ export function Name({ account, time }: { readonly account: Account; readonly ti
           onPress={() =>
             void ctrl.fetch(saveReaderSettings, { nameColor: nextNameColor(settings.nameColor) })
           }
-          style={styles.button}
+          style={tapSize.least}
         >
           <Puffy look={clay(time, size, color, glow)}>
             <Text
@@ -58,6 +59,5 @@ export function Name({ account, time }: { readonly account: Account; readonly ti
 
 const styles = StyleSheet.create({
   place: { flexShrink: 1 },
-  button: { minHeight: 44, justifyContent: 'center' },
   name: { flexShrink: 1, fontFamily: playful, fontWeight: 700 },
 });
