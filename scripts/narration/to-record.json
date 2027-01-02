@@ -1,10 +1,1 @@
-{
-  "lines": [
-    "When {name} calls her name, the echo says it back, just like it should.",
-    "When your child calls her name, the echo says it back, just like it should.",
-    "They’re frogs.",
-    "Of course they can.",
-    "It’s what bridges are for."
-  ],
-  "names": []
-}
+{ "lines": [], "names": [] }
