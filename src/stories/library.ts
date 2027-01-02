@@ -4711,7 +4711,7 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'adventure',
     blurb:
-      'Baby Trix the triceratops has run off into Thunder Canyon, where every sound comes back as an echo. Cowpoke {name} calls her name. The echo says it back, just like it should. And then it says something else, something that nobody shouted.',
+      'Baby Trix the triceratops has run off into Thunder Canyon, where every sound comes back as an echo. When {name} calls her name, the echo says it back, just like it should. And then it says something else, something that nobody shouted.',
     pages: 30,
     load: () => import('./starter/cowpoke-and-runaway-triceratops'),
   },

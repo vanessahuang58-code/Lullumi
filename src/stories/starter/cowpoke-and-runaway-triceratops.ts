@@ -212,7 +212,7 @@ export default {
   voice: 'rescue-mission',
   touches: ['rescue-team', 'kind-heroes'],
   blurb:
-    'Baby Trix the triceratops has run off into Thunder Canyon, where every sound comes back as an echo. Cowpoke {name} calls her name. The echo says it back, just like it should. And then it says something else, something that nobody shouted.',
+    'Baby Trix the triceratops has run off into Thunder Canyon, where every sound comes back as an echo. When {name} calls her name, the echo says it back, just like it should. And then it says something else, something that nobody shouted.',
   lesson:
     'Love isn’t a pie. When there are more people to share it with, you don’t get a smaller piece.',
   artStyle:
