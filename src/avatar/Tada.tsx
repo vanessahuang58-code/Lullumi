@@ -18,6 +18,9 @@ const allWords = 'Ta-da! Awesome! Yay! Wow! You did it!';
 /** Room for the longest cheer, centered on its spot. */
 const cheerWidth = 420;
 
+/** The height of a cheer's line, in its own size. */
+const lineHeight = 1.1;
+
 /** The cheers around the kid: where their middles are, as shares of the stage, and their tilt and color. */
 const cheers = {
   narrow: [
@@ -34,10 +37,16 @@ const cheers = {
   ],
 } as const;
 
+/** A cheer's own place for a pose, and the cheer over it that it stays clear of on a small phone. */
+type Room = { readonly x: number; readonly y: number; readonly under: string };
+
 /** Cheers that move out of the way of a pose on a narrow screen. */
-const madeRoom: Partial<Record<PoseName, Readonly<Record<string, { x: number; y: number }>>>> = {
-  fist: { 'Wow!': { x: 0.13, y: 0.475 }, 'You\ndid it!': { x: 0.13, y: 0.275 } },
-  book: { 'You\ndid it!': { x: 0.86, y: 0.275 } },
+const madeRoom: Partial<Record<PoseName, Readonly<Record<string, Room>>>> = {
+  fist: {
+    'Wow!': { x: 0.13, y: 0.44, under: 'You\ndid it!' },
+    'You\ndid it!': { x: 0.13, y: 0.22, under: 'Awesome!' },
+  },
+  book: { 'You\ndid it!': { x: 0.86, y: 0.21, under: 'Yay!' } },
 };
 
 const popIn = css.keyframes({
@@ -53,6 +62,17 @@ const bob = css.keyframes({
   '50%': { transform: [{ translateY: -bobUp }] },
   '100%': { transform: [{ translateY: 0 }] },
 });
+
+type Cheer = (typeof cheers.narrow)[number];
+
+/** How tall a cheer is before it tilts. */
+const heightOf = ({ word, size }: Cheer) => word.split('\n').length * size * lineHeight;
+
+/** About how far the ends of a cheer reach over and under it, tilted: its letters are half as wide as its size. */
+const tiltOf = ({ word, size, turn }: Cheer) => {
+  const letters = Math.max(...word.split('\n').map((line) => line.length));
+  return (letters / 4) * size * Math.sin((Math.abs(turn) * Math.PI) / 180);
+};
 
 /**
  * The finished character's big moment: ta-da! The kid strikes a pose on their
@@ -80,6 +100,17 @@ export function Tada({
     : Math.max(0.7, Math.min(1, stage.w / 375, stage.h / 430), Math.min(1.6, stage.w / 430));
   // A tablet has room to keep the top ones clear of the title.
   const down = !wide && fit > 1 ? 0.05 : 0;
+  /** How far down an upright screen a cheer starts: at its place, or lower to clear what is over it. */
+  const topOf = (word: string): number => {
+    const cheer = cheers.narrow.find((each) => each.word === word)!;
+    const { y, under } = (pose && madeRoom[pose]?.[word]) || { y: cheer.y, under: undefined };
+    const over = under && cheers.narrow.find((each) => each.word === under);
+    const edge = over ? topOf(over.word) + heightOf(over) * fit + tiltOf(over) * fit : 0;
+    return Math.max(
+      edge + tiltOf(cheer) * fit + bobUp + 2,
+      (y + down) * stage.h - cheer.size * fit,
+    );
+  };
   return (
     <View
       style={styles.fill}
@@ -103,11 +134,7 @@ export function Tada({
             <Stage look={look} {...stage} cheering {...(pose && { pose })} />
             {cheers[wide ? 'wide' : 'narrow'].map(({ word, turn, color, ...cheer }, i) => {
               const size = cheer.size * fit;
-              // Upright, the top ones sit right under the title, so the raised end of a tilted word
-              // gets room, and its bobbing too.
-              const raised = word.length * size * 0.25 * Math.sin((Math.abs(turn) * Math.PI) / 180);
-              const highest = wide ? 2 : raised + bobUp + 2;
-              const { x, y } = (!wide && pose && madeRoom[pose]?.[word]) || cheer;
+              const { x } = (!wide && pose && madeRoom[pose]?.[word]) || cheer;
               return (
                 <Animated.View
                   key={word}
@@ -118,7 +145,7 @@ export function Tada({
                     styles.cheer,
                     {
                       left: x * stage.w - cheerWidth / 2,
-                      top: Math.max(highest, (y + down) * stage.h - size),
+                      top: wide ? Math.max(2, cheer.y * stage.h - size) : topOf(word),
                     },
                     !still && [moving.bob, { animationDelay: `${i * -0.8}s` }],
                   ]}
@@ -131,7 +158,7 @@ export function Tada({
                       style={[
                         styles.cheerText,
                         lit,
-                        { color, fontSize: size, lineHeight: size * 1.1 },
+                        { color, fontSize: size, lineHeight: size * lineHeight },
                         { transform: [{ rotate: `${turn}deg` }] },
                       ]}
                     >
