@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { say } from '@/reading/speech';
 import { getWordBank, knowItAfter, type SavedWord } from '@/reading/wordBank';
 import { getStoriesWithWords } from '@/reading/wordStories';
+import { useLocked } from '@/stories/useLocked';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
 import { PageTitle } from '@/ui/PageTitle';
@@ -21,9 +22,7 @@ export function WordStars() {
       <Screen.Screen options={{ title: 'My word stars' }} />
       <Glass>
         <Stack gap="5">
-          <PageTitle back="/library" backLabel="Back to the shelf">
-            ⭐ My word stars
-          </PageTitle>
+          <PageTitle back="/library">⭐ My word stars</PageTitle>
           {/* Saved words are only known once the page is running. */}
           {hydrated ? (
             <Suspense fallback={<Spinner size="lg" />}>
@@ -72,19 +71,24 @@ function Words() {
   );
 }
 
+/** The most books to offer. */
+const booksToShow = 6;
+
 /** Books whose pages have the saved words in them. */
 function MeetAgain({ words }: { readonly words: readonly string[] }) {
-  const stories = useSuspense(getStoriesWithWords, { words: words.join(' ') });
+  const locked = useLocked();
+  const found = useSuspense(getStoriesWithWords, { words: words.join(' ') });
+  const stories = found.filter(({ id }) => !locked(id)).slice(0, booksToShow);
   if (stories.length === 0) return null;
   return (
     <Stack gap="3">
       <Heading level="2" size="sm">
         Meet your words again
       </Heading>
-      {stories.map(({ id, title, words: found }) => (
+      {stories.map(({ id, title, words: inIt }) => (
         <Link key={id} href={{ pathname: '/read', params: { book: id } }} asChild>
           <Button tone="accent" variant="soft" size="lg" style={styles.story}>
-            {`📖 ${title} · ⭐ ${found.join(', ')}`}
+            {`📖 ${title} · ⭐ ${inIt.join(', ')}`}
           </Button>
         </Link>
       ))}

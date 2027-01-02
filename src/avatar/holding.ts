@@ -35,6 +35,7 @@ import girlHeldCone from '@/assets/avatar/kids/girl/held-cone.webp';
 import girlHeldJuiceBox from '@/assets/avatar/kids/girl/held-juiceBox.webp';
 import girlHeldPop from '@/assets/avatar/kids/girl/held-pop.webp';
 import girlHeldStarSword from '@/assets/avatar/kids/girl/held-starSword.webp';
+import girlHeldToy from '@/assets/avatar/kids/girl/held-toy.webp';
 import girlStrapStarBlouse from '@/assets/avatar/kids/girl/strap-star-blouse.webp';
 import girlStrapMoonHoodie from '@/assets/avatar/kids/girl/strap-moon-hoodie.webp';
 import girlStrapCableKnitSweater from '@/assets/avatar/kids/girl/strap-cable-knit-sweater.webp';
@@ -119,6 +120,7 @@ import boyHeldJuiceBox from '@/assets/avatar/kids/boy/held-juiceBox.webp';
 import boyHeldPirateSword from '@/assets/avatar/kids/boy/held-pirateSword.webp';
 import boyHeldPurse from '@/assets/avatar/kids/boy/held-purse.webp';
 import boyHeldPop from '@/assets/avatar/kids/boy/held-pop.webp';
+import boyHeldToy from '@/assets/avatar/kids/boy/held-toy.webp';
 import boyStrapZipHoodie from '@/assets/avatar/kids/boy/strap-zip-hoodie.webp';
 import boyStrapStarJacket from '@/assets/avatar/kids/boy/strap-star-jacket.webp';
 import boyStrapPoloShirt from '@/assets/avatar/kids/boy/strap-polo-shirt.webp';
@@ -189,7 +191,6 @@ import girlRaiseStarryBallGown from '@/assets/avatar/kids/girl/top-starry-ball-g
 import girlRaiseOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown-raise.webp';
 import girlRaiseMoonHero from '@/assets/avatar/kids/girl/top-moon-hero-raise.webp';
 import girlRaiseSpaceHoodie from '@/assets/avatar/kids/girl/top-space-hoodie-raise.webp';
-import boyRaiseSpaceHoodie from '@/assets/avatar/kids/boy/top-space-hoodie-raise.webp';
 import boyRaiseZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie-raise.webp';
 import boyRaiseZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-raise-pattern.webp';
 import boyRaiseStarJacket from '@/assets/avatar/kids/boy/top-star-jacket-raise.webp';
@@ -231,6 +232,7 @@ import boyRaiseBasketballSet from '@/assets/avatar/kids/boy/top-basketball-set-r
 import boyRaiseBasketballSetPattern from '@/assets/avatar/kids/boy/top-basketball-set-raise-pattern.webp';
 import boyRaiseStarHero from '@/assets/avatar/kids/boy/top-star-hero-raise.webp';
 import boyRaiseWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student-raise.webp';
+import boyRaiseSpaceHoodie from '@/assets/avatar/kids/boy/top-space-hoodie-raise.webp';
 
 import holdingJson from './holding.json';
 import { kidSheets } from './kid-sheets';
@@ -372,6 +374,7 @@ const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
     juiceBox: girlHeldJuiceBox,
     pop: girlHeldPop,
     starSword: girlHeldStarSword,
+    toy: girlHeldToy,
   },
   boy: {
     boba: boyHeldBoba,
@@ -383,6 +386,7 @@ const held: Readonly<Record<Kid, Readonly<Record<string, number>>>> = {
     juiceBox: boyHeldJuiceBox,
     pirateSword: boyHeldPirateSword,
     pop: boyHeldPop,
+    toy: boyHeldToy,
   },
 };
 

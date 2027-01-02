@@ -30,7 +30,14 @@ it('leaves the page showing to say where the book is, and starts plain after', (
   const { unmount } = render(<Screen />);
   expect(narrateAs).toHaveBeenLastCalledWith({ time: 'night', name: 'Mia', page: 5, pages: 9 });
   unmount();
-  expect(narrateAs).toHaveBeenLastCalledWith();
+  expect(narrateAs).toHaveBeenLastCalledWith(undefined);
+});
+
+it('says the name again on the screen under one that closes', () => {
+  render(<Named name="Mia" />);
+  const book = render(<Screen />);
+  book.unmount();
+  expect(narrateAs).toHaveBeenLastCalledWith(expect.objectContaining({ name: 'Mia', time: 'day' }));
 });
 
 function Named({ name }: { readonly name: string }) {

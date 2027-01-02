@@ -15,6 +15,9 @@ import {
   patternTiles,
   wornSheet,
 } from './art';
+import { ToyPicture } from '@/toy/ToyInHand';
+import { nameOf, type ToyValues } from '@/toy/toy';
+
 import { Crop } from './Crop';
 import { InHand } from './Hero';
 import { heldThing } from './holding';
@@ -249,6 +252,33 @@ function AccessoryPicture({
   );
 }
 
+/** One of the child's own toys, with the name they gave it. */
+export function toyOption(toy: ToyValues): Option {
+  return {
+    label: nameOf(toy),
+    render: ({ w, h }) => {
+      const room = toy.name ? h - 20 : h;
+      const s = Math.min((w * 0.82) / toy.width, (room * 0.9) / toy.height);
+      const [across, down] = [toy.width * s, toy.height * s];
+      return (
+        <View style={{ width: w, height: h, alignItems: 'center' }}>
+          <ToyPicture toy={toy} box={[(w - across) / 2, (room - down) / 2, across, down]} />
+          {toy.name ? (
+            <Text
+              role="label"
+              style={[styles.plusLabel, { marginTop: room - 2, maxWidth: w - 8 }]}
+              accessible={false}
+              numberOfLines={1}
+            >
+              {toy.name}
+            </Text>
+          ) : null}
+        </View>
+      );
+    },
+  };
+}
+
 /** A drawn friend's face, filling the cell. */
 export function drawnPetOption(label: string, frame: number): Option {
   return {
@@ -311,6 +341,23 @@ export function wordOption(label: string): Option {
   };
 }
 
+/** A plus: something of the child's own goes here. */
+export function addOption(label: string): Option {
+  return {
+    label,
+    render: ({ w, h }) => (
+      <View style={{ width: w, height: h, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={styles.plus} accessible={false}>
+          +
+        </Text>
+        <Text role="label" style={styles.plusLabel} accessible={false} numberOfLines={1}>
+          {label}
+        </Text>
+      </View>
+    ),
+  };
+}
+
 /** Nothing worn or no markings: the "not this" ring, with its word under it. */
 export function noneOption(label = 'None'): Option {
   return {
@@ -362,4 +409,6 @@ export function friendOption(label: string, look: PetLook): Option {
 }
 const styles = StyleSheet.create({
   middle: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  plus: { color: storybook.gold, fontSize: 40, lineHeight: 42, fontWeight: '700' },
+  plusLabel: { color: storybook.ink, fontSize: 13, lineHeight: 18, fontWeight: '700' },
 });

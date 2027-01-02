@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
+import { ToyInHand } from '@/toy/ToyInHand';
 import { Whole } from '@/ui/Whole';
 
 import {
@@ -23,6 +24,7 @@ import { shopShoeArt } from './shopShoes';
 import { kidSheets } from './kid-sheets';
 import type { LookValues } from './look';
 import { bagFor, pieceFor } from './pieces';
+import { poseArt, type PoseArt, type PoseName } from './poses';
 import {
   accessories,
   type Accessory,
@@ -162,6 +164,8 @@ const handFrame = { under: 0, over: 2, count: 4 } as const;
 /** A thing on the shoulder is cut to go behind the head, once for every face shape. */
 const shoulderFrame = { each: 2, count: 2 * faceShapes.length } as const;
 const bottomFrame = { shape: 0, shade: 1, count: 2 } as const;
+/** A pose's own face: a round jaw, shut eyes and a laugh. */
+const poseFaceFrame = { jaw: 0, jawInk: 1, eyes: 2, mouth: 3, count: 4 } as const;
 
 /** One frame of a layer sheet, where it sits on the kid. */
 function Frame({
@@ -206,24 +210,31 @@ export type Parts = 'all' | 'head' | 'clothes';
  * body with swappable layers: hair behind, body, shoes, outfit, head, face and
  * accessories, each colour a tinted shape under the painting's own light, dark
  * and ink. Drawn at the painting's own size; the stage scales it. It sways and
- * blinks unless `still`.
+ * blinks unless `still`. In a `pose`, its hands are not free to hold anything.
  */
 export function Hero({
   look,
   still,
   sways = true,
   parts = 'all',
+  pose,
 }: {
   readonly look: LookValues;
   readonly still: boolean;
   /** False when what is around it sways already. */
   readonly sways?: boolean;
   readonly parts?: Parts;
+  readonly pose?: PoseName;
 }) {
   const kid = look.kid;
   const { w, h } = kidSize[kid];
+  const posed = pose && poseArt(pose, kid);
   const worn: readonly Accessory[] =
-    parts === 'all' ? look.accessories.flatMap((a) => accessories[a] ?? []) : [];
+    parts === 'all'
+      ? look.accessories
+          .flatMap((a) => accessories[a] ?? [])
+          .filter((a) => !posed || a.place !== 'bag')
+      : [];
   const painted = worn.filter((a) => a.sheet === 'piece');
   const charms = worn.filter((a) => a.sheet === 'charm');
   /** What moves over the head goes up with it, what flies around the kid doesn't. */
@@ -241,9 +252,12 @@ export function Hero({
   const hat = worn.some((a) => a.hat);
   const allHair = worn.some((a) => a.allHair);
   const headLook = hat ? { ...look, hairStyle: styleUnderHat(kid, look.hairStyle, allHair) } : look;
+  const styleName = kidLayers[kid].hair[headLook.hairStyle]!;
+  const hairTo = posed?.layers.hairTo?.[styleName];
   const head = parts !== 'clothes';
   const clothes = parts !== 'head';
   const face = faces[kid][look.faceShape]!;
+  const up = posed ? posed.headUp[look.faceShape]! : face.up;
   // Some things and bags are painted in the hand that closes around them.
   const hand = clothes
     ? worn.find((a) => (a.sheet === 'hand' || a.sheet === 'held') && heldThing(kid, a.frame))
@@ -255,7 +269,7 @@ export function Hero({
     <View style={{ width: w, height: h }}>
       <Sway still={still || !sways}>
         {moving('behind', true)}
-        <Raised by={face.up}>
+        <OnHead by={up} pose={posed}>
           {moving('behind', false)}
           {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
@@ -263,21 +277,27 @@ export function Hero({
               <PieceOn key={a.name} look={look} name={a.back} drifts={a.vapor && !still} />
             ) : null,
           )}
-        </Raised>
-        {worn.map((a) => {
-          const back = a.behind ? a.frame : a.over ? undefined : a.back;
-          return back && a.place !== 'head' ? (
-            <PieceOn key={a.name} look={look} name={back} />
-          ) : null;
-        })}
+        </OnHead>
+        <OnNeckline pose={posed}>
+          {worn.map((a) => {
+            const back = a.behind ? a.frame : a.over ? undefined : a.back;
+            return back && a.place !== 'head' ? (
+              <PieceOn key={a.name} look={look} name={back} />
+            ) : null;
+          })}
+        </OnNeckline>
         {strap && !(clothes && kidLayers[kid].outfits[look.outfit]!.full) ? (
           <PieceOn look={look} name={strap.frame} />
         ) : null}
-        <Raised by={face.up}>
-          {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
-        </Raised>
+        <Above y={hairTo}>
+          <OnHead by={up} pose={posed}>
+            {head ? <HairBehind look={headLook} hat={hat} magic={magic} /> : null}
+            {head && posed?.farBehind ? <FarHair look={headLook} hat={hat} magic={magic} /> : null}
+          </OnHead>
+        </Above>
         {onBack?.over && onBack.back ? <PieceOn look={look} name={onBack.back} /> : null}
-        {clothes ? (
+        {clothes && posed ? <PosedClothes look={look} pose={posed} /> : null}
+        {clothes && !posed ? (
           <Clothes
             look={look}
             bag={worn.find((a) => a.sheet === 'held' && a !== hand)}
@@ -286,21 +306,33 @@ export function Hero({
           />
         ) : null}
         {onBack && !onBack.behind ? <PieceOn look={look} name={onBack.frame} /> : null}
-        {painted.map((a) =>
-          a.place === 'neck' || a.place === 'bag' ? (
-            <PieceOn key={a.name} look={look} name={a.frame} still={still} />
-          ) : null,
-        )}
-        {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
-        <Raised by={face.up}>
-          {head ? <Head look={headLook} hat={hat} magic={magic} still={still} /> : null}
-          {onBack?.over && !hairInFront.has(kidLayers[kid].hair[headLook.hairStyle]!) ? (
+        <OnNeckline pose={posed}>
+          {painted.map((a) =>
+            a.place === 'neck' || a.place === 'bag' ? (
+              <PieceOn key={a.name} look={look} name={a.frame} still={still} />
+            ) : null,
+          )}
+          <View style={{ position: 'absolute', top: -(posed?.layers.scarfUp ?? 0) }}>
+            {fits.map((a) => (a.under ? <OnNeck key={a.name} kid={kid} name={a.frame} /> : null))}
+          </View>
+        </OnNeckline>
+        <Above y={hairTo}>
+          <OnHead by={up} pose={posed}>
+            {head && !posed?.farBehind ? <FarHair look={headLook} hat={hat} magic={magic} /> : null}
+          </OnHead>
+        </Above>
+        {clothes && posed?.cheekOverArm ? <RaisedArm look={look} pose={posed} /> : null}
+        <OnHead by={up} pose={posed}>
+          {head ? (
+            <Head look={headLook} hat={hat} magic={magic} still={still} pose={posed} />
+          ) : null}
+          {onBack?.over && !hairInFront.has(styleName) ? (
             <PieceOn look={look} name={onBack.over} />
           ) : null}
           {thing && raised ? (
-            <Raised by={-face.up}>
+            <OnHead by={-face.up} pose={undefined}>
               <OnShoulder {...thing} skin={skinTones[look.skin]![1]} faceShape={look.faceShape} />
-            </Raised>
+            </OnHead>
           ) : null}
           {/* Over the hair and under a hat, whose flaps may cover the ears. */}
           {painted.map((a) =>
@@ -320,8 +352,10 @@ export function Hero({
           {fits.map((a) =>
             a.under ? null : <OnFace key={a.name} kid={kid} face={face} name={a.frame} />,
           )}
-        </Raised>
+        </OnHead>
+        {clothes && posed ? <PosedArms look={look} pose={posed} /> : null}
         {/* In front of long hair too, so braids never hide what the kid holds. */}
+        {hand?.frame === 'toy' ? <ToyInHand kid={kid} /> : null}
         {thing && !raised ? (
           <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
         ) : null}
@@ -357,11 +391,46 @@ export function Sway({
   );
 }
 
-/** Moves the head and all it wears up off the shoulders, for a face with a longer chin. */
-function Raised({ by, children }: { readonly by: number; readonly children: ReactNode }) {
-  if (by === 0) return children;
+/** Moves what is worn around the neck to where a pose has the neckline. */
+function OnNeckline({
+  pose,
+  children,
+}: {
+  readonly pose: PoseArt | undefined;
+  readonly children: ReactNode;
+}) {
+  if (!pose) return children;
+  const [left, top] = pose.layers.neck;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: -by }}>
+    <View pointerEvents="none" style={{ position: 'absolute', left, top, width: 0, height: 0 }}>
+      {children}
+    </View>
+  );
+}
+
+/** Moves the head and all it wears: up off the shoulders for a face with a longer chin, and to where a pose has it. */
+function OnHead({
+  by,
+  pose,
+  children,
+}: {
+  readonly by: number;
+  readonly pose: PoseArt | undefined;
+  readonly children: ReactNode;
+}) {
+  if (!pose && by === 0) return children;
+  const { at, by: moved, tilt } = pose?.layers.head ?? { at: [0, 0], by: [0, 0], tilt: 0 };
+  return (
+    <View
+      pointerEvents="none"
+      style={[
+        { position: 'absolute', left: moved[0], top: moved[1], width: 0, height: 0 },
+        {
+          transformOrigin: `${at[0]}px ${at[1]}px`,
+          transform: [{ rotate: `${tilt}deg` }, { translateY: -by }],
+        },
+      ]}
+    >
       {children}
     </View>
   );
@@ -473,16 +542,39 @@ function HairBehind({
   );
 }
 
+/** The lock on the far side, behind the cheek. */
+function FarHair({
+  look,
+  hat,
+  magic,
+}: {
+  readonly look: LookValues;
+  readonly hat: boolean;
+  readonly magic: WornMagic | undefined;
+}) {
+  const { hair, ...sheet } = headSheet(look, hat, magic);
+  return (
+    <>
+      <Frame {...sheet} index={headFrame.farHair} tint={hair} />
+      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.farHair} /> : null}
+      <Frame {...sheet} index={headFrame.farShade} />
+      <Neon look={look} hat={hat} layer="far" />
+    </>
+  );
+}
+
 function Head({
   look,
   hat,
   magic,
   still,
+  pose,
 }: {
   readonly look: LookValues;
   readonly hat: boolean;
   readonly magic: WornMagic | undefined;
   readonly still: boolean;
+  readonly pose: PoseArt | undefined;
 }) {
   const { hair, ...sheet } = headSheet(look, hat, magic);
   const skin = skinTones[look.skin]![1];
@@ -494,36 +586,56 @@ function Head({
   const jaw = { source: sheets.jaw, box: face.jaw, count: jawFrame.count };
   return (
     <>
-      <Frame {...sheet} index={headFrame.farHair} tint={hair} />
-      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.farHair} /> : null}
-      <Frame {...sheet} index={headFrame.farShade} />
-      <Neon look={look} hat={hat} layer="far" />
       <Frame {...sheet} index={headFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.skin} tint={skin} />
       <Frame {...jaw} index={jawFrame.ink} />
+      {pose && look.faceShape === 0 ? (
+        <>
+          <PoseFace {...{ look, pose }} index={poseFaceFrame.jaw} tint={skin} />
+          <PoseFace {...{ look, pose }} index={poseFaceFrame.jawInk} />
+        </>
+      ) : null}
       <Frame {...paint} box={box} index={faceFrame.blush[depth]} />
       <Freckles kid={look.kid} face={face} amount={look.freckles} />
-      <Eyes look={look} still={still} />
+      <Eyes look={look} still={still || pose !== undefined} closed={pose?.layers.closed} />
       <Frame {...paint} box={box} index={faceFrame.marks[depth]} />
-      <Fitted
-        source={smileSheet}
-        sheet="smiles"
-        index={look.smile + depth * smiles.length}
-        face={face}
-        at={face.mouth}
-        scale={1}
-      />
-      <Frame {...sheet} index={headFrame.hair} tint={hair} />
-      {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
-      <Frame {...sheet} index={headFrame.shade} />
-      <Neon look={look} hat={hat} layer="front" />
-      {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
+      {pose?.layers.laughs ? null : (
+        <Fitted
+          source={smileSheet}
+          sheet="smiles"
+          index={look.smile + depth * smiles.length}
+          face={face}
+          at={face.mouth}
+          scale={1}
+        />
+      )}
+      {pose ? (
+        <>
+          <PoseFace {...{ look, pose }} index={poseFaceFrame.eyes} />
+          <PoseFace {...{ look, pose }} index={poseFaceFrame.mouth} />
+        </>
+      ) : null}
+      <Without corner={pose?.layers.hairOff?.[kidLayers[look.kid].hair[look.hairStyle]!]}>
+        <Frame {...sheet} index={headFrame.hair} tint={hair} />
+        {magic ? <Frame {...magicSheet(look, magic)} index={magicFrame.hair} /> : null}
+        <Frame {...sheet} index={headFrame.shade} />
+        <Neon look={look} hat={hat} layer="front" />
+        {magic ? <MagicLayer look={look} magic={magic} layer="over" still={still} /> : null}
+      </Without>
     </>
   );
 }
 
-/** Both eyes; each blinks inside its own box unless `still`. */
-function Eyes({ look, still }: { readonly look: LookValues; readonly still: boolean }) {
+/** Both eyes but the `closed` ones; each blinks inside its own box unless `still`. */
+function Eyes({
+  look,
+  still,
+  closed = [],
+}: {
+  readonly look: LookValues;
+  readonly still: boolean;
+  readonly closed: readonly number[] | undefined;
+}) {
   const { box, lids } = faces[look.kid][look.faceShape]!;
   const paint = {
     source: kidSheets[look.kid].faces[look.faceShape]!.face,
@@ -535,8 +647,9 @@ function Eyes({ look, still }: { readonly look: LookValues; readonly still: bool
       <Frame {...paint} box={at} index={faceFrame.eyes} />
     </>
   );
-  if (still) return eyes(box);
+  if (still && closed.length === 0) return eyes(box);
   return lids.map(([x, y, width, height], side) => {
+    if (closed.includes(side)) return null;
     const at: Face['box'] = [-x, -y, box[2], box[3]];
     return (
       <View
@@ -552,10 +665,18 @@ function Eyes({ look, still }: { readonly look: LookValues; readonly still: bool
           overflow: 'hidden',
         }}
       >
-        <Animated.View style={[blinking, { animationName: blinks.eye }]}>{eyes(at)}</Animated.View>
-        <Animated.View style={[blinking, { animationName: blinks.lashes }]}>
-          <Frame {...paint} box={at} index={faceFrame.lashes} />
-        </Animated.View>
+        {still ? (
+          eyes(at)
+        ) : (
+          <>
+            <Animated.View style={[blinking, { animationName: blinks.eye }]}>
+              {eyes(at)}
+            </Animated.View>
+            <Animated.View style={[blinking, { animationName: blinks.lashes }]}>
+              <Frame {...paint} box={at} index={faceFrame.lashes} />
+            </Animated.View>
+          </>
+        )}
       </View>
     );
   });
@@ -659,6 +780,240 @@ function Clothes({
   );
 }
 
+/** Shut eyes, a laugh and a jaw painted for the first face, moved to where another face has them. */
+function PoseFace({
+  look,
+  pose: { sheets, layers },
+  index,
+  tint,
+}: {
+  readonly look: LookValues;
+  readonly pose: PoseArt;
+  readonly index: number;
+  readonly tint?: string;
+}) {
+  const [round, face] = [faces[look.kid][0]!, faces[look.kid][look.faceShape]!];
+  const [from, to] = [eyeLine(round), eyeLine(face)];
+  const [x, y, w, h] = layers.face;
+  // Turned and sized from between the eyes, or from the middle of the mouth.
+  const middle = ({ mouth: [mx, my] }: Face, { x: ex, y: ey, gap, tilt }: typeof from) => {
+    const [across, down] = index === poseFaceFrame.mouth ? [mx * gap, my * gap] : [0, 0];
+    return [
+      ex + across * Math.cos(tilt) - down * Math.sin(tilt),
+      ey + across * Math.sin(tilt) + down * Math.cos(tilt),
+    ] as const;
+  };
+  const [[fx, fy], [tx, ty]] = [middle(round, from), middle(face, to)];
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        left: tx - fx,
+        top: ty - fy,
+        width: 0,
+        height: 0,
+        transformOrigin: `${fx}px ${fy}px`,
+        transform: [{ rotate: `${to.tilt - from.tilt}rad` }, { scale: to.gap / from.gap }],
+      }}
+    >
+      <Frame
+        source={sheets.face}
+        box={[x, y, w, h]}
+        index={index}
+        count={poseFaceFrame.count}
+        tint={tint}
+      />
+    </View>
+  );
+}
+
+/** Legs, shoes, bottom and top as painted in a pose, after what runs on under them. */
+function PosedClothes({
+  look,
+  pose: { sheets, layers },
+}: {
+  readonly look: LookValues;
+  readonly pose: PoseArt;
+}) {
+  const { outfits, bottoms, shoeStyles } = kidLayers[look.kid];
+  const skin = skinTones[look.skin]![1];
+  const at = paintedOutfit(look.kid, look.outfit);
+  const outfit = outfits[look.outfit]!;
+  const worn = bottomOf(look);
+  const bottom = bottoms[worn];
+  const bare = bottom ? bottom.bare : outfit.bare;
+  const boots = shoeStyles[look.shoeStyle]!.boots;
+  // Boots go over gathered and slim trousers, and under wide ones.
+  const over = boots && bottom && !bare && layers.bottoms[worn]!.tucks;
+  const legs = { source: sheets.legs, box: layers.legs, count: legFrame.count };
+  const shoes = outfit.shod ? null : (
+    <Footwear
+      look={look}
+      sheet={sheets.shoes[look.shoeStyle]!}
+      box={layers.shoes[look.shoeStyle]!.box}
+      cut={boots}
+      skin={skin}
+      under={!bare && !over}
+    />
+  );
+  // Neither legs nor what is painted above a shoe come out over a long skirt or a folded knee.
+  const legsFrom = (bottom ? layers.bottoms[worn]! : layers.tops[at]!).legsFrom;
+  const topUnder = sheets.topUnders?.[at];
+  const bottomUnder = bottom && sheets.bottomUnders?.[worn];
+  return (
+    <>
+      {topUnder ? (
+        <Cloth
+          sheet={topUnder}
+          box={layers.tops[at]!.under!}
+          frames={bottomFrame}
+          garment="top"
+          pick={0}
+          color={garmentColor(look, 'top', look.topColor)}
+        />
+      ) : null}
+      {bare ? (
+        <Below y={legsFrom}>
+          <Frame {...legs} index={legFrame.skin} tint={skin} />
+          <Frame {...legs} index={legFrame.shade} />
+        </Below>
+      ) : null}
+      {bottomUnder ? (
+        <Cloth
+          sheet={bottomUnder}
+          box={layers.bottoms[worn]!.under!}
+          frames={bottomFrame}
+          garment="bottom"
+          pick={0}
+          color={garmentColor(look, 'bottom', look.bottomColor)}
+        />
+      ) : null}
+      {over ? null : <Below y={legsFrom}>{shoes}</Below>}
+      {bottom ? (
+        <Cloth
+          sheet={sheets.bottoms[worn]!}
+          box={layers.bottoms[worn]!.box}
+          frames={bottomFrame}
+          garment="bottom"
+          pick={outfit.own ? 0 : look.bottom}
+          color={garmentColor(look, 'bottom', look.bottomColor)}
+        />
+      ) : null}
+      {over ? shoes : null}
+      <PosedTop look={look} sheet={sheets.tops[at]!} box={layers.tops[at]!.box} />
+    </>
+  );
+}
+
+/** How far everything reaches that is cut off along a level line. */
+const wide = 1200;
+
+/** Hides what is above `y`, such as a knee that a long skirt covers. */
+function Below({ y, children }: { readonly y: number | undefined; readonly children: ReactNode }) {
+  if (y === undefined) return children;
+  return (
+    <View style={[clipped, { top: y }]}>
+      <View style={{ position: 'absolute', left: wide / 2, top: -y }}>{children}</View>
+    </View>
+  );
+}
+
+/** Hides what is below `y`, such as the tip of long hair behind a knee. */
+function Above({ y, children }: { readonly y: number | undefined; readonly children: ReactNode }) {
+  if (y === undefined) return children;
+  return (
+    <View style={[clipped, { top: y - wide }]}>
+      <View style={{ position: 'absolute', left: wide / 2, top: wide - y }}>{children}</View>
+    </View>
+  );
+}
+
+/** Leaves out what is both right of and below `corner`. */
+function Without({
+  corner,
+  children,
+}: {
+  readonly corner: readonly [x: number, y: number] | undefined;
+  readonly children: ReactNode;
+}) {
+  if (!corner) return children;
+  const [x, y] = corner;
+  return (
+    <>
+      {/* The two parts overlap a little, or a fine line shows where they meet. */}
+      <Above y={y + 0.8}>{children}</Above>
+      <View style={[clipped, { left: x - wide, top: y }]}>
+        <View style={{ position: 'absolute', left: wide - x, top: -y }}>{children}</View>
+      </View>
+    </>
+  );
+}
+
+const clipped = {
+  position: 'absolute',
+  left: -wide / 2,
+  width: wide,
+  height: wide,
+  overflow: 'hidden',
+} as const;
+
+/** The raised arm again, to go in front of long hair. */
+function RaisedArm({ look, pose }: { readonly look: LookValues; readonly pose: PoseArt }) {
+  const at = paintedOutfit(look.kid, look.outfit);
+  const { arm } = pose.layers.tops[at]!;
+  const sheet = pose.sheets.arms?.[at];
+  return sheet && arm ? <PosedTop look={look} sheet={sheet} box={arm} /> : null;
+}
+
+/** What the arms and hands do in front of the face and long hair, and the sparks around them. */
+function PosedArms({ look, pose }: { readonly look: LookValues; readonly pose: PoseArt }) {
+  const { sheets, layers, cheekOverArm } = pose;
+  const hands = sheets.hands !== undefined &&
+    layers.hands && { source: sheets.hands, box: layers.hands, count: legFrame.count };
+  return (
+    <>
+      {cheekOverArm ? null : <RaisedArm look={look} pose={pose} />}
+      {hands ? (
+        <>
+          <Frame {...hands} index={legFrame.skin} tint={skinTones[look.skin]![1]} />
+          <Frame {...hands} index={legFrame.shade} />
+        </>
+      ) : null}
+      <Frame source={sheets.sparks} box={layers.sparks} index={0} count={1} />
+    </>
+  );
+}
+
+function PosedTop({
+  look,
+  sheet,
+  box,
+}: {
+  readonly look: LookValues;
+  readonly sheet: PoseArt['sheets']['tops'][number];
+  readonly box: PoseArt['layers']['legs'];
+}) {
+  return (
+    <>
+      <Frame
+        source={sheet.sheet}
+        box={box}
+        index={topFrame.skin}
+        count={topFrame.count}
+        tint={skinTones[look.skin]![1]}
+      />
+      <Cloth
+        sheet={sheet}
+        box={box}
+        frames={topFrame}
+        garment="top"
+        pick={kidLayers[look.kid].outfits[look.outfit]!.own ? 0 : look.top}
+        color={garmentColor(look, 'top', look.topColor)}
+      />
+    </>
+  );
+}
+
 /** Shows only what is below a line across the wrist, so an arm goes in front of a cape or skirt and still comes out of its sleeve. */
 function PastCuff({
   x,
@@ -750,7 +1105,7 @@ function Cloth({
   pick,
   color,
 }: {
-  readonly sheet: { readonly sheet: number; readonly pattern: number };
+  readonly sheet: { readonly sheet: number; readonly pattern?: number };
   readonly box: readonly [number, number, number, number];
   readonly frames: { readonly shape: number; readonly shade: number; readonly count: number };
   /** Skips to a later copy of the frames, out of `copies`. */
@@ -764,7 +1119,9 @@ function Cloth({
   return (
     <>
       <Frame {...cloth} index={offset + frames.shape} tint={color} />
-      <Pattern source={pattern} box={box} garment={garment} pick={pick} color={color} />
+      {pattern === undefined ? null : (
+        <Pattern source={pattern} box={box} garment={garment} pick={pick} color={color} />
+      )}
       <Frame {...cloth} index={offset + frames.shade} />
     </>
   );
@@ -773,17 +1130,43 @@ function Cloth({
 /** The shoes with the leg going into them; `under` keeps tall boots and frilly socks below a trouser hem. */
 function Shoes({
   look,
-  skin,
-  under,
+  ...rest
 }: {
   readonly look: LookValues;
   readonly skin: string;
   readonly under: boolean;
 }) {
   const { box, boots, socks } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
-  const sheet = kidSheets[look.kid].shoes[look.shoeStyle]!;
-  const copies = boots || socks ? 2 : 1;
-  const offset = copies === 2 && under ? shoeFrame.count : 0;
+  return (
+    <Footwear
+      look={look}
+      sheet={kidSheets[look.kid].shoes[look.shoeStyle]!}
+      box={box}
+      cut={boots || socks}
+      {...rest}
+    />
+  );
+}
+
+function Footwear({
+  look,
+  sheet,
+  box,
+  cut,
+  skin,
+  under,
+}: {
+  readonly look: LookValues;
+  readonly sheet: { readonly sheet: number; readonly pattern?: number };
+  readonly box: readonly [number, number, number, number];
+  /** Whether the sheet has the shoes once more, cut to stay under a hem. */
+  readonly cut: boolean | undefined;
+  readonly skin: string;
+  readonly under: boolean;
+}) {
+  const { boots } = kidLayers[look.kid].shoeStyles[look.shoeStyle]!;
+  const copies = cut ? 2 : 1;
+  const offset = cut && under ? shoeFrame.count : 0;
   return (
     <>
       <Frame

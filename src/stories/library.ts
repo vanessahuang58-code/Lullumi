@@ -13,8 +13,11 @@ export interface LibraryEntry {
   readonly load: () => Promise<{ readonly default: StarterStory }>;
 }
 
-/** Every starter story, in shelf order. */
-export const library: readonly LibraryEntry[] = [
+/**
+ * Every starter story, in shelf order. `Array.of` checks each story by itself:
+ * TypeScript gives up on comparing this many in one plain list (TS2590).
+ */
+export const library: readonly LibraryEntry[] = Array.of<LibraryEntry>(
   {
     id: 'forest-that-forgot-to-glow',
     title: 'The Forest That Forgot How to Glow',
@@ -441,8 +444,8 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'magic',
     blurb:
-      'Behind the roses is a well no bigger than a teacup, kept by a frog named Pondly. It only grants tiny wishes, but one tiny wish turns out to be just what a baby bird needs.',
-    pages: 10,
+      'Behind the roses there’s a stone bridge with no water under it, and a wishing well no bigger than a bucket. Pondly the frog has one rule: tiny wishes only. He won’t say why. But every time a wish comes true, {name} notices that something has gone missing somewhere else.',
+    pages: 30,
     load: () => import('./starter/well-of-tiny-wishes'),
   },
   {
@@ -2176,6 +2179,56 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/girl-who-came-in-with-the-tide'),
   },
   {
+    id: 'tin-soldier-and-the-paper-dancer',
+    title: 'The Tin Soldier and the Paper Dancer',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Private Spoon is a tin soldier with one leg who stands very well, thank you. Then the wind blows him out of the window, and he must sail home past a bossy rat, a waterfall and a hungry fish, back to the paper dancer who needs him.',
+    pages: 18,
+    load: () => import('./starter/tin-soldier-and-the-paper-dancer'),
+  },
+  {
+    id: 'twelve-princesses-and-the-thirteenth-swan',
+    title: 'The Twelve Princesses and the Thirteenth Swan',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every morning, twelve pairs of dancing shoes are full of holes, and {name} has three nights to find out why. Down a secret stair, on a lake under the ground, twelve swans turn into dancers. But the thirteenth swan won’t dance, and the lake is starting to freeze.',
+    pages: 26,
+    load: () => import('./starter/twelve-princesses-and-the-thirteenth-swan'),
+  },
+  {
+    id: 'beauty-the-beast-and-the-borrowed-stars',
+    title: 'Beauty, the Beast and the Borrowed Stars',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every night, one more star is missing from the sky. Beauty and {name} follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
+    pages: 26,
+    load: () => import('./starter/beauty-the-beast-and-the-borrowed-stars'),
+  },
+  {
+    id: 'rapunzel-and-the-blossom-tower',
+    title: 'Rapunzel and the Blossom Tower',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'In a gray wood where nothing grows, Rapunzel is locked in a tower, and magic flowers open in her braid to show what she feels. She and {name} grow a secret staircase out of songs. Then the witch finds it, and the biggest storm in the world begins.',
+    pages: 26,
+    load: () => import('./starter/rapunzel-and-the-blossom-tower'),
+  },
+  {
+    id: 'hansel-gretel-and-the-forgetting-house',
+    title: 'Hansel, Gretel and the Forgetting House',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Deep in a moonlit wood stands a house made of candy, and every bite makes you forget a little bit of home. When Hansel can’t remember his own sister, Gretel and {name} have to be cleverer than the candy lady.',
+    pages: 20,
+    load: () => import('./starter/hansel-gretel-and-the-forgetting-house'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',
@@ -3146,6 +3199,16 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/brave-little-pea'),
   },
   {
+    id: 'perfectly-normal-egg',
+    title: 'Gary Is a Perfectly Normal Egg',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Twelve eggs live in a blue box, and one of them is very round, very light and goes boing. Gary says he is a perfectly normal egg. The day he admits he isn’t is the day he saves everybody.',
+    pages: 16,
+    load: () => import('./starter/perfectly-normal-egg'),
+  },
+  {
     id: 'i-am-about-to-pop',
     title: 'I Am About to Pop!',
     mood: 'daytime',
@@ -3186,6 +3249,26 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/great-toastini'),
   },
   {
+    id: 'shark-ate-the-flute',
+    title: 'The Shark Who Ate the Flute',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Gordon is the most polite shark in the sea, and he would love to play the flute, if only he could stop swallowing it. Then a pizza goes into the tuba, and the concert gets very fizzy.',
+    pages: 22,
+    load: () => import('./starter/shark-ate-the-flute'),
+  },
+  {
+    id: 'everyone-cries-when-olga-walks-in',
+    title: 'Everyone Cries When Olga Walks In',
+    mood: 'daytime',
+    genre: 'feelings',
+    blurb:
+      'Olga the onion loves hugs, but every time she opens her coat, the whole town bursts into tears. She thinks they’re happy tears. Then Big Potato comes to her door, because he can’t cry at all.',
+    pages: 16,
+    load: () => import('./starter/everyone-cries-when-olga-walks-in'),
+  },
+  {
     id: 'more-cake-please-love-your-tooth',
     title: 'More Cake, Please! Love, Your Tooth',
     mood: 'daytime',
@@ -3194,6 +3277,16 @@ export const library: readonly LibraryEntry[] = [
       'Harriet the hippo gets a letter from her own tooth, and all he wants is cake, toffee and candy. Then Monty gets a little hole, and nine hundred Sugar Bugs move in.',
     pages: 16,
     load: () => import('./starter/more-cake-please-love-your-tooth'),
+  },
+  {
+    id: 'race-that-ran-on-lunch',
+    title: 'The Race That Ran on Lunch',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'A race car that runs on food! When {name} builds one, every food wants a seat. Candy goes zoom and then flop. Burgers and fries smell great and slip. Broccoli goes forever but bans giggling. It takes a whole team to get up Pepper Hill.',
+    pages: 16,
+    load: () => import('./starter/race-that-ran-on-lunch'),
   },
   {
     id: 'i-dont-like-kids',
@@ -3841,8 +3934,8 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'seasons',
     blurb:
-      'A very confident expert guide walks {name} through every step of catching a snow sprite. Every step goes wonderfully wrong, mostly because of marshmallows, until {name} finds the one way that works.',
-    pages: 12,
+      'This book will teach {name} how to catch a snow sprite. It was written by an EXPERT. All of the steps go wrong, and all of them need marshmallows. And why are there tiny, sticky footprints on the pages?',
+    pages: 34,
     load: () => import('./starter/how-to-catch-a-snow-sprite'),
   },
   {
@@ -4617,12 +4710,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'cowpoke-and-runaway-triceratops',
-    title: 'Cowpoke {name} and the Runaway Triceratops',
+    title: 'The Cowpoke and the Runaway Triceratops',
     mood: 'daytime',
     genre: 'adventure',
     blurb:
-      'Baby Trix the triceratops chases a butterfly into echoey Thunder Canyon. Cowpoke {name}, Lumi and a very sneezy raptor saddle up to bring her home, with no ropes, just her favorite song.',
-    pages: 12,
+      'Baby Trix the triceratops has run off into Thunder Canyon, where every sound comes back as an echo. When {name} calls her name, the echo says it back, just like it should. And then it says something else, something that nobody shouted.',
+    pages: 30,
     load: () => import('./starter/cowpoke-and-runaway-triceratops'),
   },
   {
@@ -5124,6 +5217,36 @@ export const library: readonly LibraryEntry[] = [
       'On a grey day, Lumi and the friends all say “I’m fine,” but nobody is. Then Opal the unicorn trots down a rainbow, because he can feel that the meadow’s energy is low, and helps everyone say what is really wrong.',
     pages: 16,
     load: () => import('./starter/opal-and-the-grey-day'),
+  },
+  {
+    id: 'bell-under-the-lake-1',
+    title: 'The Bell Under the Lake: The Lamp in the Water',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Book 1 of a big magical adventure. In the lake’s reflection there’s a village where somebody has just lit a lamp, and {name} falls through the water to find a stolen bell and the end of Gran’s song. 30 pages, with a scarier, twistier version for 5th grade.',
+    pages: 30,
+    load: () => import('./starter/bell-under-the-lake-1'),
+  },
+  {
+    id: 'aliens-who-came-for-the-weekend',
+    title: 'The Aliens Who Came for the Weekend',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'A family of very polite aliens turns up for a vacation with a guidebook that gets Earth all wrong. They bow to the vacuum cleaner, and then it eats the key to their spaceship. Can {name} put things right before Sunday’s sunset? A longer book, 26 pages.',
+    pages: 26,
+    load: () => import('./starter/aliens-who-came-for-the-weekend'),
+  },
+  {
+    id: 'bell-under-the-lake-2',
+    title: 'The Bell Under the Lake: The Borrowed Face',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Book 2 of a big magical adventure. {name}’s own reflection has climbed out of the lake and stolen two bells, and now everybody is forgetting {name}’s name. 29 pages of magic, chills and laughs, with a scarier, twistier version for 4th and 5th grade.',
+    pages: 29,
+    load: () => import('./starter/bell-under-the-lake-2'),
   },
   {
     id: 'sisters-who-knitted-the-snow',
@@ -10184,4 +10307,4 @@ export const library: readonly LibraryEntry[] = [
     pages: 13,
     load: () => import('./fables/zippity-fleck-says-it-is-only-a-smidge'),
   },
-];
+);

@@ -7,11 +7,13 @@ import { paper } from '@/theme/palette';
 import { loadImage, pictureAddress } from '@/ui/loadImage';
 
 import {
+  fitWords,
   printDocument,
   printedPictures,
   type PrintedPage,
   type PrintOptions,
   type PrintSteps,
+  type SheetLayout,
 } from './printedBook';
 
 /** The browser prints; the iPhone app doesn't yet (see `printBook.ts`). */
@@ -163,11 +165,15 @@ export async function printBook(
     title,
     fontCss: fontCss(),
   });
-  await printInFrame(html, wanted);
+  await printInFrame(html, options.layout, wanted);
 }
 
 /** Prints a page from a hidden frame, once its pictures and letters have loaded. */
-async function printInFrame(html: string, wanted: () => boolean): Promise<void> {
+async function printInFrame(
+  html: string,
+  layout: SheetLayout,
+  wanted: () => boolean,
+): Promise<void> {
   // A browser that never says printing ended leaves the last frame behind: clear it first.
   document.querySelectorAll('iframe[data-print-book]').forEach((old) => old.remove());
   const frame = document.createElement('iframe');
@@ -187,6 +193,7 @@ async function printInFrame(html: string, wanted: () => boolean): Promise<void> 
     frame.remove();
     return;
   }
+  fitWords(printed.document, layout);
   printed.addEventListener('afterprint', () => frame.remove(), { once: true });
   printed.focus();
   printed.print();
