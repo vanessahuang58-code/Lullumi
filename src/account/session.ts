@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 
 import { FamilyProfile, saveConsent } from '@/family/profile';
 import { promiseVersion } from '@/family/promise';
-import { forgetPin, pinOwner } from '@/grownUpPin/pin';
+import { forgetPin, pinOwnedBy } from '@/grownUpPin/pin';
 import { forget, forNow, loadSaved, save } from '@/storage/device';
 
 import { appleSignInOn, googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
@@ -347,7 +347,7 @@ export const deleteAccount = new Endpoint(
     forget(emailName);
     forgetSignIn();
     // A PIN this account made goes with it: the next grown-up signs in and picks a new one.
-    if (leaving && pinOwner() === leaving) forgetPin();
+    if (pinOwnedBy(leaving)) forgetPin();
     const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
     if (signOutError && (await isSignedIn()))
       throw new AccountProblem('Your account is deleted. Please reload the page to finish.');

@@ -8,7 +8,7 @@ import { accountsReady } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { EnterPin, GrownUpGate, MakePin, SignInFirst } from '@/grownUpPin/GrownUpGate';
-import { hasPin, mayPickPin, pinOwner, resettingPin } from '@/grownUpPin/pin';
+import { hasPin, mayPickPin, pinHasOwner, pinOwnedBy, resettingPin } from '@/grownUpPin/pin';
 import { usePinVersion } from '@/grownUpPin/pinChanges';
 import { BackButton } from '@/ui/BackButton';
 import { Page } from '@/ui/Page';
@@ -44,10 +44,9 @@ export function GrownUpPinPage() {
   const known = hydrated && account !== undefined;
   const email = known && account.signedIn ? account.email : undefined;
   const pickNew = known && (mayPickPin(accountsReady, email) || oldTyped);
-  const owner = pinOwner();
   const reset = known && hasPin() && resettingPin() && email !== undefined;
   // Signed in with some other account than the one that made the PIN.
-  const otherAccount = reset && !pickNew && owner !== undefined && owner !== email.toLowerCase();
+  const otherAccount = reset && !pickNew && pinHasOwner() && !pinOwnedBy(email);
   // After Forgot, signed in from before with the right account: they show it's them first.
   const showItsYou = reset && arrivedResetting && !pickNew && !otherAccount;
   return (

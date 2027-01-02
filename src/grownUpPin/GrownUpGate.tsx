@@ -21,7 +21,8 @@ import {
   checkPin,
   hasPin,
   mayPickPin,
-  pinOwner,
+  pinHasOwner,
+  pinOwnedBy,
   resettingPin,
   setPin,
   startPinReset,
@@ -275,13 +276,13 @@ function ForgotPin({
   const router = useRouter();
   const w = usePinWords();
   const here = useHere();
-  const owner = pinOwner();
+  const owned = pinHasOwner();
   const [leaving, setLeaving] = useState(false);
   const [shown, setShown] = useState(false);
 
   if (account === undefined) return null;
   const signedIn = accountsReady && account.signedIn;
-  const theirs = signedIn && (!owner || owner === account.email.toLowerCase());
+  const theirs = signedIn && (!owned || pinOwnedBy(account.email));
   if (shown) return <MakePin onDone={onPass} />;
   return (
     <Stack gap="4" align="center">
@@ -292,7 +293,7 @@ function ForgotPin({
         <ShowItsYou account={account} beforeLeaving={startPinReset} onDone={() => setShown(true)} />
       ) : (
         <Text role="body" tone="secondary" style={styles.center}>
-          {!accountsReady ? w.forgotNoAccounts : owner ? w.forgotOwner : w.forgotSignedOut}
+          {!accountsReady ? w.forgotNoAccounts : owned ? w.forgotOwner : w.forgotSignedOut}
         </Text>
       )}
       <Inline gap="3" justify="center" wrap="wrap">
@@ -345,8 +346,7 @@ export function MakePin({
   const allowed = () =>
     (replacing && (!accountsReady || email !== undefined)) || mayPickPin(accountsReady, email);
   if (!allowed()) {
-    const owner = pinOwner();
-    const theirs = !owner || owner === account?.email.toLowerCase();
+    const theirs = !pinHasOwner() || pinOwnedBy(account?.email);
     // Signed in from before, with no PIN or after Forgot: they show it's them first.
     if (accountsReady && account?.signedIn && theirs && (!hasPin() || resettingPin()))
       return <ShowItsYou account={account} onDone={recheck} />;

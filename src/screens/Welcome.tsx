@@ -112,14 +112,18 @@ function Setup() {
   const canMakeCharacter = !accountsReady || account.signedIn;
   // Skipping sign-in skips the PIN too: it is picked later, once signed in.
   const step = asked === 'pin' && !pinStep ? 'child' : asked;
+  // Counted from when setup opened, so the step numbers don't jump; a device set up before with
+  // no PIN signs in at the PIN step instead.
+  const [askedForAccount] = useState(
+    () => accountsReady && !account.signedIn && !(pinFirst && !hasPin()),
+  );
   // Signed in since setup opened (from the PIN step, say): no account step after all.
-  const [askedForAccount] = useState(accountsReady && !account.signedIn);
   const needsAccount = askedForAccount && !account.signedIn;
   const grownUpSteps = (
     pinFirst ? (['pin', 'promise', 'account', 'child', 'goals'] as const) : allGrownUpSteps
   ).filter(
     (s) =>
-      (s !== 'account' || needsAccount || asked === 'account') &&
+      (s !== 'account' || askedForAccount) &&
       // Counted until the grown-up signs in or skips it, so the step numbers don't jump.
       (s !== 'pin' || pinStep || ['who', 'kid', 'promise', 'account'].includes(asked)),
   );
@@ -148,9 +152,8 @@ function Setup() {
     setStep('handover');
   });
 
-  // Past the PIN: the promise when the PIN came first (unless agreed before signing in), else the child.
-  const afterPin = () =>
-    setStep(pinFirst && !(backFromSignIn && agreedToPromise(family)) ? 'promise' : 'child');
+  // Past the PIN: the promise when the PIN came first, else the child.
+  const afterPin = () => setStep(pinFirst ? 'promise' : 'child');
   const at = grownUpSteps.indexOf(step);
   return (
     // Each step opens at its top, however far down the last one was read.

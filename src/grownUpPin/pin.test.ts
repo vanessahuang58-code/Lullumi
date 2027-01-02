@@ -10,7 +10,7 @@ import {
   forgetPin,
   hasPin,
   mayPickPin,
-  pinOwner,
+  pinOwnedBy,
   resettingPin,
   setPin,
   startPinReset,
@@ -90,7 +90,9 @@ describe('grown-up PIN', () => {
 
   it('lets only the account that made the PIN replace it, after Forgot', () => {
     setPin('2468', 'Mom@Example.com');
-    expect(pinOwner()).toBe('mom@example.com');
+    expect(pinOwnedBy('mom@example.com')).toBe(true);
+    // Only a scrambled copy of the email is kept.
+    expect(localStorage.getItem('lullumi:grown-up-pin')).not.toContain('example.com');
     noteSignIn('made-up@example.com');
     noteSignIn('mom@example.com');
     expect(mayPickPin(true, 'mom@example.com')).toBe(false);
@@ -106,7 +108,8 @@ describe('grown-up PIN', () => {
   it('keeps the account a PIN belongs to when it is changed with nobody signed in', () => {
     setPin('2468', 'mom@example.com');
     setPin('1357');
-    expect(pinOwner()).toBe('mom@example.com');
+    expect(pinOwnedBy('mom@example.com')).toBe(true);
+    expect(pinOwnedBy('dad@example.com')).toBe(false);
   });
 
   it('counts only a sign-in from after Forgot was tapped', () => {

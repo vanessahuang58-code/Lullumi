@@ -6,7 +6,7 @@ import { forgetSignIn, noteSignIn } from '@/account/freshSignIn';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUpGate, MakePin, withQuery } from './GrownUpGate';
-import { forgetPin, pinOwner, resettingPin, setPin } from './pin';
+import { forgetPin, pinHasOwner, resettingPin, setPin } from './pin';
 
 const mockReplace = jest.fn();
 let mockAccount: object | undefined;
@@ -138,7 +138,7 @@ describe('GrownUpGate', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Log in or sign up' }));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/signup', params: { next: '/grown-ups' } });
     expect(screen.queryByText('Pick your grown-up PIN')).toBeNull();
-    expect(pinOwner()).toBeUndefined();
+    expect(pinHasOwner()).toBe(false);
   });
 });
 

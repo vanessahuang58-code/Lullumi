@@ -26,7 +26,10 @@ interface SavedPin {
   readonly wrong: number;
   /** When typing may start again (ms since 1970); 0 for now. */
   readonly waitUntil: number;
-  /** The grown-up account's email it was made with: only that login can replace it. */
+  /**
+   * A scrambled copy of the grown-up account's email it was made with (never
+   * the email itself): only that login can replace it.
+   */
   readonly owner?: string;
 }
 
@@ -35,6 +38,13 @@ const pinName = 'grown-up-pin';
 const resetName = 'grown-up-pin-reset';
 
 const ascii = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0) & 0xff);
+/** Text as UTF-8 bytes, with no TextEncoder needed. */
+const utf8 = (text: string) =>
+  ascii(
+    encodeURIComponent(text).replace(/%([0-9A-F]{2})/g, (_, hex: string) =>
+      String.fromCharCode(parseInt(hex, 16)),
+    ),
+  );
 
 function scramble(pin: string, salt: string): string {
   let bytes: Uint8Array = ascii(`${salt}:${pin}`);
@@ -49,13 +59,20 @@ function newSalt(): string {
   return toHex(bytes);
 }
 
+/** The account's email, scrambled, so the device keeps no readable email with the PIN. */
+const ownerKey = (email: string) =>
+  toHex(sha256(utf8(`lullumi-pin-owner:${email.trim().toLowerCase()}`)));
+
 function savedPin(): SavedPin | undefined {
   const saved = loadSaved<Partial<SavedPin>>(pinName);
   if (typeof saved?.salt !== 'string' || typeof saved.hash !== 'string') return undefined;
   return {
     salt: saved.salt,
     hash: saved.hash,
-    ...(typeof saved.owner === 'string' ? { owner: saved.owner } : {}),
+    // A preview copy saved the email itself: read it as its scrambled copy.
+    ...(typeof saved.owner === 'string'
+      ? { owner: saved.owner.includes('@') ? ownerKey(saved.owner) : saved.owner }
+      : {}),
     wrong: Number.isInteger(saved.wrong) && saved.wrong! > 0 ? saved.wrong! : 0,
     waitUntil: typeof saved.waitUntil === 'number' ? saved.waitUntil : 0,
   };
@@ -75,20 +92,26 @@ export function setPin(pin: string, owner?: string): void {
   if (!isPin(pin)) throw new Error('A PIN is four digits.');
   const salt = newSalt();
   // Changed with nobody signed in, it stays with the account that made it.
-  const keptOwner = owner || savedPin()?.owner;
+  const keptOwner = owner ? ownerKey(owner) : savedPin()?.owner;
   save(pinName, {
     salt,
     hash: scramble(pin, salt),
     wrong: 0,
     waitUntil: 0,
-    ...(keptOwner ? { owner: keptOwner.toLowerCase() } : {}),
+    ...(keptOwner ? { owner: keptOwner } : {}),
   } satisfies SavedPin);
   forget(resetName);
   pinChanged();
 }
 
-/** The email of the grown-up account the PIN was made with, if any. */
-export const pinOwner = () => savedPin()?.owner;
+/** Whether the PIN was made by a signed-in grown-up account. */
+export const pinHasOwner = () => savedPin()?.owner !== undefined;
+
+/** Whether the PIN was made by the account with this email. */
+export function pinOwnedBy(email: string | undefined): boolean {
+  const owner = savedPin()?.owner;
+  return owner !== undefined && email !== undefined && owner === ownerKey(email);
+}
 
 /**
  * Whether whoever is here may pick a new PIN without typing the old one: with
@@ -105,8 +128,7 @@ export function mayPickPin(
   const since = resetStartedAt(now);
   // After Forgot, only a sign-in or password typed since then counts.
   if (since === undefined || (accounts && !signedInJustNow(email, now, since))) return false;
-  const owner = pinOwner();
-  return owner === undefined || owner === email?.toLowerCase();
+  return !pinHasOwner() || pinOwnedBy(email);
 }
 
 /** How long, in ms, before another try is allowed; 0 when typing is open. */
