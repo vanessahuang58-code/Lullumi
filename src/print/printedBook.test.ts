@@ -139,6 +139,25 @@ describe('toSides', () => {
     expect(new Set(spare).size).toBe(3);
   });
 
+  it('carries a page with too many words on over the next, between sentences', () => {
+    const sentences = Array.from(
+      { length: 60 },
+      (_, at) => `“This is sentence ${at + 1}!” she says.`,
+    );
+    const book = bookOf(12).map((page) =>
+      page.kind === 'page' && page.number === 3 ? { ...page, text: sentences.join(' ') } : page,
+    );
+    const read = foldAndRead(toSides(book, 'foldBothSides'), 2);
+    const at = read.findIndex((page) => page.kind === 'more');
+    const [start, more] = [read[at - 1]!, read[at]!];
+    if (start.kind !== 'page' || more.kind !== 'more') throw new Error('not carried on');
+    expect(start.number).toBe(3);
+    expect(`${start.text} ${more.text}`).toBe(sentences.join(' '));
+    expect(more.text).toMatch(/^“This is/);
+    expect(Math.abs(start.text.length - more.text.length)).toBeLessThan(100);
+    expect(read[at + 1]).toMatchObject({ kind: 'page', number: 4 });
+  });
+
   it('keeps one page a sheet in reading order', () => {
     const book = bookOf(9);
     expect(toSides(book, 'one').flat()).toEqual(book);

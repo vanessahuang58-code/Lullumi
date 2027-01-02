@@ -24,6 +24,8 @@ const folded = {
   /** Room for the words under the picture, so facing pages' words start level. */
   textHeight: { roomy: '1.7in', tight: '4.7in' },
   textSize: { roomy: '14pt', tight: '10pt' },
+  /** The most letters a page holds under its picture in a size that is still easy to read. */
+  mostLetters: 1100,
   title: '24pt',
   heading: '18pt',
 } as const;
@@ -51,6 +53,7 @@ export const sheetLayouts = {
     picture: { roomy: '6.6in', tight: '4in' },
     textHeight: { roomy: '2.6in', tight: '5.7in' },
     textSize: { roomy: '18pt', tight: '12pt' },
+    mostLetters: 1600,
     title: '32pt',
     heading: '24pt',
   },
@@ -96,6 +99,8 @@ export type PrintedPage =
       readonly picture: Picture | undefined;
       readonly text: string;
     }
+  /** The rest of a story page whose words are too many to fit under its picture. */
+  | { readonly kind: 'more'; readonly text: string }
   | { readonly kind: 'question'; readonly ask: string; readonly options: readonly string[] }
   | {
       readonly kind: 'end';
@@ -170,6 +175,35 @@ export function printedPages(
   return pages;
 }
 
+/** The places a text can break: after a sentence, with any closing quote marks and the space that follows. */
+const sentenceEnds = /[.!?…]["'”’)]*\s+|[。！？]["”’」』）]*/gu;
+
+/** A text in this many parts of about the same length, broken between sentences. */
+function inParts(text: string, parts: number): readonly string[] {
+  if (parts === 1) return [text];
+  const target = text.length / parts;
+  const ends = Array.from(text.matchAll(sentenceEnds), (end) => end.index + end[0].length);
+  const inside = ends.filter((end) => end < text.length);
+  if (inside.length === 0) return [text];
+  const cut = inside.reduce((best, end) =>
+    Math.abs(end - target) < Math.abs(best - target) ? end : best,
+  );
+  return [text.slice(0, cut).trimEnd(), ...inParts(text.slice(cut), parts - 1)];
+}
+
+/** The pages with any story page too long for its sheet carried on over the pages after it. */
+function carriedOn(pages: readonly PrintedPage[], layout: SheetLayout): readonly PrintedPage[] {
+  const { mostLetters } = sheetLayouts[layout];
+  return pages.flatMap((page): readonly PrintedPage[] => {
+    if (page.kind !== 'page') return [page];
+    const [start, ...rest] = inParts(
+      page.text,
+      Math.max(1, Math.ceil(page.text.length / mostLetters)),
+    );
+    return [{ ...page, text: start! }, ...rest.map((text) => ({ kind: 'more', text }) as const)];
+  });
+}
+
 /** What to draw on each spare page: a folded book has three at most. */
 const drawingIdeas = [
   'Draw your favorite part of the story',
@@ -181,25 +215,27 @@ const drawingIdeas = [
  * The pages on each printed side of paper, in the order they print, left to
  * right. A folded book's sides are in folding order: stack the sheets, fold
  * the stack once, and the cover is on the front, The End on the back, and the
- * pages between read in order. Spare pages to draw on go just before The End.
+ * pages between read in order. A story page too long for one printed page
+ * carries on over the next. Spare pages to draw on go just before The End.
  */
 export function toSides(
-  pages: readonly PrintedPage[],
+  book: readonly PrintedPage[],
   layout: SheetLayout,
 ): readonly (readonly PrintedPage[])[] {
   const { folds, sidesPerSheet } = sheetLayouts[layout];
+  const pages = carriedOn(book, layout);
   if (!folds) return pages.map((page) => [page]);
   const perSheet = 2 * sidesPerSheet;
   const spare = (perSheet - (pages.length % perSheet)) % perSheet;
-  const book: readonly PrintedPage[] = [
+  const filled: readonly PrintedPage[] = [
     ...pages.slice(0, -1),
     ...drawingIdeas.slice(0, spare).map((idea) => ({ kind: 'draw', idea }) as const),
     ...pages.slice(-1),
   ];
   // Each side pairs a page from the front of the book with its partner from the back.
-  return Array.from({ length: book.length / 2 }, (_, at) => {
-    const early = book[at]!;
-    const late = book[book.length - 1 - at]!;
+  return Array.from({ length: filled.length / 2 }, (_, at) => {
+    const early = filled[at]!;
+    const late = filled[filled.length - 1 - at]!;
     // The outside of a sheet has the earlier page on the right; the inside, on the left.
     const inside = at % sidesPerSheet === 1;
     return inside ? [early, late] : [late, early];
@@ -301,6 +337,8 @@ function pageHtml(page: PrintedPage, url: (picture: Picture) => string): string 
           : picture(page.picture, `Page ${page.number}`);
       return `${top}${text(`<p class="words">${esc(page.text)}</p><p class="number">${page.number}</p>`)}`;
     }
+    case 'more':
+      return `<div class="whole"><p class="words">${esc(page.text)}</p></div>`;
     case 'question':
       return `<div class="whole"><h2>✨ ${esc(page.ask)}</h2><p class="note">Circle your answer!</p><ul class="answers">${page.options
         .map((o) => `<li>${esc(o)}</li>`)
