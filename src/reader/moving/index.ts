@@ -4,6 +4,10 @@ import type { MovingPages } from './types';
 /** What moves in each painted book, by story id, loaded only when the book is opened. */
 export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: MovingPages }>> =
   new Map([
+    [
+      'beauty-the-beast-and-the-borrowed-stars',
+      () => import('./books/beauty-the-beast-and-the-borrowed-stars'),
+    ],
     ['birthday-cake-that-ran-away', () => import('./books/birthday-cake-that-ran-away')],
     ['christmas-star', () => import('./books/christmas-star')],
     ['collected-clouds', () => import('./books/collected-clouds')],
@@ -14,7 +18,16 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       () => import('./books/everyone-cries-when-olga-walks-in'),
     ],
     ['forest-that-forgot-to-glow', () => import('./books/forest-that-forgot-to-glow')],
+    ['godfrey-bushwell-might-need-that', () => import('./books/godfrey-bushwell-might-need-that')],
     ['halloween-costume-came-alive', () => import('./books/halloween-costume-came-alive')],
+    [
+      'hansel-gretel-and-the-forgetting-house',
+      () => import('./books/hansel-gretel-and-the-forgetting-house'),
+    ],
+    [
+      'how-to-get-seven-goats-out-of-a-cave',
+      () => import('./books/how-to-get-seven-goats-out-of-a-cave'),
+    ],
     ['library-of-lost-yawns', () => import('./books/library-of-lost-yawns')],
     ['little-lamp-diwali', () => import('./books/little-lamp-diwali')],
     ['lunar-new-year-dragon', () => import('./books/lunar-new-year-dragon')],
@@ -25,12 +38,28 @@ export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: 
       () => import('./books/penguin-who-wanted-to-be-a-flamingo'),
     ],
     ['perfectly-normal-egg', () => import('./books/perfectly-normal-egg')],
+    ['prince-pemrose-is-perfectly-safe', () => import('./books/prince-pemrose-is-perfectly-safe')],
     ['race-that-ran-on-lunch', () => import('./books/race-that-ran-on-lunch')],
+    ['rapunzel-and-the-blossom-tower', () => import('./books/rapunzel-and-the-blossom-tower')],
+    [
+      'rennick-tattersnoot-is-going-to-tell',
+      () => import('./books/rennick-tattersnoot-is-going-to-tell'),
+    ],
     [
       'robot-who-couldnt-follow-instructions',
       () => import('./books/robot-who-couldnt-follow-instructions'),
     ],
     ['secret-garden-kingdom', () => import('./books/secret-garden-kingdom')],
+    ['shark-ate-the-flute', () => import('./books/shark-ate-the-flute')],
     ['sock-monster-who-wanted-a-pair', () => import('./books/sock-monster-who-wanted-a-pair')],
+    [
+      'the-loveliest-baby-in-the-mango-wood',
+      () => import('./books/the-loveliest-baby-in-the-mango-wood'),
+    ],
+    ['tin-soldier-and-the-paper-dancer', () => import('./books/tin-soldier-and-the-paper-dancer')],
+    [
+      'twelve-princesses-and-the-thirteenth-swan',
+      () => import('./books/twelve-princesses-and-the-thirteenth-swan'),
+    ],
     ['whale-with-the-hiccups', () => import('./books/whale-with-the-hiccups')],
   ]);

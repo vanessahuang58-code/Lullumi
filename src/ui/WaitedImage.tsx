@@ -15,13 +15,13 @@ export function WaitedImage(props: ImageProps) {
     const done = begin?.();
     waiting.current = done;
     return () => {
-      if (!loaded.current) done?.(false);
+      if (!loaded.current) done?.('dropped');
     };
   }, [begin]);
-  const finish = () => {
+  const finish = (how: 'drawn' | 'missing') => {
     if (loaded.current) return;
     loaded.current = true;
-    waiting.current?.(true);
+    waiting.current?.(how);
   };
-  return <Image {...props} onLoad={finish} onError={finish} />;
+  return <Image {...props} onLoad={() => finish('drawn')} onError={() => finish('missing')} />;
 }

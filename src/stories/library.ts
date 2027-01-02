@@ -2176,6 +2176,56 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/girl-who-came-in-with-the-tide'),
   },
   {
+    id: 'tin-soldier-and-the-paper-dancer',
+    title: 'The Tin Soldier and the Paper Dancer',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Private Spoon is a tin soldier with one leg who stands very well, thank you. Then the wind blows him out of the window, and he must sail home past a bossy rat, a waterfall and a hungry fish, back to the paper dancer who needs him.',
+    pages: 18,
+    load: () => import('./starter/tin-soldier-and-the-paper-dancer'),
+  },
+  {
+    id: 'twelve-princesses-and-the-thirteenth-swan',
+    title: 'The Twelve Princesses and the Thirteenth Swan',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every morning, twelve pairs of dancing shoes are full of holes, and {name} has three nights to find out why. Down a secret stair, on a lake under the ground, twelve swans turn into dancers. But the thirteenth swan won’t dance, and the lake is starting to freeze.',
+    pages: 26,
+    load: () => import('./starter/twelve-princesses-and-the-thirteenth-swan'),
+  },
+  {
+    id: 'beauty-the-beast-and-the-borrowed-stars',
+    title: 'Beauty, the Beast and the Borrowed Stars',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Every night, one more star is missing from the sky. Beauty and {name} follow the last bit of light to a golden castle, where a huge Beast has a secret in the highest tower. When Beauty’s father is lost in the dark, the Beast must choose between his stars and his friends.',
+    pages: 26,
+    load: () => import('./starter/beauty-the-beast-and-the-borrowed-stars'),
+  },
+  {
+    id: 'rapunzel-and-the-blossom-tower',
+    title: 'Rapunzel and the Blossom Tower',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'In a gray wood where nothing grows, Rapunzel is locked in a tower, and magic flowers open in her braid to show what she feels. She and {name} grow a secret staircase out of songs. Then the witch finds it, and the biggest storm in the world begins.',
+    pages: 26,
+    load: () => import('./starter/rapunzel-and-the-blossom-tower'),
+  },
+  {
+    id: 'hansel-gretel-and-the-forgetting-house',
+    title: 'Hansel, Gretel and the Forgetting House',
+    mood: 'daytime',
+    genre: 'fairytales',
+    blurb:
+      'Deep in a moonlit wood stands a house made of candy, and every bite makes you forget a little bit of home. When Hansel can’t remember his own sister, Gretel and {name} have to be cleverer than the candy lady.',
+    pages: 20,
+    load: () => import('./starter/hansel-gretel-and-the-forgetting-house'),
+  },
+  {
     id: 'unicorn-who-lost-her-sparkle',
     title: 'The Unicorn Who Lost Her Sparkle',
     mood: 'daytime',
@@ -3194,6 +3244,16 @@ export const library: readonly LibraryEntry[] = [
       'Toastini, a slice of toast in a red cape, promises to be the first toast ever to land butter side up. This time, {name} runs the show, and everyone guesses before each splat.',
     pages: 16,
     load: () => import('./starter/great-toastini'),
+  },
+  {
+    id: 'shark-ate-the-flute',
+    title: 'The Shark Who Ate the Flute',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'Gordon is the most polite shark in the sea, and he would love to play the flute, if only he could stop swallowing it. Then a pizza goes into the tuba, and the concert gets very fizzy.',
+    pages: 22,
+    load: () => import('./starter/shark-ate-the-flute'),
   },
   {
     id: 'everyone-cries-when-olga-walks-in',
