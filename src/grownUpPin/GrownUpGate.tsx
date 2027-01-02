@@ -27,6 +27,7 @@ import {
   startPinReset,
   waitLeft,
 } from './pin';
+import { usePinVersion } from './pinChanges';
 import { PinNote, PinPad } from './PinPad';
 import { PinLanguage, usePinWords, waitWords } from './pinWords';
 
@@ -49,7 +50,9 @@ export function GrownUpGate({
   /** Why a grown-up is needed here, in a line over the pad. */
   readonly about?: string;
 }) {
-  const [hasOne] = useState(hasPin);
+  'use no memo';
+  usePinVersion();
+  const hasOne = hasPin();
   return (
     <PinLanguage value={language}>
       <Stack gap="3">
@@ -75,6 +78,8 @@ export function EnterPin({
   /** After Forgot, once the new PIN is picked; `onPass` unless said. */
   readonly onNewPin?: () => void;
 }) {
+  'use no memo';
+  usePinVersion();
   const w = usePinWords();
   const [note, setNote] = useState('');
   const [waitMs, setWaitMs] = useState(() => waitLeft());
@@ -133,6 +138,8 @@ function useHere(): string {
 
 /** A device with no PIN yet: a grown-up who just signed in picks one; anyone else proves it first. */
 function NoPinYet({ onDone }: { readonly onDone: () => void }) {
+  'use no memo';
+  usePinVersion();
   const account = useKnownAccount();
   return account === undefined ? null : <MakePin onDone={onDone} />;
 }
@@ -261,6 +268,8 @@ function ForgotPin({
   readonly onBack: () => void;
   readonly onPass: () => void;
 }) {
+  'use no memo';
+  usePinVersion();
   const account = useKnownAccount();
   const router = useRouter();
   const w = usePinWords();
@@ -322,6 +331,8 @@ export function MakePin({
   /** The old PIN was just typed, so it may be replaced. */
   readonly replacing?: boolean;
 }) {
+  'use no memo';
+  usePinVersion();
   const w = usePinWords();
   const account = useKnownAccount();
   const [first, setFirst] = useState<string>();

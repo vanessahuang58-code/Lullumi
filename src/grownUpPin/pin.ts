@@ -1,6 +1,7 @@
 import { signedInJustNow } from '@/account/freshSignIn';
 import { forget, loadSaved, save } from '@/storage/device';
 
+import { pinChanged } from './pinChanges';
 import { sha256, toHex } from './sha256';
 
 /**
@@ -83,6 +84,7 @@ export function setPin(pin: string, owner?: string): void {
     ...(keptOwner ? { owner: keptOwner.toLowerCase() } : {}),
   } satisfies SavedPin);
   forget(resetName);
+  pinChanged();
 }
 
 /** The email of the grown-up account the PIN was made with, if any. */
@@ -130,6 +132,7 @@ export function checkPin(pin: string, now = Date.now()): PinCheck {
     if (saved.wrong > 0 || saved.waitUntil > 0) save(pinName, { ...saved, wrong: 0, waitUntil: 0 });
     // Remembered after all: no new PIN is waiting.
     forget(resetName);
+    pinChanged();
     return { ok: true };
   }
   const wrong = saved.wrong + 1;
@@ -143,7 +146,10 @@ export function checkPin(pin: string, now = Date.now()): PinCheck {
 const resetLife = 60 * 60 * 1000;
 
 /** Marks that the grown-up forgot their PIN: once they show it's them, they pick a new one. */
-export const startPinReset = (now = Date.now()) => save(resetName, now);
+export function startPinReset(now = Date.now()): void {
+  save(resetName, now);
+  pinChanged();
+}
 
 /** When the forgotten-PIN trip began, if one is waiting (for up to an hour). */
 function resetStartedAt(now = Date.now()): number | undefined {
@@ -158,4 +164,5 @@ export const resettingPin = (now = Date.now()) => resetStartedAt(now) !== undefi
 export function forgetPin(): void {
   forget(pinName);
   forget(resetName);
+  pinChanged();
 }

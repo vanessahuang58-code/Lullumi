@@ -9,6 +9,7 @@ import { useKnownAccount } from '@/account/useSignedIn';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { EnterPin, GrownUpGate, MakePin, SignInFirst } from '@/grownUpPin/GrownUpGate';
 import { hasPin, mayPickPin, pinOwner, resettingPin } from '@/grownUpPin/pin';
+import { usePinVersion } from '@/grownUpPin/pinChanges';
 import { BackButton } from '@/ui/BackButton';
 import { Page } from '@/ui/Page';
 import { useHydrated } from '@/ui/useHydrated';
@@ -20,6 +21,8 @@ import { Waiting } from '@/ui/Waiting';
  * `next`. Anyone else types the old PIN first, so it changes it.
  */
 export function GrownUpPinPage() {
+  'use no memo';
+  usePinVersion();
   const hydrated = useHydrated();
   const account = useKnownAccount();
   const router = useRouter();

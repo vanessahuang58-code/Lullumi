@@ -1,3 +1,4 @@
+import { pinChanged } from '@/grownUpPin/pinChanges';
 import { forNow } from '@/storage/device';
 
 /** How long after signing in a grown-up may pick a grown-up PIN without proving it again. */
@@ -8,11 +9,13 @@ const freshName = 'account.signedInAt';
 /** Notes that the grown-up with `email` just signed in or typed their password, in this tab. */
 export function noteSignIn(email: string, now = Date.now()): void {
   forNow.save(freshName, JSON.stringify({ email: email.trim().toLowerCase(), at: now }));
+  pinChanged();
 }
 
 /** Forgets that note, when the grown-up logs out. */
 export function forgetSignIn(): void {
   forNow.forget(freshName);
+  pinChanged();
 }
 
 /**

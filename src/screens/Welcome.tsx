@@ -35,6 +35,7 @@ import {
 } from '@/family/profile';
 import { EnterPin, MakePin } from '@/grownUpPin/GrownUpGate';
 import { hasPin, mayPickPin } from '@/grownUpPin/pin';
+import { usePinVersion } from '@/grownUpPin/pinChanges';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { PrivacyLink } from '@/privacy/PrivacyLink';
@@ -77,6 +78,8 @@ export function Welcome() {
 }
 
 function Setup() {
+  'use no memo';
+  usePinVersion();
   const saved = useSuspense(getFamilyProfile);
   const ctrl = useController();
   const router = useRouter();
