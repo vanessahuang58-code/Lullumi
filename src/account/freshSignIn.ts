@@ -18,14 +18,17 @@ export function forgetSignIn(): void {
 /**
  * Whether the grown-up with `email` signed in (or typed their password) in
  * this tab a moment ago, so it is them, not a child on a phone left signed in.
+ * With `since`, the sign-in must also be no older than that time.
  */
-export function signedInJustNow(email: string | undefined, now = Date.now()): boolean {
+export function signedInJustNow(email: string | undefined, now = Date.now(), since = 0): boolean {
   if (email === undefined) return false;
   try {
     const note = JSON.parse(forNow.load(freshName) ?? 'null') as { email?: unknown; at?: unknown };
     return (
       note?.email === email.trim().toLowerCase() &&
       typeof note.at === 'number' &&
+      // Only a sign-in from after `since` (when Forgot was tapped, say) counts.
+      note.at >= since &&
       now - note.at >= 0 &&
       now - note.at < freshSignInMs
     );

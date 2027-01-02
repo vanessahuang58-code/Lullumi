@@ -173,7 +173,7 @@ function ShowItsYou({
 }: {
   readonly account: Account;
   readonly onDone: () => void;
-  /** Runs before the trip to Google, which comes back to this page. */
+  /** Runs before the grown-up shows it's them (their password, Google or logging in). */
   readonly beforeLeaving?: () => void;
 }) {
   const w = usePinWords();
@@ -185,6 +185,7 @@ function ShowItsYou({
   const [check, busy] = useSubmit(async () => {
     setNote('');
     try {
+      beforeLeaving?.();
       await ctrl.fetch(confirmPassword, { password });
     } catch (error) {
       setNote(w.notPassword);
@@ -278,14 +279,7 @@ function ForgotPin({
         {w.forgot}
       </Heading>
       {theirs ? (
-        <ShowItsYou
-          account={account}
-          beforeLeaving={startPinReset}
-          onDone={() => {
-            startPinReset();
-            setShown(true);
-          }}
-        />
+        <ShowItsYou account={account} beforeLeaving={startPinReset} onDone={() => setShown(true)} />
       ) : (
         <Text role="body" tone="secondary" style={styles.center}>
           {!accountsReady ? w.forgotNoAccounts : owner ? w.forgotOwner : w.forgotSignedOut}

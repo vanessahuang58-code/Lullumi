@@ -94,10 +94,15 @@ export const pinOwner = () => savedPin()?.owner;
  * their password a moment ago, and, when the device has a PIN, only after
  * "Forgot" and with the account that made it.
  */
-export function mayPickPin(accounts: boolean, email: string | undefined): boolean {
-  if (accounts && !signedInJustNow(email)) return false;
-  if (!hasPin()) return true;
-  if (!resettingPin()) return false;
+export function mayPickPin(
+  accounts: boolean,
+  email: string | undefined,
+  now = Date.now(),
+): boolean {
+  if (!hasPin()) return !accounts || signedInJustNow(email, now);
+  const since = resetStartedAt(now);
+  // After Forgot, only a sign-in or password typed since then counts.
+  if (since === undefined || (accounts && !signedInJustNow(email, now, since))) return false;
   const owner = pinOwner();
   return owner === undefined || owner === email?.toLowerCase();
 }
@@ -134,11 +139,20 @@ export function checkPin(pin: string, now = Date.now()): PinCheck {
   return { ok: false, triesLeft: Math.max(0, freeTries - wrong), waitMs: wait };
 }
 
-/** Marks that a signed-in parent forgot their PIN: once they log in again, they pick a new one. */
-export const startPinReset = () => save(resetName, true);
+/** How long a forgotten-PIN trip waits for the grown-up to show it's them. */
+const resetLife = 60 * 60 * 1000;
+
+/** Marks that the grown-up forgot their PIN: once they show it's them, they pick a new one. */
+export const startPinReset = (now = Date.now()) => save(resetName, now);
+
+/** When the forgotten-PIN trip began, if one is waiting (for up to an hour). */
+function resetStartedAt(now = Date.now()): number | undefined {
+  const at = loadSaved<unknown>(resetName);
+  return typeof at === 'number' && now - at >= 0 && now - at < resetLife ? at : undefined;
+}
 
 /** Whether a forgotten-PIN trip is waiting for its new PIN. */
-export const resettingPin = () => loadSaved<boolean>(resetName) === true;
+export const resettingPin = (now = Date.now()) => resetStartedAt(now) !== undefined;
 
 /** Removes the PIN and any trip, when its account is deleted (and in tests). */
 export function forgetPin(): void {

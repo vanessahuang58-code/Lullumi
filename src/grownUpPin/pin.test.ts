@@ -109,6 +109,17 @@ describe('grown-up PIN', () => {
     expect(pinOwner()).toBe('mom@example.com');
   });
 
+  it('counts only a sign-in from after Forgot was tapped', () => {
+    setPin('2468', 'mom@example.com');
+    noteSignIn('mom@example.com', 1_000);
+    startPinReset(2_000);
+    expect(mayPickPin(true, 'mom@example.com', 3_000)).toBe(false);
+    noteSignIn('mom@example.com', 4_000);
+    expect(mayPickPin(true, 'mom@example.com', 5_000)).toBe(true);
+    // A trip left waiting ends after an hour.
+    expect(resettingPin(2_000 + 60 * 60_000)).toBe(false);
+  });
+
   it('ends a forgotten-PIN trip when the old PIN is typed after all', () => {
     setPin('2468');
     startPinReset();
