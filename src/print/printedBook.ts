@@ -1,5 +1,6 @@
 import type { Book, Picture } from '@/reader/books';
 import { bookSteps } from '@/reader/steps';
+import { sentences } from '@/reading/recorded';
 import {
   answerLabels,
   farewell,
@@ -175,20 +176,21 @@ export function printedPages(
   return pages;
 }
 
-/** The places a text can break: after a sentence, with any closing quote marks and the space that follows. */
-const sentenceEnds = /[.!?…]["'”’)]*\s+|[。！？]["”’」』）]*/gu;
-
-/** A text in this many parts of about the same length, broken between sentences. */
+/** A text in up to this many parts of about the same length, broken between sentences. */
 function inParts(text: string, parts: number): readonly string[] {
   if (parts === 1) return [text];
-  const target = text.length / parts;
-  const ends = Array.from(text.matchAll(sentenceEnds), (end) => end.index + end[0].length);
-  const inside = ends.filter((end) => end < text.length);
-  if (inside.length === 0) return [text];
-  const cut = inside.reduce((best, end) =>
-    Math.abs(end - target) < Math.abs(best - target) ? end : best,
-  );
-  return [text.slice(0, cut).trimEnd(), ...inParts(text.slice(cut), parts - 1)];
+  const whole = sentences(text);
+  // One long sentence breaks between words instead.
+  const pieces = whole.length > 1 ? whole : text.split(/\s+/);
+  const grouped: string[][] = Array.from({ length: parts }, () => []);
+  let before = 0;
+  for (const piece of pieces) {
+    // The part where the piece's middle falls.
+    const part = Math.floor(((before + piece.length / 2) / text.length) * parts);
+    grouped[Math.min(part, parts - 1)]!.push(piece);
+    before += piece.length + 1;
+  }
+  return grouped.filter((group) => group.length > 0).map((group) => group.join(' '));
 }
 
 /** The pages with any story page too long for its sheet carried on over the pages after it. */
@@ -292,6 +294,7 @@ body { font-family: ${sans}; }
 .page { --picture: ${squeezed(size.picture)}; --words: ${squeezed(size.textHeight)};
   flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center;
   padding-top: calc((${size.height} - var(--picture) - var(--words)) / 2); text-align: center; }
+/* The cover faces no other page, so it keeps its full size. */
 .page[data-kind="cover"] { ${squeeze}: 0; }
 .art, .text { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
 .art { height: var(--picture); justify-content: center; }

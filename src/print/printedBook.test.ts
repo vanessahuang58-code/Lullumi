@@ -158,6 +158,24 @@ describe('toSides', () => {
     expect(read[at + 1]).toMatchObject({ kind: 'page', number: 4 });
   });
 
+  it.each([
+    [
+      'never after a short title',
+      'Then along comes Mr. Fox with a lantern. ',
+      /(Fox with a lantern\.)$/,
+    ],
+    ['between words when it is one long sentence', 'and then they ran and ran ', /\w$/],
+  ])('breaks a long page %s', (_, piece, end) => {
+    const text = piece.repeat(Math.ceil(1500 / piece.length)).trim();
+    const book = bookOf(12).map((page) => (page.kind === 'page' ? { ...page, text } : page));
+    const pages = toSides(book, 'fold').flat();
+    const texts = pages.flatMap((page) =>
+      page.kind === 'page' || page.kind === 'more' ? [page.text] : [],
+    );
+    expect(texts).toHaveLength(2 * 10);
+    expect(texts.every((part) => part.length < 1100 && end.test(part))).toBe(true);
+  });
+
   it('keeps one page a sheet in reading order', () => {
     const book = bookOf(9);
     expect(toSides(book, 'one').flat()).toEqual(book);
