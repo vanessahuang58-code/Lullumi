@@ -25,7 +25,14 @@ const notStories = new Set(['index.ts', 'types.ts', 'craft.ts', 'reading.ts']);
 
 /** Each story's file, as an import path from `src/stories/`, by story id. */
 const files = new Map();
-for (const folder of ['starter', 'starter/friends', 'fables']) {
+for (const folder of [
+  'starter',
+  'starter/friends',
+  'starter/how-the-world-works',
+  'starter/true-stories',
+  'starter/lumiverse',
+  'fables',
+]) {
   for (const file of readdirSync(join(stories, folder))) {
     if (!file.endsWith('.ts') || file.endsWith('.test.ts') || notStories.has(file)) continue;
     const path = join(stories, folder, file);
@@ -72,10 +79,13 @@ export interface LibraryEntry {
   readonly load: () => Promise<{ readonly default: StarterStory }>;
 }
 
-/** Every starter story, in shelf order. */
-export const library: readonly LibraryEntry[] = [
+/**
+ * Every starter story, in shelf order. \`Array.of\` checks each story by itself:
+ * TypeScript gives up on comparing this many in one plain list (TS2590).
+ */
+export const library: readonly LibraryEntry[] = Array.of<LibraryEntry>(
 ${entries.join('\n')}
-];
+);
 `,
 );
 console.log(`${entries.length} stories listed`);

@@ -1,20 +1,25 @@
 import { useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
-import { Image } from 'expo-image';
+import { Image } from '@/ui/Image';
 import { Stack as Screen, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { getFamilyProfile } from '@/family/profile';
+import { MyHero } from '@/avatar/MyHero';
+import { crewPictures } from '@/crew/friends';
+import { getReaderSettings, nameSoundOf } from '@/reader/settings';
 import { shelfNames } from '@/stories/catalog';
 import { storybook } from '@/theme/palette';
 import { coversFor, guideAt, guideLine, guides, tourSteps, type Guide } from '@/tour/steps';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
+import { useRecordings, useStoryteller } from '@/reading/useStoryteller';
+import { ReadToMe } from '@/ui/ReadToMe';
+import { tapSize } from '@/ui/tapSize';
 
 /**
- * The library tour, after the child makes their character: Lumi by day or
+ * The library tour. Nothing leads here since the character builder opens the
+ * dashboard instead (Vanessa, 12-29). Lumi by day or
  * Luna at night shows the child, and the grown-up beside them, each part of
  * the library, then opens it.
  */
@@ -30,15 +35,20 @@ export function Tour() {
 }
 
 function Walk() {
-  const family = useSuspense(getFamilyProfile);
+  const settings = useSuspense(getReaderSettings);
+  const { name } = settings;
   const router = useRouter();
   const [guide] = useState<Guide>(() => guideAt(new Date()));
   const [stepIndex, setStepIndex] = useState(0);
   const step = tourSteps[stepIndex]!;
   const last = stepIndex === tourSteps.length - 1;
   const night = guide === 'luna';
+  useStoryteller(night ? 'night' : 'day', name, nameSoundOf(settings));
   const open = () => router.replace('/library');
   const covers = coversFor(step);
+  const line = guideLine(step, name, guide);
+  // The guide can have the child's name.
+  useRecordings(`${step.title}. ${guideLine(step, '{name}', guide)}`, true);
 
   return (
     <Page>
@@ -47,25 +57,27 @@ function Walk() {
           <Text role="caption" tone="secondary">
             Tour · {stepIndex + 1} of {tourSteps.length}
           </Text>
-          <Button variant="ghost" tone="neutral" size="sm" onPress={open}>
+          <Button variant="ghost" tone="neutral" size="sm" style={tapSize.least} onPress={open}>
             Skip tour
           </Button>
         </Inline>
 
         <View style={[styles.scene, night && styles.night]}>
-          <PaintedFriend
-            pet={guides[guide].pet}
-            label={`${guides[guide].name}, your guide`}
-            size={150}
+          <Image
+            source={crewPictures[guide]}
+            accessibilityLabel={`${guides[guide]}, your guide`}
+            contentFit="contain"
             style={styles.guide}
           />
+          <MyHero show="whole" size={190} />
           <View style={styles.bubble}>
             <Heading level="1" size="sm" style={styles.bubbleTitle}>
               {step.title}
             </Heading>
             <Text role="body" style={styles.bubbleText}>
-              {guideLine(step, family.name, guide)}
+              {line}
             </Text>
+            <ReadToMe size="small" text={`${step.title}. ${line}`} />
           </View>
         </View>
 
@@ -128,7 +140,7 @@ const styles = StyleSheet.create({
     backgroundColor: storybook.tab,
   },
   night: { backgroundColor: storybook.sky },
-  guide: { flexShrink: 0 },
+  guide: { width: 150, height: 150, flexShrink: 0 },
   bubble: {
     flexBasis: 220,
     flexGrow: 1,

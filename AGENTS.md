@@ -18,8 +18,21 @@ need a check on a device.
 
 ## Choices to keep
 
-- **Web**: a static export on GitHub Pages under `/Lullumi` (`EXPO_BASE_URL`). Every push to `main`
-  deploys; every pull request gets a preview at `/Lullumi/pr-preview/pr-<N>/`. There is no server.
+- **Web**: a static export in Cloudflare storage. Every push to `main` publishes it
+  (`scripts/publish-site.mjs`) to `https://lullumi.app`; every pull request gets a preview at
+  `https://preview.lullumi.app/pr-<N>/`. `EXPO_BASE_URL` holds the sub-path. There is no server:
+  Cloudflare rewrites `/library` to `library.html`.
+- **Publishing** needs no key: `cloudflare/publish.js` takes files from this repository's GitHub
+  runs. A merge doesn't deploy it; its first lines say how.
+- **Painted pages** (`assets/books/`) aren't in the site's own files: publishing stores new ones on
+  Cloudflare (`scripts/upload-pages.mjs`) and the app loads them from `https://pictures.lullumi.app`.
+  Add or change them as `scripts/painted-pages.mjs` says.
+- **Books that star the visitor's child** (`src/heroes/`): the hero is made before the cover, and each
+  picture is stacked from pieces in `assets/heroes/`. `scripts/heroes/README.md` says how a book gets
+  them; repainting such a book's page means making its pieces again.
+- **The storyteller's recordings** come from `.github/workflows/narration.yml`. `record.py pack`
+  (`scripts/narration/`) adds their sentences to `public/narration/`, and publishing stores the
+  sound on Cloudflare (`scripts/upload-voice.mjs`).
 - **iOS**: every push to `main` builds on EAS once the `EXPO_TOKEN` secret exists.
 - **Router**: `asyncRoutes` off, typed routes and the React Compiler on. Navigation runs in
   transitions, set in `src/navigation.ts`, which `index.ts` imports before the router loads.
@@ -44,6 +57,11 @@ need a check on a device.
 - **Brand**: colors in `src/theme/palette.ts`, fonts Nunito (body) and Fredoka (display) in
   `public/fonts/`, logo and icons drawn by `scripts/brand.mjs` (`yarn brand`). Change generated
   assets in `assets/brand/` only through that script.
+- **Favorite toy** (`src/toy/`): cut out of a photo on the family's device. `public/toy-cutter/` holds
+  Google's "magic touch" model as written by `scripts/toy-cutter/convert.py`, run by our own small
+  runner. Don't swap in Google's MediaPipe package: it reports usage to Google, and the grown-up is
+  told that only the cut-out toy is sent, to our own painter (`cloudflare/toy-painter.js`), which
+  keeps no pictures. The toy never goes into print or anything shown to others.
 - **UI rules**: explanations live in tooltips (a tap on a phone), not text blocks; a control that
   does nothing right now is shown disabled; icons over text labels; each area of a screen has one
   way to change what it shows; motion is springs, and gestures run on the UI thread.
@@ -64,9 +82,13 @@ yarn format:check   # Prettier (yarn format to fix)
 yarn lint           # ESLint
 yarn typecheck      # TypeScript
 yarn test           # Jest
-EXPO_BASE_URL=/Lullumi yarn export:web && EXPO_BASE_URL=/Lullumi yarn test:layout   # layout check
+export EXPO_BASE_URL=/Lullumi EXPO_PUBLIC_PICTURES_URL=/Lullumi
+yarn export:web && yarn test:layout   # layout check
 ```
 
+- `EXPO_PUBLIC_PICTURES_URL=/Lullumi` makes a local build take painted pages from `assets/books/`,
+  through `node scripts/serve.mjs`. Without it they come from the internet, where a page you just
+  added isn't stored until its pull request's preview is built.
 - Every file in `src/app/` becomes a page, so route files only re-export screens from
   `src/screens/`, and no test lives in `src/app/`.
 - Tests sit beside the code and import `describe`, `it` and `expect` from `@jest/globals`. They run

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Case file: Mrs. Mirabel’s beehive is empty. All the honey is gone!',
-  'Detectives {name} and Dream hop in. Dream is always hungry. Munch, munch.',
-  'Clue one: sticky prints! Zuzu the raccoon has sticky paws. “Jam!” says Zuzu.',
-  'The badger yawns. “I sleep all day. I didn’t take it. Goodbye.”',
-  'The bear says, “I’m so sorry!” Did he take it? “No. I’m just sorry.”',
-  'Clue two: a buzzing sound, but not from the hive. From up the hill!',
-  'Dream nibbles a crumb on the path. “Yuck! That’s not a crumb. It’s wax!”',
-  'Wax crumbs and buzzing, all leading up the hill. {name} follows them.',
-  'Inside the hollow oak tree: a brand-new hive, full of happy bees!',
-  'The old hive was too crowded, so the bees moved, and took the honey!',
-  'Mrs. Mirabel builds a bigger hive, and everyone has a honey party.',
-  '“Case closed,” says Dream, with honey cake on both ears.',
+  'Here is a mystery to solve. Mrs. Mirabel’s beehive is empty. All the honey is gone!',
+  'Here come the detectives, {name} and Dream. Detectives look for clues. Dream looks for snacks too. Munch, munch.',
+  'Clue one is sticky paw prints! Zuzu the raccoon has sticky paws. Is it honey? “No, it’s jam!” says Zuzu.',
+  'Next they ask the badger. He yawns. “I sleep all day, so I didn’t take it. Goodbye.”',
+  'Next they ask the bear. “I’m so sorry!” he says. Did he take the honey? “No. I just say sorry a lot.”',
+  'Clue two is a sound. Buzz, buzz! It isn’t coming from the empty hive. It’s coming from up the hill!',
+  'Dream sees a crumb on the path and eats it. “Yuck! That’s not a crumb. It’s wax!” Bees make wax. That is clue three!',
+  'There is wax on the path. There is buzzing up ahead. {name} follows them both up the hill.',
+  'At the top is an old tree with a big hole in it. Inside is a brand-new hive, full of happy bees!',
+  'So nobody stole the honey! The old hive was too full, so the bees moved to a new home. They took their honey with them.',
+  'Mrs. Mirabel laughs. She builds a bigger hive, with lots of room. Then everyone has a honey party.',
+  '“We solved it!” says Dream. “Case closed.” She has honey cake on both ears.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

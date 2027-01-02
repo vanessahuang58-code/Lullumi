@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Snow day! No school! {name} pulls on boots and mittens.',
-  'Next door, Odette, Ruben and little Mo are out already.',
-  'Everyone builds a fort. Odette names hers Castle Frostington the Third.',
-  '“Actually, mine is best,” says Ruben. “No, mine!” “Me too!” says Mo.',
-  'Ruben picks up a snowball. Everyone picks up a snowball…',
-  'But {name} sees a little bump crawling between the forts. It’s Mo!',
-  'Mo has made a tunnel. “Let’s join all the forts!” says {name}. Dig, dig!',
-  'Poof! The tunnel roof falls on Ruben. Everyone laughs, even Ruben.',
-  '“Actually, wet snow sticks better,” says Ruben. Pat, pat. Strong!',
-  'Three forts, one tunnel, one giant snow kingdom!',
-  'Nana brings hot cocoa for all. Nobody argues. Not even Ruben.',
-  '“Who wants more?” asks Nana. “Me too!” says Mo. Finally right!',
+  'It snowed all night! There’s no school today! {name} puts on boots and mittens and goes out to play.',
+  'The kids next door are out too. They are Odette, Ruben and little Mo. All day long, Mo says just one thing. “Me too!”',
+  'They each make a fort out of snow. Odette gives hers a very fancy name. It’s Castle Frostington the Third!',
+  '“Mine is the best,” says Ruben. “No, mine is the best!” says Odette. “Me too!” says Mo.',
+  'Ruben is mad. He picks up a snowball. Then everyone picks up a snowball! Uh-oh…',
+  'But {name} sees a little bump in the snow. It’s moving! It goes from one fort to the next. Up pops Mo!',
+  'Mo made a tunnel under the snow! “I have an idea!” says {name}. “Let’s make tunnels to all the forts! Then we can share them!” Dig, dig!',
+  'Poof! The snow falls down on Ruben! Now he looks like a snowman. Everyone laughs. Even Ruben!',
+  '“The snow is too dry,” says Ruben. “Wet snow sticks better.” He’s right! They pat it with wet snow. Now the tunnel is strong!',
+  'Now all the forts go together. It’s one giant snow castle, and it belongs to everybody!',
+  'Nana brings hot cocoa for all of them. Nobody is mad now. Not even Ruben.',
+  '“Who wants some more?” asks Nana. “Me too!” says Mo. This time, it’s just the right thing to say!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -52,7 +52,7 @@ export default {
   lesson:
     'When something goes missing, look and listen carefully: the clue is often in the quietest place.',
   artStyle:
-    'Crisp, airy mountain adventure picture-book art with glittering snow and ice textures and dramatic heights: jagged snowy peaks, leaping mountain goats, a wise old goat with a long white beard, a canyon of shining blue ice walls, echoes drawn as little bouncing bubbles of light, long icicles and small caves, a giant pile of fluffy snow, a wooden sled whooshing down. Icy blues, soft whites and starry silver, with warm reds. Luna is a small star pup with twinkling stars in her fur; Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Brave, bright and playful.',
+    'Crisp, airy mountain adventure picture-book art with glittering snow and ice textures and dramatic heights: jagged snowy peaks, leaping mountain goats, a wise old goat with a long white beard, a canyon of shining blue ice walls, echoes drawn as little bouncing bubbles of light, long icicles and small caves, a giant pile of fluffy snow, a wooden sled whooshing down. Icy blues, soft whites and starry silver, with warm reds. Luna is a small grey wolf pup with a glowing gold star on her head and twinkling stars in her fur; Lumi is a small orange fox with a softly glowing tail, Dream a white bunny. Brave, bright and playful.',
   scenes: [
     'Snowy Howling Peaks: Luna the star pup howling with no echo, ears drooping; the child, Lumi the orange fox and Dream the white bunny arriving to help.',
     'The friends pulling a sled up a snowy mountain path, mountain goats leaping above; the child shouting hello.',

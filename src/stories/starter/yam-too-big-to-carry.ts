@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s the New Yam Festival in Nigeria!',
-  'Grandpa digs up the biggest yam ever!',
-  'Five people lift it. Heave-ho!',
-  'Bump! It won’t fit through the gate!',
-  'They push and pull. Everyone falls down!',
-  'The drums are starting. Hurry, hurry!',
-  '“It’s stuck forever!” says Chidi.',
-  '{name} sees a lizard run through the gate.',
-  'They turn the yam like the lizard. It fits!',
-  'Everyone says thank you for the harvest.',
-  'Then there’s a feast and leaping dancers!',
-  'Lumi and the lizard do push-ups together!',
+  '{name} and Lumi are visiting Chidi in Nigeria. Today is a festival for yams! A yam is a big root you can eat, a bit like a potato.',
+  'Grandpa digs in the ground. Dig, dig, dig! Out comes the biggest yam ever! It’s as long as a boat!',
+  'It’s so heavy that five people have to lift it. Heave-ho! They carry it home sideways.',
+  'Bump! The yam is too long to go through the gate sideways. It’s stuck!',
+  'They push and they pull. The yam bounces back, and everyone falls down!',
+  'Boom, boom! The drums are starting. The biggest yam has to be at the festival! Hurry!',
+  '“It will be stuck here forever!” says Chidi.',
+  'Then {name} sees a lizard run through the gate. It has a long, long tail. But it goes in nose first, so its tail fits too!',
+  '“Let’s turn the yam like the lizard!” says {name}. They point one end at the gate and walk in a long line. It slides right through!',
+  'At the festival, everyone says thank you for all the food that grew this year.',
+  'Then they eat lots of yams. The drums play, and dancers jump and spin!',
+  'Lumi sees the lizard on the wall. It’s doing push-ups! So Lumi does push-ups too!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

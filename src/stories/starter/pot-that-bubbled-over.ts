@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It’s Pongal, a harvest festival in India!',
-  'Kavya draws pretty patterns by the door.',
-  'A new clay pot sits on the fire.',
-  '“Watch the pot, Kavya!” says Paati.',
-  'Bubble, bubble! Kavya blows on it.',
-  'The bubbles get bigger and bigger!',
-  '“Oh no! It’s going to spill!” cries Kavya.',
-  '{name} sees the family waiting and smiling.',
-  'Whoosh! It spills over! “Pongal-o Pongal!”',
-  'They eat sweet rice on banana leaves.',
-  'The next day, the cows get painted horns!',
-  'Lumi blows bubbles in milk. Whoosh! Ha ha!',
+  '{name} and Lumi visit Kavya in India. It’s a happy day called Pongal. People thank the sun for helping the rice grow.',
+  'Kavya makes a pretty pattern on the ground by the door. She makes it with white rice flour. It’s called a kolam.',
+  'They put a new pot on the fire. They put in rice, milk and brown sugar.',
+  '“Watch the pot, Kavya!” says her grandma. “Tell us when it bubbles over!” But Kavya hears it wrong. She thinks she has to STOP it from bubbling over!',
+  'Bubble, bubble! The milk gets hot. Kavya blows on it. Lumi fans it with a big leaf.',
+  'The bubbles get bigger and bigger! Kavya stirs and stirs.',
+  'The bubbles go up to the top of the pot. “Oh no! It’s going to spill!” cries Kavya.',
+  '{name} looks around. The whole family is here. They are all looking at the pot and smiling!',
+  'Whoosh! It spills over! “Pongal-o Pongal!” everyone shouts. They wanted it to spill! It means the year will be full of good things.',
+  'Kavya laughs and laughs. They eat the sweet rice on big leaves. Yum!',
+  'The next day, they thank the cows for helping on the farm. The cows get a bath, and their horns get painted!',
+  'Then Lumi blows bubbles in some milk. Whoosh! It spills over! “Pongal-o Pongal!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

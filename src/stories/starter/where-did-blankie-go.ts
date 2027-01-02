@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dad and {name} get home. Nap time! But where is Blankie?',
-  '“Blankie go round-round!” says {name}. “Round and round?” says Dad.',
-  'At the bakery, Mrs. Okafor says, “Blankie left with you!”',
-  '“Round-round!” Dad says, “The merry-go-round at the park!”',
-  'Something yellow is on the merry-go-round. It’s a duck!',
-  '“Round-round! WARM!” says {name}. “A pizza?” guesses Dad.',
-  '“Wait,” says Dad. “Our other laundry is still drying!”',
-  'In dryer seven, something yellow goes round and round.',
-  'Ding! Out flops Blankie, warm and fluffy.',
-  '{name} hugs Blankie. “It smells like sunshine!”',
-  '“You knew all along,” says Dad. “I needed to listen.”',
-  'Now {name} wants everything to go round-round. Even Dad’s hat!',
+  'Dad and {name} come home with a bag of clean clothes. It’s nap time! But where is Blankie?',
+  '“Blankie go round-round!” says {name}. Dad doesn’t know what that means. “Round and round? Let’s go look in all the places we went today.”',
+  'First they go to the bakery. “Blankie isn’t here,” says Mrs. Okafor. “You took it with you!”',
+  '“Round-round!” says {name}. “Oh!” says Dad. “The merry-go-round at the park goes round and round!”',
+  'There’s something yellow on the merry-go-round! Is it Blankie? No! It’s a duck!',
+  '“No, Dad! Round-round! And WARM!” says {name}. “Warm and round?” says Dad. “Is it a pizza?”',
+  'Then Dad stops. “Wait! We washed two bags of clothes. One is still at the laundry shop, in the dryer!”',
+  'They run to the laundry shop. They look in a dryer. Something yellow goes round and round. “ROUND-ROUND!” shouts {name}.',
+  'Ding! The dryer stops. Dad opens the door, and out falls Blankie! It’s warm and soft.',
+  '{name} hugs Blankie tight. “It smells like sunshine!”',
+  '“You knew all the time,” says Dad. “You told me, and I said pizza! I need to listen better.”',
+  'Now {name} wants everything to go round-round. A bunny! A sock! And even Dad’s hat!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

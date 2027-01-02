@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Sasha the spider is tiny and small. She knits hats for snails, one and all.',
-  '“Too tiny!” laugh Moose, Goose and Hare. Nervous Sasha knits. Click-click! There!',
-  'Down comes the rain. Up comes the river. Away goes the bridge with a quiver!',
-  'Moose, Goose and Hare are stuck on the far side. The river is fast and wide.',
-  'All that nervous knitting made a scarf so long! “I can help,” says Sasha. Moose snorts.',
-  'The wind lifts the scarf to a pine. “Spin it, knit it, one more line!”',
-  '{name} holds the light so Sasha can see. Knit one, knit two, knit three!',
-  'All night long, by the lantern’s shine. “Spin it, knit it, one more line!”',
-  'Sasha is sleepy. {name} sings the chant, and she knits some more.',
-  'Morning comes, golden and new. A lace bridge, shining with dew!',
-  'Hare, then Goose, then Moose. Not one knot is loose!',
-  '“Sorry,” says Moose. “Small is strong!” He gets antler warmers, all winter long.',
+  'Sasha the spider is tiny and small. She knits little hats for the snails, one and all.',
+  '“You’re too tiny to help!” laugh Moose, Goose and Hare. Sasha is sad, so she knits in her chair. Click-click!',
+  'Then down comes the rain, and the river gets high. It washes the bridge away. Bridge, goodbye!',
+  'Now Moose, Goose and Hare are on the far side. They can’t get back home. The river’s too wide!',
+  'But Sasha’s long scarf is as long as can be! “I can make you a bridge!” she says. “Just you wait and see!”',
+  'The wind blows the scarf across to a pine. It sticks there! “Spin it, knit it, one more line!”',
+  'It’s dark, so {name} holds a light. Now Sasha can see. She runs on the scarf and knits one, two, three!',
+  'She knits more and more by the lantern’s bright shine. “Spin it, knit it, one more line!”',
+  'Sasha gets sleepy. Her legs are all sore. But {name} says the chant, so she knits a bit more.',
+  'The sun comes up, golden and new. There’s a bridge made of yarn, all shiny with dew!',
+  'First Hare comes across, and then Goose, and then Moose. It holds them all up! Not one knot is loose!',
+  '“I’m sorry,” says Moose. “You are small, but you’re strong!” She knits him warm socks for his antlers, so long!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -42,7 +42,7 @@ const step3: PageTexts = [
   'Sasha holds up the scarf, and whoo! goes the breeze. It sails over the water and catches a pine. “Spin it, knit it, one more line!”',
   '{name} holds up a lantern so Sasha can see. Along the scarf she scurries, knitting rope after rope, steady as can be.',
   'Thread over thread, by the lantern’s warm shine, she knits all the night. “Spin it, knit it, one more line!”',
-  'Sasha gets sleepy, and her eight legs are sore. So {name} sings the chant, soft and low, and Sasha knits just a little bit more.',
+  'Sasha gets sleepy, and her eight legs are sore. So {name} whispers the chant, soft and low, and Sasha knits just a little bit more.',
   'Then morning comes up, all golden and new, and there across Willow River is a bridge made of lace, shining with dew!',
   'Hare hops across, then Goose waddles too. Then Moose, very gently, comes slowly through. Not one stitch slips, and not one knot is loose!',
   '“Sorry,” says Moose. “You’re small, but you’re strong!” So Sasha knits Moose some antler warmers to wear all winter long.',
@@ -58,7 +58,7 @@ const step4: PageTexts = [
   'Sasha holds up the end of the scarf, and whoo! goes the breeze. It sails over the water, between the tall trees, and catches a pine. “Spin it, knit it, one more line!”',
   '{name} holds up a lantern so Sasha can see. Along the scarf she scurries, knitting rope over rope, steady and careful, as neat as can be.',
   'Thread over thread, by the lantern’s warm shine, she knits all through the night, line after line. The animals watch and stop laughing. “Spin it, knit it, one more line!”',
-  'Sasha gets sleepy, and her eight legs are sore. So {name} sings the chant, soft and low, from the shore, and Moose and Goose and Hare join in too. Sasha knits a little bit more.',
+  'Sasha gets sleepy, and her eight legs are sore. So {name} whispers the chant, soft and low, from the shore, and Moose and Goose and Hare join in too. Sasha knits a little bit more.',
   'Then morning comes up, all golden and new, and there across Willow River, from pine tree to willow, is a bridge made of lace, all shining with dew!',
   'Hare hops across, and then Goose waddles too. Then Moose, very gently, comes slowly through, one hoof, then two. Not one stitch slips, and not one knot is loose!',
   '“Sorry,” says Moose. “You are small, but so strong!” So Sasha knits Moose some striped antler warmers, and Moose wears them proudly, all winter long.',
@@ -74,7 +74,7 @@ const step5: PageTexts = [
   'Sasha holds up the end of the scarf, and whoo! goes the breeze. Spiders really do send threads out on the wind. It sails over the water, between the tall trees, and catches a pine. “Spin it, knit it, one more line!”',
   '{name} holds up a lantern so Sasha can see. Along the scarf she scurries, knitting rope over rope, steady and careful, as neat as can be, while the river roars by underneath.',
   'Thread over thread, by the lantern’s warm shine, she knits all through the night, line after line after line. The animals watch, and nobody laughs anymore. “Spin it, knit it, one more line!”',
-  'Sasha gets sleepy, and her eight legs are sore. So {name} sings the chant, soft and low, from the shore. Then Moose and Goose and Hare join in too, a little off-key. And Sasha knits a little bit more.',
+  'Sasha gets sleepy, and her eight legs are sore. So {name} whispers the chant, soft and low, from the shore. Then Moose and Goose and Hare join in too, a little off-key. And Sasha knits a little bit more.',
   'Then morning comes up, all golden and new, and there across Willow River, from pine tree to willow, is a bridge made of lace, every thread shining with dew!',
   'Hare hops across, and then Goose waddles too. Then Moose, very gently, comes slowly through, one hoof, then two, then three, then four. Not one stitch slips, and not one knot is loose!',
   '“Sorry,” says Moose. “You are small, but so strong!” So Sasha knits Moose some striped antler warmers, with pom-poms on top, and Moose wears them proudly, all winter long.',
@@ -90,7 +90,7 @@ const step6: PageTexts = [
   'Sasha holds up the end of the scarf, and whoo! goes the breeze. Spiders really do let their threads float out on the wind to cross a gap. It sails over the water, between the tall trees, and catches a pine. “Spin it, knit it, one more line!”',
   '{name} holds up a lantern so Sasha can see. Along the scarf she scurries, knitting rope over rope, steady and careful, as neat as can be, while the river roars by underneath and the rain drips off every leaf.',
   'Thread over thread, by the lantern’s warm shine, she knits all through the night, line after line after line, weaving and tying and pulling them tight. The animals watch, and nobody laughs anymore. “Spin it, knit it, one more line!”',
-  'Sasha gets sleepy, and her eight legs are sore, and her eight eyes keep closing. So {name} sings the chant, soft and low, from the shore. Then Moose and Goose and Hare join in too, rather off-key. And Sasha knits a little bit more.',
+  'Sasha gets sleepy, and her eight legs are sore, and her eight eyes keep closing. So {name} whispers the chant, soft and low, from the shore. Then Moose and Goose and Hare join in too, rather off-key. And Sasha knits a little bit more.',
   'Then morning comes up, all golden and new, and the river goes quiet and calm. And there across Willow River, from pine tree to willow, is a bridge made of lace, every single thread shining with dew!',
   'Hare hops across, and then Goose waddles too, with a flap and a wobble. Then Moose, very gently, comes slowly through, one hoof, then two, then three, then four, holding his breath. Not one stitch slips, and not one knot is loose!',
   '“Sorry,” says Moose, with his head bowed low. “You are small, but so strong!” So Sasha knits Moose some striped antler warmers, with pom-poms on top, and Moose wears them proudly, even in summer, all year long.',
@@ -147,12 +147,12 @@ export default {
     },
     {
       afterPage: 8,
-      ask: 'How should {name} cheer Sasha on: sing the chant, or clap the beat?',
+      ask: 'How should {name} cheer Sasha on: say the chant, or clap the beat?',
       options: [
         {
           icon: '🎤',
-          label: 'Sing the chant',
-          line: '“Spin it, knit it!” sings {name}.',
+          label: 'Say the chant',
+          line: '“Spin it, knit it!” says {name}.',
         },
         {
           icon: '👏',

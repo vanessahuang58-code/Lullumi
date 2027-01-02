@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { shelfList, shelfOf } from '@/stories/catalog';
+import { shelfOf, stories } from '@/stories/catalog';
+import { spookyBooks } from '@/stories/spooky';
 
 import { coversFor, guideAt, guideLine, tourSteps } from './steps';
 
@@ -17,18 +18,25 @@ describe('guideAt', () => {
 });
 
 describe('tourSteps', () => {
-  it('only names shelves the library has', () => {
-    for (const step of tourSteps)
-      for (const shelf of step.shelves) expect(shelfList).toContain(shelf);
-  });
-
-  it('visits every shelf in the library', () => {
-    expect(new Set(tourSteps.flatMap((step) => step.shelves))).toEqual(new Set(shelfList));
+  it('visits every shelf that has books, and no empty one', () => {
+    expect(new Set(tourSteps.flatMap((step) => step.shelves))).toEqual(
+      new Set(stories.map(shelfOf)),
+    );
   });
 
   it('shows one cover from each of a stop’s first shelves', () => {
     for (const step of tourSteps)
       expect(coversFor(step).map(shelfOf)).toEqual(step.shelves.slice(0, 3));
+  });
+
+  it('shows the next cover instead of a spooky one', () => {
+    const step = tourSteps.find(({ shelves }) => shelves.length > 0)!;
+    const [first] = coversFor(step);
+    (spookyBooks as Set<string>).add(first!.id);
+    const [next] = coversFor(step);
+    (spookyBooks as Set<string>).delete(first!.id);
+    expect(next).not.toBe(first);
+    expect(shelfOf(next!)).toBe(shelfOf(first!));
   });
 });
 

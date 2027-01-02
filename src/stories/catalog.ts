@@ -1,7 +1,11 @@
-import { drawnCover, paintedById } from '@/reader/books';
+import { drawnCover, type Picture } from '@/reader/books';
+import { paintedPages } from '@/reader/paintedPages';
+import { starringPages } from '@/reader/starring';
 
+import { onBothShelves } from './bothShelves';
+import { heldBack } from './heldBack';
 import { library } from './library';
-import { withName } from './starter/reading';
+import { blurbFor } from './starter/reading';
 import { genres, type Genre } from './starter/types';
 
 /** Night stories are slow and end with goodnight; day stories are playful. */
@@ -15,46 +19,53 @@ export interface Story {
   readonly genre?: Genre;
   readonly pages: number;
   /** Its first painted page, or its drawn cover until it is painted. */
-  readonly cover: number;
+  readonly cover: Picture;
   /** One line on what happens. */
   readonly blurb?: string;
 }
 
-/** Uppercases the first letter, so a blurb that opens with "your child" starts a sentence. */
-function capitalizeFirst(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-const shelfEntry = new Map(library.map((entry) => [entry.id, entry]));
-
-function paintedEntry(id: string) {
-  const entry = shelfEntry.get(id);
-  if (!entry) throw new Error(`Painted book ${id} is not in src/stories/library.ts`);
-  return entry;
-}
+/**
+ * A story's blurb for the shelf, which is for grown-ups choosing, before a hero is named.
+ */
+export const shelfBlurb = (blurb: string) => blurbFor(blurb, '', 'your child');
 
 /**
- * The stories on the shelf, every one ready to read: the painted books first,
- * then the starter library. Until the story maker saves the family's own
- * stories, the shelf holds Lullumi's hand-written starter stories.
+ * Shows only the books whose every page is illustrated. The others stay in the app,
+ * open from a saved link, and join the shelves by themselves once their pages are
+ * painted. Set it to false to show every book again.
  */
-export const stories: readonly Story[] = [
-  // Painted books first, in their own order.
-  ...[...paintedById.keys()].map(paintedEntry),
-  ...library.filter((entry) => !paintedById.has(entry.id)),
+export const onlyIllustratedBooks: boolean = true;
+
+/** Whether every page of a book has its own picture, painted or starring the child. */
+export function isIllustrated({ id, pages }: Pick<Story, 'id' | 'pages'>): boolean {
+  return (starringPages(id) ?? paintedPages.get(id) ?? []).length >= pages;
+}
+
+/** Every story in the app, on the shelf or not, the painted books first. */
+export const allStories: readonly Story[] = [
+  ...library.filter((entry) => paintedPages.has(entry.id)),
+  ...library.filter((entry) => !paintedPages.has(entry.id)),
 ].map((entry) => {
-  const pictures = paintedById.get(entry.id)?.pictures;
+  const pictures = paintedPages.get(entry.id);
   return {
     id: entry.id,
     title: entry.title,
     mood: entry.mood,
     ...(entry.genre ? { genre: entry.genre } : {}),
-    pages: pictures?.length ?? entry.pages,
+    pages: entry.pages,
     cover: pictures?.[0] ?? drawnCover(entry.id),
-    // The shelf is for grown-ups choosing, before a hero is named.
-    blurb: capitalizeFirst(withName(entry.blurb, 'your child')),
+    blurb: shelfBlurb(entry.blurb),
   };
 });
+
+/**
+ * The stories families can find: on the shelves, in suggestions, and counted. Books
+ * held back until a picture is corrected (src/stories/heldBack.ts) wait. The
+ * family's own stories are on their own row (src/stories/MadeShelf.tsx).
+ */
+export const stories: readonly Story[] = onlyIllustratedBooks
+  ? allStories.filter((story) => isIllustrated(story) && !heldBack.has(story.id))
+  : allStories;
 
 /** A shelf row: a genre's books, or the first stories, which have no genre. */
 export type ShelfName = Genre | 'favorites';
@@ -102,6 +113,11 @@ export const moodList = Object.keys(moods) as readonly Mood[];
 
 export function isMood(value: unknown): value is Mood {
   return typeof value === 'string' && Object.hasOwn(moods, value);
+}
+
+/** Every kind a story is offered as; some books are for the day and for bedtime. */
+export function moodsOf(story: Pick<Story, 'id' | 'mood'>): readonly Mood[] {
+  return onBothShelves.has(story.id) ? moodList : [story.mood];
 }
 
 /** The mood's icon and name, as shown on tags and filters. */

@@ -16,28 +16,28 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} paints with a magic rainbow brush.',
-  'Lumi sneezes. A-CHOO! Paint flies everywhere!',
-  'Now the grass is purple, and the sky is orange!',
-  'Bananas are blue. Dream is green!',
-  'The fire truck is pink. Ketchup is blue!',
-  'The traffic lights are all mixed up!',
-  'The sun turns blue. Brr! Everyone is chilly!',
-  '{name} sees the paint pots are in the wrong order.',
-  'The friends put them back in rainbow order!',
-  'All fixed! But Lumi’s tail tip stays blue.',
+  'It’s the Color Festival! {name} has magic paint and a magic rainbow brush. This paint can change the color of anything.',
+  'The paint tickles Lumi’s nose. A-CHOO! What a big sneeze! The paint pots spin, and magic paint flies all over town!',
+  'Now everything is the wrong color! The grass is purple, and the sky is orange!',
+  'At the market, the bananas are blue! Dream looks in a puddle and sees herself. She is green!',
+  'The fire truck should be red, but it is pink. The ketchup should be red too, but it is blue!',
+  'The colors on the traffic lights are mixed up too. The cars don’t know when to stop or go. Honk! Honk!',
+  'Then the sun turns blue. It isn’t warm now. Brr! Everyone is cold!',
+  '{name} looks at the magic paint box. The sneeze made the pots spin around. Now they are in the wrong order!',
+  'The friends put the pots back in order, like a rainbow. Red, orange, yellow, green, blue and purple!',
+  'It works! Every color goes back to the right place. But the tip of Lumi’s tail stays blue.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It’s the Town Color Festival. {name} has a magic rainbow brush and a box of paint pots to paint the big fence.',
-  'Lumi the fox sniffs the paint and… A-CHOO! The paint pots spin, and color splashes all over town!',
+  'Lumi the fox sniffs the paint and… A-CHOO! The paint pots spin, and color splashes all over town! It’s magic paint, so whatever it touches changes color.',
   'Suddenly, the grass is purple, the sky is orange and the clouds are bright green!',
   'At the market, bananas are blue and strawberries are gray. Dream the bunny looks in a puddle. She’s green!',
   'The fire truck is pink. The ketchup is blue. The mayor’s mustache is rainbow-striped!',
   'The traffic lights are all mixed up. Cars stop and go at the wrong times. Honk! Honk!',
   'Then the sun turns blue. Everyone feels chilly. Bees can’t find the yellow flowers. Uh-oh!',
-  '{name} looks at the paint box. The pots spun around in the sneeze. They’re in the wrong order!',
+  '{name} looks at the paint box. The pots spun around in the sneeze. They’re in the wrong order! That’s why everything is the wrong color.',
   'So the friends put them back in rainbow order: red, orange, yellow, green, blue, indigo, violet. Swish goes the brush!',
   'Every color jumps back to its place. Hooray! But the tip of Lumi’s tail stays blue.',
 ];

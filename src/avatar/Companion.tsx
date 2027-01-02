@@ -1,11 +1,11 @@
-import { Image } from 'expo-image';
+import { WaitedImage } from '@/ui/WaitedImage';
 import { View } from 'react-native';
 import Animated, { css } from 'react-native-reanimated';
 
-import { cutPets, drawnPetFrames, drawnPetSheet, moth, outfitArt, paintedPets } from './art';
+import { drawnPetFrames, drawnPetSheet, moth, paintedPets } from './art';
 import { Crop } from './Crop';
 import { companions, companionLabel } from './options';
-import { PetBehind, PetLayers, type PetLook } from './PetLayers';
+import { eyeMotion, PaintedFriend, type PetLook } from './PetLayers';
 
 /** The body breathes in and out a little. */
 const breathe = css.keyframes({
@@ -129,7 +129,6 @@ export function Companion({
   const index = look.companion;
   const companion = companions[index];
   if (!companion) return null;
-  const pet = companion.pet;
   const art = companion.art;
   const on = !still;
 
@@ -144,7 +143,6 @@ export function Companion({
       <Animated.View
         style={[{ width, height, transformOrigin: '50% 100%' }, on && loopMotion.breathe]}
       >
-        {pet ? <PetBehind pet={pet} look={look} width={width} /> : null}
         <Crop
           source={drawnPetSheet}
           sheet={[drawnPetFrames.w * s, drawnPetFrames.h * drawnPetFrames.count * s]}
@@ -152,13 +150,10 @@ export function Companion({
           at={[0, 0]}
           size={[width, height]}
         />
-        {pet ? <PetLayers pet={pet} part="body" look={look} width={width} /> : null}
       </Animated.View>
     );
   } else if ('cut' in art) {
     const size = 240;
-    // A painted outfit is the whole friend, so the tint layers sit it out.
-    const outfit = look.petHead > 0 ? outfitArt[art.cut]?.[look.petHead - 1] : undefined;
     box = { left: spot.cx - size / 2, top: spot.bottom - size, width: size, height: size };
     body = (
       <Animated.View
@@ -167,13 +162,7 @@ export function Companion({
           on && loopMotion.breathe,
         ]}
       >
-        {outfit ? null : pet ? <PetBehind pet={pet} look={look} width={size} /> : null}
-        <Image
-          source={outfit ?? cutPets[art.cut]}
-          style={{ width: size, height: size }}
-          accessible={false}
-        />
-        {outfit ? null : pet ? <PetLayers pet={pet} part="body" look={look} width={size} /> : null}
+        <PaintedFriend look={look} size={size} blinks={on} />
       </Animated.View>
     );
   } else if (art.painted === 'moth') {
@@ -197,20 +186,32 @@ export function Companion({
                 {
                   position: 'absolute',
                   inset: 0,
-                  transformOrigin: i === 0 ? '55.5% 52%' : '76.4% 52%',
+                  // Both wings fold toward the middle of the body, so their roots stay behind it.
+                  transformOrigin: '67.5% 52%',
                 },
                 on && loopMotion.flutter,
                 on && { animationDelay: i === 0 ? '0s' : '0.05s' },
               ]}
             >
-              <Image source={wing} style={{ width: w, height: h }} accessible={false} />
+              <WaitedImage source={wing} style={{ width: w, height: h }} accessible={false} />
             </Animated.View>
           ))}
-          <Image
+          <WaitedImage
             source={moth.body}
             style={{ position: 'absolute', width: w, height: h }}
             accessible={false}
           />
+          {on ? (
+            <Animated.View
+              style={[
+                { position: 'absolute', inset: 0, opacity: 0 },
+                eyeMotion.lids,
+                { animationDelay: `${delay}s` },
+              ]}
+            >
+              <WaitedImage source={moth.lids} style={{ width: w, height: h }} accessible={false} />
+            </Animated.View>
+          ) : null}
         </Animated.View>
       );
     };
@@ -241,9 +242,11 @@ export function Companion({
           on && { animationDelay: `${-0.7 * index}s` },
         ]}
       >
-        {pet ? <PetBehind pet={pet} look={look} width={box.width} /> : null}
-        <Image source={painted.body} style={[size, { position: 'absolute' }]} accessible={false} />
-        {pet ? <PetLayers pet={pet} part="body" look={look} width={box.width} /> : null}
+        <WaitedImage
+          source={painted.body}
+          style={[size, { position: 'absolute' }]}
+          accessible={false}
+        />
         <Animated.View
           style={[
             size,
@@ -255,8 +258,7 @@ export function Companion({
             },
           ]}
         >
-          <Image source={painted.head} style={size} accessible={false} />
-          {pet ? <PetLayers pet={pet} part="head" look={look} width={box.width} /> : null}
+          <WaitedImage source={painted.head} style={size} accessible={false} />
         </Animated.View>
       </Animated.View>
     );
@@ -266,9 +268,12 @@ export function Companion({
   return (
     <Animated.View
       key={playing ? `${playing.kind}-${playing.count}` : 'rest'}
+      accessibilityRole="image"
       accessibilityLabel={companionLabel(companion)}
       style={[
-        { position: 'absolute', ...box, transformOrigin: '50% 100%' },
+        { position: 'absolute', ...box },
+        // A somersault goes around the middle, or the friend would swing down off the stone.
+        { transformOrigin: playing?.kind === 'swirl' ? '50% 55%' : '50% 100%' },
         playing && trickMotion[playing.kind],
       ]}
     >

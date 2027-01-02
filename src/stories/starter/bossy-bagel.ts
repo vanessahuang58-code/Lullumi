@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am a bagel. I have a hole. I keep my plans in there.',
-  'Every Sunday, I run breakfast at {name}’s table. My way.',
-  '“Toast, sit THERE! Jam, spread evenly! Butter, stand up straight!”',
-  'Dolly the cream cheese asks, “Can we dance?” “NO. Rule nine.”',
-  'Jam spreads and spreads. Onto the spoons. Onto the salt!',
-  'Butter stands so straight it tips over. Splash! The eggs roll away.',
-  'What a mess. Nobody is having fun. Not even me.',
-  'Toast whispers, “Nobody got to choose anything.”',
-  '{name} has an idea. “Everyone picks one thing.”',
-  'Toast picks golden. I ask Dolly, “What would you like?”',
-  '“Dance!” Dolly leads. Swirl, dip, swirl. I follow!',
-  'I still have plans. But now I ask first. Mostly.',
+  'I am a bagel. I have a hole in my middle. I keep all my plans in there. I have a lot of plans!',
+  'Every Sunday, {name} sits down for breakfast. And I tell everyone what to do. We do it my way!',
+  '“Toast, sit THERE! Jam, spread out! Butter, stand up straight!”',
+  'Dolly is the cream cheese. “Can we dance?” she asks. “NO!” I say. “No dancing!”',
+  'They all do what I say. But it goes wrong! Jam spreads and spreads. Now there’s jam on the spoons and on the salt!',
+  'Butter stands so straight that it falls over. Splash! Then the eggs roll away!',
+  'What a mess! Nobody is having fun. Not even me.',
+  '“Why did it go wrong?” I ask. “You told us what to do,” whispers Toast. “Nobody got to choose.”',
+  '{name} has an idea. “Let’s all choose one thing,” says {name}. “Just one.”',
+  'Toast chooses to be extra crunchy. Then I do something new. I ask Dolly, “What would you like to do?”',
+  '“Dance!” says Dolly. So we dance, and Dolly shows me how. It’s fun!',
+  'I still have lots of plans. But now I ask my friends first.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

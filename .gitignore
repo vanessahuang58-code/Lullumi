@@ -50,3 +50,10 @@ example
 # Playwright
 test-results/
 playwright-report/
+__pycache__/
+
+# Art director: Book DNA is rebuilt on every run
+data/art-styles/book-dna*.json
+data/art-styles/assignments-diversity-*.json
+data/art-styles/assignments-pilot-*.json
+!data/art-styles/assignments-pilot-50.json

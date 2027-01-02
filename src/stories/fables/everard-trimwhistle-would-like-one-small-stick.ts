@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'This is the Muddlewood. The trees are messy. They like it.',
-  'This is Everard Trimwhistle, a badger. He is very tidy. Very.',
-  'Everard cannot sleep. The wood outside is too messy.',
-  'Everard has snippers with no handle. “One stick, please?” he asks.',
-  'The trees say yes. “What is it for?” asks {name}. Nobody answers.',
-  'Now the snippers have a handle. “Thank you,” says Everard.',
-  'Snip. Snip. The bramble is a cube now.',
-  'Snip. The willow is a ball. The birch is a duck.',
-  'The Old Oak says nothing. It is a teapot now.',
-  '“We gave him the handle,” says the Oak. “Hmm.”',
-  'Night comes. The owls cannot find their beds.',
-  '“Where will the owls sleep, Everard?” asks {name}.',
-  'Everard puts the snippers away. He gives back the stick.',
-  'He leaves one messy twig. Then another. He yawns.',
-  'The Muddlewood grows messy again. Everyone sleeps. Goodnight.',
+  '{name} is in the Muddlewood. The trees here are very messy. A sock is stuck in one! The trees like it that way.',
+  'This is Everard. He’s a badger. He’s very, very tidy. He likes everything to be neat.',
+  'Everard can’t sleep. When he looks out his window, all he can see is messy trees!',
+  'Everard has big scissors to cut the trees. But they have no handle. “May I have one small stick, please?” he asks the trees.',
+  '“It’s just one stick,” say the trees. “You can have it.” “What’s it for?” asks {name}. Nobody says.',
+  'Everard uses the stick to make a handle. Now his scissors work! “Thank you,” he says.',
+  'Snip, snip, snip! He cuts a bush. Now it’s shaped like a box. The bush didn’t want to be a box!',
+  'Snip! Now a tree is shaped like a ball. Snip! Now one is shaped like a duck. He’s happy.',
+  'Snip! Now the big Old Oak is shaped like a teapot. The Old Oak doesn’t say a word.',
+  'Then the Old Oak talks. “Everard cut us with OUR stick,” he says. “We gave it to him. We didn’t ask why.”',
+  'Now it’s night. The owls fly home. But their beds are gone! Everard cut off the branches where they sleep.',
+  '“Everard,” asks {name}, “where will the owls sleep now?” Everard looks at the owls. He doesn’t know.',
+  'Everard feels bad. He puts the scissors away. He gives the stick back to the trees. “Next time, we’ll ask first,” they say.',
+  'Everard sees a messy twig. He doesn’t cut it. He sees one more, and he leaves that too. He yawns.',
+  'The trees grow messy again. The owls have their beds back. And Everard can sleep now. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

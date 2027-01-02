@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Pipwick the partridge sings loud. “Shh!” says {name}.',
-  'Ottoway the bear can’t sleep. “Forty-eleven sheep… hmph!”',
-  'SWISH goes the big net. Pipwick is caught!',
-  '“Sing me to sleep every night!” “Every single night?”',
-  '“Let me go! I’ll bring my friends to your net!”',
-  '“Trade your friends? No!” Peep-peep-peep! A friend is a friend you keep!',
-  'Pipwick droops low. “That was mean of me.”',
-  '{name} asks, “Why not just ask?” “Who sings for a grump?”',
-  '“Sorry. I won’t trade my friends. I’ll ask them.”',
-  'So the bear opens the net, and off flies Pipwick.',
-  'But back comes Pipwick, with friends who said yes!',
-  'They sing, and {name} hums. A friend is a friend you keep!',
-  'Big Ottoway yawns, and snores, at last. Snore…',
-  'Peep-peep-peep. A friend is a friend you keep. Goodnight, {name}.',
+  'Pipwick the bird sings a song to the sky. “Shh!” whispers {name}. “It’s late! Oh my!”',
+  'A bear’s in his cave, and he can’t get to sleep. His name’s Ottoway. He keeps on counting sheep.',
+  'He hears Pipwick singing. He gets a big net. SWISH! He has caught him! Now he’s so upset.',
+  '“You’ll sing me to sleep every night!” says the bear. “Every night?” says poor Pipwick. “But that isn’t fair!”',
+  '“Let me go, and I’ll bring all my friends after dark! You can catch THEM: the robins, the wrens and the lark!”',
+  '“You’d give me your friends? No!” Peep-peep-peep! A friend is a friend you keep!',
+  'Pipwick feels bad now. His head’s hanging low. “That was a mean thing to say. Now I know.”',
+  '“Why use a net?” asks {name}. “Why not just ask?” “Who sings for a grump?” says the bear. “That’s a hard task.”',
+  '“I’m sorry,” says Pipwick. “I won’t trade a friend. But I’ll ask them to sing, if this net can end.”',
+  'So the bear lifts the net up, and off Pipwick flies. The bear’s all alone, and he sits there and sighs.',
+  'But look! Pipwick’s back, and his friends are all here! “I asked, and they came!” Now they’re all singing near.',
+  'They sing a soft song, and {name} hums. Peep-peep-peep! A friend is a friend you keep!',
+  'The bear gives a yawn, and his eyes close at last. He’s snoring so softly. The night’s going past.',
+  'The birds go to sleep now. Peep-peep-peep. A friend is a friend you keep. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -56,7 +56,7 @@ const step3: PageTexts = [
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */
 const step4: PageTexts = [
-  'In Fernhallow Wood, Pipwick the partridge sings with glee: “I’m the best singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be.”',
+  'In Fernhallow Wood, Pipwick the partridge calls out with glee: “I’m the best singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be.”',
   'In a cave lies a bear who is wide awake. Ottoway grumbles, “For goodness’ sake! Forty-eleven sheep… that’s not right! I can’t sleep a wink tonight!”',
   'He hears Pipwick singing, so loud and so clear. “A singer! Just what I need here!” SWISH goes his net, and, oh yes, Pipwick is caught in a feathery mess.',
   '“Sing me to sleep every night,” says the bear. “Every night?” squeaks Pipwick. “That isn’t fair!” He wriggles with all of his might, but the net holds him tight.',
@@ -74,7 +74,7 @@ const step4: PageTexts = [
 
 /** Ages 6-7 challenging and ages 8-9 harder. */
 const step5: PageTexts = [
-  'In Fernhallow Wood, when the moon’s riding high, Pipwick the partridge sings loud to the sky: “I’m the best little singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be!”',
+  'In Fernhallow Wood, when the moon’s riding high, Pipwick the partridge calls loud to the sky: “I’m the best little singer from here to the sea!” “Shh,” whispers {name}. “It’s as late as can be!”',
   'Down the hill, in a cave, lies a bear, wide awake. Big Ottoway grumbles, “Oh, for goodness’ sake! One sheep, two sheep, forty-eleven… not right! I just cannot sleep, not a wink, not tonight!”',
   'Then he hears Pipwick singing, so loud and so clear. “A singer!” says Ottoway. “Just what I need here!” He tiptoes outside with his butterfly net. SWISH! Pipwick is caught, just as cross as can get.',
   '“You’ll sing me to sleep every night,” says the bear. “Every night?” squeaks Pipwick. “That isn’t fair!” He wriggles and flutters with all of his might, but the net holds him snug and tight.',
@@ -92,7 +92,7 @@ const step5: PageTexts = [
 
 /** Ages 8-9 at the most challenging level. */
 const step6: PageTexts = [
-  'In Fernhallow Wood, when the moon’s riding high, a partridge called Pipwick sings loud to the sky: “I’m the best little singer from here to the sea!” And {name}, with a lantern, whispers, “Shh… goodness me, it’s as late as can be!”',
+  'In Fernhallow Wood, when the moon’s riding high, a partridge called Pipwick calls loud to the sky: “I’m the best little singer from here to the sea!” And {name}, with a lantern, whispers, “Shh… goodness me, it’s as late as can be!”',
   'Down the hill, in a cave, lies a bear, wide awake. Big Ottoway Honeyhush grumbles, “For goodness’ sake! One sheep, two sheep, forty-eleven… that’s not right! I’ve counted all week, and I can’t sleep tonight!”',
   'Then he hears Pipwick singing, so loud and so clear. “A singer!” says Ottoway. “Just what I need here!” He tiptoes outside with his big butterfly net, and SWISH! Pipwick is caught, just as cross as can get.',
   '“You’ll sing me to sleep every night,” says the bear, “for always and ever, from my big comfy chair.” Pipwick wriggles and flutters with all of his might, but the net holds him snug, and its knots hold him tight.',
@@ -156,7 +156,7 @@ export default {
       afterPage: 11,
       ask: 'How should {name} join in the lullaby: hum it or whisper it?',
       options: [
-        { icon: '🎵', label: 'Hum it', line: 'Hmm-hmm-hmm…' },
+        { icon: '🎵', label: 'Hum it', line: '{name} hums along, so soft and so sleepy.' },
         { icon: '🤫', label: 'Whisper it', line: 'Psst-psst-psst…' },
       ],
     },

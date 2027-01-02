@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lullumi art director</title>
+    <meta
+      name="claude:search"
+      content="A review board for Lullumi's automatic art director, which gives every story book one art style from a portfolio of about 200 styles. Shows a mosaic of every book in its style's colours, how evenly styles are shared, each book's pick with reasons and backups, and buttons to give feedback. Also called a style matcher or creative director dashboard."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#faf8ff, #120f2e);
+        --card: light-dark(#ffffff, #1d1a42);
+        --ink: light-dark(#1c1838, #f1eefc);
+        --soft: light-dark(#5f5a7a, #b6b0d6);
+        --line: light-dark(#e4e0f3, #2f2a5e);
+        --violet: #5a4b91;
+        --field: light-dark(#2b2466, #0b0e36);
+        --gold: #ecb37d;
+        --warn: light-dark(#b3261e, #ff8a80);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Nunito,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Fredoka, Nunito, sans-serif;
+        font-weight: 600;
+        line-height: 1.1;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 48px);
+      }
+      h2 {
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+      header {
+        background: var(--field);
+        color: #f6f1ff;
+        padding: 28px 0 22px;
+      }
+      header p {
+        color: #d9d2f5;
+        max-width: 70ch;
+        margin: 8px 0 0;
+      }
+      .figs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .fig {
+        background: #ffffff14;
+        border-radius: 14px;
+        padding: 10px 14px;
+      }
+      .fig b {
+        display: block;
+        font:
+          600 30px Fredoka,
+          sans-serif;
+        color: var(--gold);
+      }
+      .fig span {
+        font-size: 14px;
+        color: #d9d2f5;
+      }
+      #mosaic {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        margin: 20px 0 4px;
+        background: #ffffff10;
+        padding: 8px;
+        border-radius: 14px;
+      }
+      #mosaic i {
+        width: 13px;
+        height: 13px;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      #mosaic i:hover,
+      #mosaic i:focus {
+        outline: 2px solid #fff;
+      }
+      .note {
+        font-size: 13px;
+        color: #cfc7f1;
+      }
+      section {
+        padding: 30px 0 6px;
+      }
+      section > .wrap > p {
+        color: var(--soft);
+        max-width: 70ch;
+        margin: 4px 0 14px;
+      }
+      .cmp {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .bars div {
+        display: grid;
+        grid-template-columns: 11em 1fr 3em;
+        gap: 8px;
+        align-items: center;
+        font-size: 14px;
+        margin: 4px 0;
+      }
+      .bars em {
+        height: 14px;
+        border-radius: 7px;
+        background: var(--violet);
+        display: block;
+      }
+      .bars .hot em {
+        background: var(--warn);
+      }
+      .bars span:last-child {
+        text-align: right;
+        font-weight: 700;
+      }
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        padding: 10px 0;
+        z-index: 2;
+        border-bottom: 1px solid var(--line);
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        min-height: 44px;
+        padding: 0 12px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 1px;
+      }
+      #q {
+        flex: 1 1 220px;
+      }
+      .pill {
+        background: var(--violet);
+        color: #fff;
+        border: 0;
+      }
+      #list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .book {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .sw {
+        display: flex;
+        height: 14px;
+      }
+      .sw i {
+        flex: 1;
+      }
+      .bk {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .meta {
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .pick {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: baseline;
+        font-weight: 700;
+      }
+      .score {
+        font:
+          600 22px Fredoka,
+          sans-serif;
+      }
+      .st {
+        font-size: 12px;
+        border-radius: 99px;
+        padding: 2px 8px;
+        background: var(--line);
+        white-space: nowrap;
+      }
+      .st.reconsider,
+      .st.reassign {
+        background: var(--warn);
+        color: #fff;
+      }
+      .st.check {
+        background: var(--gold);
+        color: #1c1838;
+      }
+      .why {
+        font-size: 14px;
+        margin: 0;
+      }
+      .alts {
+        font-size: 13px;
+        color: var(--soft);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .alts span {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .warn {
+        font-size: 13px;
+        color: var(--warn);
+        margin: 0;
+      }
+      .fb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .fb button {
+        font-size: 13px;
+        min-height: 34px;
+        padding: 0 9px;
+        border-radius: 99px;
+      }
+      .fb button[aria-pressed='true'] {
+        background: var(--violet);
+        color: #fff;
+        border-color: var(--violet);
+      }
+      #more {
+        margin: 16px auto;
+        display: block;
+      }
+      #gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      .sty {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        text-align: left;
+        padding: 0;
+        min-height: 0;
+      }
+      .sty .sw {
+        height: 34px;
+      }
+      .sty div {
+        padding: 8px 10px;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .sty b {
+        color: var(--ink);
+        font-size: 15px;
+        display: block;
+      }
+      .sty.off {
+        opacity: 0.45;
+      }
+      #fbbox {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin-top: 12px;
+      }
+      pre {
+        overflow-x: auto;
+        font-size: 13px;
+        background: var(--bg);
+        padding: 10px;
+        border-radius: 10px;
+        max-height: 240px;
+      }
+      .how {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      .how ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+      footer {
+        padding: 30px 0;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .book {
+          transition: transform 0.15s;
+        }
+        .book:hover {
+          transform: translateY(-2px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Every book now has its own art style</h1>
+        <p id="lead">Loading the art director's picks…</p>
+        <div class="figs" id="figs"></div>
+        <div
+          id="mosaic"
+          aria-label="Every book as a tile in its style's colours, grouped by style"
+        ></div>
+        <div class="note">
+          Each tile is one book, painted in its style's colours and grouped by style. Tap a tile to
+          see that style's books.
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <h2>Variety: no style takes over</h2>
+        <p>
+          If every book simply got its single best match, a few styles would take hundreds of books.
+          The variety engine shares styles out across the whole library, only ever choosing among
+          styles that still fit well.
+        </p>
+        <div class="cmp">
+          <div>
+            <h3>Best match only</h3>
+            <div class="bars" id="barsBest"></div>
+          </div>
+          <div>
+            <h3>With the variety engine</h3>
+            <div class="bars" id="barsNow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="review">
+      <div class="wrap">
+        <h2>Review the picks</h2>
+        <p>
+          Tap feedback on any book. It's saved in this browser; copy it to Claude and the next run
+          learns from it. "Check" means a closer match exists but was left to another book for
+          variety.
+        </p>
+        <div class="tools">
+          <input id="q" type="search" placeholder="Search a book or style" aria-label="Search" />
+          <select id="shelf" aria-label="Shelf"></select>
+          <select id="status" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="approved">Approved</option>
+            <option value="check">Check (closer match exists)</option>
+            <option value="reconsider">Reconsider (under 80)</option>
+            <option value="pinned">Pinned by you</option>
+            <option value="painted">Already painted</option>
+            <option value="warn">Has a warning</option>
+          </select>
+          <select id="sort" aria-label="Sort">
+            <option value="shelf">Shelf order</option>
+            <option value="low">Lowest fit first</option>
+            <option value="high">Highest fit first</option>
+          </select>
+          <button id="clearStyle" class="pill" hidden></button>
+        </div>
+        <div id="count" class="meta" style="margin-top: 8px"></div>
+        <div id="list"></div>
+        <button id="more">Show more</button>
+        <div id="fbbox">
+          <h3>Your feedback (<span id="fbn">0</span>)</h3>
+          <p class="meta">Copy this and paste it to Claude in the project thread.</p>
+          <pre id="fbout">{}</pre>
+          <button id="copy">Copy feedback</button> <span id="copied" class="meta"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="styles">
+      <div class="wrap">
+        <h2>The style portfolio</h2>
+        <p id="styleLead"></p>
+        <div id="gallery"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap how">
+        <div>
+          <h2>How a book gets its style</h2>
+          <ol>
+            <li>
+              Every style has a profile: mood, colours, brightness, how busy it is, what it suits
+              and doesn't, and which ages.
+            </li>
+            <li>
+              Every book gets a "Book DNA": its topics, feelings from start to end, night or day
+              pages, who's in it, where it's set.
+            </li>
+            <li>Each book is scored against every style with your weights.</li>
+            <li>
+              The variety engine shares styles across all books: similar books look different,
+              series keep one style, our Lullumi friends stay in a small family of styles.
+            </li>
+            <li>
+              A second check flags weak fits and blocks risky ones: daytime styles never go on
+              bedtime books, and culture styles only go to books set in that culture.
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h2>Your weights</h2>
+          <div class="bars" id="wbars"></div>
+          <p class="meta" id="divnote"></p>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="wrap">
+        Made by the Lullumi art director script. Styles copy a technique or a mood, never another
+        artist's characters.
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s ?? '').replace(
+            /[&<>"']/g,
+            (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+          );
+        let shelfNames = {};
+        const notes = [
+          'perfect',
+          'too dark',
+          'too bright',
+          'too childish',
+          'too grown-up',
+          'too busy',
+          'too plain',
+          'too generic',
+          'too similar',
+          'wrong colours',
+        ];
+        let D,
+          S,
+          counts,
+          view = [],
+          shown = 0,
+          styleFilter = '';
+        let fb = {};
+        try {
+          fb = JSON.parse(localStorage.getItem('lullumi:art-director-feedback') || '{}');
+        } catch {
+          fb = {};
+        }
+
+        const sw = (s) =>
+          `<div class="sw">${(s?.pal ?? ['#ccc']).map((c) => `<i style="background:${esc(c)}"></i>`).join('')}</div>`;
+
+        function bars(el, entries, max, hot) {
+          el.innerHTML = entries
+            .map(
+              ([name, n]) =>
+                `<div class="${n > hot ? 'hot' : ''}"><span>${esc(name)}</span><em style="width:${(n / max) * 100}%"></em><span>${n}</span></div>`,
+            )
+            .join('');
+        }
+
+        function init(data) {
+          D = data;
+          shelfNames = D.shelfNames;
+          S = new Map(D.styles.map((s) => [s.id, s]));
+          // Notes were about the pick shown then; once a rerun changes the pick they are spent.
+          for (const b of D.books) {
+            const f = fb[b.id];
+            if (f?.notes && f.about !== b.s) {
+              delete f.notes;
+              delete f.about;
+              if (!f.pin) delete fb[b.id];
+            }
+          }
+          counts = new Map();
+          for (const b of D.books) if (b.s) counts.set(b.s, (counts.get(b.s) ?? 0) + 1);
+          const done = D.books.filter((b) => b.s);
+          const usable = D.styles.filter((s) => !s.off).length;
+          const avg = done.reduce((a, b) => a + b.score, 0) / done.length;
+          const ok = done.filter((b) => b.st === 'approved' || b.st === 'pinned').length;
+          const check = done.filter((b) => b.st === 'check').length;
+          const maxNow = Math.max(...counts.values());
+          const bestTop = Object.entries(D.bestOnly).sort((a, b) => b[1] - a[1]);
+          const dayAtNight = done.filter(
+            (b) => b.mood === 'bedtime' && S.get(b.s).when === 'day',
+          ).length;
+          const bedtimeLine = dayAtNight
+            ? `${dayAtNight} bedtime books have a daytime style`
+            : 'every bedtime book has a calm style';
+          $('lead').textContent =
+            `${D.books.length} books matched to ${counts.size} of ${usable} styles. No style is used more than ${maxNow} times, ${bedtimeLine}, and ${Math.round((ok / done.length) * 100)}% of picks are approved (${check} more are fine but worth a quick look).`;
+          $('figs').innerHTML = [
+            [D.books.length, 'books'],
+            [D.styles.length, 'styles in the portfolio'],
+            [counts.size, 'styles used'],
+            [Math.round(avg), 'average fit out of 100'],
+            [done.length - ok - check, 'picks to reconsider'],
+          ]
+            .map(([n, l]) => `<div class="fig"><b>${n}</b><span>${l}</span></div>`)
+            .join('');
+
+          const usedDesc = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+          const order = usedDesc.map(([id]) => id);
+          $('mosaic').innerHTML = order
+            .flatMap((id) =>
+              D.books
+                .filter((b) => b.s === id)
+                .map((b) => {
+                  const p = S.get(id).pal;
+                  return `<i tabindex="0" data-s="${id}" title="${esc(b.t)}: ${esc(S.get(id).name)}" style="background:linear-gradient(135deg,${p[0]} 0 50%,${p[2] ?? p[1]} 50%)"></i>`;
+                }),
+            )
+            .join('');
+
+          const top = (obj) => obj.slice(0, 8).map(([id, n]) => [S.get(id).name, n]);
+          const bmax = bestTop[0][1];
+          bars($('barsBest'), top(bestTop), bmax, 12);
+          bars($('barsNow'), top(usedDesc), bmax, 12);
+          $('barsBest').insertAdjacentHTML(
+            'beforeend',
+            `<p class="meta">Only ${bestTop.length} styles would ever be used.</p>`,
+          );
+          $('barsNow').insertAdjacentHTML(
+            'beforeend',
+            `<p class="meta">${counts.size} styles used; the average fit drops only from ${Math.round(done.reduce((a, b) => a + (b.best?.[1] ?? 0), 0) / done.length)} to ${Math.round(avg)}.</p>`,
+          );
+
+          const wmax = Math.max(...Object.values(D.weights));
+          bars(
+            $('wbars'),
+            Object.entries(D.weights).map(([k, v]) => [
+              k === 'visual' ? 'visual storytelling' : k,
+              v,
+            ]),
+            wmax,
+            999,
+          );
+          $('divnote').textContent =
+            `Creative diversity is set to ${D.diversity}% (your suggested 35-45%).`;
+
+          const shelves = [...new Set(D.books.map((b) => b.shelf))];
+          $('shelf').innerHTML =
+            `<option value="">All shelves</option>${shelves.map((s) => `<option value="${esc(s)}">${esc(shelfNames[s] ?? s)}</option>`).join('')}`;
+
+          const off = D.styles.filter((s) => s.off).length;
+          $('styleLead').textContent =
+            `${D.styles.length} styles: ${D.portfolioCount} from the first portfolio and ${D.styles.length - D.portfolioCount} added from today's best-selling picture books and 2026 trends. ${off} are switched off because they belong to living cultures. Tap a style to see its books.`;
+          $('gallery').innerHTML = D.styles
+            .map(
+              (s) =>
+                `<button class="sty${s.off ? ' off' : ''}" data-s="${s.id}">${sw(s)}<div><b>${s.n}. ${esc(s.name)}</b>${esc(s.look)}<br>${s.off ? 'Switched off' : `${counts.get(s.id) ?? 0} books · ${esc(s.when)}`}${s.care ? `<br><i>${esc(s.care)}</i>` : ''}</div></button>`,
+            )
+            .join('');
+
+          for (const el of [$('mosaic'), $('gallery')]) {
+            el.addEventListener('click', (e) => {
+              const t = e.target.closest('[data-s]');
+              if (t) pickStyle(t.dataset.s);
+            });
+            el.addEventListener('keydown', (e) => {
+              const t = e.target.closest('[data-s]');
+              if (t && e.key === 'Enter') pickStyle(t.dataset.s);
+            });
+          }
+          for (const id of ['q', 'shelf', 'status', 'sort'])
+            $(id).addEventListener('input', filter);
+          $('clearStyle').addEventListener('click', () => {
+            styleFilter = '';
+            filter();
+          });
+          $('more').addEventListener('click', render);
+          $('list').addEventListener('click', onFeedback);
+          $('copy').addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText($('fbout').textContent);
+              $('copied').textContent = 'Copied.';
+            } catch {
+              $('copied').textContent = 'Select the text above and copy it.';
+            }
+          });
+          showFeedback();
+          filter();
+        }
+
+        function pickStyle(id) {
+          styleFilter = id;
+          filter();
+          $('review').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function filter() {
+          const q = $('q').value.trim().toLowerCase();
+          const shelf = $('shelf').value,
+            status = $('status').value,
+            sort = $('sort').value;
+          view = D.books.filter((b) => {
+            if (styleFilter && b.s !== styleFilter) return false;
+            if (shelf && b.shelf !== shelf) return false;
+            if (status === 'warn' ? !b.warn.length : status && b.st !== status) return false;
+            if (
+              q &&
+              !(b.t.toLowerCase().includes(q) || (S.get(b.s)?.name ?? '').toLowerCase().includes(q))
+            )
+              return false;
+            return true;
+          });
+          if (sort !== 'shelf')
+            view.sort((a, b) => ((a.score ?? 999) - (b.score ?? 999)) * (sort === 'low' ? 1 : -1));
+          $('clearStyle').hidden = !styleFilter;
+          $('clearStyle').textContent = styleFilter ? `Style: ${S.get(styleFilter).name} ✕` : '';
+          $('count').textContent = `${view.length} books`;
+          $('list').innerHTML = '';
+          shown = 0;
+          render();
+        }
+
+        function card(b) {
+          const s = S.get(b.s);
+          const mine = fb[b.id] ?? {};
+          const alts = b.alts
+            .map(([id, sc, kind], i) => {
+              const a = S.get(id);
+              return `<span><i class="dot" style="background:${esc(a.pal[0])}"></i>${kind === 'adventurous' ? 'Adventurous' : 'Backup'}: ${esc(a.name)} (${sc}) <button data-b="${esc(b.id)}" data-pin="${id}" aria-pressed="${mine.pin === id}" style="min-height:30px;font-size:12px;border-radius:99px">Use this</button></span>`;
+            })
+            .join('');
+          return `<article class="book">${sw(s)}<div class="bk">
+    <h3>${esc(b.t)}</h3>
+    <div class="meta">${esc(shelfNames[b.shelf] ?? b.shelf)} · ${b.mood === 'bedtime' ? 'Bedtime' : b.mood === 'daytime' ? 'Daytime' : ''}${b.series ? ` · series: ${esc(b.series)}` : ''}</div>
+    ${s ? `<div class="pick"><span>${esc(s.name)}</span><span><span class="score">${b.score}</span> <span class="st ${esc(b.st)}">${esc(b.st)}</span></span></div>` : `<div class="pick"><span>Its own painted style</span><span class="st">painted</span></div>`}
+    <p class="why">${esc(b.why)}</p>
+    ${alts ? `<div class="alts">${alts}</div>` : ''}
+    ${b.warn.map((w) => `<p class="warn">⚠ ${esc(w)}</p>`).join('')}
+    ${s ? `<div class="fb">${notes.map((n) => `<button data-b="${esc(b.id)}" data-n="${n}" aria-pressed="${(mine.notes ?? []).includes(n)}">${n}</button>`).join('')}</div>` : ''}
+  </div></article>`;
+        }
+
+        function render() {
+          const next = view.slice(shown, shown + 60);
+          $('list').insertAdjacentHTML('beforeend', next.map(card).join(''));
+          shown += next.length;
+          $('more').hidden = shown >= view.length;
+        }
+
+        function onFeedback(e) {
+          const t = e.target.closest('button[data-b]');
+          if (!t) return;
+          const id = t.dataset.b;
+          const f = (fb[id] ??= {});
+          if (t.dataset.pin) f.pin = f.pin === t.dataset.pin ? undefined : t.dataset.pin;
+          if (t.dataset.n) {
+            f.about = D.books.find((b) => b.id === id).s;
+            const n = new Set(f.notes ?? []);
+            n.has(t.dataset.n) ? n.delete(t.dataset.n) : n.add(t.dataset.n);
+            f.notes = [...n];
+          }
+          if (!f.pin && !(f.notes ?? []).length) delete fb[id];
+          try {
+            localStorage.setItem('lullumi:art-director-feedback', JSON.stringify(fb));
+          } catch {}
+          const book = D.books.find((b) => b.id === id);
+          t.closest('.book').outerHTML = card(book);
+          showFeedback();
+        }
+
+        function showFeedback() {
+          const books = {};
+          for (const [id, f] of Object.entries(fb))
+            books[id] = {
+              ...(f.pin ? { pin: f.pin } : {}),
+              ...((f.notes ?? []).length ? { notes: f.notes, about: f.about } : {}),
+            };
+          $('fbn').textContent = Object.keys(books).length;
+          $('fbout').textContent = JSON.stringify({ books }, null, 1);
+        }
+
+        addEventListener('claude:export', (e) =>
+          e.detail.setRows(
+            '#list',
+            D.books.map((b) => ({
+              Book: b.t,
+              Shelf: shelfNames[b.shelf] ?? b.shelf,
+              Style: S.get(b.s)?.name ?? 'Own painted style',
+              Fit: b.score ?? '',
+              Status: b.st,
+              Why: b.why,
+            })),
+          ),
+        );
+
+        fetch('data.json')
+          .then((r) => r.json())
+          .then(init)
+          .catch(() => {
+            $('lead').textContent = 'The picks could not load. Reload the page to try again.';
+          });
+      }
+    </script>
+  </body>
+</html>

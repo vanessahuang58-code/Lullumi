@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“Welcome to the Nature Show!” says {name} into a hairbrush.',
-  'Cousin Fennywig whispers, “Look! A wild hare in stripy socks!”',
-  'Maximilian the hare stretches. “I need forty-two stretches first.”',
-  'Peebles the sparrow writes in her book. “Oopsie! Ha-chirp!”',
-  'A red kite swoops down. Its string ties up Maximilian!',
-  '“Ha-chirp! Why didn’t you run?” laughs Peebles. She doesn’t help.',
-  '“Laughing at someone stuck isn’t kind,” says Fennywig. “Let’s help.”',
-  '{name} and Fennywig wiggle the string loose, loop by loop.',
-  'Peebles flies backwards, still laughing, and bumps into some balloons!',
-  'The ribbons tangle her wings. Up, up she floats. “Help!”',
-  'Maximilian starts to laugh. “Ha…” Then he stops. “No.”',
-  '{name} flies the kite up. It hooks the balloon ribbons!',
-  'Everyone pulls. Peebles floats gently back down to the grass.',
-  '“I laughed when you were stuck,” says Peebles. “I’m sorry.”',
-  'She crosses out OOPSIES and writes a new word: HELPERS.',
-  'Fennywig drops her sandwich. Peebles doesn’t laugh. She helps.',
+  '{name} and cousin Fennywig are playing pretend. A hairbrush is the microphone. “Welcome to the Nature Show!” says {name}. “Let’s find animals.”',
+  '“Shh! Look!” whispers Fennywig. “There’s a wild hare! He has long ears. And he has stripy socks on!” That’s funny. Hares don’t wear socks!',
+  'His name is Maximilian. “I’m going to run,” he says. “But I have to stretch first. I do forty-two stretches!”',
+  'Peebles is a little bird with a book. When someone makes a mistake, she writes it down. The hare falls over. “Oopsie! Ha-chirp!” she laughs.',
+  'Oh no! A red kite falls down from the sky. Its string goes around and around the hare. Now he’s all tangled up!',
+  '“Ha-chirp!” laughs Peebles. “You can run so fast! Why didn’t you run away?” She writes it down. She doesn’t help him at all.',
+  '“She’s laughing at him, and he’s stuck,” says {name}. “That’s not kind,” says Fennywig. “Let’s stop the show and go help him.”',
+  'They pull the string off him, a little at a time. Peebles flies backwards, so she can watch. She’s still laughing.',
+  'But she can’t see where she’s going! BUMP! She flies into some balloons.',
+  'The ribbons wrap around her wings, so she can’t fly down. The balloons take her up, up, up! “Help! Help me, please!”',
+  'The hare looks up at her. He starts to laugh. “Ha…” Then he stops. “No,” he says. “I was stuck too. It’s not funny.”',
+  '{name} has an idea. The kite can go up and get her! The hare runs fast, and the kite flies up. It hooks onto the ribbons!',
+  'They all pull on the kite string. Slowly, slowly, down comes Peebles. She lands on the soft grass. She’s safe!',
+  '“I laughed at you when you were stuck,” she tells the hare. “Then I got stuck. It wasn’t funny. I’m so sorry.”',
+  'Her book was called OOPSIES. She crosses that out, and she writes HELPERS. Then she writes down {name}, Fennywig and Maximilian!',
+  'They have a picnic. Fennywig drops a sandwich. Oopsie! Does Peebles laugh? No! She helps pick it up.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

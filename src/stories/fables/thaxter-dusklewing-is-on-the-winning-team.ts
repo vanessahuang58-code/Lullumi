@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I’m Thaxter the bat. Today is the Feathers and Fur Games!',
-  'My jumper has feathers on one side and fur on the other.',
-  'The birds win the hoop race. “Tweet-tweet!” I’m a bird!',
-  'The beasts win the log roll. Flip! “Stomp-stomp!” I’m a beast!',
-  'Flip, flop, flip! {name} chalks up the scores. It’s very close.',
-  'Flip! I’m a beast again. Now my head is in a sleeve.',
-  'Last race! I read the scoreboard upside down. Is that a 9?',
-  'Oops! I tumble, all tangled. “Which team are you on?” asks {name}.',
-  'Nobody knows. Both teams have picnics. There’s no room for me.',
-  'I hang in the willow, all alone. Every team means no team.',
-  '“If nobody was winning, which team would you pick?” asks {name}.',
-  'I pick Fur. And I say sorry to both teams.',
-  '“Fur it is,” says Morag. “Even when we lose.” Moon cake!',
-  '{name} helps me sew my jumper. Fur side out, one feather patch.',
-  'Birds tuck into nests. Beasts tuck into burrows. Shh.',
-  'I’m on the Fur team. Goodnight, feathers. Goodnight, fur. Goodnight, {name}.',
+  'I’m Thaxter. I’m a bat! I have wings like a bird, and fur like a beast. A beast is an animal with fur.',
+  'Today the birds and the beasts play games. My sweater has feathers on one side and fur on the other. So I can be on BOTH teams!',
+  'The birds win a race. So I put the feathers on the outside. “Tweet-tweet!” Now I’m a bird!',
+  'Then the beasts win a game. Flip! I put the fur on the outside. “Stomp-stomp!” Now I’m a beast! I always want to win.',
+  'Flip, flop, flip! I change again and again. {name} writes down who wins with chalk. The Fur team is winning! No, the birds are! It’s very close!',
+  'Flip! I’m a beast again. But now my head is stuck in the sleeve! The birds and the beasts both look at me.',
+  'It’s the last race! I hang upside down to see the numbers. That 6 looks like a 9! So I think the birds will win.',
+  'I run with the birds. But the beasts win! I flip my sweater so fast that I fall down. “Which team are you really on?” asks {name}.',
+  'I don’t know what to say. Now both teams sit down to eat. But nobody saved a place for me.',
+  'I hang in a willow tree, all alone. I wanted to be on every team. Now I’m not on any team.',
+  '{name} comes to find me. “What if nobody was winning?” asks {name}. “Then which team would you want?”',
+  'I think hard. I pick the Fur team. They’re my friends. Then I tell both teams that I’m sorry.',
+  '“You’re on our team,” says Morag the badger. “Even when we lose!” Then we all share some cake.',
+  '{name} helps me sew my sweater, so it can’t flip. The fur is on the outside. There’s one feather too, for my bird friends.',
+  'Now it’s night. The birds are in their nests. The beasts are in their beds. Shh.',
+  'I’m on the Fur team, even when we lose. Goodnight, feathers. Goodnight, fur. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

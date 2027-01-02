@@ -3,10 +3,11 @@
 // Subjects: { kind, x, y, s (scale), r (tilt), ...look }. kind is an animal
 // preset, a special character (whale, robot, mermaid...), a story object, or 'child'.
 
-import { S, kid, pal } from './shorthands.mjs';
+import { S, kid, luna, pal } from './shorthands.mjs';
 import batchCovers from './batches/index.mjs';
 import fableCovers from './fables/index.mjs';
 import { friendsSpecs } from './friends-specs.mjs';
+import { trueSpecs } from './true-specs.mjs';
 
 const fox = (x, y, s, o) => pal('fox', x, y, s, o);
 const bunny = (x, y, s, o) => pal('bunny', x, y, s, o);
@@ -619,7 +620,7 @@ const library = {
       S('digger', 300, 470, 1.0),
       S('fossil', 470, 660, 0.35),
       kid(110, 590, 0.55, { hat: 'helmet' }),
-      S('wolf', 500, 560, 0.4),
+      luna(500, 560, 0.4),
     ],
   },
   'dinosaur-under-the-bed': {
@@ -1521,15 +1522,6 @@ const library = {
       kid(110, 470, 0.45, { float: true }),
     ],
     props: ['fireflies'],
-  },
-  'little-kangaroos-first-day': {
-    sky: 'sunny',
-    ground: 'dunes',
-    subjects: [
-      S('kangaroo', 300, 450, 1.1, { mouth: 'smile' }),
-      S('joey', 300, 470, 0.35, { mouth: 'o', float: true }),
-      S('backpack', 470, 630, 0.3),
-    ],
   },
   'little-lamp-diwali': {
     sky: 'festival',
@@ -2900,6 +2892,7 @@ const library = {
     props: ['rain', 'sparkles'],
   },
   ...friendsSpecs,
+  ...trueSpecs,
 };
 
 /** Every cover, by story id. */

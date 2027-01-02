@@ -8,7 +8,15 @@ import { Waiting } from './Waiting';
  * The first render is pre-rendered, so nothing saved on the device is read
  * before then; a spinner shows meanwhile.
  */
-export function Loaded({ children }: { readonly children: ReactNode }) {
+export function Loaded({
+  children,
+  text = 'Getting ready…',
+}: {
+  readonly children: ReactNode;
+  /** The line under the spinner. */
+  readonly text?: string;
+}) {
   const hydrated = useHydrated();
-  return hydrated ? <Suspense fallback={<Waiting />}>{children}</Suspense> : <Waiting />;
+  const waiting = <Waiting text={text} />;
+  return hydrated ? <Suspense fallback={waiting}>{children}</Suspense> : waiting;
 }

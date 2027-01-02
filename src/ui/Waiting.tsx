@@ -1,17 +1,17 @@
-import { Spinner } from '@reactive/silk-native';
-import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Spinner, Surface, Text } from '@reactive/silk-native';
+import { StyleSheet } from 'react-native';
 
-/**
- * A centred spinner, with an optional caption, while a page loads. The layout
- * check waits for it to go before it measures the page.
- */
-export function Waiting({ children }: { readonly children?: ReactNode }) {
+/** A spinner with a short line, while a page gets ready. */
+export function Waiting({ text }: { readonly text: string }) {
   return (
-    <View style={styles.waiting} testID="waiting">
+    // On its own surface: it can fill the screen, where the sky would make its words hard to read.
+    // The layout check waits for this to go before it measures the page.
+    <Surface elevation="flat" radius="none" style={styles.waiting} testID="waiting">
       <Spinner size="lg" />
-      {children}
-    </View>
+      <Text role="bodySm" tone="secondary">
+        {text}
+      </Text>
+    </Surface>
   );
 }
 

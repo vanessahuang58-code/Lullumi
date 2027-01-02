@@ -1,1 +1,1 @@
-export { AvatarBuilder as default } from '@/screens/AvatarBuilder';
+export { Avatar as default } from '@/screens/Avatar';

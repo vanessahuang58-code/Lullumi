@@ -1,0 +1,76 @@
+# Extra words kept out of Lullumi stories (on top of the LDNOOBW list). Whole words and their forms.
+# violence and weapons
+kill killer killing murder murderer murderous slaughter massacre stab stabbing strangle choke behead execute execution assassin assassinate torture torment gun guns gunfire gunman gunshot rifle shotgun pistol revolver handgun machinegun bullet bullets ammo ammunition bomb bombing grenade explosive dynamite missile terrorist terrorism hostage kidnap kidnapper warfare genocide corpse corpses carcass coffin gore gory bloody bloodshed bloodbath brutal brutality violent violence abuse abuser abusive assault rape rapist suicide suicidal homicide manslaughter lynch hanged noose molest victim
+# drugs alcohol tobacco
+alcohol alcoholic beer booze whiskey whisky vodka rum gin tequila liquor wine wines drunk drunken hangover tipsy cocktail cigarette cigarettes cigar cigars tobacco nicotine vape vaping marijuana cannabis weed heroin cocaine meth opium opiate narcotic narcotics overdose junkie stoned speedball speedballs
+# adult and body (grown-up)
+sex sexy sexual sexuality naked nude nudity porn erotic orgasm horny condom pregnant pregnancy abortion breast breasts bra lingerie seduce seductive prostitute brothel mistress affair kinky stripper
+# mean words
+stupid idiot idiotic moron dumb dummy loser ugly fatso freak retard retarded 
+# mild swears and rude
+piss goddamn dope bum babe jeez
+damn damned dammit hell crap crappy pee fart farting butt
+# slurs and terms (kept here so they never appear)
+pickaninny darky darkie coon wetback chink gook kike spic spick dago wop raghead towelhead redskin squaw gypsy gyp tranny faggot fag dyke homo negro negroes mulatto paki jap honky 
+# scary for little ones
+demon demonic devil satan satanic hellfire zombie zombies undead possessed exorcism bloodthirsty horror horrific terror terrifying 
+# more slurs and or crude terms
+kraut krauts limey yid hymie jigaboo sambo golliwog nigra negress injun halfbreed beaner gringo greaser hebe heeb polack bohunk hunky poofter shemale spaz spastic mongoloid gimp lesbo queer queers skank bimbo floozy hussy wench chinaman coolie gyppo pikey jewed jewing gypped welshed zipperhead stoner crackhead pothead dopehead boozer dyke dykes
+# grown-up topics: not rude words, but kept out of the kids' word lists (story writers can still decide case by case)
+ death deaths deadly deadlier deadliest deathbed weapon weapons weaponry drug drugs drugged drugging drugstore slave slaves slaved slavery enslave enslaved bomber bombers bombard bombardment bombshell gunmen gunner gunners gunpoint gunpowder terrorize drunkard damnation painkiller overkill lesbian
+# more grown-up words
+cum cums erection erections erectile scumbag scumbags
+# words that end in or sound like rude slang
+ballcock bawcock bibcock billycock blackcock gorcock halfcocked haycock petcock pinchcock poppycock seacock stopcock woodcock
+dicker dickered dickering dickers dickey dickeys dickie dickies dicky dickybird medick scum scums scummy scummier scummiest scumming
+# more slurs, insults, grown-up and violent words
+bugger buggery negroid mongol mongolism redskin redskins cretin cretinous cretinism cretinoid imbecile imbecilic imbecility moronic moronically
+libido gigolo nymphet bosom bosomy groper fondle ecstasy rapine casino brandy morphine morphinism opiumism
+holocaust carnage machete crucify crucifixion arson arsonist suffocate suffocation suffocatingly electrocute electrocution strangler lunatic jihad jihadist
+crossbow crossbows
+# more grown-up, insult and violent words (body, gambling, weapons, insults)
+booty cleavage cleavages fanny fatty fatties jackass jackasses oriental orientals orientalist orientalists orientalize orientalizing orientally
+psycho shooter shooters sharpshooter sharpshooters sixshooter crapshooter slain sniper snipers sniperscope thong thongs weirdo weirdos knockers foreplay
+rectal rectally redneck rednecks tampon tampons shootout shootouts gunplay coonskin coonhound cooncan pecker peckers insane insanely insaner insanest
+dork dorks dorky dorkiest wimp wimps wimpy wimped wimping wimpish wimpishly wimpishness hustler hustlers tramp tramps keg kegs hooch gallows morgue morgues
+stabber stabbers backstabbing backstabber backstabbers assaulter assaultive warhead warheads lesbianism nuder nudest denude denuded denuding
+barbarous barbarously barbarousness smoker smokers nonsmoker nonsmokers carouse carousing carousal carouser buzzkill killjoy killjoys roadkill
+weedkiller weedkillers giantkiller painkilling breasts breastfed breastfeed breastfeeding breastfeeds puberty prepuberty jew
+gamble gambled gambles gambling gambler gamblers betting poker pokers
+# grown-up body, sex and medical words
+foreskin circumcise circumcised circumcision labia labial hymen vasectomy inseminate insemination fornicate fornication fornicator lascivious lecher lecherous lechery
+prurient bordello debauch debauched debauchery pudenda cuckold mastectomy hysterectomy incontinence incontinent castrate castrated castration catamite cervical cervix
+codpiece curvaceous buxom nubile emasculate garter garters negligee jockstrap hooters menopause impotence impotent euthanasia exhibitionism exhibitionist voyeurism
+pederast pederasty paramour paramours libertine licentious bawdy ribald raunchy salacious sultry aphrodisiac chlamydia cirrhosis stillbirth stillborn sphincter
+# drugs and alcohol
+hashish amphetamine methamphetamine barbiturate codeine opioid mescaline peyote hallucinogen psychedelic inhalant reefer doper pusher moonshine bootleg bootlegger
+boozy barroom bartender bourbon champagne lager ale addict addiction
+addictive brewery breweries distillery distilleries syringe syringes sedative sedatives tranquilizer tranquilizers
+hallucinogenic hallucinogenics psychedelically narcotically moonshiner moonshiners
+# more slurs and insults
+wog wogs mick micks boong pommy octoroon quadroon kafir infidel whitey hick hillbilly loony nutter schizo supremacist
+# more violence and weapons
+firearm firearms bayonet bayonets lethal atrocity atrocities landmine switchblade guillotine strangulation asphyxiate abduct abduction trafficker trafficking
+abductor abductors abductee abductees asphyxiation atrociously
+# death and funerals
+cremate cremation crematorium
+# forms of grown-up words kept out above
+lasciviously lasciviousness licentiously licentiousness salaciously salaciousness lecherously lecherousness lech
+aphrodisiacal castrater cuckoldry debauchee debaucher pederastic pruriently exhibitionistic exhibitionistically curvaceousness
+tranquilize tranquilized tranquilizing tranquillize sedation hallucinate hallucinated hallucinating hallucination hallucinations narcotize
+winery wineries winemaker winemakers wineshop winebibber cigarillo cigarillos tobacconist tobacconists brewpub brewpubs brewmaster
+asphyxia asphyxiant atrocious atrociousness castrato castrator prurience salacity
+tranquillise tranquillised tranquilliser tranquillisers asphyxiator narcotization hallucinatory hallucinator hallucinant scabrous
+hemorrhage hemorrhaged hemorrhages hemorrhaging hemorrhagic haemorrhage haemorrhaged haemorrhages haemorrhaging haemorrhagic
+tranquilization hallucinative hallucinosis narcotism inebriate inebriated inebriates inebriation inebriety brewhouse
+hemorrhoid hemorrhoids hemorrhoidal hemorrhoidectomy haemorrhoid haemorrhoids
+# more drink, drug and violence forms found in review
+trafficked strangulate strangulated strangulates strangulating crematory crematories crematoria cremator inebriant barbiturism phenobarbital
+cognac cognacs liqueur liqueurs martini martinis vermouth absinthe margarita margaritas tippler tipplers wino winos hypodermic hypodermics haole
+absinth absinthism mescalin terrorization nicotinism hookah hookahs
+# grown-up forms of short kept-out words (sex, drug, bawdy, victim, brutal)
+oversexed undersexed unsex unsexed desex desexed sexology sexological sexologist sexologists intersex
+druggie druggies druggy antidrug nondrug narc narcs narcoanalysis narcosynthesis methaqualone methotrexate
+bawd bawds bawdily bawdiness bawdry bawdyhouse beery beermat victimization brutalization
+victimize victimise victimizer victimisation brutalize brutalise druggist druggists
+consummate consummated consummates consummating consummation

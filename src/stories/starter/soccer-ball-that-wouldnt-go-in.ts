@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is soccer day! {name}, Lumi and Nova are the Comets. Bo the badger’s team is the Badgers.',
-  'Tweet! goes the whistle. The ball winks. “Hello! I’m Bouncy!” A talking ball!',
-  '{name} kicks Bouncy at the goal. But Bouncy swerves away! “Eek! Not the net!”',
-  'Bo kicks Bouncy at the other goal. Bouncy zigzags and lands in the snack table. Splat!',
-  'Bouncy bounces up a tree. Bouncy hides under Nova’s shirt. Bouncy rolls through Lumi’s legs!',
-  'Nobody can score. It is zero to zero. Both teams flop on the grass, puffing.',
-  '{name} picks up Bouncy. “Why won’t you go in?” “The net looks like a spiderweb!”',
-  '{name} looks at the net. It is soft and droopy and swingy, like Nova’s hammock!',
-  '“It’s not a spiderweb, Bouncy. It’s a hammock!” Bouncy yawns. “I am so tired.”',
-  'One minute left. Bo kicks. Bouncy rolls into the net. “Ahh, cozy!” GOAL! The Badgers win!',
-  'The Comets cheer for the Badgers. “Thank you for helping Bouncy!” says Bo. Orange slices for all!',
-  'Now every net has a little pillow. After every goal, Bouncy takes a nap. Zzz.',
+  'It’s soccer day! {name}, Lumi and Nova are on a team called the Comets. They will play Bo the badger and his team, the Badgers.',
+  'Tweet! goes the whistle. Then the ball opens its eyes and winks! “Hello! I’m Bouncy!” It’s a talking ball!',
+  '{name} kicks Bouncy at the goal. But Bouncy turns and rolls the other way! “Eek! Not the net!”',
+  'Bo kicks Bouncy at the other goal. But Bouncy won’t go in that one! Bouncy flies over it and lands on the snack table. Splat!',
+  'Now Bouncy tries to get away! Bouncy bounces up a tree. Bouncy hides under Nova’s shirt. Bouncy rolls between Lumi’s legs!',
+  'Nobody can score a goal, because Bouncy won’t go in the net. It’s zero to zero. Everyone is so tired that they flop on the grass.',
+  '{name} picks up Bouncy. “Why won’t you go in?” “I’m scared!” whispers Bouncy. “The net looks like a big spiderweb!”',
+  '{name} looks at the net. It is soft, and it swings in the wind. It looks just like the hammock, the swinging bed that Nova naps in!',
+  '“It’s not a spiderweb, Bouncy,” says {name}. “It’s a cozy bed for a tired ball!” Bouncy yawns. “I am very tired.”',
+  'There is one minute left. Bo kicks. This time, Bouncy isn’t scared and rolls right into the net. “Ahh, so cozy!” GOAL! The Badgers win!',
+  'The Comets cheer for the Badgers. “We got a goal because you helped Bouncy,” Bo tells {name}. “Thank you!” They all share orange slices.',
+  'Now every net has a little pillow in it. After each goal, Bouncy takes a nap. Zzz.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   '{name} dribbles down the field and kicks Bouncy toward the goal. But right before the net, Bouncy swerves away! “Eek! Not the net!”',
   'Bo kicks Bouncy at the other goal. Bouncy zigzags, flies over the net and lands right in the snack table. SPLAT! Orange slices everywhere!',
   'Bouncy bounces up a tree. Bouncy hides under Nova’s shirt. Bouncy rolls through Lumi’s legs, again and again and again!',
-  'Nobody can score. It is zero to zero. Both teams flop down on the grass, puffing and panting.',
+  'Nobody can score, because Bouncy won’t go in the net. It is zero to zero. Both teams flop down on the grass, puffing and panting.',
   '{name} picks Bouncy up gently. “Why won’t you go in the goal?” Bouncy whispers, “The net looks like a giant spiderweb. I’m scared!”',
   '{name} looks closely at the net. It is soft and droopy and swingy… just like the hammock Nova likes to nap in!',
   '“Bouncy, it’s not a spiderweb,” says {name}. “It’s a hammock! A cozy hammock for tired balls.” Bouncy yawns. “I am very tired.”',

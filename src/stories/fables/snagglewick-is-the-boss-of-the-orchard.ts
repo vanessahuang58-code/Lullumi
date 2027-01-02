@@ -22,22 +22,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Hi, {name}! Ermentrude the hippo waters the moon orchard. Mm-hm.',
-  'Lady Rubiola the pomegranate tree rattles. “I am the prettiest!”',
-  'Sir Crunchley the apple tree polishes. Squeak! “No, I am!”',
-  '“Me!” “No, ME!” The two trees shake their branches.',
-  'BONK! PLOP! Fruit floats down slowly. Ermentrude catches it.',
-  'CLACK, CLACK! A little bramble pops up. “ORDER!”',
-  'Snagglewick bosses everyone. “Stand up straight! Fewer seeds!”',
-  'SNAG! SNAG! The bramble snags everyone together. Oops!',
-  'What a muddle! Ermentrude sits down. SQUOOSH. Wobble!',
-  'Everything bounces. Plop, plop, plop! The fruit lands in her bowl.',
-  '{name} sniffs. “They smell best together!” “Mm-hm. Jam.”',
-  'The pot bubbles on the sun stove. Bubble, bubble. BLOP!',
-  'Crunch! Pop! Squish! Jam on toast for everyone. Mmm!',
-  '“Which fruit is best?” asks {name}. “ALL of them!”',
-  'Snagglewick opens his mouth. Then he shuts it. He helps instead.',
-  'A daisy pops up. “I am the prettiest!” “JAM!”',
+  'Hi, {name}! We’re on the moon, where things fall slowly. Ermentrude the hippo takes care of the fruit trees.',
+  'Lady Rubiola is a tree with red pomegranates. They’re round fruits full of seeds. “I’m the prettiest tree!” she says.',
+  'Sir Crunchley is an apple tree. He makes his apples shine. Squeak, squeak! “No, I’M the prettiest!” he says.',
+  '“No, ME!” “No, ME!” The two trees are so mad that they shake and shake!',
+  'BONK! PLOP! Their fruit falls off. But it falls so slowly! Ermentrude catches it in her big bowl.',
+  'CLACK, CLACK! Up pops Snagglewick. He’s a small bush with blackberries and lots of prickles. “Stop it!” he yells.',
+  '“I’m the boss!” he says. He tells everyone what to do. “Stand up straight! Have fewer seeds!” But nobody asked him!',
+  'His prickles get stuck on everyone. SNAG! SNAG! He’s stuck on {name}’s sock too. Oops!',
+  'What a mess! Ermentrude sits down to think. SQUOOSH! She’s so big that the little moon shakes!',
+  'All the fruit bounces up. Then it comes down slowly. Plop, plop, plop! It all lands in her bowl.',
+  '{name} smells it. “It smells so good all mixed up!” “Mm-hm,” says Ermentrude. “Let’s make jam!”',
+  'They put it all in a big pot, and they cook it. Bubble, bubble… BLOP!',
+  'Then they put the jam on toast. Crunch! Everyone gets some. It’s so good! Mmm!',
+  '“So which fruit is the best?” asks {name}. The trees think about it. “ALL of them!” they say.',
+  'Snagglewick wants to boss them again. But he stops. He gets his prickles out of {name}’s sock. Now he’s helping!',
+  'Then a little flower pops up. “I’m the prettiest!” it says. Oh no, not again! “JAM!” they all yell.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

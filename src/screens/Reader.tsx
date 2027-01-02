@@ -1,34 +1,62 @@
 import { ErrorBoundary, useController, useSuspense } from '@data-client/react';
-import { Button, Heading, Spinner, Stack, Text } from '@reactive/silk-native';
+import { Button } from '@reactive/silk-native';
 import { Link, Stack as Screen, useLocalSearchParams } from 'expo-router';
-import { Suspense, type ReactNode } from 'react';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useTimeOfDay } from '@/modes/useMode';
 import { BookReader } from '@/reader/BookReader';
+import { getLanguage } from '@/language/language';
 import { BookLoadError, getBook } from '@/reader/books';
-import { Page } from '@/ui/Page';
+import { LockedBook } from '@/reader/LockedBook';
+import { useLocked } from '@/stories/useLocked';
+import { Notice } from '@/ui/Notice';
+import { SkyPage } from '@/ui/Page';
+import { StarTap } from '@/ui/StarTap';
 import { useHydrated } from '@/ui/useHydrated';
+import { Waiting } from '@/ui/Waiting';
 
 /** Reads one book, named in the address (`?book=`), from its cover to goodnight. */
 export function Reader() {
   const params = useLocalSearchParams<{ book?: string }>();
   const hydrated = useHydrated();
   // The address and saved settings are only known once the page is running.
-  if (!hydrated) return <Waiting />;
+  if (!hydrated) return <OpeningBook />;
   if (typeof params.book !== 'string') return <NoBook />;
   return (
     <ErrorBoundary key={params.book} fallbackComponent={CouldNotOpen}>
-      <Suspense fallback={<Waiting />}>
+      <Suspense fallback={<OpeningBook />}>
         <OpenBook id={params.book} />
       </Suspense>
     </ErrorBoundary>
   );
 }
 
-/** Loads the book's words, then reads it. */
+/** On slow internet this can take a while, so on the web a game lies over the spinner,
+    or by night a calm sky. */
+function OpeningBook() {
+  const text = 'Opening the book…';
+  const { mode, settings } = useTimeOfDay();
+  return (
+    <View style={styles.opening}>
+      <Waiting text={text} />
+      <StarTap text={text} night={settings && mode === 'night'} />
+    </View>
+  );
+}
+
+/** Loads the book's words, in the family's language when it is translated, then reads it. */
 function OpenBook({ id }: { readonly id: string }) {
-  const book = useSuspense(getBook, { book: id });
+  const { language } = useSuspense(getLanguage);
+  const locked = useLocked();
+  const book = useSuspense(getBook, { book: id, language });
   if (!book) return <NoBook />;
+  if (locked(id))
+    return (
+      <SkyPage>
+        <LockedBook id={id} title={book.story.title} />
+      </SkyPage>
+    );
   return (
     <>
       <Screen.Screen options={{ title: book.story.title }} />
@@ -49,7 +77,9 @@ function CouldNotOpen({
   if (!(error instanceof BookLoadError)) throw error;
   const retry = () => {
     // Asks again, then shows the book, or this page if it still can't load.
-    ctrl.fetch(getBook, { book: error.book }).then(resetErrorBoundary, resetErrorBoundary);
+    ctrl
+      .fetch(getBook, { book: error.book, language: error.language })
+      .then(resetErrorBoundary, resetErrorBoundary);
   };
   return (
     <Notice
@@ -64,18 +94,6 @@ function CouldNotOpen({
   );
 }
 
-function Waiting() {
-  return (
-    // The layout check waits for this to go before it measures the page.
-    <View style={styles.waiting} testID="waiting">
-      <Spinner size="lg" />
-      <Text role="bodySm" tone="secondary">
-        Opening the book…
-      </Text>
-    </View>
-  );
-}
-
 function NoBook() {
   return (
     <>
@@ -87,34 +105,9 @@ function NoBook() {
   );
 }
 
-/** A page that says why there's no book to read right now, and what to do instead. */
-function Notice({
-  heading,
-  text,
-  children,
-}: {
-  readonly heading: string;
-  readonly text: string;
-  readonly children: ReactNode;
-}) {
-  return (
-    <Page>
-      <Stack gap="4" align="center">
-        <Heading level="1" size="lg">
-          {heading}
-        </Heading>
-        <Text role="body" tone="secondary">
-          {text}
-        </Text>
-        {children}
-      </Stack>
-    </Page>
-  );
-}
-
 function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
   return (
-    <Link href="/library" asChild>
+    <Link href="/library" dismissTo asChild>
       <Button tone="accent" variant={variant} size="lg">
         Go to the shelf
       </Button>
@@ -123,5 +116,5 @@ function ShelfLink({ variant }: { readonly variant?: 'soft' }) {
 }
 
 const styles = StyleSheet.create({
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+  opening: { flex: 1 },
 });

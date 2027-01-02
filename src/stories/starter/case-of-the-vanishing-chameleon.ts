@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Case file: the party guest, Pomelo the chameleon, has vanished!',
-  'Mrs. Fanshawe the peacock fans her tail when she talks. FWOOMP!',
-  'Detective {name} looks in the red flowers. Can you spot him? Nope!',
-  'On the blue table? Nope! Just a blue teapot. FWOOMP!',
-  'Clue one: a curly tail on a green leaf! Look again. Gone!',
-  '“He turned green to hide in the hedge!” No. Chameleons don’t do that.',
-  'Clue two: on the lemonade jug, two eyes, looking two ways!',
-  'Clue three: zap! A long tongue grabs a fly by the cake!',
-  'But the peacock’s tail is in the way. “Tail down, please?” asks {name}.',
-  'There, on the strawberry cake, is Pomelo, pink and happy!',
-  'He got shy, so he hid. Everyone says a soft hello.',
-  'Case closed! Mrs. Fanshawe is so happy, she goes FWOOMP!',
+  'There is a mystery at the garden party. Pomelo the chameleon was here, and now nobody can find him!',
+  'Mrs. Fanshawe the peacock is giving the party. When she talks, her big tail opens up. FWOOMP! “Please find him, Detective {name}!”',
+  'A chameleon is a small lizard who sits very still. So he is hard to find! {name} looks in the red flowers. Nope!',
+  'Is he on the blue table? Nope! That is just a blue teapot. FWOOMP goes the big tail.',
+  'Look! There is a curly tail on a green leaf! That is clue one. {name} looks again. Now it is gone!',
+  '“He turned green to hide in the hedge!” says a guest. No. A chameleon’s color shows how he feels.',
+  'Clue two! By the lemonade, two eyes peek out. One looks up and one looks down! Chameleons can do that.',
+  'Clue three! Zap! A long, long tongue shoots out and grabs a fly. It came from near the cake!',
+  '{name} wants to look at the cake. But the peacock’s big tail is in the way. “Could you put your tail down, please?”',
+  'The tail goes down. And there is Pomelo, on top of the strawberry cake! He is as pink as the frosting.',
+  '“There were so many people,” says Pomelo. “I felt shy, so I hid.” So everyone says a soft, quiet hello.',
+  'The mystery is solved! Mrs. Fanshawe is so happy that her tail opens again. FWOOMP! Oops, it bumps the cake.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -20,20 +20,20 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} sleeps over at the mouse house. “We lost AGAIN!” says Tibby.',
-  '“The weasels are so bendy!” says Thimblewick. “We never win.”',
-  '“Tie a bell on them!” “Lovely,” says Papa. “Who will tie it?”',
-  '“We need captains,” says Tibby, “with BIG hats!”',
-  'The hats grow taller and taller. “Can you fit through the door?”',
-  'Papa blows the whistle, then dozes. “I’m awake! GO!”',
-  'The mice grab the acorn! The weasels bend and chase!',
-  'Zip! Zip! Then BONK! The captains’ hats get stuck in the hedge!',
-  '“Tag! Tag!” giggle the weasels. Tibby and Thimblewick are still stuck.',
-  '“Take off the hats!” says {name}. Pop! Pop! Free!',
-  '“Big hats made us stuck,” says Tibby. Papa smiles. “Mm-hm.”',
-  'Pruett the weasel wears the bell herself. Jingle! Everyone laughs.',
-  'In bed, Tibby whispers, “Small hats?” “Sleep,” says Papa.',
-  '“Night, Tibby. Night, Thimblewick. Night, {name}.” Jingle… zzz.',
+  '{name} is sleeping over at a mouse house. Tibby and Thimblewick are the mouse kids. “We lost AGAIN, Papa!” says Tibby.',
+  'They play a game with the weasels next door. You have to get the other team’s acorn. “They’re so bendy!” says Thimblewick. “We always lose.”',
+  '“Let’s tie a bell on them, so we can hear them come!” says Thimblewick. “That’s nice,” says Papa. “But who will do it?” Nobody wants to!',
+  '“I know!” says Tibby. “We need captains! They tell the team what to do. And they have BIG hats!”',
+  'They put more and more things on their hats. Now the hats are so tall! “Can you still get in the door?” asks Papa.',
+  'Papa blows the whistle to start the game. But he falls asleep first! “I’m awake! GO!”',
+  'The mice run up, and they grab the acorn! Now they have to run home. The weasels run after them!',
+  'The mice run through a hole in the hedge. Zip! Zip! Then BONK! The two tall hats get stuck!',
+  '“Tag! We got you!” laugh the weasels. The mice lose again. And Tibby and Thimblewick are still stuck!',
+  'They all pull and pull. Then {name} has an idea. “Take off the HATS!” Pop! Pop! They’re free!',
+  '“Those hats made us look big,” says Tibby. “But they got us stuck!” Papa smiles. “Mm-hm.”',
+  'Pruett is one of the weasels. “Can I wear the bell? I like it!” she says. Jingle! So she puts it on herself. Now they can hear her!',
+  'Now it’s time for bed. “Can we have SMALL hats tomorrow?” whispers Tibby. “Go to sleep,” says Papa.',
+  '“Goodnight, Tibby. Goodnight, Thimblewick. Goodnight, {name},” says Papa. Next door, a bell goes jingle. Zzz.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

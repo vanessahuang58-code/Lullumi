@@ -5,11 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { storybook } from '@/theme/palette';
 
 import type { Option } from './OptionRow';
+import { SwipePages } from './SwipePages';
 
 /**
  * Choices in a grid of `columns` × `rows` on the parchment, with arrows either
- * side that turn to the next page of choices when there are more. The picked
- * one has a purple frame and a tick.
+ * side, or a swipe, that turn to the next page of choices when there are more.
+ * The picked one has a purple frame and a tick.
  */
 export function OptionGrid({
   title,
@@ -39,45 +40,48 @@ export function OptionGrid({
   const gap = 10;
   return (
     <View style={styles.row}>
-      <Arrow
-        label={`Previous ${title.toLowerCase()}`}
-        onPress={() => turn(-1)}
-        off={pages < 2}
-        back
-      />
-      <View
-        style={[styles.grid, { gap, width: columns * cell.w + (columns - 1) * gap }]}
-        accessibilityRole="radiogroup"
-        accessibilityLabel={title}
-      >
-        {shown.map((option, i) => {
-          const index = page * perPage + i;
-          const on = index === picked;
-          return (
-            <Pressable
-              key={index}
-              accessibilityRole="radio"
-              accessibilityLabel={option.label}
-              {...a11yState({ checked: on })}
-              onPress={() => onPick(index)}
-              style={[
-                styles.cell,
-                { width: cell.w, height: cell.h },
-                option.round && styles.roundCell,
-                on && styles.cellOn,
-              ]}
-            >
-              {option.render(option.round ? { w: cell.h * 0.78, h: cell.h * 0.78 } : cell)}
-              {on ? (
-                <View style={styles.tick} accessible={false}>
-                  <View style={styles.tickMark} />
-                </View>
-              ) : null}
-            </Pressable>
-          );
-        })}
-      </View>
-      <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => turn(1)} off={pages < 2} />
+      {pages > 1 ? (
+        <Arrow label={`Previous ${title.toLowerCase()}`} onPress={() => turn(-1)} back />
+      ) : null}
+      <SwipePages page={page} pages={pages} onTurn={setTurned} beside={10}>
+        <View
+          style={[styles.grid, { gap, width: columns * cell.w + (columns - 1) * gap }]}
+          accessibilityRole="radiogroup"
+          accessibilityLabel={title}
+        >
+          {shown.map((option, i) => {
+            const index = page * perPage + i;
+            const on = index === picked;
+            return (
+              <Pressable
+                key={index}
+                accessibilityRole="radio"
+                accessibilityLabel={option.label}
+                {...a11yState({ checked: on })}
+                onPress={() => onPick(index)}
+                style={[
+                  styles.cell,
+                  { width: cell.w, height: cell.h },
+                  option.round && styles.roundCell,
+                  on && styles.cellOn,
+                ]}
+              >
+                {option.round ? (
+                  option.render({ w: cell.h * 0.78, h: cell.h * 0.78 })
+                ) : (
+                  <View style={styles.window}>{option.render(cell)}</View>
+                )}
+                {on ? (
+                  <View style={styles.tick} accessible={false}>
+                    <View style={styles.tickMark} />
+                  </View>
+                ) : null}
+              </Pressable>
+            );
+          })}
+        </View>
+      </SwipePages>
+      {pages > 1 ? <Arrow label={`Next ${title.toLowerCase()}`} onPress={() => turn(1)} /> : null}
     </View>
   );
 }
@@ -85,12 +89,10 @@ export function OptionGrid({
 function Arrow({
   label,
   onPress,
-  off,
   back = false,
 }: {
   readonly label: string;
   readonly onPress: () => void;
-  readonly off: boolean;
   readonly back?: boolean;
 }) {
   return (
@@ -98,9 +100,7 @@ function Arrow({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      disabled={off}
-      {...a11yState({ disabled: off })}
-      style={[styles.arrow, off && styles.arrowOff]}
+      style={styles.arrow}
     >
       <View style={[styles.chevron, back ? styles.chevronBack : styles.chevronNext]} />
     </Pressable>
@@ -109,7 +109,8 @@ function Arrow({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  /** On a small phone fewer fit side by side, so the rest go on the next row. */
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', flexShrink: 1 },
   cell: {
     borderRadius: 14,
     borderWidth: 2,
@@ -118,6 +119,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'visible',
+  },
+  /** The picture ends inside the cell's round corners; the tick may stick out. */
+  window: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
   roundCell: { overflow: 'hidden' },
   cellOn: {
@@ -148,8 +157,15 @@ const styles = StyleSheet.create({
     borderColor: '#FFFFFF',
     transform: [{ rotate: '-45deg' }],
   },
-  arrow: { width: 32, height: 56, alignItems: 'center', justifyContent: 'center' },
-  arrowOff: { opacity: 0.35 },
+  arrow: {
+    width: 44,
+    height: 56,
+    marginHorizontal: -4,
+    // Over the edge of the page that swipes beside it.
+    zIndex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   chevron: {
     width: 15,
     height: 15,

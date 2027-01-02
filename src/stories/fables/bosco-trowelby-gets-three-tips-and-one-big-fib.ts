@@ -19,19 +19,19 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Bosco the hippo builds walls. {name} hands Bosco bricks.',
-  'On Monday, a nightingale sings. Tweedle-oo! “I want that song!”',
-  'On Tuesday, Bosco builds her a little brick house. Click!',
-  'On Wednesday, Melisande does not sing. Not one note.',
-  'On Thursday, still no song. Bosco is very grumpy.',
-  'On Friday, she says, “Open the door. I’ll give three tips.”',
-  'Tip one: “Never believe something that can’t be true.”',
-  'Tip two: “Never cry over something that’s already gone.”',
-  'Tip three: “Never chase what you can’t reach.”',
-  '“I had a gold egg as big as a pumpkin!” WAAH!',
-  '{name} laughs. “Birds don’t have pockets! Tip one!”',
-  'On Saturday, Bosco takes the door off the little house.',
-  'On Sunday, Melisande comes back and sings. Tweedle-oo!',
+  'Bosco is a big hippo. His job is to make walls out of bricks. {name} helps him.',
+  'On Monday, a little bird named Melisande sits on his wall. She sings a pretty song. Tweedle-oo! “I want to hear that every night!” says Bosco.',
+  'On Tuesday, Bosco makes a little house out of bricks. The bird hops in to look. Click! He shuts the door!',
+  'On Wednesday, Bosco waits for a song. But the bird won’t sing. She doesn’t like it when the door is shut.',
+  'On Thursday, he gives her seeds and a soft pillow. She still won’t sing. Now Bosco is grumpy!',
+  'On Friday, the bird says, “Let me out! Then I’ll give you three good tips. They’re better than a song.”',
+  'Bosco opens the door. “Tip one,” she says. “If something can’t be true, don’t believe it.”',
+  '“Tip two,” she says. “If something is already gone, don’t cry about it.”',
+  'She flies to the top of a tall tree. “Tip three. If you can’t reach something, don’t chase it.”',
+  'Then she plays a trick on him! “I have a gold egg in my pocket. It’s as big as a pumpkin!” “WAAH!” cries Bosco. He wants it! He climbs up to get it. PLOP! He falls down.',
+  '{name} laughs. “Birds don’t have pockets! It can’t be true. That was tip one! You forgot all three tips!”',
+  'Bosco laughs too. On Saturday, he takes the door off the little house. Now nobody can shut it.',
+  'On Sunday, the bird comes back, all by herself. Tweedle-oo! She sings for him because she wants to!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

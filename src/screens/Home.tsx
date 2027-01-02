@@ -1,154 +1,247 @@
-import { a11yState, Button, Card, Heading, Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { useSuspense } from '@data-client/react';
-import { Image } from 'expo-image';
 import { Link, Redirect } from 'expo-router';
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import hero from '@/assets/brand/home/hero.webp';
-import { getFamilyProfile } from '@/family/profile';
-import { Bookshelf } from '@/stories/Bookshelf';
-import { moodList, moods, stories, type Mood } from '@/stories/catalog';
-import { brand } from '@/theme/palette';
-import { ComingSoon } from '@/ui/ComingSoon';
-import { Page } from '@/ui/Page';
+import { SignUpButton } from '@/account/SignUpButton';
+import { useKnownAccount } from '@/account/useSignedIn';
+import { dashboard } from '@/dashboard/places';
+import { welcome } from '@/info/content';
+import { timeForMood } from '@/modes/useMode';
+import { useModeChoice } from '@/modes/useModeChoice';
+import { getSafetyLog, needsGrownUp } from '@/safety/safetyNotes';
+import { moodList, moods, moodsOf, stories, type Mood } from '@/stories/catalog';
+import { ShelfRow } from '@/stories/ShelfRow';
+import { Band } from '@/ui/Band';
+import { BouncyHeading } from '@/ui/BouncyHeading';
+import { glow, GlowHeading } from '@/ui/GlowHeading';
+import { BandPage } from '@/ui/Page';
+import { SparkLink } from '@/ui/SparkLink';
 import { useHydrated } from '@/ui/useHydrated';
+import { fluid, useWide } from '@/ui/wide';
+import { useWorldMood } from '@/ui/worldMood';
+
+import { HomeCovers } from './HomeCovers';
+import { HomeSlides, underPicture } from './HomeSlides';
+import { HomeStarter } from './HomeStarter';
+import { HomeWelcome } from './HomeWelcome';
+import { VibeTile } from './VibeTile';
 
 /** At most this many books show on the home page; "See all" opens the rest. */
-const shelfPeek = 8;
+const shelfPeek = 12;
 
+/**
+ * The front page, for people finding out about Lullumi: what it is beside the
+ * picture show, a story to pick or make, then what a parent wants to know. A
+ * family that is logged in goes to its dashboard instead.
+ */
 export function Home() {
-  // Nothing is picked at first, so the page offers the two vibes and no stories yet.
-  const [mood, setMood] = useState<Mood>();
-  const hydrated = useHydrated();
+  const account = useKnownAccount();
+  return account?.signedIn && account.consented ? <Redirect href={dashboard} /> : <FrontPage />;
+}
 
+function FrontPage() {
+  const wide = useWide();
   return (
-    <Page>
-      {hydrated ? (
-        <Suspense fallback={null}>
-          <FirstVisit />
-        </Suspense>
-      ) : null}
-      <Stack gap="6">
-        <View style={styles.hero}>
-          <Image
-            source={hero}
-            style={styles.heroArt}
-            contentFit="cover"
-            accessibilityLabel="Lumi the fox reads a glowing storybook on the clouds under the moon."
-          />
-          {/* The picture already shows the name and promise; these keep them for screen readers and search. */}
-          <View style={styles.srOnly} testID="sr-only">
-            <Heading level="1" size="xl">
+    <BandPage>
+      <Band ground="sky" vines underBar>
+        <View style={[styles.hero, wide && styles.level]}>
+          <View style={[styles.half, styles.pitch, wide && styles.clearOfControls]}>
+            <Text role="heading" style={glow}>
               Lullumi
-            </Heading>
-            <Text role="body">
-              Personalized, read-along storybook adventures where your child is the hero.
             </Text>
+            <GlowHeading level="1" size="xl" style={styles.headline}>
+              {welcome.headline}
+            </GlowHeading>
+            <Text role="body" style={styles.line}>
+              {welcome.line}
+            </Text>
+            <Inline gap="3" wrap="wrap">
+              <SparkLink href="/world">Read a story free</SparkLink>
+              <SparkLink soft href="/make">
+                ✨ Make my own story
+              </SparkLink>
+            </Inline>
+            <HomeCovers />
+          </View>
+          <View style={styles.half}>
+            <HomeSlides />
           </View>
         </View>
+      </Band>
 
-        <Inline gap="3" justify="center" wrap="wrap">
-          <ComingSoon what="The story maker">
-            <Button tone="accent" size="lg" disabled>
-              ✨ New story
-            </Button>
-          </ComingSoon>
-          <Link href="/library" asChild>
-            <Button tone="accent" variant="soft" size="lg">
-              📚 My library
-            </Button>
-          </Link>
-          <Link href="/avatar" asChild>
-            <Button tone="accent" variant="soft" size="lg">
-              🧒 My character
-            </Button>
-          </Link>
-        </Inline>
+      <Band ground="violet">
+        <View style={styles.stories}>
+          <TimeOfDay />
+          <HomeStarter />
+        </View>
+      </Band>
 
-        <Stack gap="3">
-          <Heading level="2" size="md">
-            What time is it?
-          </Heading>
-          <Inline
-            gap="3"
-            wrap="wrap"
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Story vibe"
-          >
-            {moodList.map((kind) => {
-              const selected = kind === mood;
-              return (
-                <Card
-                  key={kind}
-                  interactive="true"
-                  padding="4"
-                  radius="lg"
-                  accessibilityRole="radio"
-                  {...a11yState({ checked: selected })}
-                  onPress={() => setMood(kind)}
-                  style={[styles.vibe, selected && styles.picked]}
-                >
-                  <Inline gap="3" align="center" wrap="nowrap">
-                    <Text role="body" style={styles.vibeIcon} accessible={false}>
-                      {moods[kind].icon}
-                    </Text>
-                    <Stack gap="1" style={styles.shrink}>
-                      <Heading level="3" size="sm">
-                        {moods[kind].vibe}
-                      </Heading>
-                      <Text role="bodySm" tone="secondary">
-                        {moods[kind].feel}
-                      </Text>
-                    </Stack>
-                  </Inline>
-                </Card>
-              );
-            })}
+      <HomeWelcome />
+
+      <Band ground="sky" vines>
+        <Stack gap="4" align="center">
+          <GlowHeading level="2" size="lg" style={styles.center}>
+            Your next story is ready
+          </GlowHeading>
+          <Text role="body" style={styles.center}>
+            Try Lullumi first. No account needed.
+          </Text>
+          <Inline gap="3" justify="center" align="center" wrap="wrap">
+            <SparkLink href="/try">Try your own story</SparkLink>
+            <SignUpButton />
+          </Inline>
+          <Inline justify="center" align="center" gap="2" wrap="wrap">
+            <GrownUpsLink />
+            <Link href="/privacy" asChild>
+              <Button variant="ghost" tone="neutral" size="sm">
+                Privacy policy
+              </Button>
+            </Link>
           </Inline>
         </Stack>
-
-        {mood && (
-          <Stack gap="3">
-            <Inline justify="between" align="center">
-              <Heading level="2" size="md">
-                {moods[mood].icon} {moods[mood].vibe}
-              </Heading>
-              <Link href={{ pathname: '/library', params: { mood } }} asChild>
-                <Button variant="ghost" tone="accent" size="sm">
-                  See all
-                </Button>
-              </Link>
-            </Inline>
-            <Bookshelf stories={stories.filter((s) => s.mood === mood).slice(0, shelfPeek)} />
-          </Stack>
-        )}
-      </Stack>
-    </Page>
+      </Band>
+    </BandPage>
   );
 }
 
-/** A family that hasn't set Lullumi up yet starts with the welcome steps. */
-function FirstVisit() {
-  const family = useSuspense(getFamilyProfile);
-  return family.done ? null : <Redirect href="/welcome" />;
+/** Asks what time it is, then turns the app to Night or Day for this visit and shows books for it. */
+function TimeOfDay() {
+  const hydrated = useHydrated();
+  if (!hydrated) return <VibePicker />;
+  return (
+    <Suspense fallback={<VibePicker />}>
+      <ModeVibePicker />
+    </Suspense>
+  );
+}
+
+function ModeVibePicker() {
+  const { offerNightShift, help } = useModeChoice();
+  return (
+    <>
+      <VibePicker onPick={(mood) => offerNightShift(timeForMood[mood])} />
+      {help}
+    </>
+  );
+}
+
+/** The two vibes, and books for the one picked. */
+function VibePicker({ onPick }: { readonly onPick?: (mood: Mood) => void }) {
+  // Nothing is picked at first, so the page offers the two vibes and no stories yet.
+  const [mood, pickMood] = useWorldMood();
+  return (
+    <Stack gap="6">
+      <Stack gap="3">
+        <BouncyHeading
+          level={2}
+          letter={(letter) => (
+            <Text role="heading" style={styles.asking}>
+              {letter}
+            </Text>
+          )}
+        >
+          What time is it?
+        </BouncyHeading>
+        <Inline
+          gap="3"
+          align="stretch"
+          wrap="wrap"
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Story vibe"
+        >
+          {moodList.map((kind) => (
+            <VibeTile
+              key={kind}
+              kind={kind}
+              selected={kind === mood}
+              onPick={() => {
+                pickMood(kind);
+                onPick?.(kind);
+              }}
+            />
+          ))}
+        </Inline>
+      </Stack>
+
+      {mood && (
+        <ShelfRow
+          name={moods[mood].vibe}
+          title={
+            <GlowHeading level="2" size="md">
+              {moods[mood].icon} {moods[mood].vibe}
+            </GlowHeading>
+          }
+          beside={
+            <Link href={{ pathname: '/library', params: { mood } }} asChild>
+              <Button variant="ghost" tone="accent" size="sm" style={styles.seeAll}>
+                See all
+              </Button>
+            </Link>
+          }
+          books={stories
+            .filter((story) => moodsOf(story).includes(mood))
+            .slice(0, shelfPeek)
+            .map((story) => ({ story }))}
+        />
+      )}
+    </Stack>
+  );
+}
+
+/**
+ * The way into the grown-ups' settings. A quiet dot asks for a look when the story
+ * maker has left notes that need one; saved notes are only read once the page runs.
+ */
+function GrownUpsLink() {
+  const hydrated = useHydrated();
+  if (!hydrated) return <GrownUpsButton />;
+  return (
+    <Suspense fallback={<GrownUpsButton />}>
+      <GrownUpsAlert />
+    </Suspense>
+  );
+}
+
+function GrownUpsAlert() {
+  const log = useSuspense(getSafetyLog);
+  return <GrownUpsButton alert={needsGrownUp(log)} />;
+}
+
+function GrownUpsButton({ alert = false }: { readonly alert?: boolean }) {
+  return (
+    <Link href="/grown-ups" asChild>
+      <Button
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        accessibilityLabel={alert ? 'Account settings: new notes to read' : undefined}
+      >
+        {alert ? '⚙️ Account settings ●' : '⚙️ Account settings'}
+      </Button>
+    </Link>
+  );
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', maxWidth: 620, alignSelf: 'center', borderRadius: 28, overflow: 'hidden' },
-  // The picture is 1228 × 1281.
-  heroArt: { width: '100%', aspectRatio: 1228 / 1281 },
-  srOnly: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: 1,
-    height: 1,
-    overflow: 'hidden',
-    opacity: 0,
+  // Side by side where both fit, one under the other on a phone.
+  hero: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 36 },
+  // On a laptop the covers end level with the picture, above its arrows.
+  level: { alignItems: 'flex-end' },
+  clearOfControls: { paddingBottom: underPicture },
+  half: { flexGrow: 1, flexShrink: 1, flexBasis: 300 },
+  stories: { gap: 48 },
+  // From a wider start than the pictures, so the three buttons stay on one line on a laptop.
+  pitch: { flexBasis: fluid(300, 37, 444), gap: fluid(18, 1.4, 26) },
+  // As large as the other bands' headings.
+  asking: { fontSize: fluid(32, 2.4, 44), lineHeight: fluid(42, 3.1, 56) },
+  headline: { fontSize: fluid(46, 4.2, 76), lineHeight: fluid(54, 4.8, 86) },
+  line: {
+    fontSize: fluid(18, 1.35, 25),
+    lineHeight: fluid(27, 2, 37),
+    maxWidth: fluid(440, 34, 620),
   },
-  vibe: { flexGrow: 1, flexBasis: 280, borderWidth: 2, borderColor: 'transparent' },
-  picked: { borderColor: brand.honey },
-  vibeIcon: { fontSize: 36, lineHeight: 44 },
-  shrink: { flexShrink: 1 },
+  seeAll: { alignSelf: 'center' },
+  center: { textAlign: 'center' },
 });

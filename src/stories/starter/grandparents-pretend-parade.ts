@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '“It’s Grandparents’ Day,” says {name}. “I’m making you a parade!”',
-  '“Grandma, you’re the Queen.” Grandma bows. “At last!”',
-  '“Grandpa, you’re the band.” Grandpa bangs a pot. Boom-tish!',
-  '“Make way!” calls {name}. The parade marches round the garden.',
-  'Through the kitchen! The Queen tastes the lemon cake. “Royal!”',
-  'Out to the gate! Mr. Quill next door waves.',
-  'At the gate, Grandpa sits down. “The fiddle,” he puffs, “needs a rest.”',
-  'Then {name} sees the old red wagon in the shed.',
-  '“Parade by wagon!” Grandpa climbs in with his pot.',
-  '{name} and Grandma pull it round the block. Boom-tish! Everyone claps.',
-  'Back home, the Queen says, “Lemon cake for everyone!”',
-  'Grandpa naps in the wagon. “The band is resting,” whispers Grandma.',
+  'Today is Grandparents’ Day! It’s a day to be nice to Grandma and Grandpa. “I’m making you a pretend parade!” says {name}.',
+  '“Grandma, you can be the Queen!” Grandma sits up very tall. “I always knew I was a queen,” she says.',
+  '“Grandpa, you can be the band!” Grandpa hits a pot with a spoon. Boom-tish! Boom-tish!',
+  '“Here we come!” says {name}. The parade walks all around the garden.',
+  'Then they go in the kitchen. There’s a lemon cake! The Queen has a little taste. “Very good!” she says.',
+  'Then they go out to the front gate. Mr. Quill lives next door. He waves at the parade!',
+  'But Grandpa has to sit down. “Ooh,” he puffs. “I’m tired. I can’t walk anymore.” Is the parade over?',
+  '{name} looks around for something to help. There’s an old red wagon in the shed!',
+  '“You can ride in this, Grandpa!” Grandpa gets in the wagon with his pot and his spoon. Now he can rest AND play!',
+  '{name} and Grandma pull the wagon down the street. Boom-tish! Boom-tish! All the neighbors come out and clap!',
+  'They go back home. “The Queen says it’s time for cake!” says Grandma. “Lemon cake for everyone!”',
+  'Look at Grandpa! He fell asleep in the wagon. “Shh,” whispers Grandma. “The band is resting.”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

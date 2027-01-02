@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'An empty lot is grey and full of litter.',
-  'One tiny dandelion grows in a crack.',
-  '{name} picks up all the litter.',
-  'The neighbors come to help too.',
-  'They dig. Wiggles the worm says hello!',
-  'They plant sunflower and flower seeds.',
-  'They water the seeds from a rain barrel.',
-  'Sun and rain. Little green shoots pop up!',
-  'Flowers bloom! The bees come back.',
+  'It’s Earth Day. {name}, Lumi and Dream see a place full of trash. A bee is looking for flowers. But there are none.',
+  'Then {name} sees one tiny flower in a crack. “If one flower can grow here, more can grow too!”',
+  'So they pick up all the trash and put it in bins.',
+  'The neighbors see them. They come to help too!',
+  'They dig in the dirt. Up pops a worm! “I’m Wiggles! I’ll help make the dirt soft.”',
+  'They plant seeds in the soft dirt. Pat, pat, pat.',
+  'Seeds need water to grow. So they water them every day.',
+  'The sun shines. The rain falls. Then, one day, little green plants pop up!',
+  'The plants grow and grow. Now there are flowers! The bee comes back with her friends. Buzz!',
   'Butterflies and birds come too.',
-  'They paint a sign: Everyone Welcome!',
-  'Happy Earth Day, {name}!',
+  'They make a big sign for the garden. It says, “Everyone Welcome!”',
+  'And the first tiny flower is still there! Happy Earth Day, {name}!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In Puerto Rico, at Christmastime, friends sing a surprise song at night.',
-  'They bring guitars, shakers and drums. Shh! Tiptoe!',
-  'Tonight they surprise Javier’s Abuela Carmen.',
-  'They sing at her door. But Abuela is fast asleep!',
-  'They sing louder. Abuela still doesn’t wake up!',
-  'The dogs bark. A rooster crows. But no Abuela!',
-  '“She’ll miss her surprise,” says Javier.',
-  '{name} sees Abuela’s cat in the window, by a treat tin.',
-  '{name} shakes the shakers like the tin. The cat wakes Abuela!',
-  'The light comes on! Abuela opens the door. “Come in!”',
-  'They sing and eat sweet rice pudding together.',
-  'Lumi falls asleep in the shaker basket. Goodnight, {name}.',
+  '{name} and Lumi are in Puerto Rico. At Christmastime, friends go to someone’s house at night. They wake them up with a surprise song!',
+  'The friends bring a guitar, shakers and drums. Shh! They have to be quiet until they get there. Tiptoe, tiptoe!',
+  'Tonight they will surprise Javier’s grandma. He calls her Abuela. Her little house is dark and quiet.',
+  'They sing at her door. Strum, shake, boom! But the light doesn’t come on. Abuela is fast asleep!',
+  'They sing louder. Abuela just snores louder!',
+  'Now the dogs next door start to bark. A rooster wakes up and crows. Everyone is awake but Abuela!',
+  '“She’ll miss her surprise,” says Javier. He is sad.',
+  'Then {name} sees Abuela’s cat in the window. The cat is next to a tin of cat treats. That gives {name} an idea!',
+  '{name} shakes the shakers. They sound just like the tin of treats! The cat thinks it’s time to eat. It runs to Abuela and pats her nose until she wakes up!',
+  'The light comes on! Abuela opens the door and laughs. “What a surprise! Come in, come in!”',
+  'They all go inside. They sing songs and eat sweet rice pudding.',
+  'It’s very late now. Lumi is asleep in the basket with the shakers. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
