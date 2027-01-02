@@ -1,13 +1,14 @@
 import { useController, useSuspense } from '@data-client/react';
-import { a11yState, Input, Pressable, Text } from '@reactive/silk-native';
+import { a11yState, Input, Pressable, SilkProvider, Text } from '@reactive/silk-native';
 import { useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
+import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { choosePhoto, takePhoto } from '@/photo/photo';
 import { withTitle } from '@/reading/withTitle';
 import { removeBlocked } from '@/safety/blockedWords';
 import { storybook } from '@/theme/palette';
+import { themes } from '@/theme/themes';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { AddToyProps } from './AddToy';
@@ -319,9 +320,8 @@ function ColorOver({
   );
 }
 
-/** The grown-up reads what happens to the photo, then answers a sum a young child can't. */
+/** The grown-up reads what happens to the photo, then says yes with their PIN. */
 function CameraOk({ onOk }: { readonly onOk: () => void }) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onOk);
   return (
     <View style={styles.card}>
       <Text role="label" style={styles.cardTitle}>
@@ -333,26 +333,10 @@ function CameraOk({ onOk }: { readonly onOk: () => void }) {
         keep it, and we throw the photo away. The toy’s name stays on this device. Please keep
         people out of the picture.
       </Text>
-      <Text role="label" nativeID="camera-sum" style={styles.sum}>
-        To say yes: what is {question}?
-      </Text>
-      <Input
-        size="lg"
-        value={answer}
-        onChangeText={(text) => setAnswer(text.replace(/[^0-9]/g, ''))}
-        onSubmitEditing={check}
-        inputMode="numeric"
-        keyboardType="number-pad"
-        maxLength={3}
-        accessibilityLabelledBy="camera-sum"
-        placeholder="Answer"
-      />
-      {wrong ? (
-        <Text role="bodySm" style={styles.cardText}>
-          Not quite. Here’s a new one to try.
-        </Text>
-      ) : null}
-      <Big label="Yes, that’s OK" disabled={answer === ''} onPress={check} />
+      {/* The card is always cream, so the PIN pad is drawn for a light page. */}
+      <SilkProvider theme={themes.light}>
+        <GrownUpGate title="To say yes, type your grown-up PIN" onPass={onOk} />
+      </SilkProvider>
     </View>
   );
 }

@@ -13,6 +13,7 @@ import {
   getAccount,
   somethingWentWrong,
 } from '@/account/session';
+import { afterSignIn } from '@/grownUpPin/afterSignIn';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
 import { Waiting } from '@/ui/Waiting';
@@ -77,7 +78,7 @@ function Finish() {
         if (!account.signedIn) {
           setStep('problem');
         } else if (account.consented) {
-          router.replace(next as never);
+          router.replace(afterSignIn(next) as never);
         } else {
           // The code is used up, so a reload doesn't try it again.
           if (code) router.setParams({ code: undefined });
@@ -96,7 +97,7 @@ function Finish() {
   if (step === 'consent')
     return (
       <ConsentStep
-        onDone={() => router.replace(next as never)}
+        onDone={() => router.replace(afterSignIn(next) as never)}
         onDeleted={() => router.replace('/')}
       />
     );

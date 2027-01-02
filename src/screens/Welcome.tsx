@@ -12,13 +12,12 @@ import {
 } from '@reactive/silk-native';
 import { Stack as Screen, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AccountForm, type AccountMode } from '@/account/AccountForm';
 import { startWithoutAccount } from '@/account/RequireAccount';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { useGrownUpQuestion } from '@/family/useGrownUpQuestion';
 import { ParentOk, PromiseList } from '@/family/PromiseList';
 import {
   agreedToPromise,
@@ -34,6 +33,9 @@ import {
   type FamilyValues,
   type Goal,
 } from '@/family/profile';
+import { EnterPin, MakePin } from '@/grownUpPin/GrownUpGate';
+import { hasPin, mayPickPin } from '@/grownUpPin/pin';
+import { usePinVersion } from '@/grownUpPin/pinChanges';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { PrivacyLink } from '@/privacy/PrivacyLink';
@@ -51,15 +53,15 @@ import { Loaded } from '@/ui/Loaded';
 import { saveFailedMessage, useSubmit } from '@/ui/useSubmit';
 import { schoolGradeLabels, schoolGrades, type SchoolGrade } from '@/words/grades';
 
-type Step = 'who' | 'kid' | 'check' | 'promise' | 'account' | 'child' | 'goals' | 'handover';
+type Step = 'who' | 'kid' | 'promise' | 'account' | 'pin' | 'child' | 'goals' | 'handover';
 
 /** The grown-up's steps, for the "step 2 of 3" line. */
-const allGrownUpSteps: readonly Step[] = ['check', 'promise', 'account', 'child', 'goals'];
+const allGrownUpSteps: readonly Step[] = ['promise', 'account', 'pin', 'child', 'goals'];
 
 /**
- * First-time setup, about a minute: who is holding the device, a quick
- * grown-up check, the parent's OK to our privacy promise, a free parent
- * account (once accounts are open, unless already signed in), the child's first name,
+ * First-time setup, about a minute: who is holding the device, the parent's
+ * OK to our privacy promise, a free parent account (once accounts are open,
+ * unless already signed in), the grown-up PIN, the child's first name,
  * birth month and school grade, what the family
  * wants from Lullumi, then the device goes to the child to make their
  * character.
@@ -76,22 +78,55 @@ export function Welcome() {
 }
 
 function Setup() {
+  'use no memo';
+  usePinVersion();
   const saved = useSuspense(getFamilyProfile);
   const ctrl = useController();
   const router = useRouter();
   const account = useSuspense(getAccount);
+  // Every book, the story maker and the grown-ups area read the name and grade from here.
+  const reader = useSuspense(getReaderSettings);
   // Back from signing in with Google, setup goes on where the grown-up left it.
   const { from } = useLocalSearchParams<{ from?: string }>();
   const backFromSignIn = from === 'account' && account.signedIn;
-  const [step, setStep] = useState<Step>(
-    !backFromSignIn ? 'who' : agreedToPromise(saved) ? 'child' : 'promise',
+  // A PIN to pick: none on this device yet, or a signed-in parent who forgot theirs.
+  const pickPin = mayPickPin(accountsReady, account.signedIn ? account.email : undefined);
+  // A PIN needs a signed-in grown-up: one who skipped signing in picks it later.
+  // A device that has a PIN asks for it first, before anything a grown-up says yes to. So does
+  // one set up before with no PIN yet: setup again signs the grown-up in and picks one first.
+  const [pinFirst] = useState(() => (hasPin() && !pickPin) || (!hasPin() && saved.done));
+  const pinStep = pickPin || hasPin() || account.signedIn || pinFirst;
+  const [asked, setStep] = useState<Step>(
+    !backFromSignIn
+      ? 'who'
+      : pinFirst
+        ? 'pin'
+        : !agreedToPromise(saved)
+          ? 'promise'
+          : pinStep
+            ? 'pin'
+            : 'child',
   );
+  const grownUp = () => setStep(pinFirst ? 'pin' : 'promise');
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
-  const [needsAccount] = useState(accountsReady && !account.signedIn);
-  const grownUpSteps = needsAccount
-    ? allGrownUpSteps
-    : allGrownUpSteps.filter((s) => s !== 'account');
+  // Skipping sign-in skips the PIN too: it is picked later, once signed in.
+  const step = asked === 'pin' && !pinStep ? 'child' : asked;
+  // Counted from when setup opened, so the step numbers don't jump; a device set up before with
+  // no PIN signs in at the PIN step instead.
+  const [askedForAccount] = useState(
+    () => accountsReady && !account.signedIn && !(pinFirst && !hasPin()),
+  );
+  // Signed in since setup opened (from the PIN step, say): no account step after all.
+  const needsAccount = askedForAccount && !account.signedIn;
+  const grownUpSteps = (
+    pinFirst ? (['pin', 'promise', 'account', 'child', 'goals'] as const) : allGrownUpSteps
+  ).filter(
+    (s) =>
+      (s !== 'account' || askedForAccount) &&
+      // Counted until the grown-up signs in or skips it, so the step numbers don't jump.
+      (s !== 'pin' || pinStep || ['who', 'kid', 'promise', 'account'].includes(asked)),
+  );
   const [family, setFamily] = useState<FamilyValues>({
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
@@ -99,8 +134,6 @@ function Setup() {
     consentedAt: saved.consentedAt,
     consentVersion: saved.consentVersion,
   });
-  // Every book, the story maker and the grown-ups area read the name and grade from here.
-  const reader = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
     nameSound: reader.nameSound,
@@ -119,6 +152,8 @@ function Setup() {
     setStep('handover');
   });
 
+  // Past the PIN: the promise when the PIN came first, else the child.
+  const afterPin = () => setStep(pinFirst ? 'promise' : 'child');
   const at = grownUpSteps.indexOf(step);
   return (
     // Each step opens at its top, however far down the last one was read.
@@ -129,22 +164,17 @@ function Setup() {
             Grown-up setup · step {at + 1} of {grownUpSteps.length}
           </Text>
         ) : null}
-        {step === 'who' ? (
-          <Who onGrownUp={() => setStep('check')} onKid={() => setStep('kid')} />
-        ) : null}
-        {step === 'kid' ? <GetAGrownUp onHere={() => setStep('check')} /> : null}
-        {step === 'check' ? (
-          <GrownUpCheck onPassed={() => setStep('promise')} onBack={() => setStep('who')} />
-        ) : null}
+        {step === 'who' ? <Who onGrownUp={grownUp} onKid={() => setStep('kid')} /> : null}
+        {step === 'kid' ? <GetAGrownUp onHere={grownUp} /> : null}
         {step === 'promise' ? (
           <OurPromise
             agreed={agreedToPromise(family)}
-            onBack={() => setStep('check')}
+            onBack={() => setStep('who')}
             onAgree={() => {
               const agreed = withConsent(family, new Date());
               setFamily(agreed);
               void ctrl.fetch(saveConsent, agreed);
-              setStep(needsAccount ? 'account' : 'child');
+              setStep(needsAccount ? 'account' : pinFirst ? 'child' : 'pin');
             }}
           />
         ) : null}
@@ -152,8 +182,17 @@ function Setup() {
           <GrownUpAccount
             consentedAt={family.consentedAt}
             onBack={() => setStep('promise')}
-            onDone={() => setStep('child')}
+            onDone={() => setStep(pinFirst ? 'child' : 'pin')}
           />
+        ) : null}
+        {step === 'pin' ? (
+          // Signed in from before, with no PIN: MakePin has them show it's them first.
+          pickPin || !hasPin() ? (
+            <MakePin onDone={afterPin} />
+          ) : (
+            // Setup again on a device that has a PIN: it opens with that PIN.
+            <EnterPin title="Welcome back, grown-up" onPass={afterPin} />
+          )
         ) : null}
         {step === 'child' ? (
           <AboutChild
@@ -258,55 +297,6 @@ function GetAGrownUp({ onHere }: { readonly onHere: () => void }) {
       <Button tone="accent" size="lg" style={styles.middle} onPress={onHere}>
         🧑 My grown-up is here
       </Button>
-    </Stack>
-  );
-}
-
-function GrownUpCheck({
-  onPassed,
-  onBack,
-}: {
-  readonly onPassed: () => void;
-  readonly onBack: () => void;
-}) {
-  const { question, answer, setAnswer, wrong, check } = useGrownUpQuestion(onPassed);
-  return (
-    <Stack gap="4" align="center">
-      <Heading level="1" size="lg" style={styles.center}>
-        Quick grown-up check
-      </Heading>
-      <Text role="body" tone="secondary" style={styles.center}>
-        So little hands don’t change the settings.
-      </Text>
-      <Text role="label" nativeID="sum" style={styles.sum}>
-        What is {question}?
-      </Text>
-      <View style={styles.narrowField}>
-        <Input
-          size="lg"
-          value={answer}
-          onChangeText={(text) => setAnswer(text.replace(/[^0-9]/g, ''))}
-          onSubmitEditing={check}
-          inputMode="numeric"
-          keyboardType="number-pad"
-          maxLength={3}
-          accessibilityLabelledBy="sum"
-          placeholder="Answer"
-        />
-      </View>
-      {wrong ? (
-        <Text role="bodySm" tone="secondary" style={styles.center}>
-          Not quite. Here’s a new one to try.
-        </Text>
-      ) : null}
-      <Inline gap="3" justify="center" wrap="wrap">
-        <Button variant="soft" tone="neutral" size="lg" onPress={onBack}>
-          Back
-        </Button>
-        <Button tone="accent" size="lg" disabled={answer === ''} onPress={check}>
-          Check
-        </Button>
-      </Inline>
     </Stack>
   );
 }
@@ -457,7 +447,8 @@ function AboutChild({
           name={child.name}
           value={child.nameSound}
           onChange={(nameSound) => onChild({ ...child, nameSound })}
-          grownUpHere
+          // A grown-up who signed in and picked a PIN is here; one who skipped is asked at the mic.
+          grownUpHere={!accountsReady || hasPin()}
         />
       </Stack>
       <Stack gap="2">
@@ -629,8 +620,6 @@ const styles = StyleSheet.create({
   middle: { alignSelf: 'center' },
   big: { flexBasis: 220, flexGrow: 1, maxWidth: 300 },
   bigIcon: { fontSize: 48, lineHeight: 58 },
-  sum: { fontSize: 28, lineHeight: 36 },
-  narrowField: { width: 200 },
   goal: { flexGrow: 1, flexBasis: 240, borderWidth: 2, borderColor: 'transparent' },
   goalOn: { borderColor: brand.honey },
   goalIcon: { fontSize: 28, lineHeight: 34 },

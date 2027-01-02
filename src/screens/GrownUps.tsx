@@ -2,7 +2,7 @@ import { Stack } from '@reactive/silk-native';
 import { Stack as Screen, useFocusEffect } from 'expo-router';
 import { Suspense, useCallback, useState } from 'react';
 
-import { GrownUpQuestion } from '@/family/GrownUpQuestion';
+import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { ParentControls } from '@/parents/ParentControls';
 import { Glass } from '@/ui/Glass';
 import { SkyPage } from '@/ui/Page';
@@ -14,7 +14,7 @@ const opening = 'Opening the settings…';
 
 /**
  * Parent controls: what suits the child, bedtime, and safety and the parent's
- * account, behind a quick question a young child can't answer.
+ * account, behind the grown-up PIN.
  */
 export function GrownUps() {
   const hydrated = useHydrated();
@@ -32,12 +32,8 @@ export function GrownUps() {
         <Glass>
           <Stack gap="5">
             <PageTitle>Parent controls</PageTitle>
-            {/* The question is random, so it waits for the page to run. */}
-            {hydrated ? (
-              <GrownUpQuestion onPass={() => setOpen(true)} />
-            ) : (
-              <Waiting text={opening} />
-            )}
+            {/* The PIN is saved on the device, so it waits for the page to run. */}
+            {hydrated ? <GrownUpGate onPass={() => setOpen(true)} /> : <Waiting text={opening} />}
           </Stack>
         </Glass>
       )}

@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { dayOf } from '@/family/days';
 import { promiseVersion } from '@/family/promise';
 import { forget, loadSaved, save } from '@/storage/device';
+import { forgetPin, setPin } from '@/grownUpPin/pin';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUps } from './GrownUps';
@@ -46,10 +47,9 @@ function renderPage() {
   );
 }
 
-/** Answers the grown-up question, whose factors are 12 and 3 with Math.random at 0. */
-function answer(value: string) {
-  fireEvent.change(screen.getByRole('textbox'), { target: { value } });
-  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+/** Types a PIN on the number pad. */
+function typePin(pin: string) {
+  for (const digit of pin) fireEvent.click(screen.getByRole('button', { name: digit }));
 }
 
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
@@ -57,7 +57,7 @@ const press = (name: string | RegExp) => fireEvent.click(screen.getByRole('butto
 /** Opens parent controls at one of its sections. */
 async function openSection(title: string) {
   renderPage();
-  answer('36');
+  typePin('2468');
   fireEvent.click(await screen.findByRole('button', { name: new RegExp(`^${title}`) }));
   await screen.findByRole('heading', { name: title });
 }
@@ -74,23 +74,34 @@ describe('GrownUps', () => {
     );
     save('reader-settings', { name: 'Mia', grade: '1' });
     jest.spyOn(Math, 'random').mockReturnValue(0);
+    setPin('2468');
   });
   afterEach(() => {
     jest.restoreAllMocks();
+    forgetPin();
   });
 
-  it('opens only for the right answer, on three sections that say what is set', async () => {
+  it('opens only for the right PIN, on three sections that say what is set', async () => {
     save('mode-settings', { nightFrom: 19.5, storiesPerNight: 1 });
     renderPage();
-    expect(await screen.findByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
-    answer('35');
-    expect(screen.getByTestId('wrong-answer')).toBeTruthy();
+    expect(await screen.findByText('Type your grown-up PIN')).toBeTruthy();
+    typePin('1357');
+    expect(screen.getByText('Not quite. 4 more tries before a short wait.')).toBeTruthy();
     expect(screen.queryByText('Child preferences')).toBeNull();
-    answer('36');
+    typePin('2468');
     expect(await screen.findByText('Child preferences')).toBeTruthy();
     expect(screen.getByText('1st grade, Autopilot on')).toBeTruthy();
     expect(screen.getByText('7:30 pm to 6 am, 1 book')).toBeTruthy();
     expect(screen.getByText('All quiet')).toBeTruthy();
+  });
+
+  it('has a family from before PINs sign in before picking one, with no maths question', async () => {
+    forgetPin();
+    renderPage();
+    expect(await screen.findByText('Make your grown-up PIN')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Log in or sign up' })).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByText('Child preferences')).toBeNull();
   });
 
   it('goes from one section to another and back to all three', async () => {
@@ -206,15 +217,15 @@ describe('GrownUps', () => {
   it('asks again after another page was opened over it', async () => {
     await openSection('Night settings');
     act(() => mockLeave());
-    expect(screen.getByText('Grown-ups only: what is 12 × 3?')).toBeTruthy();
+    expect(screen.getByText('Type your grown-up PIN')).toBeTruthy();
     expect(screen.queryByText('Falling asleep')).toBeNull();
   });
 
   it('asks a grown-up who agreed to an older promise again, and keeps the new OK', async () => {
     save('family', { consentedAt: '2026-12-27T10:00:00Z', consentVersion: '2026-12-27b' });
     renderPage();
-    await screen.findByText('Grown-ups only: what is 12 × 3?');
-    answer('36');
+    await screen.findByText('Type your grown-up PIN');
+    typePin('2468');
     expect(await screen.findByText('Our promise changed')).toBeTruthy();
     fireEvent.click(screen.getByRole('checkbox'));
     fireEvent.click(screen.getByRole('button', { name: 'I agree' }));

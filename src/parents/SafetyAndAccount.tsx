@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Inline, Stack, Text } from '@reactive/silk-native';
+import { Button, Inline, Stack, Text } from '@reactive/silk-native';
 import { Link, type Href } from 'expo-router';
 import { Suspense } from 'react';
 import { StyleSheet } from 'react-native';
@@ -26,6 +26,13 @@ export function SafetyAndAccount() {
     <>
       <Group title="Safety">
         <SafetyNotes />
+        <Row label="Grown-up PIN" help="Four numbers that open these controls.">
+          <Link href={{ pathname: '/grown-up-pin', params: { next: '/grown-ups' } }} asChild>
+            <Button variant="soft" tone="neutral">
+              Change PIN
+            </Button>
+          </Link>
+        </Row>
         <OpenRow
           label="Where true facts come from"
           help="We read every fact in a true book on one of these pages first."
