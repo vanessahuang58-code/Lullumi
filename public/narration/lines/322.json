@@ -288,6 +288,7 @@
 "“Then welcome to the team.”": ["d9173e814c132003cd1f6b4eada3cc6b"],
 "“Tiny,” says {name}, “I don’t think you’re tiny at all.”": ["445f2389818416d3049a61259d7782c5", 0.02, "{name}", 0.31, "06b7ccbcccd4de96337f4b9d366166fa"],
 "“We could push,” he says, “but we’d forgotten why.": ["07f083d6394aa70a4997c7657da43e70"],
+"“We’ll never do it,” says Lumi.": ["ff48cbd3290ffd0ecf7dde4ea75d66ac"],
 "“When I feel mad, I stop and count,” says the moose.": ["65e144efa900b96ca7c74f36a77209a3"],
 "“Whiskers!” says {name}.": ["4009ee1fc46a8e55aec75d58bfbd211a", 0.02, "{name}."],
 "“Yes!” says Zelda.": ["7af158be3a1405df0e6880e734db40e3"],

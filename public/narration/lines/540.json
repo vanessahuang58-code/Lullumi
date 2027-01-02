@@ -281,6 +281,7 @@
 "“Of course you did.”": ["1acd20cc3d9211918d9912114e538cdf"],
 "“P.S.": ["5522f3eb9626a5b34acfbef732770e0a"],
 "“Please help?”": ["3df4af805bd52a9a68b2111a40bdb8ff"],
+"“Pondly?” says {name}.": ["3f931afc59b8b8ee221b0255f118e585", 0.02, "{name}."],
 "“She’s done a hundred streets,” says one of them.": ["381f8899c8213d2930246a6c8e718051"],
 "“Sledging?” asks a stoat.": ["6f2e7aa6ca3ebfa5a2c504e45a3b3179"],
 "“Thank you, Hypa!”": ["acac32e58fc39e1a95fab195172008ce"],

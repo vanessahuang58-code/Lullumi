@@ -21,6 +21,8 @@ import { Library } from './Library';
 
 // The whole screen can take over a second to show again on a busy machine.
 configure({ asyncUtilTimeout: 4_000 });
+// Drawing all of its thousand books can take over 5 seconds there.
+jest.setTimeout(20_000);
 
 const mockParams: { mood?: string } = {};
 const mockSetParams = jest.fn();

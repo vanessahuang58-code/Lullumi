@@ -302,6 +302,7 @@
 "“What nice ice we have today,” I said.": ["975500302b77ab05f90f775ca64ed06d"],
 "“Wheat’s ripe!": ["4360263a2ab6372d58f5d47c095a3e7a"],
 "“Where have you three been?”": ["6b0a9627c09e4f7e0b5347094ed64ebf"],
+"“Will you play with me?” asks {name}.": ["af53acba5a7eaa0b8427b2ef7bd70eee", 0.02, "{name}."],
 "“You sing the Night Song with me.": ["8446db782fa0c127548de92b1689f77b"],
 "": []
 }

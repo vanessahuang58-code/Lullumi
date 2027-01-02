@@ -263,6 +263,7 @@
 "“I have a little dreidel…”": ["9ff6205a5550e5583182c97cc671abbc"],
 "“I hid it so well, I forgot!” laughs Grandpa.": ["bbb8d2e5eedcb13de5c3483ab9496554"],
 "“I was mad at Clemmie,” says Kezia.": ["674b30ca89d4b6dc9edcbc3efbeea589"],
+"“It took you a hundred years to find out about tiny wishes,” says {name}.": ["2c3a3159518a92703a00720997c22cc6", 0.02, "{name}."],
 "“It’s later now,” says Barnstable.": ["fa1fa2ca76cac4b39e0315a458bee234"],
 "“I’m not bouncing,” says Gary, on his way up.": ["74f70a4cd3c80a94edf6e65ff65c00c9"],
 "“I’m old.": ["17d2c36d63d976a9934713b0b923ffdc"],

@@ -231,6 +231,7 @@
 "{name} floats along in a magic bubble.": ["{name}", 0.02, "b8871cb29a6f381febc5aac33c1c6547"],
 "{name} kneels down beside her and sings a soft little song: “When something new is coming near, find one thing you know right here.”": ["{name}", 0.02, "944ac038011a54288299077bfcecf3c4"],
 "{name} looks closely at Twinkle’s horn.": ["{name}", 0.02, "4c1967dad48c2f30933f8911468ff7b9"],
+"{name} looks over at the hedge.": ["{name}", 0.02, "02283a68f164f0058c658440ffed2035"],
 "{name} pats the old wall gently.": ["{name}", 0.02, "1063f8ad985238e9865082c99072719b"],
 "{name} puts on Mum’s spare glasses.": ["{name}", 0.04, "37ddb373b4e23b491299477594d4b859"],
 "{name} reaches up, slow and gentle, and the sock floats right into {name}’s hands.": ["{name}", 0.02, "323e9fb7a4ec629a357fab87922d0875", 0.02, "{name}’s", 0.02, "d909d4b620684529a1a59cf3c5bd2ec7"],

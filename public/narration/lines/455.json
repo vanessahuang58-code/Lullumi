@@ -299,6 +299,7 @@
 "“This is simple,” says the judge, sneezing.": ["487e20d1287db0cd3adb41034f181629"],
 "“Twenty-two seconds!": ["1bf67c0a8af52240e2ad807abc35b663"],
 "“Want to chase that stag away?": ["fddf972d9d7fd38a463342f9d682070c"],
+"“YEE-HAW!” shouts {name}, and off they run, down the dusty road.": ["c166258ed93d8159b913fb201b9799ee", 0.02, "{name}", 0.15, "b0cd8bdebfb68b16ac03eb2a408dede0"],
 "“YES!” he shouts.": ["289bb59e524eb65bcd18c21921fa2c24"],
 "“You both want the umbrella, but in different ways.": ["65268bcd8329fb23dd6ff29f9dfb7c7f"],
 "“…You.”": ["0190799d035b21c761eab8fbabf1bf98"],

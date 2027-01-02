@@ -25,6 +25,7 @@
 "And you know, when the moon can’t sleep, the whole sky stays awake.”": ["41654185c7fbd87c15c73d9b50e9868d"],
 "And {name} waves until it’s one more star.": ["23418def6215efc0759b7d3571f0e3d2", 0.02, "{name}", 0.02, "c1c6301581edfa5d893c7a308d0e4e2f"],
 "Anna was the eldest, then Louisa, then gentle Lizzie, then little May, who loved to draw.”": ["7b0b8de909638c4c2fbb8374aa2cf9a0"],
+"At night, they all sit out on the porch.": ["86d5ab365ec1d7c53d8d9f13ef18ad8c"],
 "At sunrise, the queen gives {name} the red button.": ["8ed711e61e28", 0.02, "{name}", 0.02, "4f99881f4206"],
 "At the top, the sky is full of stars.": ["c025df092e69a1f40c11ef79712ec7e3"],
 "Behind the barn, Cordelia the camel is copying the twirl, counting out loud like a dance teacher.": ["56b6f98c9e99b5dcd1118d58ab549271"],
@@ -121,6 +122,7 @@
 "Round and round she goes, like a puppy chasing its own tail, faster and faster, until she flops onto the grass, dizzy.": ["d60dfb43166a8082523c5b1a040314e7"],
 "Rule Three: Gulliver must NEVER, EVER cross Wobblebottom Bridge at noon on a sunny day.": ["a0e72bf759014ccd2d3e862c71fb5fcc"],
 "Scrimshaw Pinchbeak pinches fluff from the gentle sheep, the slow tortoise and the tiny ducklings, but bows and scrapes to the big dog, until a spinning weathervane and a very soft landing show {name} who is really brave.": ["106456f46083f99b1be0fa4eaeaa2ceb", 0.02, "{name}", 0.02, "1fcf7c4d5e87624a2cdc2dba887961d5"],
+"She chases Lumi’s tail.": ["a43d76d4e06af57c53a28a81ea7f2519"],
 "She is so sad that she can hardly shine.": ["2fe7dda639d32347585f8621b8cf7db7"],
 "She lets go.": ["786b57b1c4b2e6ac6b3f0b87024bf6f6"],
 "She says it quite cheerfully.": ["c0d8eb67cdb09d52da262fb3fbc055c3"],
@@ -288,6 +290,7 @@
 "“A cabbage?” sniffs the lion.": ["aefdd9458b75cdb49b32a56b5a17ae23"],
 "“A fish.”": ["133340951febe7fed1aa9725dd82665a"],
 "“All clear!”": ["15b059350247fe7c52d156fefe87b7e8"],
+"“An echo,” says Lumi, “can only say what you’ve said.”": ["88b1587672126865bf4ccde4cb376ca7"],
 "“And… sorry about the buttons.”": ["94da96622689b480b24309a5c0e2cd68"],
 "“Blorp.”": ["36968f2deb4a8cb76b35d161363e5e21"],
 "“Breathe slow.": ["0705f10353c7bd6be3344dd08ca60d96"],
@@ -335,5 +338,6 @@
 "“What’s on your line?”": ["972148494f82a8acdbaefc4cb1261186"],
 "“Who will put the bell on the lion?” asks the oldest mouse.": ["126b9fffabf69a9f8bbccf191b9f8c0d"],
 "“You!": ["20641a9bab988fd26e587e04413697b8"],
+"“You’re the best in the world at tiny wishes,” says {name}.": ["66b10e7d80ee62d87fe9762c84772eeb", 0.02, "{name}."],
 "": []
 }

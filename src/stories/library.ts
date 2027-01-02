@@ -441,8 +441,8 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'magic',
     blurb:
-      'Behind the roses is a well no bigger than a teacup, kept by a frog named Pondly. It only grants tiny wishes, but one tiny wish turns out to be just what a baby bird needs.',
-    pages: 10,
+      'Behind the roses there’s a stone bridge with no water under it, and a wishing well no bigger than a bucket. Pondly the frog has one rule: tiny wishes only. He won’t say why. But every time a wish comes true, {name} notices that something has gone missing somewhere else.',
+    pages: 30,
     load: () => import('./starter/well-of-tiny-wishes'),
   },
   {
@@ -3931,8 +3931,8 @@ export const library: readonly LibraryEntry[] = [
     mood: 'daytime',
     genre: 'seasons',
     blurb:
-      'A very confident expert guide walks {name} through every step of catching a snow sprite. Every step goes wonderfully wrong, mostly because of marshmallows, until {name} finds the one way that works.',
-    pages: 12,
+      'This book will teach {name} how to catch a snow sprite. It was written by an EXPERT. All of the steps go wrong, and all of them need marshmallows. And why are there tiny, sticky footprints on the pages?',
+    pages: 34,
     load: () => import('./starter/how-to-catch-a-snow-sprite'),
   },
   {
@@ -4707,12 +4707,12 @@ export const library: readonly LibraryEntry[] = [
   },
   {
     id: 'cowpoke-and-runaway-triceratops',
-    title: 'Cowpoke {name} and the Runaway Triceratops',
+    title: 'The Cowpoke and the Runaway Triceratops',
     mood: 'daytime',
     genre: 'adventure',
     blurb:
-      'Baby Trix the triceratops chases a butterfly into echoey Thunder Canyon. Cowpoke {name}, Lumi and a very sneezy raptor saddle up to bring her home, with no ropes, just her favorite song.',
-    pages: 12,
+      'Baby Trix the triceratops has run off into Thunder Canyon, where every sound comes back as an echo. When {name} calls her name, the echo says it back, just like it should. And then it says something else, something that nobody shouted.',
+    pages: 30,
     load: () => import('./starter/cowpoke-and-runaway-triceratops'),
   },
   {
