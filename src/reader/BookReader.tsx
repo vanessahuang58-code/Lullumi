@@ -203,6 +203,8 @@ interface Ended {
   readonly wordLevel: SchoolGrade;
   /** Stories finished tonight before this one. */
   readonly storiesBefore: number;
+  /** The child answered "Are you tired yet?" with "Not yet". */
+  readonly stillAwake?: boolean;
 }
 
 /**
@@ -268,11 +270,20 @@ function BookFlow({
   /** How this reading ended, once it reached the end and was counted. */
   const [ended, setEnded] = useState<Ended>();
   const earned = ended?.earned;
+  /** Stories finished tonight before this one. */
+  const storiesBefore = ended?.storiesBefore ?? tonight.finished;
+  const asksIfTired =
+    night &&
+    limited &&
+    modes.sleepyNudges &&
+    asksIfSleepy(storiesBefore + 1, modes.storiesPerNight);
   /** Whether the grown-up sees what a free account adds, a moment after a book that stars their child. */
   const [invited, setInvited] = useState(false);
   // Not known yet counts as signed in: better no offer than one to a family that has an account.
   const trying = isTrying(useSignedIn() ?? true);
-  const invite = !!earned && trying && book.cast !== undefined;
+  // At bedtime the child answers "Are you tired yet?" first, and a child off to sleep is left be.
+  const invite =
+    !!earned && trying && book.cast !== undefined && (!asksIfTired || !!ended?.stillAwake);
   useEffect(() => {
     if (!invite) return;
     const timer = setTimeout(() => setInvited(true), inviteAfterMs);
@@ -396,8 +407,6 @@ function BookFlow({
     place.at === 'step'
       ? steps.slice(0, place.step).filter((step) => step.kind === 'page').length
       : 0;
-  /** Stories finished tonight before this one. */
-  const storiesBefore = ended?.storiesBefore ?? tonight.finished;
   const depth = night
     ? nightDepth({
         before: storiesBefore,
@@ -678,11 +687,12 @@ function BookFlow({
                   <Text role="body" style={styles.center}>
                     {`${copy.lastStory} ${copy.storiesTomorrow}`}
                   </Text>
-                ) : modes.sleepyNudges && asksIfSleepy(storiesBefore + 1, modes.storiesPerNight) ? (
+                ) : asksIfTired ? (
                   <SleepyAsk
                     name={name}
                     language={language}
                     onSleepy={() => void ctrl.fetch(sleepTonight, { night: nightKey })}
+                    onNotYet={() => setEnded({ ...ended, stillAwake: true })}
                   />
                 ) : null
               ) : null

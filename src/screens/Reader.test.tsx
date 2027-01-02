@@ -979,6 +979,33 @@ describe('Reader', () => {
       await waitFor(() => expect(screen.queryByText('Keep Arya, the hero')).toBeNull());
     }, 15_000);
 
+    it.each([
+      ['opens the invitation only after the bedtime question’s “Not yet”', /Not yet/, true],
+      ['leaves a child who said goodnight without the invitation', /Yes, goodnight/, false],
+    ])(
+      '%s',
+      async (_, answer, invited) => {
+        jest.useFakeTimers();
+        setMode({
+          choice: 'night',
+          nightInteraction: 'listen',
+          lightsOff: false,
+          storiesPerNight: 3,
+        });
+        renderReader('dinosaur-who-ate-the-homework');
+        await makeHero();
+        fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+        for (let page = 0; page < 8; page++) hearPage();
+        const button = await screen.findByRole('button', { name: answer });
+        await act(() => jest.advanceTimersByTimeAsync(10_000));
+        expect(screen.queryByText('Keep Arya, the hero')).toBeNull();
+        fireEvent.click(button);
+        await act(() => jest.advanceTimersByTimeAsync(3000));
+        expect(screen.queryByText('Keep Arya, the hero') !== null).toBe(invited);
+      },
+      15_000,
+    );
+
     it('goes straight to the cover for a family that keeps its hero', async () => {
       mockSession = { user: { email: 'parent@example.com' } };
       renderReader('dinosaur-who-ate-the-homework');
