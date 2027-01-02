@@ -262,6 +262,7 @@
 "{name} remembers the toasty crumpets.": ["{name}", 0.02, "deb8a872321b37981d3aefa8319ca308"],
 "{name} sees the rabbits get sleepy.": ["{name}", 0.02, "324c522fad1124161f6f1ece680e44b9"],
 "{name} sees the sheep’s hoofprints.": ["{name}", 0.02, "4000399056144a6a83acab9250f93344"],
+"“A castle?”": ["4e3b7b14203c9a55424fe087dba7b2b1"],
 "“A girl named Gwendolyn noticed things too, {name},” whispers Hazel.": ["025dc068ad18590e94a2bbdcb5d914d2", 0.15, "{name}", 0.15, "f9dfa963d0069b64e749256a93b36f1e"],
 "“A rabbit lives on the moon,” says Dream.": ["808c85781ed03d4fb1231dd04f579819"],
 "“And a hint of boot.”": ["0a974abc5d88deae22d617351964d51b"],

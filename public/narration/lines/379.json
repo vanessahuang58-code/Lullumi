@@ -257,6 +257,7 @@
 "yapp[ing]": ["5f3d23c8c5bb73f027351198d6282d08"],
 "zebu[lons]": ["8fd0170deef753fe5f5d09006956c3ec"],
 "{name} asks the frogs a question.": ["{name}", 0.02, "1a6c26e2169e607b8d8880f4817b87f9"],
+"{name} finds something small and white.": ["{name}", 0.02, "857e6223cae3516e0b03b06f5a03e25d"],
 "{name} floats a leaf boat, and the crab climbs aboard as captain.": ["{name}", 0.02, "50c4b95adc2b49f8e4b26532d05eab14"],
 "{name} holds on tight, but the breeze is much stronger.": ["{name}", 0.02, "6160d584a50c79a2500952be3025a5ee"],
 "{name} is a hero, too, and so is Lumi the fox.": ["{name}", 0.02, "1ab3121ba8e2ac1b901962df38837432"],

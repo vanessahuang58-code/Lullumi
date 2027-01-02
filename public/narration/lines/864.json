@@ -153,6 +153,7 @@
 "Then they wake up a sleepy hedgehog in a striped nightcap.": ["132d097f499103eda42b3095d6ba976e"],
 "There is only one night left.": ["fa9240b52278ed92a5e0d69382c646f5"],
 "There’s a stone in the way.": ["d98eac9ed6279d64bb4e4ab87b53f77e"],
+"There’s just a small round mark, in the dust.": ["9253ca0576d65082bdcea5c764623f8c"],
 "They have worm spaghetti, cloud soup and puddle pie.": ["028c0b66ca3bb2d0a370b80f555fdac9"],
 "They pack in a hurry.": ["3e7c525143faf6bea5f9b7a56d866349"],
 "They play on the corner by the bakery.": ["0dbed7f20e98eadf28881d5debbe45de"],
@@ -288,6 +289,7 @@
 "“Wink,” says {name}.": ["c9216a89a3ee611a48e1b6d3968a7161", 0.02, "{name}."],
 "“Wolfram!": ["d1222fbea206f977d754a3ab8a95e331"],
 "“Yes,” says the seagull, who has never spoken before.": ["6b04f85b0f4a209826cf31dcd65e9972"],
+"“You can say it,” says {name}.": ["59e5a72de88f54695e0b4c0dd79b6985", 0.02, "{name}."],
 "“You can’t leave.": ["fd847058f8c1e87907b1ebe27fe10a6c"],
 "“…Okay,” says Tuba.": ["732c656dea4ec3a54147a9f88c369635"],
 "": []

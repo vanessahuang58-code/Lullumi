@@ -250,6 +250,7 @@
 "{name} finds a big curl of fallen birch bark and rolls it into a horn, wide at one end and narrow at the other, the way you’d cup your hands to shout.": ["{name}", 0.02, "d6fa2e2b113c0b574f77d8ea2e52e10f"],
 "{name} has never seen anybody look so happy.": ["{name}", 0.02, "b5719faee4ba1076c52def36fe66964a"],
 "{name} lets them sit by the warm stove.": ["{name}", 0.02, "dd10d63ec8dad54b407ddedec69c6b7f"],
+"{name} looks over.": ["{name}", 0.02, "ee92f169f59a95ab2850b51e0f039c6d"],
 "{name} opens a notebook, ready to write clues.": ["{name}", 0.02, "ef45d59803fd9da4dcd39d7b101631f1"],
 "{name} pours cold milk.": ["{name}", 0.02, "f1cec047b43a94594edd0a7cf941acd9"],
 "{name} puts both elbows on the table and gives me a long, long look.": ["{name}", 0.04, "91dc603d61fca38803bfd7324e4b1f85"],

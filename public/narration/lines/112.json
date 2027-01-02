@@ -294,6 +294,7 @@
 "“Ready, Cornelius?” asks Dashkin the ferret, swinging a silver stopwatch.": ["a6e8f575862dd8a45d14698526cf2b2f"],
 "“Red means good luck,” says Mei.": ["7802b624c209eaa9b8b292045734c119"],
 "“Slow is fine,” Shellby says.": ["3fc47bd8021823575116ad774aa5051f"],
+"“Sound takes about five seconds to go a mile,” says {name}, drawing it in the dust.": ["58c6f8db49e58ffff63f1cf0fc83b903", 0.02, "{name}", 0.24, "f08d3b42bfcbc1b357e12547a36ce511"],
 "“Tail, can you actually see where you’re going?”": ["f3df94e339024bf5199868da92a4e04d"],
 "“Thank you, child,” he says, smiling a wrinkly smile.": ["daec6e06ee32c253a08f3b159ee48540"],
 "“That’s okay,” says Nettleby.": ["87d62a91f469e207ce4fabb5621d8dc3"],

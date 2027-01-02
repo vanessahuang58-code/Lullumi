@@ -28,6 +28,7 @@
 "Bunberry pads out too, ears drooping.": ["7782bdcb69526bad84bef0fbc90a718b"],
 "But it’s almost completely blank.": ["909ad41deb1eb9c831f5485fd95983bb"],
 "But there’s no key anywhere, not even at the very bottom.": ["9d8a9255df9013d35894ef8b5b39be4a"],
+"But {name}’s still looking at Pondly.": ["9718eb74a415fadcdee9ef0785141bce", 0.02, "{name}’s", 0.02, "e5c3969df8010b5e2388cba560310fbc"],
 "Captain {name} Kindly straightens a shiny conductor’s hat with a gold button on the front and checks the big pocket watch.": ["a65258f43c906bd515bccebeb3d16c35", 0.02, "{name}", 0.05, "7280b97e8d2d3bda5e708f99fe758912"],
 "Champions are NOT ticklish.": ["152e4a5169c7e8ebe7078c32245d0b8d"],
 "Cloudy with a Chance of Burritos.": ["5b757452e803316601574c43d88cc7dc"],

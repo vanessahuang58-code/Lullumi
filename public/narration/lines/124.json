@@ -239,6 +239,7 @@
 "{name} wipes my pad with a sandwich napkin.": ["{name}", 0.02, "76dcc431195b99e6767c8f146a3caa2f"],
 "{name}’s heart is thumping.": ["{name}’s", 0.02, "a197d971efa5bba8373a33fb50c9a9c5"],
 "“A WORM?” says Bartrum.": ["9738bd000ea5a8b3244d88bd3aa39d94"],
+"“Ah…": ["318356f1a49a4b8132af7685ce2a8c14"],
 "“And next time, we’ll check the clues before we walk into a trick,” says {name}.": ["0c3818f6c2ab10d04b3f749f52cb7c0b", 0.02, "{name}."],
 "“Asking why is how everybody learns.": ["a0c05270c3c5211f95a48592cd4b0f70"],
 "“Crew, to the ship!”": ["2cdd5fe5b93dcb3fe9a14ea5cc7cf545"],

@@ -83,6 +83,7 @@
 "It’s parade day in Tallytown, where all the numbers live.": ["b6f94fdf6675a02bd3b2c4e626d2b033"],
 "It’s so soft!": ["eb90931649db385c66d8bc3871acaad4"],
 "Jory takes care of the sheep.": ["20ae9d3f00d82c573952211f0834dcde"],
+"Just one drop, says {name}.": ["5b6c61d150f61dfaeeda199924be77c8", 0.02, "{name}."],
 "Kind on the inside.": ["610f074fd9944d73e0998168d2e76310"],
 "Lottie can’t shut her eyes, because axolotls don’t have eyelids.": ["6efa9eb7b11ae2e239f5a918f5e171b5"],
 "Lumi sniffs it all over, nose twitching, like a very serious scientist.": ["53ffc9fc5cd8c09d643008e58ef5d389"],

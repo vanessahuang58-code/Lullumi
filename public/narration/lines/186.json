@@ -270,6 +270,7 @@
 "tic[kles]": ["5556ed727cca846a2bc496d23ec77292"],
 "turbo[tron]": ["b72b8309a7a146b8ef62530dc634d4b6"],
 "upsidedown[ly]": ["adb18ec0787682ddfffff036e9f10e2c"],
+"white’s": ["667bdcbd2285f6a98054d1ff023e1055"],
 "wonder[filled]": ["42bc412a625ef01286df9a29065685aa"],
 "wumble[ton]": ["9f1816abf2c2adee23c019df742cee88"],
 "{name} comes to watch, because this seems important.": ["{name}", 0.02, "2f0e6a2684d94f3ca7e759317477e482"],
@@ -314,8 +315,10 @@
 "“That pie is coming home with ME!”": ["8b388d8d86cad876b6b52e569900a02b"],
 "“The King has a cold!”": ["d653b827e5fd33d96df66846479ff484"],
 "“Tonight I want to go first!”": ["8ca231ed0b0b4fb2a6ce9e375620cb3f"],
+"“Wait for it,” says {name}.": ["eeb240bd189f0dc82023129c96e684a1", 0.02, "{name}."],
 "“We don’t have a table,” says Lottie.": ["139d2fd558f2358642e237903cf9428d"],
 "“Where is Kalu?” asks Sujan.": ["d497615ffb41738018354a08478bfb4b"],
+"“Will you play?”": ["b453ce447774383a2968762a59e11dcb"],
 "“You took so long!” said Bobbin.": ["befb251565baa78e3fa3cc32f7136988"],
 "“{name}, sit by me!": ["{name}", 0.15, "28d69f78a757bbad2e6c7696e6c813fd"],
 "": []

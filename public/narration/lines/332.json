@@ -227,6 +227,7 @@
 "{name} and Mrs Melonby are leaving the town.": ["{name}", 0.02, "1f0b7fd0cc25bb615c7fe470fcfa3dcc"],
 "{name} asks the dolphin, “Why the big chase?”": ["{name}", 0.02, "ef794fd6defb104b430752802743ebec"],
 "{name} asks, “But what, oh what, can a tree DO?”": ["{name}", 0.02, "325086644e5a45a3288e8af92983689f"],
+"{name} doesn’t put the pebble in the well.": ["{name}", 0.02, "0ac77bbf0135a99e9ee71912b6e7524c"],
 "{name} has clouds in jars!": ["{name}", 0.02, "933ae6d703d6"],
 "{name} holds a big shell to one ear.": ["{name}", 0.02, "31d43bd462f671409f55c15e11e6351f"],
 "{name} lifts the lid again, very, very slowly.": ["{name}", 0.02, "06b52e957c1dfef69f48e70f9a07735e"],

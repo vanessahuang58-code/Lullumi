@@ -297,6 +297,7 @@
 "“I can’t fly yet either,” says Inchy.": ["7614759eee98d7abceff07c1a933e50d"],
 "“I never threw a single drop!": ["6117e61a15bc2233915ba35fac1f7ec5"],
 "“I was afraid of this,” says the heron.": ["480b4100948a2ef65bd9ae42f33dea2b"],
+"“It moves things,” says {name}.": ["833fb7e2edcbd42bb009cfcfd92de6bb", 0.02, "{name}."],
 "“It’s a tie!” said {name}.": ["d65bb3c35026e716fd656be717647432", 0.02, "{name}."],
 "“I’LL GET IT!” whispers Luna.": ["be9f63c832f124dea312d587cd87057d"],
 "“I’ll only promise small things I can really do,” he says.": ["7ca3e2209a5ae6fa4b1014a357935c56"],

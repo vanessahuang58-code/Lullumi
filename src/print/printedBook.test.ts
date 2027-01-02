@@ -139,6 +139,43 @@ describe('toSides', () => {
     expect(new Set(spare).size).toBe(3);
   });
 
+  it('carries a page with too many words on over the next, between sentences', () => {
+    const sentences = Array.from(
+      { length: 60 },
+      (_, at) => `“This is sentence ${at + 1}!” she says.`,
+    );
+    const book = bookOf(12).map((page) =>
+      page.kind === 'page' && page.number === 3 ? { ...page, text: sentences.join(' ') } : page,
+    );
+    const read = foldAndRead(toSides(book, 'foldBothSides'), 2);
+    const at = read.findIndex((page) => page.kind === 'more');
+    const [start, more] = [read[at - 1]!, read[at]!];
+    if (start.kind !== 'page' || more.kind !== 'more') throw new Error('not carried on');
+    expect(start.number).toBe(3);
+    expect(`${start.text} ${more.text}`).toBe(sentences.join(' '));
+    expect(more.text).toMatch(/^“This is/);
+    expect(Math.abs(start.text.length - more.text.length)).toBeLessThan(100);
+    expect(read[at + 1]).toMatchObject({ kind: 'page', number: 4 });
+  });
+
+  it.each([
+    [
+      'never after a short title',
+      'Then along comes Mr. Fox with a lantern. ',
+      /(Fox with a lantern\.)$/,
+    ],
+    ['between words when it is one long sentence', 'and then they ran and ran ', /\w$/],
+  ])('breaks a long page %s', (_, piece, end) => {
+    const text = piece.repeat(Math.ceil(1500 / piece.length)).trim();
+    const book = bookOf(12).map((page) => (page.kind === 'page' ? { ...page, text } : page));
+    const pages = toSides(book, 'fold').flat();
+    const texts = pages.flatMap((page) =>
+      page.kind === 'page' || page.kind === 'more' ? [page.text] : [],
+    );
+    expect(texts).toHaveLength(2 * 10);
+    expect(texts.every((part) => part.length < 1100 && end.test(part))).toBe(true);
+  });
+
   it('keeps one page a sheet in reading order', () => {
     const book = bookOf(9);
     expect(toSides(book, 'one').flat()).toEqual(book);

@@ -266,6 +266,7 @@
 "{name} does a hammer voice: “BONK!”": ["{name}", 0.02, "7074ff889c9534a28dc4ebc3944cdad8"],
 "{name} finds both bolts!": ["{name}", 0.02, "408d8a6ed45d89dd92bed0b406202b86"],
 "{name} floats home through the moonlit water, humming.": ["{name}", 0.02, "c53b3b487d77"],
+"{name} gets out the harmonica.": ["{name}", 0.02, "532b19f0ce981f3fbf597c03bcec3f31"],
 "{name} hands over the glue.": ["{name}", 0.02, "a96b157bf7bfa713910ab5d8116fb4e7"],
 "{name} has never seen one that giggled before.": ["{name}", 0.02, "8f828280ba0766a893ff4c34a91360f6"],
 "{name} holds Pudding’s big claw.": ["{name}", 0.02, "5fc0d5b3e009873bf7561edadbb8e94c"],

@@ -299,6 +299,7 @@
 "“Now sing my song.”": ["55dae5486b1f85c4ce7de3450313b242"],
 "“Oh no.”": ["9f5449790077a1298f8159540883a858"],
 "“Sheep after breakfast and sheep after tea!": ["7d16df271bde1ecc2ae157648b63713f"],
+"“She’s not far ahead,” says {name}.": ["e26dd0368a781c09268786a8cba353eb", 0.02, "{name}."],
 "“So I don’t think you’ll give me a big sack later!”": ["ae4311f0d760288f1741f24e7c68f5c1"],
 "“That was a lot.”": ["0dd395c7f92fe2f244ddc613aec19ded"],
 "“There’s no ice,” said Lumi.": ["00a2a1bc864ba1e8da2c5ff601ccd299"],

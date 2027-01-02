@@ -263,6 +263,7 @@
 "“Big list for one lion,” says Grandad.": ["9e476e560381a2f7b3f471b1bb5f7a01"],
 "“But it’s lopsided.”": ["790d91310fcebc742000c4b4464e89c1"],
 "“But those were all BIG minutes,” says the Minute.": ["8b5d5554338b543ef69c819da1741f7d"],
+"“Cowpoke {name}!” says {name}, with a trail map, and a harmonica.": ["078d5fca1c86c836a082dd2b0075e60a", 0.02, "{name}.", 0.02, "20877e44043d81eca291b37ce67c9742", 0.02, "{name}", 0.15, "7ef57c83897a75f24ee429bb6c14b947"],
 "“Dear Mrs Quillpinch, I’m sorry.": ["884c43a9299cd7fdea6127c0962bb8f5"],
 "“Did your hat have any enemies?” asks Nova.": ["bb40cfddbb4ee9a80ad8e316bd3478df"],
 "“Don’t you mean WE found it?” asks Cosimo.": ["63c03735505b14f1e0a90628b438076b"],

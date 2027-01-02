@@ -160,6 +160,7 @@
 "Then he looks up.": ["9320fb90027c5fce8a488358424ce79f"],
 "Then the rain pitter-patters down from a grey cloud.": ["7ff58adb4c7ddcacfc1b689d7979855f"],
 "Then they put on a pillow.": ["20eafabf7287ff747766a4588ff4261c"],
+"Then {name} says, “Thank you.": ["b3154ea2cd73de01c32be8d862a62f29", 0.02, "{name}", 0.02, "ec3901908ec9b0662ff8ecadc6662186"],
 "There’s a freckled nose, with green paint coming off it, and there’s a gap where a tooth was.": ["dc4f6c8690d9d9184fb35db4d63df92b"],
 "There’s one of Dad, and his beard.": ["13739c93782178074ac2cd00ef0d7429"],
 "They ask if I’m knitting a scarf.": ["74c265ad73ec394fe1f7e58f5025dcd6"],

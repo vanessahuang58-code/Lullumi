@@ -118,6 +118,7 @@
 "So everybody works.": ["e3c30647bc3e2b9557cca257adec2389"],
 "So it’s not that.": ["6b3a29e17725724dab5e0d60a24885fb"],
 "So they go to court, behind the shed.": ["8626561dc51fcbce1bbd79a745e6241b"],
+"So {name} does a test.": ["6b67d236a11bd7864033ce1e5e608453", 0.02, "{name}", 0.02, "81c674debbdf38ad85484d41b41a267b"],
 "So {name}, Bettina and Milo build a rocket out of a cookie tray, a mixing bowl and a very brave spoon.": ["e84a327244d2716ed0cbef8b1a7413cb", 0.02, "{name}", 0.15, "ca6e7f0e1546b49945e08d268c124573"],
 "So {name}, Lumi the fox and Dream the bunny rush over to help find it.": ["3681efd63916fb0a762c7fda40548031", 0.02, "{name}", 0.26, "85429aa836b05c03c5dfec7f04a4cbf9"],
 "Sorry, little frogs.”": ["278e825a48f1467e7653f3d0fe89c00c"],

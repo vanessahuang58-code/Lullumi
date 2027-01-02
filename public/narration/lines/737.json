@@ -283,6 +283,7 @@
 "“I’m so tall.": ["6ad985c1a68fbbe50e821364e7739dd2"],
 "“LATER!” says Gallantine grandly.": ["9884bea72d6d8acc61d2c228a2dc7b14"],
 "“Look at all those stars!” he says.": ["16960922f36218c394acb407c9c778ce"],
+"“May we borrow your wind?” asks {name}.": ["9c63bbe112ddef8786f74eff12ec359e", 0.02, "{name}."],
 "“No, OURS!”": ["c2fdbcf003e016c360a7769d5d75609e"],
 "“Ohhh,” breathes Horace.": ["e36e9b77de7b5e20314a90646be6b5dc"],
 "“Okay, maybe my hat.”": ["e21384bd4bb05652fe75a9b09c5ab5f9"],

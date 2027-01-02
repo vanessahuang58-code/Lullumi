@@ -270,6 +270,7 @@
 "“They run in the family, dear,” she says.": ["478c1e7b62d86f70e605c5303473a280"],
 "“They’ll be so hot that our pond will dry up.”": ["f601d68f3a5a39cfc84f0e0cbfec0d10"],
 "“They’re getting a bit wide, Captain,” says Inigo the stoat.": ["cfe2a261759db0719359d547db146ec3"],
+"“They’re not buttons,” says {name}.": ["3098768a71b13dd0d1638bfab94421d2", 0.02, "{name}."],
 "“Today, everyone must carry an umbrella, because umbrellas are pretty!”": ["30fe80393e7233943c6d1c206efe0f56"],
 "“We’re not the most scared after all,” says Hobb.": ["6379a0382c68f41c975688ce6ec2407f"],
 "“Wigsby, wait!”": ["9f964a981f3799b289b05eb0bb4ff04c"],

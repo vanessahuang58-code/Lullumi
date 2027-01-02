@@ -78,7 +78,6 @@ import coverClovellaStrawbottomWantsALap from '@/assets/covers/clovella-strawbot
 import coverClubhouseInTheClouds from '@/assets/covers/clubhouse-in-the-clouds.webp';
 import coverCookieJarThatBurped from '@/assets/covers/cookie-jar-that-burped.webp';
 import coverCorneliusDroopwhistleHasAStoryAboutThat from '@/assets/covers/cornelius-droopwhistle-has-a-story-about-that.webp';
-import coverCowpokeAndRunawayTriceratops from '@/assets/covers/cowpoke-and-runaway-triceratops.webp';
 import coverCraftBoxKitten from '@/assets/covers/craft-box-kitten.webp';
 import coverCrayonWhoColoredOutsideTheLines from '@/assets/covers/crayon-who-colored-outside-the-lines.webp';
 import coverCressidaPottinghamSaysAndThen from '@/assets/covers/cressida-pottingham-says-and-then.webp';
@@ -226,7 +225,6 @@ import coverHowToBeAFancyFly from '@/assets/covers/how-to-be-a-fancy-fly.webp';
 import coverHowToBeEverythingAtOnce from '@/assets/covers/how-to-be-everything-at-once.webp';
 import coverHowToBuildATrapForABirthdayWish from '@/assets/covers/how-to-build-a-trap-for-a-birthday-wish.webp';
 import coverHowToCatchAHareByDunstableFlopjowl from '@/assets/covers/how-to-catch-a-hare-by-dunstable-flopjowl.webp';
-import coverHowToCatchASnowSprite from '@/assets/covers/how-to-catch-a-snow-sprite.webp';
 import coverHowToCureAbsolutelyEverything from '@/assets/covers/how-to-cure-absolutely-everything.webp';
 import coverHowToDeliverTheQueensGoldenSpoons from '@/assets/covers/how-to-deliver-the-queens-golden-spoons.webp';
 import coverHowToEscapeABathByRingwaldFiddlesby from '@/assets/covers/how-to-escape-a-bath-by-ringwald-fiddlesby.webp';
@@ -564,7 +562,6 @@ import coverVincenzoPlushwoolLooksInEverySpoon from '@/assets/covers/vincenzo-pl
 import coverWaffleWhoWantedSquares from '@/assets/covers/waffle-who-wanted-squares.webp';
 import coverWallopSlurpwellWillDrinkTheWholePond from '@/assets/covers/wallop-slurpwell-will-drink-the-whole-pond.webp';
 import coverWalterPeerwellDidNotSeeThatComing from '@/assets/covers/walter-peerwell-did-not-see-that-coming.webp';
-import coverWellOfTinyWishes from '@/assets/covers/well-of-tiny-wishes.webp';
 import coverWellingtonPuddinghamIsVeryImportantHere from '@/assets/covers/wellington-puddingham-is-very-important-here.webp';
 import coverWendelineTwitchwhiskerHasNoClaws from '@/assets/covers/wendeline-twitchwhisker-has-no-claws.webp';
 import coverWhatDidTeacherKongSay from '@/assets/covers/what-did-teacher-kong-say.webp';
@@ -682,7 +679,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'clubhouse-in-the-clouds': coverClubhouseInTheClouds,
   'cookie-jar-that-burped': coverCookieJarThatBurped,
   'cornelius-droopwhistle-has-a-story-about-that': coverCorneliusDroopwhistleHasAStoryAboutThat,
-  'cowpoke-and-runaway-triceratops': coverCowpokeAndRunawayTriceratops,
   'craft-box-kitten': coverCraftBoxKitten,
   'crayon-who-colored-outside-the-lines': coverCrayonWhoColoredOutsideTheLines,
   'cressida-pottingham-says-and-then': coverCressidaPottinghamSaysAndThen,
@@ -838,7 +834,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'how-to-be-everything-at-once': coverHowToBeEverythingAtOnce,
   'how-to-build-a-trap-for-a-birthday-wish': coverHowToBuildATrapForABirthdayWish,
   'how-to-catch-a-hare-by-dunstable-flopjowl': coverHowToCatchAHareByDunstableFlopjowl,
-  'how-to-catch-a-snow-sprite': coverHowToCatchASnowSprite,
   'how-to-cure-absolutely-everything': coverHowToCureAbsolutelyEverything,
   'how-to-deliver-the-queens-golden-spoons': coverHowToDeliverTheQueensGoldenSpoons,
   'how-to-escape-a-bath-by-ringwald-fiddlesby': coverHowToEscapeABathByRingwaldFiddlesby,
@@ -1185,7 +1180,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'waffle-who-wanted-squares': coverWaffleWhoWantedSquares,
   'wallop-slurpwell-will-drink-the-whole-pond': coverWallopSlurpwellWillDrinkTheWholePond,
   'walter-peerwell-did-not-see-that-coming': coverWalterPeerwellDidNotSeeThatComing,
-  'well-of-tiny-wishes': coverWellOfTinyWishes,
   'wellington-puddingham-is-very-important-here': coverWellingtonPuddinghamIsVeryImportantHere,
   'wendeline-twitchwhisker-has-no-claws': coverWendelineTwitchwhiskerHasNoClaws,
   'what-did-teacher-kong-say': coverWhatDidTeacherKongSay,

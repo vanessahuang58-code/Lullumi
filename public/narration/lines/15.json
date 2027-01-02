@@ -67,6 +67,7 @@
 "Its tummy grinds the coral up.": ["17eee8d25445df126746eeb1cb2a5b28"],
 "It’s a lot, for one person to hold up.": ["9208e1a760c93f18cf75dc1c567351c9"],
 "It’s just the right size!": ["ba4aa59c9a811125dfd4c0865c4592e1"],
+"It’s shorter than {name}’s thumb, it’s been chewed at one end, and it’s got marshmallow all over it.": ["d41d8daa908c580e861c64eb24732f91", 0.02, "{name}’s", 0.02, "afe96e8872d764c79c70888e93031272"],
 "I’ll be brave with you!”": ["fab78043fe90817e103635c0c2298024"],
 "Just: fix it small.”": ["3da87b08d218b7e954862c8a3fd240cd"],
 "Leaf monster {name}!": ["2219fc6f7a0cbe85c8f2312b4edb85c0", 0.02, "{name}."],

@@ -295,6 +295,7 @@
 "“Do you know what it’s like?” says the puddle kid.": ["6f042e7560c1fdafd1c2ca0262046632"],
 "“Every time we hide it, it shines even more, and more animals come to look.": ["b3cb231ea864ab07ff898c9403a6610e"],
 "“Every time, I’ll ask what she did with them.": ["c59cc78b2c69e1cc29605a046839134b"],
+"“Excuse me,” says {name}, to the girl who’s holding the string.": ["427a8d25e497ed6fd74c6c837eab5f40", 0.02, "{name}", 0.15, "270570ee4a998bf55866d9124648fa62"],
 "“Father!”": ["45c39fc95c7b25d9b3fd817751a0cf06"],
 "“Goodnight,” says Mr. Prout, and he moves the umbrella over a bit, for the daisy.": ["bf51fb6ee0dced57435f04c50da786c1"],
 "“Hee hee!” laughs the mirror.": ["08e5dee70c650737510a37fc06f0fbb0"],

@@ -120,6 +120,7 @@
 "She flaps them.": ["76ec1329bb3077a88b2e5f82b86aba70"],
 "She looked so closely that her pictures showed every whisker and every spot.": ["795ea973007fe65d2e478fd90c2f7097"],
 "She loves a list.": ["4342da2703746df59fdfcdef770c8641"],
+"She’s a bunny who loses things.": ["40da21cbb8a289224220d88e7da99ad1"],
 "Skiffy rolls nearly every plum to the lion.": ["00107e16f15c38d91018520231d5e627"],
 "Slowly it gets better.": ["b9e743a10d200f41bb6f82a4c01c3e0a"],
 "Sniiiff.": ["632c090b16ba62a9f5e0e96ffba37c21"],
@@ -303,6 +304,7 @@
 "“What would YOU like to do?” says {name}.": ["4e7bbfa025a630522d867516d7cc23b1", 0.02, "{name}."],
 "“Who promises?”": ["9f5ebaa8127990e398f0a626b75967c4"],
 "“You don’t have to do it alone, Lumi.": ["03828822c088e1d94b3e5548c337bad4"],
+"“You only need to ask.”": ["0893aa7fbf8b626c69dfa06bb4bbc960"],
 "“You want wings, and he wants a shell!” says {name}.": ["c0a4977d175a353a77f8fd56177c9c0d", 0.02, "{name}."],
 "": []
 }

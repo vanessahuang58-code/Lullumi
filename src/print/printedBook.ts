@@ -1,5 +1,6 @@
 import type { Book, Picture } from '@/reader/books';
 import { bookSteps } from '@/reader/steps';
+import { sentences } from '@/reading/recorded';
 import {
   answerLabels,
   farewell,
@@ -16,19 +17,25 @@ const folded = {
   orientation: 'landscape',
   /** Width over height of the paper, for the preview. */
   aspect: 11 / 8.5,
+  /** The printed room, narrow and short enough for Letter and A4. */
+  width: '10.3in',
   height: '7.4in',
   /** The square every picture (or frame to draw in) fills, the same on facing pages. */
-  picture: '4.6in',
+  picture: { roomy: '4.6in', tight: '2.4in' },
   /** Room for the words under the picture, so facing pages' words start level. */
-  textHeight: '1.7in',
-  textSize: '14pt',
+  textHeight: { roomy: '1.7in', tight: '4.7in' },
+  textSize: { roomy: '14pt', tight: '10pt' },
+  /** The most letters a page holds under its picture in a size that is still easy to read. */
+  mostLetters: 1100,
   title: '24pt',
   heading: '18pt',
 } as const;
 
 /**
  * How the pages sit on paper, and the sizes each way needs. Sheet sizes fit
- * both Letter and A4 inside the margins; the printer picks the paper.
+ * both Letter and A4 inside the margins; the printer picks the paper. A book
+ * with long pages moves from its `roomy` sizes toward its `tight` ones, as far
+ * as its longest page needs (`fitWords`).
  */
 export const sheetLayouts = {
   /** Folds into a book with any printer: each sheet's back stays blank (the default). */
@@ -42,10 +49,12 @@ export const sheetLayouts = {
     folds: false,
     orientation: 'portrait',
     aspect: 8.5 / 11,
+    width: '7.5in',
     height: '10in',
-    picture: '6.6in',
-    textHeight: '2.6in',
-    textSize: '18pt',
+    picture: { roomy: '6.6in', tight: '4in' },
+    textHeight: { roomy: '2.6in', tight: '5.7in' },
+    textSize: { roomy: '18pt', tight: '12pt' },
+    mostLetters: 1600,
     title: '32pt',
     heading: '24pt',
   },
@@ -91,6 +100,8 @@ export type PrintedPage =
       readonly picture: Picture | undefined;
       readonly text: string;
     }
+  /** The rest of a story page whose words are too many to fit under its picture. */
+  | { readonly kind: 'more'; readonly text: string }
   | { readonly kind: 'question'; readonly ask: string; readonly options: readonly string[] }
   | {
       readonly kind: 'end';
@@ -165,6 +176,36 @@ export function printedPages(
   return pages;
 }
 
+/** A text in up to this many parts of about the same length, broken between sentences. */
+function inParts(text: string, parts: number): readonly string[] {
+  if (parts === 1) return [text];
+  const whole = sentences(text);
+  // One long sentence breaks between words instead.
+  const pieces = whole.length > 1 ? whole : text.split(/\s+/);
+  const grouped: string[][] = Array.from({ length: parts }, () => []);
+  let before = 0;
+  for (const piece of pieces) {
+    // The part where the piece's middle falls.
+    const part = Math.floor(((before + piece.length / 2) / text.length) * parts);
+    grouped[Math.min(part, parts - 1)]!.push(piece);
+    before += piece.length + 1;
+  }
+  return grouped.filter((group) => group.length > 0).map((group) => group.join(' '));
+}
+
+/** The pages with any story page too long for its sheet carried on over the pages after it. */
+function carriedOn(pages: readonly PrintedPage[], layout: SheetLayout): readonly PrintedPage[] {
+  const { mostLetters } = sheetLayouts[layout];
+  return pages.flatMap((page): readonly PrintedPage[] => {
+    if (page.kind !== 'page') return [page];
+    const [start, ...rest] = inParts(
+      page.text,
+      Math.max(1, Math.ceil(page.text.length / mostLetters)),
+    );
+    return [{ ...page, text: start! }, ...rest.map((text) => ({ kind: 'more', text }) as const)];
+  });
+}
+
 /** What to draw on each spare page: a folded book has three at most. */
 const drawingIdeas = [
   'Draw your favorite part of the story',
@@ -176,25 +217,27 @@ const drawingIdeas = [
  * The pages on each printed side of paper, in the order they print, left to
  * right. A folded book's sides are in folding order: stack the sheets, fold
  * the stack once, and the cover is on the front, The End on the back, and the
- * pages between read in order. Spare pages to draw on go just before The End.
+ * pages between read in order. A story page too long for one printed page
+ * carries on over the next. Spare pages to draw on go just before The End.
  */
 export function toSides(
-  pages: readonly PrintedPage[],
+  book: readonly PrintedPage[],
   layout: SheetLayout,
 ): readonly (readonly PrintedPage[])[] {
   const { folds, sidesPerSheet } = sheetLayouts[layout];
+  const pages = carriedOn(book, layout);
   if (!folds) return pages.map((page) => [page]);
   const perSheet = 2 * sidesPerSheet;
   const spare = (perSheet - (pages.length % perSheet)) % perSheet;
-  const book: readonly PrintedPage[] = [
+  const filled: readonly PrintedPage[] = [
     ...pages.slice(0, -1),
     ...drawingIdeas.slice(0, spare).map((idea) => ({ kind: 'draw', idea }) as const),
     ...pages.slice(-1),
   ];
   // Each side pairs a page from the front of the book with its partner from the back.
-  return Array.from({ length: book.length / 2 }, (_, at) => {
-    const early = book[at]!;
-    const late = book[book.length - 1 - at]!;
+  return Array.from({ length: filled.length / 2 }, (_, at) => {
+    const early = filled[at]!;
+    const late = filled[filled.length - 1 - at]!;
     // The outside of a sheet has the earlier page on the right; the inside, on the left.
     const inside = at % sidesPerSheet === 1;
     return inside ? [early, late] : [late, early];
@@ -210,6 +253,33 @@ function esc(text: string): string {
     .replaceAll('"', '&quot;');
 }
 
+/** The CSS variable that says how far a book moves from its roomy sizes (0) to its tight ones (1). */
+const squeeze = '--squeeze';
+
+/** A size that follows the book's squeeze. */
+function squeezed({ roomy, tight }: { readonly roomy: string; readonly tight: string }): string {
+  return `calc(${roomy} + (${tight} - ${roomy}) * var(${squeeze}, 0))`;
+}
+
+/** How many steps `fitWords` tries between roomy and tight. */
+const squeezeSteps = 20;
+
+/**
+ * Gives a loaded print document's words the room they need: the whole book
+ * takes the largest pictures and letters with which its longest page still
+ * fits, so facing pages keep the same sizes.
+ */
+export function fitWords({ body }: Document, layout: SheetLayout): void {
+  const pages = Array.from(body.querySelectorAll('.page'));
+  // Lines break as on the narrowest paper, whatever the window's width.
+  body.style.width = sheetLayouts[layout].width;
+  for (let step = 0; step <= squeezeSteps; step++) {
+    body.style.setProperty(squeeze, String(step / squeezeSteps));
+    if (pages.every((page) => page.scrollHeight <= page.clientHeight)) break;
+  }
+  body.style.removeProperty('width');
+}
+
 function pageCss(layout: SheetLayout): string {
   const size = sheetLayouts[layout];
   return `
@@ -221,19 +291,22 @@ body { font-family: ${sans}; }
 .side { display: flex; gap: 0.5in; width: 100%; height: ${size.height};
   break-after: page; page-break-after: always; }
 .side:last-child { break-after: auto; page-break-after: auto; }
-.page { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center;
-  padding-top: calc((${size.height} - ${size.picture} - ${size.textHeight}) / 2); text-align: center; }
+.page { --picture: ${squeezed(size.picture)}; --words: ${squeezed(size.textHeight)};
+  flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center;
+  padding-top: calc((${size.height} - var(--picture) - var(--words)) / 2); text-align: center; }
+/* The cover faces no other page, so it keeps its full size. */
+.page[data-kind="cover"] { ${squeeze}: 0; }
 .art, .text { width: 100%; flex: none; display: flex; flex-direction: column; align-items: center; }
-.art { height: ${size.picture}; justify-content: center; }
-.text { min-height: ${size.textHeight}; padding-top: 0.2in; gap: 0.08in; }
-.whole { height: calc(${size.picture} + ${size.textHeight}); width: 100%; display: flex;
+.art { height: var(--picture); justify-content: center; }
+.text { min-height: var(--words); padding-top: 0.2in; gap: 0.08in; }
+.whole { min-height: calc(var(--picture) + var(--words)); width: 100%; display: flex;
   flex-direction: column; align-items: center; justify-content: center; gap: 0.2in; }
-.picture, .frame { width: min(100%, ${size.picture}); aspect-ratio: 1; }
+.picture, .frame { width: min(100%, var(--picture)); aspect-ratio: 1; }
 .picture { object-fit: contain; border-radius: 0.12in; }
 .coloring .picture { border-radius: 0; }
 .frame { border: 3px dashed ${paper.frame}; border-radius: 0.2in; display: flex;
   align-items: center; justify-content: center; color: ${paper.softInk}; font-size: 14pt; }
-.words { font-size: ${size.textSize}; line-height: 1.45; margin: 0; }
+.words { font-size: ${squeezed(size.textSize)}; line-height: 1.45; margin: 0; }
 h1, h2 { font-family: ${display}; margin: 0; }
 h1 { font-size: ${size.title}; }
 h2 { font-size: ${size.heading}; }
@@ -267,6 +340,8 @@ function pageHtml(page: PrintedPage, url: (picture: Picture) => string): string 
           : picture(page.picture, `Page ${page.number}`);
       return `${top}${text(`<p class="words">${esc(page.text)}</p><p class="number">${page.number}</p>`)}`;
     }
+    case 'more':
+      return `<div class="whole"><p class="words">${esc(page.text)}</p></div>`;
     case 'question':
       return `<div class="whole"><h2>✨ ${esc(page.ask)}</h2><p class="note">Circle your answer!</p><ul class="answers">${page.options
         .map((o) => `<li>${esc(o)}</li>`)
@@ -293,7 +368,10 @@ export function printDocument(
     .map(
       (side) =>
         `<div class="side">${side
-          .map((page) => `<section class="page">${pageHtml(page, url)}</section>`)
+          .map(
+            (page) =>
+              `<section class="page" data-kind="${page.kind}">${pageHtml(page, url)}</section>`,
+          )
           .join('')}</div>`,
     )
     .join('');

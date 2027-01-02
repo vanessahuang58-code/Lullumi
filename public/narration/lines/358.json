@@ -1,5 +1,6 @@
 {
 "30 pages, with a scarier, twistier version for 5th grade.": ["94821d6515e8959c958d1762ab6f95c7"],
+"(Luckily, I’ve got a spare.)": ["0b331b60dd9e9bd0438597f771aec44d"],
 "A butterfly lands on his nose and stays for a little rest.": ["789aee9efbd82d82647c9ef91e1df22d"],
 "A drop of water falls off his tail.": ["8accb190dbd80b7d8eb7a75f24575e22"],
 "A duck?": ["83f1b05ec161d800750bd2d83b248311"],
@@ -155,6 +156,7 @@
 "So {name} holds Boo-Boo’s hand.": ["8deea1642404ae6fc30de5fc7c3ab276", 0.02, "{name}", 0.02, "4546e95e900a6407eb5371c479b8d428"],
 "Soggy!”": ["8e2f53ad362e142f33c5ed6cc250bbea"],
 "Some is rough and crunchy, like burnt toast.": ["471d99bcf36fe09c8d6eae203f2b7f96"],
+"Somebody laughing.": ["6ce29bf7ce9b86927c4f1843f611a7a4"],
 "Something round is rolling across the barn floor, all by itself.": ["47b88e5de2b6229ced7f9b2f287b354e"],
 "Something very large and very old seems to turn over, and look up.": ["6478f56f7c443789aa06160a39764f41"],
 "Stand up and spin round and round and round!": ["d1e37d015a61a16d2fe78c62d599cf63"],
@@ -215,6 +217,7 @@
 "[too]small": ["405fcfea388003c19b7324c465df3b13"],
 "[wob]bleberry": ["90d16738f87e54bf7561a07ff6711ba3"],
 "a[xes]": ["1ed203702cf302d236e2942e32719d36"],
+"ankle[deep]": ["db6bd2760ddc1273211436f6d051559c"],
 "announ[ce]ment": ["799d36cad15784bf196f96438ac89db4"],
 "baaaaaachoo": ["57b8360b8eb8c0bb292e03a59eb0102c"],
 "bhan[gra]": ["d586325ab45af30191beb845ab785949"],

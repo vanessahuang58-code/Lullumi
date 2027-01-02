@@ -289,6 +289,7 @@
 "“Did I mention I’m royal?” says Rupert, fluffing his cape.": ["c9c2758dac4d8caea47a53e099d9b28d"],
 "“Do you want to come over?” asks {name}.": ["da12cee03f2e2ebf98c899b20e82f537", 0.02, "{name}."],
 "“Do you want to see everything?” says {name}.": ["88638f57301d7bacfb8681604a121a68", 0.02, "{name}."],
+"“Excuse me,” says {name}, nose to nose with the page.": ["632dba339b96e74d394b4d488932dabd", 0.02, "{name}", 0.21, "7612f7029d16f05b76e89d7bf46380e9"],
 "“Flit!": ["6c3da427994e9e5f89b55ccd185351a9"],
 "“From up high, I hear a lot of things.": ["783d4f70960ad9d0bb77ec8163a06115"],
 "“Goodnight,” whispers Mum.": ["7c48a0f58d822070319db7f5ce458536"],

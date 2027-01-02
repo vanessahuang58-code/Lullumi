@@ -259,6 +259,7 @@
 "{name} and Lumi help her.": ["{name}", 0.02, "89e6d68fb63cd939afe6248067207d8c"],
 "{name} brings a ribbon as blue as the sky, and Rapunzel ties it on with a big bow.": ["{name}", 0.08, "7c9b435bf82578a0f56ed1e7a2e72ed2"],
 "{name} creeps closer to have a good look.": ["{name}", 0.02, "4b507bb30658baf694c91ae8be3b7a73"],
+"{name} doesn’t play a song.": ["{name}", 0.02, "150e9df55d5b6d040f45504d9998e31f"],
 "{name} draws a round red balloon on a long, curly string.": ["{name}", 0.04, "960562a8ffc9e18cbe61f20b28020afa"],
 "{name} fetches Great-Aunt Hortensia Droopjowl, an old basset hound whose long ears are tied in a bow on top.": ["{name}", 0.02, "560bfd62aee8a9b95f8889eafbf58e06"],
 "{name} flips the vacuum’s switch from IN to OUT.": ["{name}", 0.02, "d982830fd094eea2a93446f08dcd417f"],

@@ -54,6 +54,7 @@
 "His brain whirred.": ["4c8a069e2d852d6cbbb04c92771eba77"],
 "His spoons are lined up by size, smallest to biggest, every one polished.": ["92b11bd60d784d51ed9243ac4a112323"],
 "How should {name} cheer up the tired kitchen: a silly chef dance, or a big high five with Indi?": ["6bbe6ce1c3ac740b8d4959ef3dee61c3", 0.02, "{name}", 0.03, "a12c7f5ea585b6b31d2748c1612831af"],
+"How should {name} count to twenty: in a whisper, or without a sound?": ["5afc45558e2ee16cb71b5bcd8f44cb6b", 0.02, "{name}", 0.02, "e01ea4be7ba06dfae4d0f12ff9b65f16"],
 "How should {name} say goodbye to the little sea: a wave, or one last bubble?": ["96831ad5cd0f694d33a43bd319ce0b82", 0.02, "{name}", 0.02, "44acc45c9456998f5c75632eb66d6bef"],
 "I know!": ["da70e893b3892a5e4376626271c5691f"],
 "I miss you.”": ["ed297b08086b7422a6281b74a184ea72"],

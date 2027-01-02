@@ -260,6 +260,7 @@
 "“Is there carrot?”": ["46531997cf987e1787da024e247b9f95"],
 "“It rhymes!” says Mrs Woolbottom.": ["ce1ece7e83d2448cda1532174cb4be6a"],
 "“It’s too dark down there,” she whispers.": ["7c96bd56c88967e8580d7cfe192cb008"],
+"“Let’s count it,” says {name}.": ["0aac51c82092b29d6786d15d76c766fc", 0.02, "{name}."],
 "“Maybe you’ve forgotten how it goes,” {name} whispers.": ["fb7e7eec36486284f516b062e6de2356", 0.02, "{name}", 0.02, "f61958a0314c48e616c97187e3ec290e"],
 "“Our day is Flit’s night,” says {name}.": ["3be3aa6ce5aa1c1bfd49ca995a1f0bdd", 0.02, "{name}."],
 "“Paint?” asks Lumi.": ["5a3773aab008a2e2f755523c6a362069"],
