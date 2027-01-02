@@ -447,7 +447,8 @@ function AboutChild({
           name={child.name}
           value={child.nameSound}
           onChange={(nameSound) => onChild({ ...child, nameSound })}
-          grownUpHere
+          // A grown-up who signed in and picked a PIN is here; one who skipped is asked at the mic.
+          grownUpHere={!accountsReady || hasPin()}
         />
       </Stack>
       <Stack gap="2">
