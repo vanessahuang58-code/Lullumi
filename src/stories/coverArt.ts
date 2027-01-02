@@ -78,7 +78,6 @@ import coverClovellaStrawbottomWantsALap from '@/assets/covers/clovella-strawbot
 import coverClubhouseInTheClouds from '@/assets/covers/clubhouse-in-the-clouds.webp';
 import coverCookieJarThatBurped from '@/assets/covers/cookie-jar-that-burped.webp';
 import coverCorneliusDroopwhistleHasAStoryAboutThat from '@/assets/covers/cornelius-droopwhistle-has-a-story-about-that.webp';
-import coverCousinRozOnlyBrushesOnRaceDay from '@/assets/covers/cousin-roz-only-brushes-on-race-day.webp';
 import coverCraftBoxKitten from '@/assets/covers/craft-box-kitten.webp';
 import coverCrayonWhoColoredOutsideTheLines from '@/assets/covers/crayon-who-colored-outside-the-lines.webp';
 import coverCressidaPottinghamSaysAndThen from '@/assets/covers/cressida-pottingham-says-and-then.webp';
@@ -354,7 +353,6 @@ import coverNanaGrumblegristSaysRighto from '@/assets/covers/nana-grumblegrist-s
 import coverNeverAskThePondbottomsToBuildTogether from '@/assets/covers/never-ask-the-pondbottoms-to-build-together.webp';
 import coverNeverGiveMrsQuiltsbyStarFluff from '@/assets/covers/never-give-mrs-quiltsby-star-fluff.webp';
 import coverNeverLetTheFleecewellsNearTheCoat from '@/assets/covers/never-let-the-fleecewells-near-the-coat.webp';
-import coverNewBunnyAtTheBurrow from '@/assets/covers/new-bunny-at-the-burrow.webp';
 import coverNibblesworthWantsTheBiggerOne from '@/assets/covers/nibblesworth-wants-the-bigger-one.webp';
 import coverNightBakery from '@/assets/covers/night-bakery.webp';
 import coverNightTrainToDreamland from '@/assets/covers/night-train-to-dreamland.webp';
@@ -567,7 +565,6 @@ import coverWalterPeerwellDidNotSeeThatComing from '@/assets/covers/walter-peerw
 import coverWellingtonPuddinghamIsVeryImportantHere from '@/assets/covers/wellington-puddingham-is-very-important-here.webp';
 import coverWendelineTwitchwhiskerHasNoClaws from '@/assets/covers/wendeline-twitchwhisker-has-no-claws.webp';
 import coverWhatDidTeacherKongSay from '@/assets/covers/what-did-teacher-kong-say.webp';
-import coverWhateverYouDoDontSayItchy from '@/assets/covers/whatever-you-do-dont-say-itchy.webp';
 import coverWhenSomethingNewHappens from '@/assets/covers/when-something-new-happens.webp';
 import coverWhenYouWakeUpTomorrow from '@/assets/covers/when-you-wake-up-tomorrow.webp';
 import coverWhoWillBellBarnabusBristlebrow from '@/assets/covers/who-will-bell-barnabus-bristlebrow.webp';
@@ -682,7 +679,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'clubhouse-in-the-clouds': coverClubhouseInTheClouds,
   'cookie-jar-that-burped': coverCookieJarThatBurped,
   'cornelius-droopwhistle-has-a-story-about-that': coverCorneliusDroopwhistleHasAStoryAboutThat,
-  'cousin-roz-only-brushes-on-race-day': coverCousinRozOnlyBrushesOnRaceDay,
   'craft-box-kitten': coverCraftBoxKitten,
   'crayon-who-colored-outside-the-lines': coverCrayonWhoColoredOutsideTheLines,
   'cressida-pottingham-says-and-then': coverCressidaPottinghamSaysAndThen,
@@ -970,7 +966,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'never-ask-the-pondbottoms-to-build-together': coverNeverAskThePondbottomsToBuildTogether,
   'never-give-mrs-quiltsby-star-fluff': coverNeverGiveMrsQuiltsbyStarFluff,
   'never-let-the-fleecewells-near-the-coat': coverNeverLetTheFleecewellsNearTheCoat,
-  'new-bunny-at-the-burrow': coverNewBunnyAtTheBurrow,
   'nibblesworth-wants-the-bigger-one': coverNibblesworthWantsTheBiggerOne,
   'night-bakery': coverNightBakery,
   'night-train-to-dreamland': coverNightTrainToDreamland,
@@ -1188,7 +1183,6 @@ export const coverArt: Readonly<Record<string, number>> = {
   'wellington-puddingham-is-very-important-here': coverWellingtonPuddinghamIsVeryImportantHere,
   'wendeline-twitchwhisker-has-no-claws': coverWendelineTwitchwhiskerHasNoClaws,
   'what-did-teacher-kong-say': coverWhatDidTeacherKongSay,
-  'whatever-you-do-dont-say-itchy': coverWhateverYouDoDontSayItchy,
   'when-something-new-happens': coverWhenSomethingNewHappens,
   'when-you-wake-up-tomorrow': coverWhenYouWakeUpTomorrow,
   'who-will-bell-barnabus-bristlebrow': coverWhoWillBellBarnabusBristlebrow,

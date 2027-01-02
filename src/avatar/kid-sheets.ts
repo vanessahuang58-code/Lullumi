@@ -18,6 +18,8 @@ import girlShoesRainBoots from '@/assets/avatar/kids/girl/shoes-rain-boots.webp'
 import girlShoesRainBootsPattern from '@/assets/avatar/kids/girl/shoes-rain-boots-pattern.webp';
 import girlShoesSpaceBoots from '@/assets/avatar/kids/girl/shoes-space-boots.webp';
 import girlShoesSpaceBootsPattern from '@/assets/avatar/kids/girl/shoes-space-boots-pattern.webp';
+import girlShoesGoldStarSneakers from '@/assets/avatar/kids/girl/shoes-gold-star-sneakers.webp';
+import girlShoesGoldStarSneakersPattern from '@/assets/avatar/kids/girl/shoes-gold-star-sneakers-pattern.webp';
 import girlTopStarBlouse from '@/assets/avatar/kids/girl/top-star-blouse.webp';
 import girlTopStarBlousePattern from '@/assets/avatar/kids/girl/top-star-blouse-pattern.webp';
 import girlTopMoonHoodie from '@/assets/avatar/kids/girl/top-moon-hoodie.webp';
@@ -68,6 +70,8 @@ import girlTopOceanGown from '@/assets/avatar/kids/girl/top-ocean-gown.webp';
 import girlTopOceanGownPattern from '@/assets/avatar/kids/girl/top-ocean-gown-pattern.webp';
 import girlTopMoonHero from '@/assets/avatar/kids/girl/top-moon-hero.webp';
 import girlTopMoonHeroPattern from '@/assets/avatar/kids/girl/top-moon-hero-pattern.webp';
+import girlTopSpaceHoodie from '@/assets/avatar/kids/girl/top-space-hoodie.webp';
+import girlTopSpaceHoodiePattern from '@/assets/avatar/kids/girl/top-space-hoodie-pattern.webp';
 import girlBottomWideJeans from '@/assets/avatar/kids/girl/bottom-wide-jeans.webp';
 import girlBottomWideJeansPattern from '@/assets/avatar/kids/girl/bottom-wide-jeans-pattern.webp';
 import girlBottomJoggers from '@/assets/avatar/kids/girl/bottom-joggers.webp';
@@ -102,6 +106,8 @@ import girlBottomKaratePants from '@/assets/avatar/kids/girl/bottom-karate-pants
 import girlBottomKaratePantsPattern from '@/assets/avatar/kids/girl/bottom-karate-pants-pattern.webp';
 import girlBottomPirateSkirt from '@/assets/avatar/kids/girl/bottom-pirate-skirt.webp';
 import girlBottomPirateSkirtPattern from '@/assets/avatar/kids/girl/bottom-pirate-skirt-pattern.webp';
+import girlBottomSpaceCargoPants from '@/assets/avatar/kids/girl/bottom-space-cargo-pants.webp';
+import girlBottomSpaceCargoPantsPattern from '@/assets/avatar/kids/girl/bottom-space-cargo-pants-pattern.webp';
 import boyLegs from '@/assets/avatar/kids/boy/legs.webp';
 import boyShoesWhiteSneakers from '@/assets/avatar/kids/boy/shoes-white-sneakers.webp';
 import boyShoesWhiteSneakersPattern from '@/assets/avatar/kids/boy/shoes-white-sneakers-pattern.webp';
@@ -121,6 +127,8 @@ import boyShoesChunkySneakers from '@/assets/avatar/kids/boy/shoes-chunky-sneake
 import boyShoesChunkySneakersPattern from '@/assets/avatar/kids/boy/shoes-chunky-sneakers-pattern.webp';
 import boyShoesRainBoots from '@/assets/avatar/kids/boy/shoes-rain-boots.webp';
 import boyShoesRainBootsPattern from '@/assets/avatar/kids/boy/shoes-rain-boots-pattern.webp';
+import boyShoesGoldStarSneakers from '@/assets/avatar/kids/boy/shoes-gold-star-sneakers.webp';
+import boyShoesGoldStarSneakersPattern from '@/assets/avatar/kids/boy/shoes-gold-star-sneakers-pattern.webp';
 import boyTopZipHoodie from '@/assets/avatar/kids/boy/top-zip-hoodie.webp';
 import boyTopZipHoodiePattern from '@/assets/avatar/kids/boy/top-zip-hoodie-pattern.webp';
 import boyTopStarJacket from '@/assets/avatar/kids/boy/top-star-jacket.webp';
@@ -171,6 +179,8 @@ import boyTopStarHero from '@/assets/avatar/kids/boy/top-star-hero.webp';
 import boyTopStarHeroPattern from '@/assets/avatar/kids/boy/top-star-hero-pattern.webp';
 import boyTopWizardStudent from '@/assets/avatar/kids/boy/top-wizard-student.webp';
 import boyTopWizardStudentPattern from '@/assets/avatar/kids/boy/top-wizard-student-pattern.webp';
+import boyTopSpaceHoodie from '@/assets/avatar/kids/boy/top-space-hoodie.webp';
+import boyTopSpaceHoodiePattern from '@/assets/avatar/kids/boy/top-space-hoodie-pattern.webp';
 import boyBottomSlacks from '@/assets/avatar/kids/boy/bottom-slacks.webp';
 import boyBottomSlacksPattern from '@/assets/avatar/kids/boy/bottom-slacks-pattern.webp';
 import boyBottomCargoPants from '@/assets/avatar/kids/boy/bottom-cargo-pants.webp';
@@ -209,6 +219,8 @@ import boyBottomPiratePants from '@/assets/avatar/kids/boy/bottom-pirate-pants.w
 import boyBottomPiratePantsPattern from '@/assets/avatar/kids/boy/bottom-pirate-pants-pattern.webp';
 import boyBottomBasketballShorts from '@/assets/avatar/kids/boy/bottom-basketball-shorts.webp';
 import boyBottomBasketballShortsPattern from '@/assets/avatar/kids/boy/bottom-basketball-shorts-pattern.webp';
+import boyBottomSpaceCargoPants from '@/assets/avatar/kids/boy/bottom-space-cargo-pants.webp';
+import boyBottomSpaceCargoPantsPattern from '@/assets/avatar/kids/boy/bottom-space-cargo-pants-pattern.webp';
 import girlNeonLongWaves from '@/assets/avatar/kids/girl/neon-long-waves.webp';
 import girlNeonLongWavesHat from '@/assets/avatar/kids/girl/neon-long-waves-hat.webp';
 import girlNeonHighPonytail from '@/assets/avatar/kids/girl/neon-high-ponytail.webp';
@@ -541,6 +553,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlShoesFluffyBoots, pattern: girlShoesFluffyBootsPattern },
       { sheet: girlShoesRainBoots, pattern: girlShoesRainBootsPattern },
       { sheet: girlShoesSpaceBoots, pattern: girlShoesSpaceBootsPattern },
+      { sheet: girlShoesGoldStarSneakers, pattern: girlShoesGoldStarSneakersPattern },
     ],
     tops: [
       { sheet: girlTopStarBlouse, pattern: girlTopStarBlousePattern },
@@ -568,6 +581,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlTopStarryBallGown, pattern: girlTopStarryBallGownPattern },
       { sheet: girlTopOceanGown, pattern: girlTopOceanGownPattern },
       { sheet: girlTopMoonHero, pattern: girlTopMoonHeroPattern },
+      { sheet: girlTopSpaceHoodie, pattern: girlTopSpaceHoodiePattern },
     ],
     bottoms: [
       { sheet: girlBottomWideJeans, pattern: girlBottomWideJeansPattern },
@@ -587,6 +601,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: girlBottomLongOveralls, pattern: girlBottomLongOverallsPattern },
       { sheet: girlBottomKaratePants, pattern: girlBottomKaratePantsPattern },
       { sheet: girlBottomPirateSkirt, pattern: girlBottomPirateSkirtPattern },
+      { sheet: girlBottomSpaceCargoPants, pattern: girlBottomSpaceCargoPantsPattern },
     ],
     fire: [
       girlFireLongWaves,
@@ -762,6 +777,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyShoesAdventureBoots, pattern: boyShoesAdventureBootsPattern },
       { sheet: boyShoesChunkySneakers, pattern: boyShoesChunkySneakersPattern },
       { sheet: boyShoesRainBoots, pattern: boyShoesRainBootsPattern },
+      { sheet: boyShoesGoldStarSneakers, pattern: boyShoesGoldStarSneakersPattern },
     ],
     tops: [
       { sheet: boyTopZipHoodie, pattern: boyTopZipHoodiePattern },
@@ -789,6 +805,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyTopBasketballSet, pattern: boyTopBasketballSetPattern },
       { sheet: boyTopStarHero, pattern: boyTopStarHeroPattern },
       { sheet: boyTopWizardStudent, pattern: boyTopWizardStudentPattern },
+      { sheet: boyTopSpaceHoodie, pattern: boyTopSpaceHoodiePattern },
     ],
     bottoms: [
       { sheet: boyBottomSlacks, pattern: boyBottomSlacksPattern },
@@ -810,6 +827,7 @@ export const kidSheets: Readonly<Record<Kid, KidSheets>> = {
       { sheet: boyBottomKaratePants, pattern: boyBottomKaratePantsPattern },
       { sheet: boyBottomPiratePants, pattern: boyBottomPiratePantsPattern },
       { sheet: boyBottomBasketballShorts, pattern: boyBottomBasketballShortsPattern },
+      { sheet: boyBottomSpaceCargoPants, pattern: boyBottomSpaceCargoPantsPattern },
     ],
     fire: [
       boyFireMessy,

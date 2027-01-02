@@ -17,6 +17,7 @@ import beanInTheKingsCake from './bean-in-the-kings-cake';
 import bearWhoCouldntHibernate from './bear-who-couldnt-hibernate';
 import bearWhoWouldntShareTheSwing from './bear-who-wouldnt-share-the-swing';
 import beautyAndTheMoonBeast from './beauty-and-the-moon-beast';
+import beautyTheBeastAndTheBorrowedStars from './beauty-the-beast-and-the-borrowed-stars';
 import bestByFriday from './best-by-friday';
 import bestFriendWhoMovedToTheMoon from './best-friend-who-moved-to-the-moon';
 import bigRobotRace from './big-robot-race';
@@ -181,6 +182,7 @@ import grumpySnowman from './grumpy-snowman';
 import grumpyStormInDreamsTeacup from './grumpy-storm-in-dreams-teacup';
 import haircutThatGrewAGarden from './haircut-that-grew-a-garden';
 import halloweenCostumeCameAlive from './halloween-costume-came-alive';
+import hanselGretelAndTheForgettingHouse from './hansel-gretel-and-the-forgetting-house';
 import hatsOnAHippo from './hats-on-a-hippo';
 import hauntedHousePumpkinStreet from './haunted-house-pumpkin-street';
 import hedgehogWhoCarriedEverything from './hedgehog-who-carried-everything';
@@ -387,6 +389,7 @@ import rainbowWhoLostHerColors from './rainbow-who-lost-her-colors';
 import rainyDayPuddleParade from './rainy-day-puddle-parade';
 import rainyDayRestaurant from './rainy-day-restaurant';
 import rakhiThatRolledAway from './rakhi-that-rolled-away';
+import rapunzelAndTheBlossomTower from './rapunzel-and-the-blossom-tower';
 import rapunzelAndTheCometTower from './rapunzel-and-the-comet-tower';
 import rascalNeverLoses from './rascal-never-loses';
 import recessOnTheMoon from './recess-on-the-moon';
@@ -485,6 +488,7 @@ import thereItIsItsAMelon from './there-it-is-its-a-melon';
 import thisBookIsNotSleepy from './this-book-is-not-sleepy';
 import thumbelinaAndTheStarSwallow from './thumbelina-and-the-star-swallow';
 import tigerTooShyToRoar from './tiger-too-shy-to-roar';
+import tinSoldierAndThePaperDancer from './tin-soldier-and-the-paper-dancer';
 import tiniestSuperhero from './tiniest-superhero';
 import tinyPlanetCouldntSleep from './tiny-planet-couldnt-sleep';
 import tiptoeThroughTheSleepingTown from './tiptoe-through-the-sleeping-town';
@@ -499,6 +503,7 @@ import { trueStoryBooks } from './true-stories';
 import tryItTib from './try-it-tib';
 import tummyButterflies from './tummy-butterflies';
 import turtleWhoCarriedTheNight from './turtle-who-carried-the-night';
+import twelvePrincessesAndTheThirteenthSwan from './twelve-princesses-and-the-thirteenth-swan';
 import twelvePrincessesWhoDancedWithTheStars from './twelve-princesses-who-danced-with-the-stars';
 import twigTheLittleStarSwan from './twig-the-little-star-swan';
 import twoSnailsDisagree from './two-snails-disagree';
@@ -774,6 +779,11 @@ export const starterStories: readonly StarterStory[] = [
   weaverGirlAndTheMagpieBridge,
   fishWhoSaidYes,
   girlWhoCameInWithTheTide,
+  tinSoldierAndThePaperDancer,
+  twelvePrincessesAndTheThirteenthSwan,
+  beautyTheBeastAndTheBorrowedStars,
+  rapunzelAndTheBlossomTower,
+  hanselGretelAndTheForgettingHouse,
   unicornWhoLostHerSparkle,
   littlestFairyBallerina,
   mermaidSleepover,

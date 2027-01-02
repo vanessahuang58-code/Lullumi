@@ -16,18 +16,28 @@ const patience = 60000;
  */
 export function Whole<Look>({
   look,
+  meanwhile,
   children,
 }: {
   /** What is drawn; plain data, so that two equal ones count as the same. */
   readonly look: Look;
+  /** What to show until a look is drawn with nothing missing, when it is likely loaded already. */
+  readonly meanwhile?: Look | undefined;
   readonly children: (look: Look) => ReactNode;
 }) {
   const wanted = JSON.stringify(look);
   const [shown, setShown] = useState<{ readonly key: string; readonly look: Look }>();
-  const layers =
-    shown && shown.key !== wanted ? [shown, { key: wanted, look }] : [{ key: wanted, look }];
+  const first = meanwhile && { key: JSON.stringify(meanwhile), look: meanwhile };
+  const before = shown ?? first;
+  const layers = [...(before && before.key !== wanted ? [before] : []), { key: wanted, look }];
   return layers.map((layer) => (
-    <Layer key={layer.key} hidden={layer.key !== shown?.key} onDrawn={() => setShown(layer)}>
+    <Layer
+      key={layer.key}
+      hidden={layer.key !== shown?.key}
+      onDrawn={(how) => {
+        if (how === 'drawn' || !first || layer.key === first.key) setShown(layer);
+      }}
+    >
       {children(layer.look)}
     </Layer>
   ));
@@ -39,25 +49,33 @@ function Layer({
   children,
 }: {
   readonly hidden: boolean;
-  readonly onDrawn: () => void;
+  readonly onDrawn: (how: 'drawn' | 'missing') => void;
   readonly children: ReactNode;
 }) {
   const waiting = useRef(0);
-  const [drawn, setDrawn] = useState(false);
+  const missing = useRef(false);
+  const [drawn, setDrawn] = useState<'drawn' | 'missing'>();
   const begin = useCallback(() => {
     waiting.current += 1;
-    return (done: boolean) => {
+    return (how: 'drawn' | 'missing' | 'dropped') => {
       waiting.current -= 1;
-      if (done && waiting.current === 0) setDrawn(true);
+      if (how === 'missing') missing.current = true;
+      if (how !== 'dropped' && waiting.current === 0) {
+        setDrawn(missing.current ? 'missing' : 'drawn');
+      }
     };
   }, []);
   useEffect(() => {
     // The parts have begun by now, unless this device draws them itself.
-    const late = setTimeout(() => setDrawn(true), waiting.current === 0 ? 0 : patience);
+    const none = waiting.current === 0;
+    const late = setTimeout(
+      () => setDrawn((how) => how ?? (none ? 'drawn' : 'missing')),
+      none ? 0 : patience,
+    );
     return () => clearTimeout(late);
   }, []);
   useEffect(() => {
-    if (drawn && hidden) onDrawn();
+    if (drawn && hidden) onDrawn(drawn);
   }, [drawn, hidden, onDrawn]);
   return (
     <View style={[StyleSheet.absoluteFill, hidden && styles.hidden]}>
