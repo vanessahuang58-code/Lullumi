@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { storageKey } from '../src/storage/key';
 
 /** The book with the longest pages on the shelf, at the hardest words. */
-const longestBook = 'garden-where-you-mustnt-sneeze';
+const longestBook = 'bell-under-the-lake-2';
 
 /** What a printed document shows on paper, as the frame sees it. */
 interface Printed {
