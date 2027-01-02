@@ -75,6 +75,7 @@
 "Instead of just telling you the answer, a good question helps you find it for yourself.": ["4e72018cea25ee957a5f662472f7dcc2"],
 "It goes round and round Figgy too!": ["6df80f5b22a19bf707528e0f949ff755"],
 "It is a little mat to sleep on.": ["df23ec9591d83b301a37d3e3d05e18d1"],
+"It isn’t humming.": ["4c711cc02e88fa87eeeaa0c1d5a64ed1"],
 "It sounds like moonlight.": ["279d1012f558cb48b1d171eaac3f488b"],
 "It takes your child to ask them one small question.": ["0b30aea5612536febb0d72e603e026eb"],
 "It’s autumn, and it’s the Jewish festival of Sukkot!": ["c371d02dae05e3979410a365cc02483d"],
@@ -210,6 +211,7 @@
 "cordially": ["f5acbc9afd66ffca23ff15450c4c1a3a"],
 "e[ve]rybody": ["f89c3ed49b872235419c4237e530ecd4"],
 "el[bow]ing": ["dc0abd1b49dfefdf7cd94d3acb46fdf1"],
+"et[tas]": ["c5350fa79f3e4c4f31136b15b1aa04ae"],
 "ex[plain]ing": ["50af5816e5cb2337edd41d157b3e13ba"],
 "fol[low]ing": ["88472e087fb85e6cee7203cd4601ed4b"],
 "frost[moon]": ["6fb094a4c0279988068ebaa89f177634"],
@@ -284,9 +286,11 @@
 "“The gorge was just a crack,” says soggy Dougal.": ["dc93c933ac5eaff3e2cba592c229314f"],
 "“Totally fine.": ["815a40fe6f32c5b4e425ef89080d1331"],
 "“Was that the best?” asks Margo.": ["fd43f1899ee4f48219966cf03583a69e"],
+"“Well, good,” he says.": ["2e51c6b3f6bfd664e0db0722d3a5d9fa"],
 "“Well?” says Grandpa.": ["17195ad4ec2b8e65767eabd605600ffa"],
 "“We’re next!”": ["0fec6fa4fa2e5ef85881f66814c25ba9"],
 "“Wonderful!": ["753b94fe6c1a51c816fb190398630839"],
+"“You could have been home,” he says.": ["0096aa9d2fc67e3e59e179da815ca2f9"],
 "“You could’ve yelled,” says {name}.": ["5419c7e96d106a47b033ed3c5f1e1f2a", 0.02, "{name}."],
 "": []
 }

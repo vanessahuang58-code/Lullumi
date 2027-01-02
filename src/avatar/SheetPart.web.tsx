@@ -27,8 +27,8 @@ export function SheetPart({
   useEffect(() => {
     let live = true;
     const done = begin?.();
-    const finish = (drawn: boolean) => {
-      if (live) done?.(drawn);
+    const finish = (how: 'drawn' | 'missing' | 'dropped') => {
+      if (live) done?.(how);
       live = false;
     };
     const draw = (image: HTMLImageElement) => {
@@ -59,12 +59,12 @@ export function SheetPart({
     loadImage(source).then(
       (image) => {
         if (live) draw(image);
-        finish(true);
+        finish('drawn');
       },
       // A drawing that can't load leaves its place empty, as an image would.
-      () => finish(true),
+      () => finish('missing'),
     );
-    return () => finish(false);
+    return () => finish('dropped');
   }, [begin, source, sheetWidth, sheetHeight, left, top, width, height, tint, zoom]);
 
   // Safari keeps the memory of a canvas that is gone until it is made empty.

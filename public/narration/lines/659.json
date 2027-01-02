@@ -30,6 +30,7 @@
 "Auntie Wing sets Bobo on top of the cart, in the place of honor.": ["a2d80bda2cc78abe6487a0916d5d69db"],
 "Benji keeps Teddy for bed, of course.": ["6a9f47665bdec98cbde00dff92805896"],
 "Bobbin got smaller.": ["26140f85aa6e841b646187662ab477da"],
+"But Etta did.": ["9f6202441b6fe971941edf27607f7d78"],
 "But crabs walk sideways.": ["edba0ad427ad48ba6b26ccd74993bb81"],
 "But gently, please.": ["4ae1a3818c44a5d924afd117d83ce5cb"],
 "But not for TOO long.”": ["8787e3aae1a44144792d5674f1ecafdc"],
@@ -62,6 +63,7 @@
 "He falls in the water.": ["c024dcb402959aa0525067be22a05f32"],
 "He has no house yet.": ["590da2149542db0a404f16139e8497c0"],
 "He has run out of hooves again, and tail, and ears.": ["7bea30b4795feefaace520d329be7538"],
+"He looks up through all that dark water, straight into {name}’s eyes, and his mouth makes two words, over and over.": ["83db0d1f447c3665a72b25f898f1886d", 0.02, "{name}’s", 0.02, "541b5dad91e3fedccbfed72bd98c3881"],
 "He presses a purple one, and everyone floats upside down.": ["da03e90fd27ad2ffd1415622465f7f0b"],
 "He shrinks a little, then a little more, then floats gently down to the grass like a feather on the breeze.": ["6255f712eeaa3831342d4b9e636ca3fc"],
 "He thinks about the eggs, and chews while he thinks.": ["6fc9952cba389893193acd423c25eb81"],
@@ -162,6 +164,7 @@
 "The cow oversleeps.": ["4fcaddd9fc6ed6aeb1661e66a6e54b85"],
 "The farmer gets milk all over him!": ["5fbca503db52317e7928857efa1577da"],
 "The jar says to use just ONE PINCH.": ["c5d4b8fd23fd7516cdc5f52729b258b5"],
+"The lamp fills with light, as if it had only been waiting for somebody to ask it properly.": ["d89884730d096fae7f9f50e8d570edf3"],
 "The little birds say, “Later!”": ["d35f6ef80f900feb226798543f1b60d9"],
 "The mayor grabs the scissors.": ["ea5c9acabccc72b792e3f412e99bf701"],
 "The mice?": ["4040b8341fdcfca74237b6d41deef360"],
@@ -184,6 +187,7 @@
 "They step through, and there they are, back in {name}’s bedroom, safe and sound.": ["44c78f3a6a92fd296c98bcbb886dd46e", 0.02, "{name}’s", 0.02, "575484d4a8b10231db254648330be225"],
 "They wash her with a sponge made from a soft little cloud.": ["05006bb3afed2913867b4dc630b96909"],
 "They’ll fight about it all day long.": ["7fb828fe55e05b61526d45765c0875fd"],
+"Think, thinks {name}.": ["d44fad80fb718deb7db7104794d0d644", 0.02, "{name}."],
 "This is Lady Persimmon the leopard.": ["1c395431366b9f7c0dc2938f6d0fcf9b"],
 "This snake polishes his scales every morning until he shines.": ["f1d72e92aff36feff08a74b9f072c6d4"],
 "This time he doesn’t give his trouble a big name.": ["31a515b3777077c05396833d858e8b6c"],
@@ -313,5 +317,6 @@
 "“Yes!” says Lachlan.": ["b0c9628b958c47a90ac90b3cfabf1c1f"],
 "“Yes, of course,” says Brindle.": ["fb8bce467ed1341a610f4428e1400bad"],
 "“You could have had the bone,” he says.": ["91bd5b678f4be16fa2b33dbb931e43ed"],
+"“‘The King of Earth is thin, and he has one long tail.": ["b7569371b0ba50cf2dcce4b329bd47ed"],
 "": []
 }

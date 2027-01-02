@@ -79,10 +79,13 @@ export interface LibraryEntry {
   readonly load: () => Promise<{ readonly default: StarterStory }>;
 }
 
-/** Every starter story, in shelf order. */
-export const library: readonly LibraryEntry[] = [
+/**
+ * Every starter story, in shelf order. \`Array.of\` checks each story by itself:
+ * TypeScript gives up on comparing this many in one plain list (TS2590).
+ */
+export const library: readonly LibraryEntry[] = Array.of<LibraryEntry>(
 ${entries.join('\n')}
-];
+);
 `,
 );
 console.log(`${entries.length} stories listed`);

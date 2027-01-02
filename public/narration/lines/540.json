@@ -83,7 +83,9 @@
 "It was boring.": ["9a18cddaf8847afc58a9a5f5a37fcf7b"],
 "It wasn’t Lumi’s either.": ["170aa0ce4e180f7a4f24f53b0f1f99af"],
 "It’s all they know how to do.": ["5fbc1b3df343f2006f47a8406962ba04"],
+"It’s forgotten how to do what it’s told.": ["ddcae067e6ede15ab4ce39510726afa5"],
 "It’s getting slower now.": ["a7e626fc6396123a6e61e6e63dff921c"],
+"It’s the Bell of Endings!": ["452d91b89e0cda876cee6d6b098cdea1"],
 "It’s the real mayor!": ["47fdd586164c41d98a0dc29c38b696b4"],
 "It’s too dark!”": ["b5e4f8b828ce656ed2269f3dbee79d37"],
 "It’s what’s inside that wins!”": ["49cf3977cfe9680e2b194a5f51e9e4b5"],
@@ -186,6 +188,7 @@
 "What Goes Beep?.": ["f2a60ad1dbb3647917104f521a6ebb87"],
 "What should {name} bring for the new chick: a tiny sock for a sleeping bag, or a thimble for a bath?": ["7f9a9c12c8f8a9d17a9524a8f404aecb", 0.02, "{name}", 0.02, "a3d9eac96b76362a08e90a96528e86a0"],
 "Where Are You?.": ["d454227e60bd3ea055a66042f52669a4"],
+"Which clue should {name} look at more closely first: the fluff, or the footprints?": ["95f486509b477192ceea659679ccde0b", 0.02, "{name}", 0.02, "2bab150e9f254a7a625bc305b6aeec21"],
 "Which one is his mum?": ["0fde85c5522c1321e153cfb1da9736a5"],
 "Yellow eyes!": ["2557e3ceddb5a1e499d28ba68d264d12"],
 "Your child and Lumi help pile twenty mattresses and twenty quilts on one tiny pea.": ["c91ac621c17090fef5db456594bec08c"],
@@ -257,6 +260,7 @@
 "“CERTAINLY!” booms Bonk.": ["b2f705d8523df0570ffe2f945019f6a1"],
 "“Darling!” says Lanternella.": ["545a2b7c34a08e4bf1d27f6bded88cde"],
 "“Did a FLEA just help?” says Farmer Dilys, amazed.": ["9206cdaae8a44784673d4cff8efb9625"],
+"“Goodbye, Etta,” says Corin.": ["f79413b9fb9930dd1c28caab16dfdc42"],
 "“Hm,” he says.": ["277b2e5910e990bf7a58f0738d964935"],
 "“I KNOW,” says Kip.": ["e6e22b92dcf150ea6fa2697e70a51145"],
 "“I don’t want to make a fuss, but… brrr!”": ["3880bf2aa52ac838ca8420a5dfa8491a"],
@@ -287,5 +291,6 @@
 "“Thank you,” it says.": ["c8a3064b34986b4cc6f7798fa2241d21"],
 "“They’re very good with a bit of dew.”": ["606c92f0841c77593946d2630861ff09"],
 "“You’re welcome,” says Aurelia.": ["0a052cf55d8b5329f4e3a6d03c90f662"],
+"“‘When two Earth people meet, the first one says ACHOO, and the second one says BLESS YOU.": ["2cf060009bb68f0153f3a46236b21f58"],
 "": []
 }

@@ -83,6 +83,8 @@ import boyVelvet from '@/assets/avatar/pieces/boy-velvet.webp';
 import boyWreath from '@/assets/avatar/pieces/boy-wreath.webp';
 import boyWizardHat from '@/assets/avatar/pieces/boy-wizardHat.webp';
 import boyWizardHatBehind from '@/assets/avatar/pieces/boy-wizardHatBehind.webp';
+import boyStarPack from '@/assets/avatar/pieces/boy-starPack.webp';
+import boyStarPackBehind from '@/assets/avatar/pieces/boy-starPackBehind.webp';
 import energy from '@/assets/avatar/pieces/energy.webp';
 import energyStar from '@/assets/avatar/pieces/energyStar.webp';
 import girlAntlers from '@/assets/avatar/pieces/girl-antlers.webp';
@@ -126,6 +128,8 @@ import girlVelvet from '@/assets/avatar/pieces/girl-velvet.webp';
 import girlWreath from '@/assets/avatar/pieces/girl-wreath.webp';
 import girlWizardHat from '@/assets/avatar/pieces/girl-wizardHat.webp';
 import girlWizardHatBehind from '@/assets/avatar/pieces/girl-wizardHatBehind.webp';
+import girlStarPack from '@/assets/avatar/pieces/girl-starPack.webp';
+import girlStarPackBehind from '@/assets/avatar/pieces/girl-starPackBehind.webp';
 import handbag from '@/assets/avatar/pieces/handbag.webp';
 import purse from '@/assets/avatar/pieces/purse.webp';
 
@@ -165,6 +169,8 @@ const sources = {
   antlers: { girl: girlAntlers, boy: boyAntlers },
   backpack: { boy: boyBackpack },
   backpackBehind: { boy: boyBackpackBehind },
+  starPack: { girl: girlStarPack, boy: boyStarPack },
+  starPackBehind: { girl: girlStarPackBehind, boy: boyStarPackBehind },
   beanie: { girl: girlBeanie, boy: boyBeanie },
   bearEars: { girl: girlBearEars, boy: boyBearEars },
   bow: { girl: girlBow, boy: boyBow },

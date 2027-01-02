@@ -102,7 +102,7 @@ describe('Library', () => {
     ['2', true],
     ['3', false],
   ])('covers every spooky book with a lock for grade %s: %s', async (grade, locked) => {
-    const spooky = stories.filter(({ id }) => spookyBooks.has(id)).length;
+    const spooky = stories.filter((s) => spookyBooks.has(s.id)).length;
     expect(spooky).toBeGreaterThan(0);
     save('reader-settings', { name: 'Mia', grade });
     renderLibrary();

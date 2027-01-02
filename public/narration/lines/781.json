@@ -33,6 +33,7 @@
 "Don’t do that.": ["02f2ae7bd5fce3f53e0341b8c5d4c078"],
 "Doughnut, onion and chip.": ["1df4689056f19eeee281583cd0c9538a"],
 "Duck waddles out of her puddle by the dripping water tap.": ["8228a8ef20aed7b58d68abacd6feb166"],
+"Eight notes, and a gap.": ["5fdd2d13a152a3825c1e7bb528137ec0"],
 "Everybody knows grasshoppers eat dew!”": ["74925304dd397161d9b704a7a5229671"],
 "Everybody sits down and finds their name.": ["ade77e9a0b73542330c19934b83b16f3"],
 "Far away, a star.": ["a92f5fdb4f2a1d14736bc6089a856fbe"],
@@ -180,7 +181,9 @@
 "When the honey is ready, the bees put a lid on it.": ["f8e57ab55ffd2ca45f9ca01005743373"],
 "When there’s the smallest breeze, I shake all over.”": ["a5b14c8af2130f4fde7067d231bf9a50"],
 "Wiggles goes wiggle!": ["4b3c3986d2192a28849bf743a3bb5082"],
+"Wink could have stayed.": ["571aa87fa7ef4d68de7423c24524ff4a"],
 "You didn’t know, but you had one.”": ["ce3a1413ab3c1f43f56ee9d8f4f6b10d"],
+"You see, the boat ride can’t end, but a new thing can begin.": ["53620bf0082f8180b9c2e0882b45fca2"],
 "[ap]plauds": ["41015524a5706b504c72b81058c7e412"],
 "[crink]liest": ["9e70241b59318ebaae70fd22730ca209"],
 "[free]zers": ["60cbd8c98ac0d1f14ef9b75edef32f86"],
@@ -264,6 +267,7 @@
 "“I'll help!” says {name}, grabbing a woven basket.": ["31873af14760", 0.02, "{name}", 0.15, "7ef57001f7b2"],
 "“It’s all my feelings, and they’re everywhere!”": ["24145aa43d8da59d30fac666141bd46d"],
 "“I’ll see summer from the sky!” says Flurry.": ["4a5afb0368ba1264601a7e39257063bb"],
+"“I’m…”": ["b76ebe0f8ec6b37fe9c694b1a8220fc1"],
 "“Let’s join all the forts!” says {name}.": ["6777c6cbb3b14e7801fcc3e9125af114", 0.02, "{name}."],
 "“Let’s use Kamal’s colorful blankets!” says {name}, and they spread them wide.": ["c4d8d9376f9c16cb0d7bec70e221b0e3", 0.02, "{name}", 0.15, "516b8332c4d60fe04ab5b85a12fa9d69"],
 "“One small bag.”": ["54a18da0515664a654981aa7c8c8d7c7"],
@@ -282,6 +286,7 @@
 "“Very fancy mustard indeed.": ["8211edc2eacc44edded7a88bd67f3b89"],
 "“We can help!” says {name} at once.": ["d708d230426e8427e0c142c2bc20e9fa", 0.02, "{name}", 0.02, "bb69a85ab83f1704884c36f056e2e07a"],
 "“You don’t want to help me get MY lunch,” says Agatha.": ["77c4704bd43f855540571987d65c7e45"],
+"“You’d be amazed how many things need to end before anything else can start.”": ["148cbeb147b499d58ba6d3516afc4704"],
 "“{name}, let’s follow it,” said Lumi, “all the way back to the dinosaurs.”": ["{name}", 0.15, "4d5ccd59d9c54bf708bbfec5ec05763d"],
 "": []
 }

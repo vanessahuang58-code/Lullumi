@@ -271,7 +271,9 @@ export function Companion({
       accessibilityRole="image"
       accessibilityLabel={companionLabel(companion)}
       style={[
-        { position: 'absolute', ...box, transformOrigin: '50% 100%' },
+        { position: 'absolute', ...box },
+        // A somersault goes around the middle, or the friend would swing down off the stone.
+        { transformOrigin: playing?.kind === 'swirl' ? '50% 55%' : '50% 100%' },
         playing && trickMotion[playing.kind],
       ]}
     >

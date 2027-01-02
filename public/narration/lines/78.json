@@ -70,6 +70,7 @@
 "Isn’t it lovely and cold in here?”": ["7445b4bf32e30e9510ef0af0786ce9b2"],
 "It bursts open, and the seeds shoot out.": ["4ec7fb05aa028b6dbc9e7ccb17be6ac6"],
 "It follows too.": ["0e839ff6726284ae729b35b6dfa249aa"],
+"It has slipped into line, and shut its eyes, and gone gray, and now it’s one face in a crowd that has no end.": ["016908391db9d2066f58b045d482ab07"],
 "It is a very important job.": ["4c82da11dfe07212279c36f9630d5153"],
 "It is taller than a tree.": ["001283298daebf441a2da0f25856899f"],
 "It isn’t scary at all!": ["b92261b8a00228afec4f6d20fb6ef663"],
@@ -78,6 +79,7 @@
 "It takes a long time.": ["3ce4a97dd6341ab94b84e1c290338cbc"],
 "It’s Lunar New Year, the start of a new year!": ["07f0a561f78712bfea75a3a763752aef"],
 "It’s almost Tet, New Year in Vietnam!": ["ac2ba86a48d3924a43b943e5a403d738"],
+"It’s the bravest thing that {name} has done all night, and nobody can even hear it.": ["ce9e7ddfe0eb21170305d84b298fc6dd", 0.02, "{name}", 0.02, "95b4cfa94714cc55fc50761b298f0733"],
 "It’s the soft, quiet ones you should keep in your mind.”": ["6c3ae63ac3886ee5ae8865a9ab13ca49"],
 "It’s very round.": ["0e2980f24a2f9d6ac46fe3c6f31cfdfb"],
 "I’m keeping the leaf dry.”": ["d663158eaf59b52f0a3be3f2123a96c5"],
@@ -241,6 +243,7 @@
 "{name} sings, “One, two, three, grow for me!”": ["{name}", 0.02, "417bdcec3ad8d5b60bf25a8ba67a49ad"],
 "{name} takes hold of the Beast’s big paw.": ["{name}", 0.02, "476dd0245a27af68a45e94f1d03cbb5c"],
 "{name} ties a biscuit to a balloon.": ["{name}", 0.02, "89074087aa1f3bc09e0c903e2cdb7b42"],
+"“A bell goes bong if you so much as sneeze on it.": ["afa13447ecb04ff645740e58ad78adfb"],
 "“Cheeks all pink and ears all hot?": ["2829326fbf2d1a7f0fd643728a060d0f"],
 "“Come in!” says the prince.": ["2fa9f100534f0d0b635cd72c31b64765"],
 "“Dear {name}, I’m a camel.": ["d57ecec80d9ac21e4ad5c1f10ffb7b82", 0.02, "{name}", 0.15, "005fbcf31581d00270fa0172b2fd4feb"],
@@ -264,7 +267,9 @@
 "“That could be my nephew.”": ["d0130a5453c97fd225dd7680e9d78ae3"],
 "“That’s right,” says Grandpa.": ["26db18a1234a9a2f40f388bc1bd5dfd8"],
 "“These are letters from Korea,” she says.": ["4605f615bd95a5e819418402d697e378"],
+"“Three-ply.”": ["6e90d294a3a39b0b55a3359f31e1d8c9"],
 "“Today I will jump off the high board!” says Lumi.": ["3753a6bee94ca89076385c6cd3cf3fe8"],
 "“You haven’t even had dessert!” she shouts.": ["e88cedd63708a1cd56ba384f6aafbc33"],
+"“You said to hurry,” says {name}.": ["55d51ad74235805d4337b3eca8818d8c", 0.02, "{name}."],
 "": []
 }

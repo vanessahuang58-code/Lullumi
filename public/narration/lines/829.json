@@ -148,6 +148,7 @@
 "Then we can share them!”": ["5dd1bb16004757db27d84e5c91fc26ad"],
 "There are flowers there that haven’t even got a name yet.": ["0737b3c04d5b989c5ebbc3e367b7f4a2"],
 "There are grapes on his slippers too!": ["2e689975a135704a050bf1d6e679bfb7"],
+"There’s the kettle.": ["9af8936ba2f4cb86f8aa6c792be8c3d9"],
 "They all wave to each other.": ["370d3d40066d85b969b5a8cf26e721b0"],
 "They do like me!”": ["9faf53c146259cf984f9fbca417a099f"],
 "They sing him a get-well song in eight different keys, and while they sing, they munch a ring of his clover.": ["500d54f2add6f006f0077093c907ef01"],
@@ -167,6 +168,7 @@
 "What color?": ["0fa19fd2c4635d5d054fa166db66ec3b"],
 "What should {name} bring hungry Lorenzo: a basket of apples or a jug of water?": ["08e5fd98c7f9ec579056d17b5b8b876e", 0.02, "{name}", 0.05, "857640a332a970682cea44374a495aac"],
 "What should {name} help add so Ozzie never gets lost: a big red arrow or a smiley moon?": ["7a50dafb7cdbc71d616f057d61af0d54", 0.02, "{name}", 0.02, "090a1dfd15d3607d0aef82e50593b1cd"],
+"When he’s frightened, it runs out of him like water out of a tap.": ["f6eadbbfc0705477923e735022833da3"],
 "When the Memory Cards Woke Up.": ["ccc23dd4ff32885b34aae21071d9cb7d"],
 "When the Toy Kitchen Woke Up.": ["e19a9190bfac8df0d376f69b2521ab51"],
 "When the street is sparkling, {name} spots her there and picks her up gently.": ["49b13a1abdad", 0.15, "{name}", 0.02, "fbe9706b2e5d"],
@@ -224,6 +226,7 @@
 "nine-layer": ["b581163695acfb84178a35299ab8ece0"],
 "no[se]gay": ["58b164c899dfe6782964a7f2cd474dfd"],
 "o[ver]whelmed": ["fb4f2a732518ad18fc1d3cee18dd180b"],
+"octave": ["606000e59fcb18848bebb508eb1a52c2"],
 "papa": ["28b5c36f812794633862cc043fbb2e25"],
 "para[chutes]": ["44b05081e0b97665025650d51d73655a"],
 "pointed[ly]": ["adb18ec0787682ddfffff036e9f10e2c"],
@@ -286,5 +289,6 @@
 "“When he does it himself,” she says, “it will really happen.": ["9e605fda3e28c0426f3a62bd3d45d7e4"],
 "“Your body is using up your tail for food, like a packed lunch.": ["2775d8c71c2e73b1f44cbc0dfb9960b4"],
 "“Your memories live in your heart, not in the lantern,” says {name} gently.": ["a4c299d86915b9dc1a7708e2c0184290", 0.02, "{name}", 0.04, "414b7147264c36cb1551841dbce5b1b4"],
+"“‘Then they wipe their mouths on their food.’” So they dab at their faces with the garlic bread, and they eat up all the paper napkins.": ["febf51829c3f1e5ead1e7a4a73835fc3"],
 "": []
 }

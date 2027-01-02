@@ -69,6 +69,7 @@
 "How should {name} look for the muffin’s top: peek under the counter, or ask the plain rolls?": ["6d122d8822f03736f185287db92331f3", 0.02, "{name}", 0.02, "2e7195f3c3739e20ab9fbbe64c258ea9"],
 "I call all the birds to the garden.”": ["a80e40b578894ff1f94afb81ac1a7397"],
 "I do a big dramatic sigh.": ["2423eebc9d5a5fd0307a83fd90fcd658"],
+"I fought off a dozen of them, single-handed, with a… well, I was asleep.": ["faab88cd9c345386c9d7d049f2ab0417"],
 "I have thirty-one sacks.": ["77ee74b74e8a8704f7ebc789c4557491"],
 "I looked extremely well.”": ["8d4d157e6d60fbf5427be3599b4fbfbd"],
 "I sat all by myself.": ["f89d33a64e5554dab362d3d5f068d355"],
@@ -177,6 +178,7 @@
 "Then they all eat ice cream.": ["325db5142cf49121e83fcb6d237e90e0"],
 "Then they pop out the other side, into the warm, golden glow of sunset.": ["695b0613d6130d4d8ddc39b346b8da9d"],
 "Then {name} sees the hook bend.": ["9fe03978f605671f764fe728858cea99", 0.02, "{name}", 0.02, "ee6079ff283d7e833882017455b63ec2"],
+"There are two boots.": ["2a096ddfd1cf2a9bfb906b3aefa87a6d"],
 "They dance in the street, eat orange pastries and wave orange flags all day long.": ["b9a0a5283fd77ec10b95b4ab5064175b"],
 "They have a plan!": ["a763a9f215bf7449dacd4415327990e5"],
 "They look just like stairs!": ["851a6c2251b3a42c5710201609b905d6"],
@@ -331,6 +333,7 @@
 "“What you need is a night-light,” says {name}.": ["d477af1099b5eaf76a4a7591e30e9f9c", 0.02, "{name}."],
 "“When nobody tells the truth, I have to go far away,” says Verity quietly.": ["fcd003d1bb3a4e3b9171c9c894737940"],
 "“Who sleeps by the stove?”": ["7d7457b71a765e954b86ad46ae194995"],
+"“Yes,” says Corin.": ["75c195c6831e3763390d9c524f18091a"],
 "“You eat my nuts,” creaks Mrs. Grumbleknot, “and you sit in my shade when it’s hot.": ["d9815d6fab9e774bdb0da00dbbca1ba4"],
 "“…so the fair can come to you!”": ["c97a1e9f0b4523c779d1efc7bbdb3a07"],
 "": []

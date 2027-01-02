@@ -79,6 +79,7 @@
 "It’s a magic map, and it draws every place they go.": ["849c834ed5323c363344766cbdf08769"],
 "It’s big, heavy boots!": ["30f3f23db25be13fd726626f145f5b66"],
 "It’s the beach!": ["106d4e221ef7706c5d0446d27b12621b"],
+"It’s the only thing in the whole place that does.": ["67b116f47a2ada978cdb3baa8e222392"],
 "I’m Here!": ["9c79e7d1661c2b04e0eaba97baf12a1a"],
 "I’m going to grab it QUICK, before it hops away!”": ["972c9e7f3db24013f2ad8d366bb75280"],
 "I’m lying down on the grass.": ["7b30797cc52646337cae00c7b7b834f2"],
@@ -97,6 +98,7 @@
 "On a leaf plate, there are tiny honey cakes that twinkle like stars when you bite them.": ["92e58b33fb7725060ee4be6fd4824fcf"],
 "On the front door hangs the word for luck, fu, turned upside down.": ["0ad61260f51d5bed56a129acc2df2cef"],
 "One dry biscuit!”": ["f07831bf3ddba70b9323eb2166764828"],
+"One keeps mornings safe.": ["16d4bf466134ac2dcd4b99be9ceed4fc"],
 "One more time, even louder!": ["ca70a93887e94ebeab3683c1e692ae15"],
 "Or are you sure?": ["b5a016f3939781504c27b324e601a031"],
 "Or silver moon dust?": ["a6aaa9691ae5e89ef7c2ad5add5621d9"],
@@ -149,6 +151,7 @@
 "They blow air into the little fish’s mouth.": ["3efd738005b125b3cfc9ce9155183e6c"],
 "They can’t even dig!": ["1f39bc24f4778d30addd0e816707a70a"],
 "They climbed trees, jumped in the hay and played from morning to night.”": ["7e699732eacd54ec62054747f0045dc0"],
+"They don’t weigh as much as an anchor.”": ["c9a9dea385cc683b0d66e0f7c4c4979c"],
 "They eat a big feast on banana leaves.": ["f39d43327ebcb41330830cb651b35240"],
 "They land in the sandpit.": ["315b1f8fec1b5cf826165bb98d2640da"],
 "They pull the cloud fluff in half, so they don’t have to share.": ["e1e49ede77809d25d1448e3264395e47"],
@@ -274,6 +277,7 @@
 "“What would he like?” asks Cassiopeia.": ["991dc92e8f8f9ad9831ee1cc6b45420d"],
 "“What you need is a night-light,” says {name} thoughtfully.": ["b2b052e9c2fd845762e7bfffe2d0e7ae", 0.02, "{name}", 0.02, "483b4a3f3d3c393d28d82221ed543f86"],
 "“Yes… resting… yet.”": ["ff7be311f7ce7937218b201779dbcfea"],
+"“You said that you’d been trying for sixty years,” says {name}.": ["e2f5a2f8a79cb6f1e724d353b2abe002", 0.02, "{name}."],
 "“Your roar isn’t scary.": ["33e381f3918e26d9c974b389c30def70"],
 "": []
 }

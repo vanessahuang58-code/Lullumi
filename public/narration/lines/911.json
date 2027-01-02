@@ -85,6 +85,7 @@
 "It’s made of leaves too!": ["060f476612f866fcc8b2151859f437d0"],
 "It’s still warm, and it tastes upside-down delicious.": ["48032b9ba592e9ae5d5e60755b93e2ba"],
 "It’s the Great Hide-and-Seek at Twelve Moons Vineyard.": ["d10fa6fe6c2839fb10d85f74e1b7f29e"],
+"It’s the oddest race that anybody ever ran.": ["de5cf66dfd5c2e591a23a6767e6e390f"],
 "I’m Hissop Coilworthy, the grumpiest snake in Sizzlepan Gulch.": ["c22295046be6c413e0f15dbc8c8e1316"],
 "I’m crossing out rule two.”": ["05e667a0ed23c71610d04ea30b799b56"],
 "Juno nods.": ["4e43ad9626dcdb76d13a03b8eecac476"],
@@ -196,6 +197,7 @@
 "Zzz-rawr-zzz.": ["214e2eb971e032673125464e73318017"],
 "[a]rent": ["d6708dc8bf7d797d88b3bea2aa406d4f"],
 "[can]vas": ["e90c5f4e3b1802fbde66b4e479e0dff4"],
+"[com]plained": ["4070d09b860b14f92144bb69d8b4b6d7"],
 "[fol]ded": ["9d10f4e25e0b09ec70fa1a07328b62fb"],
 "[ken]nels": ["a34695491d28e6524c391c1273eed2e8"],
 "[lam]mergeier": ["ce1f898feeefd78ecc21fe0884ba4a9c"],
@@ -277,6 +279,7 @@
 "“And I’d rather be exactly me,” says Oxbert, “but I could really use a swim.”": ["e3e3cb01dbf0c003710702a997baaa7b"],
 "“And she didn’t run.": ["30f47f0fa2f0bb29c297dbf062d7628f"],
 "“And when someone who is stuck in a hole says, ‘Jump in, it’s lovely!’, look twice.”": ["5956875427836cf7f735d6c76ce39215"],
+"“Corin,” says {name}, very quietly.": ["8b09fedb7d45ea5f19cca1dcf1d5280a", 0.02, "{name}", 0.15, "db761731ebcad0203043f3af9f2d1dad"],
 "“Dear Crane, above the clouds?": ["68f1604e34277ca14c7f9ebb0e6f47da"],
 "“Don’t worry,” whispers {name}.": ["c034d743ef9b1d4cdf6e8a5ee6da7a72", 0.02, "{name}."],
 "“Don’t you live with Willa?”": ["a45cd5dfcf8460693be9836b7fb3fd2c"],
@@ -313,6 +316,7 @@
 "“Who goes THERE?”": ["0e6a5394f4c9094b02ac45b7d1ecd419"],
 "“Who’s ringing it?” asks {name}.": ["a50584ddfc5cea4820f8f7d0bb87758c", 0.02, "{name}."],
 "“You carry your cozy house everywhere.": ["87d1c1b4b628209024d35f5b14a90e64"],
+"“You could have been home, and I made you…”": ["fae95d45f226ff8cbadd052deb1586b8"],
 "“Your grandpa was just like you,” says Grandma.": ["a85cfc2f00b442389d62e22b33922867"],
 "": []
 }
