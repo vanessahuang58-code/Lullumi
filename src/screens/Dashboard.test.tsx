@@ -316,14 +316,13 @@ describe('Stories', () => {
     mockSession = null;
   });
 
-  it('leads on to every other place', async () => {
+  it('leads back to the dashboard, with no row of other places', async () => {
     mockSession = { user: parent };
     await open('stories');
-    for (const { title, href } of places) {
-      expect(screen.getByRole('link', { name: title }).getAttribute('href')).toMatch(
-        new RegExp(`${href}$`),
-      );
-    }
+    expect(screen.getByRole('link', { name: 'My dashboard' }).getAttribute('href')).toMatch(
+      /\/dashboard$/,
+    );
+    expect(screen.queryByRole('navigation', { name: 'Where to go' })).toBeNull();
   });
 
   it('offers the first story not read yet, and counts the read ones', async () => {
@@ -334,8 +333,11 @@ describe('Stories', () => {
     const next = screen.getByRole('link', {
       name: (name) => name.startsWith('Up next') && name.includes(second!.title),
     });
-    expect(next.getAttribute('href')).toContain(second!.story);
     expect(screen.getByText(`1 of ${galaxyStars.length}`)).toBeTruthy();
+    // Its planet opens over the map, as from a tap on the planet itself.
+    expect(screen.getAllByText(second!.title)).toHaveLength(1);
+    fireEvent.click(next);
+    await waitFor(() => expect(screen.getAllByText(second!.title)).toHaveLength(2));
   });
 });
 

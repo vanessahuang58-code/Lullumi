@@ -33,7 +33,7 @@ import { Reader } from './Reader';
 // The whole screen can take over a second to show again on a busy machine.
 configure({ asyncUtilTimeout: 4_000 });
 
-const mockParams: { book?: string } = {};
+const mockParams: { book?: string; from?: string } = {};
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -262,6 +262,7 @@ describe('a spooky book', () => {
 describe('Reader', () => {
   beforeEach(() => {
     mockWaits = false;
+    delete mockParams.from;
     localStorage.clear();
     // This visit's saves outlive the browser's storage, so start each test afresh.
     for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight', 'streak'])
@@ -327,6 +328,20 @@ describe('Reader', () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
     expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('opens on its first page from the map, where its planet was the cover', async () => {
+    save('reader-settings', { name: 'Mia', grade: 'K' });
+    mockParams.from = 'map';
+    renderReader('night-bakery');
+    expect(await screen.findByRole('button', { name: 'Close the book' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
+  });
+
+  it('asks the name first from the map, until one is saved', async () => {
+    mockParams.from = 'map';
+    renderReader('night-bakery');
+    expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
   });
 
   it('shows two pages with both pictures from 3rd grade, and reads both aloud', async () => {
@@ -576,7 +591,10 @@ describe('Reader', () => {
     expect(Speech.speak).toHaveBeenCalledTimes(2);
     next();
     hearPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
+    // In front of the words, and in the bar, where it always shows.
+    const stops = screen.getAllByRole('button', { name: 'Stop reading' });
+    expect(stops).toHaveLength(2);
+    fireEvent.click(stops[1]!);
     next();
     expect(Speech.speak).toHaveBeenCalledTimes(3);
   });

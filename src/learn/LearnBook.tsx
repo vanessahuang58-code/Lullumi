@@ -156,10 +156,10 @@ export function LearnBook({ book, name }: { readonly book: Book; readonly name: 
         <Stack gap="5">
           <PageTitle back="/learn">{story.title}</PageTitle>
           <Inline gap="3" align="center" wrap="nowrap">
+            <ReadToMe size="small" text={ask} />
             <Heading level="2" size="md" style={{ flexShrink: 1 }}>
               {ask}
             </Heading>
-            <ReadToMe size="small" text={ask} />
           </Inline>
           <Stack gap="3">
             {learnLevels.map((level, at) => (

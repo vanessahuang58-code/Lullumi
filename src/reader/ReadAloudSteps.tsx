@@ -260,7 +260,6 @@ function Practice({
         {word}
       </Text>
       <Inline gap="2" wrap="wrap" justify="center">
-        <SoundParts parts={soundParts(word)} />
         <Button
           tone="accent"
           variant="soft"
@@ -270,6 +269,7 @@ function Practice({
         >
           🔊
         </Button>
+        <SoundParts parts={soundParts(word)} />
       </Inline>
       <Button tone="accent" size="lg" style={styles.wide} onPress={onSaidIt}>
         🗣️ I said it!

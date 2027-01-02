@@ -1,5 +1,6 @@
-import { Stack, Text } from '@reactive/silk-native';
+import { Inline, Stack, Text } from '@reactive/silk-native';
 import type { ReactNode } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { Glass } from './Glass';
 import { GlowHeading } from './GlowHeading';
@@ -37,12 +38,16 @@ export function NoticeCard({
         <GlowHeading level={level} size={level === '1' ? 'lg' : 'md'}>
           {heading}
         </GlowHeading>
-        <Text role="body" tone="secondary">
-          {text}
-        </Text>
-        {spoken ? <ReadToMe size="small" text={`${heading}. ${text}`} /> : null}
+        <Inline gap="3" align="center" justify="center" wrap="nowrap">
+          {spoken ? <ReadToMe size="small" text={`${heading}. ${text}`} /> : null}
+          <Text role="body" tone="secondary" style={styles.shrink}>
+            {text}
+          </Text>
+        </Inline>
         {children}
       </Stack>
     </Glass>
   );
 }
+
+const styles = StyleSheet.create({ shrink: { flexShrink: 1 } });

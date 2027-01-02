@@ -35,6 +35,14 @@ export function GoalCard({
       : 'Win a present';
   return (
     <View style={[goalPaper, styles.goal, on && styles.goalOn, done && styles.goalDone]}>
+      <View>
+        <ReadToMe
+          size="small"
+          text={goalWords(now)}
+          sound={goalSound(now)}
+          label={`Read this goal out loud: ${title}`}
+        />
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${title}. ${win}. ${at} of ${of} done${on ? '. Your goal now' : ''}`}
@@ -75,14 +83,6 @@ export function GoalCard({
           )}
         </View>
       </Pressable>
-      <View>
-        <ReadToMe
-          size="small"
-          text={goalWords(now)}
-          sound={goalSound(now)}
-          label={`Read this goal out loud: ${title}`}
-        />
-      </View>
     </View>
   );
 }
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
   },
   small: { fontSize: 15, lineHeight: 20, color: schemeSurfaces.light.textPrimary, flexShrink: 1 },
   // Clipped, or an iPhone shows square corners behind the round ones.
-  goal: { flexDirection: 'row', alignItems: 'center', paddingRight: 12, overflow: 'hidden' },
+  goal: { flexDirection: 'row', alignItems: 'center', paddingLeft: 12, overflow: 'hidden' },
   goalOn: {
     borderColor: reward.picked,
     boxShadow: reward.pickedGlow,

@@ -1,4 +1,5 @@
 import { Stack } from '@reactive/silk-native';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { tokens } from '@/reading/words';
@@ -52,6 +53,7 @@ export function BookPages({
   onWord,
   markNewWords,
   saved,
+  hear,
 }: {
   readonly pages: readonly PageShown[];
   readonly look: BookLook;
@@ -60,6 +62,8 @@ export function BookPages({
   readonly onWord: ((word: string, printed: string) => void) | undefined;
   readonly markNewWords: boolean;
   readonly saved: ReadonlySet<string>;
+  /** The button that reads the pages aloud, in front of their first sentence. */
+  readonly hear: ReactNode;
 }) {
   const paintings = pages.map(({ picture, details, label }) => (
     <MovingPicture
@@ -75,7 +79,7 @@ export function BookPages({
 
   const beside = look === 'chapter' || (look === 'open' && pages.length === 1);
 
-  const words = pages.map(({ label, line, text }) => (
+  const words = pages.map(({ label, line, text }, at) => (
     <Stack key={label} gap="4">
       {[line, text].map((part, i) => {
         if (part === undefined) return null;
@@ -88,6 +92,7 @@ export function BookPages({
             saved={saved}
             secondary={i === 0}
             big={beside}
+            lead={at === 0 && i === (line === undefined ? 1 : 0) ? hear : undefined}
           />
         );
       })}

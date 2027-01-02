@@ -147,15 +147,15 @@ function Boxes({
     return (
       <Stack gap="4" align="center" style={styles.full}>
         <Inline gap="3" align="center" justify="center" wrap="nowrap">
-          <Text role="heading" style={[styles.center, styles.shrink]} aria-live="polite">
-            {words.won(won.name)}
-          </Text>
           <ReadToMe
             size="small"
             language={language}
             text={words.won(won.name)}
             label={words.readItToMe}
           />
+          <Text role="heading" style={[styles.center, styles.shrink]} aria-live="polite">
+            {words.won(won.name)}
+          </Text>
         </Inline>
         <Animated.View style={[styles.reveal, !still && moving.popIn]}>
           <Animated.View aria-hidden style={[styles.light, !still && moving.shine]} />
@@ -203,23 +203,25 @@ function Boxes({
         : words.themes[reason];
   return (
     <Stack gap="4" align="center" style={styles.full}>
-      <Text role="heading" style={styles.center}>
-        {words.youGotOne}
-      </Text>
-      {why ? (
-        <Text role="body" style={styles.center}>
-          {why}
-        </Text>
-      ) : null}
       <Inline gap="3" align="center" justify="center" wrap="nowrap">
-        <Text role="label">{words.pickABox}</Text>
         <ReadToMe
           size="small"
           language={language}
           text={[words.youGotOne, why, words.pickABox].filter(Boolean).join(' ')}
           label={words.readItToMe}
         />
+        <Text role="heading" style={[styles.center, styles.shrink]}>
+          {words.youGotOne}
+        </Text>
       </Inline>
+      {why ? (
+        <Text role="body" style={styles.center}>
+          {why}
+        </Text>
+      ) : null}
+      <Text role="label" style={styles.center}>
+        {words.pickABox}
+      </Text>
       <View style={styles.boxes}>
         {prizes.map((prize, i) => (
           <Animated.View

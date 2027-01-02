@@ -65,10 +65,10 @@ export function WordQuiz({
     <GameShell onBack={onLevels} game={game} at={round.of} of={round.of}>
       <Stack gap="5" align="center">
         <Inline gap="3" align="center" justify="center" wrap="nowrap">
+          <ReadToMe size="small" text={ending} />
           <Heading level="2" size="md" style={styles.ending}>
             {ending}
           </Heading>
-          <ReadToMe size="small" text={ending} />
         </Inline>
         {won && !hasPrize ? (
           <ClawMachine
