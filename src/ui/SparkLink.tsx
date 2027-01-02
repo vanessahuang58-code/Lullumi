@@ -17,8 +17,8 @@ interface Look {
   readonly snug?: boolean;
   /** Gold, to stand out beside other buttons. */
   readonly gold?: boolean;
-  /** Pale with a black edge, for the way back. */
-  readonly inked?: boolean;
+  /** Fills its half of a row, taller, so long words can take two lines. */
+  readonly half?: boolean;
   /** Its letters, where a page has its own. */
   readonly family?: string;
 }
@@ -50,7 +50,7 @@ export function SparkButton({
   silver = false,
   snug = false,
   gold = false,
-  inked = false,
+  half = false,
   family,
   children,
   ...rest
@@ -68,7 +68,7 @@ export function SparkButton({
       style={{
         ...(silver ? styles.silver : soft ? styles.soft : styles.spark),
         ...(gold && styles.gold),
-        ...(inked && styles.inked),
+        ...(half && styles.half),
         ...(snug && styles.snug),
       }}
     >
@@ -76,7 +76,7 @@ export function SparkButton({
         style={[
           silver ? styles.darkWords : soft ? styles.words : styles.lightWords,
           gold && styles.goldWords,
-          inked && styles.inkedWords,
+          half && styles.halfWords,
           snug && styles.snugWords,
           family !== undefined && { fontFamily: family },
         ]}
@@ -101,14 +101,14 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 18px 6px ${reward.wonGlow}, 0 0 44px 12px ${brand.starGlow}`,
   },
   goldWords: { fontSize: fluid(23, 1.6, 29), color: reward.titleEdge },
-  inked: {
-    backgroundImage: 'none',
-    backgroundColor: reward.wayBack,
-    borderWidth: 2.5,
-    borderColor: reward.wayBackEdge,
-    boxShadow: 'none',
+  half: { width: '100%', height: 72, justifyContent: 'center', paddingHorizontal: 10 },
+  // A flex box, so two lines are centered under each other.
+  halfWords: {
+    display: 'flex',
+    textAlign: 'center',
+    fontSize: fluid(17, 5.2, 21),
+    lineHeight: 26,
   },
-  inkedWords: { fontSize: fluid(17, 1.2, 22), color: brand.night },
   snugWords: { fontSize: fluid(15, 1.35, 24) },
   words,
   darkWords: { ...words, color: brand.night },

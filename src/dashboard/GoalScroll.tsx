@@ -61,18 +61,14 @@ export function GoalScroll({ onClose }: { readonly onClose: () => void }) {
   const rod = width * rodShape;
   return (
     <View style={styles.over} accessibilityViewIsModal>
-      <Pressable
-        accessibilityElementsHidden
-        aria-hidden
-        tabIndex={-1}
-        onPress={onClose}
-        style={StyleSheet.absoluteFill}
-      />
-      <ScrollView
-        style={styles.scroller}
-        contentContainerStyle={styles.middle}
-        pointerEvents="box-none"
-      >
+      <ScrollView style={styles.scroller} contentContainerStyle={styles.middle}>
+        <Pressable
+          accessibilityElementsHidden
+          aria-hidden
+          tabIndex={-1}
+          onPress={onClose}
+          style={StyleSheet.absoluteFill}
+        />
         <Animated.View style={[{ width }, ready ? !still && motion.dropping : styles.waiting]}>
           <Rod width={width} onHere={arrive} />
           <Animated.View

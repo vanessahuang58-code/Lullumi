@@ -29,7 +29,7 @@ const readOutLoud = {
   go: '🎤 Learn with a book',
   href: '/learn',
 } as const;
-const findABook = { go: '📖 Help me find a book', href: '/library' } as const;
+const findABook = { go: '📖 Help me find\u00a0a\u00a0book', href: '/library' } as const;
 
 export const goalInfo: Readonly<Record<GoalId, GoalInfo>> = {
   character: {

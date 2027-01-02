@@ -9,7 +9,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'assets/brand');
 mkdirSync(out, { recursive: true });
 
-// The app logo is Vanessa's drawing of the purple star pup reading on the moon
+// The app logo is Vanessa's picture of one smiling face over a book, half Lumi in the
+// sun and half Luna by the moon, so it says day and night alike (Vanessa, 2027-01-01)
 // (assets/brand/source/app-logo.png, a full-bleed square). Every size is cut from it.
 const sourceFile = join(root, 'assets/brand/source/app-logo.png');
 const sourceSize = 1254;
@@ -41,11 +42,13 @@ function svg({ crop = [0, 0, sourceSize], radius = 0 } = {}) {
 }
 
 // Full-bleed icon: iOS rounds the corners itself.
-const icon = svg();
+// Crops of the source picture: left, top and side in its pixels. This one leaves out its blank margin.
+const tile = [63, 40, 1130];
+const icon = svg({ crop: tile });
 // The logo on a rounded tile, for the app and the splash screen.
-const logo = svg({ radius: 0.225 });
-// The browser tab is tiny, so the favicon zooms in on the pup's face, star and book.
-const favicon = svg({ crop: [230, 190, 840], radius: 0.225 });
+const logo = svg({ crop: tile, radius: 0.225 });
+// The browser tab is tiny, so the favicon zooms in on the face and the book.
+const favicon = svg({ crop: [215, 262, 826], radius: 0.225 });
 
 function png(source, size, file, folder = out) {
   const r = new Resvg(source, { fitTo: { mode: 'width', value: size } });

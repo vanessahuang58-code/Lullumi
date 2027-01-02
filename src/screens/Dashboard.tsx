@@ -1,5 +1,5 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Text, useReducedMotion } from '@reactive/silk-native';
+import { useReducedMotion } from '@reactive/silk-native';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -8,9 +8,10 @@ import type { Account } from '@/account/session';
 import { meterOverCorners, sceneFor } from '@/dashboard/arch';
 import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
-import { clay, FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
+import { FloatingPlace } from '@/dashboard/FloatingPlace';
 import { Livens } from '@/ui/Livens';
 import { GoalBox, OpenGoal } from '@/dashboard/GoalBox';
+import { Name } from '@/dashboard/Name';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
 import { dashboard, openPlaces, placeWidth } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
@@ -20,11 +21,7 @@ import { checkGoals, getGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
-import { getReaderSettings } from '@/reader/settings';
-import { Puffy } from '@/ui/Puffy';
 import { StickerRow } from '@/stickers/StickerMeter';
-import { playful } from '@/theme/palette';
-import { useWide } from '@/ui/wide';
 
 const floating = Object.values(openPlaces);
 
@@ -139,31 +136,6 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   );
 }
 
-/** Whose planet it is: the child's first name, or until setup has one the email up to the @. */
-function Name({ account, time }: { readonly account: Account; readonly time: TimeOfDay }) {
-  const wide = useWide();
-  const { width } = useWindowDimensions();
-  const settings = useSuspense(getReaderSettings);
-  const name = settings.name.split(/\s/)[0] || account.email.split('@')[0]!;
-  // A long name gets smaller letters, so all of it fits beside the star count.
-  const size = Math.min(wide ? 58 : 34, (width - 150) / (name.length * 0.6));
-  return (
-    <Puffy look={clay(time, size, time === 'night' ? '#ffd0ae' : '#e8743b', '#ffb95c')}>
-      <Text
-        role="heading"
-        numberOfLines={1}
-        style={[
-          styles.name,
-          { fontSize: size, lineHeight: size * 1.2 },
-          lettering(time, size, '#ffb95c'),
-        ]}
-      >
-        {name}
-      </Text>
-    </Puffy>
-  );
-}
-
 const bands = [
   '255,120,140',
   '255,190,110',
@@ -209,11 +181,6 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 14,
     paddingHorizontal: 18,
-  },
-  name: {
-    flexShrink: 1,
-    fontFamily: playful,
-    fontWeight: 700,
   },
   goals: { position: 'absolute', left: 134, right: 74, bottom: 18, alignItems: 'center' },
   leftCorner: { position: 'absolute', left: 18, bottom: 18 },

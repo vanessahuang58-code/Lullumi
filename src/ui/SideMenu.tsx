@@ -1,16 +1,24 @@
-import { a11yState, Button, Pressable, Stack, Surface, useMotion } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Pressable,
+  Stack,
+  Surface,
+  Text,
+  useMotion,
+} from '@reactive/silk-native';
 import { Link, usePathname } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View, type PointerEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useSignedIn } from '@/account/useSignedIn';
-import { Logo } from '@/brand/Logo';
 import { dashboard } from '@/dashboard/places';
 import { infoPages } from '@/info/pages';
-import { brand } from '@/theme/palette';
+import { brand, display } from '@/theme/palette';
 
 import { buttonGlow } from './buttonGlow';
+import { glow } from './GlowHeading';
 import { LightsUp } from './LightsUp';
 import { tapSize } from './tapSize';
 import { useEscape } from './useEscape';
@@ -88,7 +96,7 @@ export function SideMenu() {
           <Surface elevation="flat" radius="none" style={styles.surface}>
             <Stack gap="2">
               <View style={styles.top}>
-                <LightsUp light="violet" style={styles.logo}>
+                <LightsUp light="violet" style={styles.site}>
                   <Link href="/" asChild>
                     <Pressable
                       onPress={close}
@@ -96,7 +104,9 @@ export function SideMenu() {
                       accessibilityRole="link"
                       accessibilityLabel="Lullumi home"
                     >
-                      <Logo size={64} />
+                      <Text accessible={false} style={[glow, styles.name]}>
+                        Lullumi
+                      </Text>
                     </Pressable>
                   </Link>
                 </LightsUp>
@@ -196,9 +206,9 @@ const styles = StyleSheet.create({
     borderColor: brand.glassEdge,
     boxShadow: `0 0 48px ${brand.violetGlow}`,
   },
-  top: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-  // The logo's own corners, so the light follows them.
-  logo: { borderRadius: 14, marginLeft: 8, marginBottom: 8 },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  site: { borderRadius: 14, marginBottom: 8 },
+  name: { fontFamily: display, fontSize: 36, lineHeight: 48, paddingHorizontal: 12 },
   // Fills the box that glows.
   tab: { width: '100%', justifyContent: 'flex-start' },
 });

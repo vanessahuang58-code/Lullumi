@@ -91,6 +91,7 @@ describe('Dashboard', () => {
     mockSession = null;
     mockFront = true;
     act(() => setSoundsOff(false));
+    forget('reader-settings');
   });
 
   it('leads a signed-in family to everything', async () => {
@@ -105,6 +106,19 @@ describe('Dashboard', () => {
     expect(screen.getByRole('link', { name: 'Parent controls' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Settings' })).toBeTruthy();
     expect(screen.getByRole('link', { name: '0 stars. See my goals to win more' })).toBeTruthy();
+  });
+
+  it('turns the name another color at each tap, and remembers it', async () => {
+    save('reader-settings', { name: 'Maya Lee' });
+    mockSession = { user: parent };
+    await open('dashboard');
+    const name = screen.getByRole('button', { name: 'Maya' });
+    const color = () => loadSaved<{ nameColor?: string }>('reader-settings')?.nameColor;
+    for (const next of ['pink', 'gold', 'mint', 'sky', 'lilac', 'peach', 'pink']) {
+      fireEvent.click(name);
+      await act(async () => {});
+      expect(color()).toBe(next);
+    }
   });
 
   it('shows the stickers won, and leads to the sticker page', async () => {
@@ -130,7 +144,8 @@ describe('Dashboard', () => {
     expect(screen.queryByRole('heading', { name: 'My goal' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next: / }));
     expect(screen.getByRole('heading', { name: 'My goal' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Back to my planet' }));
+    expect(screen.queryByRole('button', { name: 'Back to my planet' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close my goal' }));
     expect(screen.queryByRole('heading', { name: 'My goal' })).toBeNull();
   });
 
@@ -255,6 +270,15 @@ describe('Dashboard', () => {
     expect(mockSay).toHaveBeenLastCalledWith(expect.stringMatching(/^Finish your first book\. /));
     mockHush.mockClear();
     fireEvent.click(screen.getByRole('button', { name: 'Close my goals' }));
+    expect(mockHush).toHaveBeenCalled();
+  });
+
+  it('stops reading when the goal in the box is picked', async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next/ }));
+    mockHush.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /Your goal now$/ }));
     expect(mockHush).toHaveBeenCalled();
   });
 

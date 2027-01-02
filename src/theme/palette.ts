@@ -144,9 +144,6 @@ export const reward = {
   meterTrack: 'rgba(255, 255, 255, 0.28)',
   star: '#ffc23d',
   wonPaper: '#fff3cf',
-  /** The paler button beside a gold one, for the way back, and its edge (Vanessa: "should be black"). */
-  wayBack: '#e4dffb',
-  wayBackEdge: '#000000',
   /** A button to press first. */
   gold: 'linear-gradient(180deg, #ffe9a6, #ffc23d 60%, #ffab3d)',
   wonGlow: 'rgba(255, 224, 143, 0.8)',
@@ -320,4 +317,14 @@ export const party = {
   pink: '#ffb0cf',
   blue: '#a5e3ff',
   mint: '#b5f0d3',
+} as const;
+
+/** The colors of the child's name on the dashboard: its letters by night and by day, and the light behind them. */
+export const nameColors = {
+  peach: { night: '#ffd0ae', day: '#e8743b', glow: '#ffb95c' },
+  pink: { night: '#ffc4e0', day: '#d9519a', glow: '#ff8ccf' },
+  gold: { night: '#ffe49a', day: '#cf8412', glow: '#ffcb52' },
+  mint: { night: '#b4f3d8', day: '#1c957b', glow: '#4fdcb6' },
+  sky: { night: '#bfe0ff', day: '#3579cf', glow: '#68b4ff' },
+  lilac: { night: '#dccdff', day: '#7a59d6', glow: '#a98bff' },
 } as const;
