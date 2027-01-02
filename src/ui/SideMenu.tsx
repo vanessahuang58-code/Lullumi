@@ -1,4 +1,12 @@
-import { a11yState, Button, Pressable, Stack, Surface, useMotion } from '@reactive/silk-native';
+import {
+  a11yState,
+  Button,
+  Pressable,
+  Stack,
+  Surface,
+  Text,
+  useMotion,
+} from '@reactive/silk-native';
 import { Link, usePathname } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View, type PointerEvent } from 'react-native';
@@ -7,9 +15,10 @@ import Animated from 'react-native-reanimated';
 import { useSignedIn } from '@/account/useSignedIn';
 import { dashboard } from '@/dashboard/places';
 import { infoPages } from '@/info/pages';
-import { brand } from '@/theme/palette';
+import { brand, display } from '@/theme/palette';
 
 import { buttonGlow } from './buttonGlow';
+import { glow } from './GlowHeading';
 import { LightsUp } from './LightsUp';
 import { tapSize } from './tapSize';
 import { useEscape } from './useEscape';
@@ -86,13 +95,27 @@ export function SideMenu() {
         >
           <Surface elevation="flat" radius="none" style={styles.surface}>
             <Stack gap="2">
-              <View>
+              <View style={styles.top}>
+                <LightsUp light="violet" style={styles.site}>
+                  <Link href="/" asChild>
+                    <Pressable
+                      onPress={close}
+                      tabIndex={open ? 0 : -1}
+                      accessibilityRole="link"
+                      accessibilityLabel="Lullumi home"
+                    >
+                      <Text accessible={false} style={[glow, styles.name]}>
+                        Lullumi
+                      </Text>
+                    </Pressable>
+                  </Link>
+                </LightsUp>
                 <Button
                   variant="ghost"
                   tone="neutral"
                   size="sm"
                   accessibilityLabel="Close the menu"
-                  style={[tapSize.least, styles.close]}
+                  style={tapSize.least}
                   tabIndex={open ? 0 : -1}
                   onPress={close}
                 >
@@ -183,7 +206,9 @@ const styles = StyleSheet.create({
     borderColor: brand.glassEdge,
     boxShadow: `0 0 48px ${brand.violetGlow}`,
   },
-  close: { alignSelf: 'flex-end' },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  site: { borderRadius: 14, marginBottom: 8 },
+  name: { fontFamily: display, fontSize: 36, lineHeight: 48, paddingHorizontal: 12 },
   // Fills the box that glows.
   tab: { width: '100%', justifyContent: 'flex-start' },
 });
