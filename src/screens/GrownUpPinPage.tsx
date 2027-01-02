@@ -7,7 +7,7 @@ import { nextPage } from '@/account/nextPage';
 import { accountsReady } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
-import { EnterPin, GrownUpGate, MakePin } from '@/grownUpPin/GrownUpGate';
+import { EnterPin, GrownUpGate, MakePin, SignInFirst } from '@/grownUpPin/GrownUpGate';
 import { hasPin, mayPickPin, pinOwner, resettingPin } from '@/grownUpPin/pin';
 import { BackButton } from '@/ui/BackButton';
 import { Page } from '@/ui/Page';
@@ -50,6 +50,9 @@ export function GrownUpPinPage() {
           <Waiting text="One moment…" />
         ) : pickNew || showItsYou ? (
           <MakePin onDone={done} replacing={oldTyped} />
+        ) : accountsReady && email === undefined && hasPin() ? (
+          // Changing the PIN needs the grown-up signed in, like picking one.
+          <SignInFirst title="Change your grown-up PIN" />
         ) : !hasPin() ? (
           // No PIN and nobody signed in: they sign in first.
           <GrownUpGate onPass={done} />
@@ -61,7 +64,11 @@ export function GrownUpPinPage() {
                 that account.
               </Text>
             ) : null}
-            <EnterPin title="Change your grown-up PIN" onPass={() => setOldTyped(true)} />
+            <EnterPin
+              title="Change your grown-up PIN"
+              onPass={() => setOldTyped(true)}
+              onNewPin={done}
+            />
           </>
         )}
       </Stack>

@@ -117,7 +117,8 @@ export type PinCheck =
  */
 export function checkPin(pin: string, now = Date.now()): PinCheck {
   const saved = savedPin();
-  if (!saved) return { ok: true };
+  // No PIN to match (it went away in another tab): nothing opens.
+  if (!saved) return { ok: false, triesLeft: freeTries, waitMs: 0 };
   const waitMs = Math.max(0, saved.waitUntil - now);
   if (waitMs > 0) return { ok: false, triesLeft: 0, waitMs };
   if (scramble(pin, saved.salt) === saved.hash) {

@@ -88,15 +88,28 @@ function Setup() {
   const pickPin = mayPickPin(accountsReady, account.signedIn ? account.email : undefined);
   // A PIN needs a signed-in grown-up: one who skipped signing in picks it later.
   const pinStep = pickPin || hasPin() || account.signedIn;
+  // A device that has a PIN asks for it first, before anything a grown-up says yes to.
+  const [pinFirst] = useState(() => hasPin() && !pickPin);
   const [asked, setStep] = useState<Step>(
-    !backFromSignIn ? 'who' : !agreedToPromise(saved) ? 'promise' : pinStep ? 'pin' : 'child',
+    !backFromSignIn
+      ? 'who'
+      : pinFirst
+        ? 'pin'
+        : !agreedToPromise(saved)
+          ? 'promise'
+          : pinStep
+            ? 'pin'
+            : 'child',
   );
+  const grownUp = () => setStep(pinFirst ? 'pin' : 'promise');
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
   // Skipping sign-in skips the PIN too: it is picked later, once signed in.
   const step = asked === 'pin' && !pinStep ? 'child' : asked;
   const [needsAccount] = useState(accountsReady && !account.signedIn);
-  const grownUpSteps = allGrownUpSteps.filter(
+  const grownUpSteps = (
+    pinFirst ? (['pin', 'promise', 'account', 'child', 'goals'] as const) : allGrownUpSteps
+  ).filter(
     (s) =>
       (s !== 'account' || needsAccount) &&
       // Counted until the grown-up signs in or skips it, so the step numbers don't jump.
@@ -139,10 +152,8 @@ function Setup() {
             Grown-up setup · step {at + 1} of {grownUpSteps.length}
           </Text>
         ) : null}
-        {step === 'who' ? (
-          <Who onGrownUp={() => setStep('promise')} onKid={() => setStep('kid')} />
-        ) : null}
-        {step === 'kid' ? <GetAGrownUp onHere={() => setStep('promise')} /> : null}
+        {step === 'who' ? <Who onGrownUp={grownUp} onKid={() => setStep('kid')} /> : null}
+        {step === 'kid' ? <GetAGrownUp onHere={grownUp} /> : null}
         {step === 'promise' ? (
           <OurPromise
             agreed={agreedToPromise(family)}
@@ -151,7 +162,7 @@ function Setup() {
               const agreed = withConsent(family, new Date());
               setFamily(agreed);
               void ctrl.fetch(saveConsent, agreed);
-              setStep(needsAccount ? 'account' : 'pin');
+              setStep(needsAccount ? 'account' : pinFirst ? 'child' : 'pin');
             }}
           />
         ) : null}
@@ -159,7 +170,7 @@ function Setup() {
           <GrownUpAccount
             consentedAt={family.consentedAt}
             onBack={() => setStep('promise')}
-            onDone={() => setStep('pin')}
+            onDone={() => setStep(pinFirst ? 'child' : 'pin')}
           />
         ) : null}
         {step === 'pin' ? (
@@ -168,7 +179,14 @@ function Setup() {
             <MakePin onDone={() => setStep('child')} />
           ) : (
             // Setup again on a device that has a PIN: it opens with that PIN.
-            <EnterPin title="Welcome back, grown-up" onPass={() => setStep('child')} />
+            <EnterPin
+              title="Welcome back, grown-up"
+              onPass={() =>
+                setStep(
+                  pinFirst && !(backFromSignIn && agreedToPromise(family)) ? 'promise' : 'child',
+                )
+              }
+            />
           )
         ) : null}
         {step === 'child' ? (

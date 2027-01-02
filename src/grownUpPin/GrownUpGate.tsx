@@ -2,14 +2,16 @@ import { useController } from '@data-client/react';
 import { Button, Heading, Inline, Stack, Text } from '@reactive/silk-native';
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useEffect, useReducer, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { PasswordField } from '@/account/PasswordField';
 import {
   type Account,
   accountsReady,
   confirmPassword,
+  googleReady,
   logOut,
+  remembersLogin,
   startGoogle,
 } from '@/account/session';
 import { useKnownAccount } from '@/account/useSignedIn';
@@ -67,9 +69,12 @@ export function GrownUpGate({
 export function EnterPin({
   title,
   onPass,
+  onNewPin = onPass,
 }: {
   readonly title?: string;
   readonly onPass: () => void;
+  /** After Forgot, once the new PIN is picked; `onPass` unless said. */
+  readonly onNewPin?: () => void;
 }) {
   const w = usePinWords();
   const [note, setNote] = useState('');
@@ -83,7 +88,9 @@ export function EnterPin({
     return () => clearTimeout(timer);
   }, [waitMs]);
 
-  if (forgot) return <ForgotPin onBack={() => setForgot(false)} onPass={onPass} />;
+  if (forgot) return <ForgotPin onBack={() => setForgot(false)} onPass={onNewPin} />;
+  // The PIN went away (another tab): a new one is picked, as on a device without.
+  if (!hasPin()) return <MakePin onDone={onNewPin} />;
 
   return (
     <Stack gap="4" align="center">
@@ -132,14 +139,14 @@ function NoPinYet({ onDone }: { readonly onDone: () => void }) {
 }
 
 /** A device with no PIN yet: the grown-up signs in, then picks one, so a child can't. */
-function SignInFirst() {
+export function SignInFirst({ title }: { readonly title?: string }) {
   const w = usePinWords();
   const router = useRouter();
   const here = useHere();
   return (
     <Stack gap="4" align="center">
       <Heading level="2" size="md" style={styles.center}>
-        {w.makeTitle}
+        {title ?? w.makeTitle}
       </Heading>
       <Text role="body" tone="secondary" style={styles.center}>
         {w.signInFirst}
@@ -172,6 +179,7 @@ function ShowItsYou({
 }) {
   const w = usePinWords();
   const ctrl = useController();
+  const router = useRouter();
   const here = useHere();
   const [password, setPassword] = useState('');
   const [note, setNote] = useState('');
@@ -185,9 +193,18 @@ function ShowItsYou({
     }
     onDone();
   });
+  const [logInAgain, switching] = useSubmit(async () => {
+    beforeLeaving?.();
+    try {
+      await ctrl.fetch(logOut);
+    } finally {
+      router.replace({ pathname: '/login', params: { next: here } });
+    }
+  });
   const [toGoogle, leaving] = useSubmit(async () => {
     beforeLeaving?.();
-    await startGoogle({ next: here });
+    // The same Remember me the grown-up picked when they logged in.
+    await startGoogle({ next: here, rememberMe: remembersLogin() });
   });
   return (
     <Stack gap="4" align="center">
@@ -210,11 +227,24 @@ function ShowItsYou({
             {w.confirm}
           </Button>
         </Stack>
-      ) : (
-        <Button tone="accent" size="lg" disabled={leaving} onPress={toGoogle}>
-          {w.google}
+      ) : null}
+      <Inline gap="3" justify="center" wrap="wrap">
+        {googleReady && onWeb ? (
+          <Button
+            variant={account.hasPassword ? 'soft' : 'solid'}
+            tone="accent"
+            size="lg"
+            disabled={leaving}
+            onPress={toGoogle}
+          >
+            {w.google}
+          </Button>
+        ) : null}
+        {/* Forgot the password too: they log in another way, or make a new password by email. */}
+        <Button variant="ghost" tone="neutral" size="lg" disabled={switching} onPress={logInAgain}>
+          {w.logInAgain}
         </Button>
-      )}
+      </Inline>
       {note ? <PinNote>{note}</PinNote> : null}
     </Stack>
   );
@@ -311,7 +341,9 @@ export function MakePin({
   const [, recheck] = useReducer((n: number) => n + 1, 0);
   // A pad left open under another page, after a PIN was picked there, asks for that PIN instead.
   const email = account?.signedIn ? account.email : undefined;
-  const allowed = () => replacing || mayPickPin(accountsReady, email);
+  // Changing it needs the old PIN and, with accounts open, a signed-in grown-up too.
+  const allowed = () =>
+    (replacing && (!accountsReady || email !== undefined)) || mayPickPin(accountsReady, email);
   if (!allowed()) {
     const owner = pinOwner();
     const theirs = !owner || owner === account?.email.toLowerCase();
@@ -373,6 +405,9 @@ export function withQuery(
   const text = query.toString();
   return text ? `${path}?${text}` : path;
 }
+
+/** Google sign-in works on the website only. */
+const onWeb = Platform.OS === 'web';
 
 const styles = StyleSheet.create({
   wide: { alignSelf: 'stretch' },

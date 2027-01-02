@@ -3,7 +3,7 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 
 import { FamilyProfile, saveConsent } from '@/family/profile';
 import { promiseVersion } from '@/family/promise';
-import { forgetPin } from '@/grownUpPin/pin';
+import { forgetPin, pinOwner } from '@/grownUpPin/pin';
 import { forget, forNow, loadSaved, save } from '@/storage/device';
 
 import { appleSignInOn, googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
@@ -338,14 +338,16 @@ export const logOut = new Endpoint(
 export const deleteAccount = new Endpoint(
   async () => {
     if (!accountsReady) throw new AccountProblem('Accounts aren’t open yet.');
+    const before = await accounts().auth.getSession();
+    const leaving = before?.data?.session?.user.email?.toLowerCase();
     const { error } = await accounts().rpc('delete_my_account');
     if (error) throw explain(error);
     // Before the sign-out, which can fail: the OK ends with the account.
     const family = await saveConsent({ consentedAt: '', consentVersion: '' });
     forget(emailName);
     forgetSignIn();
-    // The PIN belonged to the account: the next grown-up signs in and picks a new one.
-    forgetPin();
+    // A PIN this account made goes with it: the next grown-up signs in and picks a new one.
+    if (leaving && pinOwner() === leaving) forgetPin();
     const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
     if (signOutError && (await isSignedIn()))
       throw new AccountProblem('Your account is deleted. Please reload the page to finish.');

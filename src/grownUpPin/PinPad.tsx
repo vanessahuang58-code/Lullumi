@@ -45,18 +45,22 @@ export function PinPad({
     const target = event.target as { tagName?: string; isContentEditable?: boolean } | null;
     if (target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName ?? ''))
       return;
-    // A page left open under another keeps its pad, hidden: only a pad in view takes keys.
-    const shown = dots.current;
-    if (!shown || shown.checkVisibility?.() === false) return;
+    // A page left open under another keeps its pad, hidden: only the newest pad in view takes keys.
+    const inView = openPads.filter((pad) => pad.current?.checkVisibility?.() !== false);
+    if (inView.at(-1) !== dots) return;
     if (event.key === 'Backspace') press('back');
     else if (/^[0-9]$/.test(event.key)) press(event.key);
     else return;
     event.preventDefault();
   });
   useEffect(() => {
+    openPads.push(dots);
     const listen = (event: KeyboardEvent) => onKey(event);
     globalThis.addEventListener?.('keydown', listen);
-    return () => globalThis.removeEventListener?.('keydown', listen);
+    return () => {
+      globalThis.removeEventListener?.('keydown', listen);
+      openPads.splice(openPads.indexOf(dots), 1);
+    };
   }, []);
 
   return (
@@ -111,6 +115,11 @@ export function PinNote({ children }: { readonly children: string }) {
     </Inline>
   );
 }
+
+type PadRef = { readonly current: { checkVisibility?: () => boolean } | null };
+
+/** Every pad on the page, oldest first, so a typed digit goes to one only. */
+const openPads: PadRef[] = [];
 
 const styles = StyleSheet.create({
   center: { textAlign: 'center' },

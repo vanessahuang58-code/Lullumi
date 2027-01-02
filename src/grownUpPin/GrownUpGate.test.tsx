@@ -2,12 +2,19 @@ import { DataProvider } from '@data-client/react';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import { forgetSignIn, noteSignIn } from '@/account/freshSignIn';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 
 import { GrownUpGate, MakePin, withQuery } from './GrownUpGate';
 import { forgetPin, pinOwner, resettingPin, setPin } from './pin';
 
 const mockReplace = jest.fn();
+let mockAccount: object | undefined;
+jest.mock('@/account/useSignedIn', () => {
+  const actual =
+    jest.requireActual<typeof import('@/account/useSignedIn')>('@/account/useSignedIn');
+  return { ...actual, useKnownAccount: () => mockAccount ?? actual.useKnownAccount() };
+});
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   ...jest.requireActual<object>('expo-router'),
@@ -36,6 +43,8 @@ describe('GrownUpGate', () => {
     setPin('2468');
   });
   afterEach(() => {
+    mockAccount = undefined;
+    forgetSignIn();
     jest.restoreAllMocks();
     forgetPin();
   });
@@ -75,10 +84,12 @@ describe('GrownUpGate', () => {
 
   it('starts again when the second PIN doesn’t match', () => {
     forgetPin();
+    mockAccount = { signedIn: true, email: 'mom@example.com', hasPassword: true };
+    noteSignIn('mom@example.com');
     render(
       <DataProvider>
         <ThemeRoot>
-          <MakePin onDone={jest.fn()} replacing />
+          <MakePin onDone={jest.fn()} />
         </ThemeRoot>
       </DataProvider>,
     );
