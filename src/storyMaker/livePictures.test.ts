@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 
 import { AvatarLook } from '@/avatar/look';
 import { promiseVersion } from '@/family/promise';
+import { forgetPin, setPin } from '@/grownUpPin/pin';
 import { forget, save } from '@/storage/device';
 
 import { picturesName, starName } from './endpoints';
@@ -138,7 +139,11 @@ describe('who stars in the pictures', () => {
   const madeUp = (id: string) => paintedChild({ id, mood: 'daytime' });
   const agree = (consentVersion: string) =>
     save('family', { consentedAt: '2026-12-29T10:00:00Z', consentVersion });
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    // A signed-in grown-up picked the PIN.
+    setPin('2468', 'mom@example.com');
+  });
 
   it("is the family's own character once a grown-up agreed to today's promise", async () => {
     agree(promiseVersion);
@@ -164,6 +169,14 @@ describe('who stars in the pictures', () => {
 
   it('sends nothing for a visitor whose grown-up never agreed', async () => {
     expect(await mayPaint()).toBe(false);
+  });
+
+  it('sends nothing until a signed-in grown-up picked the PIN, so a child can’t give the OK', async () => {
+    forgetPin();
+    agree(promiseVersion);
+    expect(await mayPaint()).toBe(false);
+    setPin('2468', 'mom@example.com');
+    expect(await mayPaint()).toBe(true);
   });
 
   it('is a made-up child again once the OK is taken back, also in a book already begun', async () => {

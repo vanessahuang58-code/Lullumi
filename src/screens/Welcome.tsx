@@ -34,7 +34,8 @@ import {
   type Goal,
 } from '@/family/profile';
 import { EnterPin, MakePin } from '@/grownUpPin/GrownUpGate';
-import { hasPin, resettingPin } from '@/grownUpPin/pin';
+import { hasPin, mayPickPin } from '@/grownUpPin/pin';
+import { usePinVersion } from '@/grownUpPin/pinChanges';
 import { getModeSettings } from '@/modes/settings';
 import { NameSoundBox } from '@/nameSound/NameSoundBox';
 import { PrivacyLink } from '@/privacy/PrivacyLink';
@@ -77,24 +78,55 @@ export function Welcome() {
 }
 
 function Setup() {
+  'use no memo';
+  usePinVersion();
   const saved = useSuspense(getFamilyProfile);
   const ctrl = useController();
   const router = useRouter();
   const account = useSuspense(getAccount);
+  // Every book, the story maker and the grown-ups area read the name and grade from here.
+  const reader = useSuspense(getReaderSettings);
   // Back from signing in with Google, setup goes on where the grown-up left it.
   const { from } = useLocalSearchParams<{ from?: string }>();
   const backFromSignIn = from === 'account' && account.signedIn;
   // A PIN to pick: none on this device yet, or a signed-in parent who forgot theirs.
-  const [pickPin] = useState(() => !hasPin() || (resettingPin() && account.signedIn));
-  const [step, setStep] = useState<Step>(
-    !backFromSignIn ? 'who' : !agreedToPromise(saved) ? 'promise' : pickPin ? 'pin' : 'child',
+  const pickPin = mayPickPin(accountsReady, account.signedIn ? account.email : undefined);
+  // A PIN needs a signed-in grown-up: one who skipped signing in picks it later.
+  // A device that has a PIN asks for it first, before anything a grown-up says yes to. So does
+  // one set up before with no PIN yet: setup again signs the grown-up in and picks one first.
+  const [pinFirst] = useState(() => (hasPin() && !pickPin) || (!hasPin() && saved.done));
+  const pinStep = pickPin || hasPin() || account.signedIn || pinFirst;
+  const [asked, setStep] = useState<Step>(
+    !backFromSignIn
+      ? 'who'
+      : pinFirst
+        ? 'pin'
+        : !agreedToPromise(saved)
+          ? 'promise'
+          : pinStep
+            ? 'pin'
+            : 'child',
   );
+  const grownUp = () => setStep(pinFirst ? 'pin' : 'promise');
   // Asked once accounts are open; a parent who signs in here or elsewhere skips it.
   const canMakeCharacter = !accountsReady || account.signedIn;
-  const [needsAccount] = useState(accountsReady && !account.signedIn);
-  const grownUpSteps = needsAccount
-    ? allGrownUpSteps
-    : allGrownUpSteps.filter((s) => s !== 'account');
+  // Skipping sign-in skips the PIN too: it is picked later, once signed in.
+  const step = asked === 'pin' && !pinStep ? 'child' : asked;
+  // Counted from when setup opened, so the step numbers don't jump; a device set up before with
+  // no PIN signs in at the PIN step instead.
+  const [askedForAccount] = useState(
+    () => accountsReady && !account.signedIn && !(pinFirst && !hasPin()),
+  );
+  // Signed in since setup opened (from the PIN step, say): no account step after all.
+  const needsAccount = askedForAccount && !account.signedIn;
+  const grownUpSteps = (
+    pinFirst ? (['pin', 'promise', 'account', 'child', 'goals'] as const) : allGrownUpSteps
+  ).filter(
+    (s) =>
+      (s !== 'account' || askedForAccount) &&
+      // Counted until the grown-up signs in or skips it, so the step numbers don't jump.
+      (s !== 'pin' || pinStep || ['who', 'kid', 'promise', 'account'].includes(asked)),
+  );
   const [family, setFamily] = useState<FamilyValues>({
     birthMonth: saved.birthMonth,
     birthYear: saved.birthYear,
@@ -102,8 +134,6 @@ function Setup() {
     consentedAt: saved.consentedAt,
     consentVersion: saved.consentVersion,
   });
-  // Every book, the story maker and the grown-ups area read the name and grade from here.
-  const reader = useSuspense(getReaderSettings);
   const [child, setChild] = useState<ChildSettings>({
     name: reader.name,
     nameSound: reader.nameSound,
@@ -122,6 +152,8 @@ function Setup() {
     setStep('handover');
   });
 
+  // Past the PIN: the promise when the PIN came first, else the child.
+  const afterPin = () => setStep(pinFirst ? 'promise' : 'child');
   const at = grownUpSteps.indexOf(step);
   return (
     // Each step opens at its top, however far down the last one was read.
@@ -132,10 +164,8 @@ function Setup() {
             Grown-up setup · step {at + 1} of {grownUpSteps.length}
           </Text>
         ) : null}
-        {step === 'who' ? (
-          <Who onGrownUp={() => setStep('promise')} onKid={() => setStep('kid')} />
-        ) : null}
-        {step === 'kid' ? <GetAGrownUp onHere={() => setStep('promise')} /> : null}
+        {step === 'who' ? <Who onGrownUp={grownUp} onKid={() => setStep('kid')} /> : null}
+        {step === 'kid' ? <GetAGrownUp onHere={grownUp} /> : null}
         {step === 'promise' ? (
           <OurPromise
             agreed={agreedToPromise(family)}
@@ -144,7 +174,7 @@ function Setup() {
               const agreed = withConsent(family, new Date());
               setFamily(agreed);
               void ctrl.fetch(saveConsent, agreed);
-              setStep(needsAccount ? 'account' : 'pin');
+              setStep(needsAccount ? 'account' : pinFirst ? 'child' : 'pin');
             }}
           />
         ) : null}
@@ -152,15 +182,16 @@ function Setup() {
           <GrownUpAccount
             consentedAt={family.consentedAt}
             onBack={() => setStep('promise')}
-            onDone={() => setStep('pin')}
+            onDone={() => setStep(pinFirst ? 'child' : 'pin')}
           />
         ) : null}
         {step === 'pin' ? (
-          pickPin ? (
-            <MakePin onDone={() => setStep('child')} />
+          // Signed in from before, with no PIN: MakePin has them show it's them first.
+          pickPin || !hasPin() ? (
+            <MakePin onDone={afterPin} />
           ) : (
             // Setup again on a device that has a PIN: it opens with that PIN.
-            <EnterPin title="Welcome back, grown-up" onPass={() => setStep('child')} />
+            <EnterPin title="Welcome back, grown-up" onPass={afterPin} />
           )
         ) : null}
         {step === 'child' ? (
@@ -416,7 +447,8 @@ function AboutChild({
           name={child.name}
           value={child.nameSound}
           onChange={(nameSound) => onChild({ ...child, nameSound })}
-          grownUpHere
+          // A grown-up who signed in and picked a PIN is here; one who skipped is asked at the mic.
+          grownUpHere={!accountsReady || hasPin()}
         />
       </Stack>
       <Stack gap="2">

@@ -3,7 +3,7 @@ import { Button, Stack, Text } from '@reactive/silk-native';
 import { Link, Stack as Screen } from 'expo-router';
 import { useState } from 'react';
 
-import { GrownUpQuestion } from '@/family/GrownUpQuestion';
+import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { openSpookyBook } from '@/stories/spooky';
 import { NoticeCard } from '@/ui/Notice';
 
@@ -26,7 +26,7 @@ export function LockedBook({ id, title }: { readonly id: string; readonly title:
       >
         {asking ? (
           <Stack gap="3">
-            <GrownUpQuestion onPass={() => void ctrl.fetch(openSpookyBook, { book: id })} />
+            <GrownUpGate onPass={() => void ctrl.fetch(openSpookyBook, { book: id })} />
             <Text role="bodySm" tone="secondary">
               This opens only this book, and it stays open.
             </Text>

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 // jest.mock calls below run first, so this module sees an open account service.
 import { saveConsent } from '@/family/profile';
+import { hasPin, setPin } from '@/grownUpPin/pin';
 import { promiseVersion } from '@/family/promise';
 import { save } from '@/storage/device';
 
@@ -207,6 +208,20 @@ describe('deleteAccount', () => {
       await deleteAccount();
       await expect(familyOk()).resolves.toBe('none');
     }
+  });
+
+  it('forgets the grown-up PIN only when this account made it', async () => {
+    mockRpc.mockResolvedValue({ error: null });
+    mockAuth.signOut.mockResolvedValue({ error: null });
+    const as = (email: string) =>
+      mockAuth.getSession.mockResolvedValue({ data: { session: { user: { email } } } });
+    setPin('2468', 'mom@example.com');
+    as('grandpa@example.com');
+    await deleteAccount();
+    expect(hasPin()).toBe(true);
+    as('Mom@example.com');
+    await deleteAccount();
+    expect(hasPin()).toBe(false);
   });
 
   it('keeps the login when the account could not be deleted', async () => {

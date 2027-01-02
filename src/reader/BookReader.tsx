@@ -1,3 +1,4 @@
+import { GrownUpGate } from '@/grownUpPin/GrownUpGate';
 import { HeartButton } from '@/stories/HeartButton';
 import { useController, useSuspense } from '@data-client/react';
 import { Button, Card, Heading, Inline, Pager, Stack, Surface, Text } from '@reactive/silk-native';
@@ -14,7 +15,6 @@ import { KeepHeroDialog } from '@/heroes/KeepHeroDialog';
 import { lookOfCharacter } from '@/heroes/fromCharacter';
 import { getHeroLook, saveHeroLook, type HeroLookValues } from '@/heroes/look';
 import { TwoSides } from '@/heroes/TwoSides';
-import { GrownUpQuestion } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import { ClawMachine } from '@/modes/ClawMachine';
 import { LightsOff } from '@/modes/LightsOff';
@@ -1144,10 +1144,10 @@ function Cover({
         onChange={pickGrade}
       />
       {asked ? (
-        <GrownUpQuestion
+        <GrownUpGate
           onPass={() => setGrade(asked)}
           about={copy.spookyGrade}
-          words={copy.grownUpQuestion}
+          language={book.language ?? 'en'}
         />
       ) : null}
       <Choices

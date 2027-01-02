@@ -3,9 +3,11 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 
 import { FamilyProfile, saveConsent } from '@/family/profile';
 import { promiseVersion } from '@/family/promise';
+import { forgetPin, pinOwnedBy } from '@/grownUpPin/pin';
 import { forget, forNow, loadSaved, save } from '@/storage/device';
 
 import { appleSignInOn, googleSignInOn, supabasePublishableKey, supabaseUrl } from './config';
+import { forgetSignIn, noteSignIn } from './freshSignIn';
 
 /** True once Lullumi's account service is set up, so sign-up and login work. */
 export const accountsReady = supabaseUrl !== '' && supabasePublishableKey !== '';
@@ -244,6 +246,7 @@ export const signUp = new Endpoint(
     if (!data.session)
       throw new AccountProblem('Check your email and tap the link we sent, then log in here.');
     remember(rememberMe, email);
+    noteSignIn(email);
     return fromUser(data.user);
   },
   { schema: Account, name: 'signUp', sideEffect: true },
@@ -263,6 +266,7 @@ export const logIn = new Endpoint(
     );
     if (error) throw explain(error);
     remember(rememberMe, email);
+    noteSignIn(email);
     return fromUser(data.user);
   },
   { schema: Account, name: 'logIn', sideEffect: true },
@@ -294,8 +298,28 @@ export const changePassword = new Endpoint(
   { schema: Account, name: 'changePassword', sideEffect: true },
 );
 
+/**
+ * Checks the signed-in grown-up's password without logging them out, so a
+ * child on a phone left signed in can't pick the grown-up PIN.
+ */
+export const confirmPassword = new Endpoint(
+  async ({ password }: { readonly password: string }) => {
+    const { data } = await accounts().auth.getSession();
+    const email = data.session?.user.email;
+    if (!email) throw new AccountProblem('Please log in again first.');
+    const { data: again, error } = await accounts().auth.signInWithPassword({ email, password });
+    if (error?.code === 'invalid_credentials')
+      throw new AccountProblem('That isn’t the password. Please try again.');
+    if (error) throw explain(error);
+    noteSignIn(email);
+    return fromUser(again.user);
+  },
+  { schema: Account, name: 'confirmPassword', sideEffect: true },
+);
+
 export const logOut = new Endpoint(
   async () => {
+    forgetSignIn();
     if (accountsReady) {
       const { error } = await accounts().auth.signOut({ scope: 'local' });
       // The login on this device can be gone even when the service couldn't be told.
@@ -314,11 +338,16 @@ export const logOut = new Endpoint(
 export const deleteAccount = new Endpoint(
   async () => {
     if (!accountsReady) throw new AccountProblem('Accounts aren’t open yet.');
+    const before = await accounts().auth.getSession();
+    const leaving = before?.data?.session?.user.email?.toLowerCase();
     const { error } = await accounts().rpc('delete_my_account');
     if (error) throw explain(error);
     // Before the sign-out, which can fail: the OK ends with the account.
     const family = await saveConsent({ consentedAt: '', consentVersion: '' });
     forget(emailName);
+    forgetSignIn();
+    // A PIN this account made goes with it: the next grown-up signs in and picks a new one.
+    if (pinOwnedBy(leaving)) forgetPin();
     const { error: signOutError } = await accounts().auth.signOut({ scope: 'local' });
     if (signOutError && (await isSignedIn()))
       throw new AccountProblem('Your account is deleted. Please reload the page to finish.');
@@ -416,6 +445,7 @@ export const finishGoogle = new Endpoint(
     if (error || !data.user)
       throw new AccountProblem('That sign-in didn’t finish. Please try again.');
     remember(rememberMe, data.user.email ?? '');
+    noteSignIn(data.user.email ?? '');
     let user = data.user;
     if (consentedAt && !fromUser(user).consented) {
       const saved = await accounts().auth.updateUser({
