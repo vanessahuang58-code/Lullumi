@@ -29,8 +29,15 @@ export function GrownUpPinPage() {
   const params = useLocalSearchParams<{ next?: string }>();
   const next = nextPage(params.next);
   const [oldTyped, setOldTyped] = useState(false);
-  // Leaving the page locks it again, like the grown-ups area.
-  useFocusEffect(useCallback(() => () => setOldTyped(false), []));
+  // Was a reset waiting when the page came into view? "Forgot" tapped here keeps its own screen.
+  const [arrivedResetting, setArrivedResetting] = useState(() => resettingPin());
+  useFocusEffect(
+    useCallback(() => {
+      setArrivedResetting(resettingPin());
+      // Leaving the page locks it again, like the grown-ups area.
+      return () => setOldTyped(false);
+    }, []),
+  );
 
   const done = () => router.replace(next as never);
   // Saved PINs and logins are read once the page runs.
@@ -42,7 +49,7 @@ export function GrownUpPinPage() {
   // Signed in with some other account than the one that made the PIN.
   const otherAccount = reset && !pickNew && owner !== undefined && owner !== email.toLowerCase();
   // After Forgot, signed in from before with the right account: they show it's them first.
-  const showItsYou = reset && !pickNew && !otherAccount;
+  const showItsYou = reset && arrivedResetting && !pickNew && !otherAccount;
   return (
     <Page>
       <Screen.Screen options={{ title: 'Your grown-up PIN' }} />

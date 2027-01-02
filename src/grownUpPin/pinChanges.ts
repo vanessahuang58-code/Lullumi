@@ -15,12 +15,12 @@ export function pinChanged(): void {
 }
 
 function subscribe(listener: () => void) {
+  // Another tab saved something: one page-wide listener while any screen listens.
+  if (listeners.size === 0) globalThis.addEventListener?.('storage', pinChanged);
   listeners.add(listener);
-  // Another tab saved something.
-  globalThis.addEventListener?.('storage', pinChanged);
   return () => {
     listeners.delete(listener);
-    globalThis.removeEventListener?.('storage', pinChanged);
+    if (listeners.size === 0) globalThis.removeEventListener?.('storage', pinChanged);
   };
 }
 
