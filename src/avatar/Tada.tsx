@@ -36,8 +36,8 @@ const cheers = {
 
 /** Cheers that move out of the way of a pose on a narrow screen. */
 const madeRoom: Partial<Record<PoseName, Readonly<Record<string, { x: number; y: number }>>>> = {
-  fist: { 'Wow!': { x: 0.13, y: 0.44 }, 'You\ndid it!': { x: 0.13, y: 0.22 } },
-  book: { 'You\ndid it!': { x: 0.86, y: 0.21 } },
+  fist: { 'Wow!': { x: 0.13, y: 0.475 }, 'You\ndid it!': { x: 0.13, y: 0.275 } },
+  book: { 'You\ndid it!': { x: 0.86, y: 0.275 } },
 };
 
 const popIn = css.keyframes({
@@ -46,9 +46,11 @@ const popIn = css.keyframes({
   '80%': { transform: [{ scale: 0.97 }] },
   '100%': { opacity: 1, transform: [{ scale: 1 }] },
 });
+/** How far a cheer bobs up, in pixels. */
+const bobUp = 7;
 const bob = css.keyframes({
   '0%': { transform: [{ translateY: 0 }] },
-  '50%': { transform: [{ translateY: -7 }] },
+  '50%': { transform: [{ translateY: -bobUp }] },
   '100%': { transform: [{ translateY: 0 }] },
 });
 
@@ -101,6 +103,10 @@ export function Tada({
             <Stage look={look} {...stage} cheering {...(pose && { pose })} />
             {cheers[wide ? 'wide' : 'narrow'].map(({ word, turn, color, ...cheer }, i) => {
               const size = cheer.size * fit;
+              // Upright, the top ones sit right under the title, so the raised end of a tilted word
+              // gets room, and its bobbing too.
+              const raised = word.length * size * 0.25 * Math.sin((Math.abs(turn) * Math.PI) / 180);
+              const highest = wide ? 2 : raised + bobUp + 2;
               const { x, y } = (!wide && pose && madeRoom[pose]?.[word]) || cheer;
               return (
                 <Animated.View
@@ -112,7 +118,7 @@ export function Tada({
                     styles.cheer,
                     {
                       left: x * stage.w - cheerWidth / 2,
-                      top: Math.max(2, (y + down) * stage.h - size),
+                      top: Math.max(highest, (y + down) * stage.h - size),
                     },
                     !still && [moving.bob, { animationDelay: `${i * -0.8}s` }],
                   ]}
