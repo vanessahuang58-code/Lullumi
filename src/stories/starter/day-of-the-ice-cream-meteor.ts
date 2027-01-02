@@ -18,25 +18,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'It is a hot day. The superheroes are having a picnic in the park.',
-  'Nova looks in her telescope. “A giant meteor! Made of ice cream!”',
-  'It’s melting! Drip! Splat! Sprinkles rain down on the ducks.',
-  '“If it lands, the town will be a big milkshake!” says Nova.',
-  'Luna pushes it and slips. Lumi blows it. It just spins.',
-  'Everything is sticky. Heroes slide everywhere. It’s nearly here!',
-  'Then {name} sees the giant cone on top of the ice cream van.',
-  'Luna lifts the cone. Dream bounces up and steers the meteor.',
-  'SPLOP! The meteor lands right in the giant cone!',
-  'The town is saved! Everybody cheers.',
-  'Then everyone gets a spoon and eats it. Brain freeze!',
-  'Next day, Nova spots a jelly meteor. “Get the bowls!”',
+  'It’s a very hot day. Hero {name} and the superheroes are having a picnic in the park.',
+  'Nova the cat looks up at the sky. “A meteor is coming! That’s a big ball from space. And this one is made of ice cream!”',
+  'The sun is hot, so the ice cream starts to melt. Drip! Splat! Chocolate falls on the ducks.',
+  '“It’s so big!” says Nova. “If it lands, our town will be covered in ice cream!”',
+  'Luna the wolf pup tries to push it away. She slips! Lumi the fox tries to blow it away. It just spins.',
+  'Now everything is sticky. All the heroes are slipping and sliding. And the ice cream is almost here!',
+  'Then {name} sees the ice cream truck. There’s a giant cone on top of it. “We can catch the ice cream in that!”',
+  'Luna is strong, so she holds up the giant cone. Dream the bunny jumps up high and pushes the ice cream until it’s right above the cone.',
+  'SPLOP! The giant ball of ice cream lands right in the cone. They caught it!',
+  'The town is safe! Everyone cheers for the heroes. Even the chocolate ducks say, “Quack!”',
+  'Then everyone gets a spoon, and they eat it all up. They eat too fast! “Brrr! My head is cold!”',
+  'The next day, Nova looks up again. “Now a giant ball of jelly is coming!” “Get the bowls!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'It’s the hottest day of the year in Star City. Hero {name}, Lumi, Dream, Nova and Luna are having a picnic in the park.',
-  'Nova peeks through her telescope. “Uh-oh. A giant meteor is coming! And it’s made of… ice cream?”',
-  'The meteor is melting as it zooms closer. Drip! Splat! Sprinkles rain down, and the ducks get covered in chocolate.',
+  'Nova peeks through her telescope. “Uh-oh. A giant meteor is coming! That’s a big ball from space. And it’s made of… ice cream?”',
+  'The day is so hot that the meteor is melting as it zooms closer. Drip! Splat! Sprinkles rain down, and the ducks get covered in chocolate.',
   'Nova does some sums. “If it lands, it will turn the whole town into one giant milkshake!”',
   'Luna tries to push it away but slips on a sprinkle. Lumi tries to blow it away, but it just spins faster.',
   'Now everything is sticky. Heroes are sliding, the mayor’s hat is full of mint chip, and the meteor is almost here!',

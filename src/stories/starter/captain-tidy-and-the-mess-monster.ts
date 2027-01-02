@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name}’s room is very messy. Socks, blocks and crayons are everywhere.',
-  'One night, the mess wobbles and stands up. It’s a big Mess Monster!',
-  'It rolls out the door and picks up more mess as it goes.',
-  'Soon it is as big as a bus, rolling down the street!',
-  'Lumi says, “This is a job for a superhero!” {name} becomes Captain Tidy!',
-  'Luna tries to stop it. But it just rolls around her, giggling.',
-  '{name} listens closely. “No… home,” the monster whispers sadly.',
-  '{name} has an idea. “Let’s give every toy a home!”',
-  'Socks go in the drawer. Blocks go in the bin. Books go on the shelf.',
-  'The monster gets smaller and smaller, until only a teddy bear is left.',
-  'Teddy goes on {name}’s bed. The room is tidy. Hooray!',
-  'Then Lumi’s tail knocks over the blocks. “Captain Tidy, again!”',
+  '{name}’s room is very messy. There are socks on the lamp and blocks all over the floor.',
+  'One night, the mess starts to move. All the socks and toys stick together and stand up. It’s a Mess Monster!',
+  'The Mess Monster rolls out the door. It picks up everything it sees, and everything sticks to it.',
+  'It gets bigger and bigger. Soon it’s as big as a bus! It rolls down the street and picks up bikes.',
+  '“We need a superhero!” says Lumi the fox. So {name} puts on a cape. Now {name} is Captain Tidy!',
+  'Luna the wolf pup tries to stop the monster. But it just rolls around her and laughs. “Hee hee! Mess!”',
+  '{name} listens. The monster is saying something in a sad voice. “No… home.” Its toys don’t know where to go!',
+  '{name} has an idea. “All these things are lost. Let’s put each one back in its own home!”',
+  'So everyone helps to clean up. Socks go in the drawer. Blocks go in the box. Books go on the shelf.',
+  'Each time they put something away, the monster gets smaller. At last there’s only one thing left. It’s a teddy bear!',
+  'The teddy bear’s home is on {name}’s bed. Now the room is clean, and nothing is lost. Hooray!',
+  'Then Lumi turns around. Oops! Lumi’s big tail knocks down the blocks. “Captain Tidy, we need you again!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

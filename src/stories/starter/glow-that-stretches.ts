@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Tonight, {name}, you’re sleeping at Grandma’s house, far, far away.',
-  'The bed feels new. Home feels so far away.',
-  'Luna the star pup shows you a glow, right from your heart.',
-  'It stretches out the window, over hills and rivers.',
-  'Over mountains and the sea, all the way to the moon!',
-  '“Hand on your heart,” says Luna. “Think of someone you love.”',
-  'Tug! Your glow shines warm. Someone is thinking of you too.',
-  'Downstairs, Grandma says goodnight to her plants, one by one.',
-  '“And goodnight to everyone far away,” she says. Her glow shines too!',
-  'You can stretch a glow to everyone you love.',
-  'You aren’t far away at all. You’re in the middle.',
-  'The glow stays on all night. Goodnight, {name}. Sleep tight.',
+  'Tonight, {name}, you’re sleeping at Grandma’s house. It’s a long way from your house.',
+  'This bed is soft, but it’s not your bed. You miss your home. It feels so far away.',
+  'Luna the star pup lies down next to you. “Look!” she says. A gold light is coming out of your heart!',
+  'The light gets longer and longer. It goes out the window. It goes over the hills and the river.',
+  'It goes over the mountains and the sea. It goes all the way up to the moon! It never breaks.',
+  '“The light comes from love,” says Luna. “Put your hand on your heart. Think of someone you love.”',
+  'Oh! Did you feel that? Your light just got warm. That means someone far away is thinking of you, too!',
+  'Downstairs, Grandma is saying goodnight to her plants. She does it every night. She loves them very much.',
+  '“And goodnight to everyone far away,” says Grandma. Look! A light is coming out of her heart, too!',
+  'Your light can go to anyone you love. It can go to a friend, a baby or even a dog!',
+  'So you’re not all alone, {name}. All the people you love have lights, and they all come to you.',
+  'Your light will stay on all night long. So close your eyes. Goodnight, {name}. Sleep tight.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

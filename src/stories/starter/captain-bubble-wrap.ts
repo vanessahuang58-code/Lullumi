@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Captain Bubble Wrap wears a squishy suit. He bounces to catch falling things!',
-  'The kids love to pop his bubbles. Pop, pop! Each pop makes him less bouncy.',
-  '{name} asks, “Do you like it when they pop?” He says, “Not really.”',
-  'Then a big wind blows. Flowerpots, cakes and hats fall everywhere!',
-  'Boing! Boing! He catches them all. But now he has few bubbles left.',
-  'Oh no! A giant moon-ostrich egg is rolling down Egg Hill!',
-  '“I don’t have enough bounce left!” says Captain Bubble Wrap.',
-  '{name} says, “Everyone popped a bubble. Let’s give back something soft!”',
-  'Everyone brings pillows and teddies. They make a giant soft pile.',
-  'The egg rolls off the hill. FLUMP! Crack… Peep! A baby ostrich!',
-  'The kids say, “Sorry. We’ll ask before we pop.”',
-  'Everyone makes him a new suit. The baby ostrich is his new sidekick!',
+  'Captain Bubble Wrap is a superhero. His suit is made of soft bubbles. When things fall, he bounces up and catches them. Boing!',
+  'The kids love to pop the bubbles on his suit. Pop, pop! But every time a bubble pops, he can’t bounce as high.',
+  'Captain Bubble Wrap looks sad. “Do you like it when they pop your bubbles?” asks {name}. “Not really,” he says.',
+  'Then a big wind blows through the town. Whoosh! Flowerpots, cakes and hats all start to fall!',
+  'Boing! Boing! Captain Bubble Wrap catches them all. But more bubbles pop. Now his suit is almost flat.',
+  'Oh no! Look at Egg Hill! A giant egg is rolling down the hill. It’s going to crash!',
+  '“I can’t catch it!” says Captain Bubble Wrap. “My bubbles are all popped. I can’t bounce!”',
+  '{name} has an idea. “The egg needs something soft to land on. Let’s all bring soft things!”',
+  'So everyone brings pillows, blankets and teddy bears. They put them in a big, soft pile at the bottom of the hill.',
+  'The egg rolls down and lands in the soft pile. FLUMP! It’s safe! Then, crack! Out comes a baby ostrich. Peep!',
+  '“We’re sorry we popped your bubbles,” say the kids. “Next time, we’ll ask you first.” “Thank you,” he says.',
+  'Then everyone helps to make him a new suit with lots of bubbles. And the baby ostrich is his new helper. Peep!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

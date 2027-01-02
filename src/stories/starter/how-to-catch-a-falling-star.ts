@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'How to catch a falling star. First, look out the window.',
-  'You will need {name}, Luna the star pup, and pajamas.',
-  'Step 1: a butterfly net. Swish! Too small. It slips through.',
-  'Step 2: a pillow. Boing! Too fluffy. The star bounces up.',
-  'Step 3: stand on tiptoes. Stretch! Just a little too high.',
-  'Look closely. The little star is yawning. Its light flickers.',
-  '“IT’S SLEEPY!” whispers Luna. Luna is not good at whispering.',
-  'Put the net away. This next step is the quietest one.',
-  'Step 4: turn off the big light. Open the window a crack.',
-  'Step 5: hum, softly. Mmm. Luna hums too, low and slow.',
-  'The star drifts down and settles on the windowsill. Glow.',
-  'Last step: get into bed. Goodnight, star. Goodnight, {name}.',
+  'Do you want to catch a falling star? I’ll tell you how. First, look out your window. Do you see a little star falling down?',
+  'You need {name}. You need Luna the star pup. And you need pajamas, because it’s almost time for bed.',
+  'First, try to catch the star with a net. Swish! Oh no! The star is too small. It falls right through the holes.',
+  'Next, try to catch it with a pillow. Boing! The pillow is too bouncy. The star bounces back up!',
+  'Next, stand on your toes and reach up high. “I’LL GET IT!” shouts Luna. Oh no! Now the star goes up higher.',
+  'Look at the little star. Its light goes on and off, on and off. Is it yawning? Yes, it is!',
+  '“I don’t think it wants to be caught,” whispers Luna. “I think it’s sleepy. It wants to go to bed.”',
+  'So put away the net. Put down the pillow. We have to be very, very quiet now.',
+  'Next, turn off the light. Then open the window a little bit, so that the star can come in.',
+  'Now hum a soft song for the star. Mmm, mmm. Luna hums, too. She’s very good at it!',
+  'The star comes down, closer and closer. It sits by the window and glows. Now it can go to sleep.',
+  'Now you get into bed, too. We didn’t catch the star. It came to us! Goodnight, little star. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

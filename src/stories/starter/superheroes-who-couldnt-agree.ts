@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Star City has two heroes: Super Nova the cat and Captain Luna the wolf pup.',
-  'The Galaxy Hero Games are coming! The winner gets the Golden Comet Cup.',
-  '“Brains win!” says Nova. “No, strength wins!” says Luna. They stop talking.',
-  'Hero {name} and Lumi practice with both of them, every single day.',
-  'First game: save a kitten from a tall tower. Luna wins!',
-  'Second game: fix a broken robot. Nova wins!',
-  'Last game: a baby space whale is stuck in a tangled net!',
-  '{name} says, “You each know half! Work together!”',
-  'Nova finds the knot. Luna lifts gently. The whale is free!',
-  'Luna wins by one point. Nova says, “Well done. You worked hard.”',
-  'Luna says, “I couldn’t do it without you. Let’s be a team!”',
-  'Now they are the Super Squad, with {name} and Lumi too. Hooray!',
+  'There are two superheroes in Star City. Super Nova the cat is super smart. Captain Luna the wolf pup is super strong.',
+  'The Hero Games are coming! All the heroes will play. The winner will get a big gold cup.',
+  '“I’ll win because I’m smart,” says Nova. “No, I’ll win because I’m strong!” says Luna. They’re so mad that they stop talking to each other.',
+  '{name} is a hero, too, and so is Lumi the fox. They practice with Nova and with Luna every day!',
+  'In the first game, there’s a kitten stuck on a tall tower. Luna is strong, so she lifts up a big ladder. Luna wins!',
+  'Next, there’s a robot that won’t stop spinning. Nova is smart, so she knows how to fix it. Nova wins!',
+  'Here’s the last game. But this one is real! A baby space whale is stuck in a net. “Help!” it cries.',
+  'Luna pulls on the net, but it’s all in knots. Nova sees the knots, but she can’t lift the net. “You have to work together!” says {name}.',
+  'So they do! Nova finds the big knot and unties it. Luna lifts up the net. The baby whale is free!',
+  'Then the judges pick the winner. It’s Luna, by just one point! Nova is a little sad. But she says, “Good job, Luna. You worked so hard.”',
+  'Luna gives her a hug. “I couldn’t save the whale without you,” she says. “I’m sorry we had a fight. Let’s be a team!”',
+  'Now Nova, Luna, {name} and Lumi are all on one team. They’re called the Super Squad! And they all share the gold cup.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -38,14 +38,14 @@ const step3: PageTexts = [
   'One day, big news! The Galaxy Hero Games are coming, and the winner gets the shiny Golden Comet Cup.',
   '“Brains will win,” says Nova. “No, strength will win,” says Luna. They argue, and then they stop talking to each other.',
   'Hero {name} and Lumi the fox train with both of them. Nova practices puzzles. Luna practices lifting. Everyone works so hard!',
-  'The first game: rescue a kitten from the tallest tower. Luna lifts a ladder way up high and wins! Nova grumbles.',
-  'The second game: fix a robot that is spinning in circles. Nova finds the loose wire and wins! Luna grumbles.',
+  'The first game: rescue a kitten from the tallest tower. This game needs strong arms. Luna lifts a ladder way up high and wins! Nova grumbles.',
+  'The second game: fix a robot that is spinning in circles. This game needs a clever brain. Nova finds the loose wire and wins! Luna grumbles.',
   'The last game is a real emergency. A baby space whale is tangled in an old net, crying, “Help! Help!”',
-  'Luna pulls, but the net is too tangled. Nova thinks, but she can’t lift it. {name} says, “You each know half the answer!”',
+  'Luna pulls, but the net is too tangled. Nova thinks, but she can’t lift it. {name} says, “You each know half the answer! This game needs a brain and strong arms, too.”',
   'So Nova finds the right knot, and Luna lifts it gently. Lumi sings to keep the whale calm. Wiggle, wiggle, free!',
-  'The judges count. Luna wins by one point, because she practiced every morning. Nova takes a breath and says, “Well done, Luna.”',
-  'Luna hugs her. “I couldn’t have saved the whale without you. Let’s stop arguing and be a team!”',
-  'So now Star City has the Super Squad: Nova, Luna, {name} and Lumi. And they share the cup. Hooray!',
+  'The judges count. Luna wins by one point, because she practiced every morning. Nova feels a little sad. But she takes a breath and says, “Well done, Luna.”',
+  'Luna hugs her. “I’m sorry I argued. I couldn’t have saved the whale without you. Let’s stop fighting and be a team!”',
+  'So now Star City has the Super Squad: Nova, Luna, {name} and Lumi. And they share the cup, because they saved the whale together. Hooray!',
 ];
 
 /** Ages 4-5 challenging, ages 6-7 harder and ages 8-9 simple. */

@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In a little German bakery, Oma Hilde says, “Good morning, Herbert!” to her bread dough.',
-  'Brezi the pretzel worries. “What if I’m too twisty?” Every worry twists him tighter.',
-  'Soon Brezi is one big knot. “I’m stuck!” he cries. {name} has an idea.',
-  '“When I’m in a knot, I take a breath. I count my loops. I’m not stuck yet!”',
-  'Splash, a quick bath! Into the oven! Out comes Brezi, shiny and brown.',
-  'Bonk! Luna’s big tail bumps the tray. Twist! Brezi sings his song.',
-  'In the market square are breads of every shape. They look so straight.',
-  '{name} and Luna sing with Brezi. “I count my loops. I’m not stuck yet!”',
-  'The judge picks up Brezi. “A perfect knot! That’s what pretzels are for!”',
-  'Brezi wins a blue ribbon: Best Twist!',
-  'Oma Hilde tells Herbert. Herbert bubbles. Bloop!',
-  'Now Brezi teaches the knot song to every nervous bread.',
+  'Oma Hilde has a little bakery. Oma means grandma. She makes bread and pretzels. She even has a name for her bread dough. It’s Herbert!',
+  'Tomorrow there’s a big bread show. Brezi the pretzel is worried. “What if they don’t like me?” When he worries, he twists up tighter and tighter!',
+  'Now Brezi is all in a knot. “Help! I’m stuck!” he says. {name} knows what to do. “Let’s take a big, slow breath.”',
+  '{name} makes up a song for him. “When I’m in a knot, I take a breath. I count my loops. I’m not stuck yet!” Brezi sings it, and the knot comes undone!',
+  'The next day, Brezi gets a bath. Splash! Then he goes in the hot oven. Now he’s shiny and brown!',
+  'Luna the star pup carries Brezi on a tray. Bonk! Her tail hits a box. Brezi gets scared, and he twists up again! So he sings his song.',
+  'Now they’re at the bread show. There’s so much bread! But all the other breads are straight. Nobody is twisty like Brezi.',
+  '“I’m not like them,” says Brezi. He starts to twist up. So {name} and Luna sing with him. “I count my loops. I’m not stuck yet!”',
+  'The judge looks at all the breads. Then she picks up Brezi. “You’re so nice and twisty!” she says. “That’s just how a pretzel should be!”',
+  'Brezi wins a blue ribbon! It says BEST TWIST. He’s so happy that he isn’t worried at all.',
+  'They go back to the bakery and tell Herbert. Bloop! Herbert makes a big bubble. “That means he’s happy for you,” says Oma Hilde.',
+  'Now when a bread is worried, Brezi helps. He sings, “I take a breath. I count my loops. I’m not stuck yet!”',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

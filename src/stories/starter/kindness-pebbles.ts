@@ -18,33 +18,33 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At the pond, Nova’s paper boat tips over. Big sigh.',
-  '{name} drops a kindness pebble in the pond. PLOP!',
-  'Little pebble, where did you go? Round to Nova! She helps Luna.',
-  'Little pebble, where did you go? Round to Luna! She helps Toad.',
-  'Little pebble, where did you go? Round to Toad! He helps a cygnet.',
-  'Little pebble, where did you go? Round to Swan! She helps Beaver.',
-  'Then the wind blows {name}’s yellow hat into the pond!',
-  'Little pebble, little pebble, where did you go?',
-  'Beaver swims out and pushes the hat back. Everyone helps!',
-  'In the hat is the kindness pebble! Beaver found it.',
-  'All the way round, and back to {name}!',
-  '{name} drops the pebble again. PLOP! Where will it go?',
+  'Nova the cat made a boat out of paper. She puts it in the pond. Oh no! It tips over. Nova is sad.',
+  '{name} was kind to Nova. Now {name} drops a pebble in the pond. A pebble is a little stone. PLOP! It makes a ring that gets bigger and bigger.',
+  'Little pebble, where did you go? Round to Nova! {name} was kind to her, so now she’s kind, too. She lets out a big, happy sigh. It blows Luna’s kite out of a tree!',
+  'Little pebble, where did you go? Round to Luna! Now Luna the star pup is kind, too. She helps Toad get across the path.',
+  'Little pebble, where did you go? Round to Toad! A baby swan is lost. Toad says, “Croak, croak!” The baby swan hears him and swims back to his mom.',
+  'Little pebble, where did you go? Round to Swan! She’s the baby’s mom. Beaver’s stick is floating away, and she gets it for him. “Thank you!” says Beaver.',
+  'Then the wind blows {name}’s yellow hat off. It lands in the pond! It floats away, and {name} can’t reach it.',
+  'Look! Someone is swimming in the water. Who is it? Little pebble, little pebble, where did you go?',
+  'It’s Beaver! Swan helped him, so now Beaver helps {name}. He pushes the hat back. Luna and Nova cheer!',
+  'There’s something in the hat. It’s the pebble that {name} dropped in the pond! Beaver found it. “I think this is yours,” he says.',
+  '{name} was kind first. Then everyone was kind. It went all the way around, and it came back to {name}!',
+  '“Thank you, everyone!” says {name}. Then {name} drops the pebble in again. PLOP! Little pebble, where will you go next?',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At Puddingstone Pond, Nova’s paper boat tips over and sinks. Nova sighs the biggest, droopiest sigh. Nova is good at sighs.',
-  '{name} drops a smooth grey kindness pebble in the pond. PLOP! A little ripple rolls round and round.',
+  '{name} drops a smooth grey kindness pebble in the pond. PLOP! A little ripple rolls round and round. That’s how kindness works, too. It starts small, and then it spreads.',
   '“Little pebble, little pebble, where did you go?” “PLOP! Round to Nova!” Nova sighs a happy sigh, so big it blows Luna’s kite out of the willow.',
   '“Little pebble, little pebble, where did you go?” “PLOP! Round to Luna!” Luna carries Toad across the bike path. “Hmph,” says Toad. “Too high.”',
-  '“Little pebble, little pebble, where did you go?” “PLOP! Round to Toad!” Toad croaks his grumpiest croak, and a lost cygnet follows it home.',
+  '“Little pebble, little pebble, where did you go?” “PLOP! Round to Toad!” Toad croaks his grumpiest croak, and a lost cygnet follows it home. The cygnet is a baby swan, and now it knows the way.',
   '“Little pebble, little pebble, where did you go?” “PLOP! Round to Swan!” Swan catches Beaver’s runaway stick. “Pardon me. Thank you,” says Beaver.',
   'Then a gust of wind blows {name}’s yellow sun hat right into the middle of the pond. It floats away. Nobody can reach it.',
   'But out on the water, something stirs. “Little pebble, little pebble, where did you go?”',
   'Beaver swims out. “Pardon me, hat.” Beaver pushes it back. The cygnet rides on top. Toad croaks the way. Luna and Nova cheer.',
   'The hat bumps the shore. Inside is a smooth grey pebble. “I believe this is yours,” says Beaver. It’s the kindness pebble!',
-  '“Little pebble, little pebble, where did you go?” “All the way round the pond, and back to {name}!”',
+  '“Little pebble, little pebble, where did you go?” “All the way round the pond, and back to {name}!” One kind thing turned into another, and another, and another.',
   '{name} says thank you to everyone. Then {name} drops the pebble again. PLOP! Little pebble, where will you go next?',
 ];
 

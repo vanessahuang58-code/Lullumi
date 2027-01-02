@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Lumi has a superpower: a tail that glows to light the way.',
-  'One day, Lumi says, “I’m the best hero. I don’t need any help!”',
-  'Lumi zooms off alone to every rescue and won’t let friends help.',
-  'Then the glow flickers and goes out. “My superpower is gone!”',
-  'That night, a little lost star is crying. “I can’t find my way home!”',
-  '{name} says, “Lumi, you don’t have to do it alone. We’ll help.”',
-  'Nova reads the map. Luna carries the star. Dream listens for singing.',
-  'Lumi knows a path through the dark woods. “This way, everyone!”',
-  'Lumi helps Dream over a log. The tail flickers, just a little.',
-  'Each time Lumi helps or is helped, the glow gets brighter!',
-  'At last, the little star is home. Lumi’s tail shines like the sun!',
-  '“I’m sorry I ran off,” says Lumi. Big team hug. Goodnight!',
+  'Lumi the fox is a superhero. Lumi’s tail glows in the dark! When someone is lost, Lumi lights the way home.',
+  'But one day, Lumi says, “I’m the best hero of all. I don’t need help from anyone!”',
+  'So Lumi runs off alone to help people. Nova the cat, Dream the bunny, Luna the wolf pup and {name} want to come, too. “No, thanks!” says Lumi.',
+  'Then Lumi’s tail starts to blink. On, off, on, off. Then it goes dark! “Oh no! My glow is gone!”',
+  'That night, a little star named Twink is lost. Twink is crying. “I can’t find my way home! It’s too dark!”',
+  '“I can’t help you,” says Lumi. “My tail doesn’t glow.” “You don’t have to do it alone,” says {name}. “We’ll all help!”',
+  'So everyone helps. Nova reads the map. Luna carries Twink. Dream listens for Twink’s family.',
+  'Now they have to walk through the dark woods. “I know the way!” says Lumi. “Come with me!”',
+  'There’s a big log on the path. Lumi helps Dream get over it. And look! Lumi’s tail blinks a little!',
+  'Then Luna helps Lumi up a hill. Now the tail glows more! When friends help each other, the glow gets brighter and brighter.',
+  'At last, Twink is home! Twink’s family is so happy. And now Lumi’s tail is as bright as the sun!',
+  '“I’m sorry I went without you,” says Lumi. “It’s better when we help each other.” They all have a big hug. Goodnight!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -43,7 +43,7 @@ const step3: PageTexts = [
   'Nova reads the star map. Luna carries Twink gently. Dream’s long ears listen for Twink’s family singing far away.',
   'And Lumi knows the secret path through the Whispering Woods. “This way, everybody! Follow me!”',
   'Lumi helps Dream over a mossy log, and Luna helps Lumi up a hill. Lumi’s tail flickers, just a tiny bit.',
-  'Every time Lumi helps a friend or lets a friend help, the glow grows brighter. Flicker, glimmer, GLOW!',
+  'Every time Lumi helps a friend or lets a friend help, the glow grows brighter. Flicker, glimmer, GLOW! Now Lumi understands. Super-Glow runs on friendship, and Lumi had been all alone!',
   'At the Star Nest, Twink’s family cheers. Lumi’s tail shines brighter than ever. “Super-Glow is a team power!”',
   '“I’m sorry I ran off without you,” says Lumi. “Heroes are better together.” Big team hug. Goodnight!',
 ];

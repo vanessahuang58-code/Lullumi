@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'The Rescue Race is in one week! Turbo the rabbit says, “I’ll win easy.”',
-  '{name} wants to try. Coach Luna helps {name} practice every day.',
-  'Turbo doesn’t practice. He naps in the sun and laughs.',
-  'Race day! Turbo zooms ahead on his jet boots. Whoosh!',
-  'First, the wobbly bridge. {name} goes slow and steady.',
-  'Next, the tall ladder. Turbo’s boots run out! {name} climbs and saves the toy kitten.',
-  'Last, the puzzle door. {name} thinks hard and opens it!',
-  '{name} crosses the finish line first! Everyone cheers.',
-  'Turbo stomps. “Not fair!” he says, and walks away.',
-  '{name} follows him. “You’re so fast. Want to practice together?”',
-  'Turbo sniffs. “I’m sorry I was grumpy. Well done.”',
-  'Now Turbo comes to practice too. Friends make great teams!',
+  'There’s going to be a big race in one week! Turbo the rabbit has jet boots that make him go fast. “I’ll win. It’s easy!” he says.',
+  '{name} wants to be in the race, too. “Then let’s practice every day,” says Coach Luna. So they do, even in the rain.',
+  'But Turbo doesn’t practice. He lies in the sun and takes a nap. “I don’t need to practice!” he laughs.',
+  'It’s the day of the race. Ready, set, go! Turbo’s jet boots turn on. Whoosh! He’s way out in front.',
+  'First, they have to go over a bridge that wobbles. {name} goes slowly and doesn’t fall. All that practice helped!',
+  'Next, they have to climb a ladder and save a toy kitten. But Turbo’s boots stop working! {name} climbs up fast and gets the kitten.',
+  'Last, they come to a door. It won’t open until they fix a puzzle. {name} thinks very hard. Click! The door opens!',
+  '{name} gets to the end first! {name} wins! Everyone cheers, and Coach Luna howls. Awooo!',
+  'But Turbo is mad. “It’s not fair! My boots stopped working!” He walks away all by himself.',
+  '{name} runs after him. “Turbo, you’re really fast! Do you want to practice with us? We can help each other.”',
+  'Turbo looks down. “I’m sorry I got mad,” he says. “You worked hard, and you won. Good job!”',
+  'Now Turbo comes to practice every day. And the next time there’s a race, he and {name} are on the same team!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

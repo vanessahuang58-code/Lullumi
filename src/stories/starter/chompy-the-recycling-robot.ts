@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Chompy is a recycling robot. He eats old bottles and cans. Crunch!',
-  'Then ding! Out comes something new, like a bench or a slide.',
-  'But people forget to recycle. They throw everything in the trash.',
-  'Chompy gets hungrier and hungrier. His tummy rumbles. GRRR!',
-  'Chomp! He eats a park bench. Chomp! He eats a swing!',
-  'Chomp! He eats the mayor’s bicycle! Everyone shouts, “Stop!”',
-  'Luna tries to hold him back. But Chompy is too hungry.',
-  '{name} reads the screen on his tummy: HUNGRY. NEEDS RECYCLING.',
-  '{name} says, “Everyone, bring your bottles, cans and boxes!”',
-  'Chompy munches it all up. His tummy screen shows a smile!',
-  'Burp! Out comes the mayor’s bike, the bench and a big new slide!',
-  'One last burp, and out pops a rainbow of bottle caps. Hooray!',
+  'Chompy is a robot. He eats old bottles, cans and boxes. Crunch, crunch!',
+  'Then his tummy goes DING! He turns the old things into something new, like a bench or a bike bell.',
+  'But one week, people forget to give Chompy their old bottles and cans. They throw them in the trash. Chompy has nothing to eat!',
+  'Chompy gets very, very hungry. His tummy makes a big, loud sound. GRRRUMBLE!',
+  'He’s so hungry that he starts to eat other things. Chomp! He eats a bench. Chomp! He eats a swing!',
+  'Chomp! He eats the mayor’s bike! “Stop, Chompy!” everyone shouts.',
+  'Luna the wolf pup tries to pull him back. Lumi the fox plays ball with him. But he’s too hungry to stop.',
+  'Then {name} sees some words on Chompy’s tummy. They say: HUNGRY. NEEDS RECYCLING. That means old bottles and cans!',
+  '“Chompy isn’t bad. He’s hungry!” says {name}. “Everyone, go and get your old bottles, cans and boxes!”',
+  'Soon there’s a big pile of them. Chompy eats it all up. Crunch, crunch! Now there’s a happy face on his tummy.',
+  'BURP! Out comes the mayor’s bike. Out come the bench and the swing. And out comes a big new slide!',
+  'Chompy does one last burp. Out pops a rainbow made of bottle caps! Now everyone remembers to feed Chompy.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
