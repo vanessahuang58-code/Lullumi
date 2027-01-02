@@ -264,6 +264,8 @@
 "wisteria": ["3e5586146531eaafc7bb48257ce46f0f"],
 "wrest[ler]": ["94240e892f96ad9f702fd963484249bf"],
 "{name} and Storm sing with Brezi.": ["{name}", 0.02, "6999848f47b72107a25e1db26ab56e71"],
+"{name} hadn’t really heard them until now.": ["{name}", 0.02, "1213f6b8aef6c94ee3575440922e30e2"],
+"{name} has never been able to run any faster than {name}, and the other one can’t, either, so neither of them can win.": ["{name}", 0.02, "ca975a20efc37e93eaaaae9da766750d", 0.02, "{name}", 0.15, "c4cb552915780dc086e83b52d65c22fb"],
 "{name} holds on to Trix.": ["{name}", 0.02, "6511c8254feb53386898d34457dc3226"],
 "{name} lies down on a soft mat next to Selina.": ["{name}", 0.02, "061876476e4974a7116d3af8fc0794b7"],
 "{name} spots that the knot on the net is only a bow.": ["{name}", 0.02, "7dd0315fb2575601c7eaf27d1cdfcd15"],

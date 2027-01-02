@@ -13,8 +13,11 @@ export interface LibraryEntry {
   readonly load: () => Promise<{ readonly default: StarterStory }>;
 }
 
-/** Every starter story, in shelf order. */
-export const library: readonly LibraryEntry[] = [
+/**
+ * Every starter story, in shelf order. `Array.of` checks each story by itself:
+ * TypeScript gives up on comparing this many in one plain list (TS2590).
+ */
+export const library: readonly LibraryEntry[] = Array.of<LibraryEntry>(
   {
     id: 'forest-that-forgot-to-glow',
     title: 'The Forest That Forgot How to Glow',
@@ -5216,6 +5219,36 @@ export const library: readonly LibraryEntry[] = [
     load: () => import('./starter/opal-and-the-grey-day'),
   },
   {
+    id: 'bell-under-the-lake-1',
+    title: 'The Bell Under the Lake: The Lamp in the Water',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Book 1 of a big magical adventure. In the lake’s reflection there’s a village where somebody has just lit a lamp, and {name} falls through the water to find a stolen bell and the end of Gran’s song. 30 pages, with a scarier, twistier version for 5th grade.',
+    pages: 30,
+    load: () => import('./starter/bell-under-the-lake-1'),
+  },
+  {
+    id: 'aliens-who-came-for-the-weekend',
+    title: 'The Aliens Who Came for the Weekend',
+    mood: 'daytime',
+    genre: 'funny',
+    blurb:
+      'A family of very polite aliens turns up for a vacation with a guidebook that gets Earth all wrong. They bow to the vacuum cleaner, and then it eats the key to their spaceship. Can {name} put things right before Sunday’s sunset? A longer book, 26 pages.',
+    pages: 26,
+    load: () => import('./starter/aliens-who-came-for-the-weekend'),
+  },
+  {
+    id: 'bell-under-the-lake-2',
+    title: 'The Bell Under the Lake: The Borrowed Face',
+    mood: 'daytime',
+    genre: 'magic',
+    blurb:
+      'Book 2 of a big magical adventure. {name}’s own reflection has climbed out of the lake and stolen two bells, and now everybody is forgetting {name}’s name. 29 pages of magic, chills and laughs, with a scarier, twistier version for 4th and 5th grade.',
+    pages: 29,
+    load: () => import('./starter/bell-under-the-lake-2'),
+  },
+  {
     id: 'sisters-who-knitted-the-snow',
     title: 'The Sisters Who Knitted the Snow',
     mood: 'daytime',
@@ -10274,4 +10307,4 @@ export const library: readonly LibraryEntry[] = [
     pages: 13,
     load: () => import('./fables/zippity-fleck-says-it-is-only-a-smidge'),
   },
-];
+);

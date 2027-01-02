@@ -43,6 +43,7 @@
 "Goodnight, empty lantern hooks.": ["16aaef66ca0c56138c9887420c70b0c9"],
 "Goodnight, lambs.": ["a2fdae347baf9b09c668f3bb0b63d2de"],
 "Goodnight, lanterns.": ["0412ba67b0b79f36bef685e5fb399f5f"],
+"Gran reaches out, and takes hold of {name}’s hand, and grips it until it hurts.": ["7c6f5b3c8a3c71a8380801abf93da048", 0.02, "{name}’s", 0.02, "30e24a3e50613c1ae16d1a89ef872245"],
 "Grizwald turns round.": ["07931b10177b16e9d8ee3c47005a9108"],
 "Grumble.": ["9bad85ad1a151a07dc003038c8f3b41c"],
 "Ha… no.": ["9c6505109fcbfca579885cb86bdc1c59"],

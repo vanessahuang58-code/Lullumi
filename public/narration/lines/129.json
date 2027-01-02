@@ -60,6 +60,7 @@
 "I am a gray wolf from the Howling Peaks.": ["c253ab8abb926e1ababf2a180670e80d"],
 "I carry the small and I carry the tall, but fibs are too heavy to carry at all.”": ["4721eedae2ad545a05728173506aca4b"],
 "I checked.": ["455ea1235f01c8a93f2c3b2f9136824f"],
+"I could have gone.”": ["ff397ee98277965b17711e130b13ae75"],
 "I shall search the Plum Orchard, because I was there on Monday.": ["39e3e3f80dac3191a6f0282111c94a22"],
 "I should have asked you.”": ["e7297088e7aada6725cd759e3d866ded"],
 "I try.": ["710cd6f76deced9cc43332d5f3330cb3"],
@@ -68,6 +69,7 @@
 "Isla gives her the coal, the shortbread and the salt, one by one.": ["bb5f6cd21e5df5290fac42e792daf1a3"],
 "It is the last night of the old year in Beijing, and the lanes are full of happy noise.": ["0e9da6ed47d44dee4bc728cba5e98626"],
 "It really flies, straight up through the open window, past the treetops, past the birds, past the clouds, and up into the deep blue sky!": ["a18eddde71a6035aba0e75634280680d"],
+"It says it again.": ["6037ccd8094bebcc09325f3cd579505d"],
 "It shrinks until it’s just her size.": ["2857dd9a36f7cf1e33c720132afc4d89"],
 "It’s a perfectly good bottom.": ["3519dd9d995c8db0c703a1288f049914"],
 "It’s going to look different in about four pages.": ["d9a19a30f71cea6d298e311205d17b27"],
@@ -231,6 +233,7 @@
 "wibbly[wee]": ["0d0678b67ae8fe094ba1ad70695c7728"],
 "{name} crouches low and notices something in the grass: tiny chocolate footprints, each with exactly three little toes!": ["{name}", 0.02, "5cf9a04ee1f472252318e340ff54dafc"],
 "{name} draws a big round O in the sand, all the way around.": ["{name}", 0.03, "3c46152a96c562d1f2b6445716ea2d7c"],
+"{name} gets up, and takes Corin’s hand, and starts to climb.": ["{name}", 0.02, "913a51ccaaf2aaae25800ce2f5cf9bdc"],
 "{name} has heard the whistle.": ["{name}", 0.02, "dbd4b098d628ed945e1aed62ef1c07bf"],
 "{name} learns the tune and hums it too.": ["{name}", 0.02, "936efc05d04e1681fc574576dc35ad69"],
 "{name} puts two socks on Bosun’s nose like tusks.": ["{name}", 0.02, "690f857d726a1848af716b06d4444021"],
@@ -250,6 +253,7 @@
 "“Hmmmm?” says the white, as if it’s waiting for something.": ["588d5fecd13c04a1dfb77f1de5c9d4b1"],
 "“I can’t help you,” says Lumi.": ["78af241160809e76a04ec3576d7dad76"],
 "“I can’t.": ["5786a899eacd15b09bd93e93680360c8"],
+"“I didn’t take those,” says Gran.": ["25222973ab8a8949dea0442c280d2a3a"],
 "“I fear beetles.”": ["95088f334c59c6aa0f6f2b82f8e0a4d3"],
 "“I grabbed you, and then I blamed you for being a bramble, which is not your fault.”": ["acb17ecacb55d363bce6d3b158fc9d5c"],
 "“I pick Sanjay!”": ["5adda570ed71b68ce03ebd3419b69665"],
@@ -289,5 +293,6 @@
 "“Yesterday I was grumpy and didn’t share my swing.": ["06b7961465d71150fffedfe4f986fbf1"],
 "“You should look before me!”": ["b6da5806ecebbd27d8becd742bc99712"],
 "“Your song was good!” calls Cosmo.": ["94af0034591ab2c0957e1776975882bc"],
+"“You’ve gone rather thin around the edges,” she says, more kindly.": ["83e8db49b3d2ce2191dce9f106923c43"],
 "": []
 }

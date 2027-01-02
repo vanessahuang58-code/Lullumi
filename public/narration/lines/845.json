@@ -128,6 +128,7 @@
 "The next day, Figgy comes back.": ["9821e956e64edc3b9e0364603888f568"],
 "The next day, he looks at his legs in the water.": ["0ea77ed8f7c189e583ad95e151cc6781"],
 "The paintbrush paints Pompom’s tail blue.": ["6d2b77e16f069488b635debe86c9d8a6"],
+"The reflection’s already waving.": ["6846b7a73f76762dba8578e349d39809"],
 "The socks, the jam, the zee… they all follow {name}!": ["0cf8ac3e21a35cf41dd3647cfcc99436", 0.02, "{name}."],
 "The team jumps on.": ["262ff35cef0d1c68e6a1787e022b369c"],
 "The train stops with a jolt that sends Dream’s ticket punch flying.": ["e4127e510499f7430664fbbc9c4fc748"],
@@ -161,6 +162,7 @@
 "What little bed should {name} make for tiny Kaguya: a teacup bed, or a cozy rice-bowl boat?": ["911b30dc2303cd39d7e5d61b9abe1a04", 0.02, "{name}", 0.02, "3889c881b025f53453d19dabffb8eed0"],
 "What’s in his pocket?": ["c5e30807cb751eb699bf1491fe58847a"],
 "Whoever can make a comb like that one surely made that one, and owns it.”": ["a25ba279b065b96ab5f47db2b1ee4ebc"],
+"Wink waves first!": ["f559b2b1fbc2b07e0ad13a4c7ed623f1"],
 "With every toy that goes home, the Mess Monster gets smaller and smaller and smaller, until only one thing is left in the middle of the street: a little teddy bear with a happy stitched smile.": ["95f7ba9f24208e60bcc8df64ced77a5f"],
 "Woolly falls asleep.": ["5460f81ca722980de5068848d452e3c1"],
 "Wren is a little bird.": ["330c153ca47406a37d9e69a1e7b8da62"],
@@ -221,6 +223,7 @@
 "roughly": ["be78b3a88bc8c0d84c0d1b763f7266e4"],
 "ruby": ["28395137c3140f06b42dba7597e19895"],
 "snail-spotting": ["d4757d1d372088de03d3478c2bbac002"],
+"three-ply": ["08d2212536eef174ad5e0abfbaced8e1"],
 "unicycle": ["6cac610c22ec675d2b7f50ad5df64a50"],
 "wood[peck]ers": ["dbc15e3284c2852f393f5e47bc77632e"],
 "{name} and Ellie sit quietly and think back to the morning.": ["{name}", 0.02, "c53968ce84c1f4d40c8703a3da5bad7a"],
@@ -302,5 +305,6 @@
 "“What’s it FOR?”": ["225b81f0f4db8e5013bd06bfcc8a282d"],
 "“You looked twice, and you told us softly, and you were right.": ["6af544f0246287796bf8c72674a55077"],
 "“You thank the dirt, and blame me for rain.": ["22744478138da5e392aba1731466ddf2"],
+"“You’ve gone all crinkly.”": ["e5d0a431d801f8f210ea587c34aacf3b"],
 "": []
 }

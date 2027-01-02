@@ -4,10 +4,13 @@ import type { MovingPages } from './types';
 /** What moves in each painted book, by story id, loaded only when the book is opened. */
 export const movingBooks: ReadonlyMap<string, () => Promise<{ readonly default: MovingPages }>> =
   new Map([
+    ['aliens-who-came-for-the-weekend', () => import('./books/aliens-who-came-for-the-weekend')],
     [
       'beauty-the-beast-and-the-borrowed-stars',
       () => import('./books/beauty-the-beast-and-the-borrowed-stars'),
     ],
+    ['bell-under-the-lake-1', () => import('./books/bell-under-the-lake-1')],
+    ['bell-under-the-lake-2', () => import('./books/bell-under-the-lake-2')],
     ['birthday-cake-that-ran-away', () => import('./books/birthday-cake-that-ran-away')],
     ['christmas-star', () => import('./books/christmas-star')],
     ['collected-clouds', () => import('./books/collected-clouds')],

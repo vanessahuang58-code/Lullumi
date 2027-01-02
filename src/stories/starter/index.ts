@@ -66,6 +66,9 @@ import chameleonWhoFeltEveryColor from './chameleon-who-felt-every-color';
 import cheekyMouseAndPatientBear from './cheeky-mouse-and-patient-bear';
 import chompyTheRecyclingRobot from './chompy-the-recycling-robot';
 import christmasStar from './christmas-star';
+import bellUnderTheLake1 from './bell-under-the-lake-1';
+import aliensWhoCameForTheWeekend from './aliens-who-came-for-the-weekend';
+import bellUnderTheLake2 from './bell-under-the-lake-2';
 import cinderella from './cinderella';
 import clapStompWiggleRocket from './clap-stomp-wiggle-rocket';
 import clockThatRanBackwards from './clock-that-ran-backwards';
@@ -1083,6 +1086,9 @@ export const starterStories: readonly StarterStory[] = [
   braveLittleSamosa,
   sparkysGreatBigTale,
   opalAndTheGreyDay,
+  bellUnderTheLake1,
+  aliensWhoCameForTheWeekend,
+  bellUnderTheLake2,
   sistersWhoKnittedTheSnow,
   nightWeListenedToTheWaves,
   linFloatsOffAgain,

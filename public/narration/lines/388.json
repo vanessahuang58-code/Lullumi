@@ -43,6 +43,7 @@
 "Goodnight, Glowbury Hill.": ["48c81d4474ff6edc538507ddac727da8"],
 "Goodnight, lantern.": ["a652a2fc46bb9f65a30bb85be0660a7e"],
 "Goodnight, seals, round as loaves.": ["869d272a656ccaf4dbc153dccdd7b169"],
+"Gran’s slippers are wet!": ["10f76fa0667530b4aef10d8f359f274c"],
 "Grown-ups LOVE reports.": ["50d52fb0a9ec8441cfc88d6dd4d0105f"],
 "Gruffton scurries and fetches and fluffs until his beard comes untied.": ["d4aed1a28c07968e5bd09766268ec465"],
 "He isn’t really a doctor.": ["69cd20391fe694dc227c1024be64d167"],
@@ -102,6 +103,7 @@
 "Off comes the costume, which had washed off a parade float at the Two-Sun Fair.": ["8ee1ce3713d00af6bc279087463d50a5"],
 "Off flies the sprite!": ["e87e9db57e1bc41bf3e263810f19ec38"],
 "On a little moon covered in blue pine trees, {name}, Lumi and a girl named Goldilocks go for a walk to pick sweet star-berries.": ["e7461c2384391412aec32bfbe3447d5f", 0.15, "{name}", 0.15, "e4766f3bf0f945db5a04a6c6132e4d66"],
+"On either side, the whole gray crowd walks, too, every eye on {name}.": ["e7cc556a33a93f8ffac23fec89e33074", 0.02, "{name}."],
 "On the very top, {name} put a crown of shells.": ["30191390517598e07ae0798d87237a06", 0.15, "{name}", 0.02, "0ab3c2f2c7ba3002fc538b28b243b67e"],
 "One hot morning, Ellie races down to the water hole, stomp, stomp, stomp, flapping her ears with excitement.": ["3165373924f372942850aa4f2c54cdb7"],
 "One tiny bellcup flickers, like a firefly waking up from a very long nap.": ["4dbef04e239655a6dfb494a3a5aee691"],
@@ -276,5 +278,6 @@
 "“Whenever you big ones stampede past, we little ones get squashed flat.": ["c7348ed1ab5f50d46281a777bf9ecd02"],
 "“You be the little one, I’ll be the big one.": ["a7c3cc087946ecb54755c90a00f6fe8f"],
 "“You told me to!” says Norbert.": ["8a9fa788305acb8d9725f77b677ef5c3"],
+"“‘Every home has a round window with a story in it,’” reads Voola.": ["daadfcea7761013705a83734322be4a1"],
 "": []
 }
