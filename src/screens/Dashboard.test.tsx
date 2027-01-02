@@ -161,6 +161,15 @@ describe('Dashboard', () => {
     expect(mockHush).toHaveBeenCalled();
   });
 
+  it('stops reading when the goal in the box is picked', async () => {
+    mockSession = { user: parent };
+    await open('dashboard');
+    fireEvent.click(screen.getByRole('button', { name: /^My goals\. Next/ }));
+    mockHush.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /Your goal now$/ }));
+    expect(mockHush).toHaveBeenCalled();
+  });
+
   it('leaves the reading to the buttons when sounds are off', async () => {
     mockSession = { user: parent };
     await open('dashboard');

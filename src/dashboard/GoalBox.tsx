@@ -83,6 +83,7 @@ export function OpenGoal({ onClose }: { readonly onClose: () => void }) {
   const go = next && (goalInfo[next.goal].href as Href);
   const [all, setAll] = useState(false);
   const toGoal = () => {
+    hush();
     if (go) router.navigate(go);
   };
   const toAll = () => setAll(true);
