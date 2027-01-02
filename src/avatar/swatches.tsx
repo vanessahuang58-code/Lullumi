@@ -34,6 +34,7 @@ import { bagFor, pieceFor } from './pieces';
 import { alonePrizeArt } from './prizeArt';
 import { shopShoeArt } from './shopShoes';
 import { shopWornAlone } from './shopWorn';
+import { charmAlone } from './charms';
 import type { Option } from './OptionRow';
 
 type Size = { readonly w: number; readonly h: number };
@@ -172,7 +173,7 @@ function AccessoryPicture({
   readonly skin: string;
   readonly size: Size;
 }) {
-  const alone = shopWornAlone[frame];
+  const alone = shopWornAlone[frame] ?? (sheet === 'charm' ? charmAlone(frame) : undefined);
   if (alone) return <Alone source={alone} size={{ w, h }} />;
   if (sheet === 'worn') {
     const { frame: box, names, inked } = fitted.worn;

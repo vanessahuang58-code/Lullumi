@@ -8,6 +8,7 @@ import { library } from '@/stories/library';
 
 import {
   afterBook,
+  booksBeforeThemed,
   booksPerPrize,
   boxCount,
   fillBoxes,
@@ -22,23 +23,33 @@ import {
 } from './prizes';
 import { themedBooks, themeOf } from './themes';
 
-const none = { books: 0, themes: [], waiting: [], won: [] } as const;
+const none = { books: 0, since: 0, themes: [], waiting: [], won: [] } as const;
 const girl = startingLook('girl');
 
 describe('earning mystery prizes', () => {
-  it('gives one every ten books of any kind', () => {
-    let now: ReturnType<typeof afterBook> = none;
-    for (let i = 1; i < booksPerPrize; i++) now = afterBook(now, 'any-book');
-    expect(now.waiting).toEqual([]);
-    now = afterBook(now, 'any-book');
-    expect(now.waiting).toEqual(['books']);
+  /** After a number of books of no theme. */
+  const readPlain = (count: number, now: ReturnType<typeof afterBook> = none) =>
+    Array.from({ length: count }).reduce<typeof now>((was) => afterBook(was, 'any-book'), now);
+
+  it('gives one every ten books when no themed book comes along', () => {
+    expect(readPlain(booksPerPrize - 1).waiting).toEqual([]);
+    expect(readPlain(booksPerPrize).waiting).toEqual(['books']);
+    expect(readPlain(booksPerPrize * 2).waiting).toEqual(['books', 'books']);
   });
 
-  it('gives a theme prize for the first book of a theme only', () => {
-    const first = afterBook(none, 'haunted-house-pumpkin-street');
-    expect(first.waiting).toEqual(['halloween']);
-    expect(afterBook(first, 'halloween-costume-came-alive').waiting).toEqual(['halloween']);
-    expect(afterBook(first, 'coral-reef-day').waiting).toEqual(['halloween', 'sea']);
+  it('gives a theme prize from a themed book only after a while without one', () => {
+    expect(afterBook(none, 'coral-reef-day').waiting).toEqual([]);
+    expect(afterBook(readPlain(booksBeforeThemed - 1), 'coral-reef-day').waiting).toEqual([]);
+    const won = afterBook(readPlain(booksBeforeThemed), 'coral-reef-day');
+    expect(won.waiting).toEqual(['sea']);
+    expect(won.since).toBe(0);
+  });
+
+  it('gives it from whichever themed book is read, the same theme again too', () => {
+    const first = afterBook(readPlain(booksBeforeThemed), 'coral-reef-day');
+    const later = readPlain(booksBeforeThemed, first);
+    expect(afterBook(later, 'captain-whiskers').waiting).toEqual(['sea', 'sea']);
+    expect(afterBook(later, 'haunted-house-pumpkin-street').waiting).toEqual(['sea', 'halloween']);
   });
 });
 
@@ -141,7 +152,8 @@ describe('prizes', () => {
   it('keep only what makes sense from the device', () => {
     expect(
       Prizes.process({ books: -2, themes: ['x'], waiting: ['books', 'y'], won: 'no' } as never),
-    ).toEqual({ id: 'prizes', books: 0, themes: [], waiting: ['books'], won: [] });
+    ).toEqual({ id: 'prizes', books: 0, since: 0, themes: [], waiting: ['books'], won: [] });
+    expect(Prizes.process({ books: 23 }).since).toBe(3);
   });
 });
 

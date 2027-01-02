@@ -16,16 +16,16 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Dream wants to bake the biggest cupcake. {name} helps.',
-  'Dream adds a sparkly, fizzy powder. Just a sprinkle!',
-  'The cupcake grows and grows. CRASH! Through the roof!',
-  'It rolls away. Everything sticks to it, even Lumi’s hat!',
-  'The friends run after the giant cupcake.',
-  'Oh no! It rolls down the hill to the fountain!',
-  '{name} sees a tiny candle on top, still warm.',
-  'The warm candle makes it grow! {name} blows it out. Whoooosh!',
-  'The cupcake stops. Poof! It turns into lots of little cupcakes!',
-  'Nobody can judge a cupcake that big. It’s a tie! Yum!',
+  'The town is having a baking contest! Dream the bunny wants to make the biggest cupcake ever. {name}, Lumi the fox and Luna the wolf pup come to help.',
+  'Dream finds an old bottle of fizzy powder. It makes cakes grow. “I’ll put in just a little,” she says. Oops! It all falls in!',
+  'They put the cupcake in the oven. It grows and grows and GROWS! CRASH! It goes right up through the roof!',
+  'The cupcake rolls out the door and down the street. It’s so sticky! Everything it touches sticks to it. Even Lumi’s hat!',
+  'The friends run after it. “Stop, cupcake!” But it doesn’t stop. It just gets bigger and bigger.',
+  'Oh no! Now it’s at the top of a hill. It rolls down, faster and faster. It’s going to hit the fountain!',
+  '{name} runs next to the cupcake. {name} sees a little candle on top of it. The candle is still burning!',
+  '“The powder grows when it’s warm!” says Dream. “The candle makes the cupcake grow!” So {name} takes a big breath and blows it out. Whoooosh!',
+  'Now the cupcake isn’t warm, so it stops growing. Poof! It falls apart into lots and lots of little cupcakes!',
+  'Who won the contest? “That cupcake was bigger than a house! We can’t pick,” say the judges. “You all win!” And everyone gets a cupcake. Yum!',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

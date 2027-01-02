@@ -1,7 +1,7 @@
-import { Heading, Inline, Pressable, Stack, Text } from '@reactive/silk-native';
+import { Heading, Inline, Pressable, Stack, Text, useTheme } from '@reactive/silk-native';
 import { StyleSheet } from 'react-native';
 
-import { icyLine } from '@/theme/palette';
+import { icyLineCalm } from '@/theme/palette';
 import { ReadToMe } from '@/ui/ReadToMe';
 
 import type { LearnLevel } from './levels';
@@ -26,14 +26,17 @@ export function LevelCard({
   readonly pages: number;
   readonly onPress: () => void;
 }) {
+  // Solid, so the light of the mouse stays round the card instead of filling it.
+  const backgroundColor = useTheme().theme.semantic.color.surface;
   return (
     <Inline gap="3" align="center" wrap="nowrap">
+      <ReadToMe size="small" text={`${title}. ${blurb}`} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Level ${number}: ${title}`}
         disabled={disabled}
         onPress={onPress}
-        style={[styles.card, disabled && styles.off]}
+        style={[styles.card, { backgroundColor }, disabled && styles.off]}
       >
         <Text role="headingXl" accessible={false}>
           {icon}
@@ -55,7 +58,6 @@ export function LevelCard({
           ) : null}
         </Stack>
       </Pressable>
-      <ReadToMe size="small" text={`${title}. ${blurb}`} />
     </Inline>
   );
 }
@@ -69,7 +71,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 20,
     borderWidth: 1.5,
-    ...icyLine,
+    borderColor: icyLineCalm,
   },
   off: { opacity: 0.5 },
   words: { flex: 1 },

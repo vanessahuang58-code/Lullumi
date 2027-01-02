@@ -4,9 +4,11 @@ import Animated, { css } from 'react-native-reanimated';
 
 import spark from '@/assets/brand/frame/spark.png';
 import violet from '@/assets/brand/frame/spark-violet.png';
+import gold from '@/assets/dashboard/map/gold-spark.svg';
 import star from '@/assets/brand/frame/star.png';
 
-const lights = { star, spark, violet };
+/** `gold` is for paper, where the white ones don't show. */
+const lights = { star, spark, violet, gold };
 
 /** One glowing light, centered on its place, that softly fades on and off. Taps go through it. */
 export function Twinkle({
@@ -48,9 +50,11 @@ export function Twinkle({
 
 /** A few stars, placed as percentages of their parent's width and height, each fading at its own time. */
 export function Stars({
+  light = 'star',
   places,
   still,
 }: {
+  readonly light?: keyof typeof lights;
   readonly places: readonly {
     readonly left: number;
     readonly top: number;
@@ -61,7 +65,7 @@ export function Stars({
   return places.map(({ left, top, size }, i) => (
     <Twinkle
       key={i}
-      light="star"
+      light={light}
       size={size}
       seconds={3 + i * 0.4}
       wait={i * 2.3}

@@ -2,14 +2,16 @@ import { Button, Heading, Inline, Spinner, Stack, Text } from '@reactive/silk-na
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { voicePromise } from '@/family/promise';
+import { EarsNote } from '@/reading/EarsNote';
 import {
   hearingSupport,
   listen,
   prepareHearing,
+  type Deafness,
   type Hearing,
   type Listener,
 } from '@/reading/listen';
+import { canHear } from '@/reading/listenTypes';
 import { heardWords, passes, type PassLevel } from '@/reading/match';
 import { hush, say } from '@/reading/speech';
 import { isNewWord, soundParts, tokens } from '@/reading/words';
@@ -55,7 +57,7 @@ export function ReadAloudSteps({
   const printed = tokens(text);
   // Marks alone, like "—", are not words to read.
   const words = printed.map((token) => token.word).filter(Boolean);
-  const [hearing, setHearing] = useState<Hearing | undefined>(undefined);
+  const [hearing, setHearing] = useState<Hearing | Deafness | undefined>(undefined);
   const [phase, setPhase] = useState<Phase>({ at: 'ask' });
   const [heard, setHeard] = useState<readonly boolean[]>(() => words.map(() => false));
   const transcript = useRef('');
@@ -77,10 +79,10 @@ export function ReadAloudSteps({
     hush();
   });
 
-  function finish(failed: boolean) {
+  function finish(failed: Deafness | false) {
     listener.current = undefined;
     if (failed) {
-      setHearing('unavailable');
+      setHearing(failed);
       setPhase({ at: 'ask' });
       return;
     }
@@ -100,7 +102,7 @@ export function ReadAloudSteps({
       // The turn was put away during the download: don't start listening.
       if (!inFront.current) return;
       if (!prepared) {
-        setHearing('unavailable');
+        setHearing('broken');
         setPhase({ at: 'ask' });
         return;
       }
@@ -126,7 +128,7 @@ export function ReadAloudSteps({
     );
   }
 
-  const canListen = hearing === 'ready' || hearing === 'needs-download';
+  const canListen = canHear(hearing);
 
   return (
     <Stack gap="4" align="center">
@@ -205,11 +207,8 @@ export function ReadAloudSteps({
               ⭐ We read it!
             </Button>
           )}
-          {canListen ? (
-            <Text role="caption" tone="secondary" style={styles.center}>
-              {voicePromise.beside}
-            </Text>
-          ) : null}
+          {/* A download starts at the button, and says so itself. */}
+          <EarsNote hearing={hearing} onRetry={() => void hearingSupport().then(setHearing)} />
         </>
       )}
       {phase.at === 'passed' || phase.at === 'listening' ? null : (
@@ -261,7 +260,6 @@ function Practice({
         {word}
       </Text>
       <Inline gap="2" wrap="wrap" justify="center">
-        <SoundParts parts={soundParts(word)} />
         <Button
           tone="accent"
           variant="soft"
@@ -271,6 +269,7 @@ function Practice({
         >
           🔊
         </Button>
+        <SoundParts parts={soundParts(word)} />
       </Inline>
       <Button tone="accent" size="lg" style={styles.wide} onPress={onSaidIt}>
         🗣️ I said it!

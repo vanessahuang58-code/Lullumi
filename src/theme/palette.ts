@@ -103,6 +103,30 @@ export const lavender = {
   edge: '#d5caf5',
 } as const;
 
+/**
+ * The story maker's answers to pick, by scheme: lit from above with a thick
+ * lower edge, so they stand off the page.
+ */
+export const choiceCard = {
+  light: {
+    face: 'linear-gradient(180deg, #ffffff, #f5f1ff 45%, #e9e1ff)',
+    pickedFace: 'linear-gradient(180deg, #f1ebff, #e4dbff 45%, #d3c5fd)',
+    edge: '#d5caf5',
+    raised: 'inset 0 2px 0 #ffffff, 0 5px 0 #c3b4ee, 0 10px 16px rgba(74, 56, 150, 0.22)',
+    faint: '0 0 12px 1px rgba(141, 111, 209, 0.28)',
+    bright: '0 0 22px 6px rgba(108, 92, 231, 0.55)',
+  },
+  dark: {
+    face: 'linear-gradient(180deg, #37307c, #262059 50%, #1c1847)',
+    pickedFace: 'linear-gradient(180deg, #5a4cc0, #41379a 50%, #332a80)',
+    edge: '#4a4292',
+    raised:
+      'inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 5px 0 #0f0c30, 0 11px 18px rgba(0, 0, 0, 0.4)',
+    faint: '0 0 14px 1px rgba(140, 126, 255, 0.28)',
+    bright: '0 0 24px 6px rgba(150, 136, 255, 0.6)',
+  },
+} as const;
+
 /** The story maker's tabs, a color each: picked, resting, and the words on it once picked. */
 export const bookTab = {
   story: { picked: '#6c5ce7', rest: 'rgba(108, 92, 231, 0.18)', words: '#ffffff' },
@@ -120,6 +144,8 @@ export const reward = {
   meterTrack: 'rgba(255, 255, 255, 0.28)',
   star: '#ffc23d',
   wonPaper: '#fff3cf',
+  /** A button to press first. */
+  gold: 'linear-gradient(180deg, #ffe9a6, #ffc23d 60%, #ffab3d)',
   wonGlow: 'rgba(255, 224, 143, 0.8)',
   picked: '#574bb8',
   /** An empty place, waiting for a sticker or a step. */
@@ -127,6 +153,9 @@ export const reward = {
   track: '#e3e2f6',
   /** The edge round a white title on a painting. */
   titleEdge: '#3b3a8d',
+  /** The dashboard's tips: the border round the words, and the dark over all but one thing. */
+  tipEdge: '#ffd98a',
+  tipDim: 'rgba(16, 9, 58, 0.72)',
   /** Behind the cheer for a star. */
   cheer: 'rgba(42, 32, 104, 0.92)',
   /** The golden light behind something just won. */
@@ -135,6 +164,10 @@ export const reward = {
   /** What shows before the softened painting loads. */
   haze: '#b9a5d8',
 } as const;
+
+/** The dashes behind the bee that buzzes around the child's character. */
+export const beeTrail = '#704a26';
+export const beeTrailEdge = '#fff3d0cc';
 
 /** The papers around the shop's party hat, by its colour: shades of the hat, white and a little gold. */
 export const shopConfetti: Readonly<Record<string, readonly string[]>> = {
@@ -215,6 +248,9 @@ export const icyLine = {
   boxShadow: '0 0 12px 1px rgba(120, 150, 255, 0.4)',
 } as const;
 
+/** The same line, resting: for a card that lights up only when it is pointed at. */
+export const icyLineCalm = 'rgba(170, 190, 255, 0.35)';
+
 /**
  * A loved book's heart button: a `face` the red heart stands out from, and gold
  * light round it. `night` is dimmer, for bedtime.
@@ -255,6 +291,12 @@ export const display = '"Macondo Swash Caps", Fredoka, ui-rounded, system-ui, sa
 /** Round and bouncy, for the few words children look for first: the times of day and the main buttons. */
 export const playful = 'Fredoka, ui-rounded, system-ui, sans-serif';
 
+/** The Lumiverse's own lettering: a puffy face for story names, and a wobbly hand for everything else. */
+export const lumiverse = {
+  title: 'DynaPuff, Fredoka, ui-rounded, system-ui, sans-serif',
+  words: 'Grandstander, Fredoka, ui-rounded, system-ui, sans-serif',
+} as const;
+
 /** An old scribe's pen, for writing on a scroll. */
 export const quill = 'Fondamento, "Macondo Swash Caps", ui-rounded, system-ui, serif';
 
@@ -281,4 +323,14 @@ export const party = {
   pink: '#ffb0cf',
   blue: '#a5e3ff',
   mint: '#b5f0d3',
+} as const;
+
+/** The colors of the child's name on the dashboard: its letters by night and by day, and the light behind them. */
+export const nameColors = {
+  peach: { night: '#ffd0ae', day: '#e8743b', glow: '#ffb95c' },
+  pink: { night: '#ffc4e0', day: '#d9519a', glow: '#ff8ccf' },
+  gold: { night: '#ffe49a', day: '#cf8412', glow: '#ffcb52' },
+  mint: { night: '#b4f3d8', day: '#1c957b', glow: '#4fdcb6' },
+  sky: { night: '#bfe0ff', day: '#3579cf', glow: '#68b4ff' },
+  lilac: { night: '#dccdff', day: '#7a59d6', glow: '#a98bff' },
 } as const;

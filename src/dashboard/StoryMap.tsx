@@ -17,7 +17,7 @@ import ringNear from '@/assets/dashboard/map/ring-near.svg';
 import starry from '@/assets/dashboard/map/star.webp';
 import telescope from '@/assets/dashboard/map/telescope.webp';
 import { galaxyStars, getStoriesRead, journey, type GalaxyStar } from '@/crew/storyGalaxy';
-import { brand, playful, reward } from '@/theme/palette';
+import { brand, lumiverse, reward } from '@/theme/palette';
 import { Image } from '@/ui/Image';
 import { Livens } from '@/ui/Livens';
 
@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
     borderColor: reward.star,
     backgroundImage: brand.nightGlass,
   },
-  hintWords: { fontFamily: playful, fontSize: 18, lineHeight: 24, color: brand.moonlight },
+  hintWords: { fontFamily: lumiverse.words, fontSize: 18, lineHeight: 24, color: brand.moonlight },
 });
 
 const motion = css.create({

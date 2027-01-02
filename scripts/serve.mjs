@@ -24,6 +24,7 @@ const types = {
   '.ttf': 'font/ttf',
   '.json': 'application/json',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
 };
 
 createServer((req, res) => {

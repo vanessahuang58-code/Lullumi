@@ -9,6 +9,7 @@ import { nextPage } from '@/account/nextPage';
 import { accountsReady, getAccount } from '@/account/session';
 import { PaintedFriend } from '@/avatar/PaintedFriend';
 import { PromiseList } from '@/family/PromiseList';
+import { afterSignIn } from '@/grownUpPin/afterSignIn';
 import { BackButton } from '@/ui/BackButton';
 import { Loaded } from '@/ui/Loaded';
 import { Page } from '@/ui/Page';
@@ -49,11 +50,17 @@ function AccountPage({ mode }: { readonly mode: AccountMode }) {
 
 function AccountBody({ mode }: { readonly mode: AccountMode }) {
   const router = useRouter();
-  const params = useLocalSearchParams<{ next?: string }>();
+  // `again`: a grown-up signed in already logs in once more (for the grown-up PIN).
+  const params = useLocalSearchParams<{ next?: string; again?: string }>();
   const next = nextPage(params.next);
   const account = useSuspense(getAccount);
-  // Back to the page that sent the parent here, if it is still behind this one.
-  const leave = () => router.dismissTo(next as never);
+  // Back to the page that sent the parent here, if it is still behind this one, by way of
+  // the child's details and the grown-up PIN when this device has none.
+  const leave = () => {
+    const then = afterSignIn(next);
+    if (then === next) router.dismissTo(next as never);
+    else router.replace(then as never);
+  };
 
   if (!accountsReady)
     return (
@@ -61,7 +68,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
         <Text role="body" tone="secondary" style={styles.center}>
           Grown-up accounts open very soon. Until then, everything works without one.
         </Text>
-        <Button tone="accent" size="lg" onPress={leave}>
+        <Button tone="accent" size="lg" onPress={() => router.dismissTo(next as never)}>
           Keep going
         </Button>
       </Stack>
@@ -70,7 +77,7 @@ function AccountBody({ mode }: { readonly mode: AccountMode }) {
   if (account.signedIn && !account.consented)
     return <ConsentStep onDone={leave} onDeleted={() => router.replace('/')} />;
 
-  if (account.signedIn)
+  if (account.signedIn && params.again !== '1')
     return (
       <Stack gap="4" align="center">
         <Text role="body" style={styles.center}>

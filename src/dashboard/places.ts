@@ -1,4 +1,3 @@
-import companionsIcon from '@/assets/dashboard/companions.svg';
 import gamesIcon from '@/assets/dashboard/games.svg';
 import gamesLit from '@/assets/dashboard/games-night.svg';
 import gamesInk from '@/assets/dashboard/games-day.svg';
@@ -14,7 +13,6 @@ import makeInk from '@/assets/dashboard/make-day.svg';
 import shopIcon from '@/assets/dashboard/shop.svg';
 import shopLit from '@/assets/dashboard/shop-night.svg';
 import shopInk from '@/assets/dashboard/shop-day.svg';
-import storiesIcon from '@/assets/dashboard/stories.svg';
 import crewCloud from '@/assets/dashboard/clouds/crew.webp';
 import gamesCloud from '@/assets/dashboard/clouds/games.webp';
 import libraryCloud from '@/assets/dashboard/clouds/library.webp';
@@ -27,6 +25,8 @@ import makeGalaxy from '@/assets/dashboard/galaxies/make.webp';
 import shopGalaxy from '@/assets/dashboard/galaxies/shop.webp';
 import type { TimeOfDay } from '@/modes/time';
 
+import type { Scene } from './arch';
+
 /** The dashboard's own page. */
 export const dashboard = '/dashboard' as const;
 /** The Lumiverse: the companion stories as planets to fly through. */
@@ -34,19 +34,6 @@ export const storyMap = '/stories' as const;
 
 /** The books of the time of day it is, with the child's own first. */
 export const library = '/library' as const;
-
-/**
- * Where the story map's tabs lead, in order; `short` names them on a phone.
- * Not the character builder: the child on the dashboard opens it (Vanessa, 12-30).
- */
-export const places = [
-  { href: storyMap, icon: storiesIcon, title: 'Stories', short: 'Stories' },
-  { href: library, icon: libraryIcon, title: 'My Library', short: 'Library' },
-  { href: '/make', icon: makeIcon, title: 'Make a story', short: 'Make' },
-  { href: '/shop', icon: shopIcon, title: 'Star shop', short: 'Shop' },
-  { href: '/crew', icon: companionsIcon, title: 'Companions', short: 'Friends' },
-  { href: '/arcade', icon: gamesIcon, title: 'Games', short: 'Games' },
-] as const;
 
 /** One floating place on the dashboard: a galaxy at night, a cloud by day. */
 export interface Floating {
@@ -112,3 +99,7 @@ export const openPlaces = {
     glow: '#c070ff',
   },
 } satisfies Record<string, Floating>;
+
+/** How wide a floating place is: the library is a little bigger. */
+export const placeWidth = (scene: Scene, { href }: Floating) =>
+  scene.place * (href === library ? 1.12 : 1);

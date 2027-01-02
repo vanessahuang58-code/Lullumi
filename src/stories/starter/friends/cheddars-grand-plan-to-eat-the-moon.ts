@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'I am Cheddar the mouse. The moon is cheese. I know it!',
-  'Here is my plan. My helper is {name}!',
-  'Step one: a spoon ladder. Wobble, wobble, CRASH!',
-  'Step two: a kite. Lumi holds the string. Bump!',
-  'Step three: a bouncy mushroom. Boing! Splash!',
-  'My friends whisper and run off. Very odd.',
-  'Step four: Luna the star pup makes star stairs!',
-  'Up the stairs we go. We hold tails.',
-  'A sleepy cloud snores on the stairs. “Be gentle,” says {name}.',
-  'The cloud floats off. The moon! Step five: CHOMP!',
-  'Crunch. It’s rock! Where is the CHEESE?',
-  'I sit in a hole and cry. My plan is over.',
-  'SURPRISE! My friends jump out! Barnaby wakes up last. “…Surprise?”',
-  'A cheese party! Cheese and grapes and berries!',
-  'The moon is not cheese. My friends are better.',
-  'Back home, I look up. That red star looks like a tomato…',
+  'I am Cheddar. I’m a mouse. Do you know what the moon is made of? I do. It’s made of cheese!',
+  'I want to eat the moon. But it’s so high up! I have a big plan to get there. {name} will help me.',
+  'First, we make a ladder out of spoons. We put one spoon on top of another. Wobble, wobble, CRASH! That didn’t work.',
+  'Next, I hold on to a kite. Lumi the fox holds the string and runs. Up I go! Then, bump! Down I come.',
+  'Next, I jump on a big, bouncy mushroom. Boing! Boing! I go up high. Then I fall in the pond. Splash!',
+  'Now my friends are whispering behind a log. When they see me, they stop and run away. What are they hiding?',
+  'Then I ask Luna the star pup for help. She puts the stars in a row to make stairs. They go all the way to the moon!',
+  '{name} and I go up the star stairs. It’s a long way, and my legs are tired. “Hold my hand,” says {name}.',
+  'Oh no! A big cloud is asleep on the stairs. We can’t get past! “Don’t push it,” says {name}. “Let’s be nice.”',
+  'The cloud smiles and floats away. And there’s the moon! I open my mouth very wide. CHOMP!',
+  'Crunch. Ow! This isn’t cheese. It’s rock! I look all over the moon. There’s no cheese here at all.',
+  'I sit down and cry. I came all this way to eat cheese, and there isn’t any. My plan didn’t work.',
+  '“SURPRISE!” My friends jump out from behind a rock! Barnaby the bear fell asleep back there, so he’s late. “…Surprise?”',
+  'They have a party for me! They brought cheese, grapes and berries. That’s what they were hiding!',
+  'I eat and eat until I’m full. The moon isn’t made of cheese. But I have the best friends in the world.',
+  'Now we’re back home. I look up and see a little red star. Hmm. It looks like a tomato! {name}, I have a new plan…',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

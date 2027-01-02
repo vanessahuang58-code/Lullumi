@@ -16,6 +16,7 @@ import { useEffect, useEffectEvent, type ComponentProps } from 'react';
 import { lookToSaved, startingLook } from '@/avatar/look';
 import { kidLayers } from '@/avatar/options';
 import dinosaur from '@/heroes/books/dinosaur-who-ate-the-homework.json';
+import { dayOf } from '@/family/days';
 import { nightOf, type ModeSettingsValues } from '@/modes/settings';
 import type { PrintSteps } from '@/print/printedBook';
 import { saveReaderSettings, type ReaderSettingsValues } from '@/reader/settings';
@@ -23,6 +24,7 @@ import { loadSaved, save } from '@/storage/device';
 import type { Mood } from '@/stories/catalog';
 import { spookyBooks } from '@/stories/spooky';
 import clouds from '@/stories/starter/collected-clouds';
+import { setPin } from '@/grownUpPin/pin';
 import { ThemeRoot } from '@/theme/ThemeRoot';
 import { useWorldMood } from '@/ui/worldMood';
 
@@ -31,7 +33,7 @@ import { Reader } from './Reader';
 // The whole screen can take over a second to show again on a busy machine.
 configure({ asyncUtilTimeout: 4_000 });
 
-const mockParams: { book?: string } = {};
+const mockParams: { book?: string; from?: string } = {};
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -56,6 +58,7 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/stories/library');
+jest.mock('@/streak/streakOn', () => ({ streakOn: true }));
 jest.mock('@/reader/moving');
 jest.mock('@/heroes/books');
 
@@ -206,12 +209,9 @@ function setMode(values: Partial<ModeSettingsValues>) {
   save('mode-settings', { choice: 'day', ...values });
 }
 
-/** Answers the grown-up question, whose factors are 12 and 3 with Math.random at 0. */
-function answerGrownUpQuestion() {
-  fireEvent.change(screen.getByLabelText('Grown-ups only: what is 12 × 3?'), {
-    target: { value: '36' },
-  });
-  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+/** Types the grown-up PIN that `setPin('2468')` saved. */
+function typeGrownUpPin() {
+  for (const digit of '2468') fireEvent.click(screen.getByRole('button', { name: digit }));
 }
 
 describe('a spooky book', () => {
@@ -245,12 +245,13 @@ describe('a spooky book', () => {
     expect(await screen.findByText(/Open the book/)).toBeTruthy();
   });
 
-  it('opens early when a grown-up answers, and stays open', async () => {
+  it('opens early when a grown-up types their PIN, and stays open', async () => {
     save('reader-settings', { name: 'Mia', grade: '1' });
+    setPin('2468');
     renderReader('night-bakery');
     await locked();
     fireEvent.click(screen.getByText('Grown-ups: open this book'));
-    answerGrownUpQuestion();
+    typeGrownUpPin();
     expect(await screen.findByText(/Open the book/)).toBeTruthy();
     cleanup();
     renderReader('night-bakery');
@@ -261,9 +262,10 @@ describe('a spooky book', () => {
 describe('Reader', () => {
   beforeEach(() => {
     mockWaits = false;
+    delete mockParams.from;
     localStorage.clear();
     // This visit's saves outlive the browser's storage, so start each test afresh.
-    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight'])
+    for (const name of ['reader-settings', 'stickers', 'goals', 'prizes', 'tonight', 'streak'])
       save(name, {});
     setMode({ choice: 'day' });
     mockSession = null;
@@ -297,28 +299,28 @@ describe('Reader', () => {
   });
 
   it('lets only a grown-up move a child up to the grades with spooky books', async () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0);
     save('reader-settings', { name: 'Mia', grade: '1', words: 'right' });
+    setPin('2468');
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: 'Change' }));
     const grade = (name: string) => screen.getByRole('radio', { name });
     fireEvent.click(grade('2nd'));
     expect(grade('2nd').getAttribute('aria-checked')).toBe('true');
-    expect(screen.queryByText(/Grown-ups only/)).toBeNull();
+    expect(screen.queryByText(/grown-up PIN/)).toBeNull();
 
     fireEvent.click(grade('4th'));
     expect(grade('4th').getAttribute('aria-checked')).toBe('false');
     expect(grade('2nd').getAttribute('aria-checked')).toBe('true');
-    answerGrownUpQuestion();
+    typeGrownUpPin();
     expect(grade('4th').getAttribute('aria-checked')).toBe('true');
-    expect(screen.queryByText(/Grown-ups only/)).toBeNull();
+    expect(screen.queryByText(/grown-up PIN/)).toBeNull();
   });
 
   it('asks a grown-up on a first visit too, before any name is saved', async () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('radio', { name: '3rd' }));
     expect(screen.getByRole('radio', { name: '3rd' }).getAttribute('aria-checked')).toBe('false');
-    expect(screen.getByText(/Grown-ups only/)).toBeTruthy();
+    expect(await screen.findByText('Make your grown-up PIN')).toBeTruthy();
   });
 
   it('opens straight away as the saved hero', async () => {
@@ -326,6 +328,20 @@ describe('Reader', () => {
     renderReader('night-bakery');
     fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
     expect(await screen.findByRole('button', { name: 'Next page' })).toBeTruthy();
+  });
+
+  it('opens on its first page from the map, where its planet was the cover', async () => {
+    save('reader-settings', { name: 'Mia', grade: 'K' });
+    mockParams.from = 'map';
+    renderReader('night-bakery');
+    expect(await screen.findByRole('button', { name: 'Close the book' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Open the book/ })).toBeNull();
+  });
+
+  it('asks the name first from the map, until one is saved', async () => {
+    mockParams.from = 'map';
+    renderReader('night-bakery');
+    expect(await screen.findByPlaceholderText("Child's name")).toBeTruthy();
   });
 
   it('shows two pages with both pictures from 3rd grade, and reads both aloud', async () => {
@@ -575,7 +591,10 @@ describe('Reader', () => {
     expect(Speech.speak).toHaveBeenCalledTimes(2);
     next();
     hearPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Stop reading' }));
+    // In front of the words, and in the bar, where it always shows.
+    const stops = screen.getAllByRole('button', { name: 'Stop reading' });
+    expect(stops).toHaveLength(2);
+    fireEvent.click(stops[1]!);
     next();
     expect(Speech.speak).toHaveBeenCalledTimes(3);
   });
@@ -772,7 +791,8 @@ describe('Reader', () => {
     next();
     expect(await screen.findByText('Adventure complete, Arya!')).toBeTruthy();
     expect(loadSaved<{ finished: number }>('tonight')?.finished).toBe(1);
-  });
+    // Reads a whole book, like the claw machine test below.
+  }, 15_000);
 
   it('shows on the cover where Autopilot moved the words, and starts over from a pick', async () => {
     save('reader-settings', { name: 'Arya', grade: '2', words: 'right', wordLevel: '4' });
@@ -925,6 +945,14 @@ describe('Reader', () => {
     expect(await screen.findByText(/Drag it anywhere you like/)).toBeTruthy();
   }, 15_000);
 
+  it('lights a signed-in child’s star', async () => {
+    mockSession = { user: { email: 'parent@example.com' } };
+    save('streak', { day: dayOf(new Date(Date.now() - 86_400_000)), lit: 2 });
+    renderReader('collected-clouds');
+    await readThrough();
+    expect((await screen.findByTestId('star-lit')).textContent).toMatch(/3 of 5.*present waits/);
+  }, 15_000);
+
   describe('in a book that stars the child', () => {
     const makeHero = async () => {
       fireEvent.change(await screen.findByPlaceholderText("Child's name"), {
@@ -968,6 +996,33 @@ describe('Reader', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Maybe later' }));
       await waitFor(() => expect(screen.queryByText('Keep Arya, the hero')).toBeNull());
     }, 15_000);
+
+    it.each([
+      ['opens the invitation only after the bedtime question’s “Not yet”', /Not yet/, true],
+      ['leaves a child who said goodnight without the invitation', /Yes, goodnight/, false],
+    ])(
+      '%s',
+      async (_, answer, invited) => {
+        jest.useFakeTimers();
+        setMode({
+          choice: 'night',
+          nightInteraction: 'listen',
+          lightsOff: false,
+          storiesPerNight: 3,
+        });
+        renderReader('dinosaur-who-ate-the-homework');
+        await makeHero();
+        fireEvent.click(await screen.findByRole('button', { name: /Open the book/ }));
+        for (let page = 0; page < 8; page++) hearPage();
+        const button = await screen.findByRole('button', { name: answer });
+        await act(() => jest.advanceTimersByTimeAsync(10_000));
+        expect(screen.queryByText('Keep Arya, the hero')).toBeNull();
+        fireEvent.click(button);
+        await act(() => jest.advanceTimersByTimeAsync(3000));
+        expect(screen.queryByText('Keep Arya, the hero') !== null).toBe(invited);
+      },
+      15_000,
+    );
 
     it('goes straight to the cover for a family that keeps its hero', async () => {
       mockSession = { user: { email: 'parent@example.com' } };

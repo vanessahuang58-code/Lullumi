@@ -21,21 +21,21 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  '{name} and the friends have a picnic on the moon.',
-  'A shiny, glowing bubble floats by. Lumi hops in!',
-  'Boing! The bubble grows and scoops everyone up!',
-  'They bounce on the soft walls and float into space.',
-  'Luna laughs at Dream’s bouncy ears. The bubble grows!',
-  'Nova sees it. “When we laugh, the bubble gets bigger!”',
-  'That makes everyone giggle more. Now it’s as big as a house!',
-  'Luna pushes the walls. Boing! It just keeps growing.',
-  '{name} says, “No laughing! Think of boring things!”',
-  'Everyone makes a very serious face. The bubble stops growing.',
-  'Dream looks up. There is a tiny star-shaped hole at the top!',
-  'Luna gives everyone a boost. Lumi hops out first!',
-  'Then Nova does a perfect leap. Out!',
-  'POP! Glitter everywhere! They land on a soft cloud.',
-  'Now they can laugh. “Next time, no mystery bubbles!”',
+  '{name} and the friends are having a picnic on the moon. Lumi the fox, Dream the bunny, Nova the cat and Luna the wolf pup are all there.',
+  'A big, shiny bubble floats by. It’s pink, blue and gold. “Ooh!” says Lumi. Lumi hops right inside!',
+  'BOING! The bubble gets bigger. It picks up {name} and everyone else, too! Now they’re all inside the bubble.',
+  'The bubble floats away from the moon. The walls are soft and bouncy. They bounce all around inside. Boing, boing!',
+  'Dream’s long ears bounce up and down. It looks so funny that Luna laughs. Whoosh! The bubble gets bigger!',
+  '“Did you see that?” asks Nova. “Every time we laugh, the bubble gets bigger! We have to stop laughing.”',
+  'But when you can’t laugh, everything is funny! They laugh and laugh. Now the bubble is as big as a house!',
+  'They try to get out. Luna pushes on the wall. Boing! It just bounces her back. And the bubble gets bigger and bigger!',
+  '{name} has an idea. “We have to stop laughing. Let’s all think about something that isn’t funny at all!”',
+  'So they all think hard, and nobody smiles. It’s very quiet. And it works! The bubble stops getting bigger.',
+  'Now that it’s quiet, Dream looks up. She sees a little hole at the top. It looks like a star. “That’s the way out!”',
+  'But the hole is so high up. Luna is tall and strong, so she lifts up her friends. Lumi goes out first, then Dream and {name}.',
+  'Nova can jump very high. She gets ready. One, two, three, jump! She goes right through the hole.',
+  'POP! The bubble breaks! Glitter goes all over the sky. The friends fall down, down, down and land on a soft cloud.',
+  'Now they can laugh all they want! Then they see one more bubble. Do they want to get in? “NO!” they all say.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

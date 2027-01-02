@@ -77,7 +77,9 @@ export interface ShopDesign {
   /** What it is, after its colour: "Pink beret". */
   readonly name: string;
   readonly frame: string;
-  readonly place: 'head' | 'neck' | 'ears' | 'back' | 'bag';
+  readonly place: 'head' | 'neck' | 'ears' | 'back' | 'bag' | 'around';
+  /** Whether it moves by itself (Charm.tsx). */
+  readonly charm?: true;
   /** Whether the kid's hand closes around it. */
   readonly held?: true;
   /** Whether that arm goes up, to hold it on the shoulder. */
@@ -111,6 +113,7 @@ export const anotherColor = 5;
 const hat = { place: 'head', hat: true } as const;
 const inHand = { place: 'bag', held: true } as const;
 const onHair = { place: 'head', clip: true } as const;
+const overHead = { place: 'head', charm: true } as const;
 export const shopDesigns: readonly ShopDesign[] = [
   {
     name: 'butterfly pair',
@@ -343,7 +346,7 @@ export const shopDesigns: readonly ShopDesign[] = [
     frame: 'wings',
     place: 'back',
     behind: true,
-    price: 60,
+    price: 40,
     colors: ['Dream purple', 'Dragon green', 'Ember red', 'Moonlight blue', 'Night black'],
   },
   {
@@ -447,6 +450,87 @@ export const shopDesigns: readonly ShopDesign[] = [
     only: 'boy',
     price: 20,
     colors: ['Royal blue', 'Night black', 'Emerald green', 'Ruby red', 'Moon and stars'],
+  },
+  {
+    name: 'beads and shells',
+    frame: 'beads',
+    ...onHair,
+    charm: true,
+    price: 15,
+    colors: ['Seaside'],
+  },
+  {
+    name: 'hair stars',
+    frame: 'hairStars',
+    ...onHair,
+    charm: true,
+    price: 15,
+    colors: ['Twinkling'],
+  },
+  {
+    name: 'fluttering butterflies',
+    frame: 'flapping',
+    ...onHair,
+    charm: true,
+    price: 20,
+    colors: ['Blue', 'Pink', 'Purple'],
+  },
+  {
+    name: 'raining cloud',
+    frame: 'rainCloud',
+    ...overHead,
+    price: 30,
+    colors: ['Fluffy'],
+  },
+  {
+    name: 'snow cloud',
+    frame: 'snowCloud',
+    ...overHead,
+    price: 30,
+    colors: ['Frosty'],
+  },
+  {
+    name: 'clover cloud',
+    frame: 'luckyCloud',
+    ...overHead,
+    price: 30,
+    colors: ['Lucky'],
+  },
+  {
+    name: 'heart cloud',
+    frame: 'heartCloud',
+    ...overHead,
+    price: 30,
+    colors: ['Sweet'],
+  },
+  {
+    name: 'rainbow',
+    frame: 'rainbow',
+    ...overHead,
+    price: 35,
+    colors: ['Magic'],
+  },
+  {
+    name: 'bee',
+    frame: 'bee',
+    place: 'around',
+    charm: true,
+    price: 35,
+    colors: ['Buzzy'],
+  },
+  {
+    name: 'birds and planets',
+    frame: 'dizzy',
+    ...overHead,
+    price: 40,
+    colors: ['Dizzy'],
+  },
+  {
+    name: 'asteroid belt',
+    frame: 'asteroids',
+    ...overHead,
+    price: 40,
+    colors: ['Floating'],
   },
 ];
 

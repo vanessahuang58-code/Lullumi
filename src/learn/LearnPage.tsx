@@ -13,7 +13,6 @@ import { meanings } from '@/reading/meanings';
 import { useRecorded } from '@/reading/useStoryteller';
 import { soundParts, tokens } from '@/reading/words';
 import { useWordToRead } from '@/ui/useWordToRead';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { PageTitle } from '@/ui/PageTitle';
 import { useWide } from '@/ui/wide';
 
@@ -262,10 +261,10 @@ function MeetWord({
         <Saying key="meaning" words={meaning} onRead={() => setAt('met')} onCut={pause} />
       ) : (
         <Inline gap="3" justify="center" wrap="wrap">
-          <Button tone="accent" size="lg" style={buttonGlow.bright} onPress={onDone}>
+          <Button tone="accent" size="lg" onPress={onDone}>
             Got it! →
           </Button>
-          <Button tone="accent" variant="soft" size="lg" onPress={() => setAt('word')}>
+          <Button tone="accent" size="lg" variant="soft" onPress={() => setAt('word')}>
             🔊 Hear it again
           </Button>
         </Inline>

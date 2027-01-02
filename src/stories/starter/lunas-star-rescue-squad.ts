@@ -18,29 +18,29 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Barnacle the lighthouse cat naps in an old fish basket.',
-  'Splash! The tide comes in. Barnacle is stuck on a rock!',
-  'Keeper Odalys presses the star button. Ping! Ping! Luna hears.',
-  'Roll call! {name} has the bubble-boat. Maple has the rope, tied in knots. Nova has the lantern.',
-  'Life jackets on! “Shine, team, shine!” They race to the shore.',
-  'Bob, bob! {name} steers the round bubble-boat over the waves.',
-  'But Barnacle is scared of the water and backs away.',
-  '{name} has an idea. “The fish basket! Barnacle’s nap basket!”',
-  'Maple swings the basket onto the rock. Sniff, sniff. Barnacle hops in!',
-  'Slow and steady, Maple pulls. The basket lands in the boat. Safe!',
-  'Keeper Odalys hugs Barnacle tight. “Shine, team, shine!”',
-  'Then there’s a fish fry on the sand. Barnacle purrs.',
+  'Barnacle is a cat. He lives in a lighthouse by the sea. He sleeps in an old fish basket all day long.',
+  'One day, Barnacle plays on the rocks. Splash! The water comes up all around him. Now he’s stuck on a rock! “Meow!”',
+  'Odalys takes care of the lighthouse. She pushes a big button with a star on it. Ping! Ping! That tells Luna and her team to come and help!',
+  'Luna the star pup calls her team. {name} has the round bubble-boat. Maple the red panda has the rope. Nova the cat has the light. They’re ready!',
+  'They put on their life jackets, so they’ll be safe in the water. “Shine, team, shine!” they shout. They run down to the sea.',
+  'They all get in the boat. {name} drives it over the waves. Nova holds up the light so they can see. Bob, bob, bob!',
+  'They get to the rock. But Barnacle doesn’t like boats, and he doesn’t like water. He’s too scared to get in!',
+  '{name} thinks. What does Barnacle like? “I know! He loves his fish basket! He’ll get in that!”',
+  'Maple ties the rope to the basket and swings it over to the rock. Sniff, sniff. It smells like home! Barnacle gets in.',
+  'Maple pulls the rope very slowly. The basket comes down into the boat. Barnacle is safe!',
+  'They take Barnacle back to the lighthouse. Odalys gives him a big hug. “Shine, team, shine!” everyone shouts.',
+  'Then Odalys cooks fish for everyone on the beach. Barnacle eats some, too. Then he gets in his basket and takes a nap.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'At Puffin Point there’s a red-striped lighthouse. Barnacle the lighthouse cat naps all day in an old fish basket.',
-  'At low tide, Barnacle chases crabs on the rocks. Then splash! The tide rushes in. Barnacle is stuck on Pointy Rock! “Mrrow!”',
+  'At low tide, Barnacle chases crabs on the rocks. Then splash! The tide rushes in. Barnacle is stuck on Pointy Rock! “Mrrow!” The water is too deep to walk back.',
   'Keeper Odalys presses the big star button. Ping! Ping! Far away, Luna’s ears light up. “Star Rescue Squad, to Puffin Point!”',
   'Roll call! “{name}, bubble-boat?” “Ready!” “Maple, rope?” “Ready!” (Maple the red panda has tied it in nine knots, just in case.) “Nova, lantern?” “Ready!” Every paw and hand goes in the middle.',
   'Life jackets on, buckles clicked. “Shine, team, shine!” The Star Rescue Squad races down the sandy path to the shore.',
   'Bob, bob, bob! {name} steers the round bubble-boat around the rocks. Nova’s lantern lights the way through the sea mist.',
-  'But Barnacle doesn’t like boats, or splashes, or the sea. Barnacle backs up to the very top of Pointy Rock.',
+  'But Barnacle doesn’t like boats, or splashes, or the sea. Barnacle backs up to the very top of Pointy Rock. It’s too scary to get in, even with Luna calling.',
   '{name} thinks about Barnacle napping all day. “I know! Barnacle loves that fish basket. It smells like home!”',
   'Maple ties the rope to the basket with three just-in-case knots and swings it gently onto the rock. Sniff, sniff. Barnacle steps inside and curls up.',
   'Slow and steady, Maple pulls the rope. Luna counts, “One, two, three!” The basket lands in the bubble-boat. Safe!',

@@ -6,6 +6,7 @@ import { storybook } from '@/theme/palette';
 
 import { Arrow, Choice } from './Choices';
 import type { Option } from './OptionRow';
+import { SwipePages } from './SwipePages';
 
 const columns = 3;
 const perPage = columns * 3;
@@ -84,7 +85,7 @@ export function FoldingChoices({
   );
 }
 
-/** Three rows of three at a time, opening on the page of what is picked. */
+/** Three rows of three at a time, opening on the page of what is picked. Arrows or a swipe turn it. */
 function Pages({
   set: { title, options, picked, onPick },
   size,
@@ -98,17 +99,19 @@ function Pages({
   const turn = (by: number) => setPage((page + by + pages) % pages);
   return (
     <>
-      <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel={title}>
-        {options.slice(first, first + perPage).map((option, i) => (
-          <Choice
-            key={option.label}
-            option={option}
-            on={first + i === picked}
-            size={size}
-            onPick={() => onPick(first + i)}
-          />
-        ))}
-      </View>
+      <SwipePages page={page} pages={pages} onTurn={setPage}>
+        <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel={title}>
+          {options.slice(first, first + perPage).map((option, i) => (
+            <Choice
+              key={option.label}
+              option={option}
+              on={first + i === picked}
+              size={size}
+              onPick={() => onPick(first + i)}
+            />
+          ))}
+        </View>
+      </SwipePages>
       {pages > 1 ? (
         <View style={styles.pager}>
           <Arrow label={`Previous page of ${title.toLowerCase()}`} onPress={() => turn(-1)} back />

@@ -27,6 +27,7 @@ export const pages = [
   'make?type=true',
   'try',
   'grown-ups',
+  'grown-up-pin',
   'world',
   'contact',
   'our-story',

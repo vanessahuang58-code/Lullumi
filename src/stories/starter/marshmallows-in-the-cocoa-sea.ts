@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'At bedtime, {name} has warm cocoa in the moon mug.',
-  'Five little marshmallows float like boats. The tiniest zooms around.',
-  'Tugboat yawns and sinks into the foam. Goodnight, little marshmallow.',
-  'Sailboat folds up and settles down. Goodnight, little marshmallow.',
-  '“I’m not sleepy,” says Lookout. Yawn. Goodnight, little marshmallow.',
-  'Diver dips once more, then snuggles in. Goodnight, little marshmallow.',
-  '“One more lap!” says Tiniest. Round and round, slower… slower.',
-  '{name} sprinkles a soft blanket over all five marshmallows.',
-  '{name} carries the mug to bed, slowly, slowly. Not one splash.',
-  'Tiniest sings a tiny song. “Goodnight, cocoa sea. Goodnight, me.”',
-  'The steam stops curling. Luna the star pup curls up too.',
-  'Cocoa time is done, and so is the day. Goodnight, {name}.',
+  'It’s almost time for bed. {name} has a cup of warm cocoa. The cup has a little moon on it.',
+  'Five little marshmallows float in the cocoa like boats. The smallest one goes around and around. “One more time!” it says.',
+  'Here is Tugboat. It pushed the others around the cup all evening. Now it’s tired. It yawns and lies down. Goodnight, little marshmallow.',
+  'Here is Sailboat. It floats up and down, up and down. Then it stops. It lies down, too. Goodnight, little marshmallow.',
+  'Here is Lookout. “I’m not sleepy!” it says. But the little waves rock it like a baby. Its eyes close. Goodnight, little marshmallow.',
+  'Here is Diver. It goes under the cocoa one last time. Then it comes up and lies down. Goodnight, little marshmallow.',
+  'Now only Tiniest is awake. It’s the smallest one. “One more time!” it says. Around and around it goes, slower and slower.',
+  'Shake, shake! {name} sprinkles a soft blanket on all the marshmallows. Now Tiniest lies down, too.',
+  '{name} takes the cup over to the bed. {name} walks very, very slowly. The cocoa doesn’t spill at all!',
+  'Then Tiniest sings a very small song. “Goodnight, cocoa. Goodnight, cup. Goodnight, me.”',
+  'The moon looks in the window. Luna the star pup turns around three times. Then she lies down to sleep.',
+  'The five little marshmallows are asleep. Now it’s time for {name} to sleep, too. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

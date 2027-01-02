@@ -3,9 +3,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { familyOk } from '@/account/promiseOk';
+import { accountsReady } from '@/account/session';
 import { artStyle } from '@/artStyles/catalog';
 import { getAvatarLook, type AvatarLook } from '@/avatar/look';
 import type { Picture } from '@/reader/books';
+import { hasPin } from '@/grownUpPin/pin';
 import { loadSaved, save } from '@/storage/device';
 
 import { picturesName, starName, type MadeStory } from './endpoints';
@@ -209,8 +211,10 @@ export async function starOf(
 /**
  * Whether a story's descriptions, which can hold a child's own words, may go to the picture maker:
  * only once a grown-up has agreed to today's promise. Until then a story keeps our own pictures.
+ * With accounts open, the OK counts once the device has a grown-up PIN, which only a signed-in
+ * grown-up can pick: an OK ticked in a setup that skipped signing in could be a child's.
  */
-export const mayPaint = async () => (await familyOk()) === 'today';
+export const mayPaint = async () => (!accountsReady || hasPin()) && (await familyOk()) === 'today';
 
 /**
  * The pictures for a made story's pages: today's place picture at first, then

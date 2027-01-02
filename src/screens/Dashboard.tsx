@@ -1,29 +1,34 @@
 import { useController, useSuspense } from '@data-client/react';
-import { Text, useReducedMotion } from '@reactive/silk-native';
-import { useEffect, useMemo, useState } from 'react';
+import { useReducedMotion } from '@reactive/silk-native';
+import { useIsFocused } from 'expo-router';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Account } from '@/account/session';
 import { meterOverCorners, sceneFor } from '@/dashboard/arch';
 import { ParentControls, QuickSettings } from '@/dashboard/Corners';
 import { FamilyPage } from '@/dashboard/FamilyPage';
-import { clay, FloatingPlace, lettering } from '@/dashboard/FloatingPlace';
+import { FloatingPlace } from '@/dashboard/FloatingPlace';
 import { Livens } from '@/ui/Livens';
 import { GoalBox, OpenGoal } from '@/dashboard/GoalBox';
+import { Name } from '@/dashboard/Name';
 import { OnMyPlanet } from '@/dashboard/OnMyPlanet';
-import { dashboard, library, openPlaces } from '@/dashboard/places';
+import { dashboard, openPlaces, placeWidth } from '@/dashboard/places';
 import { StarCount } from '@/dashboard/StarCount';
-import { checkGoals } from '@/goals/goals';
+import { Tips } from '@/dashboard/Tips';
+import { getTipsSeen, markTipsSeen } from '@/dashboard/tipsSeen';
+import { checkGoals, getGoals } from '@/goals/goals';
 import type { TimeOfDay } from '@/modes/time';
 import { useModeOf, useTimeOfDay } from '@/modes/useMode';
 import { Present } from '@/dashboard/Present';
-import { getReaderSettings } from '@/reader/settings';
-import { Puffy } from '@/ui/Puffy';
 import { StickerRow } from '@/stickers/StickerMeter';
-import { playful } from '@/theme/palette';
-import { useWide } from '@/ui/wide';
 
 const floating = Object.values(openPlaces);
+
+/** The least height everything has room in. */
+const leastHeight = 560;
+/** The least the tips fit: a small iPhone in Safari. A phone on its side has less, so they wait. */
+const leastForTips = 540;
 
 /**
  * Where a family lands once logged in (Vanessa, 12-28): the child and their
@@ -50,8 +55,29 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
   /** Whether the goals sit under the star chart, between the corners, for lack of room beside it. */
   const under = meterOverCorners(width);
   const [goalOpen, setGoalOpen] = useState(false);
-  const goalBox = <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />;
-  const scene = useMemo(() => sceneFor(width, Math.max(height, 560)), [width, height]);
+  // Shown by themselves on the first visit, and again when asked for in Settings.
+  const { seen } = useSuspense(getTipsSeen);
+  const [askedTips, setAskedTips] = useState(false);
+  const fitsTips = height >= leastForTips;
+  const goals = useRef<ComponentRef<typeof View>>(null);
+  const parents = useRef<ComponentRef<typeof View>>(null);
+  const goalBox = (
+    <View ref={goals}>
+      <GoalBox snug={width < 360} onOpen={() => setGoalOpen(true)} />
+    </View>
+  );
+  const { toCheer } = useSuspense(getGoals);
+  const front = useIsFocused();
+  // The scroll opens by itself to check off a goal just reached (Vanessa, 12-29).
+  const cheers = front && toCheer.length > 0;
+  const [cheered, setCheered] = useState(false);
+  if (cheers !== cheered) {
+    setCheered(cheers);
+    if (cheers) setGoalOpen(true);
+  }
+  // Behind another page nothing stays open, or a goal could be checked off unseen.
+  if (!front && goalOpen) setGoalOpen(false);
+  const scene = useMemo(() => sceneFor(width, Math.max(height, leastHeight)), [width, height]);
   return (
     <View style={styles.page}>
       {/* It only scrolls where the planet doesn't fit, such as on a phone held sideways. */}
@@ -66,7 +92,7 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
               time={time}
               index={i}
               at={scene.spots[i]!}
-              width={scene.place * (place.href === library ? 1.12 : 1)}
+              width={placeWidth(scene, place)}
             />
           ))}
         </View>
@@ -86,40 +112,27 @@ function MyPlanet({ account, time }: { readonly account: Account; readonly time:
             {goalBox}
           </View>
         )}
-        <View style={styles.leftCorner}>
+        <View ref={parents} style={styles.leftCorner}>
           <ParentControls />
         </View>
         <View style={[styles.rightCorner, under && styles.closer]}>
-          <QuickSettings time={time} />
+          <QuickSettings time={time} onTips={fitsTips ? () => setAskedTips(true) : undefined} />
         </View>
       </ScrollView>
+      {/* A first goal reached is cheered before the tour. */}
+      {(askedTips || !seen) && fitsTips && !goalOpen && (
+        <Tips
+          scene={scene}
+          time={time}
+          measured={{ goals, parents }}
+          onDone={() => {
+            setAskedTips(false);
+            void ctrl.fetch(markTipsSeen);
+          }}
+        />
+      )}
       {goalOpen && <OpenGoal onClose={() => setGoalOpen(false)} />}
     </View>
-  );
-}
-
-/** Whose planet it is: the child's first name, or until setup has one the email up to the @. */
-function Name({ account, time }: { readonly account: Account; readonly time: TimeOfDay }) {
-  const wide = useWide();
-  const { width } = useWindowDimensions();
-  const settings = useSuspense(getReaderSettings);
-  const name = settings.name.split(/\s/)[0] || account.email.split('@')[0]!;
-  // A long name gets smaller letters, so all of it fits beside the star count.
-  const size = Math.min(wide ? 58 : 34, (width - 150) / (name.length * 0.6));
-  return (
-    <Puffy look={clay(time, size, time === 'night' ? '#ffd0ae' : '#e8743b', '#ffb95c')}>
-      <Text
-        role="heading"
-        numberOfLines={1}
-        style={[
-          styles.name,
-          { fontSize: size, lineHeight: size * 1.2 },
-          lettering(time, size, '#ffb95c'),
-        ]}
-      >
-        {name}
-      </Text>
-    </Puffy>
   );
 }
 
@@ -156,7 +169,7 @@ function Rainbow({ arch }: { readonly arch: ReturnType<typeof sceneFor>['arch'] 
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  scene: { flexGrow: 1, minHeight: 560, overflow: 'hidden' },
+  scene: { flexGrow: 1, minHeight: leastHeight, overflow: 'hidden' },
   top: {
     position: 'absolute',
     top: 0,
@@ -168,11 +181,6 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 14,
     paddingHorizontal: 18,
-  },
-  name: {
-    flexShrink: 1,
-    fontFamily: playful,
-    fontWeight: 700,
   },
   goals: { position: 'absolute', left: 134, right: 74, bottom: 18, alignItems: 'center' },
   leftCorner: { position: 'absolute', left: 18, bottom: 18 },

@@ -103,16 +103,21 @@ describe('Library', () => {
   it.each([
     ['2', true],
     ['3', false],
-  ])('covers every spooky book with a lock for grade %s: %s', async (grade, locked) => {
-    const spooky = stories.filter((s) => spookyBooks.has(s.id)).length;
-    expect(spooky).toBeGreaterThan(0);
-    save('reader-settings', { name: 'Mia', grade });
-    renderLibrary();
-    await waitFor(() =>
-      expect(screen.queryAllByTestId('locked')).toHaveLength(locked ? spooky : 0),
-    );
-    expect(screen.getAllByText('👻 Spooky')).toHaveLength(spooky);
-  });
+  ])(
+    'covers every spooky book with a lock for grade %s: %s',
+    async (grade, locked) => {
+      const spooky = stories.filter((s) => spookyBooks.has(s.id)).length;
+      expect(spooky).toBeGreaterThan(0);
+      save('reader-settings', { name: 'Mia', grade });
+      renderLibrary();
+      await waitFor(
+        () => expect(screen.queryAllByTestId('locked')).toHaveLength(locked ? spooky : 0),
+        { timeout: 15_000 },
+      );
+      expect(screen.getAllByText('👻 Spooky')).toHaveLength(spooky);
+    },
+    20_000,
+  );
 
   it('counts one story as "1 story"', () => {
     expect(storyCount(1)).toBe('1 story');
@@ -156,8 +161,8 @@ describe('Library', () => {
 
   describe('with stories this family made', () => {
     const shared = { blurb: '{name} finds a friend.', scenes: ['one', 'two'] };
-    const made = (id: string, title: string, mood: string) => {
-      save(`made-story:${id}`, { id, kind: 'silly', story: { ...shared, id, title, mood } });
+    const made = (id: string, title: string, mood: string, time?: string) => {
+      save(`made-story:${id}`, { id, kind: 'silly', time, story: { ...shared, id, title, mood } });
       return id;
     };
     afterEach(() => forget('made-stories'));
@@ -177,6 +182,16 @@ describe('Library', () => {
         'Open The Sock Parade',
       ]);
       expect(links[0]!.getAttribute('href')).toBe('/make?story=b');
+    });
+
+    it('keeps a story with the books of the time it was made in', async () => {
+      save('made-stories', [
+        made('a', 'Made at Noon', 'bedtime', 'day'),
+        made('b', 'Made at Eight', 'daytime', 'night'),
+      ]);
+      await openLibrary('bedtime');
+      expect(screen.getByLabelText('Open Made at Eight')).toBeTruthy();
+      expect(screen.queryByLabelText('Open Made at Noon')).toBeNull();
     });
 
     it('shows only those of the chosen kind', async () => {

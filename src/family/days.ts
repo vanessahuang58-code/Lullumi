@@ -11,6 +11,12 @@ export function dayNumber(day: string): number {
   return Date.UTC(year, month - 1, date) / 86_400_000;
 }
 
+/** The day that is a number of days before the day `day`. */
+export function daysBefore(day: string, days: number): string {
+  const time = new Date((dayNumber(day) - days) * 86_400_000);
+  return `${time.getUTCFullYear()}-${time.getUTCMonth() + 1}-${time.getUTCDate()}`;
+}
+
 export const today = () => dayOf(new Date());
 
 /** How often an open page checks whether a new day has begun. */

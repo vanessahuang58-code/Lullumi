@@ -25,3 +25,11 @@ if (!globalThis.ResizeObserver)
     unobserve() {}
     disconnect() {}
   };
+
+// jsdom plays no films or sounds.
+if (globalThis.HTMLMediaElement)
+  Object.assign(HTMLMediaElement.prototype, {
+    play: () => Promise.resolve(),
+    pause() {},
+    load() {},
+  });

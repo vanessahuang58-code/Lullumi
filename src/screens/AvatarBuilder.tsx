@@ -54,6 +54,7 @@ import {
   skinTones,
   smiles,
 } from '@/avatar/options';
+import { accessoryGroups, groupOf } from '@/avatar/accessoryGroups';
 import { FoldingChoices } from '@/avatar/FoldingChoices';
 import { OptionGrid } from '@/avatar/OptionGrid';
 import { OptionRow, type Option } from '@/avatar/OptionRow';
@@ -198,10 +199,10 @@ function GirlOrBoy({
   return (
     <ScrollView contentContainerStyle={styles.who}>
       <View style={styles.whoAsk}>
+        <ReadToMe size="small" text="Who will you be?" />
         <Text role="heading" style={styles.whoTitle}>
           Who will you be?
         </Text>
-        <ReadToMe size="small" text="Who will you be?" />
       </View>
       <View style={styles.whoCards}>
         {kids.map((kid) => {
@@ -933,31 +934,45 @@ function Magic({
         if (!carrying || i === held) toggle(favoriteToy);
       },
     })),
-    ...ownAccessories(look.kid, own)
-      .filter((a) => a !== favoriteToy)
-      .map((a) => ({
-        option: accessoryChoice(look, a),
-        on: worn.includes(a),
-        pick: () => toggle(a),
-      })),
   ];
+  const shown = ownAccessories(look.kid, own).filter((a) => a !== favoriteToy);
+  /** One of each kind, with nothing to wear first. */
+  const sets = accessoryGroups.flatMap((title) => {
+    const ofKind = shown.filter((a) => groupOf(accessories[a]!) === title);
+    if (ofKind.length === 0) return [];
+    const on = ofKind.findIndex((a) => worn.includes(a));
+    return {
+      title,
+      options: [noneOption('None')].concat(ofKind.map((a) => accessoryChoice(look, a))),
+      picked: on + 1,
+      onPick: (i: number) => {
+        const a = ofKind[i - 1] ?? ofKind[on];
+        if (a !== undefined) toggle(a);
+      },
+      shape: 0.89,
+    };
+  });
+  const first = sets.findIndex(({ picked }) => picked > 0);
   return (
-    <Choices
-      strip={false}
-      title="Add a Little Magic"
-      options={tiles.map((t) => t.option)}
-      picked={-1}
-      isOn={(i) => tiles[i]!.on}
-      says={
-        worn.length
-          ? worn
-              .map((a) => (a === favoriteToy ? nameOf(toys[held]!) : accessories[a]!.name))
-              .join(', ')
-          : 'Tap to wear or take off'
-      }
-      onPick={(i) => tiles[i]!.pick()}
-      size={{ w: 92, h: 82 }}
-    />
+    <>
+      <Choices
+        strip
+        title="Add a Little Magic"
+        options={tiles.map((t) => t.option)}
+        picked={-1}
+        isOn={(i) => tiles[i]!.on}
+        says={
+          worn.length
+            ? worn
+                .map((a) => (a === favoriteToy ? nameOf(toys[held]!) : accessories[a]!.name))
+                .join(', ')
+            : 'Open a kind and tap to wear'
+        }
+        onPick={(i) => tiles[i]!.pick()}
+        size={{ w: 104, h: 76 }}
+      />
+      <FoldingChoices first={Math.max(0, first)} sets={sets} />
+    </>
   );
 }
 

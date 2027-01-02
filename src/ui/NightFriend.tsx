@@ -4,6 +4,7 @@ import dream from '@/assets/crew/cutout/dream.webp';
 import lumi from '@/assets/crew/cutout/lumi.webp';
 import luna from '@/assets/crew/cutout/luna.webp';
 import nova from '@/assets/crew/cutout/nova.webp';
+import { mainRoles } from '@/crew/roles';
 import { storageKey } from '@/storage/key';
 import { brand, sans } from '@/theme/palette';
 
@@ -11,7 +12,7 @@ import { brand, sans } from '@/theme/palette';
 const friends = [
   {
     name: 'Lumi',
-    title: 'The explorer',
+    title: mainRoles.lumi,
     picture: lumi,
     lines: [
       'His tail glows brighter when something important is near.',
@@ -20,7 +21,7 @@ const friends = [
   },
   {
     name: 'Luna',
-    title: 'The night guide',
+    title: mainRoles.luna,
     picture: luna,
     lines: [
       'Small but brave, she makes sure nobody gets left behind.',
@@ -29,7 +30,7 @@ const friends = [
   },
   {
     name: 'Dream',
-    title: 'The heart of the crew',
+    title: mainRoles.dream,
     picture: dream,
     lines: [
       'Far from someone you love? You’re both under the same moon.',
@@ -38,7 +39,7 @@ const friends = [
   },
   {
     name: 'Nova',
-    title: 'The scout',
+    title: mainRoles.nova,
     picture: nova,
     lines: [
       'She finds the hidden way in, and always lands on her feet.',

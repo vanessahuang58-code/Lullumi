@@ -13,7 +13,7 @@ import { getAccount, giveConsent } from './session';
 /**
  * For a grown-up who agreed to an earlier privacy promise: what is new, and a
  * fresh OK. Until they give it, nothing new is sent. Belongs behind the
- * grown-up question.
+ * grown-up PIN.
  */
 export function PromiseUpdate() {
   const ctrl = useController();

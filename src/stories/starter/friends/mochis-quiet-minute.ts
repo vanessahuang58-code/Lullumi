@@ -25,22 +25,22 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Mochi the panda likes quiet minutes.',
-  'Tonight is Lantern Night. Everyone is busy, busy, busy.',
-  'Homer zooms. Merlin shouts, “Hurry!” Luna counts the lanterns. Twice.',
-  '“Hurry, Mochi!” But Mochi sits down. {name} sits down too.',
-  'Mochi chews bamboo. Slowly. Pandas eat bamboo almost all day long.',
-  'In the quiet, Mochi sees a drop of dew. A moth. The first star.',
-  'The lanterns are all hung up. But they are dark.',
-  'Only the fireflies can light them. “FIREFLIES!” calls Homer. Nobody comes.',
-  'Homer flops down next to Mochi. “Can I have a quiet minute too?” “Yes.”',
-  'Merlin sits. Luna sits. Nobody counts. Nobody shouts. Shh.',
-  'Then, a tiny blink. Lulu the firefly peeks out of the grass.',
-  'One by one, the fireflies float into the lanterns. Glow, glow, glow.',
-  'The whole meadow lights up, soft and golden.',
-  '“We didn’t do anything,” whispers Merlin. “Exactly,” says Mochi.',
-  'Mochi’s quiet minute took about an hour. Nobody minded.',
-  'Here’s a quiet minute for you. Breathe in. Breathe out. Goodnight, {name}.',
+  'This is Mochi the panda. Mochi likes to sit still and be quiet. Mochi calls it a quiet minute.',
+  'Tonight is Lantern Night. Everyone has to hang up lots of lanterns. They’re so busy!',
+  'Homer the otter runs by. Merlin the eagle shouts, “Hurry up!” Luna the wolf pup counts the lanterns two times.',
+  '“Hurry up, Mochi!” they say. But Mochi sits down on the soft grass. “I need a quiet minute.” So {name} sits down, too.',
+  'Mochi eats some bamboo very slowly. Pandas eat bamboo almost all day long!',
+  'When it’s quiet, Mochi sees little things. A drop of water on a leaf. A moth. The first star in the sky.',
+  'Now all the lanterns are up in the trees. But there’s no light in them. They’re all dark!',
+  'Fireflies can light them. They’re little bugs that glow. “FIREFLIES!” shouts Homer. But loud sounds scare them, so they hide.',
+  'Homer is tired. He lies down next to Mochi. “Can I have a quiet minute, too?” he asks. “Yes,” says Mochi.',
+  'Then Merlin sits down. Luna sits down, too. Nobody shouts. Nobody runs. It’s very, very quiet.',
+  'Then they see a little light! It’s Lulu the firefly. It’s quiet now, so she’s not scared. She comes out of the grass.',
+  'Then more fireflies come out. They fly up into the lanterns, one by one. Glow, glow, glow.',
+  'Now every lantern has a light in it. The whole meadow is bright and gold. It’s so pretty!',
+  '“But we didn’t do anything!” says Merlin. “That’s right,” says Mochi. “We were quiet.”',
+  'Mochi’s quiet minute was very long. It was a whole hour! But nobody was mad.',
+  'Now you can have a quiet minute, too. Breathe in. Breathe out. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

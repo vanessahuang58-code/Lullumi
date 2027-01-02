@@ -5,7 +5,6 @@ import { say } from '@/reading/speech';
 import { isPracticeWord } from '@/reading/vocab';
 
 import type { Grade } from './content';
-import { buttonGlow } from '@/ui/buttonGlow';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useWordToRead } from '@/ui/useWordToRead';
 import { GameShell, RoundDone } from './GameShell';
@@ -60,11 +59,12 @@ export function PickMeaning({
         {choices.map((choice) => (
           // Hearing a meaning doesn't give the answer away, so each one has a speaker.
           <Inline key={choice.word} gap="3" align="center" wrap="nowrap">
+            <ReadToMe size="small" text={choice.meaning} />
             <Button
               tone="accent"
-              variant="soft"
               size="lg"
-              style={[styles.choice, buttonGlow.bright]}
+              variant="soft"
+              style={styles.choice}
               disabled={round.cheering}
               onPress={() => {
                 if (choice === answer) round.correct();
@@ -73,7 +73,6 @@ export function PickMeaning({
             >
               {choice.meaning}
             </Button>
-            <ReadToMe size="small" text={choice.meaning} />
           </Inline>
         ))}
       </Stack>

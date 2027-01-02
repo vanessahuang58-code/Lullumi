@@ -7,9 +7,10 @@ import { getStickers } from '@/stickers/stickers';
 import { save } from '@/storage/device';
 import { allStories } from '@/stories/catalog';
 
-import { goalNow } from './goalInfo';
+import { goalNow, goalRows } from './goalInfo';
 import {
   checkGoals,
+  cheerNext,
   finishReading,
   getGoals,
   Goals,
@@ -84,6 +85,49 @@ describe('big goals', () => {
   });
 });
 
+describe('goalRows', () => {
+  const names = (now: GoalValues) => goalRows(now, 'w1').rows.map(({ goal }) => goal);
+
+  it('puts a reached goal first until it is checked off, then moves the next ones up', () => {
+    const { goals } = settle(none, { ...nothing, madeCharacter: true }, 'w1', 9);
+    expect(goalRows(goals, 'w1').won).toMatchObject({ goal: 'character', gives: 'present' });
+    expect(names(goals)).toEqual(['firstBook', 'words']);
+    const seen = { ...goals, toCheer: [] };
+    expect(goalRows(seen, 'w1').won).toBeUndefined();
+    expect(names(seen)).toEqual(['firstBook', 'words', 'kind']);
+  });
+
+  it('names the step just finished, while the next step waits', () => {
+    const read = goalsAfterBook(none, { ...book, aloud: true }, 'w1');
+    const { goals } = settle(read, nothing, 'w1', 9);
+    const toCheer = goals.toCheer.filter(({ goal }) => goal === 'aloudBooks');
+    expect(goalRows({ ...goals, toCheer }, 'w1').won!.title).toBe('Read your first book out loud');
+    expect(goalNow(goals, 'aloudBooks', 'w1').of).toBe(5);
+  });
+
+  it('shows a reached goal once when every goal is done', () => {
+    const given = { character: 1, firstBook: 1, story: 1, aloudBooks: 6, animals: 2 };
+    const week = { at: 0, doneIn: 'w1' };
+    const toCheer = [{ goal: 'animals', gave: 'present', of: 40 }] as const;
+    const all = { ...none, given, small: { words: week, kind: week, aloud: week }, toCheer };
+    expect(names(all)).toEqual(['story', 'aloudBooks']);
+  });
+});
+
+describe('cheerNext', () => {
+  it('checks off one goal at a time, for good', async () => {
+    const toCheer = [
+      { goal: 'character', gave: 'present', of: 1 },
+      { goal: 'firstBook', gave: 'present', of: 1 },
+    ] as const;
+    save('goals', { toCheer });
+    await cheerNext();
+    expect((await getGoals()).toCheer).toEqual([toCheer[1]]);
+    await cheerNext();
+    expect((await getGoals()).toCheer).toEqual([]);
+  });
+});
+
 describe('finishing a book', () => {
   beforeEach(() => {
     for (const name of ['goals', 'stickers', 'prizes', 'word-bank']) save(name, {});
@@ -98,9 +142,10 @@ describe('finishing a book', () => {
     expect(prizes.books).toBe(1);
     // The first book, and the first one read out loud.
     expect(prizes.waiting).toEqual(['goal', 'goal']);
+    expect(prizes.since).toBe(0);
   });
 
-  it('gives one star for the tenth book when every present is won, once', async () => {
+  it('gives nothing for the tenth book once every present is won', async () => {
     const look = startingLook('girl');
     const won: string[] = [];
     const prizes = { books: 9, themes: [...prizeThemes], waiting: [], won };
@@ -112,11 +157,8 @@ describe('finishing a book', () => {
     save('goals', { big: given, given });
     const reading = { story: 'collected-clouds', pages: 7, aloudPages: 0, canHear: true };
     await finishReading.fetch(reading);
-    const after = await getGoals.fetch();
     expect((await getPrizes.fetch()).waiting).toEqual([]);
-    expect(after.stars).toBe(1);
-    await checkGoals.fetch();
-    expect((await getGoals.fetch()).stars).toBe(1);
+    expect((await getGoals.fetch()).stars).toBe(0);
   });
 });
 

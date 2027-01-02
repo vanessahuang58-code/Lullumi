@@ -2,10 +2,11 @@ import { useController, useSuspense } from '@data-client/react';
 import { Pressable, SilkProvider, Text } from '@reactive/silk-native';
 import { Stack as Screen } from 'expo-router';
 import { Suspense, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import daySoft from '@/assets/stickers/day-soft.webp';
 import dayTallSoft from '@/assets/stickers/day-tall-soft.webp';
+import { accessoryGroups, groupOf } from '@/avatar/accessoryGroups';
 import { accessoryChoice, closeUp, kidOption } from '@/avatar/closeUp';
 import { getAvatarLook, type LookValues } from '@/avatar/look';
 import { accessories, skinTones } from '@/avatar/options';
@@ -63,6 +64,13 @@ const shelves = [
   { name: 'Clothes', has: ({ kind }: ShopItem) => kind === 'outfit' || kind === 'shoes' },
 ] as const;
 
+const everything = 'Everything';
+/** What kind of accessory it is, to sort that shelf by. */
+const kindOf = ({ name }: ShopItem) => {
+  const accessory = accessories.find((a) => a.name === name);
+  return accessory && groupOf(accessory);
+};
+
 const hello = 'Welcome to my shop!';
 const line = 'Tap something to try it on. You get stars by reading books and reaching goals.';
 
@@ -73,12 +81,21 @@ function ShopPage() {
   const own = useOwn();
   const { bought } = useSuspense(getShop);
   const [shelf, setShelf] = useState(0);
+  const [kind, setKind] = useState<string>(everything);
   const [trying, setTrying] = useState<ShopItem>();
   const had = useOwnedBefore(own);
   const items = itemsFor(look).filter(
     (item) => shelves[shelf]!.has(item) && !had.includes(prizeKey(item)),
   );
   const stands = byDesign(items);
+  // Accessories stand by kind, as in the builder; the other shelves are short.
+  const kinds = shelves[shelf]!.name === 'Accessories' ? accessoryGroups : undefined;
+  const sections = (kinds ?? [everything]).flatMap((title) => {
+    const own = kinds ? stands.filter(([first]) => kindOf(first!) === title) : stands;
+    return own.length ? [{ title, stands: own }] : [];
+  });
+  const shownSections = sections.filter(({ title }) => title === kind);
+  const open = kinds && shownSections.length ? shownSections : sections;
   const stand = trying && stands.find((colors) => colors.includes(trying));
   const tall = window.height > window.width;
   const columns = window.width >= 860 ? 4 : window.width >= 600 ? 3 : 2;
@@ -118,24 +135,47 @@ function ShopPage() {
                 </Text>
               </View>
             ) : null}
-            <View style={styles.items}>
-              {stands.map((colors) => {
-                // One they just got shows as theirs.
-                const item = colors.find((one) => own.includes(prizeKey(one))) ?? colors[0]!;
-                return (
-                  <ItemCard
-                    key={item.design ?? prizeKey(item)}
-                    width={`${100 / columns}%`}
-                    item={item}
-                    price={priceNow(item, bought)}
-                    colors={colors.length}
-                    look={look}
-                    owned={own.includes(prizeKey(item))}
-                    onTry={() => setTrying(item)}
-                  />
-                );
-              })}
-            </View>
+            {kinds ? (
+              <Kinds
+                names={[everything, ...sections.map(({ title }) => title)]}
+                picked={open === sections ? everything : kind}
+                onPick={setKind}
+                // On a phone they are one row to swipe, so the things themselves stay in sight.
+                row={columns === 2}
+              />
+            ) : null}
+            {open.map((section) => (
+              <View key={section.title} style={styles.section}>
+                {kinds ? (
+                  <Text
+                    role="headingSm"
+                    style={[paintedTitle, styles.sectionTitle]}
+                    accessibilityRole="header"
+                    aria-level={2}
+                  >
+                    {section.title}
+                  </Text>
+                ) : null}
+                <View style={styles.items}>
+                  {section.stands.map((colors) => {
+                    // One they just got shows as theirs.
+                    const item = colors.find((one) => own.includes(prizeKey(one))) ?? colors[0]!;
+                    return (
+                      <ItemCard
+                        key={item.design ?? prizeKey(item)}
+                        width={`${100 / columns}%`}
+                        item={item}
+                        price={priceNow(item, bought)}
+                        colors={colors.length}
+                        look={look}
+                        owned={own.includes(prizeKey(item))}
+                        onTry={() => setTrying(item)}
+                      />
+                    );
+                  })}
+                </View>
+              </View>
+            ))}
             <View style={styles.links}>
               <SparkLink href="/library">📖 Find a book</SparkLink>
               <SparkLink soft href="/avatar">
@@ -175,6 +215,50 @@ function useOwnedBefore(own: readonly string[]): readonly string[] {
   // Another page can open over this one and leave it waiting underneath.
   useInFront(() => setHad(own));
   return had;
+}
+
+/** Small buttons to see one kind of thing, or everything. */
+function Kinds({
+  names,
+  picked,
+  onPick,
+  row,
+}: {
+  readonly names: readonly string[];
+  readonly picked: string;
+  readonly onPick: (name: string) => void;
+  readonly row: boolean;
+}) {
+  const buttons = names.map((name) => {
+    const on = name === picked;
+    return (
+      <Pressable
+        key={name}
+        accessibilityRole="button"
+        aria-pressed={on}
+        onPress={() => onPick(name)}
+        style={({ pressed }) => [styles.kind, on && styles.kindOn, pressed && styles.pressed]}
+      >
+        <Text style={[styles.kindText, on && styles.kindTextOn]}>{name}</Text>
+      </Pressable>
+    );
+  });
+  const group = { role: 'group', 'aria-label': 'Kinds of accessories' } as const;
+  return row ? (
+    <ScrollView
+      {...group}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.kindRow}
+      contentContainerStyle={styles.kindsInRow}
+    >
+      {buttons}
+    </ScrollView>
+  ) : (
+    <View {...group} style={styles.kinds}>
+      {buttons}
+    </View>
+  );
 }
 
 function ItemCard({
@@ -261,6 +345,27 @@ const styles = StyleSheet.create({
   away: { opacity: 0 },
   empty: { padding: 24, borderRadius: 26, backgroundColor: reward.light },
   items: { flexDirection: 'row', flexWrap: 'wrap', margin: -8 },
+  kinds: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  // To the edges of the screen, past the page's margin; the padding keeps their glow whole.
+  kindRow: { flexGrow: 0, marginHorizontal: -16, marginVertical: -8 },
+  kindsInRow: { gap: 8, paddingHorizontal: 16, paddingVertical: 8 },
+  kind: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    borderRadius: 22,
+    backgroundColor: reward.light,
+  },
+  kindOn: { backgroundColor: reward.picked },
+  kindText: {
+    fontFamily: playful,
+    fontSize: 16,
+    lineHeight: 20,
+    color: schemeSurfaces.light.textPrimary,
+  },
+  kindTextOn: { color: reward.light },
+  section: { gap: 12 },
+  sectionTitle: { fontSize: 26, lineHeight: 32 },
   place: { padding: 8 },
   card: {
     flexGrow: 1,

@@ -250,6 +250,7 @@
   "Sweet dreams, {name}. The stories will be here tomorrow night.",
   "Listen first, then say it after me.",
   "Did you say it out loud?",
+  "I didn’t hear you. Let’s try that one again!",
   "Pick a book to learn with, then read it out loud.",
   "Learn with a book. Pick a book and learn its words!",
   "Pick a book you love. We will learn its words together!",
@@ -263,5 +264,7 @@
   "So close! Play again to win a prize.",
   "Hooray, {name}! You finished the whole book!",
   "Ta-da! Awesome! Yay! Wow! You did it!",
-  "How do you want to learn?"
+  "How do you want to learn?",
+  "Need a story starter?",
+  "You didn’t type anything. Want a surprise story?"
 ]

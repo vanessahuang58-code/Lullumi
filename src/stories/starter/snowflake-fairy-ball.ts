@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'High in the winter clouds lives Wisp, a tiny snowflake fairy. {name} and Luna climb a moonbeam to visit her.',
-  'Tonight is the Snowflake Ball. The Snow Queen will choose the first snowflake of winter!',
-  'Wisp carves her snowflake from frost. But one arm comes out thick and wobbly. “It’s lopsided!”',
-  'Wisp hides her snowflake in her pocket. “It’s not as pretty as the others.”',
-  'At the ball, fairies twirl on the ice. The lacy snowflakes wait on a silver tray.',
-  'Then the North Wind bursts in. ACHOO! He has a cold! The lacy snowflakes crack and blow away!',
-  '“Oh no! Without a first snowflake, winter can’t begin!” Everyone is sad.',
-  '{name} remembers Wisp’s pocket. “Wisp! Your snowflake!”',
-  'Wisp takes it out. It didn’t break! Its thick arm made it strong.',
-  'The Snow Queen holds it up. It sparkles like no other. “Every snowflake is different. That’s what makes them beautiful.”',
-  'Wisp’s snowflake floats down, the very first of winter.',
-  'Then snow falls everywhere, every flake different. Goodnight, {name}.',
+  'Wisp is a very small fairy. She lives up in the clouds, and she makes snowflakes. {name} and Luna the star pup go up to visit her.',
+  'Tonight the fairies have a big dance. It’s called the Snowflake Ball. The Snow Queen will pick one snowflake. It will be the first snow of winter!',
+  'Wisp makes her snowflake out of ice. It has six arms. But one arm is too fat! “Oh no,” she says. “It doesn’t look right.”',
+  'She tries again and again, but it never looks like the others. “Mine isn’t pretty,” says Wisp. So she hides it in her pocket.',
+  'Now it’s time for the ball. The fairies dance on the ice. All their snowflakes are on a shiny tray. They’re very thin and pretty.',
+  'Then the North Wind comes in. He’s the wind that blows in winter, and he has a cold! ACHOO! His big sneeze breaks all the snowflakes!',
+  '“Oh no!” says the Snow Queen. “We need a first snowflake, or winter can’t start!” All the fairies are sad.',
+  'Then {name} remembers something. “Wisp! There’s still one snowflake. It’s in your pocket!” “But it isn’t pretty,” says Wisp.',
+  'Wisp takes it out. It didn’t break! It was safe in her pocket. And its fat arm makes it very strong.',
+  'The Snow Queen holds it up in the moonlight. It sparkles! “It’s not like the others, and that’s what makes it beautiful,” she says.',
+  'Then she lets it go. Down, down, down it floats. It lands on a sleeping town. It’s the first snow of winter!',
+  'Now more and more snow comes down. Every snowflake looks different, just like Wisp’s. Goodnight, Wisp. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

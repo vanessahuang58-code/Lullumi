@@ -61,7 +61,8 @@ async function renderHome() {
 describe('Home', () => {
   it('shows the brand and what Lullumi is for', async () => {
     await renderHome();
-    expect(screen.getByText('Lullumi')).toBeTruthy();
+    // On the page, and at the top of the side menu.
+    expect(screen.getAllByText('Lullumi')).toHaveLength(2);
     expect(
       screen.getByRole('heading', { level: 1, name: /where your child is the hero/ }),
     ).toBeTruthy();
@@ -172,6 +173,8 @@ describe('Home story starter', () => {
       await renderHome();
       expect(screen.getByTestId('stories-left').textContent).toBe('Your first story is free');
       makeIt();
+      // Nothing is typed, so it asks first.
+      fireEvent.click(screen.getByRole('button', { name: /surprise me/ }));
       await waitFor(() => expect(mockPush).toHaveBeenCalledTimes(1));
     });
 

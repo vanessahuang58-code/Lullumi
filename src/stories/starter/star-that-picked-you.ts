@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Luna the star pup curls up. “Want a story, {name}?”',
-  '“The night you were born, the whole sky went quiet.”',
-  '“The stars had a meeting. Who would watch over you?”',
-  'The biggest star boomed, “Pick me! I am the biggest!”',
-  'A comet zoomed in late. “Pick me! I am the fastest!”',
-  'The North Star said, “Pick me! I never move.”',
-  'A tiny star at the back flickered, the way it does.',
-  '“I will glow a little brighter for {name} every night.”',
-  '“Every night?” asked the stars. “Forever,” said the tiny star.',
-  'So the tiny star took its place above your window.',
-  'Look outside, {name}. See the one that flickers? That’s it.',
-  'Wave goodnight. Your star is watching. Sleep now.',
+  'It’s bedtime. Luna the star pup lies down by your feet. “Do you want a story, {name}?” she asks. “It’s about the night you were born.”',
+  '“On that night,” says Luna, “the sky was very quiet. All the stars looked down. They saw a new baby. It was you!”',
+  '“The stars wanted to take care of you. But only one star could do it. So they all came together to pick one.”',
+  '“‘Pick me!’ said the biggest star. ‘I’m the biggest star in the sky!’ She was so loud!”',
+  '“Then a comet flew by. ‘Pick me!’ he said. ‘I’m so fast! I can go anywhere!’ But he was late for the meeting.”',
+  '“‘Pick me,’ said the North Star. ‘I never move. I stay in the same place all night.’”',
+  '“There was a tiny star in the back. It was scared to talk. When it’s scared, its light goes on and off, on and off.”',
+  '“‘I’m not big,’ said the tiny star. ‘I’m not fast. But I’ll shine for {name} every night.’”',
+  '“‘Every night?’ asked the other stars. ‘Even when {name} is all grown up?’ ‘Yes,’ said the tiny star. ‘Every night!’”',
+  '“So all the stars picked the tiny star. And it came to live right over your house.”',
+  '“Look out the window, {name},” says Luna. “Do you see a star that blinks on and off? That’s the one! That’s your star.”',
+  '“It shines for you every night,” says Luna. “Wave goodnight to it.” Now you can go to sleep. Your star is looking after you.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
@@ -39,7 +39,7 @@ const step3: PageTexts = [
   '“So the stars held a meeting on the edge of the Milky Way. Who would watch over this new little person?”',
   '“The biggest star boomed, ‘Pick me! I am the biggest star in the sky!’ And she said it twice, in case anyone missed it.”',
   '“Then a comet zoomed in, late, with its long tail. ‘Sorry! Pick me! I am the fastest! I can go anywhere!’”',
-  '“The North Star spoke slowly. ‘Pick me. I never move. I stay in one place all night.’ Her neck was a bit stiff.”',
+  '“The North Star spoke slowly. ‘Pick me. I never move. I stay in one place all night.’ Her neck was a bit stiff from looking ahead.”',
   '“Then, at the very back, a tiny star flickered. It always flickered when it was nervous. Flick, flick, flicker.”',
   '“‘I am not big,’ said the tiny star. ‘I am not fast. But I will glow a little brighter for {name}, every single night.’”',
   '“The stars whispered. ‘Every night? Even when {name} is grown up?’ ‘Every night,’ said the tiny star. ‘Forever, and a bit more.’”',

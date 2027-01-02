@@ -1,6 +1,6 @@
 import { useSuspense } from '@data-client/react';
 import { Pressable, Text } from '@reactive/silk-native';
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -9,12 +9,11 @@ import { FamilyPage } from '@/dashboard/FamilyPage';
 import { OrbTouch } from '@/dashboard/OrbTouch';
 import { pane } from '@/dashboard/pane';
 import { dashboard, storyMap } from '@/dashboard/places';
-import { PlaceTabs } from '@/dashboard/PlaceTabs';
 import { StarCount } from '@/dashboard/StarCount';
 import { StoryMap } from '@/dashboard/StoryMap';
 import { MusicButton, SettingsButton } from '@/modes/MusicButton';
 import { StickerMeter } from '@/stickers/StickerMeter';
-import { brand, playful, reward } from '@/theme/palette';
+import { brand, lumiverse, reward } from '@/theme/palette';
 import { ReadToMe } from '@/ui/ReadToMe';
 import { useWide } from '@/ui/wide';
 
@@ -41,7 +40,6 @@ function Journey() {
             <HomeButton />
             {wide && <StickerMeter />}
           </View>
-          {wide && <PlaceTabs wide />}
           <View style={styles.group}>
             {wide && <StarCount />}
             <MusicButton />
@@ -58,40 +56,40 @@ function Journey() {
           <StoryMap onOpen={setOpening} />
         </View>
         <View style={styles.bottom}>
-          <UpNext />
+          <UpNext onOpen={setOpening} />
           <Progress />
         </View>
-        {!wide && <PlaceTabs wide={false} />}
       </ScrollView>
       {opening && <OrbTouch star={opening} onClose={() => setOpening(undefined)} />}
     </View>
   );
 }
 
-function UpNext() {
+/** The story to read next: a tap opens its planet, like a tap on the map. */
+function UpNext({ onOpen }: { readonly onOpen: (star: GalaxyStar) => void }) {
   const wide = useWide();
+  const router = useRouter();
   const { next } = journey(useSuspense(getStoriesRead).read);
   const title = next ? next.title : 'You read them all!';
   const line = next ? 'Up next' : 'Pick a book from the library';
   return (
     <View style={[pane, styles.pill, styles.upNext, wide && styles.wideUpNext]}>
       <ReadToMe size="small" text={next ? `${line}: ${title}` : `${title} ${line}.`} />
-      <Link
-        href={next ? { pathname: '/read', params: { book: next.story, from: 'map' } } : '/library'}
-        asChild
+      <Pressable
+        accessibilityRole="link"
+        onPress={() => (next ? onOpen(next) : router.navigate('/library'))}
+        style={styles.upNextWords}
       >
-        <Pressable accessibilityRole="link" style={styles.upNextWords}>
-          <View style={styles.words}>
-            <Text style={styles.small}>{line}</Text>
-            <Text style={styles.big} numberOfLines={2}>
-              {title}
-            </Text>
-          </View>
-          <Text style={styles.arrow} accessible={false}>
-            ›
+        <View style={styles.words}>
+          <Text style={styles.small}>{line}</Text>
+          <Text style={styles.big} numberOfLines={2}>
+            {title}
           </Text>
-        </Pressable>
-      </Link>
+        </View>
+        <Text style={styles.arrow} accessible={false}>
+          ›
+        </Text>
+      </Pressable>
     </View>
   );
 }
@@ -127,7 +125,7 @@ function HomeButton() {
   );
 }
 
-const words = { fontFamily: playful, color: brand.moonlight } as const;
+const words = { fontFamily: lumiverse.words, color: brand.moonlight } as const;
 
 const styles = StyleSheet.create({
   whole: { flex: 1 },

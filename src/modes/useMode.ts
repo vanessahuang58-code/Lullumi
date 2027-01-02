@@ -5,6 +5,7 @@ import type { Mood } from '@/stories/catalog';
 import { useHydrated } from '@/ui/useHydrated';
 import { useWorldMood } from '@/ui/worldMood';
 
+import { useBookTime } from './bookTime';
 import { getModeSettings, type ModeChoice, type ModeSettings } from './settings';
 import { timeOfDay, usualHours, type DayHours, type TimeOfDay } from './time';
 
@@ -56,6 +57,9 @@ export const timeForMood: Readonly<Record<Mood, TimeOfDay>> = {
   daytime: 'day',
 };
 
+/** The books that are awake at each time of day. */
+export const moodAt: Readonly<Record<TimeOfDay, Mood>> = { night: 'bedtime', day: 'daytime' };
+
 /** Lets go of the vibe picked this visit when evening or morning comes, so Auto still turns. */
 export function useMoodUntilTheClockTurns() {
   const [, pick] = useWorldMood();
@@ -66,10 +70,10 @@ export function useMoodUntilTheClockTurns() {
 }
 
 /**
- * Day or Night right now, without waiting: the vibe picked on the home page
- * this visit, or else the grown-up's choice. Day until the saved settings are
- * read. The web's pre-rendered first paint is always Day, so the first client
- * render matches it.
+ * Day or Night right now, without waiting: the time a showing book keeps
+ * (`useKeepTime`), or else the vibe picked on the home page this visit, or
+ * else the grown-up's choice. Day until the saved settings are read. The web's
+ * pre-rendered first paint is always Day, so the first client render matches it.
  */
 export function useTimeOfDay(): {
   readonly mode: TimeOfDay;
@@ -78,6 +82,7 @@ export function useTimeOfDay(): {
   const settings = useSavedModes();
   const modeOf = useModeOf();
   const [mood] = useWorldMood();
+  const bookTime = useBookTime();
   if (!settings) return { mode: 'day', settings };
-  return { mode: mood ? timeForMood[mood] : modeOf(settings.choice), settings };
+  return { mode: bookTime ?? (mood ? timeForMood[mood] : modeOf(settings.choice)), settings };
 }

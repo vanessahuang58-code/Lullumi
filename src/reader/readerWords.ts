@@ -1,4 +1,3 @@
-import { englishGrownUpQuestion, type GrownUpQuestionWords } from '@/family/GrownUpQuestion';
 import type { Language } from '@/language/language';
 import type { ClawWords } from '@/modes/ClawMachine';
 import { englishPrizeWords, type PrizeWords } from '@/prizes/MysteryPrize';
@@ -46,7 +45,6 @@ export interface ReaderWords {
   readonly change: string;
   /** Why a move up to this grade needs a grown-up. */
   readonly spookyGrade: string;
-  readonly grownUpQuestion: GrownUpQuestionWords;
   readonly print: string;
   readonly storySoFar: string;
   readonly readItToMe: string;
@@ -79,8 +77,6 @@ export interface ReaderWords {
   /** Opens the book in learning mode, to read it out loud. */
   readonly learnIt: string;
   readonly goalStar: string;
-  /** For a star that comes in place of a present, once every present is won. */
-  readonly bookStar: string;
   readonly claw: ClawWords;
   readonly prize: PrizeWords;
   readonly tellAGrownUp: string;
@@ -116,7 +112,6 @@ const en: ReaderWords = {
   },
   change: 'Change',
   spookyGrade: 'From 3rd grade on, the spooky books open too, so a grown-up picks this one.',
-  grownUpQuestion: englishGrownUpQuestion,
   print: '🖨️ Print',
   storySoFar: 'The story so far',
   readItToMe: 'Read it to me',
@@ -144,7 +139,6 @@ const en: ReaderWords = {
   shelf: '📚 Back to the shelf',
   learnIt: '🎤 Read it out loud',
   goalStar: '⭐ You reached a goal, so you won a star!',
-  bookStar: '⭐ You have every present, so you won a star!',
   claw: {
     pickACapsule: '🕹️ Pick a capsule to see who is on your new sticker!',
     capsule: (number) => `Capsule ${number}`,
@@ -190,11 +184,6 @@ const es: ReaderWords = {
   change: 'Cambiar',
   spookyGrade:
     'Desde 3.º también se abren los libros de miedo, así que este grado lo elige un adulto.',
-  grownUpQuestion: {
-    ask: (sum) => `Solo para adultos: ¿cuánto es ${sum}?`,
-    open: 'Abrir',
-    notQuite: 'Casi. Aquí tienes otra.',
-  },
   print: '🖨️ Imprimir',
   storySoFar: 'La historia hasta ahora',
   readItToMe: 'Léemelo',
@@ -229,7 +218,6 @@ const es: ReaderWords = {
   shelf: '📚 Volver al librero',
   learnIt: '🎤 Leerlo en voz alta',
   goalStar: '⭐ ¡Cumpliste una meta y ganaste una estrella!',
-  bookStar: '⭐ ¡Ya tienes todos los regalos, así que ganaste una estrella!',
   claw: {
     pickACapsule: '🕹️ ¡Elige una cápsula para ver quién sale en tu calcomanía!',
     capsule: (number) => `Cápsula ${number}`,
@@ -238,6 +226,7 @@ const es: ReaderWords = {
   prize: {
     youGotOne: '¡Ganaste un premio sorpresa para tu avatar!',
     goal: '¡Cumpliste una meta!',
+    streak: '¡Encendiste las 5 estrellas!',
     themes: {
       halloween: 'Leíste un cuento de sustos, así que este premio es de Halloween.',
       sea: 'Leíste un cuento del mar, así que este premio es del océano.',
@@ -292,11 +281,6 @@ const zh: ReaderWords = {
   starring: (name, grade) => `⭐ 主角：${name} · ${zh.grades[grade]}`,
   change: '修改',
   spookyGrade: '从三年级起，吓人的书也会打开，所以这个年级要由大人来选。',
-  grownUpQuestion: {
-    ask: (sum) => `请大人回答：${sum} 等于多少？`,
-    open: '打开',
-    notQuite: '不太对，再来一题。',
-  },
   print: '🖨️ 打印',
   storySoFar: '前面的故事',
   readItToMe: '读给我听',
@@ -327,7 +311,6 @@ const zh: ReaderWords = {
   shelf: '📚 回到书架',
   learnIt: '🎤 大声读一读',
   goalStar: '⭐ 你完成了一个目标，得到一颗星星！',
-  bookStar: '⭐ 你已经有了所有的礼物，所以得到一颗星星！',
   claw: {
     pickACapsule: '🕹️ 选一个扭蛋，看看新贴纸上是谁！',
     capsule: (number) => `扭蛋${number}`,
@@ -336,6 +319,7 @@ const zh: ReaderWords = {
   prize: {
     youGotOne: '你的小人得到了一份神秘奖品！',
     goal: '你完成了一个目标！',
+    streak: '你点亮了全部5颗星星！',
     themes: {
       halloween: '你读了一本万圣节风格的书，所以这是一份万圣节奖品。',
       sea: '你读了一个大海的故事，所以这是一份海洋奖品。',

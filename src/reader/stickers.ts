@@ -104,6 +104,7 @@ import duragRubyRed from '@/assets/starring/shop-worn/durag-ruby-red.webp';
 import type { LookValues } from '@/avatar/look';
 import { accessories, kidLayers } from '@/avatar/options';
 
+import { charmStickers } from './charmStickers';
 import { shopStickers } from './shopStickers';
 
 /** Hairstyles in the sticker style, by the builder's names; a bald head has none. */
@@ -253,7 +254,9 @@ export function stickerParts(look: LookValues) {
   const hat = on.some((a) => a.hat);
   const drawn = (ears: boolean) =>
     on.flatMap((a) =>
-      (a.place === 'ears') === ears ? (shopStickers[a.frame] ?? worn[a.of ?? a.name] ?? []) : [],
+      (a.place === 'ears') === ears
+        ? (shopStickers[a.frame] ?? charmStickers[a.frame] ?? worn[a.of ?? a.name] ?? [])
+        : [],
     );
   return {
     hair: on.some((a) => a.allHair)

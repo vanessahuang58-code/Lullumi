@@ -15,6 +15,7 @@ import {
   smileSheet,
   wornSheet,
 } from './art';
+import { Charm } from './Charm';
 import { Crop } from './Crop';
 import { glowHair } from './glowArt';
 import { heldThing, strapOver, topHolding } from './holding';
@@ -112,7 +113,8 @@ const blinking = {
   // Where the lashes of a closed eye lie.
   transformOrigin: '50% 86%',
   animationDuration: '7.4s',
-  animationDelay: '1.2s',
+  // Each newly picked look starts this over, so a blink never comes while it changes.
+  animationDelay: '4s',
   // Without it the closed lashes lie on the open eyes until the first blink's delay is over.
   animationFillMode: 'backwards',
   animationIterationCount: 'infinite',
@@ -234,6 +236,14 @@ export function Hero({
           .filter((a) => !posed || a.place !== 'bag')
       : [];
   const painted = worn.filter((a) => a.sheet === 'piece');
+  const charms = worn.filter((a) => a.sheet === 'charm');
+  /** What moves over the head goes up with it, what flies around the kid doesn't. */
+  const moving = (layer: 'behind' | 'front', around: boolean) =>
+    charms.map((a) =>
+      (a.place === 'around') === around ? (
+        <Charm key={a.name} accessory={a} look={look} layer={layer} still={still} />
+      ) : null,
+    );
   const onBack = painted.find((a) => a.place === 'back');
   const strap = worn.find((a) => a.sheet === 'strap');
   const bald = kidLayers[kid].hair[look.hairStyle] === 'Bald';
@@ -258,7 +268,9 @@ export function Hero({
   return (
     <View style={{ width: w, height: h }}>
       <Sway still={still || !sways}>
+        {moving('behind', true)}
         <OnHead by={up} pose={posed}>
+          {moving('behind', false)}
           {magic ? <MagicLayer look={headLook} magic={magic} layer="behind" still={still} /> : null}
           {painted.map((a) =>
             a.back && a.place === 'head' ? (
@@ -328,7 +340,7 @@ export function Hero({
               <PieceOn key={a.name} look={look} name={a.frame} still={still} />
             ) : null,
           )}
-          {bald && painted.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
+          {bald && worn.some((a) => a.clip) ? <PieceOn look={look} name="slim" /> : null}
           {painted.map((a) =>
             a.place === 'head'
               ? [a.frame, ...(a.parts ?? [])].map((name) => (
@@ -336,6 +348,7 @@ export function Hero({
                 ))
               : null,
           )}
+          {moving('front', false)}
           {fits.map((a) =>
             a.under ? null : <OnFace key={a.name} kid={kid} face={face} name={a.frame} />,
           )}
@@ -346,6 +359,7 @@ export function Hero({
         {thing && !raised ? (
           <InHand {...thing} skin={skinTones[look.skin]![1]} layer="over" />
         ) : null}
+        {moving('front', true)}
       </Sway>
     </View>
   );

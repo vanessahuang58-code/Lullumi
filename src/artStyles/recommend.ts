@@ -14,6 +14,21 @@ export const minimumFit = 70;
 /** How many styles are recommended for a story. */
 export const recommendedCount = 12;
 
+/**
+ * How many points a style that suits what the idea is about can gain. An idea is only a few words,
+ * so what it names ("a pirate ship") should show in the looks more than it does for a whole book.
+ */
+const subjectPoints = 16;
+
+/**
+ * What a look loses for having been shown lately, the newest time first, so every story brings
+ * other looks. A look still has to fit the story: `minimumFit` counts before this.
+ */
+const seenPoints = [40, 36, 32, 28, 24];
+
+/** How many times back a look counts as shown lately. */
+export const seenTimes = seenPoints.length;
+
 export interface IdeaOptions {
   readonly bedtime?: boolean;
   readonly title?: string;
@@ -66,9 +81,13 @@ function likeness(a: ScoredStyle, b: ScoredStyle) {
 
 /**
  * The varied best few: each next pick is the best fit after a penalty for looking like a style
- * already picked, so the list isn't twelve watercolours.
+ * already picked, so the list isn't twelve watercolours, and another for having been shown lately.
  */
-function varied<S extends ScoredStyle>(ranked: readonly Ranked<S>[], count: number) {
+function varied<S extends ScoredStyle>(
+  ranked: readonly Ranked<S>[],
+  count: number,
+  seenLoss: (style: S) => number,
+) {
   const picks: Ranked<S>[] = [];
   const pool = ranked.filter((r) => r.score >= minimumFit);
   while (picks.length < count && pool.length) {
@@ -76,7 +95,7 @@ function varied<S extends ScoredStyle>(ranked: readonly Ranked<S>[], count: numb
     let bestValue = -Infinity;
     pool.forEach((r, i) => {
       const alike = Math.max(0, ...picks.map((p) => likeness(p.style, r.style)));
-      const value = r.score - 25 * Math.max(0, alike - 0.55);
+      const value = r.score - 25 * Math.max(0, alike - 0.55) - seenLoss(r.style);
       if (value > bestValue) {
         bestValue = value;
         best = i;
@@ -98,16 +117,27 @@ export interface Recommendation<S extends ScoredStyle> {
 export function recommend<S extends ScoredStyle>(
   idea: string,
   styles: readonly S[],
-  { count = recommendedCount, ...options }: IdeaOptions & { readonly count?: number } = {},
+  {
+    count = recommendedCount,
+    seen = [],
+    ...options
+  }: IdeaOptions & {
+    readonly count?: number;
+    /** The styles shown the last few times, newest first. */
+    readonly seen?: readonly (readonly S[])[];
+  } = {},
 ): Recommendation<S> {
   const dna = ideaDna(idea, options);
   const ranked = styles
     .flatMap((style) => {
       const result = score(dna, style);
-      return result ? [{ style, score: result.score, why: result.why }] : [];
+      if (!result) return [];
+      const subject = subjectPoints * (result.parts.genre - 0.25);
+      return [{ style, score: result.score + subject, why: result.why }];
     })
     .sort((a, b) => b.score - a.score);
-  const top = varied(ranked, count).sort((a, b) => b.score - a.score);
+  const seenLoss = (style: S) => seenPoints[seen.findIndex((time) => time.includes(style))] ?? 0;
+  const top = varied(ranked, count, seenLoss).sort((a, b) => b.score - a.score);
   const chosen = new Set(top.map((r) => r.style));
   return { dna, top, more: ranked.filter((r) => !chosen.has(r.style)) };
 }

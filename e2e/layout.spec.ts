@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { storageKey } from '../src/storage/key';
 import { supabaseUrl } from '../src/account/config';
 import { accountsReady } from '../src/account/session';
+import { tipsSeen } from '../src/dashboard/tipsSeen';
 import { promiseVersion } from '../src/family/promise';
 
 import { pages } from './pages';
@@ -110,6 +111,9 @@ test.beforeEach(async ({ page }) => {
   ] as const);
 });
 
+/** The dashboard's first-visit tips count as seen, so what they cover is checked. */
+const tipsKey = storageKey(tipsSeen);
+
 /** Pages only a signed-in grown-up sees; the check opens them with a made-up login. */
 const accountOnly = ['avatar', 'dashboard', 'stories'];
 
@@ -132,17 +136,88 @@ function madeUpLogin() {
   });
 }
 
+async function logIn(page: Page) {
+  const key = storageKey(`sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`);
+  await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [
+    key,
+    // Saved the app's way: the account service's text, inside the app's own JSON.
+    JSON.stringify(madeUpLogin()),
+  ] as const);
+}
+
+/** What each of the dashboard's tips is about, in order; `undefined` points at nothing. */
+const tipTargets = [
+  'Dress up my character',
+  'My Library',
+  'Make a Story',
+  undefined,
+  'Lumiverse Stories',
+  'Games & Learning',
+  'Star Shop',
+  /^My goals/,
+  'Parent controls',
+];
+
+/** Besides the phones and the tablet: a small iPhone in Safari, and low, wide windows. */
+const lowScreens = [
+  { width: 375, height: 548 },
+  { width: 768, height: 560 },
+  { width: 1024, height: 560 },
+];
+
+test("the dashboard's first-visit tips fit the screen", async ({ page }) => {
+  await walkThroughTips(page);
+});
+
+for (const size of lowScreens) {
+  test(`the tips fit a ${size.width} by ${size.height} screen`, async ({ page }, { project }) => {
+    test.skip(project.name !== 'phone', 'The size is its own, so one device is enough.');
+    await page.setViewportSize(size);
+    await walkThroughTips(page);
+  });
+}
+
+async function walkThroughTips(page: Page) {
+  if (accountsReady) await logIn(page);
+  await page.goto('./dashboard');
+  const { width, height } = page.viewportSize()!;
+  const shown = page.getByTestId('tips');
+  await expect(shown).toBeVisible();
+  for (const name of tipTargets) {
+    const [box, light] = [page.getByTestId('tip-words'), page.getByTestId('tip-light')];
+    // Once the words have popped up and the light has moved there.
+    for (const moving of name ? [box, light] : [box])
+      await moving.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    const words = (await box.boundingBox())!;
+    expect(words.x).toBeGreaterThanOrEqual(0);
+    expect(words.y).toBeGreaterThanOrEqual(0);
+    expect(words.x + words.width).toBeLessThanOrEqual(width);
+    expect(words.y + words.height).toBeLessThanOrEqual(height);
+    // A tap on a corner of the screen is enough: anywhere shows the next.
+    const next = () => page.mouse.click(5, height / 2);
+    if (!name) {
+      await next();
+      continue;
+    }
+    // The light is on the thing itself.
+    const lit = (await light.boundingBox())!;
+    const about = page.getByRole(name instanceof RegExp ? 'button' : 'link', { name });
+    const thing = (await about.boundingBox())!;
+    const [x, y] = [thing.x + thing.width / 2, thing.y + thing.height / 2];
+    expect(x > lit.x && x < lit.x + lit.width, `${name} is lit`).toBe(true);
+    expect(y > lit.y && y < lit.y + lit.height, `${name} is lit`).toBe(true);
+    // They never cover what they are about.
+    expect(words.y >= lit.y + lit.height || words.y + words.height <= lit.y).toBe(true);
+    await next();
+  }
+  await expect(shown).toBeHidden();
+}
+
 for (const path of pages) {
   test(`"/${path}" fits the screen`, async ({ page }) => {
     const needsLogin = accountsReady && accountOnly.includes(path.split('?')[0]!);
-    if (needsLogin) {
-      const key = storageKey(`sb-${new URL(supabaseUrl).hostname.split('.')[0]}-auth-token`);
-      await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [
-        key,
-        // Saved the app's way: the account service's text, inside the app's own JSON.
-        JSON.stringify(madeUpLogin()),
-      ] as const);
-    }
+    if (needsLogin) await logIn(page);
+    await page.addInitScript((key) => localStorage.setItem(key, 'true'), tipsKey);
     await page.goto(`./${path}`);
     if (needsLogin) await expect(page).toHaveURL(new RegExp(path.split('?')[0]!));
     await page.evaluate(() => document.fonts.ready);

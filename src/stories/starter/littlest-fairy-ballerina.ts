@@ -18,18 +18,18 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'In the Moonflower Garden, fairies dance the Moonflower Ballet. Fern is the littlest fairy. {name} and Luna come to watch her practice.',
-  'Fern twirls and leaps. But when anyone watches, her wings wobble and she trips!',
-  '“What if I forget my steps in front of everyone?” Fern worries.',
-  '{name} notices something. When Fern hums her grandma’s lullaby, she dances perfectly!',
-  'The night of the ballet comes. The moon rises. Fireflies light up the lily-pad stage.',
-  'The music begins. The fairies twirl. Fern leaps… and stops. She can’t remember what comes next!',
-  'Everyone whispers. The moonflowers stay closed. Fern’s wings droop.',
-  '{name} remembers and starts to hum Grandma’s lullaby. Luna hums too. Hmm, hmm.',
-  'Fern hears it. She smiles and dances again, better than ever!',
-  'Everyone hums along. One by one, the moonflowers open, glowing silver!',
-  'Fern flies to {name}. “Thank you!” The Fairy Queen gives Fern a moonflower crown.',
-  'Now Fern hums before every dance, and everyone hums with her. Goodnight, Fern.',
+  'When the moon is full, the fairies dance the Moonflower Ballet. Their dance makes the moonflowers open. Fern is the littlest fairy. {name} and Luna the star pup come to see her practice.',
+  'Fern spins and jumps. She’s good! But when someone looks at her, she gets scared. Her wings shake, and she falls down. Oops!',
+  '“What if I forget my dance?” asks Fern. “Everyone will be looking at me! What if the flowers don’t open?”',
+  'Then Fern dances alone, and she hums a song. Now she doesn’t fall at all! “What’s that song?” asks {name}. “My grandma sings it to me,” says Fern.',
+  'Now it’s the night of the Moonflower Ballet. The moon is up. The fairies will dance on a big leaf in the pond, and fireflies light it up.',
+  'The music starts, and all the fairies dance. Fern jumps up high. Then she stops! She forgot what to do next.',
+  'Everyone looks at Fern. The flowers don’t open. Fern is so sad that her wings hang down.',
+  '{name} remembers the song that helps Fern dance. So {name} starts to hum it, very softly. Luna hums, too. Hmm, hmm, hmm.',
+  'Fern hears her grandma’s song. She’s not scared now! She smiles and starts to dance again. She remembers it all!',
+  'Now everyone hums the song. And look! The moonflowers are opening, one by one. They glow in the moonlight!',
+  'Fern flies to {name}. “Thank you! You helped me remember!” Then the Fairy Queen puts a crown made of flowers on Fern’s head.',
+  'Now Fern always hums her grandma’s song before she dances. And everyone hums it with her. Goodnight, Fern. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */

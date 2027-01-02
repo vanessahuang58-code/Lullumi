@@ -18,25 +18,25 @@ const step1: PageTexts = [
 
 /** Ages 2-3 harder and ages 4-5 simple. */
 const step2: PageTexts = [
-  'Here is the warm kitchen. Here is the pan. Here is the butter.',
-  'Here is Dimple, the sleepiest pancake. Dimple yawns a big round yawn.',
-  '{name} flips just as Dimple yawns. Up, up, out the window!',
-  'Dimple lands softly on the moon. “Goodnight, kitchen,” Dimple whispers.',
-  'Goodnight, moon craters, round and quiet, like little bowls.',
-  'Goodnight, stars. Luna the star pup counts them: one, two… seven…',
-  'Goodnight, Luna, who always forgets after seven and starts again.',
-  'The moon hums, “Time to go home,” and lays down a silver beam.',
-  'Slow, slow, Dimple slides down the moonbeam, past the sleepy clouds.',
-  'In through the window, onto a little plate by {name}’s pillow.',
-  'Dimple curls up like a tiny pillow. Goodnight, Dimple.',
-  'One last yawn. Goodnight, moon. Goodnight, {name}.',
+  'It’s night, and {name} is making pancakes for dinner! Here is the warm kitchen. Here is the pan. Here is the butter.',
+  'Here is Dimple. Dimple is a very sleepy pancake. When Dimple yawns, Dimple fills up with air, just like a balloon! Yaaawn.',
+  '{name} flips the pancake. At the same time, Dimple does a great big yawn! Now Dimple is full of air. Up, up, up! Dimple floats out the window, all the way to the moon!',
+  'Dimple lands on the soft moon. The kitchen is so small and far away. “Goodnight, kitchen,” says Dimple.',
+  'There are big round holes on the moon. They look like bowls. Goodnight, moon holes.',
+  'Here comes Luna the star pup! She’s counting the stars. “One, two, three, four, five, six, seven. Um, what comes next?”',
+  'Luna always forgets what comes after seven. Then she starts again at one. She likes it that way! Goodnight, stars. Goodnight, Luna.',
+  '“It’s time to go home, little pancake,” says the moon. The moon makes a long slide out of light. It goes all the way down to {name}’s house!',
+  'Dimple goes down the slide, nice and slow. Dimple goes past the sleepy clouds. Dimple goes past a cat on a wall.',
+  'Dimple goes in the window. {name} is in bed now. There’s a little plate next to the bed, and Dimple lands on it.',
+  'Nobody is going to eat Dimple. Dimple is a friend! Dimple lies down on the plate like a little pillow. Goodnight, Dimple.',
+  'Dimple yawns one more time. It’s just a little yawn, so Dimple doesn’t float away. Goodnight, moon. Goodnight, {name}.',
 ];
 
 /** Ages 2-3 challenging, ages 4-5 harder and ages 6-7 simple. */
 const step3: PageTexts = [
   'Here is the warm kitchen, with the window dark and blue. Here is the pan. Here is the butter, melting slowly. It’s pancakes for supper.',
   'Here is Dimple, the sleepiest pancake in the whole pan. Whenever Dimple yawns, Dimple puffs up, round and wobbly. Yaaawn.',
-  '{name} lifts the spatula and flips, just as Dimple yawns the biggest yawn of all. Up, up, out the window, all the way to the moon!',
+  '{name} lifts the spatula and flips, just as Dimple yawns the biggest yawn of all. Up, up, out the window, all the way to the moon! All that yawning made Dimple as light as a balloon.',
   'Dimple lands softly in the moon dust, light as a feather. Far below, the kitchen window glows. “Goodnight, kitchen,” whispers Dimple.',
   'Goodnight, moon craters, round and quiet, like little bowls with nothing in them. Dimple yawns, and a puff of moon dust floats up.',
   'Goodnight, stars. Here comes Luna the star pup, counting them. “One, two, three… seven…” Luna stops. “Where was I?”',

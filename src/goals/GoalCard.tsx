@@ -9,19 +9,23 @@ import { StarIcon } from '@/ui/StarIcon';
 
 import { goalInfo, type GoalNow } from './goalInfo';
 import type { GoalId } from './goals';
+import { goalSound, goalWords } from './goalVoice';
 
 /** A goal with its friend: what it asks, what it gives and how far along the child is. */
 export function GoalCard({
   now,
   on,
   onPick,
+  family = playful,
 }: {
   readonly now: GoalNow;
   readonly on: boolean;
   readonly onPick: (goal: GoalId) => void;
+  /** The letters it is written in. */
+  readonly family?: string;
 }) {
   const { goal, title, at, of, done, gives } = now;
-  const { friend, how } = goalInfo[goal];
+  const { friend } = goalInfo[goal];
   const win = done
     ? gives === 'star'
       ? 'You won a star!'
@@ -31,6 +35,14 @@ export function GoalCard({
       : 'Win a present';
   return (
     <View style={[goalPaper, styles.goal, on && styles.goalOn, done && styles.goalDone]}>
+      <View>
+        <ReadToMe
+          size="small"
+          text={goalWords(now)}
+          sound={goalSound(now)}
+          label={`Read this goal out loud: ${title}`}
+        />
+      </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${title}. ${win}. ${at} of ${of} done${on ? '. Your goal now' : ''}`}
@@ -46,10 +58,17 @@ export function GoalCard({
           accessible={false}
         />
         <View style={styles.words}>
-          <Text style={styles.name}>{title}</Text>
+          <Text style={[styles.name, { fontFamily: family }]}>{title}</Text>
           <View style={styles.win}>
             {gives === 'star' ? <StarIcon size={24} /> : <Text accessible={false}>🎁</Text>}
-            <Text style={styles.small}>{win}</Text>
+            <Text
+              style={[
+                styles.small,
+                family !== playful && { fontFamily: family, fontSize: 18, lineHeight: 24 },
+              ]}
+            >
+              {win}
+            </Text>
           </View>
           {of <= 10 ? (
             <View style={styles.dots}>
@@ -64,13 +83,6 @@ export function GoalCard({
           )}
         </View>
       </Pressable>
-      <View>
-        <ReadToMe
-          size="small"
-          text={`${title}. ${done ? 'You did it!' : `${how} ${win}.`}`}
-          label={`Read this goal out loud: ${title}`}
-        />
-      </View>
     </View>
   );
 }
@@ -85,7 +97,7 @@ export const goalPaper = {
 } as const;
 
 const styles = StyleSheet.create({
-  words: { flex: 1, gap: 4 },
+  words: { flex: 1, gap: 4, paddingVertical: 10 },
   name: {
     fontFamily: playful,
     fontSize: 19,
@@ -94,7 +106,7 @@ const styles = StyleSheet.create({
   },
   small: { fontSize: 15, lineHeight: 20, color: schemeSurfaces.light.textPrimary, flexShrink: 1 },
   // Clipped, or an iPhone shows square corners behind the round ones.
-  goal: { flexDirection: 'row', alignItems: 'center', paddingRight: 12, overflow: 'hidden' },
+  goal: { flexDirection: 'row', alignItems: 'center', paddingLeft: 12, overflow: 'hidden' },
   goalOn: {
     borderColor: reward.picked,
     boxShadow: reward.pickedGlow,
