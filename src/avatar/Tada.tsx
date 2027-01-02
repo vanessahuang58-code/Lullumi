@@ -37,8 +37,10 @@ const cheers = {
   ],
 } as const;
 
+type Cheer = (typeof cheers.narrow)[number];
+
 /** A cheer's own place for a pose, and the cheer over it that it stays clear of on a small phone. */
-type Room = { readonly x: number; readonly y: number; readonly under: string };
+type Room = { readonly x: number; readonly y: number; readonly under: Cheer['word'] };
 
 /** Cheers that move out of the way of a pose on a narrow screen. */
 const madeRoom: Partial<Record<PoseName, Readonly<Record<string, Room>>>> = {
@@ -62,8 +64,6 @@ const bob = css.keyframes({
   '50%': { transform: [{ translateY: -bobUp }] },
   '100%': { transform: [{ translateY: 0 }] },
 });
-
-type Cheer = (typeof cheers.narrow)[number];
 
 /** How tall a cheer is before it tilts. */
 const heightOf = ({ word, size }: Cheer) => word.split('\n').length * size * lineHeight;
