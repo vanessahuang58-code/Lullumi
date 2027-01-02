@@ -1,14 +1,10 @@
 {
   "lines": [
-    "The Bell Under the Lake: The Lamp in the Water opens when you’re in 3rd grade.",
-    "The Bell Under the Lake: The Borrowed Face opens when you’re in 3rd grade.",
-    "In the lake’s reflection there’s a village where somebody has just lit a lamp, and your child falls through the water to find a stolen bell and the end of Gran’s song.",
-    "Your child’s own reflection has climbed out of the lake and stolen two bells, and now everybody is forgetting your child’s name.",
-    "Can your child put things right before Sunday’s sunset?",
-    "This book will teach your child how to catch a snow sprite.",
-    "Your child calls her name.",
-    "Cowpoke your child calls her name.",
-    "But every time a wish comes true, your child notices that something has gone missing somewhere else."
+    "When {name} calls her name, the echo says it back, just like it should.",
+    "When your child calls her name, the echo says it back, just like it should.",
+    "They’re frogs.",
+    "Of course they can.",
+    "It’s what bridges are for."
   ],
   "names": []
 }
