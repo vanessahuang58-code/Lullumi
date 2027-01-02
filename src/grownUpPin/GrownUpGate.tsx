@@ -133,7 +133,10 @@ export function EnterPin({
 
 /** `here` as an address to come back to, with its book (?book=) and the like. */
 function useHere(): string {
-  return withQuery(usePathname(), useGlobalSearchParams());
+  const pathname = usePathname();
+  const here = withQuery(pathname, useGlobalSearchParams());
+  // Setup picks up where it was once back (`from=account`), not from the start.
+  return pathname.startsWith('/welcome') ? '/welcome?from=account' : here;
 }
 
 /** A device with no PIN yet: a grown-up who just signed in picks one; anyone else proves it first. */
@@ -208,9 +211,7 @@ function ShowItsYou({
   const [toGoogle, leaving] = useSubmit(async () => {
     beforeLeaving?.();
     // The same Remember me the grown-up picked when they logged in.
-    // Setup picks up where it was once back (`from=account`).
-    const back = here.startsWith('/welcome') ? '/welcome?from=account' : here;
-    await startGoogle({ next: back, rememberMe: remembersLogin() });
+    await startGoogle({ next: here, rememberMe: remembersLogin() });
   });
   return (
     <Stack gap="4" align="center">

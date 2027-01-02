@@ -94,9 +94,7 @@ function Setup() {
   // A PIN needs a signed-in grown-up: one who skipped signing in picks it later.
   // A device that has a PIN asks for it first, before anything a grown-up says yes to. So does
   // one set up before with no PIN yet: setup again signs the grown-up in and picks one first.
-  const [pinFirst] = useState(
-    () => (hasPin() && !pickPin) || (!hasPin() && (saved.done || reader.name.trim() !== '')),
-  );
+  const [pinFirst] = useState(() => (hasPin() && !pickPin) || (!hasPin() && saved.done));
   const pinStep = pickPin || hasPin() || account.signedIn || pinFirst;
   const [asked, setStep] = useState<Step>(
     !backFromSignIn
@@ -114,12 +112,14 @@ function Setup() {
   const canMakeCharacter = !accountsReady || account.signedIn;
   // Skipping sign-in skips the PIN too: it is picked later, once signed in.
   const step = asked === 'pin' && !pinStep ? 'child' : asked;
-  const [needsAccount] = useState(accountsReady && !account.signedIn);
+  // Signed in since setup opened (from the PIN step, say): no account step after all.
+  const [askedForAccount] = useState(accountsReady && !account.signedIn);
+  const needsAccount = askedForAccount && !account.signedIn;
   const grownUpSteps = (
     pinFirst ? (['pin', 'promise', 'account', 'child', 'goals'] as const) : allGrownUpSteps
   ).filter(
     (s) =>
-      (s !== 'account' || needsAccount) &&
+      (s !== 'account' || needsAccount || asked === 'account') &&
       // Counted until the grown-up signs in or skips it, so the step numbers don't jump.
       (s !== 'pin' || pinStep || ['who', 'kid', 'promise', 'account'].includes(asked)),
   );
